@@ -13,9 +13,14 @@ const ITEMS={
   stats:[['Công kích','+4'],['Tầm đánh','Xa hơn tay không'],['Liên chiêu','3 đòn']],
   desc:'Thanh kiếm luyện từ hàn thiết, chuôi khảm ngọc bích, kiếm thân toả thanh quang nhè nhẹ. Khi trang bị, nhân vật cầm kiếm khi đứng, đi, chạy; bấm Đánh liên tục để ra 3 đòn liên hoàn: chém ngang, chém ngược, rồi lao tới chém vòng cung.'},
  'thanh-van-thuong':{name:'Thanh Vân Thương',cat:'trang',type:'Vũ khí · Thương',grade:'Hạ Phẩm',icon:'assets/items/thanh-van-thuong.png',slot:2,
-  weapon:{atk:3,reach1:95,reach2:125,img:spearAtkImg,cw:SPCW},
-  stats:[['Công kích','+3'],['Tầm đánh','Xa nhất']],
-  desc:'Trường thương cán gỗ thiết mộc, đầu thương hàn thiết bọc đồng chạm mây, buộc tua đỏ. Khi trang bị, đòn Đánh chuyển sang thế đâm thương, với tới xa nhất trong các loại vũ khí.'}
+  weapon:{atk:3,reach1:95,reach2:125,img:spearAtkImg,cw:SPCW,idle:[spearIdleImg,SPICW],walk:[spearWalkImg,SPWCW],run:[spearRunImg,SPRCW],
+   // 3 đòn: quét ngang, đâm thẳng, lao tới đâm xuyên (line = vệt đâm [dài, dày])
+   combo:[
+    {t:.34,fr:[0,1,1,1],hit:[.35,.8],dmg:7,reach:95,rad:92,lunge:6,fx:[-1.3,1.3,84,10]},
+    {t:.34,fr:[3,2,2,2],hit:[.35,.8],dmg:9,reach:132,rad:74,lunge:12,line:[150,10]},
+    {t:.52,fr:[0,1,2,2,3],hit:[.4,.78],dmg:15,reach:155,rad:92,lunge:14,step:[.3,.6,50],line:[215,16],name:'Thanh Vân Xuyên!'}]},
+  stats:[['Công kích','+3'],['Tầm đánh','Xa nhất'],['Liên chiêu','3 đòn']],
+  desc:'Trường thương cán gỗ thiết mộc, đầu thương hàn thiết bọc đồng chạm mây, buộc tua đỏ. Khi trang bị, nhân vật cầm thương khi đứng, đi, chạy; bấm Đánh liên tục để ra 3 đòn: quét ngang, đâm thẳng, rồi lao tới đâm xuyên, với tới xa nhất trong các loại vũ khí.'}
 };
 const INV=[{id:'thanh-van-kiem',n:1},{id:'thanh-van-thuong',n:1}];   // vật phẩm trong nhẫn
 const EQUIP=[null,null,null,null,null,null];   // 6 ô trang bị quanh nhân vật (lưu id vật phẩm)

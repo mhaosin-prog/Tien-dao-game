@@ -14,6 +14,9 @@ function slash1(){
  if(C){   // đòn combo: trúng mọi con trong tầm, mỗi con một lần mỗi đòn
   const e=1-P.atk/P.atkT;if(e<C.hit[0]||e>C.hit[1]||P.hitSet.has(B))return;
   const v=V[P.dir],W=P.weapon,cx=P.x+v[0]*C.reach,cy=P.y-45+v[1]*40;
+  if(C.line){   // đâm: trúng mọi con nằm trên đường đâm
+   const L=C.reach+20,dx=B.x-P.x,dy=(B.y-30)-(P.y-45),along=dx*v[0]+dy*v[1],side=Math.abs(dx*v[1]-dy*v[0]);
+   if(along>0&&along<L&&side<46){P.hitSet.add(B);hitBoar(C.dmg+W.atk)}return}
   if(Math.hypot(cx-B.x,cy-(B.y-30))<C.rad){P.hitSet.add(B);hitBoar(C.dmg+W.atk)}
   return;
  }

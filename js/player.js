@@ -31,8 +31,18 @@ function atkFrame(){
 }
 // vệt kiếm khí của từng đòn (vẽ trên nền, quanh nhân vật)
 function drawComboFx(px,py){
- const C=curCombo();if(!C||P.atk<=0||!C.fx)return;
- const e=1-P.atk/P.atkT,[s0,s1,R,w]=C.fx,k=Math.max(0,Math.min(1,(e-.2)/.55));if(k<=0)return;
+ const C=curCombo();if(!C||P.atk<=0||!(C.fx||C.line))return;
+ const e0=1-P.atk/P.atkT;
+ if(C.line){   // vệt đâm thẳng của thương
+  const k=Math.max(0,Math.min(1,(e0-.3)/.35));if(k<=0)return;
+  const [L,w]=C.line,a=DIRANG[P.dir],c=Math.cos(a),s=Math.sin(a),fade=e0>.75?Math.max(0,1-(e0-.75)/.25):1;
+  const x0=px+c*30,y0=py-58+s*18,x1=x0+c*L*k,y1=y0+s*L*k*.75;
+  ctx.save();ctx.globalCompositeOperation='lighter';ctx.lineCap='round';
+  for(let i=0;i<3;i++){ctx.strokeStyle='rgba(159,240,216,'+(.2+.27*i)*fade+')';ctx.lineWidth=w*(1-i*.32);ctx.beginPath();ctx.moveTo(x0+c*L*k*.25*i,y0+s*L*k*.19*i);ctx.lineTo(x1,y1);ctx.stroke()}
+  ctx.fillStyle='rgba(230,255,248,'+.9*fade+')';ctx.beginPath();ctx.arc(x1,y1,w*.45,0,7);ctx.fill();
+  ctx.restore();return;
+ }
+ const e=e0,[s0,s1,R,w]=C.fx,k=Math.max(0,Math.min(1,(e-.2)/.55));if(k<=0)return;
  const a0=DIRANG[P.dir],cx=px,cy=py-58,from=a0+s0,to=a0+s0+(s1-s0)*k,fade=e>.75?Math.max(0,1-(e-.75)/.25):1;
  ctx.save();ctx.globalCompositeOperation='lighter';ctx.lineCap='round';
  for(let i=0;i<3;i++){ctx.strokeStyle='rgba(159,240,216,'+(.22+.25*i)*fade+')';ctx.lineWidth=w*(1-i*.3);
