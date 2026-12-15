@@ -4,9 +4,9 @@ const INV_CATS=[['all','Tất Cả'],['dan','Đan Dược'],['lieu','Dược Li�
 // danh mục vật phẩm; slot = ô trang bị (0-2 cột trái từ trên xuống, 3-5 cột phải)
 const ITEMS={
  'thanh-van-kiem':{name:'Thanh Vân Kiếm',cat:'trang',type:'Vũ khí · Kiếm',grade:'Hạ Phẩm',icon:'assets/items/thanh-van-kiem.png',slot:2,
-  weapon:{atk:4,reach1:72,reach2:95,img:swordAtkImg,cw:SWCW},
+  weapon:{atk:4,reach1:72,reach2:95,img:swordAtkImg,cw:SWCW,idle:[swordIdleImg,SWICW],walk:[swordWalkImg,SWWCW],run:[swordRunImg,SWRCW]},
   stats:[['Công kích','+4'],['Tầm đánh','Xa hơn tay không']],
-  desc:'Thanh kiếm luyện từ hàn thiết, chuôi khảm ngọc bích, kiếm thân toả thanh quang nhè nhẹ. Khi trang bị, đòn Đánh chuyển sang thế vung kiếm, với tới xa hơn.'},
+  desc:'Thanh kiếm luyện từ hàn thiết, chuôi khảm ngọc bích, kiếm thân toả thanh quang nhè nhẹ. Khi trang bị, nhân vật cầm kiếm khi đứng, đi, chạy; đòn Đánh chuyển sang thế vung kiếm, với tới xa hơn.'},
  'thanh-van-thuong':{name:'Thanh Vân Thương',cat:'trang',type:'Vũ khí · Thương',grade:'Hạ Phẩm',icon:'assets/items/thanh-van-thuong.png',slot:2,
   weapon:{atk:3,reach1:95,reach2:125,img:spearAtkImg,cw:SPCW},
   stats:[['Công kích','+3'],['Tầm đánh','Xa nhất']],

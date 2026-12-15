@@ -13,7 +13,9 @@ const img=loadImg('sprites/player-idle.png');        // đứng yên
 const walk=loadImg('sprites/player-walk.png');       // đi bộ
 const runImg=loadImg('sprites/player-run.png');     // chạy
 const atkImg=loadImg('sprites/player-attack.png');     // đánh thường (tay không)
-const swordAtkImg=loadImg('sprites/player-attack-sword.png');   // đánh bằng Thanh Vân Kiếm
+// cầm Thanh Vân Kiếm: đứng, đi, chạy, vung kiếm
+const swordIdleImg=loadImg('sprites/player-sword-idle.png'),swordWalkImg=loadImg('sprites/player-sword-walk.png'),
+ swordRunImg=loadImg('sprites/player-sword-run.png'),swordAtkImg=loadImg('sprites/player-sword-attack.png');
 const spearAtkImg=loadImg('sprites/player-attack-spear.png');   // đánh bằng Thanh Vân Thương
 const dashImg=loadImg('sprites/player-dash.png');    // phóng
 const hurtImg=loadImg('sprites/player-hurt.png');    // bị đánh
@@ -28,7 +30,7 @@ const atlasImg=loadImg('maps/hoang-da-tileset.webp');   // tileset Hoang Dã
 
 // kích thước khung: mỗi sheet 3 hàng (xuống, lên, ngang) x 4 khung
 const CW=210,CH=280,SH=130,SW=SH*CW/CH;          // khung chuẩn, SH = chiều cao vẽ trên màn hình
-const SWCW=300,SPCW=298;   // độ rộng khung đánh bằng kiếm, thương
+const SWCW=366,SWICW=226,SWWCW=224,SWRCW=270,SPCW=298;   // độ rộng khung: kiếm (đánh, đứng, đi, chạy), thương (đánh)
 const ACW=320,HCW=320,KCW=400,RCW=240,DCW=272,SCW=292; // độ rộng khung: đánh, bị đánh, gục, chạy, phóng, kỹ năng
 const BC=350,BH=280,BSH=88,BW=BC*BSH/BH;           // heo rừng
 const SI={idle:0,move:1,chase:2,atk:3,fear:4,dead:5}; // nhóm hàng trong sheet heo rừng
