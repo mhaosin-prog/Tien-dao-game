@@ -16,7 +16,7 @@ function sprite(x,y,flip,bob,sx,sy){
  else if(P.hurt>0){f=P.hurt>.22?0:1;src=hurtImg;cw=HCW}
  else if(P.skill>0){const e=SKT-P.skill;f=e<.6?0:e<.8?1:e<1?2:3;src=skillImg;cw=SCW}
   else if(P.dash>0){const e=DASH_T-P.dash;f=e<.08?0:e<.2?1:e<.32?2:3;src=dashImg;cw=DCW}
- else if(A){f=Math.min(3,Math.floor((1-P.atk/ATKT)*4));if(P.weapon){src=swordAtkImg;cw=SWCW}else{src=atkImg;cw=ACW}}
+ else if(A){f=Math.min(3,Math.floor((1-P.atk/ATKT)*4));if(P.weapon){src=P.weapon.img;cw=P.weapon.cw}else{src=atkImg;cw=ACW}}
  else if(P.moving&&P.run){f=Math.floor(P.t*12)%4;src=runImg;cw=RCW}
  else{f=Math.floor(P.t*(P.moving?8:3.5))%4;src=P.moving?walk:img;cw=CW}
  w=cw*SH/CH;
