@@ -56,3 +56,36 @@ body:not(.playing) #joy,body:not(.playing) .acts{display:none}
 /* thông báo có phiên bản mới */
 #upd{display:none;position:fixed;top:calc(22px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);z-index:45;background:#1f4a44;border:1px solid #9ff0d8;color:#e6f2ef;border-radius:10px;padding:8px 14px;font-size:13px;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.45);cursor:pointer;touch-action:manipulation}
 #upd.show{display:block}
+/* ===== nút & bảng Nhân vật ===== */
+#charBtn{position:fixed;left:calc(48px + env(safe-area-inset-left,0px));top:calc(74px + env(safe-area-inset-top,0px));width:54px;height:54px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0;font-size:9px;font-weight:600;cursor:pointer}
+#charBtn svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round}
+body:not(.playing) #charBtn{display:none}
+#cp{position:fixed;inset:0;z-index:28;display:flex;align-items:center;justify-content:center;background:rgba(5,10,11,.72);
+ padding:calc(8px + env(safe-area-inset-top,0px)) calc(12px + env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) calc(12px + env(safe-area-inset-left,0px))}
+#cp .cpbox{width:min(660px,100%);height:min(400px,100%);display:flex;flex-direction:column;background:linear-gradient(#142225,#0c1517);border:2px solid var(--gold);border-radius:16px;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.6)}
+#cp button{border-radius:10px}
+#cp .cptabs{display:flex;align-items:stretch;border-bottom:1px solid rgba(217,180,90,.35);flex:none}
+#cp .cpt{flex:1;height:44px;background:none;border:0;border-bottom:3px solid transparent;border-radius:0;color:var(--dim);font-size:15px;cursor:pointer}
+#cp .cpt.on{color:var(--gold);border-bottom-color:var(--gold);background:rgba(217,180,90,.06)}
+#cp .cpt:active{background:rgba(217,180,90,.12)}
+#cp .cpx{flex:none;width:40px;height:34px;margin:5px 8px;background:rgba(11,20,22,.8);border:1px solid var(--gold);color:var(--gold);font-size:16px;cursor:pointer}
+#cp .ic{font-size:14px}
+#cp .cpv{flex:1;min-height:0;display:flex;flex-direction:column;padding:8px 14px 12px}
+#cp .cpname{text-align:center;color:var(--gold);font-weight:800;font-size:18px;line-height:1.2}
+#cp .cprealm{text-align:center;color:var(--jade);font-size:12px;margin-bottom:6px}
+#cp .cpstage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;gap:clamp(10px,4vw,28px)}
+#cp .cpcol{display:flex;flex-direction:column;gap:10px;height:100%;justify-content:center}
+#cp .cpcol .slot{width:clamp(46px,17vh,72px);height:clamp(46px,17vh,72px)}
+#cp .cpfig{height:100%;aspect-ratio:3/4;max-height:250px;border:1px solid rgba(127,200,180,.35);border-radius:12px;background:radial-gradient(ellipse at 50% 45%,rgba(127,200,180,.22),rgba(11,20,22,.9) 70%);display:flex;align-items:center;justify-content:center;overflow:hidden}
+#cp .cpfig canvas{position:static;inset:auto;display:block;height:92%;width:auto;image-rendering:pixelated}
+#cp .slot{border:1.5px dashed rgba(217,180,90,.4);border-radius:10px;background:rgba(11,20,22,.55);position:relative;display:flex;align-items:center;justify-content:center}
+#cp .slot.full{border-style:solid;border-color:rgba(217,180,90,.7)}
+#cp .slot .it{font-size:26px}
+#cp .slot b{position:absolute;right:4px;bottom:2px;font-size:11px;color:var(--ink)}
+#cp .ringt{color:var(--gold);font-weight:700;font-size:14px;margin-bottom:8px}
+#cp .chips{display:flex;gap:8px;overflow-x:auto;flex:none;padding-bottom:8px;touch-action:pan-x;scrollbar-width:none}
+#cp .chips::-webkit-scrollbar{display:none}
+#cp .chip{flex:none;height:32px;padding:0 14px;border:1px solid rgba(217,180,90,.45);background:rgba(11,20,22,.7);color:var(--dim);font-size:13px;white-space:nowrap;cursor:pointer}
+#cp .chip.on{color:var(--gold);border-color:var(--gold);background:rgba(217,180,90,.14)}
+#cp .grid{flex:1;min-height:0;overflow-y:auto;touch-action:pan-y;display:grid;grid-template-columns:repeat(6,1fr);gap:8px;align-content:start;padding-right:2px}
+#cp .grid .slot{aspect-ratio:1}
