@@ -12,8 +12,9 @@ function slash1(){
  if(scene!=='wild'||P.atk<=0||B.st==='dead')return;
  const f=Math.floor((1-P.atk/ATKT)*4),v=V[P.dir];
  if((f!==1&&f!==2)||P.hit>=f)return;
- const cx=P.x+v[0]*(f===2?72:55),cy=P.y-45+v[1]*40;
- if(Math.hypot(cx-B.x,cy-(B.y-30))<(f===2?85:72)){P.hit=f;hitBoar(f===2?16:8)}
+ const W=P.weapon;   // cầm kiếm: tầm với xa hơn và mạnh hơn tay không
+ const cx=P.x+v[0]*(f===2?(W?W.reach2:72):(W?W.reach1:55)),cy=P.y-45+v[1]*40;
+ if(Math.hypot(cx-B.x,cy-(B.y-30))<(f===2?85:72)){P.hit=f;hitBoar((f===2?16:8)+(W?W.atk:0))}
 }
 function boarDir(dx,dy){return Math.abs(dx)>=Math.abs(dy)?(dx>0?'right':'left'):(dy>0?'down':'up')}
 function updateBoar(dt){
