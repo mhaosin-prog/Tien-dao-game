@@ -1,0 +1,24 @@
+// Chuyển cảnh Gia Viên <-> Hoang Dã, banner tên vùng
+const FD={t:0,to:null,sw:0},banner={t:0,s:''};let gdt=0;
+function goScene(to){if(!FD.to){FD.to=to;FD.t=0;FD.sw=0}}
+function switchScene(to){
+ scene=to;
+ if(to==='wild'){W=WW;H=WH;P.x=47.5*TL;P.y=1.6*TL;P.dir='down';banner.s='Hoang Dã · Yêu thú lai vãng'}
+ else{W=HW;H=HH;P.x=680*MS;P.y=715*MS;P.dir='up';banner.s='Gia Viên'}
+ banner.t=3;LP.x=P.x;LP.y=P.y;cam.x=P.x;cam.y=P.y-55;floats=[];SWD.length=0;STR.length=0;P.skill=0;
+}
+function stepFade(dt){
+ gdt=dt;if(banner.t>0)banner.t-=dt;
+ if(FD.to){FD.t+=dt;if(FD.t>=.35&&!FD.sw){switchScene(FD.to);FD.sw=1}if(FD.t>=.7){FD.to=null;FD.sw=0;FD.t=0}}
+}
+function checkPortal(){
+ if(FD.to)return;
+ if(scene==='home'&&P.y>735*MS)goScene('wild');
+ else if(scene==='wild'&&P.y<.9*TL)goScene('home');
+}
+function drawHUD2(){
+ if(banner.t>0){ctx.globalAlpha=Math.min(1,banner.t,3-banner.t+.0)*1;ctx.font='bold 16px system-ui';ctx.textAlign='center';
+  ctx.fillStyle='rgba(11,20,22,.6)';const w=ctx.measureText(banner.s).width+28;ctx.fillRect(VW/2-w/2,52,w,28);
+  ctx.fillStyle='#e6f2ef';ctx.fillText(banner.s,VW/2,72);ctx.globalAlpha=1}
+ if(FD.to){const a=FD.t<.35?FD.t/.35:Math.max(0,(.7-FD.t)/.35);ctx.fillStyle='rgba(0,0,0,'+a+')';ctx.fillRect(0,0,VW,VH)}
+}

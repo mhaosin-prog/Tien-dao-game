@@ -1,0 +1,87 @@
+// Kỹ năng Ngự Kiếm Quyết: tự ghim quái gần nhất, kéo cần để chỉnh hướng
+const SKT=1.2,SK_REL=.8,SK_COST=30,SK_CD=2.5,SK_DMG=14,SK_RANGE=440,SK_TURN=7;let skCd=0;const SWD=[],STR=[];P.skill=0;P.sf=0;P.aim=0;P.tgt=null;P.manual=0;
+const DIRANG={right:0,down:Math.PI/2,left:Math.PI,up:-Math.PI/2};
+const angDir=a=>Math.abs(Math.cos(a))>=Math.abs(Math.sin(a))?(Math.cos(a)>0?'right':'left'):(Math.sin(a)>0?'down':'up');
+function pickTarget(){
+ let best=null,bd=SK_RANGE;
+ if(scene==='wild')for(const b of BOARS){if(b.st==='dead')continue;const d=Math.hypot(b.x-P.x,b.y-P.y);if(d<bd){bd=d;best=b}}
+ return best;
+}
+function updateAim(){
+ const jx=held.right-held.left+joy.x,jy=held.down-held.up+joy.y,jm=Math.hypot(jx,jy);
+ // cần đang giữ sẵn lúc bấm chiêu (đang chạy) thì bỏ qua, chỉ tính khi thả ra kéo lại hoặc đổi hướng rõ
+ if(P.jhold!=null){if(jm<.3)P.jhold=null;else{let d=Math.atan2(jy,jx)-P.jhold;d=Math.atan2(Math.sin(d),Math.cos(d));if(Math.abs(d)>.6)P.jhold=null}}
+ if(P.jhold==null&&jm>.3){P.manual=1;P.tgt=null;P.aim=Math.atan2(jy,jx)}   // kéo cần = chỉnh hướng tay, bỏ ghim
+ else if(!P.manual){
+  if(!P.tgt||P.tgt.st==='dead'||Math.hypot(P.tgt.x-P.x,P.tgt.y-P.y)>SK_RANGE*1.3)P.tgt=pickTarget();
+  if(P.tgt)P.aim=Math.atan2(P.tgt.y-50-(P.y-82),P.tgt.x-P.x);
+ }
+ P.dir=angDir(P.aim);
+}
+function skill(){
+ if(!started||paused||P.atk>0||P.hurt>0||P.ko>0||P.dash>0||P.skill>0||FD.to||skCd>0)return;
+ if(P.sp<SK_COST){floats.push({x:P.x,y:P.y-150,t:.8,s:'Hết thể lực',c:'#ffd27a'});return}
+ setMed(0);P.sp-=SK_COST;P.spd=.8;P.skill=SKT;P.sf=0;skCd=SK_CD;P.hit=0;
+ P.manual=0;P.tgt=null;P.aim=DIRANG[P.dir];{const jx=held.right-held.left+joy.x,jy=held.down-held.up+joy.y;P.jhold=Math.hypot(jx,jy)>.3?Math.atan2(jy,jx):null}updateAim();
+ floats.push({x:P.x,y:P.y-150,t:1,s:P.tgt?'Ghim mục tiêu!':'Ngự Kiếm Quyết!',c:'#9ff0d8'});
+}
+function fireSwords(){
+ const a=P.aim,c=Math.cos(a),sn=Math.sin(a),px=-sn,py=c;
+ for(const o of [-17,17])SWD.push({x:P.x+c*36+px*o,y:P.y-82+sn*30+py*o,ang:a,t:0,life:1,tgt:P.manual?null:P.tgt,hit:new Set()});
+}
+function updateSwords(dt){
+ for(const s of SWD){
+  s.t+=dt;
+  const T=s.tgt;
+  if(T&&T.st!=='dead'){ // bay đuổi theo mục tiêu đã ghim
+   const want=Math.atan2(T.y-50-s.y,T.x-s.x);let d=want-s.ang;d=Math.atan2(Math.sin(d),Math.cos(d));
+   const m=SK_TURN*dt;s.ang+=Math.max(-m,Math.min(m,d));
+  }
+  s.x+=Math.cos(s.ang)*580*dt;s.y+=Math.sin(s.ang)*580*dt;
+  if(Math.random()<dt*50)STR.push({x:s.x-Math.cos(s.ang)*18+(Math.random()-.5)*8,y:s.y-Math.sin(s.ang)*18+(Math.random()-.5)*8,t:.35,m:.35});
+  if(scene==='wild')for(const b of BOARS){
+   if(b.st==='dead'||s.hit.has(b))continue;
+   if(Math.hypot(s.x-b.x,(s.y-(b.y-50))*1.1)<62){s.hit.add(b);B=b;hitBoar(SK_DMG);for(let i=0;i<6;i++)STR.push({x:s.x+(Math.random()-.5)*20,y:s.y+(Math.random()-.5)*20,t:.45,m:.45})}
+  }
+ }
+ for(let i=SWD.length-1;i>=0;i--)if(SWD[i].t>=SWD[i].life)SWD.splice(i,1);
+ for(const q of STR)q.t-=dt;
+ while(STR.length&&STR[0].t<=0)STR.shift();
+}
+function drawSwords(){
+ ctx.save();
+ const e=SKT-P.skill;
+ if(P.skill>0&&e<SK_REL){ // vòng linh khí + tia ngắm + khung ghim
+  const pu=.5+.5*Math.sin(e*18);
+  ctx.strokeStyle='rgba(159,240,216,'+(.4+.35*pu)+')';ctx.lineWidth=3;
+  ctx.beginPath();ctx.ellipse(P.x,P.y-2,44+8*pu,14+3*pu,0,0,7);ctx.stroke();
+  ctx.beginPath();ctx.ellipse(P.x,P.y-2,62-8*pu,20-3*pu,0,0,7);ctx.stroke();
+  const ox=P.x,oy=P.y-82,c=Math.cos(P.aim),sn=Math.sin(P.aim);
+  const len=P.tgt?Math.min(SK_RANGE,Math.hypot(P.tgt.x-ox,P.tgt.y-50-oy)):240;
+  ctx.setLineDash([10,8]);ctx.lineDashOffset=-e*60;ctx.lineWidth=2.5;ctx.strokeStyle='rgba(159,240,216,.75)';
+  ctx.beginPath();ctx.moveTo(ox+c*50,oy+sn*50);ctx.lineTo(ox+c*len,oy+sn*len);ctx.stroke();ctx.setLineDash([]);
+  const hx=ox+c*(len+6),hy=oy+sn*(len+6);ctx.fillStyle='rgba(159,240,216,.9)';
+  ctx.beginPath();ctx.moveTo(hx,hy);ctx.lineTo(hx-c*12-sn*7,hy-sn*12+c*7);ctx.lineTo(hx-c*12+sn*7,hy-sn*12-c*7);ctx.closePath();ctx.fill();
+  if(P.tgt){const T=P.tgt,r=34+3*Math.sin(e*14),cx=T.x,cy=T.y-46;
+   ctx.strokeStyle='rgba(255,120,110,.95)';ctx.lineWidth=2.5;ctx.beginPath();ctx.ellipse(cx,cy,r,r*.8,0,0,7);ctx.stroke();
+   for(let k=0;k<4;k++){const g=e*3+k*Math.PI/2;ctx.beginPath();ctx.moveTo(cx+Math.cos(g)*(r-6),cy+Math.sin(g)*(r-6)*.8);ctx.lineTo(cx+Math.cos(g)*(r+8),cy+Math.sin(g)*(r+8)*.8);ctx.stroke()}}
+ }
+ ctx.globalCompositeOperation='lighter';
+ for(const q of STR){ctx.fillStyle='rgba(159,240,216,'+(q.t/q.m*.7)+')';const r=2+q.t/q.m*4;ctx.fillRect(Math.round(q.x-r/2),Math.round(q.y-r/2),r,r)}
+ ctx.globalCompositeOperation='source-over';
+ for(const s of SWD){
+  const fade=Math.min(1,(s.life-s.t)/.15);
+  ctx.save();ctx.globalAlpha=fade;ctx.translate(s.x,s.y);ctx.rotate(s.ang);
+  ctx.globalCompositeOperation='lighter';ctx.fillStyle='rgba(127,200,180,.3)';ctx.beginPath();ctx.ellipse(4,0,46,12,0,0,7);ctx.fill();
+  ctx.fillStyle='rgba(159,240,216,.25)';ctx.beginPath();ctx.ellipse(10,0,64,5,0,0,7);ctx.fill();
+  ctx.globalCompositeOperation='source-over';
+  ctx.fillStyle='#bfeee0';ctx.strokeStyle='#14242a';ctx.lineWidth=1.5;
+  ctx.beginPath();ctx.moveTo(-14,-4);ctx.lineTo(26,-4);ctx.lineTo(40,0);ctx.lineTo(26,4);ctx.lineTo(-14,4);ctx.closePath();ctx.fill();ctx.stroke();
+  ctx.fillStyle='#fff';ctx.fillRect(-12,-1.2,38,2.4);
+  ctx.fillStyle='#5fa896';ctx.fillRect(-18,-8,5,16);
+  ctx.fillStyle='#3d7468';ctx.fillRect(-31,-2.5,13,5);
+  ctx.fillStyle='#9ff0d8';ctx.fillRect(-35,-3.5,5,7);
+  ctx.restore();
+ }
+ ctx.restore();
+}

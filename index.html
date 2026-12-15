@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Tu Tiên – Tiên Đạo Chi Lộ</title>
+<meta name="description" content="Demo game tu tiên pixel art chơi ngang màn hình. Nhân vật nam áo trắng chiến đấu, tu luyện và săn nhiều heo rừng yêu thú trên bản đồ hoang dã rất rộng có bốn hướng, sông, cầu gỗ, rừng trúc. Cần điều khiển kéo bên trái, nút Đánh bên phải với Chạy, Tu luyện, Phóng xếp phía trên, có thanh thể lực, chụm hai ngón để thu phóng. Giao diện tối tông xanh ngọc, kiểu RPG nhìn từ trên xuống.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="joy"><div id="knob"></div></div>
+<div class="acts"><div class="row"><button id="run">Chạy</button><button id="med">Tu<br>luyện</button><button id="dash">Phóng</button></div><div class="row"><button id="skill">Ngự<br>kiếm</button><button id="atk">Đánh</button></div></div>
+<button id="fs" aria-label="Toàn màn hình"><svg class="e" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><svg class="c" viewBox="0 0 24 24"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg></button><div id="toast"></div>
+
+<div id="rot">Xoay ngang điện thoại để chơi tốt hơn</div>
+<div id="menu"><div class="box">
+ <div id="mainv" class="v">
+  <h1>TU TIÊN</h1><div class="sub">TIÊN ĐẠO CHI LỘ</div>
+  <button class="mb pri" data-act="new">Chơi mới</button>
+  <button class="mb" data-act="login">Đăng nhập</button>
+  <button class="mb" data-act="settings">Cài đặt</button>
+  <button class="mb" data-act="quit">Thoát</button>
+ </div>
+ <div id="namev" class="v" hidden>
+  <h2>Đặt tên nhân vật</h2>
+  <p class="hint">Đặt tên cho nhân vật trên con đường tu tiên.</p>
+  <input id="pname" type="text" maxlength="16" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="go" placeholder="Nhập tên (2–16 ký tự)" aria-label="Tên nhân vật">
+  <div id="nerr" role="alert"></div>
+  <div class="nr"><button class="mb" id="nback">Quay lại</button><button class="mb pri" id="ngo">Vào game</button></div>
+ </div>
+</div></div>
+
+<!-- Thứ tự nạp quan trọng: các file sau dùng biến của file trước -->
+<script src="js/assets.js"></script>
+<script src="js/core.js"></script>
+<script src="js/map-home.js"></script>
+<script src="js/map-wild.js"></script>
+<script src="js/scene.js"></script>
+<script src="js/player.js"></script>
+<script src="js/boar.js"></script>
+<script src="js/skill.js"></script>
+<script src="js/input.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+// Bản đồ Gia Viên (ảnh vẽ sẵn), va chạm, camera
+// ===== Map: toạ độ đo trên ảnh 1360x765, nhân MS ra đơn vị thế giới =====
+const YARD={x0:185,x1:1175,y0:218,y1:642};   // sân trong hàng rào (vị trí chân)
+const GATE_S={x0:646,x1:714,y1:748};         // lối ra cổng nam
+const GATE_N={x0:700,x1:748,y0:26};          // lối ra khe hở phía bắc
+const BLOCK=[[200,212,40,17],[617,208,36,15],[1152,210,46,16],[1148,618,52,24],[1056,635,40,14]]; // bụi cây, đá: tâm x,y, bán kính x,y
+const GATE_Y=695*MS;                         // đường nền của cổng (để sắp thứ tự vẽ)
+function walkHome(x,y,boar){
+ x/=MS;y/=MS;
+ for(const b of BLOCK){const dx=(x-b[0])/b[2],dy=(y-b[1])/b[3];if(dx*dx+dy*dy<1)return false}
+ if(boar)return x>=YARD.x0+28&&x<=YARD.x1-28&&y>=YARD.y0+12&&y<=YARD.y1;
+ if(x>=YARD.x0&&x<=YARD.x1&&y>=YARD.y0&&y<=YARD.y1)return true;
+ if(x>=GATE_S.x0&&x<=GATE_S.x1&&y>YARD.y1&&y<=GATE_S.y1)return true;
+ if(x>=GATE_N.x0&&x<=GATE_N.x1&&y<YARD.y0&&y>=GATE_N.y0)return true;
+ return false;
+}
+function resolve(o,ox,oy,boar){
+ if(walkOK(o.x,o.y,boar))return;
+ if(walkOK(o.x,oy,boar)){o.y=oy;return}
+ if(walkOK(ox,o.y,boar)){o.x=ox;return}
+ o.x=ox;o.y=oy;
+}
+const LP={x:P.x,y:P.y};
+const clampP=()=>resolve(P,LP.x,LP.y,0);
+function camUpdate(dt){
+ const s=VH/520*zoom,hw=VW/s/2,hh=VH/s/2;
+ cam.x+=(P.x-cam.x)*Math.min(1,dt*6);cam.y+=(P.y-55-cam.y)*Math.min(1,dt*6);
+ cam.x=W<hw*2?W/2:Math.max(hw,Math.min(W-hw,cam.x));cam.y=H<hh*2?H/2:Math.max(hh,Math.min(H-hh,cam.y));
+ ctx.setTransform(DPR,0,0,DPR,0,0);ctx.fillStyle='#0b1416';ctx.fillRect(0,0,VW,VH);
+ ctx.setTransform(DPR*s,0,0,DPR*s,DPR*(VW/2-cam.x*s),DPR*(VH/2-cam.y*s));VIEW.x0=cam.x-hw;VIEW.x1=cam.x+hw;VIEW.y0=cam.y-hh;VIEW.y1=cam.y+hh;
+}
+function drawGround(){ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';ctx.drawImage(mapImg,0,0,W,H)}
+function drawGate(){
+ const ov=(x,y,w,h)=>ctx.drawImage(mapImg,x*2,y*2,w*2,h*2,x*MS,y*MS,w*MS,h*MS);
+ ov(598,553,166,57);ov(604,610,38,92);ov(716,610,36,92);
+}
