@@ -33,7 +33,7 @@ const atlasImg=loadImg('maps/hoang-da-tileset.webp');   // tileset Hoang Dã
 // kích thước khung: mỗi sheet 3 hàng (xuống, lên, ngang) x 4 khung
 const CW=210,CH=280,SH=130,SW=SH*CW/CH;          // khung chuẩn, SH = chiều cao vẽ trên màn hình
 const SWCW=364,SWICW=226,SWWCW=224,SWRCW=266;   // độ rộng khung kiếm: đánh, đứng, đi, chạy
-const SPCW=378,SPICW=280,SPWCW=276,SPRCW=322;   // độ rộng khung thương: đánh, đứng, đi, chạy
+const SPCW=418,SPICW=274,SPWCW=302,SPRCW=284;   // độ rộng khung thương: đánh, đứng, đi, chạy
 const ACW=320,HCW=320,KCW=400,RCW=240,DCW=272,SCW=292; // độ rộng khung: đánh, bị đánh, gục, chạy, phóng, kỹ năng
 const BC=350,BH=280,BSH=88,BW=BC*BSH/BH;           // heo rừng
 const SI={idle:0,move:1,chase:2,atk:3,fear:4,dead:5}; // nhóm hàng trong sheet heo rừng
