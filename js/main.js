@@ -29,7 +29,8 @@ function loop(now){
  checkPortal();
  if(scene==='wild'&&!FD.to){const dx=P.x/TL-CX,dy=P.y/TL-CY;let r=Math.abs(dx)>Math.abs(dy)?(dx>0?'Đông · Rừng Trúc':'Tây · Thâm Lâm Cổ Thụ'):(dy>0?'Nam · Sông Suối':'Bắc · Sơn Cốc');if(Math.hypot(dx,dy)<6)r='Ngã Tư Hoang Dã';if(r!==curR){curR=r;banner.s=r;banner.t=3}}
  if(P.atk>0)P.atk-=dt;
- if(P.skill>0){if(SKT-P.skill<SK_REL)updateAim();else if(!P.sf){P.sf=1;fireSwords()}P.skill=Math.max(0,P.skill-dt)}
+ if(P.aiming&&P.skill<=0){P.aiming=0;SKA.m=0;skPadHide()}   // bị đánh trúng / gục khi đang ngắm thì huỷ
+ if(P.skill>0){if(P.aiming){updateAim();P.spd=.8}else{if(SKT-P.skill<SK_REL)trackTgt(0);else if(!P.sf){P.sf=1;fireSwords()}P.skill=Math.max(0,P.skill-dt)}}
  if(skCd>0)skCd=Math.max(0,skCd-dt);skillBtn.style.setProperty('--cd',skCd/SK_CD);skillBtn.classList.toggle('dis',P.sp<SK_COST&&skCd<=0);
  updateSwords(dt);
  if(P.ko>0){P.ko-=dt;if(P.ko<=0){P.hp=100;floats.push({x:P.x,y:P.y-150,t:1.2,s:"Hồi phục",c:"#9ff0d8"})}}
@@ -68,7 +69,7 @@ function loop(now){
  ctx.fillStyle='#e0645a';ctx.fillRect(L+1,T+19,128*P.hp/100,5);
  ctx.fillStyle=P.tired?'#8a7a45':'#e6c95a';ctx.fillRect(L+1,T+31,128*P.sp/100,5);
  ctx.font='11px system-ui';ctx.fillStyle='rgba(230,242,239,.8)';ctx.fillText('Linh khí',L+136,T+13);ctx.fillText('Khí huyết',L+136,T+25);ctx.fillText(P.tired?'Thể lực (mệt)':'Thể lực',L+136,T+37);
- if(t0<8){ctx.globalAlpha=Math.min(1,(8-t0));ctx.textAlign='center';ctx.font='12px system-ui';ctx.fillStyle='#e6f2ef';ctx.fillText('Cần kéo bên trái để đi · Ngự kiếm (L): tự ghim quái, giữ cần để chỉnh hướng · Đánh, Chạy, Tu luyện, Phóng · chụm hai ngón để thu phóng',VW/2,VH-14);ctx.globalAlpha=1}}
+ if(t0<8){ctx.globalAlpha=Math.min(1,(8-t0));ctx.textAlign='center';ctx.font='12px system-ui';ctx.fillStyle='#e6f2ef';ctx.fillText('Cần kéo bên trái để đi · Ngự kiếm: giữ để ngắm, thả để phóng · Đánh, Chạy, Tu luyện, Phóng · chụm hai ngón để thu phóng',VW/2,VH-14);ctx.globalAlpha=1}}
  drawHUD2();requestAnimationFrame(loop);
 }
 // bắt đầu khi đã nạp xong toàn bộ ảnh (gọi từ assets.js)

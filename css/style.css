@@ -49,3 +49,7 @@ body:not(.playing) #joy,body:not(.playing) .acts{display:none}
 #menu .nr{display:flex;gap:10px;width:100%}
 /* Nhãn phiên bản – tăng số trong index.html mỗi lần cập nhật */
 #ver{position:fixed;top:calc(4px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);font-size:10px;line-height:1;padding:3px 6px;border-radius:6px;background:rgba(22,40,43,.55);color:rgba(230,242,239,.75);pointer-events:none;z-index:35;font-variant-numeric:tabular-nums}
+/* vòng ngắm Ngự kiếm khi giữ nút */
+#skpad{display:none;position:fixed;width:180px;height:180px;margin:-90px 0 0 -90px;border-radius:50%;border:2px dashed rgba(159,240,216,.55);background:rgba(22,40,43,.28);pointer-events:none}
+#skdot{position:absolute;left:50%;top:50%;width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:50%;background:rgba(159,240,216,.9);box-shadow:0 0 10px rgba(159,240,216,.7)}
+#skill.on{box-shadow:0 0 0 3px rgba(159,240,216,.6)}

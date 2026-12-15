@@ -35,4 +35,18 @@ document.getElementById('atk').addEventListener('pointerdown',attack);
 const dashBtn=document.getElementById('dash');
 dashBtn.addEventListener('pointerdown',dash);
 const skillBtn=document.getElementById('skill');
-skillBtn.addEventListener('pointerdown',e=>{e.stopPropagation();skill()});
+// Ngự kiếm: giữ nút để ngắm, kéo ngón tay khỏi tâm nút để chỉnh hướng, thả ra để phóng
+const skPad=document.getElementById('skpad'),skDot=document.getElementById('skdot');let skId=null,skCx=0,skCy=0;
+const SK_DEAD=20,SK_MAXR=70;
+function skPadHide(){skPad.style.display='none';skDot.style.transform='';skillBtn.classList.remove('on')}
+function skMove(e){let dx=e.clientX-skCx,dy=e.clientY-skCy;const d=Math.hypot(dx,dy);
+ if(d>SK_DEAD){SKA.x=dx/d;SKA.y=dy/d;SKA.m=1}else SKA.m=0;   // kéo về giữa = tự ghim lại
+ if(d>SK_MAXR){dx=dx/d*SK_MAXR;dy=dy/d*SK_MAXR}skDot.style.transform='translate('+dx+'px,'+dy+'px)'}
+skillBtn.addEventListener('pointerdown',e=>{e.stopPropagation();if(skId!=null)return;SKA.m=0;if(!skill())return;
+ skId=e.pointerId;skillBtn.setPointerCapture(e.pointerId);const r=skillBtn.getBoundingClientRect();skCx=r.left+r.width/2;skCy=r.top+r.height/2;
+ skPad.style.left=skCx+'px';skPad.style.top=skCy+'px';skPad.style.display='block';skillBtn.classList.add('on');skMove(e)});
+skillBtn.addEventListener('pointermove',e=>{if(e.pointerId===skId&&P.aiming)skMove(e)});
+const skEnd=e=>{if(e.pointerId!==skId)return;skId=null;skillRelease();skPadHide()};
+skillBtn.addEventListener('pointerup',skEnd);skillBtn.addEventListener('pointercancel',skEnd);skillBtn.addEventListener('lostpointercapture',skEnd);
+addEventListener('keyup',e=>{if(e.key==='l'||e.key==='L'||e.key==='u'||e.key==='U')skillRelease()});
+addEventListener('blur',()=>{if(P.aiming){skillRelease();skPadHide()}});
