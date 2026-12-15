@@ -10,7 +10,14 @@ function hitBoar(dmg){
 function slash(){for(const b of BOARS){B=b;slash1()}}
 function slash1(){
  if(scene!=='wild'||P.atk<=0||B.st==='dead')return;
- const f=Math.floor((1-P.atk/ATKT)*4),v=V[P.dir];
+ const C=curCombo();
+ if(C){   // đòn combo: trúng mọi con trong tầm, mỗi con một lần mỗi đòn
+  const e=1-P.atk/P.atkT;if(e<C.hit[0]||e>C.hit[1]||P.hitSet.has(B))return;
+  const v=V[P.dir],W=P.weapon,cx=P.x+v[0]*C.reach,cy=P.y-45+v[1]*40;
+  if(Math.hypot(cx-B.x,cy-(B.y-30))<C.rad){P.hitSet.add(B);hitBoar(C.dmg+W.atk)}
+  return;
+ }
+ const f=Math.floor((1-P.atk/P.atkT)*4),v=V[P.dir];
  if((f!==1&&f!==2)||P.hit>=f)return;
  const W=P.weapon;   // cầm kiếm: tầm với xa hơn và mạnh hơn tay không
  const cx=P.x+v[0]*(f===2?(W?W.reach2:72):(W?W.reach1:55)),cy=P.y-45+v[1]*40;

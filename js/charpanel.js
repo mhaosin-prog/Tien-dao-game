@@ -4,9 +4,14 @@ const INV_CATS=[['all','Tất Cả'],['dan','Đan Dược'],['lieu','Dược Li�
 // danh mục vật phẩm; slot = ô trang bị (0-2 cột trái từ trên xuống, 3-5 cột phải)
 const ITEMS={
  'thanh-van-kiem':{name:'Thanh Vân Kiếm',cat:'trang',type:'Vũ khí · Kiếm',grade:'Hạ Phẩm',icon:'assets/items/thanh-van-kiem.png',slot:2,
-  weapon:{atk:4,reach1:72,reach2:95,img:swordAtkImg,cw:SWCW,idle:[swordIdleImg,SWICW],walk:[swordWalkImg,SWWCW],run:[swordRunImg,SWRCW]},
-  stats:[['Công kích','+4'],['Tầm đánh','Xa hơn tay không']],
-  desc:'Thanh kiếm luyện từ hàn thiết, chuôi khảm ngọc bích, kiếm thân toả thanh quang nhè nhẹ. Khi trang bị, nhân vật cầm kiếm khi đứng, đi, chạy; đòn Đánh chuyển sang thế vung kiếm, với tới xa hơn.'},
+  weapon:{atk:4,reach1:72,reach2:95,img:swordAtkImg,cw:SWCW,idle:[swordIdleImg,SWICW],walk:[swordWalkImg,SWWCW],run:[swordRunImg,SWRCW],
+   // 3 đòn liên hoàn: t thời gian, fr khung hình, hit khoảng trúng (tỉ lệ), fx [góc đầu, góc cuối, bán kính, độ dày] vệt kiếm khí, step lao tới
+   combo:[
+    {t:.32,fr:[0,1,1,1],hit:[.35,.8],dmg:8,reach:70,rad:80,lunge:6,fx:[-1.1,1.1,62,9]},
+    {t:.34,fr:[3,2,2,2],hit:[.35,.8],dmg:10,reach:78,rad:84,lunge:8,fx:[1.2,-1.2,70,11]},
+    {t:.5,fr:[0,1,2,2,3],hit:[.4,.78],dmg:16,reach:105,rad:100,lunge:10,step:[.3,.6,46],fx:[-1.7,1.7,96,15],name:'Thanh Vân Phá!'}]},
+  stats:[['Công kích','+4'],['Tầm đánh','Xa hơn tay không'],['Liên chiêu','3 đòn']],
+  desc:'Thanh kiếm luyện từ hàn thiết, chuôi khảm ngọc bích, kiếm thân toả thanh quang nhè nhẹ. Khi trang bị, nhân vật cầm kiếm khi đứng, đi, chạy; bấm Đánh liên tục để ra 3 đòn liên hoàn: chém ngang, chém ngược, rồi lao tới chém vòng cung.'},
  'thanh-van-thuong':{name:'Thanh Vân Thương',cat:'trang',type:'Vũ khí · Thương',grade:'Hạ Phẩm',icon:'assets/items/thanh-van-thuong.png',slot:2,
   weapon:{atk:3,reach1:95,reach2:125,img:spearAtkImg,cw:SPCW},
   stats:[['Công kích','+3'],['Tầm đánh','Xa nhất']],
