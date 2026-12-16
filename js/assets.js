@@ -1,12 +1,15 @@
 // Nạp ảnh từ thư mục assets/ và kích thước khung sprite
 // Ảnh có thể nạp xong trước khi main.js chạy (khi mở file trực tiếp), nên main.js cũng tự kiểm tra lại.
 let loaded=0;const IMGS=[];
+// số phiên bản lấy từ ?v= của chính file này, gắn vào đường dẫn ảnh để điện thoại không dùng ảnh cũ trong bộ nhớ đệm
+const GAME_VER=(document.currentScript&&new URL(document.currentScript.src).searchParams.get('v'))||'';
+const withVer=p=>GAME_VER?p+'?v='+GAME_VER:p;
 function loadImg(path){
  const i=new Image();
  i.onload=()=>{if(++loaded===IMGS.length&&typeof onAssetsReady==='function')onAssetsReady()};
  i.onerror=()=>{const m='Không tải được ảnh: assets/'+path;console.error(m);
   if(typeof toast==='function')toast(m);else addEventListener('load',()=>toast(m))};
- i.src='assets/'+path;IMGS.push(i);return i;
+ i.src=withVer('assets/'+path);IMGS.push(i);return i;
 }
 // nhân vật chính
 const img=loadImg('sprites/player-idle.png');        // đứng yên
