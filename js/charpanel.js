@@ -4,30 +4,30 @@ const INV_CATS=[['all','Tất Cả'],['dan','Đan Dược'],['lieu','Dược Li�
 // danh mục vật phẩm; slot = ô trang bị (0-2 cột trái từ trên xuống, 3-5 cột phải)
 const ITEMS={
  'thanh-van-kiem':{name:'Thanh Vân Kiếm',cat:'trang',type:'Vũ khí · Kiếm',grade:'Hạ Phẩm',icon:'assets/items/thanh-van-kiem.png',slot:2,
-  weapon:{atk:4,reach1:72,reach2:95,img:swordAtkImg,cw:SWCW,idle:[swordIdleImg,SWICW],walk:[swordWalkImg,SWWCW],run:[swordRunImg,SWRCW],
-   // 3 đòn liên hoàn: t thời gian, fr khung hình, hit khoảng trúng (tỉ lệ), kb quãng đẩy lùi, stop khựng hình, stun choáng, heavy đòn nặng
+  weapon:{atk:4,cr:5,reach1:72,reach2:95,img:swordAtkImg,cw:SWCW,idle:[swordIdleImg,SWICW],walk:[swordWalkImg,SWWCW],run:[swordRunImg,SWRCW],
+   // 3 đòn liên hoàn: t thời gian, fr khung hình, hit khoảng trúng (tỉ lệ), mul hệ số sát thương (× Tấn Công), kb quãng đẩy lùi, stop khựng hình, stun choáng, heavy đòn nặng
    // pitch cao độ tiếng vung, rec hồi sau đòn cuối, missRec hồi thêm nếu đòn cuối hụt, gap nghỉ trước khi lặp chuỗi khi giữ nút
    combo:[
-    {t:.26,fr:[0,1,1,1],hit:[.3,.78],dmg:8,reach:70,rad:80,lunge:5,kb:22,stop:.045,stun:.12},
-    {t:.28,fr:[3,2,2,2],hit:[.3,.78],dmg:9,reach:78,rad:84,lunge:6,kb:24,stop:.045,stun:.12},
-    {t:.42,fr:[0,1,2,2,3],hit:[.4,.78],dmg:14,reach:100,rad:96,lunge:9,kb:55,stop:.085,stun:.4,heavy:1}],
+    {t:.26,fr:[0,1,1,1],hit:[.3,.78],mul:1,reach:70,rad:80,lunge:5,kb:22,stop:.045,stun:.12},
+    {t:.28,fr:[3,2,2,2],hit:[.3,.78],mul:1.1,reach:78,rad:84,lunge:6,kb:24,stop:.045,stun:.12},
+    {t:.42,fr:[0,1,2,2,3],hit:[.4,.78],mul:1.5,reach:100,rad:96,lunge:9,kb:55,stop:.085,stun:.4,heavy:1}],
    pitch:1.15,rec:.22,missRec:.3,gap:.2},
-  stats:[['Công kích','+4'],['Tốc độ đánh','Nhanh'],['Tầm đánh','Xa hơn tay không'],['Đẩy lùi','Vừa'],['Liên chiêu','3 đòn']],
+  stats:[['Tấn công','+4'],['Tỷ lệ chí mạng','+5%'],['Tốc độ đánh','Nhanh'],['Tầm đánh','Xa hơn tay không'],['Đẩy lùi','Vừa'],['Liên chiêu','3 đòn']],
   desc:'Thanh kiếm luyện từ hàn thiết, chuôi khảm ngọc bích, kiếm thân toả thanh quang nhè nhẹ. Khi trang bị, nhân vật cầm kiếm khi đứng, đi, chạy; bấm liên tục hoặc giữ nút Đánh để ra 3 đòn liên hoàn. Kiếm ra đòn nhanh, đòn thứ ba chém mạnh làm yêu thú choáng.'},
  'thanh-van-thuong':{name:'Thanh Vân Thương',cat:'trang',type:'Vũ khí · Thương',grade:'Hạ Phẩm',icon:'assets/items/thanh-van-thuong.png',slot:2,
   weapon:{atk:3,reach1:95,reach2:125,img:spearAtkImg,cw:SPCW,idle:[spearIdleImg,SPICW],walk:[spearWalkImg,SPWCW],run:[spearRunImg,SPRCW],
    // 3 đòn: quét ngang, vung chém, đâm thẳng (thrust = trúng theo đường đâm)
    combo:[
-    {t:.38,fr:[3,0,0,0],hit:[.35,.8],dmg:9,reach:95,rad:92,lunge:6,kb:34,stop:.055,stun:.18},
-    {t:.40,fr:[3,1,1,1],hit:[.35,.8],dmg:11,reach:100,rad:90,lunge:7,kb:38,stop:.06,stun:.2},
-    {t:.58,fr:[3,2,2,2,3],hit:[.4,.78],dmg:19,reach:155,rad:92,lunge:12,thrust:1,kb:85,stop:.1,stun:.5,heavy:1}],
+    {t:.38,fr:[3,0,0,0],hit:[.35,.8],mul:1.1,reach:95,rad:92,lunge:6,kb:34,stop:.055,stun:.18},
+    {t:.40,fr:[3,1,1,1],hit:[.35,.8],mul:1.3,reach:100,rad:90,lunge:7,kb:38,stop:.06,stun:.2},
+    {t:.58,fr:[3,2,2,2,3],hit:[.4,.78],mul:2,reach:155,rad:92,lunge:12,thrust:1,kb:85,stop:.1,stun:.5,heavy:1}],
    pitch:.78,rec:.34,missRec:.4,gap:.3},
-  stats:[['Công kích','+3'],['Tốc độ đánh','Chậm'],['Tầm đánh','Xa nhất'],['Đẩy lùi','Mạnh'],['Liên chiêu','3 đòn']],
+  stats:[['Tấn công','+3'],['Tốc độ đánh','Chậm'],['Tầm đánh','Xa nhất'],['Đẩy lùi','Mạnh'],['Liên chiêu','3 đòn']],
   desc:'Trường thương cán gỗ thiết mộc, đầu thương hàn thiết bọc đồng chạm mây, buộc tua đỏ. Khi trang bị, nhân vật cầm thương khi đứng, đi, chạy; bấm liên tục hoặc giữ nút Đánh để ra 3 đòn: quét ngang, vung chém, đâm thẳng; với tới xa nhất, đẩy lùi mạnh nhưng ra đòn chậm hơn kiếm.'}
 };
 const INV=[{id:'thanh-van-kiem',n:1},{id:'thanh-van-thuong',n:1}];   // vật phẩm trong nhẫn
 const EQUIP=[null,null,null,null,null,null];   // 6 ô trang bị quanh nhân vật (lưu id vật phẩm)
-function syncWeapon(){P.weapon=null;for(const id of EQUIP){const it=id&&ITEMS[id];if(it&&it.weapon)P.weapon=it.weapon}}
+function syncWeapon(){P.weapon=null;for(const id of EQUIP){const it=id&&ITEMS[id];if(it&&it.weapon)P.weapon=it.weapon}if(typeof refreshStats==='function')refreshStats()}
 (function(){
  const cp=$('cp'),cv=$('cpCv'),cx=cv.getContext('2d'),chips=$('cpChips'),grid=$('cpGrid'),info=$('cpInfo');
  let tab='char',cat='all',anim=0,wasPaused=0,sel=null;
@@ -75,20 +75,33 @@ function syncWeapon(){P.weapon=null;for(const id of EQUIP){const it=id&&ITEMS[id
    if(INV.length>=INV_CAP){toast('Nhẫn trữ vật đã đầy');return}
    EQUIP[sel.slot]=null;addItem(sel.id);
   }
-  syncWeapon();closeInfo();renderEquip();if(tab==='bag')renderBag();
+  syncWeapon();closeInfo();renderEquip();renderStats();if(tab==='bag')renderBag();
  }
  function addItem(id,at){const e=INV.find(i=>i.id===id);if(e)e.n++;else if(at!=null&&at<=INV.length)INV.splice(at,0,{id,n:1});else INV.push({id,n:1})}
  function show(t){tab=t;closeInfo();
   document.querySelectorAll('#cp .cpt').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));
   $('cpChar').hidden=t!=='char';$('cpBag').hidden=t!=='bag';
-  if(t==='bag'){renderBag();grid.scrollTop=0}else renderEquip();
+  if(t==='bag'){renderBag();grid.scrollTop=0}else{renderEquip();renderHead();renderStats()}
  }
  function open(){
   if(!started||!cp.hidden)return;
   wasPaused=paused;paused=1;
+  renderHead();
+  toastEl.style.opacity=0;cp.hidden=false;show('char');drawFig();   // luôn mở tab Nhân Vật trước
+ }
+ function renderHead(){
   $('cpName').textContent=P.name||'Vô Danh';$('cpRealm').textContent=realmName();
   $('cpRoot').innerHTML=P.root?'<b style="color:'+ROOTS[P.root.tier].c+'">'+ROOTS[P.root.tier].n+'</b>'+P.root.el.map(k=>'<span class="rel"><img src="'+withVer('assets/elements/'+k+'.png')+'" alt="">'+ELI[k].n+'</span>').join(''):'<span class="none">Chưa khai mở linh căn</span>';
-  toastEl.style.opacity=0;cp.hidden=false;show('char');drawFig();   // luôn mở tab Nhân Vật trước
+  const need=expNeed(),full=P.lv>=LV_MAX&&P.exp>=need;   // thanh tu vi (đã bỏ khỏi màn hình chơi)
+  $('cpExpFill').style.width=(P.root?Math.min(1,P.exp/need)*100:0)+'%';
+  $('cpExpTxt').textContent=!P.root?'Chưa khai mở linh căn':full?'Tu vi viên mãn':'Tu vi '+Math.floor(P.exp)+'/'+need;
+ }
+ // bảng chỉ số bên trái; phần cộng thêm từ trang bị hiện màu xanh
+ function renderStats(){
+  const S=ST,n=v=>String(Math.round(v*10)/10).replace('.',','),plus=(v,u='')=>v?'<em>(+'+n(v)+u+')</em>':'';
+  const rows=[['❤️','Sinh Lực',Math.ceil(P.hp)+'/'+S.hp],['💧','Linh Khí',S.mp>0?Math.floor(P.mp)+'/'+S.mp:'—'],['🛡️','Phòng Thủ',S.def],
+   ['⚔️','Tấn Công',S.atkT+plus(S.watk)],['💨','Tốc Độ',S.spd],['🎯','Tỷ Lệ CM',n(S.crT)+'%'+plus(S.wcr,'%')],['💥','Sát Thương CM',S.cd+'%']];
+  $('cpStats').innerHTML=rows.map(r=>'<div class="srow"><span class="sn"><i>'+r[0]+'</i>'+r[1]+'</span><span class="sv">'+r[2]+'</span></div>').join('');
  }
  function close(){if(cp.hidden)return;closeInfo();cp.hidden=true;cancelAnimationFrame(anim);paused=wasPaused;last=performance.now()}
  $('charBtn').addEventListener('click',open);

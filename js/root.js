@@ -27,7 +27,7 @@ function addExp(n){   // trả về lượng tu vi thật sự nhận (đã nhâ
 function breakthrough(){
  floats.push({x:P.x,y:P.y-155,t:1.8,s:'Đột phá! Luyện Khí Tầng '+P.lv,c:'#ffe08a'});
  if(P.lv===1||(P.lv-1)%3===0){banner.s=P.lv===1?'Dẫn khí nhập thể · Luyện Khí Sơ Kỳ':'Bước vào Luyện Khí '+phaseOf(P.lv);banner.t=3}
- P.hp=100;SFX.play('ascend');shake(2,.15);
+ refreshStats();P.hp=ST.hp;P.mp=ST.mp;SFX.play('ascend');shake(2,.15);
  const cols=P.root.el.map(k=>ELI[k].c);
  ringFx(P.x,P.y-4,'#ffe08a',14,110,.9,5);cols.forEach((c,i)=>{ringFx(P.x,P.y-4,c,10,80+i*12,.8+i*.08,3);spark(P.x,P.y-60,c,8,90,.9,40)});
 }
@@ -48,7 +48,7 @@ function crackLines(){   // vết nứt trên quả cầu: vài đường gấp 
 function groundCracks(){
  const L=[];for(let i=0;i<7;i++){let a=i/7*6.28+Math.random()*.5,x=0,y=0;const pts=[[0,0]];for(let s=0;s<6;s++){a+=(Math.random()-.5)*.9;x+=Math.cos(a)*14;y+=Math.sin(a)*5;pts.push([x,y])}L.push(pts)}return L}
 function beginMortal(){   // vào game: phàm nhân ngồi thiền trên đá âm dương, chờ khai mở linh căn
- P.lock=1;P.lv=0;P.exp=0;P.root=null;P.peak=0;
+ P.lock=1;P.lv=0;P.exp=0;P.root=null;P.peak=0;P.mp=0;refreshStats();P.hp=ST.hp;
  P.x=STONE.x;P.y=STONE.y;LP.x=P.x;LP.y=P.y;cam.x=P.x;cam.y=P.y-55;P.dir='down';setMed(1);
  RT.st='ready';RT.zoom=1.4;document.body.classList.add('rootlock');rootUI();
 }

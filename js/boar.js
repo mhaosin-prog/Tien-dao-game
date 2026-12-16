@@ -9,13 +9,13 @@ function hitBoar(dmg,o={}){
  const v=V[P.dir],n=Math.hypot(B.x-P.x,B.y-P.y)||1;
  let kx=v[0]*.7+(B.x-P.x)/n*.3,ky=v[1]*.7+(B.y-P.y)/n*.3;const m=Math.hypot(kx,ky)||1;B.kx=kx/m;B.ky=ky/m;
  B.kb=B.kb0=heavy?.22:.16;B.kbv=2*kb/B.kb0*(busy&&!heavy?.3:1);   // tốc độ giảm dần về 0 nên đi được đúng kb điểm ảnh; đang húc thì đòn nhẹ chỉ đẩy được một chút
- floats.push({x:B.x,y:B.y-BSH-12,t:.8,s:'-'+dmg});
+ floats.push({x:B.x,y:B.y-BSH-12,t:o.crit?1:.8,s:'-'+dmg,c:o.crit?'#ff9a3c':undefined,big:o.crit?1:0});   // chí mạng: số to, màu cam
  dust(B.x,B.y-2,heavy?5:3,B.kx*60,0,50);grass(B.x,B.y,heavy?5:3,B.kx*80);
  if(B.hp<=0){
   B.st='dead';B.ft=0;B.fallen=0;B.stun=0;B.kb=B.kb0=.32;B.kbv=2*kb*1.6/B.kb0;const g=addExp(40);
   if(g>0)floats.push({x:B.x,y:B.y-BSH-26,t:1.4,s:'+'+Math.round(g)+' tu vi',c:'#9ff0d8'});
   hitStop(.12);shake(4,.22);SFX.play('kill');return}
- hitStop(o.stop||.045);if(heavy)shake(3,.15);SFX.play(heavy?'hitH':'hit');
+ hitStop((o.stop||.045)+(o.crit?.03:0));if(heavy)shake(3,.15);SFX.play(heavy?'hitH':'hit');
  if(heavy&&busy){B.st='chase';B.cd=.9}            // đòn nặng cắt ngang đòn húc
  if(heavy||!busy)B.stun=Math.max(B.stun||0,o.stun||.12,B.kb0);   // choáng ít nhất hết quãng bị đẩy
  if(B.hp<=B.max*.3&&B.st!=='fear'){B.st='fear';B.at=0;floats.push({x:B.x,y:B.y-BSH-26,t:1,s:'Bỏ chạy!',c:'#ffd27a'})}
@@ -30,14 +30,14 @@ function slash1(){
   const v=V[P.dir],W=P.weapon,cx=P.x+v[0]*C.reach,cy=P.y-45+v[1]*40;
   if(C.thrust){   // đâm: trúng mọi con nằm trên đường đâm
    const L=C.reach+20,dx=B.x-P.x,dy=(B.y-30)-(P.y-45),along=dx*v[0]+dy*v[1],side=Math.abs(dx*v[1]-dy*v[0]);
-   if(along>0&&along<L&&side<46){P.hitSet.add(B);hitBoar(C.dmg+W.atk,C)}return}
-  if(Math.hypot(cx-B.x,cy-(B.y-30))<C.rad){P.hitSet.add(B);hitBoar(C.dmg+W.atk,C)}
+   if(along>0&&along<L&&side<46){P.hitSet.add(B);const r=rollDmg(C.mul);hitBoar(r.d,Object.assign({crit:r.crit},C))}return}
+  if(Math.hypot(cx-B.x,cy-(B.y-30))<C.rad){P.hitSet.add(B);const r=rollDmg(C.mul);hitBoar(r.d,Object.assign({crit:r.crit},C))}
   return;
  }
  const f=Math.floor((1-P.atk/P.atkT)*4),v=V[P.dir];
  if((f!==1&&f!==2)||P.hit>=f)return;
  const cx=P.x+v[0]*(f===2?72:55),cy=P.y-45+v[1]*40;
- if(Math.hypot(cx-B.x,cy-(B.y-30))<(f===2?85:72)){P.hit=f;P.hitSet.add(B);hitBoar(f===2?16:8,{kb:f===2?28:16,stop:f===2?.06:.04,stun:.12})}
+ if(Math.hypot(cx-B.x,cy-(B.y-30))<(f===2?85:72)){P.hit=f;P.hitSet.add(B);const r=rollDmg(f===2?2:1);hitBoar(r.d,{kb:f===2?28:16,stop:f===2?.06:.04,stun:.12,crit:r.crit})}
 }
 function boarDir(dx,dy){return Math.abs(dx)>=Math.abs(dy)?(dx>0?'right':'left'):(dy>0?'down':'up')}
 function updateBoar(dt){

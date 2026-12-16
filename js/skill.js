@@ -1,5 +1,5 @@
 // Kỹ năng Ngự Kiếm Quyết: giữ nút để ngắm (tự ghim quái gần nhất, kéo nút để chỉnh hướng), thả nút để phóng
-const SKT=1.2,SK_REL=.8,SK_COST=30,SK_CD=2.5,SK_DMG=14,SK_RANGE=440,SK_TURN=7;let skCd=0;const SWD=[],STR=[];P.skill=0;P.sf=0;P.aim=0;P.aiming=0;P.tgt=null;P.manual=0;
+const SKT=1.2,SK_REL=.8,SK_COST=30,SK_CD=2.5,SK_MUL=1.75,SK_RANGE=440,SK_TURN=7;let skCd=0;const SWD=[],STR=[];P.skill=0;P.sf=0;P.aim=0;P.aiming=0;P.tgt=null;P.manual=0;
 const DIRANG={right:0,down:Math.PI/2,left:Math.PI,up:-Math.PI/2};
 const angDir=a=>Math.abs(Math.cos(a))>=Math.abs(Math.sin(a))?(Math.cos(a)>0?'right':'left'):(Math.sin(a)>0?'down':'up');
 function pickTarget(){
@@ -53,7 +53,7 @@ function updateSwords(dt){
   if(Math.random()<dt*50)STR.push({x:s.x-Math.cos(s.ang)*18+(Math.random()-.5)*8,y:s.y-Math.sin(s.ang)*18+(Math.random()-.5)*8,t:.35,m:.35});
   if(scene==='wild')for(const b of BOARS){
    if(b.st==='dead'||s.hit.has(b))continue;
-   if(Math.hypot(s.x-b.x,(s.y-(b.y-50))*1.1)<62){s.hit.add(b);B=b;hitBoar(SK_DMG,{kb:18,stop:.03,stun:.1});for(let i=0;i<6;i++)STR.push({x:s.x+(Math.random()-.5)*20,y:s.y+(Math.random()-.5)*20,t:.45,m:.45})}
+   if(Math.hypot(s.x-b.x,(s.y-(b.y-50))*1.1)<62){s.hit.add(b);B=b;const r=rollDmg(SK_MUL,1);hitBoar(r.d,{kb:18,stop:.03,stun:.1,crit:r.crit});for(let i=0;i<6;i++)STR.push({x:s.x+(Math.random()-.5)*20,y:s.y+(Math.random()-.5)*20,t:.45,m:.45})}
   }
  }
  for(let i=SWD.length-1;i>=0;i--)if(SWD[i].t>=SWD[i].life)SWD.splice(i,1);

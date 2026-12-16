@@ -57,7 +57,7 @@ body:not(.playing) #joy,body:not(.playing) .acts{display:none}
 #upd{display:none;position:fixed;top:calc(22px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);z-index:45;background:#1f4a44;border:1px solid #9ff0d8;color:#e6f2ef;border-radius:10px;padding:8px 14px;font-size:13px;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.45);cursor:pointer;touch-action:manipulation}
 #upd.show{display:block}
 /* ===== nút & bảng Nhân vật ===== */
-#charBtn{position:fixed;left:calc(48px + env(safe-area-inset-left,0px));top:calc(74px + env(safe-area-inset-top,0px));width:54px;height:54px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0;font-size:9px;font-weight:600;cursor:pointer}
+#charBtn{position:fixed;left:calc(48px + env(safe-area-inset-left,0px));top:calc(82px + env(safe-area-inset-top,0px));width:54px;height:54px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0;font-size:9px;font-weight:600;cursor:pointer}
 #charBtn svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round}
 body:not(.playing) #charBtn{display:none}
 #cp{position:fixed;inset:0;z-index:28;display:flex;align-items:center;justify-content:center;background:rgba(5,10,11,.72);
@@ -142,3 +142,16 @@ body.rootlock #joy,body.rootlock .acts,body.rootlock #charBtn{display:none}
 #cp .cproot .rel{display:inline-flex;align-items:center;gap:2px;color:var(--ink)}
 #cp .cproot .rel img{width:16px;height:16px}
 #cp .cproot .none{color:var(--dim)}
+/* tab Nhân Vật: thanh tu vi, chỉ số bên trái, nhân vật + 6 ô bên phải */
+#cp .cpexp{position:relative;flex:none;height:14px;margin:0 auto 6px;width:min(280px,80%);border-radius:7px;background:rgba(11,20,22,.85);border:1px solid rgba(127,200,180,.45);overflow:hidden}
+#cp .cpexp i{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,#4e9e8a,#9ff0d8)}
+#cp .cpexp span{position:relative;display:block;text-align:center;font-size:10px;font-weight:700;line-height:14px;color:#fff;text-shadow:0 1px 2px #000,0 0 2px #000}
+#cp .cpmain{flex:1;min-height:0;display:flex;gap:12px;align-items:stretch}
+#cp .cpstats{flex:none;width:min(200px,40%);display:flex;flex-direction:column;justify-content:center;background:rgba(11,20,22,.55);border:1px solid rgba(217,180,90,.3);border-radius:10px;padding:6px 10px}
+#cp .srow{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:12px;padding:3px 0;border-bottom:1px solid rgba(127,200,180,.12)}
+#cp .srow:last-child{border-bottom:0}
+#cp .srow .sn{color:#c9bfa6;white-space:nowrap}
+#cp .srow .sn i{font-style:normal;display:inline-block;width:18px;font-size:11px}
+#cp .srow .sv{font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+#cp .srow .sv em{font-style:normal;color:#7fe0a0;font-weight:700;margin-left:3px;font-size:11px}
+#cp .cpmain .cpstage{flex:1}

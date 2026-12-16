@@ -14,7 +14,7 @@ function loop(now){
  P.run=(runT||runK)&&!P.tired;
  if(P.moving){
   if(Math.abs(vx)>=Math.abs(vy)&&vx)P.dir=vx>0?'right':'left';else if(vy)P.dir=vy>0?'down':'up';
-  const n=Math.hypot(vx,vy),m=Math.min(1,n);const sp=P.run?200:115;P.x+=vx/n*sp*m*dt;P.y+=vy/n*sp*m*dt;
+  const n=Math.hypot(vx,vy),m=Math.min(1,n);const sp=(P.run?200:115)*ST.spd/100;P.x+=vx/n*sp*m*dt;P.y+=vy/n*sp*m*dt;   // Tốc Độ 100 = tốc độ gốc
   clampP();
  }
  if(P.moving&&P.run){const f=Math.floor(P.t*12)%4;   // bước chạy: tiếng chân, bụi đất, cỏ vụn
@@ -35,14 +35,14 @@ function loop(now){
  dashBtn.classList.toggle('dis',P.sp<DASH_COST);
  checkPortal();
  if(scene==='wild'&&!FD.to){const dx=P.x/TL-CX,dy=P.y/TL-CY;let r=Math.abs(dx)>Math.abs(dy)?(dx>0?'Đông · Rừng Trúc':'Tây · Thâm Lâm Cổ Thụ'):(dy>0?'Nam · Sông Suối':'Bắc · Sơn Cốc');if(Math.hypot(dx,dy)<6)r='Ngã Tư Hoang Dã';if(r!==curR){curR=r;banner.s=r;banner.t=3}}
- updateAtk(dt);updateRitual(dt);
+ updateAtk(dt);updateRitual(dt);updateStats(dt);
  if(P.aiming&&P.skill<=0){P.aiming=0;SKA.m=0;skPadHide()}   // bị đánh trúng / gục khi đang ngắm thì huỷ
  if(P.skill>0){if(P.aiming){updateAim();P.spd=.8}else{if(SKT-P.skill<SK_REL)trackTgt(0);else if(!P.sf){P.sf=1;fireSwords()}P.skill=Math.max(0,P.skill-dt)}}
  if(skCd>0)skCd=Math.max(0,skCd-dt);skillBtn.style.setProperty('--cd',skCd/SK_CD);skillBtn.classList.toggle('dis',P.sp<SK_COST&&skCd<=0);
  updateSwords(dt);
- if(P.ko>0){P.ko-=dt;if(P.ko<=0){P.hp=100;floats.push({x:P.x,y:P.y-150,t:1.2,s:"Hồi phục",c:"#9ff0d8"})}}
+ if(P.ko>0){P.ko-=dt;if(P.ko<=0){P.hp=ST.hp;floats.push({x:P.x,y:P.y-150,t:1.2,s:"Hồi phục",c:"#9ff0d8"})}}
  if(P.med){
-  P.hp=Math.min(100,P.hp+5*dt);addExp(12*dt);   // tốc độ nhân theo linh căn; chưa có linh căn thì chỉ điều tức hồi khí huyết
+  P.hp=Math.min(ST.hp,P.hp+ST.hp*.05*dt);addExp(12*dt);   // tốc độ nhân theo linh căn; chưa có linh căn thì chỉ điều tức hồi khí huyết
   if(Math.random()<dt*16)Q.push({x:P.x+(Math.random()-.5)*64,y:P.y-4,vy:-28-Math.random()*30,t:1.3});
  }
  for(const q of Q){q.t-=dt;q.y+=q.vy*dt}
@@ -65,18 +65,15 @@ function loop(now){
  (scene==='home'?[{y:P.y,f:drawP},{y:GATE_Y,f:drawGate}]:[{y:P.y,f:drawP}].concat(BOARS.filter(b=>b.x>VIEW.x0-150&&b.x<VIEW.x1+150&&b.y>VIEW.y0&&b.y<VIEW.y1+200).map(b=>({y:b.st==='dead'?-1:b.y,f:()=>{B=b;drawBoar()}})),visObjs())).sort((a,b)=>a.y-b.y).forEach(i=>i.f());
  drawSwords();drawFxTop();
  ctx.fillStyle='#16282b';ctx.fillRect(P.x-22,P.y-SH-10,44,6);
- ctx.fillStyle='#7fc8b4';ctx.fillRect(P.x-21,P.y-SH-9,42*P.hp/100,4);
+ ctx.fillStyle='#7fc8b4';ctx.fillRect(P.x-21,P.y-SH-9,42*P.hp/ST.hp,4);
+ drawStaminaFeet();
  for(const q of Q){ctx.fillStyle='rgba(180,255,235,'+Math.max(0,Math.min(1,q.t))*.85+')';ctx.fillRect(Math.round(q.x),Math.round(q.y),3,3)}
- ctx.font='bold 18px system-ui';ctx.textAlign='center';
- floats.forEach(f=>{ctx.fillStyle=f.c||'#ffd27a';ctx.fillText(f.s,f.x,f.y)});
+ ctx.textAlign='center';
+ floats.forEach(f=>{ctx.font=f.big?'900 25px system-ui':'bold 18px system-ui';ctx.fillStyle=f.c||'#ffd27a';ctx.fillText(f.s,f.x,f.y)});
  ctx.setTransform(DPR,0,0,DPR,0,0);t0+=dt;
  if(started){const L=Math.max(16,VW>VH?48:16),T=26;
  ctx.textAlign='left';ctx.font='bold 13px system-ui';ctx.fillStyle='#e6f2ef';ctx.fillText(realmName(),L,T);
- ctx.fillStyle='rgba(22,40,43,.8)';ctx.fillRect(L,T+6,130,7);ctx.fillRect(L,T+18,130,7);ctx.fillRect(L,T+30,130,7);
- ctx.fillStyle='#7fc8b4';ctx.fillRect(L+1,T+7,128*Math.min(1,P.exp/expNeed()),5);
- ctx.fillStyle='#e0645a';ctx.fillRect(L+1,T+19,128*P.hp/100,5);
- ctx.fillStyle=P.tired?'#8a7a45':'#e6c95a';ctx.fillRect(L+1,T+31,128*P.sp/100,5);
- ctx.font='11px system-ui';ctx.fillStyle='rgba(230,242,239,.8)';ctx.fillText(P.root?'Tu vi':'Chưa có linh căn',L+136,T+13);ctx.fillText('Khí huyết',L+136,T+25);ctx.fillText(P.tired?'Thể lực (mệt)':'Thể lực',L+136,T+37);
+ drawStatusHUD(L,T);   // HP, Mana (từ Luyện Khí), Thể lực 4 đoạn
  if(t0<8&&!P.lock){ctx.globalAlpha=Math.min(1,(8-t0));ctx.textAlign='center';ctx.font='12px system-ui';ctx.fillStyle='#e6f2ef';ctx.fillText('Cần kéo để đi · Giữ Đánh để ra chuỗi đòn · Phóng xuyên qua đòn húc để né · Ngự kiếm: giữ để ngắm, thả để phóng · chụm hai ngón để thu phóng',VW/2,VH-14);ctx.globalAlpha=1}}
  drawRootScreen();drawHUD2();requestAnimationFrame(loop);
 }
