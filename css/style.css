@@ -213,3 +213,9 @@ body.rootlock #joy,body.rootlock .acts,body.rootlock #charBtn{display:none}
 #shop .shtot{margin-left:auto;color:#bff5ec;font-weight:800;font-size:13px}
 #shop .shbuy{height:38px;border:1px solid #e0a050;background:rgba(150,95,30,.45);color:#ffd08a;font-size:14px;font-weight:800}
 #shop .shbuy.dis{opacity:.45}
+#shop .sht{flex:0 1 auto}
+#shop .shtab{height:28px;padding:0 10px;border:1px solid rgba(217,180,90,.45);background:rgba(11,20,22,.7);color:var(--dim);font-size:12px;white-space:nowrap}
+#shop .shtab.on{color:var(--gold);border-color:var(--gold);background:rgba(217,180,90,.14)}
+#shop .shbar .stn{margin-left:auto}
+#shop .shbuy.sell{border-color:#5fd08a;background:rgba(40,110,70,.4);color:#8ff0b0}
+#shop .shempty{grid-column:1/-1;padding:30px 10px;text-align:center;color:var(--dim);font-size:12px;line-height:1.6}

@@ -69,7 +69,7 @@ function syncWeapon(){P.weapon=null;for(const id of EQUIP){const it=id&&ITEMS[id
   $('iDesc').textContent=it.desc;
   // nút luôn nằm cột bên phải: Trang Bị (ô trống), Thay Thế (ô đã có vũ khí), Tháo Xuống (đang mặc)
   const act=$('iAct'),k=it.use?'use':s.from==='equip'?'un':EQUIP[it.slot]?'sw':'eq';act.hidden=it.slot==null&&!it.use;
-  act.className='ib '+k;act.innerHTML={eq:'🛡️ Trang Bị',sw:'🔄 Thay Thế',un:'⬇️ Tháo Xuống',use:'💊 Sử Dụng'}[k];
+  act.className='ib '+k;act.innerHTML={eq:'🛡️ Trang Bị',sw:'🔄 Thay Thế',un:'⬇️ Tháo Xuống',use:it.useTxt||'💊 Sử Dụng'}[k];
   info.hidden=false;
  }
  const closeInfo=()=>{info.hidden=true;sel=null};

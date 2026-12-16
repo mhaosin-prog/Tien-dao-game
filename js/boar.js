@@ -13,7 +13,7 @@ function hitBoar(dmg,o={}){
  floats.push({x:B.x,y:B.y-BSH-12,t:o.crit?1:.8,s:'-'+dmg,c:o.crit?'#ff9a3c':undefined,big:o.crit?1:0});   // chí mạng: số to, màu cam
  dust(B.x,B.y-2,heavy?5:3,B.kx*60,0,50);grass(B.x,B.y,heavy?5:3,B.kx*80);
  if(B.hp<=0){
-  B.st='dead';B.ft=0;B.fallen=0;B.stun=0;B.kb=B.kb0=.32;B.kbv=2*kb*1.6/B.kb0;
+  spawnDrops(B.x,B.y);B.st='dead';B.ft=0;B.fallen=0;B.stun=0;B.kb=B.kb0=.32;B.kbv=2*kb*1.6/B.kb0;
   hitStop(.12);shake(4,.22);SFX.play('kill');return}
  hitStop((o.stop||.045)+(o.crit?.03:0));if(heavy)shake(3,.15);SFX.play(heavy?'hitH':'hit');
  if(heavy&&busy){B.st='chase';B.cd=.9}            // đòn nặng cắt ngang đòn húc

@@ -52,6 +52,7 @@ function usePill(id){
  const hpFull=P.hp>=ST.hp-.5,mpFull=ST.mp<=0||P.mp>=ST.mp-.5;
  switch(k){
   case 'tu-khi':case 'linh-tuyen':addBuff(k,it.dur);break;
+  case 'yeu-dan':if(P.peak)return no('Tu vi đã viên mãn');gainExp(100);floats.push({x:P.x,y:P.y-150,t:1.2,s:'+100 tu vi',c:'#ff9a7a'});break;
   case 'ngung-khi':if(P.peak)return no('Tu vi đã viên mãn');gainExp(200);floats.push({x:P.x,y:P.y-150,t:1.2,s:'+200 tu vi',c:'#bfeee0'});break;
   case 'tay-tuy':if(P.tayTuy>=3)return no('Đã hấp thu đủ 3 viên Tẩy Tủy Đan');P.tayTuy++;toast('Tốc độ tu luyện vĩnh viễn +10% ('+P.tayTuy+'/3)');break;
   case 'tay-linh':{
@@ -69,7 +70,7 @@ function usePill(id){
  }
  if(it.cd)PCD[k]=it.cd;
  SFX.play('absorb');spark(P.x,P.y-60,'#bfeee0',10,70,.8,30);
- if(!['ngung-khi','tay-tuy','tay-linh'].includes(k))floats.push({x:P.x,y:P.y-150,t:1.1,s:it.name,c:'#ffe08a'});
+ if(!['ngung-khi','tay-tuy','tay-linh','yeu-dan'].includes(k))floats.push({x:P.x,y:P.y-150,t:1.1,s:it.name,c:'#ffe08a'});
  return true;
 }
 function updatePills(dt){
@@ -93,30 +94,39 @@ function invTake(id,n){const k=INV.findIndex(i=>i.id===id);if(k<0||INV[k].n<n)re
 const invN=id=>{const e=INV.find(i=>i.id===id);return e?e.n:0};
 // ===== cửa hàng Thương Nhân =====
 (function(){
- const sh=$('shop'),grid=$('shGrid'),btn=$('shopBtn');let sel=PILLS[0],q=1;
+ const sh=$('shop'),grid=$('shGrid'),btn=$('shopBtn');let mode='buy',sel=PILLS[0],q=1;
  const icon=it=>'<img class="it" src="'+withVer(it.icon)+'" alt="'+it.name+'" draggable="false">';
+ const sellList=()=>INV.filter(i=>ITEMS[i.id].sell).map(i=>ITEMS[i.id]);
  function render(){
   setTxt($('shStone'),'💎 '+stoneN());
-  grid.innerHTML='';
-  for(const it of PILLS){const d=document.createElement('div');d.className='slot full'+(it===sel?' on':'');
-   d.innerHTML=icon(it)+'<b>💎'+it.price+'</b>';d.onclick=()=>{sel=it;q=1;render()};grid.appendChild(d)}
+  document.querySelectorAll('#shop .shtab').forEach(b=>b.classList.toggle('on',b.dataset.m===mode));
+  const list=mode==='buy'?PILLS:sellList();
+  if(!list.includes(sel))sel=list[0]||null;
+  grid.innerHTML=list.length?'':'<div class="shempty">Chưa có yêu liệu để bán.<br>Giết yêu thú ở Hoang Dã để nhặt yêu liệu.</div>';
+  for(const it of list){const d=document.createElement('div');d.className='slot full'+(it===sel?' on':'');
+   d.innerHTML=icon(it)+'<b>'+(mode==='buy'?'💎'+it.price:'×'+invN(it.id))+'</b>';d.onclick=()=>{sel=it;q=1;render()};grid.appendChild(d)}
   detail();
  }
  function detail(){
-  const it=sel,max=Math.max(1,Math.min(99,Math.floor(stoneN()/it.price)));q=Math.max(1,Math.min(q,max));
-  $('shIcon').innerHTML=icon(it);$('shName').textContent=it.name;$('shGrade').textContent=it.grade+' · '+it.grp;
+  const det=document.querySelector('#shop .shdet');det.style.visibility=sel?'':'hidden';if(!sel)return;
+  const it=sel,buy=mode==='buy',max=buy?Math.max(1,Math.min(99,Math.floor(stoneN()/it.price))):Math.max(1,invN(it.id));q=Math.max(1,Math.min(q,max));
+  $('shIcon').innerHTML=icon(it);$('shName').textContent=it.name;$('shGrade').textContent=it.grade+' · '+(it.grp||it.type);
   $('shMain').innerHTML='<span>'+it.main[0]+'</span><b>'+it.main[1]+'</b>';
-  $('shDesc').textContent=it.desc;$('shHave').textContent='Đang có: '+invN(it.id);
-  $('shQ').textContent=q;$('shTot').textContent='💎 '+it.price*q;
-  const ok=stoneN()>=it.price*q;$('shBuy').classList.toggle('dis',!ok);
+  $('shDesc').textContent=it.desc;$('shHave').textContent='Đang có: '+invN(it.id)+(buy?'':' · giá bán 💎 '+it.sell+'/cái');
+  $('shQ').textContent=q;$('shTot').textContent=(buy?'💎 ':'+💎 ')+(buy?it.price:it.sell)*q;
+  const b=$('shBuy');b.textContent=buy?'Mua':'Bán';b.classList.toggle('sell',!buy);b.classList.toggle('dis',buy&&stoneN()<it.price*q);
  }
  function buy(){
-  const it=sel,cost=it.price*q;
+  const it=sel;if(!it)return;
+  if(mode==='sell'){if(!invTake(it.id,q))return;invAdd(STONE_ID,it.sell*q);SFX.play('absorb');
+   toast('Đã bán '+q+' '+it.name+' (+'+it.sell*q+' Linh Thạch)');q=1;render();charPanel.refresh();return}
+  const cost=it.price*q;
   if(stoneN()<cost){toast('Không đủ Linh Thạch');return}
   if(!INV.find(i=>i.id===it.id)&&INV.length>=INV_CAP){toast('Nhẫn trữ vật đã đầy');return}
   invTake(STONE_ID,cost);invAdd(it.id,q);SFX.play('absorb');
   toast('Đã mua '+q+' '+it.name+' (−'+cost+' Linh Thạch)');q=1;render();charPanel.refresh();
  }
+ document.querySelectorAll('#shop .shtab').forEach(b=>b.addEventListener('click',()=>{if(mode===b.dataset.m)return;mode=b.dataset.m;sel=null;q=1;render()}));
  const open=()=>{if(!started)return;sh.hidden=false;render()},close=()=>{sh.hidden=true};
  btn.addEventListener('click',open);$('shX').addEventListener('click',close);
  sh.addEventListener('pointerdown',e=>{if(e.target===sh)close()});
