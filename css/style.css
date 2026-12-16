@@ -292,3 +292,20 @@ body:not(.playing) #admBtn{display:none}
 #adm .admel.on{border-color:var(--c);color:#fff;box-shadow:inset 0 0 8px var(--c)}
 #adm .admel.on img{filter:none}
 #adm .admtier{flex:1.4;display:flex;align-items:center;font-size:12px;font-weight:700}
+/* tab Công Pháp */
+#cp .cpt{font-size:13px}
+#cpCong .cgwrap{flex:1;min-height:0;display:flex;gap:14px}
+#cpCong .cgleft{flex:none;width:128px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border-right:1px solid rgba(217,180,90,.2);padding-right:12px}
+#cpCong .cgright{flex:1;min-width:0;display:flex;flex-direction:column;min-height:0}
+#cpCong .cgt{color:var(--gold);font-weight:800;font-size:13px;margin-bottom:6px}
+#cpCong .cgt small{color:var(--dim);font-weight:600;font-size:11px;margin-left:6px}
+#cpCong .cgnote{font-size:10.5px;color:var(--dim)}
+#cpCong .cgbig{width:112px;height:112px;background:url(../assets/ui/big-plus.webp) center/contain no-repeat;cursor:pointer}
+#cpCong .cgbig.lock{background-image:url(../assets/ui/big-lock.webp)}
+#cpCong .cggrid{flex:1;min-height:0;overflow-y:auto;touch-action:pan-y;display:grid;grid-template-columns:repeat(auto-fill,minmax(68px,1fr));gap:8px;align-content:start;padding:2px 4px 6px 2px}
+#cpCong .cgslot{aspect-ratio:1;background:url(../assets/ui/slot-empty.webp) center/contain no-repeat;cursor:pointer}
+#cpCong .cgslot.lock{background-image:url(../assets/ui/slot-lock.webp)}
+#cpCong .cgslot.plus{background-image:url(../assets/ui/slot-plus.webp)}
+#cpCong .shake{animation:cgsh .35s}
+@keyframes cgsh{0%,100%{transform:translateX(0)}20%{transform:translateX(-4px) rotate(-2deg)}40%{transform:translateX(4px) rotate(2deg)}60%{transform:translateX(-3px)}80%{transform:translateX(2px)}}
+#cp,#shop,#fm{z-index:35}

@@ -90,7 +90,7 @@ function syncWeapon(){P.weapon=null;for(const id of EQUIP){const it=id&&ITEMS[id
  function addItem(id,at){const e=INV.find(i=>i.id===id);if(e)e.n++;else if(at!=null&&at<=INV.length)INV.splice(at,0,{id,n:1});else INV.push({id,n:1})}
  function show(t){tab=t;closeInfo();
   document.querySelectorAll('#cp .cpt').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));
-  $('cpChar').hidden=t!=='char';$('cpBag').hidden=t!=='bag';
+  $('cpChar').hidden=t!=='char';$('cpBag').hidden=t!=='bag';$('cpCong').hidden=t!=='cong';if(t==='cong')renderCong();
   if(t==='bag'){renderBag();grid.scrollTop=0}else{renderEquip();renderHead();renderStats()}
  }
  function open(){
@@ -126,3 +126,15 @@ function syncWeapon(){P.weapon=null;for(const id of EQUIP){const it=id&&ITEMS[id
  addEventListener('keydown',e=>{if((e.key==='c'||e.key==='C')&&!e.repeat){cp.hidden?open():close()}else if(e.key==='Escape'){if(!info.hidden)closeInfo();else close()}});
  window.charPanel={open,close,refresh:()=>{if(!cp.hidden){tab==='bag'?renderBag():renderEquip()}}};
 })();
+
+// ===== tab Công Pháp: 1 ô Tâm Pháp + 30 ô Công Pháp (hiện tất cả đang khoá, sẽ mở dần theo cảnh giới / công pháp học được) =====
+const CONG_N=30,CONG={tam:null,slots:Array(CONG_N).fill(null),open:0};   // open: số ô đã mở khoá
+function renderCong(){
+ const g=document.getElementById('cgGrid');
+ if(!g.children.length)for(let i=0;i<CONG_N;i++){const d=document.createElement('div');d.className='cgslot';d.dataset.i=i;
+  d.addEventListener('click',()=>{if(i>=CONG.open){d.classList.remove('shake');void d.offsetWidth;d.classList.add('shake');toast('Ô công pháp thứ '+(i+1)+' chưa mở khoá');SFX.play('step')}});g.appendChild(d)}
+ for(const d of g.children){const i=+d.dataset.i;d.classList.toggle('lock',i>=CONG.open);d.classList.toggle('plus',i<CONG.open&&!CONG.slots[i])}
+ const t=document.getElementById('cgTam');t.className='cgbig '+(CONG.tam?'':'lock');
+ t.onclick=()=>{t.classList.remove('shake');void t.offsetWidth;t.classList.add('shake');toast('Ô Tâm Pháp chưa mở khoá');SFX.play('step')};
+ document.getElementById('cgCount').textContent=CONG.slots.filter(Boolean).length+'/'+CONG_N;
+}
