@@ -146,7 +146,7 @@ function elemItems(){   // tường đất được sắp xếp theo chiều sâ
   b=row===0?.71:.6,a=w.st==='break'?Math.max(0,1-w.t/.7):w.st==='up'&&THO_T-w.t<1.5?(Math.floor(w.t*6)%2?.55:1):1;
   fxDraw('tho',row,f,w.x,w.y-s*(b-.5),s,a,false,w.side?.6:1)}}];
 }
-// ===== thanh thuộc tính (cạnh nút Nhân vật) =====
+// ===== thanh thuộc tính (giữa đáy màn hình, giữa cần di chuyển và cụm nút) =====
 const elBar=document.createElement('div');elBar.id='elBar';document.body.appendChild(elBar);
 let elSig='';
 function syncElBar(){
@@ -154,7 +154,7 @@ function syncElBar(){
  if(sig!==elSig){elSig=sig;elBar.innerHTML='';
   for(const k of own){const b=document.createElement('button');b.className='elb';b.dataset.k=k;b.style.setProperty('--c',ELI[k].c);
    b.innerHTML='<img src="'+withVer('assets/elements/'+k+'.png')+'" alt="'+ELI[k].n+'" draggable="false"><i></i>';
-   b.addEventListener('click',e=>{e.stopPropagation();elToggle(k)});elBar.appendChild(b)}}
+   b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();elToggle(k);b.classList.add('tap');setTimeout(()=>b.classList.remove('tap'),120)});   /* nhận ngay khi chạm, kể cả lúc tay kia đang giữ cần di chuyển */elBar.appendChild(b)}}
  setHid(elBar,!started||P.lock||!own.length);
  for(const b of elBar.children){const k=b.dataset.k;setCls(b,'on',!!EL[k]||(k==='tho'&&!!ES.wall));
   if(k==='tho')setVar(b,'--cd',(Math.max(0,ES.thoCd)/THO_CD).toFixed(3));setCls(b,'dis',ST.mp<=0)}

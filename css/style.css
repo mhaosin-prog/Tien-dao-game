@@ -220,12 +220,14 @@ body.rootlock #joy,body.rootlock .acts,body.rootlock #charBtn{display:none}
 #shop .shbuy.sell{border-color:#5fd08a;background:rgba(40,110,70,.4);color:#8ff0b0}
 #shop .shempty{grid-column:1/-1;padding:30px 10px;text-align:center;color:var(--dim);font-size:12px;line-height:1.6}
 #cp .sv em.dp{color:#9fd8d0;font-style:normal;font-size:10px}
-/* thanh thuộc tính linh căn, cạnh nút Nhân vật */
-#elBar{position:fixed;left:calc(48px + 62px + env(safe-area-inset-left,0px));top:calc(89px + env(safe-area-inset-top,0px));display:flex;gap:6px;z-index:6}
+/* thanh thuộc tính linh căn: giữa đáy màn hình */
+#elBar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));display:flex;gap:8px;z-index:6;touch-action:none;padding:5px 8px;border-radius:26px;background:rgba(11,20,22,.35)}
 body:not(.playing) #elBar,body.rootlock #elBar{display:none}
-#elBar .elb{position:relative;width:40px;height:40px;padding:0;border-radius:50%;border:1.5px solid rgba(230,242,239,.35);background:rgba(11,20,22,.72);display:flex;align-items:center;justify-content:center;overflow:hidden;cursor:pointer}
+#elBar .elb{position:relative;width:44px;height:44px;touch-action:none;-webkit-tap-highlight-color:transparent;transition:transform .08s;padding:0;border-radius:50%;border:1.5px solid rgba(230,242,239,.35);background:rgba(11,20,22,.72);display:flex;align-items:center;justify-content:center;overflow:hidden;cursor:pointer}
 #elBar .elb img{width:28px;height:28px;object-fit:contain;filter:grayscale(.55) brightness(.8);pointer-events:none;position:relative;z-index:1}
 #elBar .elb.on{border-color:var(--c);box-shadow:0 0 10px var(--c),inset 0 0 8px var(--c)}
 #elBar .elb.on img{filter:none}
 #elBar .elb i{position:absolute;inset:0;background:conic-gradient(rgba(0,0,0,.65) calc(var(--cd,0)*360deg),transparent 0);pointer-events:none;z-index:2}
 #elBar .elb.dis{opacity:.4}
+#elBar .elb.tap{transform:scale(.88)}
+#elBar[hidden]{display:none}
