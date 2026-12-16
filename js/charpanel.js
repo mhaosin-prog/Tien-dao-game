@@ -68,13 +68,14 @@ function syncWeapon(){P.weapon=null;for(const id of EQUIP){const it=id&&ITEMS[id
   $('iSub').innerHTML=it.sub.map(([k,v])=>'<div><span>'+k+'</span><b>'+v+'</b></div>').join('');
   $('iDesc').textContent=it.desc;
   // nút luôn nằm cột bên phải: Trang Bị (ô trống), Thay Thế (ô đã có vũ khí), Tháo Xuống (đang mặc)
-  const act=$('iAct'),k=s.from==='equip'?'un':EQUIP[it.slot]?'sw':'eq';act.hidden=it.slot==null;
-  act.className='ib '+k;act.innerHTML={eq:'🛡️ Trang Bị',sw:'🔄 Thay Thế',un:'⬇️ Tháo Xuống'}[k];
+  const act=$('iAct'),k=it.use?'use':s.from==='equip'?'un':EQUIP[it.slot]?'sw':'eq';act.hidden=it.slot==null&&!it.use;
+  act.className='ib '+k;act.innerHTML={eq:'🛡️ Trang Bị',sw:'🔄 Thay Thế',un:'⬇️ Tháo Xuống',use:'💊 Sử Dụng'}[k];
   info.hidden=false;
  }
  const closeInfo=()=>{info.hidden=true;sel=null};
  function doAct(){
   if(!sel)return;const it=ITEMS[sel.id];
+  if(it.use){if(usePill(sel.id)){invTake(sel.id,1);closeInfo();renderBag()}return}
   if(sel.from==='bag'){
    const k=INV.findIndex(i=>i.id===sel.id);if(k<0)return;
    if(--INV[k].n<=0)INV.splice(k,1);

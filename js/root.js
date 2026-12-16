@@ -26,7 +26,7 @@ const rootMult=()=>P.root?5/P.root.el.length:0;   // linh căn càng ít thuộc
 const fmtN=v=>String(Math.round(v*100)/100).replace('.',',');
 const cultRate=()=>zoneQi()*rootMult();   // tu vi mỗi giây khi ngồi thiền
 function addExp(n){   // n = linh khí hấp thu; trả về tu vi thật sự nhận (đã nhân hệ số linh căn)
- if(!P.root)return 0;return gainExp(n*rootMult());
+ if(!P.root)return 0;return gainExp(n*rootMult()*cultMul());
 }
 function gainExp(g){   // cộng thẳng tu vi (linh thạch), tự đột phá khi đầy
  if(!P.root)return 0;P.exp+=g;

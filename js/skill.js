@@ -25,8 +25,8 @@ function trackTgt(pick){
 // bấm giữ: vào thế ngắm (trừ thể lực); thả ra: phóng kiếm
 function skill(){
  if(!started||paused||P.lock||P.atk>0||P.rec>0||P.hurt>0||P.ko>0||P.dash>0||P.skill>0||FD.to||skCd>0)return false;
- if(P.sp<SK_COST){floats.push({x:P.x,y:P.y-150,t:.8,s:'Hết thể lực',c:'#ffd27a'});return false}
- setMed(0);P.sp-=SK_COST;P.spd=.8;P.skill=SKT;P.sf=0;P.hit=0;P.aiming=1;
+ if(P.sp<skCost()){floats.push({x:P.x,y:P.y-150,t:.8,s:'Hết thể lực',c:'#ffd27a'});return false}
+ setMed(0);P.sp-=skCost();P.spd=.8;P.skill=SKT;P.sf=0;P.hit=0;P.aiming=1;
  P.manual=0;P.tgt=null;P.aim=DIRANG[P.dir];updateAim();
  floats.push({x:P.x,y:P.y-150,t:1,s:P.tgt?'Ghim mục tiêu!':'Ngự Kiếm Quyết!',c:'#9ff0d8'});
  return true;
@@ -35,7 +35,7 @@ function skillRelease(){
  if(!P.aiming)return;
  P.aiming=0;SKA.m=0;
  if(P.skill<=0)return;
- P.skill=SKT-.6;skCd=SK_CD;   // nhảy sang động tác vung kiếm, phóng sau .2 giây
+ P.skill=SKT-.6;skCd=SK_CD*(BUFF['thong-mach']?.7:1);   // nhảy sang động tác vung kiếm, phóng sau .2 giây
 }
 function fireSwords(){
  const a=P.aim,c=Math.cos(a),sn=Math.sin(a),px=-sn,py=c;

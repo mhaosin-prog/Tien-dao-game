@@ -9,6 +9,7 @@ const HIT_PER=10,HURT_PER=5,RUN_PER=8;        // 1 mốc = 10 đòn đánh trún
 const TR_NAME={atk:'Tấn Công',def:'Phòng Thủ',spd:'Tốc Độ'};
 const MP_IDLE=.6,MP_MED=3;                    // Linh Khí hồi mỗi giây × hệ số linh căn (ngồi thiền hồi gấp 5)
 P.tr={atk:Array(13).fill(0),def:Array(13).fill(0),spd:Array(13).fill(0)};P.trc={hit:0,hurt:0,run:0};
+const BUFF={};   // đan dược đang có hiệu lực: id -> giây còn lại (pill.js)
 const sumA=a=>a.reduce((s,v)=>s+v,0);
 function calcStats(){
  const L=Math.max(0,P.lv),W=P.weapon,k=SER[L];
@@ -16,7 +17,7 @@ function calcStats(){
   :{hp:100,mp:0,def:0,atk:8,cr:5,cd:150};   // Phàm Nhân
  s.tAtk=sumA(P.tr.atk);s.tDef=sumA(P.tr.def);s.tSpd=sumA(P.tr.spd);
  s.atk+=s.tAtk;s.def+=s.tDef;s.spd=100+s.tSpd;
- s.watk=W?W.atk:0;s.wcr=W?(W.cr||0):0;s.atkT=s.atk+s.watk;s.crT=s.cr+s.wcr;return s;
+ s.watk=W?W.atk:0;s.wcr=W?(W.cr||0):0;s.atkT=s.atk+s.watk;s.crT=s.cr+s.wcr;if(typeof buffMod==='function')buffMod(s);return s;
 }
 let ST=calcStats();
 function refreshStats(){ST=calcStats();P.hp=Math.min(P.hp,ST.hp);P.mp=Math.min(P.mp||0,ST.mp)}
@@ -29,17 +30,17 @@ function trainGain(k){
  floats.push({x:P.x,y:P.y-150,t:.9,s:'+'+u+' '+TR_NAME[k],c:'#9fe8a0'});
  if(b[L]>=cap)toast(TR_NAME[k]+' đã đạt trần luyện Tầng '+L+'. Đột phá để luyện tiếp.');
 }
-function trainHit(){if(P.lv>=1&&++P.trc.hit>=HIT_PER){P.trc.hit=0;trainGain('atk')}}
-function trainHurt(){if(P.lv>=1&&++P.trc.hurt>=HURT_PER){P.trc.hurt=0;trainGain('def')}}
+function trainHit(){if(P.lv>=1&&(P.trc.hit+=trMul())>=HIT_PER){P.trc.hit=0;trainGain('atk')}}
+function trainHurt(){if(P.lv>=1&&(P.trc.hurt+=trMul())>=HURT_PER){P.trc.hurt=0;trainGain('def')}}
 // sát thương một đòn = Tấn Công × hệ số đòn; có thể chí mạng (× Sát Thương CM)
 function rollDmg(mul,noWeapon){
  let d=(noWeapon?ST.atk:ST.atkT)*mul;const crit=Math.random()*100<ST.crT;if(crit)d*=ST.cd/100;
  return{d:Math.max(1,Math.round(d)),crit};
 }
-const takeDmg=d=>Math.max(1,Math.round(d*100/(100+ST.def)));   // phòng thủ giảm sát thương nhận vào
+const takeDmg=d=>Math.max(1,Math.round(d*100/(100+ST.def)*(BUFF['kim-cang']?.4:1)));   // phòng thủ giảm sát thương nhận vào
 function updateStats(dt){
  if(ST.mp>0)P.mp=Math.min(ST.mp,(P.mp||0)+mpRate()*dt);
- if(P.moving&&P.run&&P.lv>=1){P.trc.run+=dt;if(P.trc.run>=RUN_PER){P.trc.run-=RUN_PER;trainGain('spd')}}else P.trc.run=0;   // phải chạy liên tục mới luyện Tốc Độ
+ if(P.moving&&P.run&&P.lv>=1){P.trc.run+=dt*trMul();if(P.trc.run>=RUN_PER){P.trc.run-=RUN_PER;trainGain('spd')}}else P.trc.run=0;   // phải chạy liên tục mới luyện Tốc Độ
  // thanh thể lực dưới chân: hiện khi đang tiêu hao hoặc đang hồi, ẩn khoảng 1 giây sau khi đầy
  if(P.sp<99.5||P.spd>0)P.spH=1;else if(P.spH>0)P.spH-=dt;
  const want=P.spH>0&&!P.lock?1:0;P.spA+=(want-P.spA)*Math.min(1,dt*(want?10:5));

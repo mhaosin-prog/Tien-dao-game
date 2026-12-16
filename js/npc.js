@@ -4,7 +4,7 @@ const NPC_SHEET={merchant:237,danlao:234,smith:262,vill1:197,vill2:208,vill3:238
 const NPC_IMG={};for(const k in NPC_SHEET)NPC_IMG[k]=loadImg('sprites/npc-'+k+'.webp');
 // toạ độ theo ảnh map (nhân TSC ra thế giới)
 const NPCS=[
- {k:'merchant',n:'Thương Nhân',x:1088,y:1122,dir:'down',fps:1.1,say:'Công pháp thượng thừa, khách quan xem thử?'},
+ {k:'merchant',n:'Thương Nhân',x:1088,y:1122,dir:'down',fps:1.1,say:'Đan dược nhất phẩm đủ cả, khách quan xem thử?'},
  {k:'danlao',n:'Đan Lão',x:1950,y:772,dir:'down',fps:1,say:'Đan đạo cần hữu duyên, cũng cần linh thạch.'},
  {k:'smith',n:'Thợ Rèn',x:372,y:1016,dir:'right',fps:1.4,say:'Muốn rèn binh khí? Mang khoáng thạch tới đây.'},
  {k:'vill1',walk:1},{k:'vill2',walk:1},{k:'vill3',walk:1},

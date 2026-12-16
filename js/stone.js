@@ -5,7 +5,7 @@ const SA={on:0,t:0};   // đang hấp thụ, thời gian đã hấp thụ viên 
 const stoneBtn=document.getElementById('stone');
 const stoneN=()=>{const e=INV.find(i=>i.id===STONE_ID);return e?e.n:0};
 function takeStone(){const k=INV.findIndex(i=>i.id===STONE_ID);if(k<0)return false;if(--INV[k].n<=0)INV.splice(k,1);charPanel.refresh();return true}
-const stoneT=()=>STONE_T[P.root.tier];
+const stoneT=()=>STONE_T[P.root.tier]*(BUFF['linh-tuyen']?.5:1);
 function setStone(on){
  if(on===!!SA.on)return;
  if(on){
@@ -22,7 +22,7 @@ function updateStone(dt){
  if(!SA.on)return;
  if(!P.med){setStone(false);return}
  const T=stoneT();
- gainExp(STONE_EXP/T*dt);if(ST.mp>0)P.mp=Math.min(ST.mp,P.mp+STONE_MP/T*dt);   // hấp thụ đều trong suốt thời gian một viên
+ gainExp(STONE_EXP/T*dt*cultMul());if(ST.mp>0)P.mp=Math.min(ST.mp,P.mp+STONE_MP/T*dt);   // hấp thụ đều trong suốt thời gian một viên
  SA.t+=dt;setVar(stoneBtn,'--p',Math.min(1,SA.t/T).toFixed(3));
  if(Math.random()<dt*30){const [x,y]=DANT(),a=Math.random()*6.28,r=40+Math.random()*30;   // linh khí từ viên đá tụ vào đan điền
   PFX2.push({k:0,x:x+Math.cos(a)*r,y:y+8+Math.sin(a)*r*.5,vx:-Math.cos(a)*r*1.6,vy:-Math.sin(a)*r*.8,t:0,life:.55,r:1.6+Math.random()*1.6,c:'140,240,235'})}

@@ -64,7 +64,7 @@ function updateBoar(dt){
   }
   if(B.hp>=B.max*.6){B.st='idle';B.tm=1}
   return}
- const aggro=P.ko<=0&&d<150;
+ const aggro=P.ko<=0&&d<150&&!BUFF['an-tuc'];   // Ẩn Tức Đan: không chủ động lao vào
  if(B.st==='idle'){B.tm-=dt;if(aggro){B.st='chase';B.dir=boarDir(dx,dy);floats.push({x:B.x,y:B.y-BSH-12,t:.7,s:'!',c:'#ff6a6a'})}
   else if(B.tm<=0){B.st='move';B.tm=1.2+Math.random()*1.2;const a=Math.random()*6.28;B.wx=Math.cos(a);B.wy=Math.sin(a);B.dir=boarDir(B.wx,B.wy)}}
  else if(B.st==='move'){B.tm-=dt;mv(B.wx,B.wy,38);

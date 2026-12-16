@@ -179,3 +179,37 @@ body.rootlock #joy,body.rootlock .acts,body.rootlock #charBtn{display:none}
 #stone.on{background:rgba(30,90,88,.85);box-shadow:0 0 12px rgba(140,240,235,.6)}#stone.on i{display:block}
 #cp .ringt{display:flex;justify-content:space-between;align-items:center}
 #cp .ringt .stn{color:#a8f4ec;font-weight:800;font-size:13px}
+/* đan dược: nút dùng trong nhẫn, nút mua ở Thương Nhân, cửa hàng */
+#cpInfo .ib.use{background:rgba(40,100,110,.35);border-color:#7fe0d0;color:#bff5ec}
+#shopBtn{height:42px;padding:0 16px;border-radius:14px;border-color:var(--gold);color:#ffe2a0;background:rgba(60,40,12,.85)}
+#shopBtn b{font-size:13px}
+#shop{position:fixed;inset:0;z-index:28;display:flex;align-items:center;justify-content:center;background:rgba(5,10,11,.72);padding:max(6px,env(safe-area-inset-top)) max(6px,env(safe-area-inset-right)) 6px max(6px,env(safe-area-inset-left))}
+#shop button{border-radius:10px;cursor:pointer}
+#shop .shbox{width:min(600px,100%);height:min(330px,100%);display:flex;flex-direction:column;background:linear-gradient(#18150d,#0d0c08);border:2px solid var(--gold);border-radius:14px;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.6)}
+#shop .shbar{flex:none;display:flex;align-items:center;gap:10px;padding:5px 7px 5px 12px;border-bottom:1px solid rgba(217,180,90,.3)}
+#shop .sht{flex:1;color:var(--gold);font-weight:800;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#shop .stn{color:#bff5ec;font-weight:700;font-size:13px}
+#shop .ix{width:30px;height:28px;padding:0;border:1px solid rgba(217,180,90,.8);background:rgba(11,20,22,.6);color:var(--gold);font-size:14px}
+#shop .shbody{flex:1;min-height:0;display:flex;gap:10px;padding:8px 10px 10px}
+#shop .shgrid{flex:1;min-width:0;overflow-y:auto;touch-action:pan-y;display:grid;grid-template-columns:repeat(5,1fr);gap:6px;align-content:start}
+#shop .slot{aspect-ratio:1;border:1.5px solid rgba(217,180,90,.55);border-radius:10px;background:radial-gradient(circle,rgba(127,200,180,.16),rgba(11,20,22,.6) 70%);position:relative;display:flex;align-items:center;justify-content:center;cursor:pointer}
+#shop .slot.on{border-color:#ffe08a;box-shadow:0 0 0 2px rgba(255,224,138,.35) inset;background:rgba(217,180,90,.16)}
+#shop .slot .it{width:72%;height:72%;object-fit:contain;pointer-events:none;margin-bottom:8px}
+#shop .slot b{position:absolute;left:0;right:0;bottom:1px;text-align:center;font-size:10px;color:#ffe2a0}
+#shop .shdet{flex:none;width:230px;display:flex;flex-direction:column;gap:5px;min-height:0}
+#shop .ihead{display:flex;gap:10px;align-items:center}
+#shop .iicon{width:46px;height:46px;flex:none;border:1.5px solid rgba(217,180,90,.7);border-radius:10px;background:radial-gradient(circle,rgba(127,200,180,.25),rgba(11,20,22,.7) 70%);display:flex;align-items:center;justify-content:center}
+#shop .iicon .it{width:86%;height:86%;object-fit:contain}
+#shop .iname{color:#ffe08a;font-weight:800;font-size:15px;line-height:1.15}
+#shop .igrade{color:var(--jade);font-size:11px;margin-top:2px}
+#shop .imain{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:4px 8px;border:1px solid rgba(217,180,90,.6);border-radius:8px;background:rgba(217,180,90,.08);font-size:11.5px}
+#shop .imain b{color:#ffe08a;font-size:14px;white-space:nowrap}
+#shop .idesc{flex:1;min-height:0;overflow-y:auto;font-size:11px;line-height:1.4;color:rgba(230,242,239,.75)}
+#shop .shhave{font-size:11px;color:var(--jade)}
+#shop .shq{display:flex;align-items:center;gap:5px}
+#shop .shq button{width:32px;height:30px;padding:0;border:1px solid rgba(217,180,90,.6);background:rgba(11,20,22,.7);color:var(--ink);font-size:15px}
+#shop .shq #shPlus10{width:38px;font-size:12px}
+#shop .shq #shQ{min-width:24px;text-align:center;font-weight:800;color:#fff}
+#shop .shtot{margin-left:auto;color:#bff5ec;font-weight:800;font-size:13px}
+#shop .shbuy{height:38px;border:1px solid #e0a050;background:rgba(150,95,30,.45);color:#ffd08a;font-size:14px;font-weight:800}
+#shop .shbuy.dis{opacity:.45}

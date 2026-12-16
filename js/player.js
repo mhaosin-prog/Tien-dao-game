@@ -36,8 +36,8 @@ function atkFrame(){
 }
 function dash(){
  if(paused||P.lock||P.skill>0||P.atk>0||P.rec>0||P.hurt>0||P.ko>0||P.dash>0||FD.to)return;
- if(P.sp<DASH_COST){floats.push({x:P.x,y:P.y-150,t:.8,s:'Hết thể lực',c:'#ffd27a'});return}
- setMed(0);P.sp-=DASH_COST;P.spd=.8;P.dash=DASH_T;P.pdg=0;
+ if(P.sp<dashCost()){floats.push({x:P.x,y:P.y-150,t:.8,s:'Hết thể lực',c:'#ffd27a'});return}
+ setMed(0);P.sp-=dashCost();P.spd=.8;P.dash=DASH_T;P.pdg=0;
  const v=V[P.dir];dust(P.x,P.y-2,6,-v[0]*70,-v[1]*20,60);SFX.play('dash');
 }
 // Phóng có khoảnh khắc bất tử: từ 0,03 tới 0,36 giây đầu không bị trúng đòn
