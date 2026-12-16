@@ -252,3 +252,10 @@ body:not(.playing) #mm{display:none}
 #fm .fmr b{font-size:12px;color:#ffe2a0}#fm .fmr small{font-size:10.5px;color:rgba(230,242,239,.7)}
 #fm .fmr.boss{border-color:#ff5a4a;background:rgba(120,20,20,.35)}#fm .fmr.boss small{color:#ff9a8a}
 #fm .fmr.dead{opacity:.8}#fm .fmr.dead small{color:#bfc7c5}
+#elBar .elb.ex{border-color:rgba(255,224,138,.75)}
+#elBar .elb.ex::after{content:'';position:absolute;inset:2px;border-radius:50%;border:1px dashed rgba(255,224,138,.55);pointer-events:none;z-index:3}
+#elBar .elb.aim{transform:scale(1.18);box-shadow:0 0 14px var(--c)}
+/* hàng nút phụ (Mua Đan Dược, Dùng Linh Thạch) nằm bên trái hàng Chạy để không bị bản đồ nhỏ che */
+.acts{position:fixed}
+.acts>.row:first-child{position:absolute;right:calc(100% + 12px);top:0;flex-direction:column;align-items:flex-end;white-space:nowrap}
+.acts>.row:first-child>button{width:max-content}

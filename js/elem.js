@@ -35,7 +35,8 @@ function elToggle(k){
  if(P.mp<ST.mp*EL_COST[k]*2){toast('Linh Khí không đủ');return}
  const on=Object.keys(EL).length;if(on>=elMax()){toast('Luyện Khí '+phaseOf(P.lv)+' chỉ vận được '+elMax()+' thuộc tính cùng lúc');return}
  EL[k]=1;if(k==='kim')refreshStats();
- SFX.play('absorb');toast(EL_INFO[k]+' · tốn '+Math.round(EL_COST[k]*1000)/10+'% Linh Khí/giây');
+ SFX.play('absorb');if(k==='am'&&P.lv>=7)toast('Ám Ảnh Ẩn Thân: tàng hình, mọi yêu thú không phát hiện · tấn công sẽ lộ thân 3 giây · tốn 5% Linh Khí/giây');
+ else toast(EL_INFO[k]+' · tốn '+Math.round(EL_COST[k]*1000)/10+'% Linh Khí/giây');
  spark(P.x,P.y-60,ELI[k].c,10,80,.8,30);
 }
 // ===== Thổ: tường đất =====
@@ -62,7 +63,7 @@ function elOnHit(dmg){
  const sc=B.sc||1,cx=B.x,cy=B.y-40*sc;
  const sup=elSup(B),cc=!(B.ccImm>0)&&!(B.stun>0);   // vừa bị khống chế xong thì miễn khống chế 3 giây
  if(EL.hoa){fxPlay('hoa',0,cx,cy,170*sc,.4);B.burn={t:3,dps:Math.max(1,dmg*.1),tk:0}}
- if(EL.bang){B.slow=1.5;fxPlay('bang',0,cx,cy,140*sc,.35);
+ if(EL.bang){B.slow=1.5;B.slowK=.6;fxPlay('bang',0,cx,cy,140*sc,.35);
   if(cc&&Math.random()<.05*sup){const t=1.5*Math.sqrt(sup);B.frz=t;B.frz0=t;B.stun=Math.max(B.stun||0,t);B.ccImm=t+3;floats.push({x:B.x,y:B.y-BSH*sc-30,t:1,s:'Đóng Băng!',c:'#bfeeff'})}}
  if(EL.loi){
   if(Math.random()<.03*sup){const d=Math.max(1,Math.round(ST.atkT*1.2*defMul(ST.atkT,B.def||0)));
@@ -105,7 +106,7 @@ function updateElem(dt){
  while(Object.keys(EL).length>elMax()){const k=Object.keys(EL).pop();delete EL[k];refreshStats()}
  for(const k in EL){
   if(!elOwn(k)){delete EL[k];continue}
-  const c=EL_COST[k]*ST.mp*dt;
+  const c=(k==='am'&&P.lv>=7?.05:EL_COST[k])*ST.mp*dt;   // Ám tầng 7: tàng hình tốn 5%/giây
   if(P.mp<c){delete EL[k];if(k==='kim')refreshStats();toast('Linh Khí cạn, '+ELI[k].n+' tự tắt');continue}
   P.mp-=c;
  }
@@ -125,7 +126,7 @@ function elemFront(){   // hào quang quanh người (sau khi vẽ nhân vật)
  if(EL.kim){if(ES.kimHit>0)fxDraw('kim',1,Math.min(3,Math.floor((.4-ES.kimHit)/.1)),x,y,S,.9);else fxDraw('kim',0,loopF(5),x,y,S,.55)}
  if(EL.thuy){if(ES.thuyHit>0)fxDraw('thuy',1,Math.min(3,Math.floor((.45-ES.thuyHit)/.112)),x,y,S,.8,ES.thuyFlip);else fxDraw('thuy',0,loopF(6),x,y,S,.55)}
  if(EL.loi)fxDraw('loi',0,loopF(10),x,y,S,.6);
- if(EL.am)fxDraw('am',0,loopF(6),x,y,S,.75);
+ if(EL.am)fxDraw('am',0,loopF(6),x,y,S,stealthOn()?.3:.75);
  for(const f of FXA)if(f.follow)fxDraw(f.k,f.row,Math.min(3,Math.floor(f.t/f.dur*4)),P.x,P.y-62,f.s,1-Math.max(0,f.t/f.dur-.75)*4);
 }
 function boarFxBack(){   // dưới chân yêu thú
@@ -154,8 +155,9 @@ function syncElBar(){
  if(sig!==elSig){elSig=sig;elBar.innerHTML='';
   for(const k of own){const b=document.createElement('button');b.className='elb';b.dataset.k=k;b.style.setProperty('--c',ELI[k].c);
    b.innerHTML='<img src="'+withVer('assets/elements/'+k+'.png')+'" alt="'+ELI[k].n+'" draggable="false"><i></i>';
-   b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();elToggle(k);b.classList.add('tap');setTimeout(()=>b.classList.remove('tap'),120)});   /* nhận ngay khi chạm, kể cả lúc tay kia đang giữ cần di chuyển */elBar.appendChild(b)}}
+   b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();b.classList.add('tap');setTimeout(()=>b.classList.remove('tap'),120);elPress(k,b,e)});elBar.appendChild(b)}}
  setHid(elBar,!started||P.lock||!own.length);
  for(const b of elBar.children){const k=b.dataset.k;setCls(b,'on',!!EL[k]||(k==='tho'&&!!ES.wall));
-  if(k==='tho')setVar(b,'--cd',(Math.max(0,ES.thoCd)/THO_CD).toFixed(3));setCls(b,'dis',ST.mp<=0)}
+  let cd=exOwn(k)&&ES2.cd[k]>0?ES2.cd[k]/EL2[k].cd:0;if(k==='tho')cd=Math.max(cd,Math.max(0,ES.thoCd)/THO_CD);
+  setVar(b,'--cd',cd.toFixed(3));setCls(b,'dis',ST.mp<=0);setCls(b,'ex',exOwn(k)||(k==='am'&&P.lv>=7))}
 }

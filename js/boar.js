@@ -17,6 +17,7 @@ function boarDie(kb){
 // o.dot: sát thương theo thời gian (thiêu đốt); o.el: đòn từ thuộc tính (không kích hoạt thêm hiệu ứng); o.raw: đã tính phòng thủ
 function hitBoar(dmg,o={}){
  if(B.st==='dead')return;
+ if(!o.dot)elReveal();   // Ám tàng hình: ra tay là lộ thân
  if(o.dot){B.hp=Math.max(0,B.hp-dmg);floats.push({x:B.x+(Math.random()-.5)*30,y:B.y-BSH*(B.sc||1)-6,t:.6,s:'-'+dmg,c:'#ff9a4a'});TGT.b=B;TGT.t=Math.max(TGT.t,3);if(B.hp<=0)boarDie(18);return}
  if(!o.el)trainHit();   // luyện Tấn Công: đủ số đòn trúng thì +1
  if(!o.raw)dmg=Math.max(1,Math.round(dmg*defMul(ST.atkT,B.def||0)));   // phòng thủ yêu thú
@@ -59,7 +60,7 @@ function boarDir(dx,dy){return Math.abs(dx)>=Math.abs(dy)?(dx>0?'right':'left'):
 function updateBoar(dt){
  if(!B.lv)setBoarLv(B,rollBoarLv(B.y));   // gán cảnh giới lần đầu (SER nạp sau map)
  boarStatus(dt);B.t+=dt;if(B.fl>0)B.fl-=dt;if(B.cd>0)B.cd-=dt;if(B.rcd>0)B.rcd-=dt;if(B.fin>0)B.fin-=dt;
- const sm=B.slow>0?.6:1,step=(dx,dy)=>{const ox=B.x,oy=B.y;B.x+=dx*sm;B.y+=dy*sm;resolve(B,ox,oy,1)};   // Băng: chậm 40%
+ const sm=B.slow>0?(B.slowK||.6):1,step=(dx,dy)=>{const ox=B.x,oy=B.y;B.x+=dx*sm;B.y+=dy*sm;resolve(B,ox,oy,1)};   // Băng: chậm 40%
  if(B.kb>0){B.kb-=dt;const s=B.kbv*Math.max(0,B.kb/B.kb0);step(B.kx*s*dt,B.ky*s*dt);if(Math.random()<dt*28)dust(B.x,B.y-2,1,0,0,20,.8)}   // trượt lùi, cày bụi
  if(B.st==='dead'){
   B.ft+=dt;
@@ -84,7 +85,7 @@ function updateBoar(dt){
   if(B.hp>=B.max*.6){B.st='idle';B.tm=1}
   return}
  const elite=B.boss||B.guard;
- const aggro=elite?P.ko<=0&&inBossZone(P.x,P.y):P.ko<=0&&d<150&&!BUFF['an-tuc'];   // khu boss: ai vào cũng bị tấn công; Ẩn Tức Đan chỉ qua mặt lợn thường
+ const aggro=!stealthOn()&&(elite?P.ko<=0&&inBossZone(P.x,P.y):P.ko<=0&&d<150&&!BUFF['an-tuc']);   // khu boss: ai vào cũng bị tấn công; Ẩn Tức Đan chỉ qua mặt lợn thường
  if(B.st==='idle'){B.tm-=dt;if(aggro){B.st='chase';B.dir=boarDir(dx,dy);floats.push({x:B.x,y:B.y-BSH-12,t:.7,s:'!',c:'#ff6a6a'})}
   else if(B.tm<=0){B.st='move';B.tm=1.2+Math.random()*1.2;const a=Math.random()*6.28;B.wx=Math.cos(a);B.wy=Math.sin(a);
    if(elite&&Math.hypot(B.hx-B.x,B.hy-B.y)>110){const n=Math.hypot(B.hx-B.x,B.hy-B.y);B.wx=(B.hx-B.x)/n;B.wy=(B.hy-B.y)/n}   // canh quanh chỗ đứng
