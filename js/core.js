@@ -1,9 +1,25 @@
 // Lõi: canvas, camera, trạng thái nhân vật và hằng số chung
 const cv=document.getElementById('c'),ctx=cv.getContext('2d');
 const MS=1.3;let W=Math.round(1360*MS),H=Math.round(765*MS);let DPR=1,VW=1,VH=1,zoom=1,t0=0;const cam={x:884,y:728};
-function resize(){DPR=Math.min(2,devicePixelRatio||1);VW=innerWidth;VH=innerHeight;cv.width=Math.round(VW*DPR);cv.height=Math.round(VH*DPR)}
+let GAME_READY=0;   // đã tải và giải nén xong mọi ảnh
+let DPR_CAP=2;   // độ phân giải tối đa; tự hạ khi máy chạy không kịp
+function resize(){DPR=Math.min(DPR_CAP,devicePixelRatio||1);VW=innerWidth;VH=innerHeight;cv.width=Math.round(VW*DPR);cv.height=Math.round(VH*DPR)}
 addEventListener('resize',resize);resize();
 const clampZ=z=>Math.max(.6,Math.min(2.5,z));
+// khung hình chậm kéo dài (dưới ~42 hình/giây) thì hạ độ phân giải từng bước 0,25, thấp nhất 1,25
+const FT=[];let ftCool=2;
+function perfWatch(raw){
+ if(!started||paused||document.hidden||raw<=0)return;
+ if(ftCool>0){ftCool-=raw;return}
+ FT.push(raw);if(FT.length<90)return;
+ const med=FT.slice().sort((a,b)=>a-b)[45];FT.length=0;
+ if(med>.024&&DPR>1.25){DPR_CAP=Math.max(1.25,DPR-.25);resize();ftCool=3}
+}
+// chỉ ghi vào DOM khi giá trị thật sự đổi (ghi mỗi khung hình làm trình duyệt tính lại giao diện liên tục)
+const setCls=(el,c,on)=>{on=!!on;if(el['_'+c]!==on){el['_'+c]=on;el.classList.toggle(c,on)}};
+const setVar=(el,k,v)=>{if(el['_'+k]!==v){el['_'+k]=v;el.style.setProperty(k,v)}};
+const setTxt=(el,v)=>{if(el._t!==v){el._t=v;el.textContent=v}};
+const setHid=(el,v)=>{v=!!v;if(el._h!==v){el._h=v;el.hidden=v}};
 
 // trạng thái điều khiển & nhân vật
 const held={up:0,down:0,left:0,right:0};

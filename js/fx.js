@@ -30,7 +30,8 @@ function drawFx(){
  for(const p of PFX){
   const k=p.t/p.life;
   if(p.k===0){ctx.fillStyle='rgba('+p.c+','+(.6*(1-k)*(1-k*.3))+')';ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);ctx.fill()}
-  else{ctx.save();ctx.globalAlpha=k>.75?(1-k)/.25:1;ctx.translate(p.x,p.y0-p.h);ctx.rotate(p.a);ctx.fillStyle=p.c;ctx.fillRect(-3.5,-1,7,2);ctx.restore()}
+  else{const dx=Math.cos(p.a)*3.5,dy=Math.sin(p.a)*3.5,y=p.y0-p.h;ctx.globalAlpha=k>.75?(1-k)/.25:1;ctx.strokeStyle=p.c;ctx.lineWidth=2;   // cỏ vụn: một nét xoay, không cần save/restore
+   ctx.beginPath();ctx.moveTo(p.x-dx,y-dy);ctx.lineTo(p.x+dx,y+dy);ctx.stroke();ctx.globalAlpha=1}
  }
 }
 
@@ -51,9 +52,17 @@ function drawFxTop(){
  if(!PFX2.length)return;
  for(const p of PFX2){const k=p.t/p.life;
   if(p.k===0){ctx.globalCompositeOperation='lighter';ctx.fillStyle='rgba('+p.c+','+(1-k)+')';ctx.beginPath();ctx.arc(p.x,p.y,p.r*(1-k*.5),0,7);ctx.fill()}
-  else if(p.k===1){ctx.globalCompositeOperation='source-over';ctx.save();ctx.globalAlpha=1-k;ctx.translate(p.x,p.y);ctx.rotate(p.rot);ctx.fillStyle='rgb('+p.c+')';
-   ctx.beginPath();ctx.moveTo(-p.r,-p.r*.4);ctx.lineTo(p.r,-p.r*.7);ctx.lineTo(p.r*.2,p.r);ctx.closePath();ctx.fill();ctx.fillStyle='rgba(255,255,255,.55)';ctx.fillRect(-p.r*.3,-p.r*.4,p.r*.6,p.r*.25);ctx.restore()}
+  else if(p.k===1){ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1-k;const c=Math.cos(p.rot),s=Math.sin(p.rot),r=p.r,T=(u,v)=>[p.x+u*c-v*s,p.y+u*s+v*c];   // mảnh vỡ: xoay đỉnh bằng tay
+   const a=T(-r,-r*.4),b=T(r,-r*.7),d=T(r*.2,r);ctx.fillStyle='rgb('+p.c+')';ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.lineTo(d[0],d[1]);ctx.closePath();ctx.fill();
+   const e=T(-r*.3,-r*.3),f=T(r*.3,-r*.35);ctx.strokeStyle='rgba(255,255,255,.55)';ctx.lineWidth=r*.25;ctx.beginPath();ctx.moveTo(e[0],e[1]);ctx.lineTo(f[0],f[1]);ctx.stroke();ctx.globalAlpha=1}
   else{ctx.globalCompositeOperation='lighter';const e=1-(1-k)*(1-k),r=p.r0+(p.r1-p.r0)*e;ctx.strokeStyle='rgba('+p.c+','+(1-k)*.9+')';ctx.lineWidth=p.w*(1-k*.6);ctx.beginPath();ctx.ellipse(p.x,p.y,r,r*.38,0,0,7);ctx.stroke()}
  }
  ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1;
 }
+// quầng sáng tròn vẽ sẵn một lần cho mỗi màu, dùng lại mỗi khung hình (rẻ hơn tạo dải màu mới liên tục)
+const GLOW={};
+function glowImg(rgb){let c=GLOW[rgb];if(!c){c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d'),r=g.createRadialGradient(32,32,0,32,32,32);
+ r.addColorStop(0,'rgba('+rgb+',1)');r.addColorStop(.5,'rgba('+rgb+',.45)');r.addColorStop(1,'rgba('+rgb+',0)');g.fillStyle=r;g.fillRect(0,0,64,64);GLOW[rgb]=c}return c}
+// vẽ quầng sáng hình elip tâm (x,y), bán kính rx, ry, độ sáng a (chế độ cộng sáng)
+function glow(rgb,x,y,rx,ry,a){if(a<=0)return;const o=ctx.globalCompositeOperation,al=ctx.globalAlpha;ctx.globalCompositeOperation='lighter';ctx.globalAlpha=Math.min(1,a);
+ ctx.drawImage(glowImg(rgb),x-rx,y-ry,rx*2,ry*2);ctx.globalCompositeOperation=o;ctx.globalAlpha=al}

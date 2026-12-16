@@ -70,7 +70,7 @@ function updateRitual(dt){
  if(RT.zoom){zoom+=(RT.zoom-zoom)*Math.min(1,dt*2.5);if(RT.st==='done'&&Math.abs(zoom-RT.zoom)<.01){zoom=RT.zoom;RT.zoom=0}}
  if(P.blood>0)P.blood-=dt;
  if(RT.flash>0)RT.flash-=dt;if(RT.rf>0)RT.rf-=dt;if(RT.aura>0)RT.aura-=dt;
- if(RT.st==='ready'){$('rootBtn').classList.toggle('dis',P.hp<HP_MIN);$('rootSub').textContent=P.hp<HP_MIN?'Khí huyết chưa đủ, đang điều tức…':'Mở ra con đường tu tiên'}
+ if(RT.st==='ready'){setCls($('rootBtn'),'dis',P.hp<HP_MIN);setTxt($('rootSub'),P.hp<HP_MIN?'Khí huyết chưa đủ, đang điều tức…':'Mở ra con đường tu tiên')}
  if(RT.st==='spin'){
   RT.t+=dt;const x=Math.min(1,RT.t/SPIN_T);RT.p=1-Math.pow(1-x,1.7);
   for(const o of RT.orbs){const ap=ease((RT.t-o.i*.12)/.5);o.s=ap;o.al=ap;o.a+=(1+4.5*RT.p)*dt;
@@ -130,9 +130,9 @@ function closeCard(){
 }
 function rootUI(){
  const b=$('rootBtn'),bar=$('rootBar');
- b.hidden=!(started&&RT.st==='ready');
- bar.hidden=!(RT.st==='spin'||(RT.st==='resolve'&&RT.t<.5));
- if(!bar.hidden){const pc=Math.max(1,Math.floor(RT.p*100));$('rbFill').style.width=pc+'%';$('rbPct').textContent=pc+'%'}
+ setHid(b,!(started&&RT.st==='ready'));
+ setHid(bar,!(RT.st==='spin'||(RT.st==='resolve'&&RT.t<.5)));
+ if(!bar.hidden){const pc=Math.max(1,Math.floor(RT.p*100));setVar($('rbFill'),'transform','scaleX('+pc/100+')');setTxt($('rbPct'),pc+'%')}
 }
 $('rootBtn').addEventListener('click',startRitual);
 $('rcBtn').addEventListener('click',closeCard);
@@ -140,11 +140,8 @@ $('rcBtn').addEventListener('click',closeCard);
 function drawOrb(o){
  if(o.al<=0||o.s<=0)return;
  const [x,y]=orbPos(o),z=o.lift>0?1:Math.sin(o.a),sz=34*o.s*(1+.12*z);
+ glow(o.e.rgb,x,y,sz,sz,o.al*.55);
  ctx.globalAlpha=o.al*(z<0?.82:1);
- ctx.globalCompositeOperation='lighter';
- const g=ctx.createRadialGradient(x,y,0,x,y,sz);g.addColorStop(0,'rgba('+o.e.rgb+',.5)');g.addColorStop(1,'rgba('+o.e.rgb+',0)');
- ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,sz,0,7);ctx.fill();
- ctx.globalCompositeOperation='source-over';
  ctx.drawImage(o.e.img,x-sz/2,y-sz/2,sz,sz);
  if(RT.cp>0){   // răng rắc: vết nứt trắng lan dần trên quả cầu
   ctx.strokeStyle='rgba(255,255,255,.95)';ctx.lineWidth=1.3;ctx.lineCap='round';
@@ -162,9 +159,7 @@ function drawTrail(o){   // vệt sáng phía sau quả cầu trên vòng quay
 function drawRootBack(){   // vẽ trước nhân vật: ánh sáng trên đá, vết nứt mặt đá, quả cầu phía sau
  const act=RT.st==='spin'||RT.st==='resolve';
  if(act){const p=RT.st==='spin'?RT.p:RT.res?Math.max(0,1-RT.t/2):Math.max(0,1-RT.t);
-  ctx.globalCompositeOperation='lighter';const g=ctx.createRadialGradient(P.x,P.y-4,0,P.x,P.y-4,80);
-  g.addColorStop(0,'rgba(255,236,170,'+(.15+.35*p)+')');g.addColorStop(1,'rgba(255,236,170,0)');ctx.fillStyle=g;
-  ctx.beginPath();ctx.ellipse(P.x,P.y-4,80,26,0,0,7);ctx.fill();ctx.globalCompositeOperation='source-over'}
+  glow('255,236,170',P.x,P.y-4,80,26,.15+.35*p)}
  if(RT.gc&&RT.gca>0){const k=Math.min(1,RT.st==='resolve'?(RT.t-.3)/.5:1);
   for(const L of RT.gc){const n=Math.max(1,Math.ceil((L.length-1)*k));
    for(const [col,w,oy] of [['rgba(25,18,14,'+.85*RT.gca+')',2.2,0],['rgba(255,240,220,'+.3*RT.gca+')',1,1]]){
@@ -174,12 +169,10 @@ function drawRootBack(){   // vẽ trước nhân vật: ánh sáng trên đá, 
 function drawRootFront(){   // vẽ sau nhân vật: quả cầu phía trước, chớp sáng, hào quang, ánh linh căn ở đan điền
  if(RT.st==='spin'||RT.st==='resolve')for(const o of RT.orbs)if(o.lift>0||Math.sin(o.a)>=0){drawTrail(o);drawOrb(o)}
  const [dx,dy]=DANT();
- if(RT.flash>0){const k=RT.flash/.5;ctx.globalCompositeOperation='lighter';const g=ctx.createRadialGradient(dx,dy,0,dx,dy,120*(1.2-k*.4));
-  g.addColorStop(0,'rgba(255,250,230,'+.9*k+')');g.addColorStop(1,'rgba(255,250,230,0)');ctx.fillStyle=g;ctx.fillRect(dx-150,dy-150,300,300);ctx.globalCompositeOperation='source-over'}
+ if(RT.flash>0){const k=RT.flash/.5,r=120*(1.2-k*.4);glow('255,250,230',dx,dy,r,r,.9*k)}
  if(P.root&&(RT.aura>0||P.med)){   // hào quang sau khi nhập thể; khi tu luyện có ánh nhẹ ở đan điền
-  const el=P.root.el,c=ELI[el[Math.floor(P.t/1.2)%el.length]].rgb,a=RT.aura>0?Math.min(1,RT.aura)*.55:.22+.1*Math.sin(P.t*3);
-  ctx.globalCompositeOperation='lighter';const r=RT.aura>0?70:22,g=ctx.createRadialGradient(dx,dy,0,dx,dy,r);
-  g.addColorStop(0,'rgba('+c+','+a+')');g.addColorStop(1,'rgba('+c+',0)');ctx.fillStyle=g;ctx.beginPath();ctx.ellipse(dx,dy,r,r*(RT.aura>0?1.3:.8),0,0,7);ctx.fill();ctx.globalCompositeOperation='source-over'}
+  const el=P.root.el,c=ELI[el[Math.floor(P.t/1.2)%el.length]].rgb,a=RT.aura>0?Math.min(1,RT.aura)*.55:.22+.1*Math.sin(P.t*3),r=RT.aura>0?70:22;
+  glow(c,dx,dy,r,r*(RT.aura>0?1.3:.8),a)}
 }
 function drawRootScreen(){   // lớp màn hình: viền đỏ khi phản phệ
  if(RT.rf>0){const a=Math.min(1,RT.rf/.6)*.45,g=ctx.createRadialGradient(VW/2,VH/2,Math.min(VW,VH)*.3,VW/2,VH/2,Math.max(VW,VH)*.7);

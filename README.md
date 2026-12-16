@@ -42,7 +42,8 @@ GitHub phân biệt chữ hoa và chữ thường trong tên file. Nếu đổi 
 index.html              khung trang, nạp CSS và các file JS
 css/style.css           giao diện: nút, cần điều khiển, menu
 js/
-  assets.js             đường dẫn ảnh, kích thước khung sprite
+  manifest.js           mã băm từng ảnh (tự sinh bởi tools/manifest.py)
+  assets.js             nạp và giải nén sẵn ảnh, kích thước khung sprite
   core.js               canvas, camera, trạng thái nhân vật
   map-home.js           bản đồ Gia Viên, va chạm, camera
   map-wild.js           bản đồ Hoang Dã dựng từ tileset
@@ -53,13 +54,19 @@ js/
   input.js              bàn phím, cần ảo, nút bấm
   ui.js                 toàn màn hình, thông báo, menu đặt tên
   main.js               vòng lặp game
+  (fx, sfx, root, stats, charpanel, version: hiệu ứng, âm thanh, linh căn, chỉ số, bảng nhân vật, báo phiên bản mới)
 assets/
-  sprites/              sprite nhân vật (mỗi sheet 3 hàng: xuống, lên, ngang × 4 khung)
-  enemies/boar.png      sprite heo rừng
+  sprites/              sprite nhân vật, WebP không mất dữ liệu (mỗi sheet 3 hàng: xuống, lên, ngang × 4 khung)
+  enemies/boar.webp     sprite heo rừng (khung 210×168)
+  elements/, items/     tám thuộc tính linh căn, biểu tượng vật phẩm
   maps/                 ảnh bản đồ Gia Viên và tileset Hoang Dã
 ```
 
 Các file JS dùng chung biến toàn cục nên **thứ tự nạp trong `index.html` phải giữ nguyên**. Muốn thêm file mới thì đặt thẻ `<script>` sau những file mà nó cần dùng.
+
+## Thêm hoặc sửa ảnh
+
+Sau khi thêm, sửa hay xoá bất kỳ file nào trong `assets/`, chạy `python3 tools/manifest.py`. Lệnh này ghi lại mã băm của từng ảnh vào `js/manifest.js`, để trình duyệt chỉ tải lại ảnh nào thật sự đổi.
 
 ## Thêm sprite mới
 

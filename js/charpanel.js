@@ -12,8 +12,8 @@ const ITEMS={
     {t:.28,fr:[3,2,2,2],hit:[.3,.78],mul:1.1,reach:78,rad:84,lunge:6,kb:24,stop:.045,stun:.12},
     {t:.42,fr:[0,1,2,2,3],hit:[.4,.78],mul:1.5,reach:100,rad:96,lunge:9,kb:55,stop:.085,stun:.4,heavy:1}],
    pitch:1.15,rec:.22,missRec:.3,gap:.2},
-  stats:[['Tấn công','+4'],['Tỷ lệ chí mạng','+5%'],['Tốc độ đánh','Nhanh'],['Tầm đánh','Xa hơn tay không'],['Đẩy lùi','Vừa'],['Liên chiêu','3 đòn']],
-  desc:'Thanh kiếm luyện từ hàn thiết, chuôi khảm ngọc bích, kiếm thân toả thanh quang nhè nhẹ. Khi trang bị, nhân vật cầm kiếm khi đứng, đi, chạy; bấm liên tục hoặc giữ nút Đánh để ra 3 đòn liên hoàn. Kiếm ra đòn nhanh, đòn thứ ba chém mạnh làm yêu thú choáng.'},
+  main:['Tấn Công','+4'],sub:[['Tỷ Lệ CM','+5%'],['Tốc Đánh','Nhanh'],['Tầm Đánh','Vừa'],['Đẩy Lùi','Vừa']],
+  desc:'Hàn thiết kiếm khảm ngọc bích. Ra đòn nhanh; giữ Đánh để chém liên hoàn 3 đòn, đòn cuối làm yêu thú choáng.'},
  'thanh-van-thuong':{name:'Thanh Vân Thương',cat:'trang',type:'Vũ khí · Thương',grade:'Hạ Phẩm',icon:'assets/items/thanh-van-thuong.png',slot:2,
   weapon:{atk:3,reach1:95,reach2:125,img:spearAtkImg,cw:SPCW,idle:[spearIdleImg,SPICW],walk:[spearWalkImg,SPWCW],run:[spearRunImg,SPRCW],
    // 3 đòn: quét ngang, vung chém, đâm thẳng (thrust = trúng theo đường đâm)
@@ -22,8 +22,8 @@ const ITEMS={
     {t:.40,fr:[3,1,1,1],hit:[.35,.8],mul:1.3,reach:100,rad:90,lunge:7,kb:38,stop:.06,stun:.2},
     {t:.58,fr:[3,2,2,2,3],hit:[.4,.78],mul:2,reach:155,rad:92,lunge:12,thrust:1,kb:85,stop:.1,stun:.5,heavy:1}],
    pitch:.78,rec:.34,missRec:.4,gap:.3},
-  stats:[['Tấn công','+3'],['Tốc độ đánh','Chậm'],['Tầm đánh','Xa nhất'],['Đẩy lùi','Mạnh'],['Liên chiêu','3 đòn']],
-  desc:'Trường thương cán gỗ thiết mộc, đầu thương hàn thiết bọc đồng chạm mây, buộc tua đỏ. Khi trang bị, nhân vật cầm thương khi đứng, đi, chạy; bấm liên tục hoặc giữ nút Đánh để ra 3 đòn: quét ngang, vung chém, đâm thẳng; với tới xa nhất, đẩy lùi mạnh nhưng ra đòn chậm hơn kiếm.'}
+  main:['Tấn Công','+3'],sub:[['Tốc Đánh','Chậm'],['Tầm Đánh','Xa nhất'],['Đẩy Lùi','Mạnh'],['Choáng','Lâu']],
+  desc:'Trường thương tua đỏ, cán thiết mộc. Ra đòn chậm nhưng với xa nhất, đẩy lùi mạnh; giữ Đánh để ra 3 đòn.'}
 };
 const INV=[{id:'thanh-van-kiem',n:1},{id:'thanh-van-thuong',n:1}];   // vật phẩm trong nhẫn
 const EQUIP=[null,null,null,null,null,null];   // 6 ô trang bị quanh nhân vật (lưu id vật phẩm)
@@ -58,9 +58,12 @@ function syncWeapon(){P.weapon=null;for(const id of EQUIP){const it=id&&ITEMS[id
  }
  function openInfo(s){sel=s;const it=ITEMS[s.id];
   $('iIcon').innerHTML=icon(s.id);$('iName').textContent=it.name;$('iGrade').textContent=it.grade+' · '+it.type;
-  $('iStats').innerHTML=it.stats.map(([k,v])=>'<div><span>'+k+'</span><b>'+v+'</b></div>').join('');
+  $('iMain').innerHTML='<span>'+it.main[0]+'</span><b>'+it.main[1]+'</b>';
+  $('iSub').innerHTML=it.sub.map(([k,v])=>'<div><span>'+k+'</span><b>'+v+'</b></div>').join('');
   $('iDesc').textContent=it.desc;
-  const act=$('iAct');act.hidden=it.slot==null;act.textContent=s.from==='equip'?'Tháo xuống':(EQUIP[it.slot]?'Thay vũ khí':'Trang bị');
+  // nút luôn nằm cột bên phải: Trang Bị (ô trống), Thay Thế (ô đã có vũ khí), Tháo Xuống (đang mặc)
+  const act=$('iAct'),k=s.from==='equip'?'un':EQUIP[it.slot]?'sw':'eq';act.hidden=it.slot==null;
+  act.className='ib '+k;act.innerHTML={eq:'🛡️ Trang Bị',sw:'🔄 Thay Thế',un:'⬇️ Tháo Xuống'}[k];
   info.hidden=false;
  }
  const closeInfo=()=>{info.hidden=true;sel=null};
@@ -106,7 +109,7 @@ function syncWeapon(){P.weapon=null;for(const id of EQUIP){const it=id&&ITEMS[id
  function close(){if(cp.hidden)return;closeInfo();cp.hidden=true;cancelAnimationFrame(anim);paused=wasPaused;last=performance.now()}
  $('charBtn').addEventListener('click',open);
  $('cpClose').addEventListener('click',close);
- $('iClose').addEventListener('click',closeInfo);
+ $('iClose').addEventListener('click',closeInfo);$('iX').addEventListener('click',closeInfo);
  $('iAct').addEventListener('click',doAct);
  info.addEventListener('pointerdown',e=>{if(e.target===info)closeInfo()});
  cp.addEventListener('pointerdown',e=>{if(e.target===cp)close()});   // chạm ra ngoài bảng để đóng

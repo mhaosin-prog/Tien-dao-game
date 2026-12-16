@@ -25,6 +25,8 @@ let curR='';let scene='home';
 const VIEW={x0:0,x1:1,y0:0,y1:1};
 const GR=[],OV=[],WALL=[],WOBJ=[],WCOL=[],WRIDGE=[],BRG=[],BOARS=[B];
 const BR={x0:3*TL,x1:93*TL,y0:6*TL,y1:53.4*TL},RIV={y0:54.2*TL,y1:57.8*TL};
+// lưới tra cứu vật cản: mỗi ô 160x160 chỉ giữ các vật cản chạm vào nó, khỏi phải dò cả 800 vật mỗi bước
+const CG=160,CGW=Math.ceil(WW/CG),CGH=Math.ceil(WH/CG);let CGRID=null;
 (function buildWild(){
  const hs=(a,b)=>{let h=Math.imul(a,374761393)+Math.imul(b,668265263);h=Math.imul(h^(h>>>13),1274126177);return((h^(h>>>16))>>>0)/4294967296};
  let seed=11;const rnd=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};
@@ -76,13 +78,18 @@ const BR={x0:3*TL,x1:93*TL,y0:6*TL,y1:53.4*TL},RIV={y0:54.2*TL,y1:57.8*TL};
  // chùm cỏ trên nền
  for(let i=0;i<220;i++){const x=2+((rnd()*92)|0),y=5+((rnd()*64)|0);if(y>=54&&y<=57)continue;OV.push({n:rnd()<.6?'tuftG':'tuftD',x,y})}
  WOBJ.sort((a,b)=>a.y-b.y);
+ CGRID=new Array(CGW*CGH);
+ for(const c of WCOL){const x0=Math.max(0,Math.floor((c[0]-c[2])/CG)),x1=Math.min(CGW-1,Math.floor((c[0]+c[2])/CG)),
+  y0=Math.max(0,Math.floor((c[1]-c[3])/CG)),y1=Math.min(CGH-1,Math.floor((c[1]+c[3])/CG));
+  for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++)(CGRID[y*CGW+x]||(CGRID[y*CGW+x]=[])).push(c)}
  // heo rừng yêu thú khắp bản đồ (phía bắc sông)
  for(let i=0;i<15;i++){let x,y,k=0;do{x=(5+rnd()*86)*TL;y=(7+rnd()*45)*TL}while(k++<60&&(Math.hypot(x-47.5*TL,y-36*TL)<500||!walkWild(x,y,1)));
   BOARS.push(Object.assign({},B,{x,y,tm:1+rnd()*2,dir:pick(['down','up','left','right'])}))}
  B.x=44*TL;B.y=30*TL;
 })();
 function walkWild(x,y,boar){
- for(const c of WCOL){const dx=(x-c[0])/c[2],dy=(y-c[1])/c[3];if(dx*dx+dy*dy<1)return false}
+ const gx=Math.floor(x/CG),gy=Math.floor(y/CG),L=CGRID?(gx>=0&&gy>=0&&gx<CGW&&gy<CGH?CGRID[gy*CGW+gx]:null):WCOL;
+ if(L)for(const c of L){const dx=(x-c[0])/c[2],dy=(y-c[1])/c[3];if(dx*dx+dy*dy<1)return false}
  for(const r of WRIDGE)if(x>r[0]&&x<r[2]&&y>r[1]&&y<r[3])return false;
  if(boar)return x>=BR.x0&&x<=BR.x1&&y>=BR.y0&&y<=BR.y1;
  if(y>RIV.y0&&y<RIV.y1&&!(x>47.15*TL&&x<48.85*TL))return false;

@@ -28,6 +28,8 @@ document.addEventListener('fullscreenchange',fsSync);document.addEventListener('
   else toast(SOON[a]+': tính năng này sẽ có trong bản sau.');
  }));
  $('nback').addEventListener('click',()=>{inp.blur();view('main')});
+ let pend=null;
+ window.onGameReady=()=>{if(pend){const n=pend;pend=null;$('ngo').textContent='Vào game';$('ngo').disabled=false;startGame(n)}};
  function startGame(name){
   P.name=name;
   started=1;paused=0;t0=0;inp.blur();
@@ -40,6 +42,7 @@ document.addEventListener('fullscreenchange',fsSync);document.addEventListener('
   const n=inp.value.normalize('NFC').replace(/\s+/g,' ').trim();
   if(n.length<2){err.textContent='Tên cần có ít nhất 2 ký tự.';inp.focus();return}
   if(!/^[\p{L}\p{M}\p{N} ]+$/u.test(n)){err.textContent='Tên chỉ gồm chữ, số và khoảng trắng.';inp.focus();return}
+  if(!GAME_READY){pend=n;const b=$('ngo');b.textContent='Đang tải…';b.disabled=true;inp.blur();return}   // chờ tải xong rồi tự vào game
   startGame(n);
  }
  $('ngo').addEventListener('click',submit);

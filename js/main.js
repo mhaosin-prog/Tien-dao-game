@@ -2,6 +2,7 @@
 let last=performance.now();
 function loop(now){
  const raw=paused?0:Math.min(.05,(now-last)/1000);last=now;
+ perfWatch(raw);
  let dt=raw;if(TS.hs>0){TS.hs-=raw;dt=0}else if(TS.slow>0)dt=raw*.35;   // khựng hình / chậm thời gian
  if(TS.slow>0)TS.slow-=raw;if(TS.shk>0)TS.shk-=raw;
  P.t+=dt;LP.x=P.x;LP.y=P.y;stepFade(dt);
@@ -32,13 +33,13 @@ function loop(now){
  else if(P.dash>0)P.spd=.8;
  else if(P.spd>0)P.spd-=dt;
  else P.sp=Math.min(100,P.sp+(P.med?30:P.moving?12:20)*dt);
- dashBtn.classList.toggle('dis',P.sp<DASH_COST);
+ setCls(dashBtn,'dis',P.sp<DASH_COST);
  checkPortal();
  if(scene==='wild'&&!FD.to){const dx=P.x/TL-CX,dy=P.y/TL-CY;let r=Math.abs(dx)>Math.abs(dy)?(dx>0?'Đông · Rừng Trúc':'Tây · Thâm Lâm Cổ Thụ'):(dy>0?'Nam · Sông Suối':'Bắc · Sơn Cốc');if(Math.hypot(dx,dy)<6)r='Ngã Tư Hoang Dã';if(r!==curR){curR=r;banner.s=r;banner.t=3}}
  updateAtk(dt);updateRitual(dt);updateStats(dt);
  if(P.aiming&&P.skill<=0){P.aiming=0;SKA.m=0;skPadHide()}   // bị đánh trúng / gục khi đang ngắm thì huỷ
  if(P.skill>0){if(P.aiming){updateAim();P.spd=.8}else{if(SKT-P.skill<SK_REL)trackTgt(0);else if(!P.sf){P.sf=1;fireSwords()}P.skill=Math.max(0,P.skill-dt)}}
- if(skCd>0)skCd=Math.max(0,skCd-dt);skillBtn.style.setProperty('--cd',skCd/SK_CD);skillBtn.classList.toggle('dis',P.sp<SK_COST&&skCd<=0);
+ if(skCd>0)skCd=Math.max(0,skCd-dt);setVar(skillBtn,'--cd',(skCd/SK_CD).toFixed(3));setCls(skillBtn,'dis',P.sp<SK_COST&&skCd<=0);
  updateSwords(dt);
  if(P.ko>0){P.ko-=dt;if(P.ko<=0){P.hp=ST.hp;floats.push({x:P.x,y:P.y-150,t:1.2,s:"Hồi phục",c:"#9ff0d8"})}}
  if(P.med){
@@ -78,5 +79,12 @@ function loop(now){
  drawRootScreen();drawHUD2();requestAnimationFrame(loop);
 }
 // bắt đầu khi đã nạp xong toàn bộ ảnh (gọi từ assets.js)
-function onAssetsReady(){requestAnimationFrame(loop)}
+function onAssetsReady(){
+ if(GAME_READY)return;GAME_READY=1;
+ // vẽ thử mỗi ảnh một lần lúc còn ở menu để GPU nạp sẵn, không bị khựng khi lần đầu dùng trong game
+ ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=.02;
+ for(const i of IMGS){const w=Math.min(i.naturalWidth,420),h=Math.min(i.naturalHeight,300);if(w&&h)ctx.drawImage(i,0,0,w,h,0,0,w*.6,h*.6)}
+ ctx.restore();ctx.clearRect(0,0,cv.width,cv.height);
+ loadProgress();requestAnimationFrame(loop);if(typeof onGameReady==='function')onGameReady();
+}
 if(loaded===IMGS.length)onAssetsReady();
