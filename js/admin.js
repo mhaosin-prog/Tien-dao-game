@@ -1,0 +1,55 @@
+// Bảng quản trị (thử nghiệm): chỉnh tu vi/cảnh giới, vô hạn thể lực, huỷ hồi chiêu, vô hạn Linh Khí, +9999 Linh Thạch
+const ADM={sp:0,cd:0,mp:0,stone:0};
+const admBtn=document.createElement('button');admBtn.id='admBtn';admBtn.setAttribute('aria-label','Quản trị');admBtn.textContent='⚙️';document.body.appendChild(admBtn);
+const adm=document.createElement('div');adm.id='adm';adm.hidden=true;
+adm.innerHTML=`<div class="admbox"><div class="admbar"><span>⚙️ Hệ Thống · Quản Trị</span><button class="admx" id="admX" aria-label="Đóng">✕</button></div>
+<div class="admbody">
+ <div class="admsec">🧘 Tu vi · Cảnh giới</div>
+ <div class="admlv"><button data-a="lv-">−</button><b id="admLv"></b><button data-a="lv+">+</button></div>
+ <div class="admexp"><i id="admExpFill"></i><span id="admExp"></span></div>
+ <div class="admrow"><button data-a="e100">+100</button><button data-a="e1k">+1.000</button><button data-a="e10k">+10.000</button><button data-a="efull">Đầy tầng</button></div>
+ <div class="admnote" id="admNote"></div>
+ <div class="admsec">🛠️ Tuỳ chỉnh</div>
+ <label class="admsw"><input type="checkbox" data-k="sp"><i></i>Vô hạn thể lực</label>
+ <label class="admsw"><input type="checkbox" data-k="cd"><i></i>Huỷ hồi chiêu</label>
+ <label class="admsw"><input type="checkbox" data-k="mp"><i></i>Vô hạn Linh Khí</label>
+ <label class="admsw"><input type="checkbox" data-k="stone"><i></i>+9999 Linh Thạch</label>
+</div></div>`;
+document.body.appendChild(adm);
+function admSetLv(L){
+ if(!P.root){toast('Chưa khai mở linh căn, hãy khai mở trước');return}
+ L=Math.max(1,Math.min(LV_MAX,L));if(L===P.lv)return;
+ P.lv=L;P.exp=0;P.peak=0;refreshStats();P.hp=ST.hp;P.mp=ST.mp;SFX.play('ascend');
+ floats.push({x:P.x,y:P.y-155,t:1.6,s:'Luyện Khí Tầng '+L,c:'#ffe08a'});
+}
+function admRender(){
+ if(adm.hidden)return;
+ setTxt(document.getElementById('admLv'),realmName());
+ const need=expNeed(),f=P.root?Math.min(1,P.exp/need):0;
+ document.getElementById('admExpFill').style.width=f*100+'%';
+ setTxt(document.getElementById('admExp'),P.root?'Tu vi '+Math.floor(P.exp)+' / '+need:'Chưa khai mở linh căn');
+ setTxt(document.getElementById('admNote'),P.root?'Linh căn: '+ROOTS[P.root.tier].n+' · '+P.root.el.map(k=>ELI[k].n).join(', '):'Chỉnh cảnh giới cần khai mở linh căn trước.');
+ for(const c of adm.querySelectorAll('input[data-k]'))c.checked=!!ADM[c.dataset.k];
+ requestAnimationFrame(admRender);
+}
+adm.addEventListener('click',e=>{
+ const a=e.target.closest('button[data-a]');if(!a)return;const k=a.dataset.a;
+ if(k==='lv-')admSetLv(P.lv-1);else if(k==='lv+')admSetLv(P.lv+1);
+ else{if(!P.root){toast('Chưa khai mở linh căn');return}
+  if(k==='efull')gainExp(Math.max(1,expNeed()-P.exp));else gainExp(k==='e100'?100:k==='e1k'?1000:10000)}
+});
+adm.addEventListener('change',e=>{
+ const c=e.target;if(!c.dataset||!c.dataset.k)return;const k=c.dataset.k;ADM[k]=c.checked?1:0;
+ if(k==='stone'){if(c.checked){invAdd(STONE_ID,9999);toast('+9999 Linh Thạch')}else{const n=Math.min(9999,invN(STONE_ID));if(n)invTake(STONE_ID,n);toast('Đã thu hồi '+n+' Linh Thạch')}charPanel.refresh()}
+ else toast((c.checked?'Bật: ':'Tắt: ')+c.parentElement.textContent.trim());
+});
+admBtn.addEventListener('click',()=>{if(!started)return;adm.hidden=false;admRender()});
+document.getElementById('admX').addEventListener('click',()=>{adm.hidden=true});
+adm.addEventListener('pointerdown',e=>{if(e.target===adm)adm.hidden=true});
+// áp dụng mỗi khung (gọi cuối update)
+function updateAdmin(){
+ setHid(admBtn,!started);
+ if(ADM.sp){P.sp=100;P.tired=0}
+ if(ADM.mp&&ST.mp>0)P.mp=ST.mp;
+ if(ADM.cd){skCd=0;ES.thoCd=0;ES.amCd=0;for(const k in ES2.cd)ES2.cd[k]=0;for(const k in PCD)PCD[k]=0}
+}
