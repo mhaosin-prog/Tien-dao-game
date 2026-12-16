@@ -16,8 +16,6 @@ function calcStats(){
   :{hp:100,mp:0,def:0,atk:8,cr:5,cd:150};   // Phàm Nhân
  s.tAtk=sumA(P.tr.atk);s.tDef=sumA(P.tr.def);s.tSpd=sumA(P.tr.spd);
  s.atk+=s.tAtk;s.def+=s.tDef;s.spd=100+s.tSpd;
- s.bf=s.mp>0?.1*Math.sqrt(s.mp/100):0;   // Cường Hoá: Linh Khí tối đa càng cao càng mạnh (Tầng 1 +10%, Đỉnh Phong ~+40%)
- if(P.buff&&s.bf>0){const f=1+s.bf;s.hp=Math.round(s.hp*f);s.atk=Math.round(s.atk*f);s.def=Math.round(s.def*f);s.spd=Math.round(s.spd*f)}
  s.watk=W?W.atk:0;s.wcr=W?(W.cr||0):0;s.atkT=s.atk+s.watk;s.crT=s.cr+s.wcr;return s;
 }
 let ST=calcStats();
