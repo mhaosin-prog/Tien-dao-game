@@ -309,3 +309,6 @@ body:not(.playing) #admBtn{display:none}
 #cpCong .shake{animation:cgsh .35s}
 @keyframes cgsh{0%,100%{transform:translateX(0)}20%{transform:translateX(-4px) rotate(-2deg)}40%{transform:translateX(4px) rotate(2deg)}60%{transform:translateX(-3px)}80%{transform:translateX(2px)}}
 #cp,#shop,#fm{z-index:35}
+/* cho phép vuốt cuộn khi chạm lên phần tử con trong các vùng cuộn (mặc định * có touch-action:none) */
+#cpCong .cggrid *,#cp .grid *,#shop .shgrid *,#shop .idesc *,#fm .fmside *,#adm .admbody *,#cpInfo .ileft *{touch-action:pan-y}
+#cp .chips *{touch-action:pan-x}
