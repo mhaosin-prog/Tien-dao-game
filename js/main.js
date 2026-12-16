@@ -52,7 +52,7 @@ function loop(now){
  if(scene==='wild')for(const b of BOARS){B=b;updateBoar(dt)}
  updateFx(dt);
  floats.forEach(f=>{f.t-=dt;f.y-=30*dt});floats=floats.filter(f=>f.t>0);
- camUpdate(dt);if(scene==='home')drawGround();else drawWildGround();
+ camUpdate(dt);if(scene==='home')drawGround();else if(scene==='town')drawTownGround();else drawWildGround();
  drawFx();
  if(P.med){const pu=.5+.5*Math.sin(P.t*3);
   ctx.strokeStyle='rgba(127,200,180,'+(.35+.35*pu)+')';ctx.lineWidth=3;
@@ -63,7 +63,10 @@ function loop(now){
  const bob=P.moving?-Math.abs(Math.sin(P.t*(P.run?12:8)*Math.PI/2))*(P.run?3:2):0;
  const sq=1;let dl=0;if(P.dash>0){const e=DASH_T-P.dash;if(e>=.08&&e<.32)dl=Math.sin((e-.08)/.24*Math.PI)*16}
  const drawP=()=>{drawRootBack();sprite(P.x+v[0]*lunge,P.y+v[1]*lunge,P.dir==='left',bob-dl,sq,sq);drawRootFront();drawStone();slash();slashDummy()};
- (scene==='home'?[{y:P.y,f:drawP},{y:GATE_Y,f:drawGate},{y:DUM.y,f:drawDummy}]:[{y:P.y,f:drawP}].concat(BOARS.filter(b=>b.x>VIEW.x0-150&&b.x<VIEW.x1+150&&b.y>VIEW.y0&&b.y<VIEW.y1+200).map(b=>({y:b.st==='dead'?-1:b.y,f:()=>{B=b;drawBoar()}})),visObjs())).sort((a,b)=>a.y-b.y).forEach(i=>i.f());
+ const OF=scene==='town'?townOccFront():null;
+ (scene==='home'?[{y:P.y,f:drawP},{y:GATE_Y,f:drawGate},{y:DUM.y,f:drawDummy}]:OF?[{y:P.y,f:drawP}].concat(OF.map(o=>({y:P.y+1,f:()=>drawOcc(o)}))):[{y:P.y,f:drawP}].concat(BOARS.filter(b=>b.x>VIEW.x0-150&&b.x<VIEW.x1+150&&b.y>VIEW.y0&&b.y<VIEW.y1+200).map(b=>({y:b.st==='dead'?-1:b.y,f:()=>{B=b;drawBoar()}})),visObjs())).sort((a,b)=>a.y-b.y).forEach(i=>i.f());
+ if(OF&&OF.length){ctx.globalAlpha=.4;sprite(P.x+v[0]*lunge,P.y+v[1]*lunge,P.dir==='left',bob-dl,sq,sq);ctx.globalAlpha=1}   // đứng sau nhà: hiện bóng mờ
+ if(scene==='town')drawShopSigns();
  drawSwords();drawFxTop();
  ctx.fillStyle='#16282b';ctx.fillRect(P.x-22,P.y-SH-10,44,6);
  ctx.fillStyle='#7fc8b4';ctx.fillRect(P.x-21,P.y-SH-9,42*P.hp/ST.hp,4);

@@ -97,7 +97,7 @@ function walkWild(x,y,boar){
  if(x>=47.1*TL&&x<=47.9*TL&&y>=.5*TL&&y<5.3*TL)return true;
  return false;
 }
-function walkOK(x,y,boar){return scene==='home'?walkHome(x,y,boar):walkWild(x,y,boar)}
+function walkOK(x,y,boar){return scene==='home'?walkHome(x,y,boar):scene==='town'?walkTown(x,y):walkWild(x,y,boar)}
 function drawT(n,tx,ty){const r=A[n];ctx.drawImage(atlasImg,r[0]+3,r[1]+3,r[2]-6,r[3]-6,tx*TL-.5,ty*TL-.5,TL+1,TL+1)}
 function drawWildGround(){
  ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
