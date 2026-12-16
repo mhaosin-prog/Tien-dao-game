@@ -5,22 +5,25 @@ const INV_CATS=[['all','Tất Cả'],['dan','Đan Dược'],['lieu','Dược Li�
 const ITEMS={
  'thanh-van-kiem':{name:'Thanh Vân Kiếm',cat:'trang',type:'Vũ khí · Kiếm',grade:'Hạ Phẩm',icon:'assets/items/thanh-van-kiem.png',slot:2,
   weapon:{atk:4,reach1:72,reach2:95,img:swordAtkImg,cw:SWCW,idle:[swordIdleImg,SWICW],walk:[swordWalkImg,SWWCW],run:[swordRunImg,SWRCW],
-   // 3 đòn liên hoàn: t thời gian, fr khung hình, hit khoảng trúng (tỉ lệ); giữ nút Đánh để ra liên tiếp
+   // 3 đòn liên hoàn: t thời gian, fr khung hình, hit khoảng trúng (tỉ lệ), kb quãng đẩy lùi, stop khựng hình, stun choáng, heavy đòn nặng
+   // pitch cao độ tiếng vung, rec hồi sau đòn cuối, missRec hồi thêm nếu đòn cuối hụt, gap nghỉ trước khi lặp chuỗi khi giữ nút
    combo:[
-    {t:.32,fr:[0,1,1,1],hit:[.35,.8],dmg:8,reach:70,rad:80,lunge:6},
-    {t:.34,fr:[3,2,2,2],hit:[.35,.8],dmg:10,reach:78,rad:84,lunge:8},
-    {t:.5,fr:[0,1,2,2,3],hit:[.4,.78],dmg:16,reach:105,rad:100,lunge:10}]},
-  stats:[['Công kích','+4'],['Tầm đánh','Xa hơn tay không'],['Liên chiêu','3 đòn']],
-  desc:'Thanh kiếm luyện từ hàn thiết, chuôi khảm ngọc bích, kiếm thân toả thanh quang nhè nhẹ. Khi trang bị, nhân vật cầm kiếm khi đứng, đi, chạy; bấm liên tục hoặc giữ nút Đánh để ra 3 đòn liên hoàn.'},
+    {t:.26,fr:[0,1,1,1],hit:[.3,.78],dmg:8,reach:70,rad:80,lunge:5,kb:22,stop:.045,stun:.12},
+    {t:.28,fr:[3,2,2,2],hit:[.3,.78],dmg:9,reach:78,rad:84,lunge:6,kb:24,stop:.045,stun:.12},
+    {t:.42,fr:[0,1,2,2,3],hit:[.4,.78],dmg:14,reach:100,rad:96,lunge:9,kb:55,stop:.085,stun:.4,heavy:1}],
+   pitch:1.15,rec:.22,missRec:.3,gap:.2},
+  stats:[['Công kích','+4'],['Tốc độ đánh','Nhanh'],['Tầm đánh','Xa hơn tay không'],['Đẩy lùi','Vừa'],['Liên chiêu','3 đòn']],
+  desc:'Thanh kiếm luyện từ hàn thiết, chuôi khảm ngọc bích, kiếm thân toả thanh quang nhè nhẹ. Khi trang bị, nhân vật cầm kiếm khi đứng, đi, chạy; bấm liên tục hoặc giữ nút Đánh để ra 3 đòn liên hoàn. Kiếm ra đòn nhanh, đòn thứ ba chém mạnh làm yêu thú choáng.'},
  'thanh-van-thuong':{name:'Thanh Vân Thương',cat:'trang',type:'Vũ khí · Thương',grade:'Hạ Phẩm',icon:'assets/items/thanh-van-thuong.png',slot:2,
   weapon:{atk:3,reach1:95,reach2:125,img:spearAtkImg,cw:SPCW,idle:[spearIdleImg,SPICW],walk:[spearWalkImg,SPWCW],run:[spearRunImg,SPRCW],
    // 3 đòn: quét ngang, vung chém, đâm thẳng (thrust = trúng theo đường đâm)
    combo:[
-    {t:.34,fr:[3,0,0,0],hit:[.35,.8],dmg:7,reach:95,rad:92,lunge:6},
-    {t:.36,fr:[3,1,1,1],hit:[.35,.8],dmg:9,reach:100,rad:90,lunge:8},
-    {t:.52,fr:[3,2,2,2,3],hit:[.4,.78],dmg:15,reach:155,rad:92,lunge:14,thrust:1}]},
-  stats:[['Công kích','+3'],['Tầm đánh','Xa nhất'],['Liên chiêu','3 đòn']],
-  desc:'Trường thương cán gỗ thiết mộc, đầu thương hàn thiết bọc đồng chạm mây, buộc tua đỏ. Khi trang bị, nhân vật cầm thương khi đứng, đi, chạy; bấm liên tục hoặc giữ nút Đánh để ra 3 đòn: quét ngang, vung chém, đâm thẳng; với tới xa nhất trong các loại vũ khí.'}
+    {t:.38,fr:[3,0,0,0],hit:[.35,.8],dmg:9,reach:95,rad:92,lunge:6,kb:34,stop:.055,stun:.18},
+    {t:.40,fr:[3,1,1,1],hit:[.35,.8],dmg:11,reach:100,rad:90,lunge:7,kb:38,stop:.06,stun:.2},
+    {t:.58,fr:[3,2,2,2,3],hit:[.4,.78],dmg:19,reach:155,rad:92,lunge:12,thrust:1,kb:85,stop:.1,stun:.5,heavy:1}],
+   pitch:.78,rec:.34,missRec:.4,gap:.3},
+  stats:[['Công kích','+3'],['Tốc độ đánh','Chậm'],['Tầm đánh','Xa nhất'],['Đẩy lùi','Mạnh'],['Liên chiêu','3 đòn']],
+  desc:'Trường thương cán gỗ thiết mộc, đầu thương hàn thiết bọc đồng chạm mây, buộc tua đỏ. Khi trang bị, nhân vật cầm thương khi đứng, đi, chạy; bấm liên tục hoặc giữ nút Đánh để ra 3 đòn: quét ngang, vung chém, đâm thẳng; với tới xa nhất, đẩy lùi mạnh nhưng ra đòn chậm hơn kiếm.'}
 };
 const INV=[{id:'thanh-van-kiem',n:1},{id:'thanh-van-thuong',n:1}];   // vật phẩm trong nhẫn
 const EQUIP=[null,null,null,null,null,null];   // 6 ô trang bị quanh nhân vật (lưu id vật phẩm)

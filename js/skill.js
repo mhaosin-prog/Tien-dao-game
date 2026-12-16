@@ -24,7 +24,7 @@ function trackTgt(pick){
 }
 // bấm giữ: vào thế ngắm (trừ thể lực); thả ra: phóng kiếm
 function skill(){
- if(!started||paused||P.atk>0||P.hurt>0||P.ko>0||P.dash>0||P.skill>0||FD.to||skCd>0)return false;
+ if(!started||paused||P.atk>0||P.rec>0||P.hurt>0||P.ko>0||P.dash>0||P.skill>0||FD.to||skCd>0)return false;
  if(P.sp<SK_COST){floats.push({x:P.x,y:P.y-150,t:.8,s:'Hết thể lực',c:'#ffd27a'});return false}
  setMed(0);P.sp-=SK_COST;P.spd=.8;P.skill=SKT;P.sf=0;P.hit=0;P.aiming=1;
  P.manual=0;P.tgt=null;P.aim=DIRANG[P.dir];updateAim();
@@ -53,7 +53,7 @@ function updateSwords(dt){
   if(Math.random()<dt*50)STR.push({x:s.x-Math.cos(s.ang)*18+(Math.random()-.5)*8,y:s.y-Math.sin(s.ang)*18+(Math.random()-.5)*8,t:.35,m:.35});
   if(scene==='wild')for(const b of BOARS){
    if(b.st==='dead'||s.hit.has(b))continue;
-   if(Math.hypot(s.x-b.x,(s.y-(b.y-50))*1.1)<62){s.hit.add(b);B=b;hitBoar(SK_DMG);for(let i=0;i<6;i++)STR.push({x:s.x+(Math.random()-.5)*20,y:s.y+(Math.random()-.5)*20,t:.45,m:.45})}
+   if(Math.hypot(s.x-b.x,(s.y-(b.y-50))*1.1)<62){s.hit.add(b);B=b;hitBoar(SK_DMG,{kb:18,stop:.03,stun:.1});for(let i=0;i<6;i++)STR.push({x:s.x+(Math.random()-.5)*20,y:s.y+(Math.random()-.5)*20,t:.45,m:.45})}
   }
  }
  for(let i=SWD.length-1;i>=0;i--)if(SWD[i].t>=SWD[i].life)SWD.splice(i,1);

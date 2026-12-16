@@ -27,7 +27,7 @@ function camUpdate(dt){
  cam.x+=(P.x-cam.x)*Math.min(1,dt*6);cam.y+=(P.y-55-cam.y)*Math.min(1,dt*6);
  cam.x=W<hw*2?W/2:Math.max(hw,Math.min(W-hw,cam.x));cam.y=H<hh*2?H/2:Math.max(hh,Math.min(H-hh,cam.y));
  ctx.setTransform(DPR,0,0,DPR,0,0);ctx.fillStyle='#0b1416';ctx.fillRect(0,0,VW,VH);
- ctx.setTransform(DPR*s,0,0,DPR*s,DPR*(VW/2-cam.x*s),DPR*(VH/2-cam.y*s));VIEW.x0=cam.x-hw;VIEW.x1=cam.x+hw;VIEW.y0=cam.y-hh;VIEW.y1=cam.y+hh;
+ const [ox,oy]=shakeOff();ctx.setTransform(DPR*s,0,0,DPR*s,DPR*(VW/2-cam.x*s+ox),DPR*(VH/2-cam.y*s+oy));VIEW.x0=cam.x-hw;VIEW.x1=cam.x+hw;VIEW.y0=cam.y-hh;VIEW.y1=cam.y+hh;
 }
 function drawGround(){ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';ctx.drawImage(mapImg,0,0,W,H)}
 function drawGate(){

@@ -1,10 +1,13 @@
 // Vòng lặp chính: cập nhật & vẽ mỗi khung hình
 let last=performance.now();
 function loop(now){
- const dt=paused?0:Math.min(.05,(now-last)/1000);last=now;P.t+=dt;LP.x=P.x;LP.y=P.y;stepFade(dt);
+ const raw=paused?0:Math.min(.05,(now-last)/1000);last=now;
+ let dt=raw;if(TS.hs>0){TS.hs-=raw;dt=0}else if(TS.slow>0)dt=raw*.35;   // khựng hình / chậm thời gian
+ if(TS.slow>0)TS.slow-=raw;if(TS.shk>0)TS.shk-=raw;
+ P.t+=dt;LP.x=P.x;LP.y=P.y;stepFade(dt);
  let vx=held.right-held.left+joy.x,vy=held.down-held.up+joy.y;
  if(P.med&&(vx||vy))setMed(0);
- P.moving=(vx||vy)&&P.skill<=0&&P.atk<=0&&P.hurt<=0&&P.ko<=0&&P.dash<=0;
+ P.moving=(vx||vy)&&P.skill<=0&&P.atk<=0&&P.rec<=0&&P.hurt<=0&&P.ko<=0&&P.dash<=0;
  if(P.tired&&P.sp>=20)P.tired=0;
  if(P.tired&&runT){runT=0;runBtn.classList.remove('on')}
  P.run=(runT||runK)&&!P.tired;
@@ -13,6 +16,9 @@ function loop(now){
   const n=Math.hypot(vx,vy),m=Math.min(1,n);const sp=P.run?200:115;P.x+=vx/n*sp*m*dt;P.y+=vy/n*sp*m*dt;
   clampP();
  }
+ if(P.moving&&P.run){const f=Math.floor(P.t*12)%4;   // bước chạy: tiếng chân, bụi đất, cỏ vụn
+  if(f!==P.stepF&&(f===0||f===2)){const v=V[P.dir];dust(P.x-v[0]*12,P.y-2,3,-v[0]*55,0,30,1);if(Math.random()<.5)grass(P.x,P.y,1,-v[0]*40,60);SFX.play('step')}P.stepF=f}
+ else P.stepF=-1;
  if(P.dash>0){
   const e=DASH_T-P.dash;
   if(e>=.08&&e<.32){
@@ -43,8 +49,10 @@ function loop(now){
  while(Q.length&&Q[0].t<=0)Q.shift();
  if(P.hurt>0){P.hurt-=dt;if(P.hurt>.25){P.x+=P.kx*130*dt;P.y+=P.ky*130*dt;clampP()}}
  if(scene==='wild')for(const b of BOARS){B=b;updateBoar(dt)}
+ updateFx(dt);
  floats.forEach(f=>{f.t-=dt;f.y-=30*dt});floats=floats.filter(f=>f.t>0);
  camUpdate(dt);if(scene==='home')drawGround();else drawWildGround();
+ drawFx();
  if(P.med){const pu=.5+.5*Math.sin(P.t*3);
   ctx.strokeStyle='rgba(127,200,180,'+(.35+.35*pu)+')';ctx.lineWidth=3;
   ctx.beginPath();ctx.ellipse(P.x,P.y-2,38+6*pu,12+2*pu,0,0,7);ctx.stroke();
@@ -69,7 +77,7 @@ function loop(now){
  ctx.fillStyle='#e0645a';ctx.fillRect(L+1,T+19,128*P.hp/100,5);
  ctx.fillStyle=P.tired?'#8a7a45':'#e6c95a';ctx.fillRect(L+1,T+31,128*P.sp/100,5);
  ctx.font='11px system-ui';ctx.fillStyle='rgba(230,242,239,.8)';ctx.fillText('Linh khí',L+136,T+13);ctx.fillText('Khí huyết',L+136,T+25);ctx.fillText(P.tired?'Thể lực (mệt)':'Thể lực',L+136,T+37);
- if(t0<8){ctx.globalAlpha=Math.min(1,(8-t0));ctx.textAlign='center';ctx.font='12px system-ui';ctx.fillStyle='#e6f2ef';ctx.fillText('Cần kéo bên trái để đi · Ngự kiếm: giữ để ngắm, thả để phóng · Đánh, Chạy, Tu luyện, Phóng · chụm hai ngón để thu phóng',VW/2,VH-14);ctx.globalAlpha=1}}
+ if(t0<8){ctx.globalAlpha=Math.min(1,(8-t0));ctx.textAlign='center';ctx.font='12px system-ui';ctx.fillStyle='#e6f2ef';ctx.fillText('Cần kéo để đi · Giữ Đánh để ra chuỗi đòn · Phóng xuyên qua đòn húc để né · Ngự kiếm: giữ để ngắm, thả để phóng · chụm hai ngón để thu phóng',VW/2,VH-14);ctx.globalAlpha=1}}
  drawHUD2();requestAnimationFrame(loop);
 }
 // bắt đầu khi đã nạp xong toàn bộ ảnh (gọi từ assets.js)
