@@ -36,9 +36,25 @@ const SFX=(()=>{
   perfect(){const t=ac.currentTime;tone(t,.5,'sine',880,0,.22,.004);tone(t+.04,.6,'sine',1320,0,.14,.004)},  // né đúng lúc
   step(){const t=ac.currentTime;noise(t,.05,'lowpass',650,0,.7,.1,.004)},
   fall(){const t=ac.currentTime;tone(t,.2,'sine',90,40,.5);noise(t,.18,'lowpass',500,120,.6,.35,.01)},      // heo ngã xuống đất
+  // ===== linh căn, đột phá =====
+  crack(){const t=ac.currentTime;for(let i=0;i<4;i++)noise(t+i*.045+Math.random()*.02,.03,'highpass',2600+Math.random()*2200,0,.8,.38,.002);noise(t,.12,'bandpass',600,200,1.5,.25,.005)},   // răng rắc
+  shatter(){const t=ac.currentTime;noise(t,.35,'highpass',1800,5200,.6,.42,.004);for(let i=0;i<5;i++)tone(t+i*.03,.25+Math.random()*.2,'sine',1800+Math.random()*1800,0,.08,.002);tone(t,.3,'sine',140,50,.5)},
+  absorb(){const t=ac.currentTime;[523,659,784,1047].forEach((f,i)=>tone(t+i*.09,.6,'sine',f,0,.16,.01));noise(t,.5,'bandpass',400,2400,.8,.12,.15)},   // thuộc tính nhập thể
+  grand(){const t=ac.currentTime;[392,523,659,784,1047,1319].forEach((f,i)=>tone(t+i*.07,.9,'sine',f,0,.15,.01));tone(t,1.2,'triangle',196,196,.12,.05);noise(t,.8,'bandpass',600,3600,.7,.12,.2)},   // Thiên Linh Căn
+  cough(){const t=ac.currentTime;noise(t,.14,'lowpass',900,300,.7,.45,.01);tone(t,.18,'triangle',200,90,.3);noise(t+.22,.1,'lowpass',800,300,.7,.3,.01)},   // phun máu
+  ascend(){const t=ac.currentTime;[392,494,587,784].forEach((f,i)=>tone(t+i*.06,.9,'triangle',f,f*1.01,.1,.02));noise(t,.7,'bandpass',800,3000,.6,.1,.2)},   // đột phá
+  fade(){const t=ac.currentTime;noise(t,.4,'bandpass',2200,500,1,.12,.05)},   // thuộc tính tan biến
  };
+ let dr=null;   // tiếng ngân khi khai mở linh căn, cao dần theo tiến độ
  return{
   play(n,a){if(!on||!ac||ac.state!=='running'||!S[n])return;const t=ac.currentTime;if(lastT[n]&&t-lastT[n]<.03)return;lastT[n]=t;try{S[n](a)}catch(e){}},
+  droneStart(){if(!on||!ac||ac.state!=='running'||dr)return;try{
+   const g=ac.createGain();g.gain.value=.0001;g.connect(master);const f=ac.createBiquadFilter();f.type='lowpass';f.frequency.value=600;f.connect(g);
+   const o1=ac.createOscillator(),o2=ac.createOscillator(),l=ac.createOscillator(),lg=ac.createGain();o1.type='sine';o2.type='triangle';o1.frequency.value=110;o2.frequency.value=165;
+   o1.connect(f);o2.connect(f);l.frequency.value=5;lg.gain.value=.035;l.connect(lg);lg.connect(g.gain);o1.start();o2.start();l.start();
+   g.gain.exponentialRampToValueAtTime(.12,ac.currentTime+.6);dr={g,f,o1,o2,l}}catch(e){dr=null}},
+  droneSet(p){if(!dr)return;const t=ac.currentTime,m=1+p*1.2;dr.o1.frequency.setTargetAtTime(110*m,t,.1);dr.o2.frequency.setTargetAtTime(165*m,t,.1);dr.f.frequency.setTargetAtTime(600+p*2400,t,.1);dr.l.frequency.setTargetAtTime(5+p*9,t,.1)},
+  droneStop(){if(!dr)return;const t=ac.currentTime,d=dr;dr=null;try{d.g.gain.cancelScheduledValues(t);d.g.gain.setValueAtTime(Math.max(.0001,d.g.gain.value),t);d.g.gain.exponentialRampToValueAtTime(.0001,t+.4);for(const o of [d.o1,d.o2,d.l])o.stop(t+.45)}catch(e){}},
   unlock,get on(){return on},set on(v){on=!!v;try{localStorage.setItem('tt_snd',on?'1':'0')}catch(e){}}
  };
 })();

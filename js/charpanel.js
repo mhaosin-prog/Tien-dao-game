@@ -86,7 +86,8 @@ function syncWeapon(){P.weapon=null;for(const id of EQUIP){const it=id&&ITEMS[id
  function open(){
   if(!started||!cp.hidden)return;
   wasPaused=paused;paused=1;
-  $('cpName').textContent=P.name||'Vô Danh';$('cpRealm').textContent='Luyện Khí tầng '+P.lv;
+  $('cpName').textContent=P.name||'Vô Danh';$('cpRealm').textContent=realmName();
+  $('cpRoot').innerHTML=P.root?'<b style="color:'+ROOTS[P.root.tier].c+'">'+ROOTS[P.root.tier].n+'</b>'+P.root.el.map(k=>'<span class="rel"><img src="'+withVer('assets/elements/'+k+'.png')+'" alt="">'+ELI[k].n+'</span>').join(''):'<span class="none">Chưa khai mở linh căn</span>';
   toastEl.style.opacity=0;cp.hidden=false;show('char');drawFig();   // luôn mở tab Nhân Vật trước
  }
  function close(){if(cp.hidden)return;closeInfo();cp.hidden=true;cancelAnimationFrame(anim);paused=wasPaused;last=performance.now()}

@@ -26,6 +26,7 @@ const dashImg=loadImg('sprites/player-dash.png');    // phóng
 const hurtImg=loadImg('sprites/player-hurt.png');    // bị đánh
 const koImg=loadImg('sprites/player-ko.png');      // gục ngã
 const medImg=loadImg('sprites/player-meditate.png');     // tu luyện
+const bloodImg=loadImg('sprites/player-blood.png');      // khai mở linh căn thất bại: phun máu
 const skillImg=loadImg('sprites/player-skill-ngu-kiem.png');   // Ngự Kiếm Quyết
 // quái
 const boarImg=loadImg('enemies/boar.png');
@@ -37,6 +38,7 @@ const atlasImg=loadImg('maps/hoang-da-tileset.webp');   // tileset Hoang Dã
 const CW=210,CH=280,SH=130,SW=SH*CW/CH;          // khung chuẩn, SH = chiều cao vẽ trên màn hình
 const SWCW=404,SWICW=262,SWWCW=274,SWRCW=320;   // mỗi khung có 20px trống hai bên để không lem sang khung kế   // độ rộng khung kiếm: đánh, đứng, đi, chạy
 const SPCW=458,SPICW=326,SPWCW=326,SPRCW=330;   // độ rộng khung thương: đánh, đứng, đi, chạy
+const BLCW=354;   // độ rộng khung phun máu
 const ACW=320,HCW=320,KCW=400,RCW=240,DCW=272,SCW=292; // độ rộng khung: đánh, bị đánh, gục, chạy, phóng, kỹ năng
 const BC=350,BH=280,BSH=88,BW=BC*BSH/BH;           // heo rừng
 const SI={idle:0,move:1,chase:2,atk:3,fear:4,dead:5}; // nhóm hàng trong sheet heo rừng

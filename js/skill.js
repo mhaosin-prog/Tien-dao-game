@@ -24,7 +24,7 @@ function trackTgt(pick){
 }
 // bấm giữ: vào thế ngắm (trừ thể lực); thả ra: phóng kiếm
 function skill(){
- if(!started||paused||P.atk>0||P.rec>0||P.hurt>0||P.ko>0||P.dash>0||P.skill>0||FD.to||skCd>0)return false;
+ if(!started||paused||P.lock||P.atk>0||P.rec>0||P.hurt>0||P.ko>0||P.dash>0||P.skill>0||FD.to||skCd>0)return false;
  if(P.sp<SK_COST){floats.push({x:P.x,y:P.y-150,t:.8,s:'Hết thể lực',c:'#ffd27a'});return false}
  setMed(0);P.sp-=SK_COST;P.spd=.8;P.skill=SKT;P.sf=0;P.hit=0;P.aiming=1;
  P.manual=0;P.tgt=null;P.aim=DIRANG[P.dir];updateAim();

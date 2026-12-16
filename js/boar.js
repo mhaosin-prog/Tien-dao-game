@@ -12,8 +12,8 @@ function hitBoar(dmg,o={}){
  floats.push({x:B.x,y:B.y-BSH-12,t:.8,s:'-'+dmg});
  dust(B.x,B.y-2,heavy?5:3,B.kx*60,0,50);grass(B.x,B.y,heavy?5:3,B.kx*80);
  if(B.hp<=0){
-  B.st='dead';B.ft=0;B.fallen=0;B.stun=0;B.kb=B.kb0=.32;B.kbv=2*kb*1.6/B.kb0;addExp(40);
-  floats.push({x:B.x,y:B.y-BSH-26,t:1.4,s:'+40 tu vi',c:'#9ff0d8'});
+  B.st='dead';B.ft=0;B.fallen=0;B.stun=0;B.kb=B.kb0=.32;B.kbv=2*kb*1.6/B.kb0;const g=addExp(40);
+  if(g>0)floats.push({x:B.x,y:B.y-BSH-26,t:1.4,s:'+'+Math.round(g)+' tu vi',c:'#9ff0d8'});
   hitStop(.12);shake(4,.22);SFX.play('kill');return}
  hitStop(o.stop||.045);if(heavy)shake(3,.15);SFX.play(heavy?'hitH':'hit');
  if(heavy&&busy){B.st='chase';B.cd=.9}            // đòn nặng cắt ngang đòn húc

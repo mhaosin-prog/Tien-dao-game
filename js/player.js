@@ -1,6 +1,6 @@
 // Nhân vật: hành động, vẽ sprite, nhận sát thương
 function setMed(v){P.med=v?1:0;medBtn.classList.toggle('on',!!v)}
-function toggleMed(){if(!started)return;if(P.med)setMed(0);else if(P.skill<=0&&P.atk<=0&&P.rec<=0&&P.hurt<=0&&P.ko<=0&&P.dash<=0)setMed(1)}
+function toggleMed(){if(!started||P.lock)return;if(P.med)setMed(0);else if(P.skill<=0&&P.atk<=0&&P.rec<=0&&P.hurt<=0&&P.ko<=0&&P.dash<=0)setMed(1)}
 // Đánh: tay không / thương 1 đòn; vũ khí có combo (kiếm) đánh liên hoàn 3 đòn, bấm tiếp trong lúc hoặc ngay sau đòn trước
 P.atkT=.5;P.cs=-1;P.cq=0;P.cwin=0;P.agap=0;P.atkHeld=0;P.rec=0;P.sw=0;P.pdg=0;P.stepF=-1;P.hitSet=new Set();
 const curCombo=()=>P.weapon&&P.weapon.combo?P.weapon.combo[P.cs]:null;
@@ -11,7 +11,7 @@ function startAtk(step){
  P.atk=P.atkT;
 }
 function attack(){
- if(paused||P.skill>0||P.hurt>0||P.ko>0||P.dash>0||P.rec>0)return;
+ if(paused||P.lock||P.skill>0||P.hurt>0||P.ko>0||P.dash>0||P.rec>0)return;
  const C=P.weapon&&P.weapon.combo;
  if(P.atk>0){if(C&&P.cs<C.length-1&&1-P.atk/P.atkT>.4)P.cq=1;return}   // xếp hàng đòn kế
  startAtk(C&&P.cwin>0&&P.cs<C.length-1?P.cs+1:0);
@@ -35,7 +35,7 @@ function atkFrame(){
  return C?C.fr[Math.floor(e*C.fr.length)]:Math.min(3,Math.floor(e*4));
 }
 function dash(){
- if(paused||P.skill>0||P.atk>0||P.rec>0||P.hurt>0||P.ko>0||P.dash>0||FD.to)return;
+ if(paused||P.lock||P.skill>0||P.atk>0||P.rec>0||P.hurt>0||P.ko>0||P.dash>0||FD.to)return;
  if(P.sp<DASH_COST){floats.push({x:P.x,y:P.y-150,t:.8,s:'Hết thể lực',c:'#ffd27a'});return}
  setMed(0);P.sp-=DASH_COST;P.spd=.8;P.dash=DASH_T;P.pdg=0;
  const v=V[P.dir];dust(P.x,P.y-2,6,-v[0]*70,-v[1]*20,60);SFX.play('dash');
@@ -50,7 +50,8 @@ const ATKT=.5;
 function sprite(x,y,flip,bob,sx,sy){
  const A=P.atk>0,row=P.dir==='down'?0:P.dir==='up'?1:2;
  let src,f,w,cw;
- if(P.ko>0){const e=KO_T-P.ko;f=e<.5?0:e<.9?1:e<2.4?2:e<2.8?1:0;src=koImg;cw=KCW}
+ if(P.blood>0){const e=1-P.blood/BLOOD_T;f=Math.min(3,Math.floor(e*4));src=bloodImg;cw=BLCW}   // phun máu khi khai mở thất bại
+ else if(P.ko>0){const e=KO_T-P.ko;f=e<.5?0:e<.9?1:e<2.4?2:e<2.8?1:0;src=koImg;cw=KCW}
  else if(P.med){f=Math.floor(P.t*2.5)%4;src=medImg;cw=CW}
  else if(P.hurt>0){f=P.hurt>.22?0:1;src=hurtImg;cw=HCW}
  else if(P.skill>0){const e=SKT-P.skill;f=e<.6?0:e<.8?1:e<1?2:3;src=skillImg;cw=SCW}
@@ -67,7 +68,6 @@ function sprite(x,y,flip,bob,sx,sy){
  ctx.drawImage(src,f*cw,row*CH,cw,CH,-w/2,-SH,w,SH);
  ctx.restore();
 }
-function addExp(n){P.exp+=n;while(P.exp>=100){P.exp-=100;P.lv++;floats.push({x:P.x,y:P.y-150,t:1.4,s:'Đột phá! Tầng '+P.lv,c:'#9ff0d8'})}}
 function hurtPlayer(dmg,sx,sy){
  if(P.ko>0)return;
  if(dashInv()){perfectDodge();return}   // đang Phóng: đòn đi xuyên qua

@@ -31,6 +31,7 @@ document.addEventListener('fullscreenchange',fsSync);document.addEventListener('
  function startGame(name){
   P.name=name;
   started=1;paused=0;t0=0;inp.blur();
+  beginMortal();   // phàm nhân: ngồi thiền trên đá âm dương, chờ khai mở linh căn
   document.body.classList.add('playing');
   menu.classList.add('out');setTimeout(()=>{menu.style.display='none'},400);
   toast('Chào mừng đạo hữu '+name+'!');

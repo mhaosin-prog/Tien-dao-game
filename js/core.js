@@ -7,7 +7,7 @@ const clampZ=z=>Math.max(.6,Math.min(2.5,z));
 
 // trạng thái điều khiển & nhân vật
 const held={up:0,down:0,left:0,right:0};
-const P={weapon:null,run:0,x:884,y:728,dir:'down',t:0,atk:0,hit:0,moving:false,hp:100,hurt:0,kx:0,ky:0,med:0,exp:0,lv:1,ko:0,sp:100,tired:0,spd:0,dash:0};
+const P={lock:0,root:null,blood:0,peak:0,weapon:null,run:0,x:884,y:728,dir:'down',t:0,atk:0,hit:0,moving:false,hp:100,hurt:0,kx:0,ky:0,med:0,exp:0,lv:0,ko:0,sp:100,tired:0,spd:0,dash:0};
 const Q=[];                // hạt linh khí bay lên khi tu luyện
 let runT=0,runK=0;         // chạy: bật bằng nút (runT) hoặc giữ Shift (runK)
 const KO_T=3.2;            // thời gian gục ngã
