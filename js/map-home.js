@@ -18,6 +18,10 @@ function resolve(o,ox,oy,boar){
  if(walkOK(o.x,o.y,boar))return;
  if(walkOK(o.x,oy,boar)){o.y=oy;return}
  if(walkOK(ox,o.y,boar)){o.x=ox;return}
+ // vướng góc chéo: thử lệch hướng đi 30°/55° để trượt theo mép (lối hẹp, cầu xéo)
+ const dx=o.x-ox,dy=o.y-oy;
+ for(const a of [.52,-.52,.96,-.96]){const c=Math.cos(a),s=Math.sin(a),nx=ox+(dx*c-dy*s)*.9,ny=oy+(dx*s+dy*c)*.9;
+  if(walkOK(nx,ny,boar)){o.x=nx;o.y=ny;return}}
  o.x=ox;o.y=oy;
 }
 const LP={x:P.x,y:P.y};
