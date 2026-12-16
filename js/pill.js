@@ -102,7 +102,7 @@ const invN=id=>{const e=INV.find(i=>i.id===id);return e?e.n:0};
   setTxt($('shStone'),'💎 '+stoneN());
   document.querySelectorAll('#shop .shtab').forEach(b=>b.classList.toggle('on',b.dataset.m===mode));
   const list=mode==='buy'?buyList():sellList();
-  document.querySelectorAll('#shop .shtab').forEach(b=>b.hidden=vendor==='thuthu');$('shop').querySelector('.sht').textContent=vendor==='thuthu'?'📚 Lão Thủ Thư · Tâm Pháp Hoàng Giai':'🧓 Thương Nhân';
+  document.querySelectorAll('#shop .shtab').forEach(b=>b.hidden=vendor==='thuthu');$('shop').querySelector('.sht').textContent=vendor==='thuthu'?'📚 Lão Thủ Thư · Tâm Pháp & Công Pháp Hoàng Giai':'🧓 Thương Nhân';
   document.querySelector('#shop .shq').style.visibility=vendor==='thuthu'?'hidden':'';
   if(!list.includes(sel))sel=list[0]||null;
   grid.innerHTML=list.length?'':'<div class="shempty">Chưa có yêu liệu để bán.<br>Giết yêu thú ở Hoang Dã để nhặt yêu liệu.</div>';
@@ -139,6 +139,6 @@ const invN=id=>{const e=INV.find(i=>i.id===id);return e?e.n:0};
  // nút "Mua Đan Dược" hiện khi đứng gần Thương Nhân
  window.updateShopBtn=()=>{let v=null;
   if(scene==='town'&&npcInit&&!P.lock)for(const n of NPCS)if((n.k==='merchant'||n.k==='thuthu')&&n.near<170){v=n.k;break}
-  setHid(btn,!v);if(v&&v!==vendor){vendor=v;btn.querySelector('b').textContent=v==='thuthu'?'📚 Mua Tâm Pháp':'🛒 Mua Đan Dược';if(!sh.hidden)open()}
+  setHid(btn,!v);if(v&&v!==vendor){vendor=v;btn.querySelector('b').textContent=v==='thuthu'?'📚 Mua Công Pháp':'🛒 Mua Đan Dược';if(!sh.hidden)open()}
   if(!v&&!sh.hidden)close()};
 })();

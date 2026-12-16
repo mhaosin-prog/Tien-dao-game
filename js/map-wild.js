@@ -34,7 +34,9 @@ const CG=160,CGW=Math.ceil(WW/CG),CGH=Math.ceil(WH/CG);let CGRID=null;
  const reg=(x,y)=>{const dx=x-CX,dy=y-CY;return Math.hypot(dx,dy)<5?'c':Math.abs(dx)>Math.abs(dy)?(dx>0?'e':'w'):(dy>0?'s':'n')};
  const nearRoad=(x,y,m)=>Math.abs(y-35.5)<m||Math.abs(x-48)<m;
  for(let y=0;y<MH;y++)for(let x=0;x<MW;x++){const r=hs(x,y),g=reg(x,y);
-  GR.push(g==='w'?(r<.5?'g2':r<.8?'g3':r<.9?'g1':r<.95?'f0':'clov'):r<.8?'g0':r<.88?'g1':r<.92?'f0':r<.96?'f1':r<.98?'clov':'flw')}
+  // ranh giới vùng Tây hoà dần trong dải ~8 ô (nhiễu theo ô) thay vì cắt thẳng theo đường chéo
+  const dx=x-CX,dy=y-CY,wt=Math.min(1,Math.max(0,((-dx)-Math.abs(dy))/8+.5+(hs(x+101,y+57)-.5)*.5)),isW=g!=='c'&&hs(x+37,y+91)<wt;
+  GR.push(isW?(r<.5?'g2':r<.8?'g3':r<.9?'g1':r<.95?'f0':'clov'):r<.8?'g0':r<.88?'g1':r<.92?'f0':r<.96?'f1':r<.98?'clov':'flw')}
  const set=(x,y,n)=>{GR[y*MW+x]=n};
  // sông ngang phía nam (y 54-57)
  for(let x=0;x<MW;x++){set(x,54,'rvN'+((x*7+3)%5));set(x,55,hs(x,55)>.9?'rvR0':'rvW'+(x&1));set(x,56,hs(x,56)>.9?'rvR1':'rvW'+((x+1)&1));set(x,57,'rvS'+((x*5+1)%5))}
@@ -99,10 +101,22 @@ function walkWild(x,y,boar){
 }
 function walkOK(x,y,boar){if(boar&&ES.wall&&inWall(x,y))return false;return scene==='home'?walkHome(x,y,boar):scene==='town'?walkTown(x,y)&&!npcBlock(x,y):walkWild(x,y,boar)}
 function drawT(n,tx,ty){const r=A[n];ctx.drawImage(atlasImg,r[0]+3,r[1]+3,r[2]-6,r[3]-6,tx*TL-.5,ty*TL-.5,TL+1,TL+1)}
+// ô cỏ ba lá đậm (g2/g3): cạnh nào giáp ô cỏ thường thì làm mờ dần, khỏi lộ đường cắt vuông
+const DENSE={g2:1,g3:1},FEA={};
+const dense=(x,y)=>x<0||y<0||x>=MW||y>=MH||DENSE[GR[y*MW+x]]===1;
+function featherTile(n,m){const k=n+m;if(FEA[k])return FEA[k];const r=A[n],S=r[2]-6,c=document.createElement('canvas');c.width=c.height=S;const g=c.getContext('2d');
+ g.drawImage(atlasImg,r[0]+3,r[1]+3,S,S,0,0,S,S);g.globalCompositeOperation='destination-out';const f=S*.34;
+ const ed=[[0,0,0,f],[0,S,0,S-f],[0,0,f,0],[S,0,S-f,0]];   // trên, dưới, trái, phải
+ ed.forEach((e,i)=>{if(!(m>>i&1))return;const gr=g.createLinearGradient(e[0],e[1],e[2],e[3]);gr.addColorStop(0,'rgba(0,0,0,1)');gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.fillRect(0,0,S,S)});
+ return FEA[k]=c}
+function drawG(x,y){const n=GR[y*MW+x];if(!DENSE[n]||!atlasImg.naturalWidth){drawT(n,x,y);return}
+ const m=(dense(x,y-1)?0:1)|(dense(x,y+1)?0:2)|(dense(x-1,y)?0:4)|(dense(x+1,y)?0:8);
+ if(!m){drawT(n,x,y);return}
+ drawT('g0',x,y);ctx.drawImage(featherTile(n,m),x*TL-.5,y*TL-.5,TL+1,TL+1)}
 function drawWildGround(){
  ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
  const x0=Math.max(0,Math.floor(VIEW.x0/TL)-1),x1=Math.min(MW-1,Math.ceil(VIEW.x1/TL)),y0=Math.max(0,Math.floor(VIEW.y0/TL)-1),y1=Math.min(MH-1,Math.ceil(VIEW.y1/TL));
- for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++)drawT(GR[y*MW+x],x,y);
+ for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++)drawG(x,y);
  for(const o of OV)if(o.x>=x0-1&&o.x<=x1&&o.y>=y0-1&&o.y<=y1)drawT(o.n,o.x,o.y);
  for(const o of WALL)if(o.x>=x0-1&&o.x<=x1&&o.y>=y0-1&&o.y<=y1)drawT(o.n,o.x,o.y);
  for(const b of BRG){const r=A[b[0]];ctx.drawImage(atlasImg,r[0],r[1],r[2],r[3],b[1],b[2],b[3],b[4])}

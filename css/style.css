@@ -387,3 +387,10 @@ body:not(.playing) #admBtn{display:none}
 #med{right:57px;bottom:197px}
 .acts>.row:first-child{right:calc(100% + 6px);top:auto;bottom:150px}
 #elBar{left:42%}
+/* màn hình thấp: thu nhỏ cụm nút để không đè bản đồ nhỏ */
+@media (max-height:352px){.acts{transform:scale(.86);transform-origin:100% 100%}}
+@media (max-height:312px){.acts{transform:scale(.74);transform-origin:100% 100%}}
+/* nút ngữ cảnh (mua hàng / dùng linh thạch): góc trên bên trái bản đồ nhỏ, không che nhân vật */
+#ctxB{position:fixed;top:calc(54px + env(safe-area-inset-top,0px));right:calc(166px + env(safe-area-inset-right,0px));display:flex;flex-direction:column;align-items:flex-end;gap:8px;z-index:41;pointer-events:none}
+#ctxB>button{pointer-events:auto;width:max-content;white-space:nowrap}
+body:not(.playing) #ctxB,body:has(#cp:not([hidden])) #ctxB,body:has(#shop:not([hidden])) #ctxB,body:has(#fm:not([hidden])) #ctxB,body:has(#adm:not([hidden])) #ctxB{display:none}

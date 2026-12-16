@@ -5,7 +5,7 @@ const NPC_H={thuthu:282};const NPC_IMG={};for(const k in NPC_SHEET)NPC_IMG[k]=lo
 // toạ độ theo ảnh map (nhân TSC ra thế giới)
 const NPCS=[
  {k:'merchant',n:'Thương Nhân',x:1240,y:1000,dir:'right',fps:1.1,say:'Đan dược, công pháp quý hiếm, khách quan xem thử?'},
- {k:'thuthu',n:'Lão Thủ Thư',x:1088,y:1122,dir:'down',fps:.9,say:'Tâm pháp nhập môn, lão phu có đủ.'},
+ {k:'thuthu',n:'Lão Thủ Thư',x:1088,y:1122,dir:'down',fps:.9,say:'Tâm pháp, công pháp nhập môn, lão phu đều có.'},
  {k:'danlao',n:'Đan Lão',x:1950,y:772,dir:'down',fps:1,say:'Đan đạo cần hữu duyên, cũng cần linh thạch.'},
  {k:'smith',n:'Thợ Rèn',x:372,y:1016,dir:'right',fps:1.4,say:'Muốn rèn binh khí? Mang khoáng thạch tới đây.'},
  {k:'vill1',walk:1},{k:'vill2',walk:1},{k:'vill3',walk:1},
