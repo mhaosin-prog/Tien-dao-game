@@ -10,9 +10,16 @@ const RUSH_SP=620,RUSH_W=72;   // tông thẳng: tốc độ, bề ngang đườ
 const rushTele=()=>1.05-.06*(B.lv-1);   // tầng càng cao báo trước càng ngắn
 function laneClear(len){for(let s=40;s<len;s+=30)if(!walkOK(B.x+B.cx*s,B.y+B.cy*s,1))return false;return true}
 // o: kb quãng đẩy lùi (điểm ảnh), stop khựng hình (giây), stun choáng (giây), heavy đòn nặng (cắt được đòn húc)
+function boarDie(kb){
+ spawnDrops(B.x,B.y,B.lv);B.st='dead';B.ft=0;B.fallen=0;B.stun=0;B.kb=B.kb0=.32;B.kbv=2*kb*1.6/B.kb0;B.burn=null;B.par=0;B.frz=0;B.slow=0;
+ hitStop(.12);shake(4,.22);SFX.play('kill');
+}
+// o.dot: sát thương theo thời gian (thiêu đốt); o.el: đòn từ thuộc tính (không kích hoạt thêm hiệu ứng); o.raw: đã tính phòng thủ
 function hitBoar(dmg,o={}){
- trainHit();   // luyện Tấn Công: đủ số đòn trúng thì +1
- dmg=Math.max(1,Math.round(dmg*defMul(ST.atkT,B.def||0)));   // phòng thủ yêu thú
+ if(B.st==='dead')return;
+ if(o.dot){B.hp=Math.max(0,B.hp-dmg);floats.push({x:B.x+(Math.random()-.5)*30,y:B.y-BSH*(B.sc||1)-6,t:.6,s:'-'+dmg,c:'#ff9a4a'});TGT.b=B;TGT.t=Math.max(TGT.t,3);if(B.hp<=0)boarDie(18);return}
+ if(!o.el)trainHit();   // luyện Tấn Công: đủ số đòn trúng thì +1
+ if(!o.raw)dmg=Math.max(1,Math.round(dmg*defMul(ST.atkT,B.def||0)));   // phòng thủ yêu thú
  TGT.b=B;TGT.t=6;   // khung mục tiêu phía trên màn hình
  const kb=(o.kb||18)/(B.sc||1),heavy=!!o.heavy,busy=B.st==='tele'||B.st==='atk'||B.st==='rtele'||B.st==='rush';
  B.hp=Math.max(0,B.hp-dmg);B.fl=.13;
@@ -22,14 +29,13 @@ function hitBoar(dmg,o={}){
  B.kb=B.kb0=heavy?.22:.16;B.kbv=2*kb/B.kb0*(busy&&!heavy?.3:1);   // tốc độ giảm dần về 0 nên đi được đúng kb điểm ảnh; đang húc thì đòn nhẹ chỉ đẩy được một chút
  floats.push({x:B.x,y:B.y-BSH-12,t:o.crit?1:.8,s:'-'+dmg,c:o.crit?'#ff9a3c':undefined,big:o.crit?1:0});   // chí mạng: số to, màu cam
  dust(B.x,B.y-2,heavy?5:3,B.kx*60,0,50);grass(B.x,B.y,heavy?5:3,B.kx*80);
- if(B.hp<=0){
-  spawnDrops(B.x,B.y,B.lv);B.st='dead';B.ft=0;B.fallen=0;B.stun=0;B.kb=B.kb0=.32;B.kbv=2*kb*1.6/B.kb0;
-  hitStop(.12);shake(4,.22);SFX.play('kill');return}
+ if(B.hp<=0){boarDie(kb);return}
  hitStop((o.stop||.045)+(o.crit?.03:0));if(heavy)shake(3,.15);SFX.play(heavy?'hitH':'hit');
  if(heavy&&busy&&B.st!=='rush'){B.st='chase';B.cd=.9;if(B.rcd<2)B.rcd=2}            // đòn nặng cắt ngang đòn húc / lúc báo trước tông
  if(heavy||!busy)B.stun=Math.max(B.stun||0,o.stun||.12,B.kb0);   // choáng ít nhất hết quãng bị đẩy
  if(B.hp<=B.max*.3&&B.st!=='fear'){B.st='fear';B.at=0;floats.push({x:B.x,y:B.y-BSH-26,t:1,s:'Bỏ chạy!',c:'#ffd27a'})}
  else if(B.st==='idle'||B.st==='move'){B.st='chase';floats.push({x:B.x,y:B.y-BSH-26,t:.7,s:'!',c:'#ff6a6a'})}
+ if(!o.el)elOnHit(dmg);   // hiệu ứng thuộc tính đang bật (Hỏa, Băng, Lôi)
 }
 function slash(){for(const b of BOARS){B=b;slash1()}}
 function slash1(){
@@ -52,8 +58,8 @@ function slash1(){
 function boarDir(dx,dy){return Math.abs(dx)>=Math.abs(dy)?(dx>0?'right':'left'):(dy>0?'down':'up')}
 function updateBoar(dt){
  if(!B.lv)setBoarLv(B,rollBoarLv(B.y));   // gán cảnh giới lần đầu (SER nạp sau map)
- B.t+=dt;if(B.fl>0)B.fl-=dt;if(B.cd>0)B.cd-=dt;if(B.rcd>0)B.rcd-=dt;if(B.fin>0)B.fin-=dt;
- const step=(dx,dy)=>{const ox=B.x,oy=B.y;B.x+=dx;B.y+=dy;resolve(B,ox,oy,1)};
+ boarStatus(dt);B.t+=dt;if(B.fl>0)B.fl-=dt;if(B.cd>0)B.cd-=dt;if(B.rcd>0)B.rcd-=dt;if(B.fin>0)B.fin-=dt;
+ const sm=B.slow>0?.6:1,step=(dx,dy)=>{const ox=B.x,oy=B.y;B.x+=dx*sm;B.y+=dy*sm;resolve(B,ox,oy,1)};   // Băng: chậm 40%
  if(B.kb>0){B.kb-=dt;const s=B.kbv*Math.max(0,B.kb/B.kb0);step(B.kx*s*dt,B.ky*s*dt);if(Math.random()<dt*28)dust(B.x,B.y-2,1,0,0,20,.8)}   // trượt lùi, cày bụi
  if(B.st==='dead'){
   B.ft+=dt;
@@ -83,7 +89,8 @@ function updateBoar(dt){
   if(aggro){B.st='chase';floats.push({x:B.x,y:B.y-BSH-12,t:.7,s:'!',c:'#ff6a6a'})}
   else if(B.tm<=0){B.st='idle';B.tm=1+Math.random()*1.5}}
  else if(B.st==='chase'){
-  if(P.ko>0||d>480){B.st='idle';B.tm=1.5;return}   // đuổi xa hơn để kịp tông khi người chơi bỏ chạy
+  if(P.ko>0||d>480){B.st='idle';B.tm=1.5;return}
+  if(boarVsWall())return;   // bị tường đất chặn: húc tường   // đuổi xa hơn để kịp tông khi người chơi bỏ chạy
   B.dir=boarDir(dx,dy);
   if(B.rcd<=0&&B.cd<=0&&d>170&&d<400){const n=Math.hypot(dx,dy)||1;B.cx=dx/n;B.cy=dy/n;B.rlen=Math.min(480,d+130);
    if(laneClear(B.rlen)){B.st='rtele';B.tt=rushTele();B.tt0=B.tt;if(nearP())SFX.play('grunt');floats.push({x:B.x,y:B.y-BSH*B.sc-24,t:.8,s:'Tông!',c:'#ff6a6a'});return}
@@ -109,7 +116,7 @@ function updateBoar(dt){
   const want=RUSH_SP*dt,ox=B.x,oy=B.y;step(B.cx*want,B.cy*want);const got=Math.hypot(B.x-ox,B.y-oy);B.rd+=got;
   if(Math.random()<dt*40)dust(B.x-B.cx*26,B.y-2,1,-B.cx*70,0,40);
   if(!B.hit&&Math.hypot(P.x-B.x,(P.y-B.y)*1.2)<66){B.hit=1;hurtPlayer(Math.round(B.atk*1.8),B.x-B.cx*40,B.y-B.cy*40)}
-  if(got<want*.35){B.st='chase';B.stun=.9;B.rcd=5+Math.random()*3;B.cd=1;shake(3,.15);dust(B.x+B.cx*20,B.y-4,8,0,0,80,1.2);if(nearP())SFX.play('hitH');
+  if(got<want*.35){if(ES.wall&&Math.hypot(B.x-ES.wall.x,B.y-ES.wall.y)<140)wallHit(2);B.st='chase';B.stun=.9;B.rcd=5+Math.random()*3;B.cd=1;shake(3,.15);dust(B.x+B.cx*20,B.y-4,8,0,0,80,1.2);if(nearP())SFX.play('hitH');
    floats.push({x:B.x,y:B.y-BSH*B.sc-24,t:1,s:'Choáng!',c:'#ffd27a'})}   // đâm vào vật cản: choáng, cơ hội phản công
   else if(B.rd>=B.rlen){B.st='chase';B.rcd=5+Math.random()*3-B.lv*.3;B.cd=.8;if(!B.hit)floats.push({x:B.x,y:B.y-BSH*B.sc-12,t:.6,s:'Hụt',c:'#bfeee0'})}}
 }
@@ -132,6 +139,7 @@ const TC=document.createElement('canvas');TC.width=BC;TC.height=BH;const tcx=TC.
 function tinted(sx,sy,col){tcx.globalCompositeOperation='source-over';tcx.clearRect(0,0,BC,BH);tcx.drawImage(boarImg,sx,sy,BC,BH,0,0,BC,BH);
  tcx.globalCompositeOperation='source-atop';tcx.fillStyle=col;tcx.fillRect(0,0,BC,BH);return TC}
 function drawBoar(){
+ boarFxBack();
  const row=B.dir==='down'?0:B.dir==='up'?1:2;
  let f,grp=B.st,ox=0,oy=0,al=1;
  if(B.st==='dead'){if(B.ft>3.3)return;f=B.ft<.22?0:B.ft<.5?1:2;if(B.ft>2.3){const k=B.ft-2.3;al=Math.max(0,1-k);oy=k*6}}   // nằm một lúc rồi chìm, mờ dần
@@ -149,6 +157,7 @@ function drawBoar(){
  if(B.fl>0){ctx.globalAlpha=al*Math.min(1,B.fl/.1)*.85;ctx.drawImage(tinted(sx,sy,'#fff'),0,0,BC,BH,-BW/2,-BSH,BW,BSH)}
  else if(B.st==='tele'||B.st==='rtele'){ctx.globalAlpha=al*(.2+.35*(.5+.5*Math.sin(B.t*26)));ctx.drawImage(tinted(sx,sy,'#ff3b2f'),0,0,BC,BH,-BW/2,-BSH,BW,BSH)}
  ctx.restore();
+ boarFxFront();
  if(B.st!=='dead'&&al>.5){
   const hy=B.y-BSH*B.sc-8;
   ctx.fillStyle='#e6f2ef';ctx.fillRect(B.x-22,hy,44,5);
