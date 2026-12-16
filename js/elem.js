@@ -4,9 +4,13 @@
 const EL_KEYS=['kim','moc','thuy','hoa','tho','loi','am','bang'],EL_FX={};
 for(const k of EL_KEYS)EL_FX[k]=loadImg('fx/'+k+'.webp');
 const EL={};   // thuộc tính đang bật
-const EL_COST={kim:.015,moc:.02,thuy:.015,hoa:.015,loi:.015,am:.02,bang:.015};   // phần Linh Khí tối đa tiêu hao mỗi giây
+const EL_COST={kim:.03,moc:.035,thuy:.03,hoa:.03,loi:.03,am:.035,bang:.03};   // phần Linh Khí tối đa tiêu hao mỗi giây
+// số thuộc tính bật cùng lúc theo kỳ: Sơ Kỳ 1, Trung Kỳ 2, Hậu Kỳ 3, Đỉnh Phong 4
+const elMax=()=>P.lv>=1?[1,2,3,4][phaseIdx(P.lv)]:0;
+// cảnh giới áp chế: đánh yêu thú cao tầng hơn thì tỉ lệ khống chế / phản đòn giảm một nửa mỗi tầng chênh lệch
+const elSup=b=>{const d=(b&&b.lv||1)-Math.max(1,P.lv);return d>0?Math.pow(.5,d):1};
 const EL_INFO={
- kim:'Kim Cương Hộ Thể: Phòng Thủ +40%',moc:'Mộc Sinh: hồi 2% Sinh Lực mỗi giây',thuy:'Thủy Nhu: giảm 25% sát thương nhận',
+ kim:'Kim Cương Hộ Thể: Phòng Thủ +25%',moc:'Mộc Sinh: hồi 1,5% Sinh Lực mỗi giây',thuy:'Thủy Nhu: giảm 15% sát thương nhận',
  hoa:'Hỏa Viêm: đòn trúng bùng lửa, thiêu đốt 3 giây',tho:'Thổ Tường: dựng tường đất chặn yêu thú',
  loi:'Lôi Đình: có tỉ lệ làm tê liệt, hiếm khi giáng sét',am:'Ám Ảnh: có tỉ lệ phản đòn, nguy cấp thì dịch chuyển',bang:'Hàn Băng: đòn trúng làm chậm, có tỉ lệ đóng băng'};
 const THO_COST=.25,THO_CD=12,THO_T=8,THO_HP=4;   // tường đất: tốn 25% Linh Khí, hồi 12 giây, đứng 8 giây, chịu 4 đòn (đòn tông tính 2)
@@ -20,8 +24,8 @@ function fxDraw(k,row,f,x,y,s,a=1,flip=false,sx=1){
  ctx.drawImage(img,f*256,row*256,256,256,-s/2,-s/2,s,s);ctx.restore();
 }
 function fxPlay(k,row,x,y,s,dur=.45,o={}){FXA.push(Object.assign({k,row,x,y,s,dur,t:0},o))}
-function elemMod(s){if(EL.kim)s.def=Math.round(s.def*1.4)}   // gọi cuối calcStats
-const elDmgMul=()=>EL.thuy?.75:1;   // Thủy: dòng nước nuốt bớt sát thương
+function elemMod(s){if(EL.kim)s.def=Math.round(s.def*1.25)}   // gọi cuối calcStats
+const elDmgMul=()=>EL.thuy?.85:1;   // Thủy: dòng nước nuốt bớt sát thương
 // ===== bật / tắt =====
 function elToggle(k){
  if(!elOwn(k)){toast('Linh căn không có thuộc tính '+ELI[k].n);return}
@@ -29,6 +33,7 @@ function elToggle(k){
  if(k==='tho'){castWall();return}
  if(EL[k]){delete EL[k];if(k==='kim')refreshStats();return}
  if(P.mp<ST.mp*EL_COST[k]*2){toast('Linh Khí không đủ');return}
+ const on=Object.keys(EL).length;if(on>=elMax()){toast('Luyện Khí '+phaseOf(P.lv)+' chỉ vận được '+elMax()+' thuộc tính cùng lúc');return}
  EL[k]=1;if(k==='kim')refreshStats();
  SFX.play('absorb');toast(EL_INFO[k]+' · tốn '+Math.round(EL_COST[k]*1000)/10+'% Linh Khí/giây');
  spark(P.x,P.y-60,ELI[k].c,10,80,.8,30);
@@ -45,7 +50,8 @@ function castWall(){
 }
 function inWall(x,y){const w=ES.wall;if(!w||w.st==='break')return false;
  return w.side?Math.abs(x-w.x)<26&&Math.abs(y-w.y)<62:Math.abs(x-w.x)<80&&Math.abs(y-w.y)<20}
-function wallHit(n){const w=ES.wall;if(!w||w.st==='break')return;w.hp-=n;dust(w.x,w.y-30,5,0,0,70,1);shake(2,.12);
+function wallHit(n){const w=ES.wall;if(!w||w.st==='break')return;w.hp-=n*(1+Math.max(0,(B&&B.lv||1)-P.lv)*.5);   // yêu thú cao tầng phá tường nhanh hơn
+dust(w.x,w.y-30,5,0,0,70,1);shake(2,.12);
  if(w.hp<=0){w.st='break';w.t=0;SFX.play('kill')}else SFX.play('hitH')}
 // yêu thú đứng sát tường thì húc tường (gọi từ updateBoar)
 function boarVsWall(){const w=ES.wall;if(!w||w.st!=='up'||B.cd>0)return false;
@@ -54,19 +60,20 @@ function boarVsWall(){const w=ES.wall;if(!w||w.st!=='up'||B.cd>0)return false;
 // ===== khi đánh trúng yêu thú =====
 function elOnHit(dmg){
  const sc=B.sc||1,cx=B.x,cy=B.y-40*sc;
- if(EL.hoa){fxPlay('hoa',0,cx,cy,170*sc,.4);B.burn={t:3,dps:Math.max(1,dmg*.15),tk:0}}
- if(EL.bang){B.slow=2;fxPlay('bang',0,cx,cy,140*sc,.35);
-  if(Math.random()<.08&&!(B.frz>0)){B.frz=2;B.frz0=2;B.stun=Math.max(B.stun||0,2);floats.push({x:B.x,y:B.y-BSH*sc-30,t:1,s:'Đóng Băng!',c:'#bfeeff'})}}
+ const sup=elSup(B),cc=!(B.ccImm>0)&&!(B.stun>0);   // vừa bị khống chế xong thì miễn khống chế 3 giây
+ if(EL.hoa){fxPlay('hoa',0,cx,cy,170*sc,.4);B.burn={t:3,dps:Math.max(1,dmg*.1),tk:0}}
+ if(EL.bang){B.slow=1.5;fxPlay('bang',0,cx,cy,140*sc,.35);
+  if(cc&&Math.random()<.05*sup){const t=1.5*Math.sqrt(sup);B.frz=t;B.frz0=t;B.stun=Math.max(B.stun||0,t);B.ccImm=t+3;floats.push({x:B.x,y:B.y-BSH*sc-30,t:1,s:'Đóng Băng!',c:'#bfeeff'})}}
  if(EL.loi){
-  if(Math.random()<.04){const d=Math.max(1,Math.round(ST.atkT*1.5*defMul(ST.atkT,B.def||0)));
+  if(Math.random()<.03*sup){const d=Math.max(1,Math.round(ST.atkT*1.2*defMul(ST.atkT,B.def||0)));
    fxPlay('loi',2,B.x,B.y-150,340,.55);shake(5,.25);floats.push({x:B.x,y:B.y-BSH*sc-40,t:1.2,s:'Lôi Kích!',c:'#e0c8ff',big:1});
-   hitBoar(d,{el:1,raw:1,kb:10,stun:1.5});if(B.st==='dead')return}
-  else if(Math.random()<.12)paralyze(1.2)}
+   hitBoar(d,{el:1,raw:1,kb:10,stun:cc?1.2*Math.sqrt(sup):0});if(B.st==='dead')return;if(cc)B.ccImm=4}
+  else if(cc&&Math.random()<.08*sup)paralyze(1)}
 }
-function paralyze(t){if(B.st==='dead')return;B.par=Math.max(B.par||0,t);B.stun=Math.max(B.stun||0,t);floats.push({x:B.x,y:B.y-BSH*(B.sc||1)-30,t:.9,s:'Tê liệt!',c:'#d8b8ff'})}
+function paralyze(t){if(B.st==='dead'||B.ccImm>0)return;t*=Math.sqrt(elSup(B));B.par=Math.max(B.par||0,t);B.stun=Math.max(B.stun||0,t);B.ccImm=t+3;floats.push({x:B.x,y:B.y-BSH*(B.sc||1)-30,t:.9,s:'Tê liệt!',c:'#d8b8ff'})}
 // cập nhật trạng thái trên yêu thú (gọi đầu updateBoar)
 function boarStatus(dt){
- if(B.slow>0)B.slow-=dt;if(B.par>0)B.par-=dt;if(B.frz>0)B.frz-=dt;
+ if(B.slow>0)B.slow-=dt;if(B.par>0)B.par-=dt;if(B.frz>0)B.frz-=dt;if(B.ccImm>0)B.ccImm-=dt;
  if(B.burn&&B.st!=='dead'){const b=B.burn;b.t-=dt;b.tk+=dt;
   if(b.tk>=.5){b.tk-=.5;hitBoar(Math.max(1,Math.round(b.dps*.5)),{dot:1})}
   if(b.t<=0)B.burn=null}
@@ -74,13 +81,14 @@ function boarStatus(dt){
 // ===== khi bị yêu thú đánh (gọi trong hurtPlayer) =====
 function elBeforeHurt(dmg,sx,sy){   // trả về true nếu né/phản hoàn toàn
  if(!EL.am||!B||B.st==='dead')return false;
- if(P.hp<ST.hp*.25&&ES.amCd<=0&&Math.random()<.35){   // nguy cấp: dịch chuyển ra xa
+ const sup=elSup(B);
+ if(P.hp<ST.hp*.25&&ES.amCd<=0&&Math.random()<.3){   // nguy cấp: dịch chuyển ra xa
   const n=Math.hypot(P.x-B.x,P.y-B.y)||1,ox=P.x,oy=P.y;let ok=0;
   for(const r of [320,260,200])for(const a of [0,.6,-.6,1.2,-1.2]){if(ok)break;const c=Math.cos(a),s=Math.sin(a),dx=((P.x-B.x)/n)*c-((P.y-B.y)/n)*s,dy=((P.x-B.x)/n)*s+((P.y-B.y)/n)*c;
    const x=P.x+dx*r,y=P.y+dy*r;if(walkOK(x,y)){P.x=x;P.y=y;LP.x=x;LP.y=y;ok=1}}
-  if(ok){ES.amCd=20;fxPlay('am',2,ox,oy-60,220,.5);fxPlay('am',2,P.x,P.y-60,220,.5);floats.push({x:P.x,y:P.y-150,t:1.2,s:'Ám Độn!',c:'#d8b8ff'});SFX.play('perfect');return true}
+  if(ok){ES.amCd=30;fxPlay('am',2,ox,oy-60,220,.5);fxPlay('am',2,P.x,P.y-60,220,.5);floats.push({x:P.x,y:P.y-150,t:1.2,s:'Ám Độn!',c:'#d8b8ff'});SFX.play('perfect');return true}
  }
- if(Math.random()<.25){   // phản đòn: cổng hư vô nuốt đòn rồi trả về
+ if(Math.random()<.15*sup){   // phản đòn: cổng hư vô nuốt đòn rồi trả về (yêu thú cao tầng khó phản)
   const d=Math.max(1,Math.round(dmg*defMul(B.atk,B.def||0)));
   fxPlay('am',1,P.x,P.y-62,215,.45,{flip:sx>P.x});floats.push({x:P.x,y:P.y-150,t:1,s:'Phản Kích!',c:'#d8b8ff'});
   const b=B;hitBoar(d,{el:1,raw:1,kb:24,stun:.3});B=b;return true}
@@ -89,18 +97,19 @@ function elBeforeHurt(dmg,sx,sy){   // trả về true nếu né/phản hoàn to
 function elAfterHurt(sx){
  if(EL.kim)ES.kimHit=.4;
  if(EL.thuy){ES.thuyHit=.45;ES.thuyFlip=sx>P.x}
- if(EL.loi&&B&&B.st!=='dead'&&Math.random()<.2)paralyze(1.2);
+ if(EL.loi&&B&&B.st!=='dead'&&Math.random()<.12*elSup(B))paralyze(1);
 }
 // ===== mỗi khung =====
 function updateElem(dt){
  if(ES.thoCd>0)ES.thoCd-=dt;if(ES.amCd>0)ES.amCd-=dt;if(ES.kimHit>0)ES.kimHit-=dt;if(ES.thuyHit>0)ES.thuyHit-=dt;
+ while(Object.keys(EL).length>elMax()){const k=Object.keys(EL).pop();delete EL[k];refreshStats()}
  for(const k in EL){
   if(!elOwn(k)){delete EL[k];continue}
   const c=EL_COST[k]*ST.mp*dt;
   if(P.mp<c){delete EL[k];if(k==='kim')refreshStats();toast('Linh Khí cạn, '+ELI[k].n+' tự tắt');continue}
   P.mp-=c;
  }
- if(EL.moc&&P.hp<ST.hp&&P.ko<=0){P.hp=Math.min(ST.hp,P.hp+ST.hp*.02*dt);ES.heal+=dt;if(ES.heal>2.2){ES.heal=0;fxPlay('moc',1,P.x,P.y-62,215,.8,{follow:1})}}
+ if(EL.moc&&P.hp<ST.hp&&P.ko<=0){P.hp=Math.min(ST.hp,P.hp+ST.hp*.015*dt);ES.heal+=dt;if(ES.heal>2.2){ES.heal=0;fxPlay('moc',1,P.x,P.y-62,215,.8,{follow:1})}}
  const w=ES.wall;if(w){w.t+=dt;if(w.st==='rise'&&w.t>.35){w.st='up';w.t=0}else if(w.st==='up'&&w.t>THO_T){w.st='break';w.t=0;dust(w.x,w.y-20,8,0,0,60,1)}else if(w.st==='break'&&w.t>.7)ES.wall=null}
  for(let i=FXA.length-1;i>=0;i--){FXA[i].t+=dt;if(FXA[i].t>=FXA[i].dur)FXA.splice(i,1)}
  if(scene!=='wild')ES.wall=null;
