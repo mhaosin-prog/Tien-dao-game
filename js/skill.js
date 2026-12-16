@@ -53,7 +53,7 @@ function updateSwords(dt){
   if(Math.random()<dt*50)STR.push({x:s.x-Math.cos(s.ang)*18+(Math.random()-.5)*8,y:s.y-Math.sin(s.ang)*18+(Math.random()-.5)*8,t:.35,m:.35});
   if(scene==='wild')for(const b of BOARS){
    if(b.st==='dead'||s.hit.has(b))continue;
-   if(Math.hypot(s.x-b.x,(s.y-(b.y-50))*1.1)<62){s.hit.add(b);B=b;const r=rollDmg(SK_MUL,1);hitBoar(r.d,{kb:18,stop:.03,stun:.1,crit:r.crit});for(let i=0;i<6;i++)STR.push({x:s.x+(Math.random()-.5)*20,y:s.y+(Math.random()-.5)*20,t:.45,m:.45})}
+   if(Math.hypot(s.x-b.x,(s.y-(b.y-50*(b.boss?2:1)))*1.1)<62+(b.boss?40:0)){s.hit.add(b);B=b;const r=rollDmg(SK_MUL,1);hitBoar(r.d,{kb:18,stop:.03,stun:.1,crit:r.crit});for(let i=0;i<6;i++)STR.push({x:s.x+(Math.random()-.5)*20,y:s.y+(Math.random()-.5)*20,t:.45,m:.45})}
   }
  }
  for(let i=SWD.length-1;i>=0;i--)if(SWD[i].t>=SWD[i].life)SWD.splice(i,1);

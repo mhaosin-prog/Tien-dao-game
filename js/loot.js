@@ -11,9 +11,13 @@ const LOOTS=LOOT_DEF.map(([id,name,sell,p,main,desc])=>{
  it._img=loadImg('items/'+id+'.png');ITEMS[id]=it;return it;
 });
 const DROPS=[];
-const YD_P=[0,.06,.09,.13,.2,.28,.4];   // tỉ lệ Yêu Đan theo tầng yêu thú
-function spawnDrops(x,y,L=1){
- let i=0;const list=LOOTS.map(it=>({id:it.id,p:it.id==='yeu-dan-1'?YD_P[L]:it.p}));if(L>=4)list.push({id:'da-lon-rung',p:.5},{id:'nanh-lon-rung',p:.3});   // tầng cao rơi thêm
+const YD_P=[0,.06,.09,.13,.2,.28,.4,.5,.55,.6,.7,.75,.8];   // tỉ lệ Yêu Đan theo tầng yêu thú
+function spawnDrops(x,y,L=1,boss){
+ let i=0;
+ if(boss){   // boss: chắc chắn rơi nhiều yêu liệu + linh thạch
+  const add=(id,n)=>{const a=Math.random()*6.28,s=60+Math.random()*90;DROPS.push({id,n,x,y:y+4,vx:Math.cos(a)*s,vy:Math.sin(a)*s*.5,z:0,vz:260+Math.random()*80,t:0})};
+  for(let k=0;k<3;k++)add('yeu-dan-1',1);for(let k=0;k<3;k++)add('da-lon-rung',1);for(let k=0;k<2;k++)add('nanh-lon-rung',1);add(STONE_ID,40+((Math.random()*31)|0))}
+const list=LOOTS.map(it=>({id:it.id,p:it.id==='yeu-dan-1'?YD_P[L]:it.p}));if(L>=4)list.push({id:'da-lon-rung',p:.5},{id:'nanh-lon-rung',p:.3});   // tầng cao rơi thêm
  for(const it of list)if(Math.random()<it.p){const a=-1.2-Math.random()*.8+i*.9;i++;
   DROPS.push({id:it.id,x,y:y+4,vx:Math.cos(a)*70+(Math.random()-.5)*40,vy:Math.random()*30,z:0,vz:240+Math.random()*60,t:0})}
 }
@@ -25,8 +29,8 @@ function updateDrops(dt){
   if(d.t<.7||P.ko>0)continue;
   const dx=P.x-d.x,dy=P.y-d.y,dist=Math.hypot(dx,dy);
   if(dist<34){const it=ITEMS[d.id];
-   if(!invAdd(d.id,1)){if(!d.full){d.full=1;toast('Nhẫn trữ vật đã đầy')}continue}
-   floats.push({x:P.x,y:P.y-150,t:1,s:'+1 '+it.name,c:d.id==='yeu-dan-1'?'#ff9a7a':'#ffe2a0'});SFX.play('absorb');DROPS.splice(i,1);charPanel.refresh();continue}
+   if(!invAdd(d.id,d.n||1)){if(!d.full){d.full=1;toast('Nhẫn trữ vật đã đầy')}continue}
+   floats.push({x:P.x,y:P.y-150,t:1,s:'+'+(d.n||1)+' '+it.name,c:d.id==='yeu-dan-1'?'#ff9a7a':'#ffe2a0'});SFX.play('absorb');DROPS.splice(i,1);charPanel.refresh();continue}
   if(dist<150&&!d.full){const s=Math.min(dist,(180+(150-dist)*3)*dt);d.x+=dx/dist*s;d.y+=dy/dist*s}   // hút về phía người chơi
  }
 }

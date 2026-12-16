@@ -2,16 +2,16 @@
 const TELE_T=.5,BATK_T=.55;   // báo trước (dừng, cào chân, nháy đỏ) rồi húc theo hướng đã khoá
 const nearP=()=>Math.hypot(B.x-P.x,B.y-P.y)<520;
 // cảnh giới Lợn Rừng: Luyện Khí Tầng 1–6 (tầng 4 trở lên hiếm). Chỉ số = người cùng tầng × ~1,15 (yêu thú luôn nhỉnh hơn một chút)
-const BLV_W=[0,30,27,23,11,6,3],BLV_C=['','#e6f2ef','#e6f2ef','#e6f2ef','#c59bff','#ffb35a','#ff6a5a'];
+const BLV_W=[0,30,27,23,11,6,3],BLV_C=['','#e6f2ef','#e6f2ef','#e6f2ef','#c59bff','#ffb35a','#ff6a5a','#ff6a5a','#ff6a5a','#ff6a5a','#ff4a4a','#ff4a4a','#ff3030'];
 function rollBoarLv(y){let L;do{let r=Math.random()*100;L=1;while(L<6&&r>=BLV_W[L]){r-=BLV_W[L];L++}}while(y<18*TL&&L>3);return L}   // gần lối vào chỉ có tầng 1–3
-function setBoarLv(b,L){const k=SER[L];b.lv=L;b.max=b.hp=Math.round(230*k);b.atk=Math.round(23*k);b.def=Math.round(11*k);b.sc=1+.06*(L-1);b.rcd=2+Math.random()*3}
+function setBoarLv(b,L){const k=SER[L];b.lv=L;b.max=b.hp=Math.round(230*k);b.atk=Math.round(23*k);b.def=Math.round(11*k);b.sc=Math.min(1.35,1+.06*(L-1));b.rcd=2+Math.random()*3}
 const TGT={b:null,t:0};   // yêu thú đang giao chiến (hiện avatar + thanh máu phía trên)
 const RUSH_SP=620,RUSH_W=72;   // tông thẳng: tốc độ, bề ngang đường tông
 const rushTele=()=>1.05-.06*(B.lv-1);   // tầng càng cao báo trước càng ngắn
 function laneClear(len){for(let s=40;s<len;s+=30)if(!walkOK(B.x+B.cx*s,B.y+B.cy*s,1))return false;return true}
 // o: kb quãng đẩy lùi (điểm ảnh), stop khựng hình (giây), stun choáng (giây), heavy đòn nặng (cắt được đòn húc)
 function boarDie(kb){
- spawnDrops(B.x,B.y,B.lv);B.st='dead';B.ft=0;B.fallen=0;B.stun=0;B.kb=B.kb0=.32;B.kbv=2*kb*1.6/B.kb0;B.burn=null;B.par=0;B.frz=0;B.slow=0;
+ spawnDrops(B.x,B.y,B.lv,B.boss);if(B.boss){banner.s=BOSS_NAME+' đã bị hạ!';banner.t=3.5;shake(8,.5)}B.st='dead';B.ft=0;B.fallen=0;B.stun=0;B.kb=B.kb0=.32;B.kbv=2*kb*1.6/B.kb0;B.burn=null;B.par=0;B.frz=0;B.slow=0;
  hitStop(.12);shake(4,.22);SFX.play('kill');
 }
 // o.dot: sát thương theo thời gian (thiêu đốt); o.el: đòn từ thuộc tính (không kích hoạt thêm hiệu ứng); o.raw: đã tính phòng thủ
@@ -21,7 +21,7 @@ function hitBoar(dmg,o={}){
  if(!o.el)trainHit();   // luyện Tấn Công: đủ số đòn trúng thì +1
  if(!o.raw)dmg=Math.max(1,Math.round(dmg*defMul(ST.atkT,B.def||0)));   // phòng thủ yêu thú
  TGT.b=B;TGT.t=6;   // khung mục tiêu phía trên màn hình
- const kb=(o.kb||18)/(B.sc||1),heavy=!!o.heavy,busy=B.st==='tele'||B.st==='atk'||B.st==='rtele'||B.st==='rush';
+ const kb=(o.kb||18)/(B.sc||1)/(B.boss?2.5:1),heavy=!!o.heavy,busy=B.st==='tele'||B.st==='atk'||B.st==='rtele'||B.st==='rush'||B.st==='roart'||B.st==='roar';
  B.hp=Math.max(0,B.hp-dmg);B.fl=.13;
  // hất lùi theo hướng chém, pha một phần hướng từ người chơi tới quái
  const v=V[P.dir],n=Math.hypot(B.x-P.x,B.y-P.y)||1;
@@ -31,9 +31,9 @@ function hitBoar(dmg,o={}){
  dust(B.x,B.y-2,heavy?5:3,B.kx*60,0,50);grass(B.x,B.y,heavy?5:3,B.kx*80);
  if(B.hp<=0){boarDie(kb);return}
  hitStop((o.stop||.045)+(o.crit?.03:0));if(heavy)shake(3,.15);SFX.play(heavy?'hitH':'hit');
- if(heavy&&busy&&B.st!=='rush'){B.st='chase';B.cd=.9;if(B.rcd<2)B.rcd=2}            // đòn nặng cắt ngang đòn húc / lúc báo trước tông
- if(heavy||!busy)B.stun=Math.max(B.stun||0,o.stun||.12,B.kb0);   // choáng ít nhất hết quãng bị đẩy
- if(B.hp<=B.max*.3&&B.st!=='fear'){B.st='fear';B.at=0;floats.push({x:B.x,y:B.y-BSH-26,t:1,s:'Bỏ chạy!',c:'#ffd27a'})}
+ if(heavy&&busy&&B.st!=='rush'&&!B.boss){B.st='chase';B.cd=.9;if(B.rcd<2)B.rcd=2}            // đòn nặng cắt ngang đòn húc / lúc báo trước tông
+ if(!B.boss&&(heavy||!busy))B.stun=Math.max(B.stun||0,o.stun||.12,B.kb0);   // boss: bá thể, đòn thường không làm khựng   // choáng ít nhất hết quãng bị đẩy
+ if(B.hp<=B.max*.3&&B.st!=='fear'&&!B.boss&&!B.guard){B.st='fear';B.at=0;floats.push({x:B.x,y:B.y-BSH-26,t:1,s:'Bỏ chạy!',c:'#ffd27a'})}
  else if(B.st==='idle'||B.st==='move'){B.st='chase';floats.push({x:B.x,y:B.y-BSH-26,t:.7,s:'!',c:'#ff6a6a'})}
  if(!o.el)elOnHit(dmg);   // hiệu ứng thuộc tính đang bật (Hỏa, Băng, Lôi)
 }
@@ -46,14 +46,14 @@ function slash1(){
   const v=V[P.dir],W=P.weapon,cx=P.x+v[0]*C.reach,cy=P.y-45+v[1]*40;
   if(C.thrust){   // đâm: trúng mọi con nằm trên đường đâm
    const L=C.reach+20,dx=B.x-P.x,dy=(B.y-30)-(P.y-45),along=dx*v[0]+dy*v[1],side=Math.abs(dx*v[1]-dy*v[0]);
-   if(along>0&&along<L&&side<46){P.hitSet.add(B);const r=rollDmg(C.mul);hitBoar(r.d,Object.assign({crit:r.crit},C))}return}
-  if(Math.hypot(cx-B.x,cy-(B.y-30))<C.rad){P.hitSet.add(B);const r=rollDmg(C.mul);hitBoar(r.d,Object.assign({crit:r.crit},C))}
+   if(along>0&&along<L+(B.boss?30:0)&&side<46+(B.boss?34:0)){P.hitSet.add(B);const r=rollDmg(C.mul);hitBoar(r.d,Object.assign({crit:r.crit},C))}return}
+  if(Math.hypot(cx-B.x,cy-(B.y-30))<C.rad+(B.boss?38:0)){P.hitSet.add(B);const r=rollDmg(C.mul);hitBoar(r.d,Object.assign({crit:r.crit},C))}
   return;
  }
  const f=Math.floor((1-P.atk/P.atkT)*4),v=V[P.dir];
  if((f!==1&&f!==2)||P.hit>=f)return;
  const cx=P.x+v[0]*(f===2?72:55),cy=P.y-45+v[1]*40;
- if(Math.hypot(cx-B.x,cy-(B.y-30))<(f===2?85:72)){P.hit=f;P.hitSet.add(B);const r=rollDmg(f===2?2:1);hitBoar(r.d,{kb:f===2?28:16,stop:f===2?.06:.04,stun:.12,crit:r.crit})}
+ if(Math.hypot(cx-B.x,cy-(B.y-30))<(f===2?85:72)+(B.boss?38:0)){P.hit=f;P.hitSet.add(B);const r=rollDmg(f===2?2:1);hitBoar(r.d,{kb:f===2?28:16,stop:f===2?.06:.04,stun:.12,crit:r.crit})}
 }
 function boarDir(dx,dy){return Math.abs(dx)>=Math.abs(dy)?(dx>0?'right':'left'):(dy>0?'down':'up')}
 function updateBoar(dt){
@@ -64,8 +64,9 @@ function updateBoar(dt){
  if(B.st==='dead'){
   B.ft+=dt;
   if(!B.fallen&&B.ft>=.5){B.fallen=1;dust(B.x,B.y-2,10,0,0,90,1.3);grass(B.x,B.y,6,0,120);if(nearP())SFX.play('fall')}   // đổ xuống đất
+  if(B.boss||B.guard){if(B.boss&&B.ft>BOSS_RESP)bossRespawn();return}   // khu boss: hộ vệ hồi sinh cùng boss
   if(B.ft>6){setBoarLv(B,rollBoarLv(B.y));B.st='idle';B.tm=1.5;B.dir='down';B.fin=.6;B.kb=0;B.stun=0;
-   for(let i=0;i<40;i++){B.x=BR.x0+60+Math.random()*(BR.x1-BR.x0-120);B.y=BR.y0+40+Math.random()*(BR.y1-BR.y0-80);if(walkOK(B.x,B.y,1)&&Math.hypot(B.x-P.x,B.y-P.y)>300)break}
+   for(let i=0;i<40;i++){B.x=BR.x0+60+Math.random()*(BR.x1-BR.x0-120);B.y=BR.y0+40+Math.random()*(BR.y1-BR.y0-80);if(walkOK(B.x,B.y,1)&&Math.hypot(B.x-P.x,B.y-P.y)>300&&!inBossZone(B.x,B.y,3*TL))break}
    setBoarLv(B,rollBoarLv(B.y))}
   return}
  if(B.stun>0){B.stun-=dt;return}   // choáng: đứng khựng
@@ -82,21 +83,31 @@ function updateBoar(dt){
   }
   if(B.hp>=B.max*.6){B.st='idle';B.tm=1}
   return}
- const aggro=P.ko<=0&&d<150&&!BUFF['an-tuc'];   // Ẩn Tức Đan: không chủ động lao vào
+ const elite=B.boss||B.guard;
+ const aggro=elite?P.ko<=0&&inBossZone(P.x,P.y):P.ko<=0&&d<150&&!BUFF['an-tuc'];   // khu boss: ai vào cũng bị tấn công; Ẩn Tức Đan chỉ qua mặt lợn thường
  if(B.st==='idle'){B.tm-=dt;if(aggro){B.st='chase';B.dir=boarDir(dx,dy);floats.push({x:B.x,y:B.y-BSH-12,t:.7,s:'!',c:'#ff6a6a'})}
-  else if(B.tm<=0){B.st='move';B.tm=1.2+Math.random()*1.2;const a=Math.random()*6.28;B.wx=Math.cos(a);B.wy=Math.sin(a);B.dir=boarDir(B.wx,B.wy)}}
+  else if(B.tm<=0){B.st='move';B.tm=1.2+Math.random()*1.2;const a=Math.random()*6.28;B.wx=Math.cos(a);B.wy=Math.sin(a);
+   if(elite&&Math.hypot(B.hx-B.x,B.hy-B.y)>110){const n=Math.hypot(B.hx-B.x,B.hy-B.y);B.wx=(B.hx-B.x)/n;B.wy=(B.hy-B.y)/n}   // canh quanh chỗ đứng
+   B.dir=boarDir(B.wx,B.wy)}}
  else if(B.st==='move'){B.tm-=dt;mv(B.wx,B.wy,38);
   if(aggro){B.st='chase';floats.push({x:B.x,y:B.y-BSH-12,t:.7,s:'!',c:'#ff6a6a'})}
   else if(B.tm<=0){B.st='idle';B.tm=1+Math.random()*1.5}}
  else if(B.st==='chase'){
-  if(P.ko>0||d>480){B.st='idle';B.tm=1.5;return}
+  if(P.ko>0||(elite?!inBossZone(P.x,P.y,250):d>480)){B.st=elite?'home':'idle';B.tm=1.5;return}
   if(boarVsWall())return;   // bị tường đất chặn: húc tường   // đuổi xa hơn để kịp tông khi người chơi bỏ chạy
   B.dir=boarDir(dx,dy);
+  if(B.boss&&B.roarCd<=0&&B.cd<=0&&d<210){B.st='roart';B.tt=ROAR_T;B.roarCd=8+Math.random()*3;SFX.play('grunt');floats.push({x:B.x,y:B.y-BSH*B.sc-30,t:.9,s:'Gầm!',c:'#ff6a6a',big:1});return}
   if(B.rcd<=0&&B.cd<=0&&d>170&&d<400){const n=Math.hypot(dx,dy)||1;B.cx=dx/n;B.cy=dy/n;B.rlen=Math.min(480,d+130);
    if(laneClear(B.rlen)){B.st='rtele';B.tt=rushTele();B.tt0=B.tt;if(nearP())SFX.play('grunt');floats.push({x:B.x,y:B.y-BSH*B.sc-24,t:.8,s:'Tông!',c:'#ff6a6a'});return}
    B.rcd=1}   // vướng vật cản: thử lại sau
   if(d<110&&B.cd<=0){B.st='tele';B.tt=TELE_T;const n=Math.hypot(dx,dy)||1;B.cx=dx/n;B.cy=dy/n;if(nearP())SFX.play('grunt')}
-  else mv(dx,dy,92)}
+  else mv(dx,dy,B.boss?105:92)}
+ else if(B.st==='home'){   // rời khu boss: quay về chỗ canh, hồi máu dần
+  const hx=B.hx-B.x,hy=B.hy-B.y,hd=Math.hypot(hx,hy);B.hp=Math.min(B.max,B.hp+B.max*.12*dt);
+  if(aggro){B.st='chase';return}
+  if(hd<24){B.st='idle';B.tm=1}else{B.dir=boarDir(hx,hy);mv(hx,hy,115)}}
+ else if(B.st==='roart'){B.tt-=dt;B.dir=boarDir(dx,dy);if(B.tt<=0){B.st='roar';B.at=.55;bossRoarHit()}}   // Gầm Chấn: báo trước rồi sóng xung kích
+ else if(B.st==='roar'){B.at-=dt;if(B.at<=0){B.st='chase';B.cd=.8}}
  else if(B.st==='tele'){   // báo trước: đứng lại cào chân, nháy đỏ; 0,15 giây cuối khoá hướng húc
   B.tt-=dt;
   if(B.tt>.15){const n=Math.hypot(dx,dy)||1;B.cx=dx/n;B.cy=dy/n;B.dir=boarDir(dx,dy)}
@@ -105,7 +116,7 @@ function updateBoar(dt){
  else if(B.st==='atk'){   // húc thẳng theo hướng đã khoá: né sang bên hoặc Phóng xuyên qua để tránh
   B.at-=dt;const k=1-B.at/BATK_T;
   if(k<.55){const sp=330*(1-k/.55*.75);step(B.cx*sp*dt,B.cy*sp*dt);if(Math.random()<dt*30)dust(B.x-B.cx*26,B.y-2,1,-B.cx*50,0,30)}
-  if(!B.hit&&k>.08&&k<.6&&Math.hypot(P.x-B.x,(P.y-B.y)*1.2)<62){B.hit=1;hurtPlayer(B.atk,B.x,B.y)}
+  if(!B.hit&&k>.08&&k<.6&&Math.hypot(P.x-B.x,(P.y-B.y)*1.2)<(B.boss?90:62)){B.hit=1;hurtPlayer(B.atk,B.x,B.y)}
   if(B.at<=0){B.st='chase';B.cd=1.1+Math.random()*.5;if(!B.hit)floats.push({x:B.x,y:B.y-BSH-12,t:.6,s:'Hụt',c:'#bfeee0'})}}
  else if(B.st==='rtele'){   // báo trước tông thẳng: hiện đường tông trên mặt đất, 30% đầu còn xoay theo người chơi rồi khoá hướng
   B.tt-=dt;
@@ -115,7 +126,7 @@ function updateBoar(dt){
  else if(B.st==='rush'){   // lao thẳng theo đường đã khoá: tránh ra khỏi đường hoặc Phóng xuyên qua (né hoàn hảo)
   const want=RUSH_SP*dt,ox=B.x,oy=B.y;step(B.cx*want,B.cy*want);const got=Math.hypot(B.x-ox,B.y-oy);B.rd+=got;
   if(Math.random()<dt*40)dust(B.x-B.cx*26,B.y-2,1,-B.cx*70,0,40);
-  if(!B.hit&&Math.hypot(P.x-B.x,(P.y-B.y)*1.2)<66){B.hit=1;hurtPlayer(Math.round(B.atk*1.8),B.x-B.cx*40,B.y-B.cy*40)}
+  if(!B.hit&&Math.hypot(P.x-B.x,(P.y-B.y)*1.2)<(B.boss?95:66)){B.hit=1;hurtPlayer(Math.round(B.atk*1.8),B.x-B.cx*40,B.y-B.cy*40)}
   if(got<want*.35){if(ES.wall&&Math.hypot(B.x-ES.wall.x,B.y-ES.wall.y)<140)wallHit(2);B.st='chase';B.stun=.9;B.rcd=5+Math.random()*3;B.cd=1;shake(3,.15);dust(B.x+B.cx*20,B.y-4,8,0,0,80,1.2);if(nearP())SFX.play('hitH');
    floats.push({x:B.x,y:B.y-BSH*B.sc-24,t:1,s:'Choáng!',c:'#ffd27a'})}   // đâm vào vật cản: choáng, cơ hội phản công
   else if(B.rd>=B.rlen){B.st='chase';B.rcd=5+Math.random()*3-B.lv*.3;B.cd=.8;if(!B.hit)floats.push({x:B.x,y:B.y-BSH*B.sc-12,t:.6,s:'Hụt',c:'#bfeee0'})}}
@@ -125,7 +136,7 @@ function drawBoarLanes(){
  if(scene!=='wild')return;
  for(const b of BOARS){if(b.st!=='rtele'&&b.st!=='tele')continue;
   if(Math.abs(b.x-P.x)>1100||Math.abs(b.y-P.y)>800)continue;
-  const L=b.st==='rtele'?b.rlen:150,W=b.st==='rtele'?RUSH_W:56,k=b.st==='rtele'?1-b.tt/b.tt0:1-b.tt/TELE_T,a=Math.atan2(b.cy,b.cx);
+  const L=b.st==='rtele'?b.rlen:150,W=(b.st==='rtele'?RUSH_W:56)*(b.boss?1.5:1),k=b.st==='rtele'?1-b.tt/b.tt0:1-b.tt/TELE_T,a=Math.atan2(b.cy,b.cx);
   ctx.save();ctx.translate(b.x,b.y-6);ctx.rotate(a);
   ctx.fillStyle='rgba(255,60,40,.14)';ctx.fillRect(0,-W/2,L,W);
   ctx.fillStyle='rgba(255,70,40,'+(.22+.18*k)+')';ctx.fillRect(0,-W/2,L*k,W);
@@ -139,6 +150,7 @@ const TC=document.createElement('canvas');TC.width=BC;TC.height=BH;const tcx=TC.
 function tinted(sx,sy,col){tcx.globalCompositeOperation='source-over';tcx.clearRect(0,0,BC,BH);tcx.drawImage(boarImg,sx,sy,BC,BH,0,0,BC,BH);
  tcx.globalCompositeOperation='source-atop';tcx.fillStyle=col;tcx.fillRect(0,0,BC,BH);return TC}
 function drawBoar(){
+ if(B.boss){drawBoss();return}
  boarFxBack();
  const row=B.dir==='down'?0:B.dir==='up'?1:2;
  let f,grp=B.st,ox=0,oy=0,al=1;
@@ -170,16 +182,16 @@ function drawBoar(){
 function drawTargetHUD(cx,y){
  const b=TGT.b;if(scene!=='wild'||!b||TGT.t<=0)return;
  if(b.st==='dead'&&b.ft>1.4){TGT.t=0;return}
- const a=Math.min(1,TGT.t/.4),w=236,h=42,x=cx-w/2,col=BLV_C[b.lv]||'#e6f2ef';
+ const a=Math.min(1,TGT.t/.4),w=b.boss?300:236,h=42,x=cx-w/2,col=BLV_C[b.lv]||'#e6f2ef';
  ctx.save();ctx.globalAlpha=a;
  ctx.fillStyle='rgba(11,20,22,.82)';ctx.strokeStyle='rgba(217,180,90,.55)';ctx.lineWidth=1;
  ctx.beginPath();ctx.roundRect?ctx.roundRect(x,y,w,h,10):ctx.rect(x,y,w,h);ctx.fill();ctx.stroke();
  const ax=x+22,ay=y+h/2;   // avatar tròn: mặt lợn rừng (khung đứng yên, hướng xuống)
  ctx.save();ctx.beginPath();ctx.arc(ax,ay,17,0,7);ctx.fillStyle='#2a3a36';ctx.fill();ctx.clip();
- if(boarImg.complete)ctx.drawImage(boarImg,52,18,106,106,ax-19,ay-17,38,38);ctx.restore();
+ if(b.boss){if(bossImg.complete)ctx.drawImage(bossImg,62,22,128,128,ax-19,ay-17,38,38)}else if(boarImg.complete)ctx.drawImage(boarImg,52,18,106,106,ax-19,ay-17,38,38);ctx.restore();
  ctx.beginPath();ctx.arc(ax,ay,17,0,7);ctx.strokeStyle=col;ctx.lineWidth=2;ctx.stroke();
- ctx.textAlign='left';ctx.textBaseline='alphabetic';ctx.font='bold 11.5px system-ui';ctx.fillStyle='#fff';ctx.fillText('Lợn Rừng',x+46,y+15);
- const nw=ctx.measureText('Lợn Rừng ').width;ctx.fillStyle=col;ctx.font='bold 10.5px system-ui';ctx.fillText('· Luyện Khí Tầng '+b.lv,x+46+nw,y+15);
+ ctx.textAlign='left';ctx.textBaseline='alphabetic';ctx.font='bold 11.5px system-ui';ctx.fillStyle='#fff';const nm=b.boss?BOSS_NAME:'Lợn Rừng';ctx.fillText(nm,x+46,y+15);
+ const nw=ctx.measureText(nm+' ').width;ctx.fillStyle=col;ctx.font='bold 10.5px system-ui';ctx.fillText('· Luyện Khí Tầng '+b.lv,x+46+nw,y+15);
  const bx=x+46,by=y+21,bw=w-56,bh=12,f=Math.max(0,b.hp/b.max);
  ctx.fillStyle='rgba(0,0,0,.6)';ctx.fillRect(bx,by,bw,bh);
  ctx.fillStyle=b.st==='fear'?'#e6b84a':'#e0453c';ctx.fillRect(bx+1,by+1,(bw-2)*f,bh-2);
