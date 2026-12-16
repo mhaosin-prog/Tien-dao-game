@@ -9,6 +9,9 @@ adm.innerHTML=`<div class="admbox"><div class="admbar"><span>⚙️ Hệ Thống
  <div class="admexp"><i id="admExpFill"></i><span id="admExp"></span></div>
  <div class="admrow"><button data-a="e100">+100</button><button data-a="e1k">+1.000</button><button data-a="e10k">+10.000</button><button data-a="efull">Đầy tầng</button></div>
  <div class="admnote" id="admNote"></div>
+ <div class="admsec">🌱 Linh căn</div>
+ <div class="admels" id="admEls"></div>
+ <div class="admrow"><span class="admtier" id="admTier"></span><button data-a="root">Áp dụng linh căn</button></div>
  <div class="admsec">🛠️ Tuỳ chỉnh</div>
  <label class="admsw"><input type="checkbox" data-k="sp"><i></i>Vô hạn thể lực</label>
  <label class="admsw"><input type="checkbox" data-k="cd"><i></i>Huỷ hồi chiêu</label>
@@ -33,7 +36,7 @@ function admRender(){
  requestAnimationFrame(admRender);
 }
 adm.addEventListener('click',e=>{
- const a=e.target.closest('button[data-a]');if(!a)return;const k=a.dataset.a;
+ const a=e.target.closest('button[data-a]');if(!a)return;const k=a.dataset.a;if(k==='root')return;
  if(k==='lv-')admSetLv(P.lv-1);else if(k==='lv+')admSetLv(P.lv+1);
  else{if(!P.root){toast('Chưa khai mở linh căn');return}
   if(k==='efull')gainExp(Math.max(1,expNeed()-P.exp));else gainExp(k==='e100'?100:k==='e1k'?1000:10000)}
@@ -53,3 +56,30 @@ function updateAdmin(){
  if(ADM.mp&&ST.mp>0)P.mp=ST.mp;
  if(ADM.cd){skCd=0;ES.thoCd=0;ES.amCd=0;for(const k in ES2.cd)ES2.cd[k]=0;for(const k in PCD)PCD[k]=0}
 }
+
+// ===== chọn linh căn tự do: 1 thuộc tính Thiên, 2 Địa, 3–4 Huyền, 5–6 Hoàng =====
+const ADM_SEL=new Set();
+const tierOf=n=>n===1?'thien':n===2?'dia':n<=4?'huyen':n<=6?'hoang':null;
+function admEls(){
+ const box=document.getElementById('admEls');
+ if(!box.children.length){for(const e of ELEMS){const b=document.createElement('button');b.className='admel';b.dataset.el=e.k;b.style.setProperty('--c',e.c);
+  b.innerHTML='<img src="'+withVer('assets/elements/'+e.k+'.png')+'" alt="">'+e.n;
+  b.addEventListener('click',()=>{ADM_SEL.has(e.k)?ADM_SEL.delete(e.k):ADM_SEL.add(e.k);admElsSync()});box.appendChild(b)}}
+ ADM_SEL.clear();if(P.root)for(const k of P.root.el)ADM_SEL.add(k);admElsSync();
+}
+function admElsSync(){
+ for(const b of document.querySelectorAll('#admEls .admel'))b.classList.toggle('on',ADM_SEL.has(b.dataset.el));
+ const n=ADM_SEL.size,t=tierOf(n),el=document.getElementById('admTier');
+ el.textContent=n?(t?ROOTS[t].n+' · '+n+' thuộc tính · ×'+fmtN(5/n):'Tối đa 6 thuộc tính'):'Chọn thuộc tính';el.style.color=t?ROOTS[t].c:'#ff9a8a';
+}
+function admApplyRoot(){
+ const n=ADM_SEL.size,t=tierOf(n);if(!t){toast(n?'Linh căn tối đa 6 thuộc tính':'Hãy chọn ít nhất 1 thuộc tính');return}
+ if(!P.root&&RT.st!=='ready'&&RT.st!=='card'){toast('Đang khai mở linh căn, chờ xong rồi chỉnh');return}
+ const r={tier:t,el:ELEMS.map(e=>e.k).filter(k=>ADM_SEL.has(k))};
+ if(!P.root){P.root=r;RT.res=r;closeCard()}   // phàm nhân: bỏ qua nghi thức, nhận linh căn ngay
+ else{P.root=r;for(const k in EL)if(!r.el.includes(k))delete EL[k];refreshStats();elSig=''}
+ SFX.play('ascend');toast('Linh căn: '+ROOTS[t].n+' · '+r.el.map(k=>ELI[k].n).join(', '));
+ for(const k of r.el)spark(P.x,P.y-60,ELI[k].c,8,90,.9,40);
+}
+adm.addEventListener('click',e=>{if(e.target.closest('button[data-a=root]'))admApplyRoot()});
+admBtn.addEventListener('click',()=>{if(started)admEls()});

@@ -37,7 +37,13 @@ function nearBoar(x,y,r){let best=null,bd=r;for(const b of BOARS){if(b.st==='dea
 // ===== ngắm =====
 function aimUpdate(a){
  const S=EL2[a.k],rg=S.rg||0;
- if(a.len>22){a.tg=null;a.ang=Math.atan2(a.dy,a.dx);a.dist=rg*Math.min(1,a.len/90)}
+ if(a.len>22){   // kéo: chỉnh hướng, tự ghim mục tiêu đang khoá hoặc yêu thú gần hướng kéo
+  const ang=Math.atan2(a.dy,a.dx),dist=rg*Math.min(1,a.len/90);a.ang=ang;a.dist=dist;a.tg=null;
+  const dif=b=>{let d=Math.atan2(b.y-P.y,b.x-P.x)-ang;while(d>Math.PI)d-=6.2832;while(d<-Math.PI)d+=6.2832;return Math.abs(d)};
+  const L=TGT.lock&&TGT.b&&TGT.b.st!=='dead'?TGT.b:null;
+  if(L&&Math.hypot(L.x-P.x,L.y-P.y)<rg*1.3&&dif(L)<.8)a.tg=L;
+  else{let best=null,bs=1e9;for(const b of BOARS){if(b.st==='dead')continue;const d=Math.hypot(b.x-P.x,b.y-P.y);if(d>rg*1.25)continue;const df=dif(b);if(df>.5)continue;const sc=df*300+Math.abs(d-dist)*.5;if(sc<bs){bs=sc;best=b}}a.tg=best}
+  if(a.tg){a.ang=Math.atan2(a.tg.y-P.y,a.tg.x-P.x);a.dist=Math.min(rg,Math.hypot(a.tg.x-P.x,a.tg.y-P.y))}}
  else{
   a.tg=TGT.lock&&TGT.b&&TGT.b.st!=='dead'&&Math.hypot(TGT.b.x-P.x,TGT.b.y-P.y)<rg*1.25?TGT.b:nearBoar(P.x,P.y,rg*1.1);
   if(a.tg){a.ang=Math.atan2(a.tg.y-P.y,a.tg.x-P.x);a.dist=Math.min(rg,Math.hypot(a.tg.x-P.x,a.tg.y-P.y))}
@@ -151,6 +157,9 @@ function drawEl2Ground(){   // dưới nhân vật: thảm lửa, lĩnh vực b�
   if(S.t!=='self'){ctx.globalAlpha=.6;ctx.setLineDash([8,8]);ctx.beginPath();ctx.moveTo(P.x,P.y);ctx.lineTo(x,y);ctx.stroke();ctx.setLineDash([])}
   ctx.globalAlpha=pulse;ctx.beginPath();ctx.ellipse(x,y,r,r*.55,0,0,7);ctx.fill();ctx.globalAlpha=.85;ctx.stroke()}
  ctx.restore();
+ if(a.tg&&a.tg.st!=='dead'){const b=a.tg,rx=b.boss?100:46*(b.sc||1);   // dấu ghim trên mục tiêu
+  ctx.save();ctx.translate(b.x,b.y-2);ctx.strokeStyle=col;ctx.lineWidth=3;ctx.globalAlpha=.95;ctx.beginPath();ctx.ellipse(0,0,rx,rx*.34,0,0,7);ctx.stroke();
+  const h=(b.boss?190:BSH*(b.sc||1))+26;ctx.fillStyle=col;ctx.beginPath();ctx.moveTo(0,-h+14);ctx.lineTo(-9,-h);ctx.lineTo(9,-h);ctx.closePath();ctx.fill();ctx.restore()}
 }
 function drawEl2Top(){   // trên cùng: lưỡi kim, sóng, cầu lửa, gai đá, dây leo, mây sét
  if(scene!=='wild')return;
