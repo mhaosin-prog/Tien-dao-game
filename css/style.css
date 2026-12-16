@@ -312,3 +312,28 @@ body:not(.playing) #admBtn{display:none}
 /* cho phép vuốt cuộn khi chạm lên phần tử con trong các vùng cuộn (mặc định * có touch-action:none) */
 #cpCong .cggrid *,#cp .grid *,#shop .shgrid *,#shop .idesc *,#fm .fmside *,#adm .admbody *,#cpInfo .ileft *{touch-action:pan-y}
 #cp .chips *{touch-action:pan-x}
+/* tâm pháp */
+#cpCong .cgbig.full{background-image:url(../assets/ui/big-empty.webp);display:flex;align-items:center;justify-content:center}
+#cpCong .cgbig img{width:74%;height:74%;object-fit:contain;filter:drop-shadow(0 0 6px rgba(255,224,138,.5));animation:tpf 3s ease-in-out infinite}
+@keyframes tpf{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+#cpCong .cgnote{text-align:center;line-height:1.35}#cpCong .cgnote b{color:#ffe08a;font-size:11.5px}
+#tpPick{position:absolute;inset:0;z-index:6;display:flex;align-items:center;justify-content:center;background:rgba(5,10,11,.7);padding:6px}
+#tpPick[hidden]{display:none}
+#tpPick .tpbox{width:min(520px,100%);max-height:100%;display:flex;flex-direction:column;background:linear-gradient(#18150d,#0d0c08);border:1.5px solid var(--gold);border-radius:12px;overflow:hidden}
+#tpPick .ibar{flex:none;display:flex;align-items:center;justify-content:space-between;padding:5px 7px 5px 12px;border-bottom:1px solid rgba(217,180,90,.3)}
+#tpPick .ibt{color:var(--gold);font-weight:800;font-size:14px}
+#tpPick .ix{width:30px;height:28px;padding:0;border-radius:8px;border:1px solid rgba(217,180,90,.8);background:rgba(11,20,22,.6);color:var(--gold);font-size:14px}
+#tpPick .tplist{overflow-y:auto;touch-action:pan-y;padding:8px;display:flex;flex-direction:column;gap:6px}
+#tpPick .tplist *{touch-action:pan-y}
+#tpPick .tpr{display:flex;gap:10px;align-items:center;padding:6px 8px;border:1px solid rgba(217,180,90,.3);border-radius:10px;background:rgba(11,20,22,.5)}
+#tpPick .tpr.on{border-color:#ffe08a;background:rgba(217,180,90,.12)}
+#tpPick .tpr img{width:52px;height:52px;flex:none;object-fit:contain}
+#tpPick .tpi{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+#tpPick .tpi b{color:#ffe08a;font-size:13px}#tpPick .tpi small{font-size:10.5px;color:rgba(230,242,239,.75)}
+#tpPick .tpi small.vm{color:var(--dim)}#tpPick .tpi small.vm.ok{color:#8ff0b0}
+#tpPick .tpb{position:relative;height:13px;border-radius:7px;background:rgba(0,0,0,.5);overflow:hidden;border:1px solid rgba(217,180,90,.35)}
+#tpPick .tpb i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#a8822f,#ffe08a)}
+#tpPick .tpb span{position:relative;display:block;text-align:center;font-size:9.5px;line-height:13px;color:#fff;font-weight:700}
+#tpPick .tpr button{flex:none;height:32px;padding:0 10px;border-radius:9px;border:1px solid #e0a050;background:rgba(150,95,30,.4);color:#ffd08a;font-size:12px;cursor:pointer}
+#tpPick .tpr.on button{border-color:#d07070;background:rgba(120,50,50,.35);color:#ffb0a0}
+#tpPick .tpempty{padding:22px 12px;text-align:center;font-size:12px;line-height:1.6;color:var(--dim)}#tpPick .tpempty b{color:#ffe2a0}

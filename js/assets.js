@@ -4,7 +4,7 @@ let loaded=0;const IMGS=[];
 // số phiên bản lấy từ ?v= của chính file này
 const GAME_VER=(document.currentScript&&new URL(document.currentScript.src).searchParams.get('v'))||'';
 // ảnh mang mã băm nội dung (js/manifest.js): cập nhật game chỉ tải lại ảnh nào thật sự đổi
-const withVer=p=>{const h=typeof AV!=='undefined'&&AV[p.replace(/^assets\//,'')];return h?p+'?h='+h:GAME_VER?p+'?v='+GAME_VER:p};
+const withVer=p=>{if(p.startsWith('data:'))return p;const h=typeof AV!=='undefined'&&AV[p.replace(/^assets\//,'')];return h?p+'?h='+h:GAME_VER?p+'?v='+GAME_VER:p};
 function loadProgress(){const el=document.getElementById('loadTxt');if(!el)return;
  el.textContent=loaded<IMGS.length?'Đang tải tài nguyên… '+Math.floor(loaded/IMGS.length*100)+'%':''}
 function loadImg(path){

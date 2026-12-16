@@ -26,7 +26,7 @@ const fmtT=s=>{s=Math.max(0,Math.ceil(s));return Math.floor(s/60)+':'+String(s%6
 // địa điểm đánh dấu theo khu: [biểu tượng, tên, x, y, mô tả ngắn]
 function mapMarks(){
  if(scene==='town'){const m=SHOPS.map(s=>[{'Hồi Xuân Đan Các':'⚗️','Bách Thảo Đường':'🌿','Thiết Hoả Phường':'⚒️','Vạn Pháp Lâu':'📜','Duyệt Lai Khách Điếm':'🏮'}[s.n]||'🏠',s.n,s.x*TSC,s.y*TSC,s.s]);
-  if(npcInit)for(const n of NPCS)if(!n.walk)m.push([n.k==='merchant'?'💰':n.k==='danlao'?'🧓':'🔨',n.n,n.x,n.y-40,n.k==='merchant'?'Bán đan dược, mua yêu liệu':n.k==='danlao'?'Luyện đan':'Rèn binh khí']);
+  if(npcInit)for(const n of NPCS)if(!n.walk)m.push([n.k==='merchant'?'💰':n.k==='thuthu'?'📚':n.k==='danlao'?'🧓':'🔨',n.n,n.x,n.y-40,n.k==='thuthu'?'Bán tâm pháp':n.k==='merchant'?'Bán đan dược, mua yêu liệu':n.k==='danlao'?'Luyện đan':'Rèn binh khí']);
   m.push(['⛩️','Cổng Nam',1360*TSC,1500*TSC,'Về Gia Viên']);return m}
  if(scene==='wild'){const m=[['⛩️','Lối về Gia Viên',47.5*TL,1.2*TL,'Cửa vào Hoang Dã']];
   const b=typeof BOSS!=='undefined'&&BOSS;m.push([b&&b.st==='dead'?'🪦':'💀','Huyết Nha Lĩnh',BZ.x,BZ.y,!b?'Khu boss':b.st==='dead'?'Boss hồi sinh sau '+fmtT(BOSS_RESP-b.ft):BOSS_NAME+' · Tầng 12 đang sống',1]);return m}

@@ -1,10 +1,11 @@
 // NPC Thanh Vân Trấn: 3 người đứng yên ở cửa hàng + dân đi dạo trên đường
 // sheet: 3 hàng (xuống, lên, ngang hướng phải) x 4 khung, khung cao 280
-const NPC_SHEET={merchant:237,danlao:234,smith:262,vill1:197,vill2:208,vill3:238};
-const NPC_IMG={};for(const k in NPC_SHEET)NPC_IMG[k]=loadImg('sprites/npc-'+k+'.webp');
+const NPC_SHEET={thuthu:272,merchant:237,danlao:234,smith:262,vill1:197,vill2:208,vill3:238};
+const NPC_H={thuthu:282};const NPC_IMG={};for(const k in NPC_SHEET)NPC_IMG[k]=loadImg('sprites/npc-'+k+'.webp');
 // toạ độ theo ảnh map (nhân TSC ra thế giới)
 const NPCS=[
- {k:'merchant',n:'Thương Nhân',x:1088,y:1122,dir:'down',fps:1.1,say:'Đan dược nhất phẩm đủ cả, khách quan xem thử?'},
+ {k:'merchant',n:'Thương Nhân',x:1240,y:1000,dir:'right',fps:1.1,say:'Đan dược, công pháp quý hiếm, khách quan xem thử?'},
+ {k:'thuthu',n:'Lão Thủ Thư',x:1088,y:1122,dir:'down',fps:.9,say:'Tâm pháp nhập môn, lão phu có đủ.'},
  {k:'danlao',n:'Đan Lão',x:1950,y:772,dir:'down',fps:1,say:'Đan đạo cần hữu duyên, cũng cần linh thạch.'},
  {k:'smith',n:'Thợ Rèn',x:372,y:1016,dir:'right',fps:1.4,say:'Muốn rèn binh khí? Mang khoáng thạch tới đây.'},
  {k:'vill1',walk:1},{k:'vill2',walk:1},{k:'vill3',walk:1},
@@ -59,11 +60,11 @@ function npcVisible(){
 function drawNPC(n){
  const img=NPC_IMG[n.k];if(!img.complete)return;
  const cw=NPC_SHEET[n.k],row=n.dir==='down'?0:n.dir==='up'?1:2,f=Math.floor(n.t*(n.mv?7:n.fps||1.5))%4;
- const dh=SH,dw=SH*cw/280,flip=n.dir==='left';
+ const ch=NPC_H[n.k]||280,dh=SH*ch/280,dw=SH*cw/280,flip=n.dir==='left';
  ctx.save();ctx.translate(n.x,n.y);
  ctx.fillStyle='rgba(0,0,0,.3)';ctx.beginPath();ctx.ellipse(0,-2,26,7,0,0,7);ctx.fill();
  if(flip)ctx.scale(-1,1);
- ctx.drawImage(img,f*cw,row*280,cw,280,-dw/2,-dh,dw,dh);
+ ctx.drawImage(img,f*cw,row*ch,cw,ch,-dw/2,-dh,dw,dh);
  ctx.restore();
 }
 // tên + lời thoại khi lại gần NPC đứng yên

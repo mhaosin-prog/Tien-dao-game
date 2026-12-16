@@ -106,7 +106,7 @@ function updateElem(dt){
  while(Object.keys(EL).length>elMax()){const k=Object.keys(EL).pop();delete EL[k];refreshStats()}
  for(const k in EL){
   if(!elOwn(k)){delete EL[k];continue}
-  const c=(k==='am'&&P.lv>=7?.05:EL_COST[k])*ST.mp*dt;   // Ám tầng 7: tàng hình tốn 5%/giây
+  const c=(k==='am'&&P.lv>=7?.05:EL_COST[k])*ST.mp*dt*tpElCost();   // Ám tầng 7: tàng hình tốn 5%/giây
   if(P.mp<c){delete EL[k];if(k==='kim')refreshStats();toast('Linh Khí cạn, '+ELI[k].n+' tự tắt');continue}
   P.mp-=c;
  }

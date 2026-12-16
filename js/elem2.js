@@ -24,7 +24,7 @@ const fx1=(k,row,x,y,s,dur=.45,rot=0)=>E2.push({k:'fx',img:k,row,x,y,s,dur,rot,t
 // sát thương chiêu: Tấn Công × hệ số × sức mạnh linh căn, trừ Phòng Thủ yêu thú; khống chế bị cảnh giới áp chế
 function exHit(b,mul,o={}){
  if(!b||b.st==='dead')return 0;const pb=B;B=b;
- const crit=Math.random()*100<ST.crT;let d=ST.atkT*mul*elPow()*(crit?ST.cd/100:1);d=Math.max(1,Math.round(d*defMul(ST.atkT,b.def||0)));
+ const crit=Math.random()*100<ST.crT;let d=ST.atkT*mul*elPow()*tpDmgMul()*(crit?ST.cd/100:1);d=Math.max(1,Math.round(d*defMul(ST.atkT,b.def||0)));
  const st=o.stun&&!b.boss?o.stun*Math.sqrt(elSup(b)):0;
  hitBoar(d,{el:1,raw:1,kb:o.kb||14,stun:st,crit,heavy:o.heavy});
  if(st>0&&b.st!=='dead')b.stun=Math.max(b.stun||0,st);
@@ -69,7 +69,7 @@ function cast2(k,a){
  if(scene!=='wild'){toast('Chiêu ngoại phóng chỉ dùng khi chiến đấu ở Hoang Dã');return}
  if(P.ko>0||P.lock)return;
  if(ES2.cd[k]>0){toast(S.n+' đang hồi, chờ '+Math.ceil(ES2.cd[k])+' giây');return}
- const c=ST.mp*S.cost;if(P.mp<c){toast('Linh Khí không đủ (cần '+Math.ceil(c)+')');return}
+ const c=ST.mp*S.cost*tpElCost();if(P.mp<c){toast('Linh Khí không đủ (cần '+Math.ceil(c)+')');return}
  aimUpdate(a);P.mp-=c;ES2.cd[k]=S.cd;setMed(0);elReveal();
  const ang=a.ang,ux=Math.cos(ang),uy=Math.sin(ang);
  if(k!=='bang')P.dir=Math.abs(ux)>=Math.abs(uy)?(ux>0?'right':'left'):(uy>0?'down':'up');

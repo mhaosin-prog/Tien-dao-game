@@ -17,11 +17,11 @@ function calcStats(){
   :{hp:100,mp:0,def:0,atk:8,cr:5,cd:150};   // Phàm Nhân
  s.tAtk=sumA(P.tr.atk);s.tDef=sumA(P.tr.def);s.tSpd=sumA(P.tr.spd);
  s.atk+=s.tAtk;s.def+=s.tDef;s.spd=100+s.tSpd;
- s.watk=W?W.atk:0;s.wcr=W?(W.cr||0):0;s.atkT=s.atk+s.watk;s.crT=s.cr+s.wcr;if(typeof buffMod==='function')buffMod(s);if(typeof elemMod==='function')elemMod(s);return s;
+ s.watk=W?W.atk:0;s.wcr=W?(W.cr||0):0;s.atkT=s.atk+s.watk;s.crT=s.cr+s.wcr;if(typeof buffMod==='function')buffMod(s);if(typeof elemMod==='function')elemMod(s);if(typeof tpMod==='function')tpMod(s);return s;
 }
 let ST=calcStats();
 function refreshStats(){ST=calcStats();P.hp=Math.min(P.hp,ST.hp);P.mp=Math.min(P.mp||0,ST.mp)}
-const mpRate=()=>ST.mp>0?(P.med?MP_MED:MP_IDLE)*rootMult():0;
+const mpRate=()=>ST.mp>0?(P.med?MP_MED:MP_IDLE)*rootMult()*(typeof tpMpMul==='function'?tpMpMul():1):0;
 // ===== luyện tập =====
 function trainGain(k){
  if(!P.root||P.lv<1)return;
@@ -30,21 +30,21 @@ function trainGain(k){
  floats.push({x:P.x,y:P.y-150,t:.9,s:'+'+u+' '+TR_NAME[k],c:'#9fe8a0'});
  if(b[L]>=cap)toast(TR_NAME[k]+' đã đạt trần luyện Tầng '+L+'. Đột phá để luyện tiếp.');
 }
-function trainHit(){if(P.lv>=1&&(P.trc.hit+=trMul())>=HIT_PER){P.trc.hit=0;trainGain('atk')}}
-function trainHurt(){if(P.lv>=1&&(P.trc.hurt+=trMul())>=HURT_PER){P.trc.hurt=0;trainGain('def')}}
+function trainHit(){if(typeof tpOn==='function')tpOn('liet-huyet','hit',3);if(P.lv>=1&&(P.trc.hit+=trMul())>=HIT_PER){P.trc.hit=0;trainGain('atk')}}
+function trainHurt(){if(typeof tpOn==='function')tpOn('thiet-cot','hurt',6);if(P.lv>=1&&(P.trc.hurt+=trMul())>=HURT_PER){P.trc.hurt=0;trainGain('def')}}
 // sát thương một đòn = Tấn Công × hệ số đòn; có thể chí mạng (× Sát Thương CM)
 function rollDmg(mul,noWeapon){
- let d=(noWeapon?ST.atk:ST.atkT)*mul;const crit=Math.random()*100<ST.crT;if(crit)d*=ST.cd/100;
+ let d=(noWeapon?ST.atk:ST.atkT)*mul*(typeof tpDmgMul==='function'?tpDmgMul():1);const crit=Math.random()*100<ST.crT;if(crit)d*=ST.cd/100;
  return{d:Math.max(1,Math.round(d)),crit};
 }
 // Phòng Thủ giảm sát thương (chung cho người chơi và yêu thú): nhận = sát thương × A/(A + 0,5×Phòng Thủ), A = Tấn Công bên đánh.
 // Tính theo tỉ lệ nên cảnh giới nào cũng cân: cùng tầng giảm ~20–25%, chênh tầng thì chênh lệch rõ.
 const DEF_K=.5,defMul=(A,D)=>A>0?A/(A+DEF_K*D):1;
-const takeDmg=(d,A)=>Math.max(1,Math.round(d*defMul(A||ST.atk,ST.def)*(BUFF['kim-cang']?.4:1)*(typeof elDmgMul==='function'?elDmgMul():1)));
+const takeDmg=(d,A)=>Math.max(1,Math.round(d*defMul(A||ST.atk,ST.def)*(BUFF['kim-cang']?.4:1)*(typeof elDmgMul==='function'?elDmgMul():1)*(typeof tpTakeMul==='function'?tpTakeMul(d):1)));
 const defPct=D=>{const L=Math.max(1,P.lv);return Math.round((1-defMul(23*SER[L],D))*100)};   // % giảm trước yêu thú cùng tầng (hiện trong bảng)   // phòng thủ giảm sát thương nhận vào
 function updateStats(dt){
  if(ST.mp>0)P.mp=Math.min(ST.mp,(P.mp||0)+mpRate()*dt);
- if(P.moving&&P.run&&P.lv>=1){P.trc.run+=dt*trMul();if(P.trc.run>=RUN_PER){P.trc.run-=RUN_PER;trainGain('spd')}}else P.trc.run=0;   // phải chạy liên tục mới luyện Tốc Độ
+ if(P.moving&&P.run&&P.lv>=1){P.trc.run+=dt*trMul();tpOn('phong-hanh','run',dt);if(P.trc.run>=RUN_PER){P.trc.run-=RUN_PER;trainGain('spd')}}else P.trc.run=0;   // phải chạy liên tục mới luyện Tốc Độ
  // thanh thể lực dưới chân: hiện khi đang tiêu hao hoặc đang hồi, ẩn khoảng 1 giây sau khi đầy
  if(P.sp<99.5||P.spd>0)P.spH=1;else if(P.spH>0)P.spH-=dt;
  const want=P.spH>0&&!P.lock?1:0;P.spA+=(want-P.spA)*Math.min(1,dt*(want?10:5));

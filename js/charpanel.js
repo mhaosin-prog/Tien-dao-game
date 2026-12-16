@@ -1,6 +1,6 @@
 // Bảng Nhân vật: tab Nhân Vật (hình nhân vật + 6 ô trang bị) và tab Nhẫn Trữ Vật (ô vật phẩm)
 const INV_CAP=30;
-const INV_CATS=[['all','Tất Cả'],['dan','Đan Dược'],['lieu','Dược Liệu'],['giong','Hạt Giống'],['trang','Trang Bị'],['yeu','Yêu Liệu']];
+const INV_CATS=[['all','Tất Cả'],['dan','Đan Dược'],['lieu','Dược Liệu'],['giong','Hạt Giống'],['trang','Trang Bị'],['cong','Công Pháp'],['yeu','Yêu Liệu']];
 // danh mục vật phẩm; slot = ô trang bị (0-2 cột trái từ trên xuống, 3-5 cột phải)
 const ITEMS={
  'thanh-van-kiem':{name:'Thanh Vân Kiếm',cat:'trang',type:'Vũ khí · Kiếm',grade:'Hạ Phẩm',icon:'assets/items/thanh-van-kiem.png',slot:2,
@@ -75,7 +75,7 @@ function syncWeapon(){P.weapon=null;for(const id of EQUIP){const it=id&&ITEMS[id
  const closeInfo=()=>{info.hidden=true;sel=null};
  function doAct(){
   if(!sel)return;const it=ITEMS[sel.id];
-  if(it.use){if(usePill(sel.id)){invTake(sel.id,1);closeInfo();renderBag()}return}
+  if(it.use){if(it.learn?learnTP(sel.id):usePill(sel.id)){invTake(sel.id,1);closeInfo();renderBag()}return}
   if(sel.from==='bag'){
    const k=INV.findIndex(i=>i.id===sel.id);if(k<0)return;
    if(--INV[k].n<=0)INV.splice(k,1);
@@ -134,7 +134,9 @@ function renderCong(){
  if(!g.children.length)for(let i=0;i<CONG_N;i++){const d=document.createElement('div');d.className='cgslot';d.dataset.i=i;
   d.addEventListener('click',()=>{if(i>=CONG.open){d.classList.remove('shake');void d.offsetWidth;d.classList.add('shake');toast('Ô công pháp thứ '+(i+1)+' chưa mở khoá');SFX.play('step')}});g.appendChild(d)}
  for(const d of g.children){const i=+d.dataset.i;d.classList.toggle('lock',i>=CONG.open);d.classList.toggle('plus',i<CONG.open&&!CONG.slots[i])}
- const t=document.getElementById('cgTam');t.className='cgbig '+(CONG.tam?'':'lock');
- t.onclick=()=>{t.classList.remove('shake');void t.offsetWidth;t.classList.add('shake');toast('Ô Tâm Pháp chưa mở khoá');SFX.play('step')};
+ const t=document.getElementById('cgTam'),open=P.lv>=1,id=P.tp.main,it=id&&ITEMS[id];
+ t.className='cgbig '+(!open?'lock':it?'full':'');t.innerHTML=it?'<img src="'+it.icon+'" alt="">':'';
+ document.getElementById('cgNote').innerHTML=it?'<b>'+it.name+'</b><br>'+TP_SN[tpStage(id)]:open?'Chạm để chọn tâm pháp':'Mở ở Luyện Khí Tầng 1';
+ t.onclick=()=>{if(!open){t.classList.remove('shake');void t.offsetWidth;t.classList.add('shake');toast('Ô Tâm Pháp mở khi đạt Luyện Khí Tầng 1');SFX.play('step');return}openTPPick()};
  document.getElementById('cgCount').textContent=CONG.slots.filter(Boolean).length+'/'+CONG_N;
 }

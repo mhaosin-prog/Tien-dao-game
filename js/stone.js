@@ -4,7 +4,7 @@ const STONE_ID='linh-thach-ha',STONE_T={thien:1.5,dia:3,huyen:5,hoang:7.5},STONE
 const SA={on:0,t:0};   // đang hấp thụ, thời gian đã hấp thụ viên hiện tại
 const stoneBtn=document.getElementById('stone');
 const stoneN=()=>{const e=INV.find(i=>i.id===STONE_ID);return e?e.n:0};
-function takeStone(){const k=INV.findIndex(i=>i.id===STONE_ID);if(k<0)return false;if(--INV[k].n<=0)INV.splice(k,1);charPanel.refresh();return true}
+function takeStone(){const k=INV.findIndex(i=>i.id===STONE_ID);if(k<0)return false;if(typeof tpOn==='function')tpOn('tu-linh','stone',15);if(--INV[k].n<=0)INV.splice(k,1);charPanel.refresh();return true}
 const stoneT=()=>STONE_T[P.root.tier]*(BUFF['linh-tuyen']?.5:1);
 function setStone(on){
  if(on===!!SA.on)return;
