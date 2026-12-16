@@ -31,16 +31,19 @@ function buildOcc(){
   OCCS.push({k,x0,y0,x1,y1,bot,c});
  }
 }
-// các vật che đang đè lên nhân vật (đáy tại cột của nhân vật nằm dưới chân nhân vật)
-function townOccFront(){
+// vật che đè lên nhân vật/NPC: nếu chân toà nhà (ở cột của nhân vật) nằm dưới chân nhân vật thì vẽ toà nhà sau.
+// khoá sắp xếp của vật che = chân toà nhà, nên ai đứng trước toà nhà vẫn được vẽ đè lên nó.
+function townOccItems(ents){
  if(!OCCS)buildOcc();
- const px=P.x/TSC,py=P.y/TSC,L=px-34,R=px+34,T=py-SH/TSC,out=[];
- for(const o of OCCS){
-  if(R<o.x0||L>o.x1||py<o.y0||T>o.y1)continue;
-  const ix=Math.max(0,Math.min(o.bot.length-1,((px-o.x0)/4)|0)),b=o.bot[ix];
-  if(b>py)out.push(o);
+ const out=[];let ghost=false;
+ for(const o of OCCS){let key=1e9;
+  for(const e of ents){const px=e.x/TSC,py=e.y/TSC;
+   if(px+34<o.x0||px-34>o.x1||py<o.y0||py-SH/TSC>o.y1)continue;
+   const b=o.bot[Math.max(0,Math.min(o.bot.length-1,((px-o.x0)/4)|0))];
+   if(b>py){key=Math.min(key,b*TSC);if(e===P)ghost=true}}
+  if(key<1e9)out.push({y:key,f:()=>drawOcc(o)});
  }
- return out;
+ return {items:out,ghost};
 }
 function drawOcc(o){ctx.drawImage(o.c,o.x0*TSC,o.y0*TSC,o.c.width*TSC,o.c.height*TSC)}
 function drawTownGround(){
@@ -52,7 +55,7 @@ function drawTownGround(){
 // biển tên hiện dần khi lại gần
 function drawShopSigns(){
  ctx.textAlign='center';
- for(const s of SHOPS){const d=Math.hypot(P.x-s.x*TSC,P.y-s.y*TSC),a=Math.max(0,Math.min(1,(520-d)/160));
+ for(const s of SHOPS){const d=Math.hypot(P.x-s.x*TSC,P.y-s.y*TSC),a=Math.max(0,Math.min(1,(520-d)/160,(d-70)/110));   // tới sát cửa thì mờ đi để không che nhân vật
   if(a<=0)continue;const x=s.lx*TSC,y=s.ly*TSC;
   ctx.globalAlpha=a;ctx.font='bold 22px system-ui';const w=ctx.measureText(s.n).width+34;
   ctx.fillStyle='rgba(28,16,10,.82)';ctx.strokeStyle='#c9a45a';ctx.lineWidth=2;
