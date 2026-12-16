@@ -63,6 +63,7 @@ function loop(now){
  const bob=P.moving?-Math.abs(Math.sin(P.t*(P.run?12:8)*Math.PI/2))*(P.run?3:2):0;
  const sq=1;let dl=0;if(P.dash>0){const e=DASH_T-P.dash;if(e>=.08&&e<.32)dl=Math.sin((e-.08)/.24*Math.PI)*16}
  const drawP=()=>{drawRootBack();sprite(P.x+v[0]*lunge,P.y+v[1]*lunge,P.dir==='left',bob-dl,sq,sq);drawRootFront();drawStone();slash();slashDummy()};
+ drawBoarLanes();   // đường tông của yêu thú, vẽ trên mặt đất
  const NV=scene==='town'?npcVisible():null,OF=NV?townOccItems([P].concat(NV)):null;
  (scene==='home'?[{y:P.y,f:drawP},{y:GATE_Y,f:drawGate},{y:DUM.y,f:drawDummy}]:OF?[{y:P.y,f:drawP}].concat(NV.map(n=>({y:n.y,f:()=>drawNPC(n)})),OF.items):[{y:P.y,f:drawP}].concat(BOARS.filter(b=>b.x>VIEW.x0-150&&b.x<VIEW.x1+150&&b.y>VIEW.y0&&b.y<VIEW.y1+200).map(b=>({y:b.st==='dead'?-1:b.y,f:()=>{B=b;drawBoar()}})),visObjs(),dropItems())).sort((a,b)=>a.y-b.y).forEach(i=>i.f());
  if(OF&&OF.ghost){ctx.globalAlpha=.4;sprite(P.x+v[0]*lunge,P.y+v[1]*lunge,P.dir==='left',bob-dl,sq,sq);ctx.globalAlpha=1}   // đứng sau nhà: hiện bóng mờ

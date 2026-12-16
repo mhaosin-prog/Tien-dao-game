@@ -2,17 +2,19 @@
 const LOOT_DEF=[   // [id, tên, giá bán, tỉ lệ rơi (Lợn Rừng), dòng chính, mô tả]
  ['da-lon-rung','Da Lợn Rừng',3,.6,['Nguyên liệu','Thợ Rèn'],'Tấm da thô lông cứng của lợn rừng. Bán cho Thương Nhân, sau này Thợ Rèn dùng may giáp da.'],
  ['nanh-lon-rung','Nanh Lợn Rừng',5,.35,['Nguyên liệu','Thợ Rèn'],'Nanh cong sắc của lợn rừng. Bán cho Thương Nhân, sau này Thợ Rèn dùng rèn và nâng cấp vũ khí.'],
- ['yeu-dan-1','Yêu Đan Nhất Giai',25,.08,['Tu vi khi hấp thụ','+100'],'Yêu đan kết từ yêu khí của yêu thú nhất giai. Hấp thụ nhận 100 tu vi, hoặc bán, sau này Đan Lão dùng luyện đan.'],
+ ['yeu-dan-1','Yêu Đan Nhất Giai',25,.06,['Tu vi khi hấp thụ','+100'],'Yêu đan kết từ yêu khí của yêu thú nhất giai. Hấp thụ nhận 100 tu vi, hoặc bán, sau này Đan Lão dùng luyện đan.'],
 ];
 const LOOTS=LOOT_DEF.map(([id,name,sell,p,main,desc])=>{
  const it={id,k:id==='yeu-dan-1'?'yeu-dan':id,name,sell,p,cat:'yeu',type:'Yêu liệu · Lợn Rừng',grade:'Nhất Giai',icon:'assets/items/'+id+'.png',
-  main,sub:[['Nguồn','Lợn Rừng'],['Tỉ lệ rơi',Math.round(p*100)+'%'],['Giá bán','💎 '+sell]],sec2:'✦ Thông tin',desc};
+  main,sub:[['Nguồn','Lợn Rừng'],['Tỉ lệ rơi',id==='yeu-dan-1'?'6–40% theo tầng':Math.round(p*100)+'%'],['Giá bán','💎 '+sell]],sec2:'✦ Thông tin',desc};
  if(id==='yeu-dan-1'){it.use=1;it.grp='Tu luyện';it.cd=0;it.useTxt='✨ Hấp Thụ'}
  it._img=loadImg('items/'+id+'.png');ITEMS[id]=it;return it;
 });
 const DROPS=[];
-function spawnDrops(x,y){
- let i=0;for(const it of LOOTS)if(Math.random()<it.p){const a=-1.2-Math.random()*.8+i*.9;i++;
+const YD_P=[0,.06,.09,.13,.2,.28,.4];   // tỉ lệ Yêu Đan theo tầng yêu thú
+function spawnDrops(x,y,L=1){
+ let i=0;const list=LOOTS.map(it=>({id:it.id,p:it.id==='yeu-dan-1'?YD_P[L]:it.p}));if(L>=4)list.push({id:'da-lon-rung',p:.5},{id:'nanh-lon-rung',p:.3});   // tầng cao rơi thêm
+ for(const it of list)if(Math.random()<it.p){const a=-1.2-Math.random()*.8+i*.9;i++;
   DROPS.push({id:it.id,x,y:y+4,vx:Math.cos(a)*70+(Math.random()-.5)*40,vy:Math.random()*30,z:0,vz:240+Math.random()*60,t:0})}
 }
 function updateDrops(dt){
