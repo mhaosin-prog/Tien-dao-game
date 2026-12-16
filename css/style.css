@@ -172,3 +172,7 @@ body.rootlock #joy,body.rootlock .acts,body.rootlock #charBtn{display:none}
 #menu .load:empty{visibility:hidden}
 #ngo:disabled{opacity:.7}
 #cp .srow .sn small{font-size:9.5px;color:#7fb8a6;margin-left:3px;font-weight:600}
+/* nút Cường Hoá: sáng vàng khi đang bật */
+#cuong{width:62px;height:62px;font-size:12.5px;line-height:1.15;border-color:#e6c46a;color:#ffe8a8}
+#cuong.on{background:rgba(217,180,90,.85);color:#1a1405;box-shadow:0 0 14px rgba(255,220,120,.8)}
+#cuong.dis{opacity:.45}
