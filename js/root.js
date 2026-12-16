@@ -6,18 +6,26 @@ const ELEMS=[
 const ELI={};for(const e of ELEMS){e.img=loadImg('elements/'+e.k+'.png');e.rgb=hexRgb(e.c);ELI[e.k]=e}
 // ===== 4 loại linh căn: ít thuộc tính = tinh thuần = tu luyện nhanh =====
 const ROOTS={
- thien:{n:'Thiên Linh Căn',c:'#ffd76a',mult:2.2,d:'Đơn thuộc tính tinh thuần, vạn người khó gặp một. Linh khí nhập thể không chút trở ngại.'},
- dia:{n:'Địa Linh Căn',c:'#9ff0d8',mult:1.6,d:'Song thuộc tính, tư chất xuất chúng, là hạt giống tốt của tông môn.'},
- huyen:{n:'Huyền Linh Căn',c:'#8fc4ff',mult:1.3,d:'Ba bốn thuộc tính đan xen, tư chất khá, chăm chỉ ắt có thành tựu.'},
- hoang:{n:'Hoàng Linh Căn',c:'#d8c49a',mult:1.0,d:'Tạp linh căn năm sáu thuộc tính, tu luyện gian nan hơn người, cần đạo tâm kiên định.'}};
+ thien:{n:'Thiên Linh Căn',c:'#ffd76a',d:'Đơn thuộc tính tinh thuần, vạn người khó gặp một. Linh khí nhập thể không chút trở ngại.'},
+ dia:{n:'Địa Linh Căn',c:'#9ff0d8',d:'Song thuộc tính, tư chất xuất chúng, là hạt giống tốt của tông môn.'},
+ huyen:{n:'Huyền Linh Căn',c:'#8fc4ff',d:'Ba bốn thuộc tính đan xen, tư chất khá, chăm chỉ ắt có thành tựu.'},
+ hoang:{n:'Hoàng Linh Căn',c:'#d8c49a',d:'Tạp linh căn năm sáu thuộc tính, tu luyện gian nan hơn người, cần đạo tâm kiên định.'}};
 const ROOT_P=[['fail',.25],['hoang',.35],['huyen',.25],['dia',.12],['thien',.03]];   // tỉ lệ ra mỗi kết quả
 // ===== cảnh giới =====
 const PHASES=['Sơ Kỳ','Trung Kỳ','Hậu Kỳ','Đỉnh Phong'],LV_MAX=12;
+// hệ số theo tầng (dùng cho chỉ số gốc, trần luyện, tu vi cần): trong kỳ tăng đều 1 → 1,5 → 2,
+// sang kỳ mới nhảy so với tầng cuối kỳ trước: Trung Kỳ ×1,5, Hậu Kỳ ×1,75, Đỉnh Phong ×2
+const SER=[0,1,1.5,2,3,3.5,4,7,7.5,8,16,16.5,17];
+const phaseIdx=lv=>Math.min(3,Math.floor((Math.max(1,lv)-1)/3));
+const ZONE_QI={home:2,wild:3};   // linh khí mỗi vùng
+const zoneQi=()=>ZONE_QI[scene]||2;
 const phaseOf=lv=>PHASES[Math.min(3,Math.floor((lv-1)/3))];
 const realmName=(lv=P.lv)=>lv<=0?'Phàm Nhân':'Luyện Khí Tầng '+lv+' · '+phaseOf(lv);
-const expNeed=(lv=P.lv)=>100+lv*25;   // tu vi cần để lên tầng kế
-const rootMult=()=>P.root?ROOTS[P.root.tier].mult:0;
-function addExp(n){   // trả về lượng tu vi thật sự nhận (đã nhân tốc độ linh căn)
+const expNeed=(lv=P.lv)=>lv<=0?200:Math.round(400*SER[lv]);   // tu vi cần để lên tầng kế (Phàm Nhân → Tầng 1: 200)
+const rootMult=()=>P.root?5/P.root.el.length:0;   // linh căn càng ít thuộc tính càng nhanh: Thiên ×5 … Hoàng 6 thuộc tính ×0,83
+const fmtN=v=>String(Math.round(v*100)/100).replace('.',',');
+const cultRate=()=>zoneQi()*rootMult();   // tu vi mỗi giây khi ngồi thiền
+function addExp(n){   // n = linh khí hấp thu; trả về tu vi thật sự nhận (đã nhân hệ số linh căn)
  if(!P.root)return 0;
  const g=n*rootMult();P.exp+=g;
  while(P.lv<LV_MAX&&P.exp>=expNeed()){P.exp-=expNeed();P.lv++;breakthrough()}
@@ -114,7 +122,7 @@ function resolveFail(dt){
 function showCard(){
  const r=RT.res,T=$('rcTitle'),E=$('rcEls');
  if(r){const R=ROOTS[r.tier];T.textContent=R.n;T.style.color=R.c;T.className='rct'+(r.tier==='thien'?' thien':'');
-  $('rcSub').textContent=r.el.length+' thuộc tính · Tốc độ tu luyện ×'+R.mult;
+  $('rcSub').textContent=r.el.length+' thuộc tính · Tốc độ tu luyện ×'+fmtN(5/r.el.length);
   E.innerHTML=r.el.map(k=>'<div class="rce"><img src="'+withVer('assets/elements/'+k+'-art.webp')+'" alt=""><span style="color:'+ELI[k].c+'">'+ELI[k].n+'</span></div>').join('');
   $('rcDesc').textContent=R.d+' Hãy tiếp tục tu luyện để dẫn khí nhập thể, đột phá Luyện Khí Tầng 1.';$('rcBtn').textContent='Bước vào tiên đồ'}
  else{T.textContent='Khai Mở Thất Bại';T.style.color='#ff7a6a';T.className='rct';$('rcSub').textContent='Linh khí nghịch loạn';E.innerHTML='';

@@ -30,13 +30,14 @@ const EQUIP=[null,null,null,null,null,null];   // 6 ô trang bị quanh nhân v�
 function syncWeapon(){P.weapon=null;for(const id of EQUIP){const it=id&&ITEMS[id];if(it&&it.weapon)P.weapon=it.weapon}if(typeof refreshStats==='function')refreshStats()}
 (function(){
  const cp=$('cp'),cv=$('cpCv'),cx=cv.getContext('2d'),chips=$('cpChips'),grid=$('cpGrid'),info=$('cpInfo');
- let tab='char',cat='all',anim=0,wasPaused=0,sel=null;
+ let tab='char',cat='all',anim=0,sel=null,lastR=0;
  const icon=id=>'<img class="it" src="'+withVer(ITEMS[id].icon)+'" alt="'+ITEMS[id].name+'" draggable="false">';
  function drawFig(){
   if(cp.hidden)return;
   cx.clearRect(0,0,cv.width,cv.height);cx.imageSmoothingEnabled=false;
   const f=Math.floor(performance.now()/260)%4;   // khung đứng yên, hướng xuống (hàng 0)
   if(img.complete&&img.naturalWidth)cx.drawImage(img,f*CW,0,CW,CH,0,0,CW,CH);
+  if(tab==='char'&&performance.now()-lastR>400){lastR=performance.now();renderHead();renderStats()}   // game vẫn chạy: cập nhật số liệu
   anim=requestAnimationFrame(drawFig);
  }
  function renderEquip(){
@@ -88,7 +89,6 @@ function syncWeapon(){P.weapon=null;for(const id of EQUIP){const it=id&&ITEMS[id
  }
  function open(){
   if(!started||!cp.hidden)return;
-  wasPaused=paused;paused=1;
   renderHead();
   toastEl.style.opacity=0;cp.hidden=false;show('char');drawFig();   // luôn mở tab Nhân Vật trước
  }
@@ -97,16 +97,19 @@ function syncWeapon(){P.weapon=null;for(const id of EQUIP){const it=id&&ITEMS[id
   $('cpRoot').innerHTML=P.root?'<b style="color:'+ROOTS[P.root.tier].c+'">'+ROOTS[P.root.tier].n+'</b>'+P.root.el.map(k=>'<span class="rel"><img src="'+withVer('assets/elements/'+k+'.png')+'" alt="">'+ELI[k].n+'</span>').join(''):'<span class="none">Chưa khai mở linh căn</span>';
   const need=expNeed(),full=P.lv>=LV_MAX&&P.exp>=need;   // thanh tu vi (đã bỏ khỏi màn hình chơi)
   $('cpExpFill').style.width=(P.root?Math.min(1,P.exp/need)*100:0)+'%';
-  $('cpExpTxt').textContent=!P.root?'Chưa khai mở linh căn':full?'Tu vi viên mãn':'Tu vi '+Math.floor(P.exp)+'/'+need;
+  setTxt($('cpExpTxt'),!P.root?'Chưa khai mở linh căn':full?'Tu vi viên mãn':'Tu vi '+Math.floor(P.exp)+'/'+need+' · +'+fmtN(cultRate())+'/giây khi tu luyện');
  }
+ let lastStats='';
  // bảng chỉ số bên trái; phần cộng thêm từ trang bị hiện màu xanh
  function renderStats(){
   const S=ST,n=v=>String(Math.round(v*10)/10).replace('.',','),plus=(v,u='')=>v?'<em>(+'+n(v)+u+')</em>':'';
-  const rows=[['❤️','Sinh Lực',Math.ceil(P.hp)+'/'+S.hp],['💧','Linh Khí',S.mp>0?Math.floor(P.mp)+'/'+S.mp:'—'],['🛡️','Phòng Thủ',S.def],
-   ['⚔️','Tấn Công',S.atkT+plus(S.watk)],['💨','Tốc Độ',S.spd],['🎯','Tỷ Lệ CM',n(S.crT)+'%'+plus(S.wcr,'%')],['💥','Sát Thương CM',S.cd+'%']];
+  const tr=k=>P.lv>=1?' <small>luyện '+P.tr[k][P.lv]+'/'+trCap(k,P.lv)+'</small>':'';   // tiến độ luyện tầng hiện tại
+  const rows=[['❤️','Sinh Lực',Math.ceil(P.hp)+'/'+S.hp],['💧','Linh Khí',S.mp>0?Math.floor(P.mp)+'/'+S.mp:'—'],['🛡️','Phòng Thủ'+tr('def'),S.def],
+   ['⚔️','Tấn Công'+tr('atk'),S.atkT+plus(S.watk)],['💨','Tốc Độ'+tr('spd'),S.spd],['🎯','Tỷ Lệ CM',n(S.crT)+'%'+plus(S.wcr,'%')],['💥','Sát Thương CM',S.cd+'%']];
+  const h=rows.map(r=>r.join('|')).join('#');if(h===lastStats)return;lastStats=h;
   $('cpStats').innerHTML=rows.map(r=>'<div class="srow"><span class="sn"><i>'+r[0]+'</i>'+r[1]+'</span><span class="sv">'+r[2]+'</span></div>').join('');
  }
- function close(){if(cp.hidden)return;closeInfo();cp.hidden=true;cancelAnimationFrame(anim);paused=wasPaused;last=performance.now()}
+ function close(){if(cp.hidden)return;closeInfo();cp.hidden=true;cancelAnimationFrame(anim)}
  $('charBtn').addEventListener('click',open);
  $('cpClose').addEventListener('click',close);
  $('iClose').addEventListener('click',closeInfo);$('iX').addEventListener('click',closeInfo);

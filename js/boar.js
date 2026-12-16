@@ -3,6 +3,7 @@ const TELE_T=.5,BATK_T=.55;   // báo trước (dừng, cào chân, nháy đỏ)
 const nearP=()=>Math.hypot(B.x-P.x,B.y-P.y)<520;
 // o: kb quãng đẩy lùi (điểm ảnh), stop khựng hình (giây), stun choáng (giây), heavy đòn nặng (cắt được đòn húc)
 function hitBoar(dmg,o={}){
+ trainHit();   // luyện Tấn Công: đủ số đòn trúng thì +1
  const kb=o.kb||18,heavy=!!o.heavy,busy=B.st==='tele'||B.st==='atk';
  B.hp=Math.max(0,B.hp-dmg);B.fl=.13;
  // hất lùi theo hướng chém, pha một phần hướng từ người chơi tới quái
@@ -12,8 +13,7 @@ function hitBoar(dmg,o={}){
  floats.push({x:B.x,y:B.y-BSH-12,t:o.crit?1:.8,s:'-'+dmg,c:o.crit?'#ff9a3c':undefined,big:o.crit?1:0});   // chí mạng: số to, màu cam
  dust(B.x,B.y-2,heavy?5:3,B.kx*60,0,50);grass(B.x,B.y,heavy?5:3,B.kx*80);
  if(B.hp<=0){
-  B.st='dead';B.ft=0;B.fallen=0;B.stun=0;B.kb=B.kb0=.32;B.kbv=2*kb*1.6/B.kb0;const g=addExp(40);
-  if(g>0)floats.push({x:B.x,y:B.y-BSH-26,t:1.4,s:'+'+Math.round(g)+' tu vi',c:'#9ff0d8'});
+  B.st='dead';B.ft=0;B.fallen=0;B.stun=0;B.kb=B.kb0=.32;B.kbv=2*kb*1.6/B.kb0;
   hitStop(.12);shake(4,.22);SFX.play('kill');return}
  hitStop((o.stop||.045)+(o.crit?.03:0));if(heavy)shake(3,.15);SFX.play(heavy?'hitH':'hit');
  if(heavy&&busy){B.st='chase';B.cd=.9}            // đòn nặng cắt ngang đòn húc

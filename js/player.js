@@ -73,7 +73,7 @@ function hurtPlayer(dmg,sx,sy){
  if(dashInv()){perfectDodge();return}   // đang Phóng: đòn đi xuyên qua
  if(P.hurt>0)return;
  const n=Math.hypot(P.x-sx,P.y-sy)||1;P.kx=(P.x-sx)/n;P.ky=(P.y-sy)/n;
- dmg=takeDmg(dmg);P.hurt=.55;P.atk=0;P.cq=0;P.cwin=0;P.rec=0;P.dash=0;P.skill=0;setMed(0);P.hp=Math.max(0,P.hp-dmg);
+ dmg=takeDmg(dmg);trainHurt();P.hurt=.55;P.atk=0;P.cq=0;P.cwin=0;P.rec=0;P.dash=0;P.skill=0;setMed(0);P.hp=Math.max(0,P.hp-dmg);
  hitStop(.07);shake(3,.18);SFX.play('hurt');dust(P.x,P.y-2,4,P.kx*60,0,50);
  floats.push({x:P.x,y:P.y-140,t:.8,s:'-'+dmg,c:'#ff7a7a'});
  if(P.hp<=0){P.ko=KO_T;P.hurt=0;P.atk=0;P.dash=0;P.skill=0;floats.push({x:P.x,y:P.y-150,t:1.5,s:'Gục ngã!',c:'#ff7a7a'})}

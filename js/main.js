@@ -36,14 +36,14 @@ function loop(now){
  setCls(dashBtn,'dis',P.sp<DASH_COST);
  checkPortal();
  if(scene==='wild'&&!FD.to){const dx=P.x/TL-CX,dy=P.y/TL-CY;let r=Math.abs(dx)>Math.abs(dy)?(dx>0?'Đông · Rừng Trúc':'Tây · Thâm Lâm Cổ Thụ'):(dy>0?'Nam · Sông Suối':'Bắc · Sơn Cốc');if(Math.hypot(dx,dy)<6)r='Ngã Tư Hoang Dã';if(r!==curR){curR=r;banner.s=r;banner.t=3}}
- updateAtk(dt);updateRitual(dt);updateStats(dt);
+ updateAtk(dt);updateRitual(dt);updateStats(dt);updateDummy(dt);
  if(P.aiming&&P.skill<=0){P.aiming=0;SKA.m=0;skPadHide()}   // bị đánh trúng / gục khi đang ngắm thì huỷ
  if(P.skill>0){if(P.aiming){updateAim();P.spd=.8}else{if(SKT-P.skill<SK_REL)trackTgt(0);else if(!P.sf){P.sf=1;fireSwords()}P.skill=Math.max(0,P.skill-dt)}}
  if(skCd>0)skCd=Math.max(0,skCd-dt);setVar(skillBtn,'--cd',(skCd/SK_CD).toFixed(3));setCls(skillBtn,'dis',P.sp<SK_COST&&skCd<=0);
  updateSwords(dt);
  if(P.ko>0){P.ko-=dt;if(P.ko<=0){P.hp=ST.hp;floats.push({x:P.x,y:P.y-150,t:1.2,s:"Hồi phục",c:"#9ff0d8"})}}
  if(P.med){
-  P.hp=Math.min(ST.hp,P.hp+ST.hp*.05*dt);addExp(12*dt);   // tốc độ nhân theo linh căn; chưa có linh căn thì chỉ điều tức hồi khí huyết
+  P.hp=Math.min(ST.hp,P.hp+ST.hp*.05*dt);addExp(zoneQi()*dt);   // tu vi = linh khí vùng × hệ số linh căn; chưa có linh căn thì chỉ điều tức hồi khí huyết
   if(Math.random()<dt*16)Q.push({x:P.x+(Math.random()-.5)*64,y:P.y-4,vy:-28-Math.random()*30,t:1.3});
  }
  for(const q of Q){q.t-=dt;q.y+=q.vy*dt}
@@ -62,8 +62,8 @@ function loop(now){
  const CB=curCombo(),lunge=P.atk>0?Math.sin((1-P.atk/P.atkT)*Math.PI)*(CB?CB.lunge:8):0,v=V[P.dir];
  const bob=P.moving?-Math.abs(Math.sin(P.t*(P.run?12:8)*Math.PI/2))*(P.run?3:2):0;
  const sq=1;let dl=0;if(P.dash>0){const e=DASH_T-P.dash;if(e>=.08&&e<.32)dl=Math.sin((e-.08)/.24*Math.PI)*16}
- const drawP=()=>{drawRootBack();sprite(P.x+v[0]*lunge,P.y+v[1]*lunge,P.dir==='left',bob-dl,sq,sq);drawRootFront();slash()};
- (scene==='home'?[{y:P.y,f:drawP},{y:GATE_Y,f:drawGate}]:[{y:P.y,f:drawP}].concat(BOARS.filter(b=>b.x>VIEW.x0-150&&b.x<VIEW.x1+150&&b.y>VIEW.y0&&b.y<VIEW.y1+200).map(b=>({y:b.st==='dead'?-1:b.y,f:()=>{B=b;drawBoar()}})),visObjs())).sort((a,b)=>a.y-b.y).forEach(i=>i.f());
+ const drawP=()=>{drawRootBack();sprite(P.x+v[0]*lunge,P.y+v[1]*lunge,P.dir==='left',bob-dl,sq,sq);drawRootFront();slash();slashDummy()};
+ (scene==='home'?[{y:P.y,f:drawP},{y:GATE_Y,f:drawGate},{y:DUM.y,f:drawDummy}]:[{y:P.y,f:drawP}].concat(BOARS.filter(b=>b.x>VIEW.x0-150&&b.x<VIEW.x1+150&&b.y>VIEW.y0&&b.y<VIEW.y1+200).map(b=>({y:b.st==='dead'?-1:b.y,f:()=>{B=b;drawBoar()}})),visObjs())).sort((a,b)=>a.y-b.y).forEach(i=>i.f());
  drawSwords();drawFxTop();
  ctx.fillStyle='#16282b';ctx.fillRect(P.x-22,P.y-SH-10,44,6);
  ctx.fillStyle='#7fc8b4';ctx.fillRect(P.x-21,P.y-SH-9,42*P.hp/ST.hp,4);

@@ -1,13 +1,36 @@
-// Chỉ số nhân vật (theo cảnh giới + trang bị), thanh trạng thái trên màn hình, thanh thể lực dưới chân
-const MP_BASE=1.5,MP_MED=7.5;   // linh khí (mana) tự hồi mỗi giây, nhân theo tư chất linh căn; ngồi thiền hồi gấp 5
+// Chỉ số nhân vật (gốc theo cảnh giới + luyện tập + trang bị), thanh trạng thái trên màn hình, thanh thể lực dưới chân
+// Chỉ số gốc tăng khi đột phá (theo hệ số SER của tầng). Tấn Công, Phòng Thủ, Tốc Độ còn tăng nhờ luyện tập:
+// mỗi tầng có trần luyện riêng, chỉ luyện được trần của tầng đang ở; lên tầng thì phần đã luyện được giữ, phần chưa luyện mất.
+const CRP=[5,7,9,12],CDP=[150,160,175,200];   // Tỷ Lệ CM, Sát Thương CM theo kỳ
+const TR_SPD=[0,3,3,3,4,4,4,4,5,5,5,5,5];       // trần luyện Tốc Độ mỗi tầng: cộng dồn tối đa +50 (Tốc Độ 150) trong Luyện Khí
+const trCap=(k,L)=>L<1?0:k==='atk'?Math.round(50*SER[L]):k==='def'?Math.round(25*SER[L]):TR_SPD[L];   // Tấn Công 50, 75, 100… Phòng Thủ bằng một nửa
+const TR_UNIT=L=>[1,2,4,8][phaseIdx(L)];     // mỗi mốc luyện cộng bao nhiêu: kỳ cao cộng nhiều hơn để thời gian luyện mỗi tầng tương đương
+const HIT_PER=10,HURT_PER=5,RUN_PER=8;        // 1 mốc = 10 đòn đánh trúng / 5 lần chịu đòn / 8 giây chạy liên tục
+const TR_NAME={atk:'Tấn Công',def:'Phòng Thủ',spd:'Tốc Độ'};
+const MP_IDLE=.6,MP_MED=3;                    // Linh Khí hồi mỗi giây × hệ số linh căn (ngồi thiền hồi gấp 5)
+P.tr={atk:Array(13).fill(0),def:Array(13).fill(0),spd:Array(13).fill(0)};P.trc={hit:0,hurt:0,run:0};
+const sumA=a=>a.reduce((s,v)=>s+v,0);
 function calcStats(){
- const L=Math.max(0,P.lv),W=P.weapon;
- const s={hp:100+20*L,mp:L>0?50+10*(L-1):0,def:2*L,atk:8+2*L,spd:100+2*L,cr:5+.5*L,cd:150,watk:W?W.atk:0,wcr:W?(W.cr||0):0};
- s.atkT=s.atk+s.watk;s.crT=s.cr+s.wcr;return s;
+ const L=Math.max(0,P.lv),W=P.weapon,k=SER[L];
+ const s=L>0?{hp:Math.round(200*k),mp:Math.round(100*k),def:Math.round(10*k),atk:Math.round(20*k),cr:CRP[phaseIdx(L)],cd:CDP[phaseIdx(L)]}
+  :{hp:100,mp:0,def:0,atk:8,cr:5,cd:150};   // Phàm Nhân
+ s.tAtk=sumA(P.tr.atk);s.tDef=sumA(P.tr.def);s.tSpd=sumA(P.tr.spd);
+ s.atk+=s.tAtk;s.def+=s.tDef;s.spd=100+s.tSpd;
+ s.watk=W?W.atk:0;s.wcr=W?(W.cr||0):0;s.atkT=s.atk+s.watk;s.crT=s.cr+s.wcr;return s;
 }
 let ST=calcStats();
 function refreshStats(){ST=calcStats();P.hp=Math.min(P.hp,ST.hp);P.mp=Math.min(P.mp||0,ST.mp)}
-const mpRate=()=>ST.mp>0?(P.med?MP_MED:MP_BASE)*rootMult():0;
+const mpRate=()=>ST.mp>0?(P.med?MP_MED:MP_IDLE)*rootMult():0;
+// ===== luyện tập =====
+function trainGain(k){
+ if(!P.root||P.lv<1)return;
+ const L=P.lv,cap=trCap(k,L),b=P.tr[k];if(b[L]>=cap)return;
+ const u=Math.min(k==='spd'?1:TR_UNIT(L),cap-b[L]);b[L]+=u;refreshStats();
+ floats.push({x:P.x,y:P.y-150,t:.9,s:'+'+u+' '+TR_NAME[k],c:'#9fe8a0'});
+ if(b[L]>=cap)toast(TR_NAME[k]+' đã đạt trần luyện Tầng '+L+'. Đột phá để luyện tiếp.');
+}
+function trainHit(){if(P.lv>=1&&++P.trc.hit>=HIT_PER){P.trc.hit=0;trainGain('atk')}}
+function trainHurt(){if(P.lv>=1&&++P.trc.hurt>=HURT_PER){P.trc.hurt=0;trainGain('def')}}
 // sát thương một đòn = Tấn Công × hệ số đòn; có thể chí mạng (× Sát Thương CM)
 function rollDmg(mul,noWeapon){
  let d=(noWeapon?ST.atk:ST.atkT)*mul;const crit=Math.random()*100<ST.crT;if(crit)d*=ST.cd/100;
@@ -16,6 +39,7 @@ function rollDmg(mul,noWeapon){
 const takeDmg=d=>Math.max(1,Math.round(d*100/(100+ST.def)));   // phòng thủ giảm sát thương nhận vào
 function updateStats(dt){
  if(ST.mp>0)P.mp=Math.min(ST.mp,(P.mp||0)+mpRate()*dt);
+ if(P.moving&&P.run&&P.lv>=1){P.trc.run+=dt;if(P.trc.run>=RUN_PER){P.trc.run-=RUN_PER;trainGain('spd')}}else P.trc.run=0;   // phải chạy liên tục mới luyện Tốc Độ
  // thanh thể lực dưới chân: hiện khi đang tiêu hao hoặc đang hồi, ẩn khoảng 1 giây sau khi đầy
  if(P.sp<99.5||P.spd>0)P.spH=1;else if(P.spH>0)P.spH-=dt;
  const want=P.spH>0&&!P.lock?1:0;P.spA+=(want-P.spA)*Math.min(1,dt*(want?10:5));
