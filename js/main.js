@@ -53,7 +53,7 @@ function loop(now){
  const CB=curCombo(),lunge=P.atk>0?Math.sin((1-P.atk/P.atkT)*Math.PI)*(CB?CB.lunge:8):0,v=V[P.dir];
  const bob=P.moving?-Math.abs(Math.sin(P.t*(P.run?12:8)*Math.PI/2))*(P.run?3:2):0;
  const sq=1;let dl=0;if(P.dash>0){const e=DASH_T-P.dash;if(e>=.08&&e<.32)dl=Math.sin((e-.08)/.24*Math.PI)*16}
- const drawP=()=>{if(P.dir==='up')drawComboFx(P.x,P.y);sprite(P.x+v[0]*lunge,P.y+v[1]*lunge,P.dir==='left',bob-dl,sq,sq);if(P.dir!=='up')drawComboFx(P.x,P.y);slash()};
+ const drawP=()=>{sprite(P.x+v[0]*lunge,P.y+v[1]*lunge,P.dir==='left',bob-dl,sq,sq);slash()};
  (scene==='home'?[{y:P.y,f:drawP},{y:GATE_Y,f:drawGate}]:[{y:P.y,f:drawP}].concat(BOARS.filter(b=>b.x>VIEW.x0-150&&b.x<VIEW.x1+150&&b.y>VIEW.y0&&b.y<VIEW.y1+200).map(b=>({y:b.st==='dead'?-1:b.y,f:()=>{B=b;drawBoar()}})),visObjs())).sort((a,b)=>a.y-b.y).forEach(i=>i.f());
  drawSwords();
  ctx.fillStyle='#16282b';ctx.fillRect(P.x-22,P.y-SH-10,44,6);

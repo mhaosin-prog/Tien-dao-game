@@ -2,12 +2,12 @@
 function setMed(v){P.med=v?1:0;medBtn.classList.toggle('on',!!v)}
 function toggleMed(){if(!started)return;if(P.med)setMed(0);else if(P.skill<=0&&P.atk<=0&&P.hurt<=0&&P.ko<=0&&P.dash<=0)setMed(1)}
 // Đánh: tay không / thương 1 đòn; vũ khí có combo (kiếm) đánh liên hoàn 3 đòn, bấm tiếp trong lúc hoặc ngay sau đòn trước
-P.atkT=.5;P.cs=-1;P.cq=0;P.cwin=0;P.hitSet=new Set();
+P.atkT=.5;P.cs=-1;P.cq=0;P.cwin=0;P.agap=0;P.atkHeld=0;P.hitSet=new Set();
 const curCombo=()=>P.weapon&&P.weapon.combo?P.weapon.combo[P.cs]:null;
 function startAtk(step){
  setMed(0);P.hit=0;P.hitSet.clear();P.cq=0;
  const C=P.weapon&&P.weapon.combo;
- if(C){P.cs=step;P.atkT=C[step].t;if(C[step].name)floats.push({x:P.x,y:P.y-150,t:.7,s:C[step].name,c:'#9ff0d8'})}else{P.cs=-1;P.atkT=ATKT}
+ if(C){P.cs=step;P.atkT=C[step].t}else{P.cs=-1;P.atkT=ATKT}
  P.atk=P.atkT;
 }
 function attack(){
@@ -18,36 +18,16 @@ function attack(){
 }
 function updateAtk(dt){
  if(P.cwin>0)P.cwin-=dt;
+ if(P.agap>0){P.agap-=dt;if(P.agap<=0&&P.atkHeld&&P.atk<=0)attack()}   // giữ nút: hết chuỗi nghỉ chút rồi đánh lại
  if(P.atk<=0)return;
- const C=curCombo();
- if(C&&C.step){const e=1-P.atk/P.atkT;if(e>C.step[0]&&e<C.step[1]){   // đòn cuối lao tới
-  const v=V[P.dir],m=C.step[2]/(C.step[1]-C.step[0])/P.atkT*dt,ox=P.x,oy=P.y;P.x+=v[0]*m;P.y+=v[1]*m;resolve(P,ox,oy,0);clampP()}}
  P.atk-=dt;
- if(P.atk<=0){P.atk=0;if(P.cq&&P.weapon&&P.weapon.combo)startAtk(P.cs+1);else{P.cwin=P.cs>=0?.45:0}}
+ if(P.atk<=0){P.atk=0;const C=P.weapon&&P.weapon.combo;
+  if(C&&(P.cq||P.atkHeld)&&P.cs<C.length-1)startAtk(P.cs+1);   // bấm tiếp hoặc giữ nút: ra đòn kế trong chuỗi
+  else{P.cwin=P.cs>=0&&P.cs<(C?C.length-1:0)?.45:0;if(P.atkHeld)P.agap=C?.28:.08}}
 }
 function atkFrame(){
  const e=Math.min(.999,1-P.atk/P.atkT),C=curCombo();
  return C?C.fr[Math.floor(e*C.fr.length)]:Math.min(3,Math.floor(e*4));
-}
-// vệt kiếm khí của từng đòn (vẽ trên nền, quanh nhân vật)
-function drawComboFx(px,py){
- const C=curCombo();if(!C||P.atk<=0||!(C.fx||C.line))return;
- const e0=1-P.atk/P.atkT;
- if(C.line){   // vệt đâm thẳng của thương
-  const k=Math.max(0,Math.min(1,(e0-.3)/.35));if(k<=0)return;
-  const [L,w]=C.line,a=DIRANG[P.dir],c=Math.cos(a),s=Math.sin(a),fade=e0>.75?Math.max(0,1-(e0-.75)/.25):1;
-  const x0=px+c*30,y0=py-58+s*18,x1=x0+c*L*k,y1=y0+s*L*k*.75;
-  ctx.save();ctx.globalCompositeOperation='lighter';ctx.lineCap='round';
-  for(let i=0;i<3;i++){ctx.strokeStyle='rgba(159,240,216,'+(.2+.27*i)*fade+')';ctx.lineWidth=w*(1-i*.32);ctx.beginPath();ctx.moveTo(x0+c*L*k*.25*i,y0+s*L*k*.19*i);ctx.lineTo(x1,y1);ctx.stroke()}
-  ctx.fillStyle='rgba(230,255,248,'+.9*fade+')';ctx.beginPath();ctx.arc(x1,y1,w*.45,0,7);ctx.fill();
-  ctx.restore();return;
- }
- const e=e0,[s0,s1,R,w]=C.fx,k=Math.max(0,Math.min(1,(e-.2)/.55));if(k<=0)return;
- const a0=DIRANG[P.dir],cx=px,cy=py-58,from=a0+s0,to=a0+s0+(s1-s0)*k,fade=e>.75?Math.max(0,1-(e-.75)/.25):1;
- ctx.save();ctx.globalCompositeOperation='lighter';ctx.lineCap='round';
- for(let i=0;i<3;i++){ctx.strokeStyle='rgba(159,240,216,'+(.22+.25*i)*fade+')';ctx.lineWidth=w*(1-i*.3);
-  ctx.beginPath();ctx.ellipse(cx,cy,R-i*3,(R-i*3)*.62,0,Math.min(from,to),Math.max(from,to));ctx.stroke()}
- ctx.restore();
 }
 function dash(){
  if(paused||P.skill>0||P.atk>0||P.hurt>0||P.ko>0||P.dash>0||FD.to)return;

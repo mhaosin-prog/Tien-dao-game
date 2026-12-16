@@ -1,6 +1,6 @@
 // Điều khiển: bàn phím, cần ảo, thu phóng, nút hành động
 const kmap={ArrowUp:'up',w:'up',ArrowDown:'down',s:'down',ArrowLeft:'left',a:'left',ArrowRight:'right',d:'right'};
-addEventListener('keydown',e=>{const k=kmap[e.key];if(k){held[k]=1;e.preventDefault()}if(e.key===' '||e.key==='j'||e.key==='J'){attack();e.preventDefault()}if((e.key==='e'||e.key==='E')&&!e.repeat)toggleMed();if((e.key==='k'||e.key==='K'||e.key==='q'||e.key==='Q')&&!e.repeat)dash();if((e.key==='l'||e.key==='L'||e.key==='u'||e.key==='U')&&!e.repeat)skill();});
+addEventListener('keydown',e=>{const k=kmap[e.key];if(k){held[k]=1;e.preventDefault()}if(e.key===' '||e.key==='j'||e.key==='J'){if(!e.repeat){P.atkHeld=1;attack()}e.preventDefault()}if((e.key==='e'||e.key==='E')&&!e.repeat)toggleMed();if((e.key==='k'||e.key==='K'||e.key==='q'||e.key==='Q')&&!e.repeat)dash();if((e.key==='l'||e.key==='L'||e.key==='u'||e.key==='U')&&!e.repeat)skill();});
 addEventListener('keyup',e=>{const k=kmap[e.key];if(k)held[k]=0});
 // nút hướng (nếu có)
 document.querySelectorAll('[data-k]').forEach(b=>{
@@ -31,7 +31,12 @@ runBtn.addEventListener('pointerdown',()=>{runT=runT?0:1;runBtn.classList.toggle
 addEventListener('keydown',e=>{if(e.key==='Shift')runK=1});addEventListener('keyup',e=>{if(e.key==='Shift')runK=0});
 const medBtn=document.getElementById('med');
 medBtn.addEventListener('pointerdown',toggleMed);
-document.getElementById('atk').addEventListener('pointerdown',attack);
+// Đánh: chạm để đánh; giữ để đánh liên tiếp theo chuỗi
+const atkBtn=document.getElementById('atk');
+atkBtn.addEventListener('pointerdown',e=>{try{atkBtn.setPointerCapture(e.pointerId)}catch(_){}P.atkHeld=1;attack()});
+for(const ev of ['pointerup','pointercancel','lostpointercapture'])atkBtn.addEventListener(ev,()=>{P.atkHeld=0});
+addEventListener('keyup',e=>{if(e.key===' '||e.key==='j'||e.key==='J')P.atkHeld=0});
+addEventListener('blur',()=>{P.atkHeld=0});
 const dashBtn=document.getElementById('dash');
 dashBtn.addEventListener('pointerdown',dash);
 const skillBtn=document.getElementById('skill');
