@@ -1,8 +1,8 @@
 // Công pháp Hoàng Giai Hạ Phẩm: 3 Quyền · 3 Kiếm · 3 Thương. Mua ở Lão Thủ Thư, lĩnh ngộ trong Nhẫn Trữ Vật,
 // trang bị vào 5 ô dưới Tâm Pháp (tab Công Pháp) → hiện thành nút chiêu quanh nút Đánh. Chiêu phải hợp vũ khí đang cầm.
 const KP_IMG={cast:loadImg('sprites/kp-cast.webp'),phaphong:loadImg('sprites/kp-phaphong.webp'),luuvan:loadImg('sprites/kp-luuvan.webp'),
- hoanhtao:loadImg('sprites/kp-hoanhtao.webp'),phithuong:loadImg('sprites/kp-phithuong.webp')};
-const KP_DIM={cast:[301,292],phaphong:[346,305],luuvan:[348,280],hoanhtao:[431,304],phithuong:[369,301]};
+ hoanhtao:loadImg('sprites/kp-hoanhtao.webp'),phithuong:loadImg('sprites/kp-phithuong.webp'),khaison:loadImg('sprites/kp-khaison.webp'),manhho:loadImg('sprites/kp-manhho.webp')};
+const KP_DIM={cast:[301,292],phaphong:[346,305],luuvan:[348,280],hoanhtao:[431,304],phithuong:[369,301],khaison:[281,302],manhho:[291,302]};
 const KP_FX={quyen:loadImg('fx/kpquyen.webp'),kiem:loadImg('fx/kpkiem.webp'),thuong:loadImg('fx/kpthuong.webp')};
 const KP_ICON='assets/ui/kp-icons.webp';
 const WT_N={quyen:'Quyền (tay không)',kiem:'Kiếm',thuong:'Thương'},WT_EM={quyen:'👊',kiem:'🗡️',thuong:'🔱'};
@@ -192,8 +192,8 @@ function kpSprite(){
  const S=(k,f)=>[KP_IMG[k],KP_DIM[k][0],KP_DIM[k][1],f];
  switch(K.k){
   case 'thiet-quyen':return rep(atkImg,ACW,3,.66);
-  case 'khai-son':return S('cast',t<.12?0:t<.24?1:t<.6?2:3);
-  case 'manh-ho':return t<.36?[dashImg,DCW,CH,t<.08?0:t<.18?1:t<.3?2:3]:[atkImg,ACW,CH,t<.5?2:3];
+  case 'khai-son':return S('khaison',t<.12?0:t<.26?1:t<.6?2:3);
+  case 'manh-ho':return S('manhho',t<.08?0:t<.36?1:t<.56?2:3);
   case 'co-so-kiem':return rep(swordAtkImg,SWCW,3,.7);
   case 'pha-phong':return S('phaphong',t<.14?0:t<.22?1:t<.4?2:3);
   case 'luu-van':return S('luuvan',Math.floor(t/T*8)%4);
