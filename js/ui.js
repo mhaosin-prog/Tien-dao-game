@@ -13,8 +13,7 @@ async function toggleFS(){
 }
 fsBtn.addEventListener('click',toggleFS);
 // ===== bật/tắt âm thanh (nhớ lựa chọn) =====
-const sndBtn=document.getElementById('snd'),sndSync=()=>sndBtn.classList.toggle('mute',!SFX.on);sndSync();
-sndBtn.addEventListener('click',()=>{SFX.on=!SFX.on;sndSync();toast(SFX.on?'Đã bật âm thanh':'Đã tắt âm thanh')});
+SFX.on=true;   // đã bỏ nút âm thanh: luôn bật
 const fsSync=()=>fsBtn.classList.toggle('on',!!isFS());
 document.addEventListener('fullscreenchange',fsSync);document.addEventListener('webkitfullscreenchange',fsSync);
 // ===== menu chính & đặt tên =====

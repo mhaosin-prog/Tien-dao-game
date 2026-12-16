@@ -65,7 +65,7 @@ function updateMinimap(dt){
  mmT-=dt;if(mmT>0)return;mmT=.08;
  const r=mmBox.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);
  if(mmDpr!==d||mmCv.width!==Math.round(r.width*d)){mmDpr=d;mmCv.width=Math.round(r.width*d);mmCv.height=Math.round(r.height*d)}
- const cw=mmCv.width,ch=mmCv.height,span=scene==='wild'?2600:scene==='town'?1700:W;   // khung nhìn quanh bản thân (đơn vị thế giới)
+ const cw=mmCv.width,ch=mmCv.height,span=scene==='wild'?3000:scene==='town'?2000:W;   // khung nhìn quanh bản thân (đơn vị thế giới)
  const sc=cw/span;let cx=P.x,cy=P.y;if(scene==='home'){cx=W/2;cy=H/2}
  mmx.setTransform(1,0,0,1,0,0);mmx.save();mmx.scale(1,1);drawMapView(mmx,cw,ch,cx,cy,sc,false);mmx.restore();
  setTxt(document.getElementById('mmName'),scene==='wild'&&curR?curR.split(' · ')[1]||curR:SC_NAME[scene]);
