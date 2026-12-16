@@ -36,7 +36,7 @@ function loop(now){
  setCls(dashBtn,'dis',P.sp<dashCost());
  checkPortal();
  if(scene==='wild'&&!FD.to){const dx=P.x/TL-CX,dy=P.y/TL-CY;let r=Math.abs(dx)>Math.abs(dy)?(dx>0?'Đông · Rừng Trúc':'Tây · Thâm Lâm Cổ Thụ'):(dy>0?'Nam · Sông Suối':'Bắc · Sơn Cốc');if(Math.hypot(dx,dy)<6)r='Ngã Tư Hoang Dã';if(typeof inBossZone==='function'&&inBossZone(P.x,P.y))r='Huyết Nha Lĩnh · Khu Boss';if(r!==curR){curR=r;banner.s=r;banner.t=3}}
- updateAtk(dt);updateRitual(dt);updateStats(dt);updateDummy(dt);updateStone(dt);updateNPC(dt);updatePills(dt);updateShopBtn();updateDrops(dt);updateElem(dt);updateBoss(dt);if(TGT.t>0)TGT.t-=dt;
+ updateAtk(dt);updateRitual(dt);updateStats(dt);updateDummy(dt);updateStone(dt);updateNPC(dt);updatePills(dt);updateShopBtn();updateDrops(dt);updateElem(dt);updateBoss(dt);updateMinimap(dt);updateLock();if(TGT.t>0)TGT.t-=dt;
  if(P.aiming&&P.skill<=0){P.aiming=0;SKA.m=0;skPadHide()}   // bị đánh trúng / gục khi đang ngắm thì huỷ
  if(P.skill>0){if(P.aiming){updateAim();P.spd=.8}else{if(SKT-P.skill<SK_REL)trackTgt(0);else if(!P.sf){P.sf=1;fireSwords()}P.skill=Math.max(0,P.skill-dt)}}
  if(skCd>0)skCd=Math.max(0,skCd-dt);setVar(skillBtn,'--cd',(skCd/SK_CD).toFixed(3));setCls(skillBtn,'dis',P.sp<skCost()&&skCd<=0);
@@ -65,6 +65,7 @@ function loop(now){
  const drawP=()=>{drawRootBack();elemBack();sprite(P.x+v[0]*lunge,P.y+v[1]*lunge,P.dir==='left',bob-dl,sq,sq);drawRootFront();elemFront();drawStone();slash();slashDummy()};
  drawBoarLanes();   // đường tông của yêu thú, vẽ trên mặt đất
  drawBossGround();   // khu boss, vết nứt, vòng Gầm Chấn
+ drawLockRing();   // mục tiêu đang khoá
  const NV=scene==='town'?npcVisible():null,OF=NV?townOccItems([P].concat(NV)):null;
  (scene==='home'?[{y:P.y,f:drawP},{y:GATE_Y,f:drawGate},{y:DUM.y,f:drawDummy}]:OF?[{y:P.y,f:drawP}].concat(NV.map(n=>({y:n.y,f:()=>drawNPC(n)})),OF.items):[{y:P.y,f:drawP}].concat(BOARS.filter(b=>b.x>VIEW.x0-150&&b.x<VIEW.x1+150&&b.y>VIEW.y0&&b.y<VIEW.y1+200).map(b=>({y:b.st==='dead'?-1:b.y,f:()=>{B=b;drawBoar()}})),visObjs(),dropItems())).concat(elemItems()).sort((a,b)=>a.y-b.y).forEach(i=>i.f());
  drawElemFx();drawBossTop();   // hiệu ứng thuộc tính chạy một lần (bùng lửa, sét, phản đòn…)
@@ -80,7 +81,7 @@ function loop(now){
  ctx.setTransform(DPR,0,0,DPR,0,0);t0+=dt;
  if(started){const L=Math.max(16,VW>VH?48:16),T=26;
  ctx.textAlign='left';ctx.font='bold 13px system-ui';ctx.fillStyle='#e6f2ef';ctx.fillText(realmName(),L,T);
- drawStatusHUD(L,T);drawBuffHUD(L+158,T+6);drawTargetHUD(VW/2+60,T+4);   // trên cùng, lệch phải để tránh biểu tượng đan và thanh thuộc tính   // biểu tượng đan đang có hiệu lực, bên phải thanh trạng thái   // HP, Mana (từ Luyện Khí), Thể lực 4 đoạn
+ drawStatusHUD(L,T);drawBuffHUD(L+158,T+6);drawTargetHUD(VW/2+10,T+4);   // trên cùng, lệch phải để tránh biểu tượng đan và thanh thuộc tính   // biểu tượng đan đang có hiệu lực, bên phải thanh trạng thái   // HP, Mana (từ Luyện Khí), Thể lực 4 đoạn
  if(t0<8&&!P.lock){ctx.globalAlpha=Math.min(1,(8-t0));ctx.textAlign='center';ctx.font='12px system-ui';ctx.fillStyle='#e6f2ef';ctx.fillText('Cần kéo để đi · Giữ Đánh để ra chuỗi đòn · Phóng xuyên qua đòn húc để né · Ngự kiếm: giữ để ngắm, thả để phóng · chụm hai ngón để thu phóng',VW/2,VH-14);ctx.globalAlpha=1}}
  drawRootScreen();drawHUD2();requestAnimationFrame(loop);
 }

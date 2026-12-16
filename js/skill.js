@@ -3,6 +3,7 @@ const SKT=1.2,SK_REL=.8,SK_COST=30,SK_CD=2.5,SK_MUL=1.75,SK_RANGE=440,SK_TURN=7;
 const DIRANG={right:0,down:Math.PI/2,left:Math.PI,up:-Math.PI/2};
 const angDir=a=>Math.abs(Math.cos(a))>=Math.abs(Math.sin(a))?(Math.cos(a)>0?'right':'left'):(Math.sin(a)>0?'down':'up');
 function pickTarget(){
+ if(TGT.lock&&TGT.b&&TGT.b.st!=='dead'&&Math.hypot(TGT.b.x-P.x,TGT.b.y-P.y)<SK_RANGE*1.3)return TGT.b;   // ưu tiên mục tiêu đang khoá
  let best=null,bd=SK_RANGE;
  if(scene==='wild')for(const b of BOARS){if(b.st==='dead')continue;const d=Math.hypot(b.x-P.x,b.y-P.y);if(d<bd){bd=d;best=b}}
  return best;
