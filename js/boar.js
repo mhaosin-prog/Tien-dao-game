@@ -5,13 +5,15 @@ const nearP=()=>Math.hypot(B.x-P.x,B.y-P.y)<520;
 const BLV_W=[0,30,27,23,11,6,3],BLV_C=['','#e6f2ef','#e6f2ef','#e6f2ef','#c59bff','#ffb35a','#ff6a5a'];
 function rollBoarLv(y){let L;do{let r=Math.random()*100;L=1;while(L<6&&r>=BLV_W[L]){r-=BLV_W[L];L++}}while(y<18*TL&&L>3);return L}   // gần lối vào chỉ có tầng 1–3
 function setBoarLv(b,L){const k=SER[L];b.lv=L;b.max=b.hp=Math.round(230*k);b.atk=Math.round(23*k);b.def=Math.round(11*k);b.sc=1+.06*(L-1);b.rcd=2+Math.random()*3}
+const TGT={b:null,t:0};   // yêu thú đang giao chiến (hiện avatar + thanh máu phía trên)
 const RUSH_SP=620,RUSH_W=72;   // tông thẳng: tốc độ, bề ngang đường tông
 const rushTele=()=>1.05-.06*(B.lv-1);   // tầng càng cao báo trước càng ngắn
 function laneClear(len){for(let s=40;s<len;s+=30)if(!walkOK(B.x+B.cx*s,B.y+B.cy*s,1))return false;return true}
 // o: kb quãng đẩy lùi (điểm ảnh), stop khựng hình (giây), stun choáng (giây), heavy đòn nặng (cắt được đòn húc)
 function hitBoar(dmg,o={}){
  trainHit();   // luyện Tấn Công: đủ số đòn trúng thì +1
- dmg=Math.max(1,Math.round(dmg*100/(100+(B.def||0))));   // phòng thủ yêu thú
+ dmg=Math.max(1,Math.round(dmg*defMul(ST.atkT,B.def||0)));   // phòng thủ yêu thú
+ TGT.b=B;TGT.t=6;   // khung mục tiêu phía trên màn hình
  const kb=(o.kb||18)/(B.sc||1),heavy=!!o.heavy,busy=B.st==='tele'||B.st==='atk'||B.st==='rtele'||B.st==='rush';
  B.hp=Math.max(0,B.hp-dmg);B.fl=.13;
  // hất lùi theo hướng chém, pha một phần hướng từ người chơi tới quái
@@ -153,4 +155,25 @@ function drawBoar(){
   ctx.fillStyle=B.st==='fear'?'#e6b84a':'#d65a5a';ctx.fillRect(B.x-22,hy,44*B.hp/B.max,5);
   ctx.font='bold 12px system-ui';ctx.textAlign='center';ctx.lineWidth=3;ctx.strokeStyle='rgba(0,0,0,.7)';const s='Lợn Rừng · Tầng '+B.lv;
   ctx.strokeText(s,B.x,hy-4);ctx.fillStyle=BLV_C[B.lv];ctx.fillText(s,B.x,hy-4)}
+}
+
+// khung mục tiêu: avatar yêu thú, tên + cảnh giới, thanh Sinh Lực đỏ (toạ độ màn hình)
+function drawTargetHUD(cx,y){
+ const b=TGT.b;if(scene!=='wild'||!b||TGT.t<=0)return;
+ if(b.st==='dead'&&b.ft>1.4){TGT.t=0;return}
+ const a=Math.min(1,TGT.t/.4),w=236,h=42,x=cx-w/2,col=BLV_C[b.lv]||'#e6f2ef';
+ ctx.save();ctx.globalAlpha=a;
+ ctx.fillStyle='rgba(11,20,22,.82)';ctx.strokeStyle='rgba(217,180,90,.55)';ctx.lineWidth=1;
+ ctx.beginPath();ctx.roundRect?ctx.roundRect(x,y,w,h,10):ctx.rect(x,y,w,h);ctx.fill();ctx.stroke();
+ const ax=x+22,ay=y+h/2;   // avatar tròn: mặt lợn rừng (khung đứng yên, hướng xuống)
+ ctx.save();ctx.beginPath();ctx.arc(ax,ay,17,0,7);ctx.fillStyle='#2a3a36';ctx.fill();ctx.clip();
+ if(boarImg.complete)ctx.drawImage(boarImg,52,18,106,106,ax-19,ay-17,38,38);ctx.restore();
+ ctx.beginPath();ctx.arc(ax,ay,17,0,7);ctx.strokeStyle=col;ctx.lineWidth=2;ctx.stroke();
+ ctx.textAlign='left';ctx.textBaseline='alphabetic';ctx.font='bold 11.5px system-ui';ctx.fillStyle='#fff';ctx.fillText('Lợn Rừng',x+46,y+15);
+ const nw=ctx.measureText('Lợn Rừng ').width;ctx.fillStyle=col;ctx.font='bold 10.5px system-ui';ctx.fillText('· Luyện Khí Tầng '+b.lv,x+46+nw,y+15);
+ const bx=x+46,by=y+21,bw=w-56,bh=12,f=Math.max(0,b.hp/b.max);
+ ctx.fillStyle='rgba(0,0,0,.6)';ctx.fillRect(bx,by,bw,bh);
+ ctx.fillStyle=b.st==='fear'?'#e6b84a':'#e0453c';ctx.fillRect(bx+1,by+1,(bw-2)*f,bh-2);
+ hudTxt(b.st==='dead'?'Đã hạ':Math.ceil(b.hp)+'/'+b.max,bx+bw/2,by+bh/2+.5);
+ ctx.restore();
 }

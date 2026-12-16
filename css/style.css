@@ -219,3 +219,4 @@ body.rootlock #joy,body.rootlock .acts,body.rootlock #charBtn{display:none}
 #shop .shbar .stn{margin-left:auto}
 #shop .shbuy.sell{border-color:#5fd08a;background:rgba(40,110,70,.4);color:#8ff0b0}
 #shop .shempty{grid-column:1/-1;padding:30px 10px;text-align:center;color:var(--dim);font-size:12px;line-height:1.6}
+#cp .sv em.dp{color:#9fd8d0;font-style:normal;font-size:10px}

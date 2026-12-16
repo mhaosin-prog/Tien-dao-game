@@ -37,7 +37,11 @@ function rollDmg(mul,noWeapon){
  let d=(noWeapon?ST.atk:ST.atkT)*mul;const crit=Math.random()*100<ST.crT;if(crit)d*=ST.cd/100;
  return{d:Math.max(1,Math.round(d)),crit};
 }
-const takeDmg=d=>Math.max(1,Math.round(d*100/(100+ST.def)*(BUFF['kim-cang']?.4:1)));   // phòng thủ giảm sát thương nhận vào
+// Phòng Thủ giảm sát thương (chung cho người chơi và yêu thú): nhận = sát thương × A/(A + 0,5×Phòng Thủ), A = Tấn Công bên đánh.
+// Tính theo tỉ lệ nên cảnh giới nào cũng cân: cùng tầng giảm ~20–25%, chênh tầng thì chênh lệch rõ.
+const DEF_K=.5,defMul=(A,D)=>A>0?A/(A+DEF_K*D):1;
+const takeDmg=(d,A)=>Math.max(1,Math.round(d*defMul(A||ST.atk,ST.def)*(BUFF['kim-cang']?.4:1)));
+const defPct=D=>{const L=Math.max(1,P.lv);return Math.round((1-defMul(23*SER[L],D))*100)};   // % giảm trước yêu thú cùng tầng (hiện trong bảng)   // phòng thủ giảm sát thương nhận vào
 function updateStats(dt){
  if(ST.mp>0)P.mp=Math.min(ST.mp,(P.mp||0)+mpRate()*dt);
  if(P.moving&&P.run&&P.lv>=1){P.trc.run+=dt*trMul();if(P.trc.run>=RUN_PER){P.trc.run-=RUN_PER;trainGain('spd')}}else P.trc.run=0;   // phải chạy liên tục mới luyện Tốc Độ
