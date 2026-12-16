@@ -172,3 +172,10 @@ body.rootlock #joy,body.rootlock .acts,body.rootlock #charBtn{display:none}
 #menu .load:empty{visibility:hidden}
 #ngo:disabled{opacity:.7}
 #cp .srow .sn small{font-size:9.5px;color:#7fb8a6;margin-left:3px;font-weight:600}
+/* nút Dùng Linh Thạch (chỉ hiện khi đang tu luyện), thanh trong nút là tiến độ hấp thụ viên hiện tại */
+#stone{height:46px;padding:0 16px;border-radius:14px;border-color:#8ff0e6;color:#d8fffb;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1px;overflow:hidden}
+#stone b{font-size:13px;position:relative}#stone small{font-size:10px;font-weight:600;color:#9fd8d0;position:relative}
+#stone i{position:absolute;left:0;top:0;bottom:0;width:100%;transform-origin:left;transform:scaleX(var(--p,0));background:rgba(140,240,235,.25);display:none}
+#stone.on{background:rgba(30,90,88,.85);box-shadow:0 0 12px rgba(140,240,235,.6)}#stone.on i{display:block}
+#cp .ringt{display:flex;justify-content:space-between;align-items:center}
+#cp .ringt .stn{color:#a8f4ec;font-weight:800;font-size:13px}

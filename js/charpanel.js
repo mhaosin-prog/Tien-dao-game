@@ -23,9 +23,12 @@ const ITEMS={
     {t:.58,fr:[3,2,2,2,3],hit:[.4,.78],mul:2,reach:155,rad:92,lunge:12,thrust:1,kb:85,stop:.1,stun:.5,heavy:1}],
    pitch:.78,rec:.34,missRec:.4,gap:.3},
   main:['Tấn Công','+3'],sub:[['Tốc Đánh','Chậm'],['Tầm Đánh','Xa nhất'],['Đẩy Lùi','Mạnh'],['Choáng','Lâu']],
-  desc:'Trường thương tua đỏ, cán thiết mộc. Ra đòn chậm nhưng với xa nhất, đẩy lùi mạnh; giữ Đánh để ra 3 đòn.'}
+  desc:'Trường thương tua đỏ, cán thiết mộc. Ra đòn chậm nhưng với xa nhất, đẩy lùi mạnh; giữ Đánh để ra 3 đòn.'},
+ 'linh-thach-ha':{name:'Linh Thạch Hạ Phẩm',cat:'tien',type:'Tiền tệ · Linh thạch',grade:'Hạ Phẩm',icon:'assets/items/linh-thach-ha.png',
+  main:['Tu vi mỗi viên','+30'],sub:[['Thiên Linh Căn','1,5 giây'],['Địa Linh Căn','3 giây'],['Huyền Linh Căn','5 giây'],['Hoàng Linh Căn','7,5 giây']],sec2:'⏳ Thời gian hấp thụ một viên',
+  desc:'Đá chứa linh khí, cũng là tiền tệ. Khi tu luyện bấm "Dùng Linh Thạch": tu vi tăng nhanh hơn, mỗi viên hồi 20 Linh Khí.'}
 };
-const INV=[{id:'thanh-van-kiem',n:1},{id:'thanh-van-thuong',n:1}];   // vật phẩm trong nhẫn
+const INV=[{id:'linh-thach-ha',n:250},{id:'thanh-van-kiem',n:1},{id:'thanh-van-thuong',n:1}];   // vật phẩm trong nhẫn
 const EQUIP=[null,null,null,null,null,null];   // 6 ô trang bị quanh nhân vật (lưu id vật phẩm)
 function syncWeapon(){P.weapon=null;for(const id of EQUIP){const it=id&&ITEMS[id];if(it&&it.weapon)P.weapon=it.weapon}if(typeof refreshStats==='function')refreshStats()}
 (function(){
@@ -50,7 +53,7 @@ function syncWeapon(){P.weapon=null;for(const id of EQUIP){const it=id&&ITEMS[id
    b.textContent=k==='all'?n+' '+INV.length+'/'+INV_CAP:n;b.onclick=()=>{cat=k;renderBag()};chips.appendChild(b)}
  }
  function renderBag(){
-  renderChips();grid.innerHTML='';
+  renderChips();grid.innerHTML='';setTxt($('cpStone'),'💎 '+stoneN());
   const list=cat==='all'?INV:INV.filter(i=>ITEMS[i.id].cat===cat);
   for(let i=0;i<INV_CAP;i++){const d=document.createElement('div'),it=list[i];
    d.className='slot'+(it?' full':'');
@@ -58,8 +61,10 @@ function syncWeapon(){P.weapon=null;for(const id of EQUIP){const it=id&&ITEMS[id
    grid.appendChild(d)}
  }
  function openInfo(s){sel=s;const it=ITEMS[s.id];
+  $('iTitle').textContent=it.weapon?'⚔️ Chi Tiết Pháp Khí':'💎 Chi Tiết Vật Phẩm';
   $('iIcon').innerHTML=icon(s.id);$('iName').textContent=it.name;$('iGrade').textContent=it.grade+' · '+it.type;
   $('iMain').innerHTML='<span>'+it.main[0]+'</span><b>'+it.main[1]+'</b>';
+  $('iSec2').textContent=it.sec2||'✦ Chỉ số phụ';
   $('iSub').innerHTML=it.sub.map(([k,v])=>'<div><span>'+k+'</span><b>'+v+'</b></div>').join('');
   $('iDesc').textContent=it.desc;
   // nút luôn nằm cột bên phải: Trang Bị (ô trống), Thay Thế (ô đã có vũ khí), Tháo Xuống (đang mặc)
