@@ -1,0 +1,58 @@
+// Dược liệu: Nhất Phẩm 30 loại, Nhị Phẩm 16 loại (ảnh assets/herbs/n1-xx, n2-xx). Nguyên liệu luyện đan (Đan Lão – sắp có).
+// [tên, dược tính, mô tả ngắn]
+const HERB_N1=[
+ ['Ngưng Khí Thảo','Ôn hoà · Tụ khí','Cỏ mọc nơi linh khí dày, lá vương chút ánh sáng. Vị thuốc nền của hầu hết đan dược nhập môn.'],
+ ['Thanh Linh Diệp','Mộc · Thanh nhiệt','Lá xanh mỏng, gân sáng, giúp thanh tâm, làm dịu linh khí hỗn loạn.'],
+ ['Hồi Xuân Thảo','Mộc · Hồi phục','Cây nhỏ nở nụ hồng, dùng chữa thương, hồi phục sinh lực.'],
+ ['Bạch Truật Căn','Thổ · Bổ khí','Rễ trắng nhiều sợi, bồi bổ nguyên khí, kiện tì vị.'],
+ ['Hoàng Tinh','Thổ · Bổ khí','Củ vàng sần sùi, ăn sống cũng no, người tu tiên dùng để bồi bổ thân thể.'],
+ ['Xích Diệp Thảo','Hỏa · Hoạt huyết','Lá đỏ nhọn, tính nóng, giúp máu huyết lưu thông.'],
+ ['Tử Tô Diệp','Mộc · Giải độc','Lá tía thơm nồng, giải độc, trừ hàn khí.'],
+ ['Ngân Hoa','Kim · Thanh tâm','Hoa nhỏ màu bạc, hương thanh, giúp tâm thần an định khi tu luyện.'],
+ ['Kim Ngân Hoa','Kim · Giải độc','Hoa vàng trắng mọc thành chùm, thanh nhiệt giải độc.'],
+ ['Cam Thảo','Thổ · Điều hoà','Rễ ngọt, điều hoà dược tính, thường thêm vào để các vị thuốc không xung khắc.'],
+ ['Đương Quy','Mộc · Bổ huyết','Rễ nâu nhiều nhánh, bổ huyết, dưỡng kinh mạch.'],
+ ['Bạc Hà','Mộc · Tỉnh thần','Lá mát lạnh, giúp đầu óc tỉnh táo.'],
+ ['Ngải Diệp','Hỏa · Ôn kinh','Bó lá ngải xám xanh, tính ấm, xua hàn khí khỏi kinh mạch.'],
+ ['Hắc Chi','Ám · An thần','Nấm nhỏ màu nâu sẫm mọc nơi ẩm tối, an thần dưỡng tâm.'],
+ ['Hồng Chi','Hỏa · Bồi nguyên','Linh chi non màu đỏ, bồi bổ nguyên khí, kéo dài thọ nguyên.'],
+ ['Phục Linh','Thổ · Lợi thủy','Khối nấm trắng mọc dưới gốc tùng, kiện tì, an thần.'],
+ ['Thạch Hộc','Thủy · Dưỡng âm','Thân lan có đốt, mọc bám vách đá, dưỡng âm sinh tân.'],
+ ['Bách Hợp','Kim · Nhuận phế','Củ hoa bách hợp trắng, nhuận phế, an thần.'],
+ ['Liên Tử','Thủy · Dưỡng tâm','Hạt sen, dưỡng tâm, giúp ngủ yên và tĩnh tâm khi nhập định.'],
+ ['Tử Lan Hoa','Mộc · Dưỡng thần','Hoa lan tím, hương thơm dịu, dưỡng thần thức.'],
+ ['Băng Tâm Thảo','Băng · Thanh lương','Cỏ phủ sương giá, tính lạnh, áp chế hỏa độc.'],
+ ['Hỏa Vân Thảo','Hỏa · Ôn dương','Lá cam hình ngọn lửa, tính nóng, bổ dương khí.'],
+ ['Thanh Đằng','Mộc · Thư cân','Dây leo xanh cuộn tròn, giúp gân cốt mềm dẻo.'],
+ ['Địa Long Căn','Thổ · Thông lạc','Rễ xoắn như giun đất, thông kinh lạc.'],
+ ['Thổ Linh Quả','Thổ · Bổ khí','Quả hạch nâu chắc, chứa chút thổ linh khí.'],
+ ['Chu Quả','Hỏa · Bổ huyết','Chùm quả đỏ mọng, bổ huyết, ăn vào ấm người.'],
+ ['Thanh Mộc Quả','Mộc · Sinh cơ','Quả xanh tròn, chứa mộc linh khí, giúp vết thương mau lành.'],
+ ['Ngọc Lộ Thảo','Thủy · Thanh nhuận','Cỏ đọng giọt sương lớn, sương ấy là tinh hoa thủy khí.'],
+ ['Sương Diệp','Băng · Thanh nhiệt','Lá xám viền sương trắng, tính mát.'],
+ ['Dạ Minh Thảo','Ám · Minh mục','Cỏ sẫm, đêm xuống đầu lá phát sáng xanh, sáng mắt.'],
+];
+const HERB_N2=[
+ ['Huyết Sâm','Hỏa · Đại bổ khí huyết','Nhân sâm đỏ hình người, đại bổ khí huyết, quý hiếm.'],
+ ['Bạch Ngọc Sâm','Thủy · Dưỡng âm','Sâm trắng như ngọc, mát lành, dưỡng âm bổ phế.'],
+ ['Tử Kim Chi','Kim · Bồi nguyên','Linh chi tím viền vàng, bồi bổ nguyên khí, thọ nguyên tăng thêm.'],
+ ['Thất Diệp Liên','Mộc · Tịnh tâm','Sen bảy lá, hương thanh tịnh, giúp đột phá bình cảnh.'],
+ ['Hàn Băng Hoa','Băng · Hàn','Hoa kết tinh như băng, chỉ nở nơi giá lạnh. Nguyên liệu đan dược hệ Băng.'],
+ ['Xích Viêm Hoa','Hỏa · Liệt','Hoa đỏ cam như ngọn lửa, cầm lâu nóng tay. Nguyên liệu đan dược hệ Hỏa.'],
+ ['Kim Tuyến Thảo','Kim · Rèn cốt','Cỏ có sợi vàng óng, giúp tôi luyện xương cốt.'],
+ ['Ngọc Tủy Chi','Mộc · Tẩy tủy','Nấm trong như ngọc bích, tẩy tủy phạt mao.'],
+ ['Long Tu Thảo','Thủy · Cường thân','Cỏ dài cong như râu rồng, tương truyền mọc nơi giao long từng ngủ.'],
+ ['Phượng Vĩ Diệp','Hỏa · Niết bàn','Lá rực rỡ như lông đuôi phượng, sinh cơ dồi dào.'],
+ ['Lôi Kích Mộc','Lôi · Bạo','Cành cây bị thiên lôi đánh trúng, còn lưu lôi lực. Nguyên liệu đan dược hệ Lôi.'],
+ ['U Hồn Hoa','Ám · Dưỡng hồn','Hoa tím sẫm toả khói mờ, dưỡng thần hồn. Nguyên liệu đan dược hệ Ám.'],
+ ['Thiên Tinh Quả','Kim · Khai trí','Quả lấp lánh như sao trời, giúp ngộ tính tăng tiến.'],
+ ['Bích Thủy Liên','Thủy · Tụ linh','Sen xanh biếc đọng nước, tụ thủy linh khí. Nguyên liệu đan dược hệ Thủy.'],
+ ['Thổ Tinh Căn','Thổ · Kiên cố','Rễ vàng nâu phát quang, chứa thổ tinh, giúp thân thể vững chắc.'],
+ ['Tử Vân Đằng','Mộc · Linh động','Dây leo tím lá hình mây, giúp linh khí vận chuyển linh hoạt.'],
+];
+const HERBS=[];
+function addHerbs(list,g,pre){list.forEach(([name,tinh,desc],i)=>{const id='duoc-'+pre+'-'+String(i+1).padStart(2,'0');
+ const it={id,name,cat:'lieu',type:'Dược liệu',grp:'Dược Liệu',grade:g,icon:'assets/herbs/'+pre+'-'+String(i+1).padStart(2,'0')+'.png',
+  main:['Dược tính',tinh],sub:[['Phẩm cấp',g],['Công dụng','Luyện đan (sắp có)']],sec2:'✦ Thông tin',desc};
+ ITEMS[id]=it;HERBS.push(it)})}
+addHerbs(HERB_N1,'Nhất Phẩm','n1');addHerbs(HERB_N2,'Nhị Phẩm','n2');
