@@ -8,28 +8,34 @@ alc.innerHTML='<div class="alcbox"><div class="alct" id="alcT">⚗️ Luyện Đ
  '<button class="alclo" id="alcLo" style="left:49.96%;top:49.5%"><img id="alcLoImg" alt=""></button>'+
  '<button class="alcx fire" id="alcFire" style="left:21%;top:52%"><small>Chân Hỏa</small></button>'+
  '<button class="alcx stone" id="alcStone" style="left:79%;top:52%"><small>Đá Tỷ Lệ</small></button>'+
+ '<button class="alcdp" id="alcDp"><b>📜 Đan Phương</b><small id="alcDpS">Chưa chọn</small></button>'+
  '<div class="alcmsg" id="alcMsg"></div></div>';
 document.body.appendChild(alc);
 const herbPick=document.createElement('div');herbPick.id='herbPick';herbPick.hidden=true;
 herbPick.innerHTML='<div class="spbox"><div class="ibar"><span class="ibt">🌿 Chọn dược liệu</span><button class="ix" id="hpX">✕</button></div><div class="spgrid" id="hpGrid"></div></div>';
 document.body.appendChild(herbPick);
-const ALC={f:null,slots:Array(ALC_N).fill(null)};
+const ALC={f:null,slots:Array(ALC_N).fill(null),sel:null};   // sel: đan phương đang theo (pill.k)
 const used=id=>ALC.slots.filter(s=>s===id).length;
 function openAlchemy(f){ALC.f=f;ALC.slots=Array(ALC_N).fill(null);const it=ITEMS[f.id];
  document.getElementById('alcT').textContent='⚗️ Luyện Đan · '+it.name;const img=document.getElementById('alcLoImg');img.src=withVer(it.icon);
  alc.hidden=false;renderAlc()}
 function renderAlc(){
  alc.querySelectorAll('.alcs').forEach((b,i)=>{const id=ALC.slots[i];b.classList.toggle('full',!!id);
-  b.innerHTML=id?'<img src="'+withVer(ITEMS[id].icon)+'" alt="">':'';b.title=id?ITEMS[id].name:''});
+  b.innerHTML=id?'<img src="'+withVer(ITEMS[id].icon)+'" alt="">':'<span class="plus">+</span>';b.title=id?ITEMS[id].name:''});
+ renderDpSel();
  const n=ALC.slots.filter(Boolean).length,ready=n===ALC_N;
  document.getElementById('alcLo').classList.toggle('ready',ready);
  document.getElementById('alcMsg').textContent=ready?'Đủ '+ALC_N+' vị · bấm lò để bắt đầu luyện đan':'Bỏ dược liệu vào ô trống ('+n+'/'+ALC_N+')';
 }
 alc.querySelectorAll('.alcs').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.i;if(!mini.hidden)return;
  if(ALC.slots[i]){ALC.slots[i]=null;renderAlc();SFX.play('step');return}   // bấm ô đã có: lấy dược liệu ra
- const own=INV.filter(e=>ITEMS[e.id]&&ITEMS[e.id].cat==='lieu'&&e.n-used(e.id)>0).map(e=>ITEMS[e.id]),G=document.getElementById('hpGrid');
- G.innerHTML=own.length?own.map(it=>'<button class="spit" data-id="'+it.id+'"><img src="'+withVer(it.icon)+'" alt=""><i>'+(invN(it.id)-used(it.id))+'</i><b>'+it.name+'</b><small>'+it.grade+'</small></button>').join('')
-  :'<div class="tpempty">Không còn dược liệu nào trong Nhẫn Trữ Vật.<br>Hái ở Hoang Dã, trồng ở ruộng Gia Viên hoặc mua ở Dược Lão.</div>';
+ const need=dpNeed(),own=INV.filter(e=>ITEMS[e.id]&&ITEMS[e.id].cat==='lieu'&&e.n-used(e.id)>0).map(e=>ITEMS[e.id]),G=document.getElementById('hpGrid');
+ own.sort((a,b)=>(need[b.id]?1:0)-(need[a.id]?1:0));   // vị trong đan phương lên đầu
+ const miss=Object.keys(need).filter(id=>!own.some(it=>it.id===id));   // vị đan phương cần nhưng nhẫn không có
+ G.innerHTML=(ALC.sel?'<div class="hpsel">📜 '+ITEMS['dan-'+ALC.sel].name+': vị phát sáng là vị cần bỏ vào'+(dpN(ALC.sel)<5?' · còn '+(5-dpN(ALC.sel))+' vị "???" phải tự dò':'')+'</div>':'')+
+  (own.length||miss.length?own.map(it=>'<button class="spit'+(need[it.id]?' glow':'')+'" data-id="'+it.id+'"><img src="'+withVer(it.icon)+'" alt=""><i>'+(invN(it.id)-used(it.id))+'</i><b>'+it.name+'</b><small>'+(need[it.id]?'✦ Đan phương':it.grade)+'</small></button>').join('')+
+   miss.map(id=>'<div class="spit miss"><img src="'+withVer(ITEMS[id].icon)+'" alt=""><b>'+ITEMS[id].name+'</b><small>Thiếu · Dược Lão</small></div>').join('')
+  :'<div class="tpempty">Không còn dược liệu nào trong Nhẫn Trữ Vật.<br>Hái ở Hoang Dã, trồng ở ruộng Gia Viên hoặc mua ở Dược Lão.</div>');
  herbPick.dataset.i=i;herbPick.hidden=false}));
 herbPick.addEventListener('click',e=>{const b=e.target.closest('.spit');if(!b)return;ALC.slots[+herbPick.dataset.i]=b.dataset.id;herbPick.hidden=true;SFX.play('absorb');renderAlc();toast('Bỏ vào lò: '+ITEMS[b.dataset.id].name)});
 document.getElementById('hpX').addEventListener('click',()=>{herbPick.hidden=true});
@@ -38,6 +44,34 @@ document.getElementById('alcX').addEventListener('click',()=>{alc.hidden=true});
 alc.addEventListener('pointerdown',e=>{if(e.target===alc&&mini.hidden)alc.hidden=true});
 ['alcFire','alcStone'].forEach(id=>document.getElementById(id).addEventListener('click',e=>{const b=e.currentTarget;b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');
  toast((id==='alcFire'?'Chân Hỏa':'Đá Tỷ Lệ')+' chưa mở');SFX.play('step')}));
+// ===== chọn đan phương trong lò =====
+// vị đan phương (đã biết) còn thiếu trong lò: {id: số lượng}
+function dpNeed(){const o={};if(!ALC.sel)return o;const p=ITEMS['dan-'+ALC.sel];
+ dpKnown(ALC.sel).forEach(i=>{const h=p.recipe[i];o[h]=(o[h]||0)+1});for(const s of ALC.slots)if(s&&o[s]){o[s]--;if(!o[s])delete o[s]}return o}
+function renderDpSel(){const s=document.getElementById('alcDpS'),b=document.getElementById('alcDp');
+ if(!ALC.sel){s.textContent='Chưa chọn';b.classList.remove('on');return}
+ const n=dpN(ALC.sel),put=ALC.sel&&5-Object.values(dpNeed()).reduce((a,v)=>a+v,0)-(5-n);
+ s.textContent=ITEMS['dan-'+ALC.sel].name+' · '+DP_LV[n][0]+' '+DP_LV[n][1]+'%'+' · đã bỏ '+put+'/'+n+' vị';b.classList.add('on')}
+const dpPick=document.createElement('div');dpPick.id='dpPick';dpPick.hidden=true;
+dpPick.innerHTML='<div class="spbox"><div class="ibar"><button class="ix" id="dppBk" hidden>‹</button><span class="ibt" id="dppT">📜 Chọn đan phương</span><button class="ix" id="dppX">✕</button></div><div class="dpbody" id="dppB"></div></div>';
+document.body.appendChild(dpPick);
+const dpp=id=>document.getElementById(id);
+function dpPickList(){const ks=PILLS.filter(p=>p.recipe&&dpN(p.k)>=2);dpp('dppT').textContent='📜 Chọn đan phương';dpp('dppBk').hidden=true;
+ dpp('dppB').innerHTML=ks.length?'<div class="kygrid">'+ks.map(p=>{const n=dpN(p.k);return '<button class="kyc '+(n>=5?'full':'part')+(ALC.sel===p.k?' sel':'')+'" data-k="'+p.k+'"><img src="'+withVer(p.icon)+'" alt=""><b>'+p.name+'</b><small>'+DP_LV[n][0]+' '+DP_LV[n][1]+'%</small></button>'}).join('')+'</div>'+
+  (ALC.sel?'<button class="dpgo ghost" id="dppNone">Bỏ chọn đan phương</button>':'')
+  :'<div class="tpempty">Đan Phương Ký chưa có đan phương nào.<br>Mua Tàn Phương ở Đan Lão rồi mở xem trong Nhẫn Trữ Vật.</div>';
+ dpp('dppB').querySelectorAll('.kyc').forEach(b=>b.onclick=()=>dpPickOne(b.dataset.k));
+ if(dpp('dppNone'))dpp('dppNone').onclick=()=>{ALC.sel=null;dpPick.hidden=true;renderAlc()};
+ dpPick.hidden=false}
+function dpPickOne(k){const p=ITEMS['dan-'+k],kn=dpKnown(k),n=kn.length;dpp('dppT').textContent='📜 '+p.name+' · '+DP_LV[n][0]+' '+DP_LV[n][1]+'%';dpp('dppBk').hidden=false;
+ dpp('dppB').innerHTML='<div class="dptop"><img src="'+withVer(p.icon)+'" alt=""><div><b>'+p.name+'</b><small>'+p.main[0]+': '+p.main[1]+'</small><small>Hỏa hầu: <b class="dph">'+heatName(heatBand(p)[0])+'</b></small></div></div><ol class="dplist">'+
+  p.recipe.map((h,i)=>kn.includes(i)?'<li><img src="'+withVer(ITEMS[h].icon)+'" alt=""><span>'+ITEMS[h].name+'</span><i>'+(invN(h)?'Có '+invN(h):'Chưa có')+'</i></li>':'<li class="unk"><span>???</span></li>').join('')+'</ol>'+
+  (n<5?'<div class="dpnote">Đan phương chưa đủ: '+(5-n)+' vị "???" phải tự chọn. Đoán đúng và luyện thành sẽ ngộ ra Hoàn Mỹ.</div>':'')+
+  '<button class="dpgo" id="dppOk">✔ Dùng đan phương này</button>';
+ dpp('dppOk').onclick=()=>{ALC.sel=k;dpPick.hidden=true;SFX.play('perfect');renderAlc();toast('Theo đan phương '+p.name+': bấm dấu + để bỏ dược liệu')}}
+dpp('alcDp').addEventListener('click',()=>{if(!mini.hidden)return;dpPickList()});
+dpp('dppX').addEventListener('click',()=>{dpPick.hidden=true});dpp('dppBk').addEventListener('click',dpPickList);
+dpPick.addEventListener('pointerdown',e=>{if(e.target===dpPick)dpPick.hidden=true});
 // ===== luyện đan: 3 bước =====
 // 1. Chọn lửa + chỉnh nhiệt: vạch chạy trên thanh nhiệt (trên Lửa Yếu → dưới Cực Cao), bấm Dừng trong khung của đan.
 //    Lửa Đan Lò: lúc nhanh lúc chậm · Lửa Linh Căn (Hỏa linh căn, Luyện Khí tầng 7): đều nhưng nhanh · Hỏa Diễm: chậm (cần Hỏa Diễm ở ô Chân Hỏa).
