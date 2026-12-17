@@ -51,8 +51,8 @@ function updateAlchemy(dt){
  const p=dpMatch(ALC.brew),q=p?dpBest(p.id):0,lo=ITEMS[ALC.f.id].lo||1;ALC.slots=Array(ALC_N).fill(null);
  let msg,ok=false;
  if(!p)msg='Dược tính xung khắc, tổ hợp này không thành đan. Dược liệu hoá tro.';
- else if(!q)msg='Không nắm đan phương '+p.name+', dược lực tán loạn. Luyện thất bại.';
- else if(Math.random()*100<q){ok=true;const k=1+(lo>=2&&Math.random()<.3?1:0);invAdd(p.id,k);msg='Thành đan! Nhận '+k+' '+p.name+'.'}
+ else if(!q)msg='Chưa có đan phương '+p.name+' trong Đan Phương Ký, dược lực tán loạn. Luyện thất bại.';
+ else if(Math.random()*100<q){ok=true;const k=1+(lo>=2&&Math.random()<.3?1:0);invAdd(p.id,k);msg='Thành đan! Nhận '+k+' '+p.name+'.';if(dpEnlighten(p))msg+=' ✦ Ngộ đạo: '+p.name+' thành Hoàn Mỹ Đan Phương!'}
  else msg='Hỏa hầu chưa tới, '+p.name+' luyện thất bại (tỉ lệ '+q+'%).';
  toast(msg);SFX.play(ok?'perfect':'hitH');if(ALC.f)spark(ALC.f.x,ALC.f.y-60,ok?'#ffe08a':'#888',ok?16:8,90,.8,40);
  const m=document.getElementById('alcMsg');if(!alc.hidden){renderAlc();m.textContent=msg}charPanel.refresh()}

@@ -8,13 +8,17 @@ const withVer=p=>{if(p.startsWith('data:'))return p;const h=typeof AV!=='undefin
 function loadProgress(){const el=document.getElementById('loadTxt');if(!el)return;
  el.textContent=loaded<IMGS.length?'Đang tải tài nguyên… '+Math.floor(loaded/IMGS.length*100)+'%':''}
 function loadImg(path){
- const i=new Image();i.decoding='async';
+ const i=new Image();i.decoding='async';let tries=0,done=false;
+ // đếm đúng một lần cho mỗi ảnh, kể cả ảnh lỗi: một ảnh hỏng không được làm kẹt màn tải
+ const fin=()=>{if(done)return;done=true;loaded++;loadProgress();if(loaded===IMGS.length&&typeof onAssetsReady==='function')onAssetsReady()};
  i.onload=()=>{
   // giải nén sẵn ngay lúc tải (ngoài luồng chính), lúc chơi không phải giải nén hình lần đầu dùng (nguyên nhân giật)
-  (i.decode?i.decode():Promise.resolve()).catch(()=>{})
-   .then(()=>{loaded++;loadProgress();if(loaded===IMGS.length&&typeof onAssetsReady==='function')onAssetsReady()})};
- i.onerror=()=>{const m='Không tải được ảnh: assets/'+path;console.error(m);
-  if(typeof toast==='function')toast(m);else addEventListener('load',()=>toast(m))};
+  (i.decode?i.decode():Promise.resolve()).catch(()=>{}).then(fin)};
+ i.onerror=()=>{
+  if(tries<2){tries++;setTimeout(()=>{i.src=withVer('assets/'+path)+(withVer('assets/'+path).includes('?')?'&':'?')+'r='+tries+'-'+Date.now()},600*tries);return}   // mạng chập chờn: thử tải lại 2 lần
+  const m='Không tải được ảnh: assets/'+path;console.error(m);
+  if(typeof toast==='function')toast(m);else addEventListener('load',()=>toast(m));
+  fin()};
  i.src=withVer('assets/'+path);IMGS.push(i);return i;
 }
 // nhân vật chính

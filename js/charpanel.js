@@ -75,7 +75,8 @@ function syncWeapon(){P.weapon=null;for(const id of EQUIP){const it=id&&ITEMS[id
  const closeInfo=()=>{info.hidden=true;sel=null};
  function doAct(){
   if(!sel)return;const it=ITEMS[sel.id];
-  if(it.dpv){viewRecipe(sel.id);return}
+  if(it.dpky){openKy();return}
+  if(it.dpv){openFragment(sel.id);closeInfo();return}
   if(it.use){if(it.lo?takeOutFurnace(sel.id):it.learn?(it.kp?learnKP(sel.id):learnTP(sel.id)):usePill(sel.id)){invTake(sel.id,1);closeInfo();renderBag()}return}
   if(sel.from==='bag'){
    const k=INV.findIndex(i=>i.id===sel.id);if(k<0)return;

@@ -87,5 +87,5 @@ adm.addEventListener('click',e=>{if(e.target.closest('button[data-a=root]'))admA
 admBtn.addEventListener('click',()=>{if(started)admEls()});
 
 document.getElementById('admHerb').addEventListener('click',()=>{for(const it of HERBS)invAdd(it.id,5);toast('+5 mỗi loại dược liệu');charPanel.refresh()});
-document.getElementById('admDp').addEventListener('click',()=>{for(const it of DPS)if(it.q===100&&!invN(it.id))invAdd(it.id,1);toast('Nhận đủ 20 Hoàn Mỹ Đan Phương');charPanel.refresh()});
+document.getElementById('admDp').addEventListener('click',()=>{for(const it of DPS)P.dpk[it.dpOf]=[0,1,2,3,4];toast('Đan Phương Ký: đủ 20 Hoàn Mỹ Đan Phương');charPanel.refresh()});
 document.getElementById('admSeed').addEventListener('click',()=>{for(const it of SEEDS)invAdd(it.id,5);toast('+5 mỗi loại hạt giống');charPanel.refresh()});

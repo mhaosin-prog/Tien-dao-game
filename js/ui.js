@@ -31,7 +31,7 @@ document.addEventListener('fullscreenchange',fsSync);document.addEventListener('
  window.onGameReady=()=>{if(pend){const n=pend;pend=null;$('ngo').textContent='Vào game';$('ngo').disabled=false;startGame(n)}};
  function startGame(name){
   P.name=name;
-  started=1;paused=0;t0=0;inp.blur();
+  started=1;paused=0;if(typeof dpGiveKy==='function')dpGiveKy();t0=0;inp.blur();
   beginMortal();   // phàm nhân: ngồi thiền trên đá âm dương, chờ khai mở linh căn
   document.body.classList.add('playing');
   menu.classList.add('out');setTimeout(()=>{menu.style.display='none'},400);
