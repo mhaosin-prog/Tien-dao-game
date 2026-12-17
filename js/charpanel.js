@@ -77,7 +77,7 @@ function syncWeapon(){P.weapon=null;for(const id of EQUIP){const it=id&&ITEMS[id
   if(!sel)return;const it=ITEMS[sel.id];
   if(it.dpky){openKy();return}
   if(it.dpv){openFragment(sel.id);closeInfo();return}
-  if(it.use){if(it.lo?takeOutFurnace(sel.id):it.learn?(it.kp?learnKP(sel.id):learnTP(sel.id)):usePill(sel.id)){invTake(sel.id,1);closeInfo();renderBag()}return}
+  if(it.use){if(it.lo?takeOutFurnace(sel.id):it.profBook?learnProf(sel.id):it.learn?(it.kp?learnKP(sel.id):learnTP(sel.id)):usePill(sel.id)){invTake(sel.id,1);closeInfo();renderBag()}return}
   if(sel.from==='bag'){
    const k=INV.findIndex(i=>i.id===sel.id);if(k<0)return;
    if(--INV[k].n<=0)INV.splice(k,1);
@@ -92,7 +92,7 @@ function syncWeapon(){P.weapon=null;for(const id of EQUIP){const it=id&&ITEMS[id
  function addItem(id,at){const e=INV.find(i=>i.id===id);if(e)e.n++;else if(at!=null&&at<=INV.length)INV.splice(at,0,{id,n:1});else INV.push({id,n:1})}
  function show(t){tab=t;closeInfo();
   document.querySelectorAll('#cp .cpt').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));
-  $('cpChar').hidden=t!=='char';$('cpBag').hidden=t!=='bag';$('cpCong').hidden=t!=='cong';if(t==='cong')renderCong();
+  $('cpChar').hidden=t!=='char';$('cpBag').hidden=t!=='bag';$('cpCong').hidden=t!=='cong';if(t==='cong')renderCong();$('cpTitle').hidden=t!=='title';if(t==='title'){renderTitles();return}
   if(t==='bag'){renderBag();grid.scrollTop=0}else{renderEquip();renderHead();renderStats()}
  }
  function open(){

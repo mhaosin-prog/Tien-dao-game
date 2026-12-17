@@ -118,7 +118,7 @@ function stageHeat(f){MG.fire=f;
  const loop=now=>{const dt=Math.min(.05,(now-last)/1000);last=now;t+=dt;y+=dir*spd()*dt;if(y>1){y=1;dir=-1}if(y<0){y=0;dir=1}MG.y=y;draw();mgRaf=requestAnimationFrame(loop)};mgRaf=requestAnimationFrame(loop);
  mini.querySelector('.mggo').onclick=()=>{mgStop();draw();for(const id in MG.need)invTake(id,MG.need[id]);MG.paid=1;charPanel.refresh();
   const d=Math.abs(y-MG.band[0])-MG.band[1]/2;MG.heat=d<=0?1:d<=.07?.6:0;
-  if(!MG.heat){MG.done=1;SFX.play('hitH');spark(ALC.f.x,ALC.f.y-60,'#ff6a2a',14,110,.7,40);
+  if(!MG.heat){MG.done=1;profExp('dan',1);SFX.play('hitH');spark(ALC.f.x,ALC.f.y-60,'#ff6a2a',14,110,.7,40);
    mini.querySelector('.mgside').innerHTML='<div class="mgres bad">💥 Nổ lò!<br><small>Hỏa hầu lệch quá xa, dược liệu hóa tro.</small></div><button class="mggo">Đóng</button>';mini.querySelector('.mggo').onclick=mgClose;return}
   SFX.play(MG.heat===1?'perfect':'step');mini.querySelector('.mgside').innerHTML='<div class="mgres '+(MG.heat===1?'ok':'mid')+'">'+(MG.heat===1?'Hỏa hầu vừa vặn':'Hỏa hầu hơi lệch')+'<br><small>Hệ số nhiệt ×'+String(MG.heat).replace('.',',')+'</small></div><button class="mggo">Tinh luyện ›</button>';
   mini.querySelector('.mggo').onclick=stageRefine}}
@@ -151,7 +151,7 @@ function stageResult(){const p=MG.p,n=p?dpN(p.k):0,rf=n>=2?DP_F[Math.min(5,n)]:D
    if(!p)msg='Dược tính xung khắc, tổ hợp này không thành đan. Dược liệu hoá tro.';
    else if(Math.random()*100<rate){ok=true;const k=1+(MG.ess>=90?1:0)+(lo>=2&&Math.random()<.3?1:0);invAdd(p.id,k);msg='Thành đan! Nhận '+k+' '+p.name+'.';if(dpEnlighten(p))msg+=' ✦ Ngộ đạo: '+p.name+' thành Hoàn Mỹ Đan Phương!'}
    else msg=p.name+' luyện thất bại (tỉ lệ '+rate+'%).';
-   SFX.play(ok?'perfect':'hitH');spark(ALC.f.x,ALC.f.y-60,ok?'#ffe08a':'#888',ok?16:8,90,.8,40);charPanel.refresh();
+   profExp('dan',ok?12+(MG.ess>=90?6:0):4);SFX.play(ok?'perfect':'hitH');spark(ALC.f.x,ALC.f.y-60,ok?'#ffe08a':'#888',ok?16:8,90,.8,40);charPanel.refresh();
    mini.innerHTML='<div class="mgres big '+(ok?'ok':'bad')+'">'+(ok?'✦ Đan thành ✦':'Luyện đan thất bại')+'<br><small>'+msg+'</small></div><button class="mggo">Đóng</button>';mini.querySelector('.mggo').onclick=mgClose},1300)}}
 function updateAlchemy(){}
 const _alcX=document.getElementById('alcX');_alcX.addEventListener('click',()=>{if(!mini.hidden)mgClose()},true);

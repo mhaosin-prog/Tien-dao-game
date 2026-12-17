@@ -95,7 +95,7 @@ const invN=id=>{const e=INV.find(i=>i.id===id);return e?e.n:0};
 // ===== cửa hàng Thương Nhân =====
 (function(){
  const sh=$('shop'),grid=$('shGrid'),btn=$('shopBtn');let mode='buy',sel=PILLS[0],q=1,vendor='merchant';
- const buyList=()=>vendor==='thuthu'?TPS.concat(KPS.filter(it=>!it.def.grade)):vendor==='duoclao'?DL_HERBS.map(k=>ITEMS['duoc-'+k]).concat(DL_SEEDS):vendor==='danlao'?DL_LOS.concat(DL_DPS):PILLS.concat(KPS.filter(it=>it.def.grade)),owned=it=>(it.dpOf&&dpN(it.dpOf)>=5)||it.learn&&((it.id in P.tp.learned)||(it.id in P.kp.learned)||invN(it.id)>0);
+ const buyList=()=>vendor==='thuthu'?TPS.concat(KPS.filter(it=>!it.def.grade)):vendor==='duoclao'?DL_HERBS.map(k=>ITEMS['duoc-'+k]).concat(DL_SEEDS):vendor==='danlao'?DL_LOS.concat(DL_BOOKS,DL_DPS):PILLS.concat(KPS.filter(it=>it.def.grade)),owned=it=>(it.dpOf&&dpN(it.dpOf)>=5)||(it.profBook&&(P.prof[it.profBook].on||invN(it.id)))||it.learn&&((it.id in P.tp.learned)||(it.id in P.kp.learned)||invN(it.id)>0);
  const icon=it=>'<img class="it" src="'+withVer(it.icon)+'" alt="'+it.name+'" draggable="false">';
  const sellList=()=>INV.filter(i=>ITEMS[i.id].sell&&(vendor==='duoclao'?ITEMS[i.id].dl:!ITEMS[i.id].dl)).map(i=>ITEMS[i.id]);   // Dược Lão thu mua dược liệu & hạt giống; Thương Nhân thu mua yêu liệu
  function render(){

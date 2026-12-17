@@ -72,7 +72,7 @@ function loop(now){
  drawElemFx();drawBossTop();drawEl2Top();   // hiệu ứng thuộc tính chạy một lần (bùng lửa, sét, phản đòn…)
  if(OF&&OF.ghost){ctx.globalAlpha=.4;sprite(P.x+v[0]*lunge,P.y+v[1]*lunge,P.dir==='left',bob-dl,sq,sq);ctx.globalAlpha=1}   // đứng sau nhà: hiện bóng mờ
  if(scene==='town'){drawShopSigns();drawNPCTags()}
- drawSwords();drawKP();drawFxTop();drawKUlt();drawPickBar();
+ drawSwords();drawKP();drawFxTop();drawKUlt();drawPickBar();drawTitle();
  ctx.fillStyle='#16282b';ctx.fillRect(P.x-22,P.y-SH-10,44,6);
  ctx.fillStyle='#7fc8b4';ctx.fillRect(P.x-21,P.y-SH-9,42*P.hp/ST.hp,4);
  drawStaminaFeet();
