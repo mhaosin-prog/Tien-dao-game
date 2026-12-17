@@ -81,8 +81,8 @@ function loop(now){
  floats.forEach(f=>{ctx.font=f.big?'900 25px system-ui':'bold 18px system-ui';ctx.fillStyle=f.c||'#ffd27a';ctx.fillText(f.s,f.x,f.y)});
  ctx.setTransform(DPR,0,0,DPR,0,0);t0+=dt;
  if(started){const L=Math.max(16,VW>VH?48:16),T=26;
- ctx.textAlign='left';ctx.font='bold 13px system-ui';ctx.fillStyle='#e6f2ef';ctx.fillText(realmName(),L,T);
- drawStatusHUD(L,T);drawBuffHUD(L+158,T+6);drawTargetHUD(VW/2+10,T+4);   // trên cùng, lệch phải để tránh biểu tượng đan và thanh thuộc tính   // biểu tượng đan đang có hiệu lực, bên phải thanh trạng thái   // HP, Mana (từ Luyện Khí), Thể lực 4 đoạn
+ drawAvatar(L,T);const LB=L+AV_D+8;ctx.textAlign='left';ctx.font='bold 13px system-ui';ctx.fillStyle='#e6f2ef';ctx.fillText(realmName(),LB,T);
+ drawStatusHUD(LB,T);drawBuffHUD(LB+158,T+6);drawTargetHUD(VW/2+10,T+4);   // trên cùng, lệch phải để tránh biểu tượng đan và thanh thuộc tính   // biểu tượng đan đang có hiệu lực, bên phải thanh trạng thái   // HP, Mana (từ Luyện Khí), Thể lực 4 đoạn
  if(t0<8&&!P.lock){ctx.globalAlpha=Math.min(1,(8-t0));ctx.textAlign='center';ctx.font='12px system-ui';ctx.fillStyle='#e6f2ef';ctx.fillText('Cần kéo để đi · Giữ Đánh để ra chuỗi đòn · Phóng xuyên qua đòn húc để né · Chiêu công pháp xếp quanh nút Đánh · chụm hai ngón để thu phóng',VW/2,VH-14);ctx.globalAlpha=1}}
  drawRootScreen();drawHUD2();requestAnimationFrame(loop);
 }

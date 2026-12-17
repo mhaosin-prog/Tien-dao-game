@@ -552,3 +552,11 @@ body:not(.playing) #ctxB,#ctxB.off{display:none}
 #cpTitle .dhlock{font-size:11px;color:var(--dim)}
 #cpTitle .dhwear{flex:none;padding:6px 14px;border-radius:9px;border:1px solid rgba(217,180,90,.7);background:rgba(11,20,22,.6);color:var(--gold);font-weight:700;font-size:12px}
 #cpTitle .dhwear.on{background:linear-gradient(#6a4c14,#3a2a0a);color:#ffe08a;border-color:#ffd56a}
+
+#menu .avrow{display:flex;gap:18px;justify-content:center;margin:4px 0}
+#menu .avop{position:relative;width:clamp(76px,22vh,96px);aspect-ratio:1;border-radius:50%;padding:0;border:2.5px solid rgba(217,180,90,.35);background:rgba(11,20,22,.85);cursor:pointer;display:flex;align-items:center;justify-content:center;overflow:visible}
+#menu .avop img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+#menu .avop.on{border-color:var(--gold);box-shadow:0 0 14px rgba(217,180,90,.7)}
+#menu .avop small{position:absolute;top:104%;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:11px;color:var(--dim)}#menu .avop.on small{color:var(--gold)}
+#menu .avplus{font-size:38px;color:var(--gold);line-height:1}
+#menu #avav .nr{margin-top:16px}

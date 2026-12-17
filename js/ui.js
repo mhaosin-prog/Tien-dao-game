@@ -19,7 +19,7 @@ document.addEventListener('fullscreenchange',fsSync);document.addEventListener('
 // ===== menu chính & đặt tên =====
 (function(){
  const menu=$('menu'),mainv=$('mainv'),namev=$('namev'),inp=$('pname'),err=$('nerr');
- const view=v=>{mainv.hidden=v!=='main';namev.hidden=v!=='name'};
+ const avav=$('avav');const view=v=>{mainv.hidden=v!=='main';namev.hidden=v!=='name';avav.hidden=v!=='ava'};
  const SOON={login:'Đăng nhập',settings:'Cài đặt',quit:'Thoát'};
  document.querySelectorAll('#mainv [data-act]').forEach(b=>b.addEventListener('click',()=>{
   const a=b.dataset.act;
@@ -29,8 +29,21 @@ document.addEventListener('fullscreenchange',fsSync);document.addEventListener('
  $('nback').addEventListener('click',()=>{inp.blur();view('main')});
  let pend=null;
  window.onGameReady=()=>{if(pend){const n=pend;pend=null;$('ngo').textContent='Vào game';$('ngo').disabled=false;startGame(n)}};
+ // ===== ảnh đại diện: mặc định hoặc ảnh trong máy (cắt vuông giữa ảnh, thu về 256 px) =====
+ let pname='',avMine=null,avUse='def';
+ const avPick=w=>{avUse=w;$('avDef').classList.toggle('on',w==='def');$('avMine').classList.toggle('on',w==='mine')};
+ $('avDef').addEventListener('click',()=>avPick('def'));
+ $('avMine').addEventListener('click',()=>{if(avMine&&avUse!=='mine'){avPick('mine');return}$('avFile').click()});
+ $('avFile').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;
+  const url=URL.createObjectURL(f),im=new Image();
+  im.onload=()=>{const s=Math.min(im.naturalWidth,im.naturalHeight),c=document.createElement('canvas');c.width=c.height=256;
+   c.getContext('2d').drawImage(im,(im.naturalWidth-s)/2,(im.naturalHeight-s)/2,s,s,0,0,256,256);URL.revokeObjectURL(url);
+   avMine=c.toDataURL('image/jpeg',.88);const mi=$('avMineImg');mi.src=avMine;mi.hidden=false;$('avMine').querySelector('.avplus').hidden=true;avPick('mine')};
+  im.onerror=()=>{URL.revokeObjectURL(url);toast('Không mở được ảnh này, thử ảnh khác')};im.src=url});
+ $('aback').addEventListener('click',()=>{view('name');inp.focus()});
+ $('ngo').addEventListener('click',()=>{const n=pname;if(!GAME_READY){pend=n;const b=$('ngo');b.textContent='Đang tải…';b.disabled=true;return}startGame(n)});
  function startGame(name){
-  P.name=name;
+  P.name=name;setAvatar(avUse==='mine'&&avMine?avMine:null);
   started=1;paused=0;if(typeof dpGiveKy==='function')dpGiveKy();t0=0;inp.blur();
   beginMortal();   // phàm nhân: ngồi thiền trên đá âm dương, chờ khai mở linh căn
   document.body.classList.add('playing');
@@ -41,10 +54,9 @@ document.addEventListener('fullscreenchange',fsSync);document.addEventListener('
   const n=inp.value.normalize('NFC').replace(/\s+/g,' ').trim();
   if(n.length<2){err.textContent='Tên cần có ít nhất 2 ký tự.';inp.focus();return}
   if(!/^[\p{L}\p{M}\p{N} ]+$/u.test(n)){err.textContent='Tên chỉ gồm chữ, số và khoảng trắng.';inp.focus();return}
-  if(!GAME_READY){pend=n;const b=$('ngo');b.textContent='Đang tải…';b.disabled=true;inp.blur();return}   // chờ tải xong rồi tự vào game
-  startGame(n);
+  pname=n;inp.blur();view('ava');   // bước tiếp: chọn ảnh đại diện
  }
- $('ngo').addEventListener('click',submit);
+ $('nnext').addEventListener('click',submit);
  inp.addEventListener('input',()=>{err.textContent=''});
  // giữ phím gõ trong ô nhập, không để điều khiển game (W/A/S/D, E, C...) chặn mất
  inp.addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter'){e.preventDefault();submit()}else if(e.key==='Escape'){inp.blur();view('main')}});

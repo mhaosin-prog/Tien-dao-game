@@ -63,14 +63,20 @@ function hudBar(x,y,w,h,f,col,txt){
 const spSeg=i=>Math.max(0,Math.min(1,(P.sp-25*i)/25));   // mức đầy của đoạn thể lực thứ i (mỗi đoạn = 25 = 1 lần Phóng)
 const spCol=f=>P.tired?'#8a7a45':f<1?'#c9a93e':'#f2cf4a';
 // góc trên trái: HP (đỏ), Mana (xanh nước, từ Luyện Khí), Thể lực (4 đoạn vàng); số nằm trong thanh
+// ảnh đại diện tròn ở góc trái, các thanh nằm bên phải ảnh
+const avImg=new Image();avImg.src=withVer('assets/ui/avatar-default.png');
+function setAvatar(url){avImg.src=url||withVer('assets/ui/avatar-default.png')}
+const AV_D=46;
+function drawAvatar(L,T){const r=AV_D/2,cx=L+r,cy=T-10+r;ctx.save();
+ ctx.beginPath();ctx.arc(cx,cy,r,0,7);ctx.fillStyle='#16282b';ctx.fill();ctx.save();ctx.clip();
+ if(avImg.complete&&avImg.naturalWidth)ctx.drawImage(avImg,cx-r,cy-r,AV_D,AV_D);ctx.restore();
+ ctx.lineWidth=2.5;ctx.strokeStyle='#d9b45a';ctx.stroke();ctx.lineWidth=1;ctx.strokeStyle='rgba(0,0,0,.6)';ctx.beginPath();ctx.arc(cx,cy,r+1.6,0,7);ctx.stroke();ctx.restore()}
 function drawStatusHUD(L,T){
  const w=150,h=11;let y=T+6;
  hudBar(L,y,w,h,P.hp/ST.hp,'#e0453c',Math.ceil(P.hp)+'/'+ST.hp);y+=h+3;
  if(ST.mp>0){hudBar(L,y,w,h,P.mp/ST.mp,'#2f9ee8',Math.floor(P.mp)+'/'+ST.mp);y+=h+3}
- const g=3,sw=(w-3*g)/4;
- for(let i=0;i<4;i++){const x=L+i*(sw+g),f=spSeg(i);ctx.fillStyle='rgba(11,20,22,.82)';ctx.fillRect(x,y,sw,h);
-  if(f>0){ctx.fillStyle=spCol(f);ctx.fillRect(x+1,y+1,(sw-2)*f,h-2)}}
- hudTxt(Math.floor(P.sp)+'/100',L+w/2,y+h/2+.5);
+ // thể lực: một thanh mỏng
+ const sh=4;ctx.fillStyle='rgba(11,20,22,.82)';ctx.fillRect(L,y,w,sh);ctx.fillStyle=spCol(P.sp>=100?1:.5);ctx.fillRect(L+.5,y+.5,(w-1)*Math.max(0,Math.min(1,P.sp/100)),sh-1);
 }
 // dưới chân nhân vật (toạ độ bản đồ)
 function drawStaminaFeet(){
