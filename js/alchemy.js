@@ -94,7 +94,7 @@ function mgClose(){mgStop();if(MG.paid&&!MG.done)toast('Bỏ dở lò đan, dư�
 document.getElementById('alcLo').addEventListener('click',()=>{if(!mini.hidden)return;const n=ALC.slots.filter(Boolean).length;
  if(n<ALC_N){toast('Cần đủ '+ALC_N+' vị dược liệu');return}
  const need={};for(const s of ALC.slots)need[s]=(need[s]||0)+1;for(const id in need)if(invN(id)<need[id]){toast('Không đủ '+ITEMS[id].name+' trong nhẫn');return}
- Object.assign(MG,{need,brew:[...ALC.slots],p:dpMatch(ALC.slots)});MG.band=heatBand(MG.p,[...ALC.slots].sort().join());stageFire()});
+ Object.assign(MG,{need,brew:[...ALC.slots],p:dpMatch(ALC.slots)});MG.band=(!MG.p&&ALC.sel)?heatBand(ITEMS['dan-'+ALC.sel]):heatBand(MG.p,[...ALC.slots].sort().join());stageFire()});
 function stageFire(){const L=fireLinh(),D=fireDiem();
  mini.innerHTML='<div class="mgt">① Chọn lửa</div><div class="mgfires">'+
   '<button class="mgf" data-f="lo"><b>🔥 Lửa Đan Lò</b><small>Cơ bản · lúc nhanh lúc chậm</small></button>'+
@@ -134,18 +134,21 @@ function stageRefine(){const T=1.1+ST.soul*.03;   // chu kỳ co giãn (giây): 
   g.beginPath();g.arc(C,C,r,0,7);g.strokeStyle='#bff7ff';g.lineWidth=4;g.shadowColor='#7fe8ff';g.shadowBlur=10;g.stroke();g.shadowBlur=0};
  const loop=now=>{const dt=Math.min(.05,(now-last)/1000);last=now;t+=dt;r=R0+(R1-R0)*(.5+.5*Math.cos(2*Math.PI*t/T));draw();mgRaf=requestAnimationFrame(loop)};mgRaf=requestAnimationFrame(loop);
  mini.querySelector('.mggo').onclick=()=>{mgStop();draw();MG.ess=pct();SFX.play(MG.ess>=76?'perfect':'absorb');stageResult()}}
-function stageResult(){const p=MG.p,n=p?dpN(p.k):0,rf=n>=2?DP_F[Math.min(5,n)]:0,rate=Math.round(MG.ess*rf*MG.heat);
+// không có đan phương vẫn luyện được (mò mẫm / hỏi người khác): hệ số ×0,3, thành công → ngộ ra Hoàn Mỹ.
+// Bảng tổng kết hiện hệ số theo đan phương đang chọn, không theo tổ hợp thật, để không lộ tổ hợp đúng hay sai trước khi khai lò.
+const DP_NONE=.3;
+function stageResult(){const p=MG.p,n=p?dpN(p.k):0,rf=n>=2?DP_F[Math.min(5,n)]:DP_NONE,rate=Math.round(MG.ess*rf*MG.heat);
+ const sn=ALC.sel?dpN(ALC.sel):0,sf=sn>=2?DP_F[Math.min(5,sn)]:DP_NONE,shown=Math.round(MG.ess*sf*MG.heat);
  const tier=MG.ess>=76?'Cực phẩm tinh hoa':MG.ess>=51?'Thượng phẩm tinh hoa':MG.ess>=26?'Trung phẩm tinh hoa':'Hạ phẩm tinh hoa';
  mini.innerHTML='<div class="mgt">④ Đan thành</div><div class="mgsum">'+
   '<div><span>Tinh hoa</span><b>'+MG.ess+'% <small>'+tier+'</small></b></div>'+
   '<div><span>Hỏa hầu</span><b>×'+String(MG.heat).replace('.',',')+'</b></div>'+
-  '<div><span>Đan phương</span><b>'+(n>=2?'×'+String(rf).replace('.',',')+' <small>'+DP_LV[Math.min(5,n)][0]+'</small>':'<small>Chưa rõ</small>')+'</b></div>'+
-  '<div class="tot"><span>Tỉ lệ thành đan</span><b>'+(p&&rf?rate+'%':'???')+'</b></div></div><button class="mggo">⚗️ Khai Lò</button>';
+  '<div><span>Đan phương</span><b>'+(sn>=2?'×'+String(sf).replace('.',',')+' <small>'+DP_LV[Math.min(5,sn)][0]+'</small>':'×0,3 <small>Không có · mò mẫm</small>')+'</b></div>'+
+  '<div class="tot"><span>Tỉ lệ thành đan</span><b>'+shown+'%'+'</b></div></div><button class="mggo">⚗️ Khai Lò</button>';
  mini.querySelector('.mggo').onclick=e=>{e.currentTarget.disabled=true;document.getElementById('alcLo').classList.add('busy');SFX.play('ascend');
   setTimeout(()=>{document.getElementById('alcLo').classList.remove('busy');MG.done=1;
    const lo=ITEMS[ALC.f.id].lo||1;let msg,ok=false;
    if(!p)msg='Dược tính xung khắc, tổ hợp này không thành đan. Dược liệu hoá tro.';
-   else if(!rf)msg='Chưa có đan phương '+p.name+' trong Đan Phương Ký, dược lực tán loạn.';
    else if(Math.random()*100<rate){ok=true;const k=1+(MG.ess>=90?1:0)+(lo>=2&&Math.random()<.3?1:0);invAdd(p.id,k);msg='Thành đan! Nhận '+k+' '+p.name+'.';if(dpEnlighten(p))msg+=' ✦ Ngộ đạo: '+p.name+' thành Hoàn Mỹ Đan Phương!'}
    else msg=p.name+' luyện thất bại (tỉ lệ '+rate+'%).';
    SFX.play(ok?'perfect':'hitH');spark(ALC.f.x,ALC.f.y-60,ok?'#ffe08a':'#888',ok?16:8,90,.8,40);charPanel.refresh();
