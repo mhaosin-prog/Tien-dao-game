@@ -56,3 +56,12 @@ function addHerbs(list,g,pre){list.forEach(([name,tinh,desc],i)=>{const id='duoc
   main:['Dược tính',tinh],sub:[['Phẩm cấp',g],['Công dụng','Luyện đan (sắp có)']],sec2:'✦ Thông tin',desc};
  ITEMS[id]=it;HERBS.push(it)})}
 addHerbs(HERB_N1,'Nhất Phẩm','n1');addHerbs(HERB_N2,'Nhị Phẩm','n2');
+// Hạt giống: 39 loại trồng được (nấm, Lôi Kích Mộc, Thiên Tinh Quả không có hạt). Ảnh assets/seeds/s-01..39.
+const SEED_OF=[...[1,2,3,4,5,6,7,8,9,10,11,12,13,17,18,19,20,21,22,23,24,25,26,27,28,29,30].map(i=>'n1-'+String(i).padStart(2,'0')),
+ ...[1,2,4,5,6,7,9,10,12,14,15,16].map(i=>'n2-'+String(i).padStart(2,'0'))];
+const SEEDS=[];
+SEED_OF.forEach((hk,i)=>{const h=ITEMS['duoc-'+hk],id='hat-'+hk,g=h.grade;
+ const it={id,name:'Hạt '+h.name,cat:'giong',type:'Hạt giống',grp:'Hạt Giống',grade:g,icon:'assets/seeds/s-'+String(i+1).padStart(2,'0')+'.png',herb:h.id,
+  main:['Thu hoạch',h.name],sub:[['Phẩm cấp',g],['Trồng ở','Ruộng Gia Viên (đất đã sới)']],sec2:'✦ Thông tin',
+  desc:'Hạt giống '+h.name+'. Gieo xuống ô đất đã sới ở ruộng Gia Viên, chăm tưới sẽ lớn thành dược liệu (sắp có).'};
+ ITEMS[id]=it;SEEDS.push(it)});

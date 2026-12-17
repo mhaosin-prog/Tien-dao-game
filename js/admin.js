@@ -17,7 +17,7 @@ adm.innerHTML=`<div class="admbox"><div class="admbar"><span>⚙️ Hệ Thống
  <label class="admsw"><input type="checkbox" data-k="cd"><i></i>Huỷ hồi chiêu</label>
  <label class="admsw"><input type="checkbox" data-k="mp"><i></i>Vô hạn Linh Khí</label>
  <label class="admsw"><input type="checkbox" data-k="stone"><i></i>+9999 Linh Thạch</label>
- <div class="admrow"><button id="admHerb">🌿 +5 mỗi dược liệu (46 loại)</button></div>
+ <div class="admrow"><button id="admHerb">🌿 +5 dược liệu</button><button id="admSeed">🌱 +5 hạt giống</button></div>
 </div></div>`;
 document.body.appendChild(adm);
 function admSetLv(L){
@@ -86,3 +86,4 @@ adm.addEventListener('click',e=>{if(e.target.closest('button[data-a=root]'))admA
 admBtn.addEventListener('click',()=>{if(started)admEls()});
 
 document.getElementById('admHerb').addEventListener('click',()=>{for(const it of HERBS)invAdd(it.id,5);toast('+5 mỗi loại dược liệu');charPanel.refresh()});
+document.getElementById('admSeed').addEventListener('click',()=>{for(const it of SEEDS)invAdd(it.id,5);toast('+5 mỗi loại hạt giống');charPanel.refresh()});
