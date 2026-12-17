@@ -498,3 +498,5 @@ body:not(.playing) #ctxB,#ctxB.off{display:none}
 #alc .mgsum div{display:flex;justify-content:space-between;font-size:clamp(10.5px,2cqw,13px);color:#e6f2ef;border-bottom:1px dashed rgba(217,180,90,.25);padding-bottom:3px}
 #alc .mgsum b{color:#ffe08a}#alc .mgsum small{color:var(--dim);font-weight:500}#alc .mgsum .tot{border:0;font-size:clamp(12px,2.4cqw,15px)}#alc .mgsum .tot b{color:#8ff0b0}
 #dpView .dph{color:#ffb070}
+#ks0.aim,#ks1.aim,#ks2.aim,#ks3.aim,#ks4.aim{box-shadow:0 0 0 3px #ffe08a,0 0 18px #ffe08a;filter:brightness(1.2)}#ks0.cancel,#ks1.cancel,#ks2.cancel,#ks3.cancel,#ks4.cancel{box-shadow:0 0 14px #ff5a5a;filter:hue-rotate(-40deg)}
+#kpCancel{position:fixed;left:50%;top:6px;transform:translateX(-50%);z-index:30;padding:6px 16px;border-radius:12px;border:1px dashed rgba(255,120,100,.7);background:rgba(40,10,8,.55);color:#ffb0a0;font-size:12px;font-weight:700;pointer-events:none}#kpCancel[hidden]{display:none}#kpCancel.on{background:rgba(160,30,20,.85);color:#fff;border-style:solid}
