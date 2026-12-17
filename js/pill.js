@@ -137,8 +137,11 @@ const invN=id=>{const e=INV.find(i=>i.id===id);return e?e.n:0};
  sh.addEventListener('pointerdown',e=>{if(e.target===sh)close()});
  $('shMinus').addEventListener('click',()=>{q--;detail()});$('shPlus').addEventListener('click',()=>{q++;detail()});
  $('shPlus10').addEventListener('click',()=>{q+=10;detail()});$('shBuy').addEventListener('click',buy);
+ // ẩn nút ngữ cảnh khi đang mở bảng (thay cho CSS :has, đỡ tính lại giao diện mỗi khung hình)
+ const CTXB=document.getElementById('ctxB'),PNL=['cp','shop','fm','adm'].map(id=>document.getElementById(id)).filter(Boolean);
+ function ctxPanels(){setCls(CTXB,'off',PNL.some(p=>!p.hidden))}
  // nút "Mua Đan Dược" hiện khi đứng gần Thương Nhân
- window.updateShopBtn=()=>{let v=null;
+ window.updateShopBtn=()=>{ctxPanels();let v=null;
   if(scene==='town'&&npcInit&&!P.lock)for(const n of NPCS)if((n.k==='merchant'||n.k==='thuthu')&&n.near<170){v=n.k;break}
   setHid(btn,!v);if(v&&v!==vendor){vendor=v;btn.querySelector('b').textContent=v==='thuthu'?'📚 Mua Công Pháp':'🛒 Thương Nhân';if(!sh.hidden)open()}
   if(!v&&!sh.hidden)close()};

@@ -76,7 +76,7 @@ function hurtPlayer(dmg,sx,sy){
  if(P.hurt>0)return;
  const n=Math.hypot(P.x-sx,P.y-sy)||1;P.kx=(P.x-sx)/n;P.ky=(P.y-sy)/n;
  if(elBeforeHurt(dmg,sx,sy))return;   // Ám: phản đòn / dịch chuyển
- dmg=takeDmg(dmg,B&&B.atk);if(scene==='wild'&&B){TGT.b=B;TGT.t=6}trainHurt();P.hurt=.55;P.atk=0;P.cq=0;P.cwin=0;P.rec=0;P.dash=0;P.skill=0;if(!(P.ks&&KPD[P.ks.k].ult))P.ks=null;setMed(0);   // tuyệt kỹ: bá thể, bị đánh không bị ngắt chiêuP.hp=Math.max(0,P.hp-dmg);
+ dmg=takeDmg(dmg,B&&B.atk);if(scene==='wild'&&B){TGT.b=B;TGT.t=6}trainHurt();P.hurt=.55;P.atk=0;P.cq=0;P.cwin=0;P.rec=0;P.dash=0;P.skill=0;if(!(P.ks&&KPD[P.ks.k].ult))P.ks=null;setMed(0);/* tuyệt kỹ: bá thể, bị đánh không bị ngắt chiêu */P.hp=Math.max(0,P.hp-dmg);
  hitStop(.07);shake(3,.18);SFX.play('hurt');dust(P.x,P.y-2,4,P.kx*60,0,50);
  floats.push({x:P.x,y:P.y-140,t:.8,s:'-'+dmg,c:'#ff7a7a'});elAfterHurt(sx);
  if(P.hp<=0){P.ko=KO_T;P.hurt=0;P.atk=0;P.dash=0;P.skill=0;floats.push({x:P.x,y:P.y-150,t:1.5,s:'Gục ngã!',c:'#ff7a7a'})}

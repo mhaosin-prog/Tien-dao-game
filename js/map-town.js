@@ -47,7 +47,7 @@ function townOccItems(ents){
 }
 function drawOcc(o){ctx.drawImage(o.c,o.x0*TSC,o.y0*TSC,o.c.width*TSC,o.c.height*TSC)}
 function drawTownGround(){
- ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
+ ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='medium';
  const sx=Math.max(0,Math.floor(VIEW.x0/TSC)-2),sy=Math.max(0,Math.floor(VIEW.y0/TSC)-2),
   ex=Math.min(2720,Math.ceil(VIEW.x1/TSC)+2),ey=Math.min(1530,Math.ceil(VIEW.y1/TSC)+2);
  if(ex>sx&&ey>sy)ctx.drawImage(townImg,sx,sy,ex-sx,ey-sy,sx*TSC,sy*TSC,(ex-sx)*TSC,(ey-sy)*TSC);
@@ -64,4 +64,11 @@ function drawShopSigns(){
   ctx.font='14px system-ui';ctx.fillStyle='#bfe6dc';ctx.fillText(s.s,x,y+15);
  }
  ctx.globalAlpha=1;
+}
+
+function prewarmTown(){
+ const go=()=>{try{if(!OCCS)buildOcc();const c=document.createElement('canvas');c.width=c.height=2;const g=c.getContext('2d');g.drawImage(townImg,0,0,2,2);for(const o of OCCS)g.drawImage(o.c,0,0,1,1)}catch(_){}};
+ const ok=()=>townImg.complete&&townImg.naturalWidth;
+ const run=()=>(window.requestIdleCallback||setTimeout)(go,{timeout:2000});
+ if(ok())(townImg.decode?townImg.decode().catch(()=>{}):Promise.resolve()).then(run);else townImg.addEventListener('load',()=>setTimeout(prewarmTown,200),{once:true});
 }

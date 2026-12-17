@@ -393,4 +393,4 @@ body:not(.playing) #admBtn{display:none}
 /* nút ngữ cảnh (mua hàng / dùng linh thạch): góc trên bên trái bản đồ nhỏ, không che nhân vật */
 #ctxB{position:fixed;top:calc(54px + env(safe-area-inset-top,0px));right:calc(166px + env(safe-area-inset-right,0px));display:flex;flex-direction:column;align-items:flex-end;gap:8px;z-index:41;pointer-events:none}
 #ctxB>button{pointer-events:auto;width:max-content;white-space:nowrap}
-body:not(.playing) #ctxB,body:has(#cp:not([hidden])) #ctxB,body:has(#shop:not([hidden])) #ctxB,body:has(#fm:not([hidden])) #ctxB,body:has(#adm:not([hidden])) #ctxB{display:none}
+body:not(.playing) #ctxB,#ctxB.off{display:none}

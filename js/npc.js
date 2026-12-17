@@ -20,17 +20,19 @@ function initNPC(){
   if(n.walk){const w=NPC_WP[(i*7+3)%NPC_WP.length];i++;n.x=w[0]*TSC;n.y=w[1]*TSC;n.dir='down';n.path=null;n.wait=1+Math.random()*3;n.mv=0}}
 }
 // tìm đường trên lưới va chạm (BFS 4 hướng), trả về dãy ô
+let NPB=null;
 function npcPath(sx,sy,tx,ty){
  const gw=TOWN_GW,gh=TOWN_GH,a=((sy/TSC/4)|0)*gw+((sx/TSC/4)|0),b=((ty/TSC/4)|0)*gw+((tx/TSC/4)|0);
  if(TGRID[a]||TGRID[b])return null;
- const prev=new Int32Array(gw*gh).fill(-1),q=new Int32Array(gw*gh);let h=0,e=0;q[e++]=a;prev[a]=a;
+ if(!NPB||NPB.n!==gw*gh)NPB={n:gw*gh,prev:new Int32Array(gw*gh),q:new Int32Array(gw*gh),seen:new Uint32Array(gw*gh),gen:0};
+ const S=NPB,prv=S.prev,q=S.q,seen=S.seen,g=++S.gen;let h=0,e=0;q[e++]=a;prv[a]=a;seen[a]=g;
  while(h<e){const c=q[h++];if(c===b)break;const x=c%gw;
-  if(x+1<gw&&prev[c+1]<0&&!TGRID[c+1]){prev[c+1]=c;q[e++]=c+1}
-  if(x>0&&prev[c-1]<0&&!TGRID[c-1]){prev[c-1]=c;q[e++]=c-1}
-  if(c+gw<gw*gh&&prev[c+gw]<0&&!TGRID[c+gw]){prev[c+gw]=c;q[e++]=c+gw}
-  if(c-gw>=0&&prev[c-gw]<0&&!TGRID[c-gw]){prev[c-gw]=c;q[e++]=c-gw}}
- if(prev[b]<0)return null;
- const p=[];for(let c=b;c!==a;c=prev[c])p.push(c);p.reverse();
+  if(x+1<gw&&seen[c+1]!==g&&!TGRID[c+1]){seen[c+1]=g;prv[c+1]=c;q[e++]=c+1}
+  if(x>0&&seen[c-1]!==g&&!TGRID[c-1]){seen[c-1]=g;prv[c-1]=c;q[e++]=c-1}
+  if(c+gw<gw*gh&&seen[c+gw]!==g&&!TGRID[c+gw]){seen[c+gw]=g;prv[c+gw]=c;q[e++]=c+gw}
+  if(c-gw>=0&&seen[c-gw]!==g&&!TGRID[c-gw]){seen[c-gw]=g;prv[c-gw]=c;q[e++]=c-gw}}
+ if(seen[b]!==g)return null;
+ const p=[];for(let c=b;c!==a;c=prv[c])p.push(c);p.reverse();
  return p.map(c=>[((c%gw)*4+2)*TSC,(((c/gw)|0)*4+2)*TSC]);
 }
 function npcLos(ax,ay,bx,by){const n=Math.ceil(Math.hypot(bx-ax,by-ay)/4);

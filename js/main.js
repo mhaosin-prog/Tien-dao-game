@@ -88,7 +88,7 @@ function loop(now){
 }
 // bắt đầu khi đã nạp xong toàn bộ ảnh (gọi từ assets.js)
 function onAssetsReady(){
- if(GAME_READY)return;GAME_READY=1;
+ if(GAME_READY)return;GAME_READY=1;setTimeout(prewarmTown,1500);
  // vẽ thử mỗi ảnh một lần lúc còn ở menu để GPU nạp sẵn, không bị khựng khi lần đầu dùng trong game
  ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=.02;
  for(const i of IMGS){const w=Math.min(i.naturalWidth,420),h=Math.min(i.naturalHeight,300);if(w&&h)ctx.drawImage(i,0,0,w,h,0,0,w*.6,h*.6)}
