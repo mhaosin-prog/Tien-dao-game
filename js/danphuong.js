@@ -57,7 +57,7 @@ function openKy(){const ks=PILLS.filter(p=>p.recipe);const full=ks.filter(p=>dpN
 // chi tiết một đan phương (fresh: các vị vừa ghi thêm)
 function viewRecipe(k,fresh,back){const p=ITEMS['dan-'+k],kn=dpKnown(k),n=kn.length,L=DP_LV[n];
  dpShow('📜 '+p.name+' · '+L[0]+' ('+L[1]+'%)','<div class="dptop"><img class="dppaper" src="'+dpArt(k,n)+'" alt=""><div><b>'+p.name+'</b><small>'+p.main[0]+': '+p.main[1]+'</small><small>Tỉ lệ thành đan: <em>'+L[1]+'%</em></small><small>Đã biết '+n+'/5 vị</small></div></div>'+
-  '<div class="dpt">Cần 5 vị dược liệu:</div><ol class="dplist">'+p.recipe.map((h,i)=>herbRow(h,kn.includes(i),fresh&&fresh.includes(i))).join('')+'</ol>'+
+  '<div class="dpt">Hỏa hầu: <b class="dph">'+heatName(heatBand(p)[0])+'</b></div><div class="dpt">Cần 5 vị dược liệu:</div><ol class="dplist">'+p.recipe.map((h,i)=>herbRow(h,kn.includes(i),fresh&&fresh.includes(i))).join('')+'</ol>'+
   (n<5?'<div class="dpnote">Mua thêm Tàn Phương để kết hợp, hoặc tự dò các vị "???": luyện thành công một lần là ngộ ra Hoàn Mỹ Đan Phương.</div>':''),back)}
 // mở một tờ tàn phương
 function openFragment(id){const it=ITEMS[id],k=it.dpOf,kn=dpKnown(k),p=ITEMS[it.pill];

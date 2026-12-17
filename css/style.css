@@ -478,3 +478,23 @@ body:not(.playing) #ctxB,#ctxB.off{display:none}
 #dpView .dpmerge .m3{opacity:.35}
 #dpView .dpmerge.go span{opacity:0}#dpView .dpmerge.go .m1{transform:translateX(52px) rotate(-8deg);opacity:0}#dpView .dpmerge.go .m2{transform:translateX(-24px) rotate(8deg);opacity:0}
 #dpView .dpmerge.go .m3{opacity:1;transform:translateX(-90px) scale(1.35);filter:drop-shadow(0 0 12px rgba(255,220,120,.95));transition-delay:.45s}
+
+#alc .alcmini{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);width:62%;height:74%;background:rgba(10,8,6,.97);border:1px solid rgba(217,180,90,.7);border-radius:12px;display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 10px;box-shadow:0 0 24px rgba(0,0,0,.7);z-index:3}
+#alc .alcmini[hidden]{display:none}
+#alc .mgt{color:#ffe2a0;font-weight:800;font-size:clamp(11px,2.2cqw,14px)}
+#alc .mgfires{display:flex;flex-direction:column;gap:6px;width:100%;flex:1;justify-content:center}
+#alc .mgf{display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:6px 12px;border-radius:10px;border:1px solid #ff9a5a;background:linear-gradient(90deg,rgba(110,40,12,.9),rgba(40,16,8,.9));color:#ffe0c0;cursor:pointer;text-align:left}
+#alc .mgf b{font-size:clamp(11px,2.1cqw,13.5px)}#alc .mgf small{font-size:clamp(9px,1.6cqw,11px);opacity:.85}
+#alc .mgf.lock{filter:grayscale(1) brightness(.6);border-color:#666}
+#alc .mgcancel{padding:4px 18px;border-radius:8px;border:1px solid rgba(217,180,90,.6);background:transparent;color:var(--gold);font-size:12px}
+#alc .mgrow{display:flex;align-items:center;justify-content:center;gap:14px;flex:none;width:100%}
+#alc .mgc{position:static;inset:auto;flex:none;height:100%;width:auto;aspect-ratio:160/300}#alc .mgc.ring{aspect-ratio:1}
+#alc .mgside{display:flex;flex-direction:column;align-items:center;gap:10px;min-width:30%}
+#alc .mghint{font-size:clamp(9.5px,1.8cqw,12px);color:#e6f2ef;text-align:center;line-height:1.4}#alc .mghint b{color:#8ff0b0}
+#alc .mggo{padding:8px 18px;border-radius:10px;border:1px solid #ffd56a;background:linear-gradient(#6a4c14,#3a2a0a);color:#ffe08a;font-weight:800;font-size:clamp(11px,2.1cqw,14px);cursor:pointer}#alc .mggo:disabled{opacity:.5}
+#alc .mgres{font-size:clamp(11px,2.2cqw,14px);font-weight:800;text-align:center;line-height:1.4}#alc .mgres small{font-weight:500;font-size:clamp(9.5px,1.7cqw,11.5px);color:#e6f2ef}
+#alc .mgres.ok{color:#8ff0b0}#alc .mgres.mid{color:#ffd56a}#alc .mgres.bad{color:#ff7a5a}#alc .mgres.big{flex:1;display:flex;flex-direction:column;justify-content:center;font-size:clamp(14px,3cqw,20px)}
+#alc .mgsum{display:flex;flex-direction:column;gap:4px;width:80%;flex:1;justify-content:center}
+#alc .mgsum div{display:flex;justify-content:space-between;font-size:clamp(10.5px,2cqw,13px);color:#e6f2ef;border-bottom:1px dashed rgba(217,180,90,.25);padding-bottom:3px}
+#alc .mgsum b{color:#ffe08a}#alc .mgsum small{color:var(--dim);font-weight:500}#alc .mgsum .tot{border:0;font-size:clamp(12px,2.4cqw,15px)}#alc .mgsum .tot b{color:#8ff0b0}
+#dpView .dph{color:#ffb070}
