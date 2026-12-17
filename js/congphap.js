@@ -35,9 +35,9 @@ const KP_DEF=[
  {k:'phan-thien',n:'Phần Thiên Kiếm',w:['Phần','Thiên','Kiếm'],wt:'kiem',el:'hoa',ic:11,ink:'#7a1a08',mp:22,cd:8,T:.75,grade:'Hoàng Giai Trung Phẩm',price:700,
   eff:'Chém vòng cung lửa lớn ×220%, thiêu đốt, để lại thảm lửa 3 giây',desc:'Dồn hỏa linh vào thân kiếm, một nhát vung ra như muốn thiêu cả bầu trời.'},
  {k:'bon-loi',n:'Bôn Lôi Thương',w:['Bôn','Lôi','Thương'],wt:'thuong',el:'loi',ic:12,ink:'#2a1a6a',mp:24,cd:9,T:.8,grade:'Hoàng Giai Trung Phẩm',price:750,
-  eff:'Mang sét xung phong 320, mọi địch trên đường ×160% và choáng 0,8 giây',desc:'Thương dẫn lôi đình, người thương hợp nhất lao đi như sấm rền, càn quét cả đường thẳng.'},
+  eff:'Mang sét xung phong 320, mọi địch trên đường ×240% và choáng 0,8 giây',desc:'Thương dẫn lôi đình, người thương hợp nhất lao đi như sấm rền, càn quét cả đường thẳng.'},
  {k:'han-suong',n:'Hàn Sương Thương',w:['Hàn','Sương','Thương'],wt:'thuong',el:'bang',ic:13,ink:'#0e3a5a',mp:22,cd:8,T:.8,grade:'Hoàng Giai Trung Phẩm',price:700,
-  eff:'Quét nửa vòng sương giá ×170%, làm chậm mạnh; địch dưới 40% máu bị đóng băng',desc:'Hàn khí theo mũi thương toả ra, nơi thương quét qua kết thành sương giá.'},
+  eff:'Quét nửa vòng sương giá ×230%, làm chậm mạnh; địch dưới 40% máu bị đóng băng',desc:'Hàn khí theo mũi thương toả ra, nơi thương quét qua kết thành sương giá.'},
  {k:'quy-thuy',n:'Quy Thủy Thương Pháp',w:['Quy','Thủy','Thương','Pháp'],wt:'thuong',el:'thuy',ic:14,ink:'#0e3a6a',mp:26,cd:10,T:1.05,grade:'Hoàng Giai Trung Phẩm',price:800,
   eff:'Xoáy nước hút địch quanh 230 tụ lại, rồi một mũi đâm xuyên cả cụm ×190%',desc:'Vạn thủy quy nguyên: xoáy nước cuốn kẻ địch về một chỗ, rồi một thương đâm xuyên tất cả.'},
 
@@ -214,8 +214,8 @@ function kpEvent(K,d){   // thời điểm ra đòn của từng chiêu
    fxK('tp1',0,0,3,px,py-6,380,.65,0,{flat:1});shake(6,.3);dust(px,py,14,0,0,120,1.4);SFX.play('hitH');break}
   case 'phan-thien':{const px=cx+ux*70,py=cy+uy*70;each(b=>{if(inCone(b,cx,cy,a,195,1.3))kHit(b,2.2,{el:1,kb:40,heavy:1,after:(b,dm)=>{b.burn={t:3,dps:Math.max(1,dm*.12),tk:0}}})});dumHit(px,py,110,2.2);
    fxK('tp1',2,0,3,cx+ux*70,cy+uy*70-50,300,.5,a);E2.push({k:'patch',x:cx+ux*110,y:cy+uy*110,t:0,tk:0});shake(3,.2);break}
-  case 'han-suong':{each(b=>{if(inCone(b,cx,cy,a,180,1.6))kHit(b,1.7,{el:1,kb:60,after:b=>{b.slow=2.5;b.slowK=.45;if(!b.boss&&b.hp<b.max*.4&&!(b.ccImm>0)){const t=1.5*Math.sqrt(elSup(b));b.frz=t;b.frz0=t;b.stun=Math.max(b.stun||0,t);b.ccImm=t+3;floats.push({x:b.x,y:b.y-BSH*(b.sc||1)-30,t:1,s:'Đóng Băng!',c:'#bfeeff'})}}})});
-   dumHit(cx+ux*60,cy+uy*60,110,1.7);fxK('tp2',1,0,3,cx+ux*60,cy+uy*60-50,320,.5,a);break}
+  case 'han-suong':{each(b=>{if(inCone(b,cx,cy,a,180,1.6))kHit(b,2.3,{el:1,kb:60,after:b=>{b.slow=2.5;b.slowK=.45;if(!b.boss&&b.hp<b.max*.4&&!(b.ccImm>0)){const t=1.5*Math.sqrt(elSup(b));b.frz=t;b.frz0=t;b.stun=Math.max(b.stun||0,t);b.ccImm=t+3;floats.push({x:b.x,y:b.y-BSH*(b.sc||1)-30,t:1,s:'Đóng Băng!',c:'#bfeeff'})}}})});
+   dumHit(cx+ux*60,cy+uy*60,110,2.3);fxK('tp2',1,0,3,cx+ux*60,cy+uy*60-50,320,.5,a);break}
   case 'quy-thuy':if(K.ev===0){K.vx=cx+ux*150;K.vy=cy+uy*150;KPR.push({k:'vortex',x:K.vx,y:K.vy,t:0,tk:0});SFX.play('perfect')}
    else{const len=Math.hypot(K.vx-cx,K.vy-cy)+120,vx=(K.vx-cx)/(len-120||1),vy=(K.vy-cy)/(len-120||1);each(b=>{if(inLane(b,cx,cy,vx,vy,len,70))kHit(b,1.9,{el:1,kb:50,heavy:1})});dumHit(K.vx,K.vy,90,1.9);
     fxK('thuong',0,0,3,cx+vx*110,cy+vy*110-55,230,.3,Math.atan2(vy,vx));shake(3,.15)}break;
@@ -263,8 +263,8 @@ function updateKP(dt){
     each(b=>{if(!K.hit.has(b)&&K.hit.size<3&&Math.hypot(b.x-P.x,(b.y-P.y)*1.25)<60+boarR(b)){K.hit.add(b);kHit(b,1.8,{el:1,kb:30,stun:.7,heavy:1});fxPlay('loi',2,b.x,b.y-150,300,.5);shake(3,.15)}});
     if(Math.random()<dt*40)spark(P.x,P.y-50,'#d8c0ff',2,60,.4,20);if(!K.fx){K.fx=1;dumHit(P.x+ux*140,P.y+uy*140,140,1.8);fxK('tp1',1,0,3,0,0,300,.42,K.a,{follow:1,off:90})}}
    if(K.k==='bon-loi'&&K.t>.12&&K.t<.47){const m=320/.35*dt,ox=P.x,oy=P.y;P.x+=ux*m;P.y+=uy*m;resolve(P,ox,oy,0);
-    each(b=>{if(!K.hit.has(b)&&Math.hypot(b.x-P.x,(b.y-P.y)*1.25)<70+boarR(b)){K.hit.add(b);kHit(b,1.6,{el:1,kb:60,stun:.8,heavy:1})}});
-    if(Math.random()<dt*30)spark(P.x,P.y-40,'#c8b8ff',2,70,.4,20);if(!K.fx){K.fx=1;dumHit(P.x+ux*160,P.y+uy*160,160,1.6);fxK('tp2',0,0,3,0,0,300,.5,K.a,{follow:1,off:80})}}
+    each(b=>{if(!K.hit.has(b)&&Math.hypot(b.x-P.x,(b.y-P.y)*1.25)<70+boarR(b)){K.hit.add(b);kHit(b,2.4,{el:1,kb:60,stun:.8,heavy:1})}});
+    if(Math.random()<dt*30)spark(P.x,P.y-40,'#c8b8ff',2,70,.4,20);if(!K.fx){K.fx=1;dumHit(P.x+ux*160,P.y+uy*160,160,2.4);fxK('tp2',0,0,3,0,0,300,.5,K.a,{follow:1,off:80})}}
    if(K.t>=K.T)P.ks=null;
   }
  }

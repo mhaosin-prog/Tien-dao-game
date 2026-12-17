@@ -35,9 +35,9 @@ const ngoF=()=>NGO_F[P.ngo==null?2:P.ngo];
 {const _pe=profExp;profExp=function(k,n){_pe(k,Math.max(1,Math.round(n*ngoF())))}}
 // ===== Công pháp: 5 cảnh giới lĩnh ngộ =====
 // Nhập Môn → Tiểu Thành → Trung Thành → Đại Thành → Viên Mãn. Kinh nghiệm cần (Hạ Phẩm) 150 · 400 · 800 · 1500; Trung Phẩm ×1,6; Thượng Phẩm ×2,5.
-// Sát thương +0% · +15% · +35% · +60% · +100%; Viên Mãn hồi chiêu −15%. (áp cho cả chưởng/rồng/thương ném/ngục đá bay ra sau khi tung chiêu và cọc gỗ)
+// Sát thương +0% · +20% · +50% · +100% · +180% (Luyện Khí Hậu Kỳ Viên Mãn đánh ngang Luyện Khí Đỉnh Phong Nhập Môn); Viên Mãn hồi chiêu −15%. (áp cho cả chưởng/rồng/thương ném/ngục đá bay ra sau khi tung chiêu và cọc gỗ)
 // Kinh nghiệm: tu luyện tiêu hao năm tháng (75/năm × ngộ tính × linh hồn) và mỗi lần thi triển +2 × ngộ tính.
-const KPM_N=['Nhập Môn','Tiểu Thành','Trung Thành','Đại Thành','Viên Mãn'],KPM_ST=[0,150,400,800,1500],KPM_DMG=[1,1.15,1.35,1.6,2];
+const KPM_N=['Nhập Môn','Tiểu Thành','Trung Thành','Đại Thành','Viên Mãn'],KPM_ST=[0,150,400,800,1500],KPM_DMG=[1,1.2,1.5,2,2.8];
 const KPM_COL=['#c8c8c8','#8ff0b0','#6ab8ff','#c07aff','#ffd84a'];
 const KP_YEAR_EXP=75;
 const kpGradeF=d=>d.ult?2.5:d.el?1.6:1;
