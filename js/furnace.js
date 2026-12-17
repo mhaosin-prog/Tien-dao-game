@@ -63,4 +63,4 @@ function furnItems(){
  if(FPLACE){const F=FPLACE;out.push({y:F.y,f:()=>{drawLo(F.id,F.x,F.y,.6,t0);ctx.save();ctx.strokeStyle=F.ok?'rgba(140,255,170,.9)':'rgba(255,110,90,.9)';ctx.lineWidth=2;ctx.setLineDash([6,5]);
   ctx.beginPath();ctx.ellipse(F.x,F.y-2,50,15,0,0,7);ctx.stroke();ctx.restore()}})}
  return out}
-alcBtn.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();if(furnNear)openAlchemy(furnNear)});
+alcBtn.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();if(furnNear){openAlchemy(furnNear);eatClick()}});

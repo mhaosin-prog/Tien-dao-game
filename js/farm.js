@@ -30,15 +30,17 @@ const seedPick=document.createElement('div');seedPick.id='seedPick';seedPick.hid
 seedPick.innerHTML='<div class="spbox"><div class="ibar"><span class="ibt">🌱 Chọn hạt giống</span><button class="ix" id="spX">✕</button></div><div class="spgrid" id="spGrid"></div></div>';
 document.body.appendChild(seedPick);
 let spPlot=null;
+// nút Gieo Hạt mở bảng ngay lúc chạm xuống: cú click khi nhấc tay rơi trúng ô hạt giống vừa hiện ra → bỏ qua click trong 450 ms đầu
+let spOpenT=0;
 function openSeedPick(p){
  const own=SEEDS.filter(it=>invN(it.id)>0),G=document.getElementById('spGrid');spPlot=p;
  G.innerHTML=own.length?own.map(it=>'<button class="spit" data-id="'+it.id+'"><img src="'+it.icon+'" alt=""><i>'+invN(it.id)+'</i><b>'+ITEMS[it.herb].name+'</b><small>'+it.grade+'</small></button>').join('')
   :'<div class="tpempty">Chưa có hạt giống nào trong Nhẫn Trữ Vật.</div>';
- seedPick.hidden=false;
+ seedPick.hidden=false;spOpenT=performance.now();eatClick();
 }
-seedPick.addEventListener('click',e=>{const b=e.target.closest('.spit');if(!b||!spPlot)return;const id=b.dataset.id;seedPick.hidden=true;
+seedPick.addEventListener('click',e=>{if(performance.now()-spOpenT<450)return;const b=e.target.closest('.spit');if(!b||!spPlot)return;const id=b.dataset.id;seedPick.hidden=true;
  if(!invN(id))return;farmStart('plant',spPlot,{seed:id})});
-document.getElementById('spX').addEventListener('click',()=>{seedPick.hidden=true});
+document.getElementById('spX').addEventListener('click',()=>{if(performance.now()-spOpenT<450)return;seedPick.hidden=true});
 seedPick.addEventListener('pointerdown',e=>{if(e.target===seedPick)seedPick.hidden=true});
 // ===== động tác + kết quả (dùng khung chiêu công pháp) =====
 const hoeImg=loadImg('sprites/kp-cuoc.webp'),HOE=[331,302];   // cuốc đất: cầm cuốc, giơ cao, bổ xuống, kéo lại

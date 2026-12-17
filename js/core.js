@@ -35,3 +35,6 @@ const $=id=>document.getElementById(id);
 let B={x:1480,y:1240,dir:'down',hp:60,max:60,st:'idle',t:0,tm:1.5,wx:0,wy:0,fl:0,at:0,hit:0,cd:0,ft:0,kb:0,kx:0,ky:0};
 let floats=[];
 const V={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]};
+// Bảng mở bằng pointerdown: cú click khi nhấc ngón tay rơi trúng nút trong bảng vừa hiện ra → nuốt các click trong 450 ms sau khi mở
+let eatClickUntil=0;const eatClick=()=>{eatClickUntil=performance.now()+450};
+addEventListener('click',e=>{if(performance.now()<eatClickUntil){e.stopPropagation();e.preventDefault()}},true);

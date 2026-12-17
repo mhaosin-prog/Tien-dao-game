@@ -87,7 +87,7 @@ function renderFullMap(){
  requestAnimationFrame(renderFullMap);
 }
 let fmLast='';function setHtml(el,h){if(h!==fmLast){fmLast=h;el.innerHTML=h}}
-mmBox.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();openFullMap()});
+mmBox.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();openFullMap();eatClick()});
 document.getElementById('fmX').addEventListener('click',()=>{fmBox.hidden=true});
 fmBox.addEventListener('pointerdown',e=>{if(e.target===fmBox)fmBox.hidden=true});
 addEventListener('keydown',e=>{if(e.key==='m'||e.key==='M'){fmBox.hidden?openFullMap():fmBox.hidden=true}else if(e.key==='Escape')fmBox.hidden=true});
