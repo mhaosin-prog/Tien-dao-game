@@ -115,9 +115,17 @@ function syncWeapon(){P.weapon=null;for(const id of EQUIP){const it=id&&ITEMS[id
   const rows=[['❤️','Sinh Lực',Math.ceil(P.hp)+'/'+S.hp],['💧','Linh Khí',S.mp>0?Math.floor(P.mp)+'/'+S.mp:'—'],['🛡️','Phòng Thủ'+tr('def'),S.def+(P.lv>=1?' <em class="dp">(−'+defPct(S.def)+'%)</em>':'')],
    ['⚔️','Tấn Công'+tr('atk'),S.atkT+plus(S.watk)],['💨','Tốc Độ'+tr('spd'),S.spd],['🎯','Tỷ Lệ CM',n(S.crT)+'%'+plus(S.wcr,'%')],['💥','Sát Thương CM',S.cd+'%'],['👁️','Linh Hồn',S.soul],['🧠','Ngộ Tính',P.ngo==null?'—':NGO[P.ngo]],['⏳','Tuổi / Thọ Nguyên',Math.floor(P.age)+' / '+lifeMax()]];
   const h=rows.map(r=>r.join('|')).join('#');if(h===lastStats)return;lastStats=h;
-  $('cpStats').innerHTML=rows.map(r=>'<div class="srow"><span class="sn"><i>'+r[0]+'</i>'+r[1]+'</span><span class="sv">'+r[2]+'</span></div>').join('');
+  const row=r=>'<div class="srow"><span class="sn"><i>'+r[0]+'</i>'+r[1]+'</span><span class="sv">'+r[2]+'</span></div>';
+  // bảng nhân vật chỉ hiện 5 chỉ số chính, "Xem thêm" mở bảng đầy đủ
+  $('cpStats').innerHTML=[0,1,3,2,4].map(i=>row(rows[i])).join('')+'<button class="stmore" id="stMore">Xem thêm ▸</button>';
+  $('stMore').onclick=()=>{stFull.hidden=false;lastStats='';renderStats()};
+  $('stFullB').innerHTML=rows.map(row).join('');
  }
- function close(){if(cp.hidden)return;closeInfo();cp.hidden=true;cancelAnimationFrame(anim)}
+ const stFull=document.createElement('div');stFull.id='stFull';stFull.hidden=true;
+ stFull.innerHTML='<div class="sfbox"><div class="ibar"><span class="ibt">📊 Chỉ Số Chi Tiết</span><button class="ix" id="stFullX">✕</button></div><div class="sfbody" id="stFullB"></div></div>';
+ document.body.appendChild(stFull);
+ $('stFullX').addEventListener('click',()=>{stFull.hidden=true});stFull.addEventListener('pointerdown',e=>{if(e.target===stFull)stFull.hidden=true});
+ function close(){if(cp.hidden)return;closeInfo();stFull.hidden=true;cp.hidden=true;cancelAnimationFrame(anim)}
  $('charBtn').addEventListener('click',open);
  $('cpClose').addEventListener('click',close);
  $('iClose').addEventListener('click',closeInfo);$('iX').addEventListener('click',closeInfo);

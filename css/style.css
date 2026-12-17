@@ -580,3 +580,14 @@ body:not(.playing) #ctxB,#ctxB.off{display:none}
 #ageDeath .adbox{max-width:420px;padding:20px 24px;border-radius:14px;border:1.5px solid #8a8a8a;background:#121212;text-align:center;color:#e6e6e6;display:flex;flex-direction:column;gap:10px}
 #ageDeath h2{margin:0;color:#c8c8c8;letter-spacing:2px}#ageDeath p{margin:0;font-size:13px}#ageDeath .hint{color:#888;font-size:11.5px}
 #ageDeath .mb{height:44px;border-radius:12px;border:0;background:var(--jade);color:#0f1a1c;font-size:15px;font-weight:700}
+
+#cp .stmore{margin-top:6px;width:100%;padding:5px 0;border-radius:8px;border:1px solid rgba(217,180,90,.6);background:rgba(11,20,22,.6);color:var(--gold);font-size:12px;font-weight:700;cursor:pointer}
+#stFull{position:fixed;inset:0;z-index:46;display:flex;align-items:center;justify-content:center;background:rgba(5,10,11,.6);padding:8px}#stFull[hidden]{display:none}
+#stFull .sfbox{width:min(620px,100%);max-height:100%;display:flex;flex-direction:column;background:linear-gradient(#18150d,#0d0c08);border:1.5px solid var(--gold);border-radius:12px;overflow:hidden}
+#stFull .ibar{flex:none;display:flex;align-items:center;justify-content:space-between;padding:5px 7px 5px 12px;border-bottom:1px solid rgba(217,180,90,.3)}#stFull .ibt{color:var(--gold);font-weight:800;font-size:14px}
+#stFull .ix{width:30px;height:28px;padding:0;border-radius:8px;border:1px solid rgba(217,180,90,.8);background:rgba(11,20,22,.6);color:var(--gold);font-size:14px}
+#stFull .sfbody{overflow-y:auto;touch-action:pan-y;padding:8px 14px;display:grid;grid-template-columns:1fr 1fr;column-gap:22px}
+#stFull .srow{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:12.5px;padding:5px 0;border-bottom:1px solid rgba(127,200,180,.12)}
+#stFull .srow .sn{color:#c9bfa6;white-space:nowrap}#stFull .srow .sn i{font-style:normal;display:inline-block;width:20px;font-size:12px}#stFull .srow .sn small{font-size:10px;color:#7fb8a6;margin-left:3px;font-weight:600}
+#stFull .srow .sv{font-weight:800;color:var(--ink);white-space:nowrap}#stFull .srow .sv em{font-style:normal;color:#7fe0a0;font-weight:700;margin-left:3px;font-size:11px}#stFull .srow .sv em.dp{color:#9fd0ff}
+#cpStats .sv em.dp{display:none}
