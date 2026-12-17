@@ -52,5 +52,6 @@ const BLCW=354;   // độ rộng khung phun máu
 const ACW=320,HCW=320,KCW=400,RCW=240,DCW=272,SCW=292; // độ rộng khung: đánh, bị đánh, gục, chạy, phóng, kỹ năng
 const BC=210,BH=168,BSH=88,BW=BC*BSH/BH;
 const wolfImg=loadImg('enemies/wolf.webp'),WLC=236,WLH=173,WTELE=.38;
-const rockImg=loadImg('enemies/rock.webp'),RKC=264,RKH=210;   // Thạch Giáp Thú: cùng bố cục sheet, ô 264×210   // Thanh Lang: cùng bố cục sheet với lợn rừng, ô 236×173           // heo rừng (sheet thu nhỏ 60%)
+const rockImg=loadImg('enemies/rock.webp'),RKC=264,RKH=210,rock2Img=loadImg('enemies/rock2.webp'),R2C=264,R2H=230;   // rock2: Hoá Đá, Thạch Thứ
+const kingImg=loadImg('enemies/rock-king.webp'),KGC=256,KGH=260;   // Thạch Giáp Thú Vương: 5 nhóm (đứng, đi, chạy, đập đất, gục) × 3 hướng   // Thạch Giáp Thú: cùng bố cục sheet, ô 264×210   // Thanh Lang: cùng bố cục sheet với lợn rừng, ô 236×173           // heo rừng (sheet thu nhỏ 60%)
 const SI={idle:0,move:1,chase:2,atk:3,fear:4,dead:5}; // nhóm hàng trong sheet heo rừng

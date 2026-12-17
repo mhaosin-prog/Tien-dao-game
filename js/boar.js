@@ -6,14 +6,14 @@ const BLV_W=[0,30,27,23,11,6,3],BLV_C=['','#e6f2ef','#e6f2ef','#e6f2ef','#c59bff
 function rollBoarLv(y){let L;do{let r=Math.random()*100;L=1;while(L<6&&r>=BLV_W[L]){r-=BLV_W[L];L++}}while(y<18*TL&&L>3);return L}   // gần lối vào chỉ có tầng 1–3
 function setBoarLv(b,L){const k=SER[L];b.lv=L;b.max=b.hp=Math.round(230*k);b.atk=Math.round(23*k);b.def=Math.round(11*k);b.sc=Math.min(1.35,1+.06*(L-1));b.rcd=2+Math.random()*3;
  if(b.wolf){b.max=b.hp=Math.round(170*k);b.atk=Math.round(20*k);b.def=Math.round(7*k);b.sc=Math.min(1.3,.98+.05*(L-1)+(b.lead?.1:0))}}   // Thanh Lang: ít máu, ít giáp hơn lợn nhưng nhanh, đi theo bầy
-const bName=b=>b.rock?(b.lead?'Thạch Giáp Thú Vương':'Thạch Giáp Thú'):b.boss?BOSS_NAME:b.wolf?(b.lead?'Thanh Lang Đầu Đàn':'Thanh Lang'):'Lợn Rừng';
+const bName=b=>b.rock?(b.boss?'Thạch Giáp Thú Vương':b.guard?'Thạch Giáp Hộ Vệ':'Thạch Giáp Thú'):b.boss?BOSS_NAME:b.wolf?(b.lead?'Thanh Lang Đầu Đàn':'Thanh Lang'):'Lợn Rừng';
 const TGT={b:null,t:0};   // yêu thú đang giao chiến (hiện avatar + thanh máu phía trên)
 const RUSH_SP=620,RUSH_W=72;   // tông thẳng: tốc độ, bề ngang đường tông
 const rushTele=()=>B.wolf?.72-.04*(B.lv-1):1.05-.06*(B.lv-1);   // tầng càng cao báo trước càng ngắn
 function laneClear(len){for(let s=40;s<len;s+=30)if(!walkOK(B.x+B.cx*s,B.y+B.cy*s,1))return false;return true}
 // o: kb quãng đẩy lùi (điểm ảnh), stop khựng hình (giây), stun choáng (giây), heavy đòn nặng (cắt được đòn húc)
 function boarDie(kb){
- spawnDrops(B.x,B.y,B.lv,B.boss,B.wolf?(B.lead?2:1):0);if(B.boss){banner.s=BOSS_NAME+' đã bị hạ!';banner.t=3.5;shake(8,.5)}B.st='dead';B.ft=0;B.fallen=0;B.stun=0;B.kb=B.kb0=.32;B.kbv=2*kb*1.6/B.kb0;B.burn=null;B.par=0;B.frz=0;B.slow=0;
+ spawnDrops(B.x,B.y,B.lv,B.boss,B.wolf?(B.lead?2:1):0);if(B.boss){banner.s=bName(B)+' đã bị hạ!';banner.t=3.5;shake(8,.5)}B.st='dead';B.ft=0;B.fallen=0;B.stun=0;B.kb=B.kb0=.32;B.kbv=2*kb*1.6/B.kb0;B.burn=null;B.par=0;B.frz=0;B.slow=0;
  hitStop(.12);shake(4,.22);SFX.play('kill');
 }
 // o.dot: sát thương theo thời gian (thiêu đốt); o.el: đòn từ thuộc tính (không kích hoạt thêm hiệu ứng); o.raw: đã tính phòng thủ
@@ -24,7 +24,7 @@ function hitBoar(dmg,o={}){
  if(!o.el)trainHit();   // luyện Tấn Công: đủ số đòn trúng thì +1
  if(!o.raw)dmg=Math.max(1,Math.round(dmg*defMul(ST.atkT,B.def||0)));   // phòng thủ yêu thú
  TGT.b=B;TGT.t=6;   // khung mục tiêu phía trên màn hình
- const kb=(o.kb||18)/(B.sc||1)/(B.boss?2.5:1),heavy=!!o.heavy,busy=B.st==='tele'||B.st==='atk'||B.st==='rtele'||B.st==='rush'||B.st==='roart'||B.st==='roar'||B.st==='howl';
+ const kb=(o.kb||18)/(B.sc||1)/(B.boss?2.5:1),heavy=!!o.heavy,busy=B.st==='tele'||B.st==='atk'||B.st==='rtele'||B.st==='rush'||B.st==='roart'||B.st==='roar'||B.st==='howl'||B.st==='ptele'||B.st==='pounce'||B.st==='stele';
  B.hp=Math.max(0,B.hp-dmg);B.fl=.13;
  // hất lùi theo hướng chém, pha một phần hướng từ người chơi tới quái
  const v=V[P.dir],n=Math.hypot(B.x-P.x,B.y-P.y)||1;
@@ -67,7 +67,7 @@ function updateBoar(dt){
  if(B.st==='dead'){
   B.ft+=dt;
   if(!B.fallen&&B.ft>=.5){B.fallen=1;dust(B.x,B.y-2,10,0,0,90,1.3);grass(B.x,B.y,6,0,120);if(nearP())SFX.play('fall')}   // đổ xuống đất
-  if(B.boss||B.guard){if(B.boss&&B.ft>BOSS_RESP)bossRespawn();return}
+  if(B.boss||B.guard){if(B.boss&&B.rock)kingDeadTick();else if(B.boss&&B.ft>BOSS_RESP)bossRespawn();return}
   if(B.wolf){wolfDeadTick();return}if(B.rock){rockDeadTick();return}   // khu boss: hộ vệ hồi sinh cùng boss
   if(B.ft>6){setBoarLv(B,rollBoarLv(B.y));B.st='idle';B.tm=1.5;B.dir='down';B.fin=.6;B.kb=0;B.stun=0;
    for(let i=0;i<40;i++){B.x=BR.x0+60+Math.random()*(BR.x1-BR.x0-120);B.y=BR.y0+40+Math.random()*(BR.y1-BR.y0-80);if(walkOK(B.x,B.y,1)&&Math.hypot(B.x-P.x,B.y-P.y)>300&&!inBossZone(B.x,B.y,3*TL))break}
@@ -100,13 +100,14 @@ function updateBoar(dt){
   if(P.ko>0||(elite?!inBossZone(P.x,P.y,250):d>480)){B.st=elite?'home':'idle';B.tm=1.5;return}
   if(boarVsWall())return;   // bị tường đất chặn: húc tường   // đuổi xa hơn để kịp tông khi người chơi bỏ chạy
   B.dir=boarDir(dx,dy);
-  if(B.boss&&B.roarCd<=0&&B.cd<=0&&d<210){B.st='roart';B.tt=ROAR_T;B.roarCd=8+Math.random()*3;SFX.play('grunt');floats.push({x:B.x,y:B.y-BSH*B.sc-30,t:.9,s:'Gầm!',c:'#ff6a6a',big:1});return}
-  if(B.rcd<=0&&B.cd<=0&&(B.wolf?d>120&&d<300:d>170&&d<400)){const n=Math.hypot(dx,dy)||1;B.cx=dx/n;B.cy=dy/n;B.rlen=B.wolf?Math.min(330,d+70):Math.min(480,d+130);
+  if(B.boss&&!B.rock&&B.roarCd<=0&&B.cd<=0&&d<210){B.st='roart';B.tt=ROAR_T;B.roarCd=8+Math.random()*3;SFX.play('grunt');floats.push({x:B.x,y:B.y-BSH*B.sc-30,t:.9,s:'Gầm!',c:'#ff6a6a',big:1});return}
+  if(!B.rock&&!B.wolf&&B.rcd<=0&&B.cd<=0&&d>170&&d<400){   // chỉ lợn rừng mới tông; sói vồ, Thạch Giáp Thú phun gai (mskill.js)
+const n=Math.hypot(dx,dy)||1;B.cx=dx/n;B.cy=dy/n;B.rlen=B.wolf?Math.min(330,d+70):Math.min(480,d+130);
    if(laneClear(B.rlen)){B.st='rtele';B.tt=rushTele();B.tt0=B.tt;if(nearP())SFX.play('grunt');floats.push({x:B.x,y:B.y-BSH*B.sc-24,t:.8,s:B.wolf?'Vồ!':'Tông!',c:'#ff6a6a'});return}
    B.rcd=1}   // vướng vật cản: thử lại sau
   if(d<110&&B.cd<=0){B.st='tele';B.tt=B.wolf?WTELE:TELE_T;const n=Math.hypot(dx,dy)||1;B.cx=dx/n;B.cy=dy/n;if(nearP())SFX.play('grunt')}
   else if(B.wolf){const o=wolfOff(B);mv(dx+o[0],dy+o[1],wolfSp(B))}   // sói vây quanh người chơi, mỗi con một hướng
-  else mv(dx,dy,B.boss?105:B.rock?78:92)}
+  else mv(dx,dy,B.boss?(B.rock?88:105):B.rock?78:92)}
  else if(B.st==='home'){   // rời khu boss: quay về chỗ canh, hồi máu dần
   const hx=B.hx-B.x,hy=B.hy-B.y,hd=Math.hypot(hx,hy);B.hp=Math.min(B.max,B.hp+B.max*.12*dt);
   if(aggro){B.st='chase';return}
@@ -152,31 +153,35 @@ function drawBoarLanes(){
   ctx.restore()}
 }
 // vẽ một khung của sheet đã phủ một màu (nháy trắng khi trúng đòn, nháy đỏ khi báo trước)
-const TC=document.createElement('canvas');TC.width=Math.max(BC,WLC,RKC);TC.height=Math.max(BH,WLH,RKH);const tcx=TC.getContext('2d');
+const TC=document.createElement('canvas');TC.width=Math.max(BC,WLC,RKC,R2C);TC.height=Math.max(BH,WLH,RKH,R2H);const tcx=TC.getContext('2d');
 function tinted(sx,sy,col,im=boarImg,cw=BC,ch=BH){tcx.globalCompositeOperation='source-over';tcx.clearRect(0,0,TC.width,TC.height);tcx.drawImage(im,sx,sy,cw,ch,0,0,cw,ch);
  tcx.globalCompositeOperation='source-atop';tcx.fillStyle=col;tcx.fillRect(0,0,cw,ch);return TC}
 function drawBoar(){
- if(B.boss){drawBoss();return}
+ if(B.boss){if(B.rock)drawKing();else drawBoss();return}
  boarFxBack();
  const row=B.dir==='down'?0:B.dir==='up'?1:2;
  let f,grp=B.st,ox=0,oy=0,al=1;
  if(B.st==='dead'){if(B.ft>3.3)return;f=B.ft<.22?0:B.ft<.5?1:2;if(B.ft>2.3){const k=B.ft-2.3;al=Math.max(0,1-k);oy=k*6}}   // nằm một lúc rồi chìm, mờ dần
- else if(B.st==='tele'||B.st==='rtele'){grp='atk';f=0;ox=Math.sin(B.t*42)*1.6}
+ else if(B.st==='tele'||B.st==='rtele'||B.st==='ptele'){grp='atk';f=0;ox=Math.sin(B.t*42)*1.6}
+ else if(B.st==='pounce'){grp='atk';f=1}
  else if(B.st==='rush'){grp='atk';f=2+(Math.floor(B.t*14)%2)}
  else if(B.st==='atk'){const k=1-B.at/BATK_T;f=k<.3?1:k<.6?2:3}
  else if(B.st==='howl'){grp='fear';f=Math.floor(B.t*4)%2}
  else f=Math.floor(B.t*({idle:3,move:6,chase:B.wolf?12:10,fear:11})[B.st])%4;
  if(B.wolf){if(B.st==='rush'){f=1}else if(B.stun>0&&B.st!=='dead'&&B.st!=='howl'){grp='fear';f=2+(Math.floor(B.t*8)%2)}}   // sói: bay người khi vồ, rụt lại khi trúng đòn
- const IM=B.rock?rockImg:B.wolf?wolfImg:boarImg,cw=B.rock?RKC:B.wolf?WLC:BC,ch=B.rock?RKH:B.wolf?WLH:BH,dw=cw*BSH/BH,dh=ch*BSH/BH;
+ const R2=B.rock&&(B.st==='petri'||B.st==='stele');   // Hoá Đá / Thạch Thứ: sheet riêng (nhóm 0 cuộn mình, nhóm 1 dậm chân)
+ if(R2){const k=1-B.tt/B.tt0;grp=B.st==='petri'?'idle':'move';f=B.st==='petri'?(k<.08?1:k<.16?2:k>.93?1:3):(k<.45?0:k<.75?1:k<.9?2:3)}
+ const IM=R2?rock2Img:B.rock?rockImg:B.wolf?wolfImg:boarImg,cw=R2?R2C:B.rock?RKC:B.wolf?WLC:BC,ch=R2?R2H:B.rock?RKH:B.wolf?WLH:BH,dw=cw*BSH/BH,dh=ch*BSH/BH;
  if(B.fin>0)al=Math.min(al,1-B.fin/.6);   // hiện dần khi xuất hiện lại
  const sy=(SI[grp]*3+row)*ch,sx=f*cw;
  ctx.save();ctx.translate(B.x+ox,B.y+oy);ctx.globalAlpha=al;
  if(B.lv>=4&&B.st!=='dead'){glow(B.lv===4?'180,120,255':B.lv===5?'255,170,80':'255,80,60',0,-10,52*B.sc,16*B.sc,al*(.45+.15*Math.sin(B.t*3)))}   // hào quang yêu thú tầng cao
  ctx.fillStyle='rgba(0,0,0,.35)';ctx.beginPath();ctx.ellipse(0,-2,36*B.sc,8*B.sc,0,0,7);ctx.fill();
+ if(B.jz)ctx.translate(0,-B.jz);   // sói đang vồ: bay lên khỏi bóng
  ctx.scale(B.sc,B.sc);if(B.dir==='left')ctx.scale(-1,1);
  ctx.drawImage(IM,sx,sy,cw,ch,-dw/2,-dh,dw,dh);
  if(B.fl>0){ctx.globalAlpha=al*Math.min(1,B.fl/.1)*.85;ctx.drawImage(tinted(sx,sy,'#fff',IM,cw,ch),0,0,cw,ch,-dw/2,-dh,dw,dh)}
- else if(B.st==='tele'||B.st==='rtele'){ctx.globalAlpha=al*(.2+.35*(.5+.5*Math.sin(B.t*26)));ctx.drawImage(tinted(sx,sy,'#ff3b2f',IM,cw,ch),0,0,cw,ch,-dw/2,-dh,dw,dh)}
+  else if(B.st==='tele'||B.st==='rtele'||B.st==='ptele'||B.st==='stele'){ctx.globalAlpha=al*(.2+.35*(.5+.5*Math.sin(B.t*26)));ctx.drawImage(tinted(sx,sy,'#ff3b2f',IM,cw,ch),0,0,cw,ch,-dw/2,-dh,dw,dh)}
  ctx.restore();
  boarFxFront();
  if(B.st!=='dead'&&al>.5){
@@ -197,7 +202,7 @@ function drawTargetHUD(cx,y){
  ctx.beginPath();ctx.roundRect?ctx.roundRect(x,y,w,h,10):ctx.rect(x,y,w,h);ctx.fill();ctx.stroke();
  const ax=x+22,ay=y+h/2;   // avatar tròn: mặt lợn rừng (khung đứng yên, hướng xuống)
  ctx.save();ctx.beginPath();ctx.arc(ax,ay,17,0,7);ctx.fillStyle='#2a3a36';ctx.fill();ctx.clip();
- if(b.boss){if(bossImg.complete)ctx.drawImage(bossImg,62,22,128,128,ax-19,ay-17,38,38)}else if(b.rock){if(rockImg.complete)ctx.drawImage(rockImg,84,46,100,100,ax-19,ay-17,38,38)}else if(b.wolf){if(wolfImg.complete)ctx.drawImage(wolfImg,72,14,92,92,ax-19,ay-17,38,38)}else if(boarImg.complete)ctx.drawImage(boarImg,52,18,106,106,ax-19,ay-17,38,38);ctx.restore();
+ if(b.rock&&b.boss){if(kingImg.complete)ctx.drawImage(kingImg,78,70,100,100,ax-19,ay-17,38,38)}else if(b.boss){if(bossImg.complete)ctx.drawImage(bossImg,62,22,128,128,ax-19,ay-17,38,38)}else if(b.rock){if(rockImg.complete)ctx.drawImage(rockImg,84,46,100,100,ax-19,ay-17,38,38)}else if(b.wolf){if(wolfImg.complete)ctx.drawImage(wolfImg,72,14,92,92,ax-19,ay-17,38,38)}else if(boarImg.complete)ctx.drawImage(boarImg,52,18,106,106,ax-19,ay-17,38,38);ctx.restore();
  ctx.beginPath();ctx.arc(ax,ay,17,0,7);ctx.strokeStyle=col;ctx.lineWidth=2;ctx.stroke();
  ctx.textAlign='left';ctx.textBaseline='alphabetic';ctx.font='bold 11.5px system-ui';ctx.fillStyle='#fff';const nm=bName(b);ctx.fillText(nm,x+46,y+15);
  const nw=ctx.measureText(nm+' ').width;ctx.fillStyle=col;ctx.font='bold 10.5px system-ui';ctx.fillText('· Luyện Khí Tầng '+b.lv,x+46+nw,y+15);
