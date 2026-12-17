@@ -1,6 +1,6 @@
 // Bảng Nhân vật: tab Nhân Vật (hình nhân vật + 6 ô trang bị) và tab Nhẫn Trữ Vật (ô vật phẩm)
 const INV_CAP=100;
-const INV_CATS=[['all','Tất Cả'],['dan','Đan Dược'],['lieu','Dược Liệu'],['giong','Hạt Giống'],['trang','Trang Bị'],['cong','Công Pháp'],['yeu','Yêu Liệu']];
+const INV_CATS=[['all','Tất Cả'],['dan','Đan Dược'],['lieu','Dược Liệu'],['giong','Hạt Giống'],['trang','Trang Bị'],['cong','Công Pháp'],['phuong','Đan Phương'],['yeu','Yêu Liệu']];
 // danh mục vật phẩm; slot = ô trang bị (0-2 cột trái từ trên xuống, 3-5 cột phải)
 const ITEMS={
  'thanh-van-kiem':{name:'Thanh Vân Kiếm',cat:'trang',type:'Vũ khí · Kiếm',grade:'Hạ Phẩm',icon:'assets/items/thanh-van-kiem.png',slot:2,
@@ -75,6 +75,7 @@ function syncWeapon(){P.weapon=null;for(const id of EQUIP){const it=id&&ITEMS[id
  const closeInfo=()=>{info.hidden=true;sel=null};
  function doAct(){
   if(!sel)return;const it=ITEMS[sel.id];
+  if(it.dpv){viewRecipe(sel.id);return}
   if(it.use){if(it.lo?takeOutFurnace(sel.id):it.learn?(it.kp?learnKP(sel.id):learnTP(sel.id)):usePill(sel.id)){invTake(sel.id,1);closeInfo();renderBag()}return}
   if(sel.from==='bag'){
    const k=INV.findIndex(i=>i.id===sel.id);if(k<0)return;

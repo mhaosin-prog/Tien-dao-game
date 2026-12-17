@@ -23,9 +23,10 @@ function renderAlc(){
   b.innerHTML=id?'<img src="'+withVer(ITEMS[id].icon)+'" alt="">':'';b.title=id?ITEMS[id].name:''});
  const n=ALC.slots.filter(Boolean).length,ready=n===ALC_N;
  document.getElementById('alcLo').classList.toggle('ready',ready);
- document.getElementById('alcMsg').textContent=ready?'Đủ '+ALC_N+' vị dược liệu · bấm lò để luyện đan':'Bỏ dược liệu vào ô trống ('+n+'/'+ALC_N+')';
+ document.getElementById('alcMsg').textContent=ALC.busy?'Đang luyện đan… '+Math.ceil(ALC.busy)+'s':ready?'Đủ '+ALC_N+' vị · bấm lò để luyện (sai đan phương sẽ mất dược liệu)':'Bỏ dược liệu vào ô trống ('+n+'/'+ALC_N+')';
+ document.getElementById('alcLo').classList.toggle('busy',!!ALC.busy);
 }
-alc.querySelectorAll('.alcs').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.i;
+alc.querySelectorAll('.alcs').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.i;if(ALC.busy)return;
  if(ALC.slots[i]){ALC.slots[i]=null;renderAlc();SFX.play('step');return}   // bấm ô đã có: lấy dược liệu ra
  const own=INV.filter(e=>ITEMS[e.id]&&ITEMS[e.id].cat==='lieu'&&e.n-used(e.id)>0).map(e=>ITEMS[e.id]),G=document.getElementById('hpGrid');
  G.innerHTML=own.length?own.map(it=>'<button class="spit" data-id="'+it.id+'"><img src="'+withVer(it.icon)+'" alt=""><i>'+(invN(it.id)-used(it.id))+'</i><b>'+it.name+'</b><small>'+it.grade+'</small></button>').join('')
@@ -38,6 +39,20 @@ document.getElementById('alcX').addEventListener('click',()=>{alc.hidden=true});
 alc.addEventListener('pointerdown',e=>{if(e.target===alc)alc.hidden=true});
 ['alcFire','alcStone'].forEach(id=>document.getElementById(id).addEventListener('click',e=>{const b=e.currentTarget;b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');
  toast((id==='alcFire'?'Chân Hỏa':'Đá Tỷ Lệ')+' chưa mở');SFX.play('step')}));
-document.getElementById('alcLo').addEventListener('click',()=>{const n=ALC.slots.filter(Boolean).length;
+// luyện: trừ 5 vị ngay, lửa cháy 3 giây rồi ra kết quả. Đúng tổ hợp + có đan phương → tỉ lệ thành = độ hoàn chỉnh tốt nhất đang có.
+const ALC_T=3;
+document.getElementById('alcLo').addEventListener('click',()=>{if(ALC.busy)return;const n=ALC.slots.filter(Boolean).length;
  if(n<ALC_N){toast('Cần đủ '+ALC_N+' vị dược liệu');return}
- toast('Đan phương đang được biên soạn, sắp có thể luyện đan');SFX.play('perfect')});
+ const need={};for(const s of ALC.slots)need[s]=(need[s]||0)+1;for(const id in need)if(invN(id)<need[id]){toast('Không đủ '+ITEMS[id].name+' trong nhẫn');return}
+ for(const id in need)invTake(id,need[id]);ALC.brew=[...ALC.slots];ALC.busy=ALC_T;SFX.play('ascend');renderAlc();charPanel.refresh()});
+function updateAlchemy(dt){
+ if(!ALC.busy)return;ALC.busy=Math.max(0,ALC.busy-dt);if(!alc.hidden)renderAlc();
+ if(ALC.busy>0)return;
+ const p=dpMatch(ALC.brew),q=p?dpBest(p.id):0,lo=ITEMS[ALC.f.id].lo||1;ALC.slots=Array(ALC_N).fill(null);
+ let msg,ok=false;
+ if(!p)msg='Dược tính xung khắc, tổ hợp này không thành đan. Dược liệu hoá tro.';
+ else if(!q)msg='Không nắm đan phương '+p.name+', dược lực tán loạn. Luyện thất bại.';
+ else if(Math.random()*100<q){ok=true;const k=1+(lo>=2&&Math.random()<.3?1:0);invAdd(p.id,k);msg='Thành đan! Nhận '+k+' '+p.name+'.'}
+ else msg='Hỏa hầu chưa tới, '+p.name+' luyện thất bại (tỉ lệ '+q+'%).';
+ toast(msg);SFX.play(ok?'perfect':'hitH');if(ALC.f)spark(ALC.f.x,ALC.f.y-60,ok?'#ffe08a':'#888',ok?16:8,90,.8,40);
+ const m=document.getElementById('alcMsg');if(!alc.hidden){renderAlc();m.textContent=msg}charPanel.refresh()}

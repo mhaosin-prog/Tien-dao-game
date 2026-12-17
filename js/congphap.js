@@ -125,8 +125,9 @@ function kpCast(i){
  if(d.el&&!hasEls(d)){toast(d.n+' cần linh căn '+kElN(d));return}
  if((KCD[d.k]||0)>0){toast(d.n+' đang hồi, chờ '+Math.ceil(KCD[d.k])+' giây');return}
  if(ST.mp<=0){toast('Chưa có Linh Khí để vận công pháp');return}
- if(P.mp<d.mp){toast('Linh Khí không đủ (cần '+d.mp+')');return}
- P.mp-=d.mp;KCD[d.k]=ADM&&ADM.cd?0:d.cd;setMed(0);
+ const mpc=Math.round(d.mp*(BUFF['nguyen-linh']?.75:1));   // Nguyên Linh Đan: công pháp tốn ít Linh Khí hơn
+ if(P.mp<mpc){toast('Linh Khí không đủ (cần '+mpc+')');return}
+ P.mp-=mpc;KCD[d.k]=ADM&&ADM.cd?0:d.cd;setMed(0);
  P.atk=0;P.cq=0;P.cwin=0;P.rec=0;P.atkHeld=0;
  const am=kpAim({'phi-thuong':450,'khai-son':400,'pha-phong':260,'loi-quang':300,'bon-loi':330,'quy-thuy':300,'am-anh':280,'thien-loi':420,'bang-phong':600,'hoa-long':700,'son-ha':260,'loi-hoa':240}[d.k]||220);
  P.dir=angDir(am.a);P.ks={k:d.k,t:0,T:d.T,a:am.a,tg:am.tg,ev:0,hit:new Set(),sx:P.x,sy:P.y};
@@ -192,7 +193,7 @@ function kpEvent(K,d){   // thời điểm ra đòn của từng chiêu
 const KP_REACH={'am-anh':55,'loi-hoa':80,'son-ha':120,'thiet-quyen':60,'co-so-kiem':70,'luu-van':80,'thiet-thuong':120,'hoanh-tao':110,'hau-tho':70,'phan-thien':110,'han-suong':110,'quy-thuy':140};
 const KP_EV={'thiet-quyen':[.14,.36,.58],'khai-son':[.3],'manh-ho':[.4],'co-so-kiem':[.16,.4,.62],'pha-phong':[],'luu-van':[.25,.55],'thiet-thuong':[.16,.4,.62],'hoanh-tao':[.32],'phi-thuong':[.3],'hau-tho':[.45],'loi-quang':[],'phan-thien':[.3],'bon-loi':[],'han-suong':[.32],'quy-thuy':[.25,.78],'am-anh':[.15,.25,.35,.45,.55,.65,.75,.85,.95,1.05,1.15,1.25],'loi-hoa':[.55],'thien-loi':[.35,.6,.75,.9,1.05,1.2],'bang-phong':[.3],'hoa-long':[.3],'son-ha':[.4]};
 function updateKP(dt){
- for(const k in KCD)if(KCD[k]>0)KCD[k]=Math.max(0,KCD[k]-dt);if(KULT>0)KULT=Math.max(0,KULT-dt);
+ for(const k in KCD)if(KCD[k]>0)KCD[k]=Math.max(0,KCD[k]-dt*(BUFF['thong-mach']?1.3:1));   // Thông Mạch Đan: hồi chiêu nhanh 30%if(KULT>0)KULT=Math.max(0,KULT-dt);
  const K=P.ks;
  if(K){
   if(P.ko>0||(P.hurt>0&&!KPD[K.k].ult)){P.ks=null}
