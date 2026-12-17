@@ -409,3 +409,4 @@ body:not(.playing) #ctxB,#ctxB.off{display:none}
 #seedPick .spit img{width:44px;height:44px;object-fit:contain}#seedPick .spit b{font-size:10.5px;line-height:1.15;text-align:center}#seedPick .spit small{font-size:9.5px;color:var(--dim)}
 #seedPick .spit i{position:absolute;right:6px;top:4px;font-size:10px;font-style:normal;color:#ffe08a;font-weight:800}
 #seedPick .tpempty{grid-column:1/-1;padding:22px;text-align:center;font-size:12px;color:var(--dim)}
+#placeBtn,#placeX,#furnBtn{height:42px;padding:0 16px;border-radius:14px;border-color:#ffd08a;color:#ffe8c0;background:rgba(70,40,12,.88)}#placeBtn b,#placeX b,#furnBtn b{font-size:13px}#placeBtn.dis{filter:grayscale(.7) brightness(.7)}#placeX{border-color:#d08070;background:rgba(70,25,20,.85)}
