@@ -2,7 +2,7 @@
 // Đan Lão bán Tàn Phương: mỗi tờ chép 2 vị ngẫu nhiên, luôn có ít nhất 1 vị người chơi chưa biết.
 // Mở tờ → ghi vào Đan Phương Ký; tờ có vị mới → kết hợp, nâng bậc: 2 vị Tàn 25% · 3 vị Bán 50% · 4 vị Đại 75% · 5 vị Hoàn Mỹ 100%.
 // Bậc cũng là tỉ lệ thành đan. Luyện thành công khi chưa hoàn mỹ (tự đoán đúng các vị "???") → ngộ đạo, đan phương thành Hoàn Mỹ.
-// Giá: đan = tổng giá 5 vị × 1,6 (Thương Nhân bán), thu mua 40%. Tàn Phương = 60% giá đan.
+// Giá: đan = tổng giá 5 vị × 2,4 (Thương Nhân bán), thu mua tổng × 1,5. Tàn Phương = 60% giá đan.
 const DP_RECIPE={   // số thứ tự dược liệu Nhất Phẩm (n1-xx)
  'tu-khi':[1,19,16,10,28],'ngung-khi':[1,4,5,25,10],'linh-tuyen':[28,17,19,1,8],'tay-tuy':[15,20,18,16,30],'tay-linh':[14,15,20,30,21],
  'sinh-co':[3,27,11,10,2],'hoi-khi':[1,12,2,28,18],'bo-huyet':[11,26,6,3,10],'song-nguyen':[3,1,11,19,25],'hoi-xuan':[3,15,27,26,17],
@@ -15,7 +15,7 @@ const paperImg={p25:loadImg('recipe/p25.png'),p50:loadImg('recipe/p50.png'),p100
 P.dpk={};   // Đan Phương Ký: pill.k → mảng chỉ số (0–4) các vị đã biết
 const dpKnown=k=>P.dpk[k]||[],dpN=k=>dpKnown(k).length,dpRate=k=>dpN(k)>=2?DP_LV[Math.min(5,dpN(k))][1]:0;
 for(const it of PILLS){const r=DP_RECIPE[it.k];if(!r)continue;const sumV=r.reduce((a,i)=>a+ITEMS[hid(i)].V,0);
- it.price=Math.round(sumV*1.6/5)*5;it.sell=Math.round(it.price*.4);it.recipe=r.map(hid);
+ it.price=Math.round(sumV*2.4);it.sell=Math.round(sumV*1.5);/* bán 2,4 lần giá 5 vị, thu mua 1,5 lần: tự mua dược liệu luyện vẫn lời nếu luyện thành ≥ 2/3 */it.recipe=r.map(hid);
  it.sub=it.sub.map(([k,v])=>k==='Giá bán'?['Giá',' 💎 '+it.price]:[k,v])}
 const DPS=[];
 for(const p of PILLS){if(!p.recipe)continue;const id='dp-'+p.k;
