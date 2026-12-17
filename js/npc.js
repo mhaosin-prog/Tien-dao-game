@@ -8,7 +8,7 @@ const NPCS=[
  {k:'thuthu',n:'Lão Thủ Thư',x:1088,y:1122,dir:'down',fps:.9,say:'Tâm pháp, công pháp nhập môn, lão phu đều có.'},
  {k:'danlao',n:'Đan Lão',x:1950,y:772,dir:'down',fps:1,say:'Đan đạo cần hữu duyên, cũng cần linh thạch.'},
  {k:'duoclao',n:'Dược Lão',x:2300,y:1200,dir:'down',fps:1,say:'Dược liệu tươi, hạt giống tốt, lão đều có cả.'},
- {k:'smith',n:'Thợ Rèn',x:372,y:1016,dir:'right',fps:1.4,say:'Muốn rèn binh khí? Mang khoáng thạch tới đây.'},
+ {k:'smith',n:'Thợ Rèn',x:372,y:1016,dir:'right',fps:1.4,say:'Binh khí, giáp trụ đều có. Da và nanh yêu thú ta cũng thu.'},
  {k:'vill1',walk:1},{k:'vill2',walk:1},{k:'vill3',walk:1},
 ];
 // điểm trên đường để dân đi lại giữa các điểm

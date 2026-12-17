@@ -647,3 +647,4 @@ body:not(.playing) #ctxB,#ctxB.off{display:none}
 #lds .ldflip.fwd{left:50cqw;transform-origin:0 50%;animation:ldFlipF .7s ease-in-out forwards}#lds .ldflip.fwd .a{background-position:-50cqw -5cqw}#lds .ldflip.fwd .b{background-position:-11cqw -5cqw;transform:rotateY(180deg)}
 #lds .ldflip.back{left:11cqw;transform-origin:100% 50%;animation:ldFlipB .7s ease-in-out forwards}#lds .ldflip.back .a{background-position:-11cqw -5cqw}#lds .ldflip.back .b{background-position:-50cqw -5cqw;transform:rotateY(180deg)}
 @keyframes ldFlipF{from{transform:rotateY(0)}to{transform:rotateY(-180deg)}}@keyframes ldFlipB{from{transform:rotateY(0)}to{transform:rotateY(180deg)}}
+#cp .slot:not(.full)::after{content:attr(data-lbl);font-size:10px;color:rgba(217,180,90,.55);font-weight:700}

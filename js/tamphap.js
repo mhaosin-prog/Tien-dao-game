@@ -120,7 +120,7 @@ function tpMod(s){
  if(F('thai-hu')){up('soul',.25*F('thai-hu'));s.resTp+=Math.round(20*F('thai-hu'))}
  s.res=Math.min(75,(s.res||0)+s.resTp);
 }
-const tpDmgMul=()=>{let m=1;if(tpVM('liet-huyet')&&P.hp<ST.hp*.5)m*=1.1;if(P.pdNext){m*=1.25;P.pdNext=0}return m};
+const tpDmgMul=()=>{let m=1;if(tpVM('liet-huyet')&&P.hp<ST.hp*.5)m*=1.1;if(P.pdNext){m*=1.25;P.pdNext=0}if(P.lbNext){m*=1.3;P.lbNext=0;P._lbCr=15}return m};   // Lang Bì 4 món: đòn sau khi Phóng
 const tpTakeMul=d=>{let m=tpVM('thiet-cot')&&d>ST.hp*.1?.8:1;
  if(tpVM('kim-cuong')&&!(P.kcCd>0)){P.kcCd=10;floats.push({x:P.x,y:P.y-160,t:.9,s:'Kim Cương hộ thể!',c:'#ffe08a'});return 0}
  if(tpVM('hau-tho-q')&&(P.stillT||0)>=2)m*=.7;return m};

@@ -33,7 +33,7 @@ const PILLS=PILL_DEF.map(([id,n,price,grp,main,dur,cd,desc])=>{
 // ===== hệ số do đan dược (gọi từ các hệ thống khác) =====
 const cultMul=()=>(BUFF['tu-khi']?2:1)*(BUFF['tay-tuy']?1.6:1)*(typeof tpCultMul==='function'?tpCultMul():1)*(typeof toxCult==='function'?toxCult():1);   // đan độc làm chậm tu luyện    // tu vi khi tu luyện
 const trMul=()=>BUFF['luyen-cot']?3:1;                       // tiến độ luyện tập
-const dashCost=()=>DASH_COST*(BUFF['nguyen-linh']?.5:1)*(typeof tpDashMul==='function'?tpDashMul():1),skCost=()=>SK_COST*(BUFF['nguyen-linh']?.5:1);
+const dashCost=()=>DASH_COST*(BUFF['nguyen-linh']?.5:1)*(typeof tpDashMul==='function'?tpDashMul():1)*(typeof gearDashMul==='function'?gearDashMul():1),skCost=()=>SK_COST*(BUFF['nguyen-linh']?.5:1);
 function buffMod(s){   // chỉ số tạm thời (gọi cuối calcStats)
  if(BUFF['cuong-luc']){s.atk=Math.round(s.atk*1.35);s.atkT=Math.round(s.atkT*1.35)}
  if(BUFF['thiet-bi'])s.def=Math.round(s.def*1.6);
@@ -97,15 +97,15 @@ const invN=id=>{const e=INV.find(i=>i.id===id);return e?e.n:0};
 // ===== cửa hàng Thương Nhân =====
 (function(){
  const sh=$('shop'),grid=$('shGrid'),btn=$('shopBtn');let mode='buy',sel=PILLS[0],q=1,vendor='merchant';
- const buyList=()=>vendor==='thuthu'?TPS.concat(KPS.filter(it=>!it.def.grade)):vendor==='duoclao'?DL_HERBS.map(k=>ITEMS['duoc-'+k]).concat(DL_SEEDS):vendor==='danlao'?DL_LOS.concat(DL_BOOKS,DL_DPS):PILLS.concat(KPS.filter(it=>it.def.grade)),owned=it=>(it.dpOf&&dpN(it.dpOf)>=5)||(it.profBook&&(P.prof[it.profBook].on||invN(it.id)))||it.learn&&((it.id in P.tp.learned)||(it.id in P.kp.learned)||invN(it.id)>0);
+ const buyList=()=>vendor==='thuthu'?TPS.concat(KPS.filter(it=>!it.def.grade)):vendor==='duoclao'?DL_HERBS.map(k=>ITEMS['duoc-'+k]).concat(DL_SEEDS):vendor==='danlao'?DL_LOS.concat(DL_BOOKS,DL_DPS):vendor==='smith'?SMITH_BUY:PILLS.concat(KPS.filter(it=>it.def.grade)),owned=it=>(it.dpOf&&dpN(it.dpOf)>=5)||(it.profBook&&(P.prof[it.profBook].on||invN(it.id)))||it.learn&&((it.id in P.tp.learned)||(it.id in P.kp.learned)||invN(it.id)>0);
  const icon=it=>'<img class="it" src="'+withVer(it.icon)+'" alt="'+it.name+'" draggable="false">';
- const sellList=()=>INV.filter(i=>ITEMS[i.id].sell&&(vendor==='duoclao'?ITEMS[i.id].dl:!ITEMS[i.id].dl)).map(i=>ITEMS[i.id]);   // Dược Lão thu mua dược liệu & hạt giống; Thương Nhân thu mua yêu liệu
+ const sellList=()=>INV.filter(i=>ITEMS[i.id].sell&&(vendor==='duoclao'?ITEMS[i.id].dl:vendor==='smith'?(ITEMS[i.id].cat==='yeu'||ITEMS[i.id].gear):!ITEMS[i.id].dl)).map(i=>ITEMS[i.id]);   // Thợ Rèn thu mua da, nanh yêu thú và trang bị   // Dược Lão thu mua dược liệu & hạt giống; Thương Nhân thu mua yêu liệu
  function render(){
   setTxt($('shStone'),'💎 '+stoneN());
   document.querySelectorAll('#shop .shtab').forEach(b=>b.classList.toggle('on',b.dataset.m===mode));
   const list=mode==='buy'?buyList():sellList();
   document.querySelectorAll('#shop .shtab').forEach(b=>b.hidden=vendor==='thuthu'||vendor==='danlao');
-  {const t=document.querySelector('#shop .shtab[data-m=sell]');setTxt(t,vendor==='duoclao'?'Bán Dược Liệu':'Bán Yêu Liệu')}$('shop').querySelector('.sht').textContent=vendor==='thuthu'?'📚 Lão Thủ Thư · Tâm Pháp & Công Pháp Hoàng Giai':vendor==='duoclao'?'🌿 Dược Lão · Bách Thảo Đường':vendor==='danlao'?'⚗️ Đan Lão · Đan Lò':'🧓 Thương Nhân';
+  {const t=document.querySelector('#shop .shtab[data-m=sell]');setTxt(t,vendor==='duoclao'?'Bán Dược Liệu':vendor==='smith'?'Bán Yêu Liệu & Trang Bị':'Bán Yêu Liệu')}$('shop').querySelector('.sht').textContent=vendor==='thuthu'?'📚 Lão Thủ Thư · Tâm Pháp & Công Pháp Hoàng Giai':vendor==='duoclao'?'🌿 Dược Lão · Bách Thảo Đường':vendor==='danlao'?'⚗️ Đan Lão · Đan Lò':vendor==='smith'?'⚒️ Thợ Rèn · Binh Khí & Giáp Trụ':'🧓 Thương Nhân';
   document.querySelector('#shop .shq').style.visibility=vendor==='thuthu'?'hidden':'';
   if(!list.includes(sel))sel=list[0]||null;
   grid.innerHTML=list.length?'':(vendor==='duoclao'?'<div class="shempty">Chưa có dược liệu hay hạt giống để bán.<br>Hái dược liệu ở Hoang Dã hoặc trồng ở ruộng Gia Viên.</div>':'<div class="shempty">Chưa có yêu liệu để bán.<br>Giết yêu thú ở Hoang Dã để nhặt yêu liệu.</div>');
@@ -145,7 +145,7 @@ const invN=id=>{const e=INV.find(i=>i.id===id);return e?e.n:0};
  function ctxPanels(){if(PNL.length<PNL_ID.length)PNL=PNL_ID.map(id=>document.getElementById(id)).filter(Boolean);setCls(CTXB,'off',PNL.some(p=>!p.hidden))}
  // nút "Mua Đan Dược" hiện khi đứng gần Thương Nhân
  window.updateShopBtn=()=>{ctxPanels();let v=null;
-  if(scene==='town'&&npcInit&&!P.lock)for(const n of NPCS)if((n.k==='merchant'||n.k==='thuthu'||n.k==='duoclao'||n.k==='danlao')&&n.near<170){v=n.k;break}
-  setHid(btn,!v);if(v&&v!==vendor){vendor=v;btn.querySelector('b').textContent=v==='thuthu'?'📚 Mua Công Pháp':v==='duoclao'?'🌿 Dược Lão':v==='danlao'?'⚗️ Đan Lão':'🛒 Thương Nhân';if(!sh.hidden)open()}
+  if(scene==='town'&&npcInit&&!P.lock)for(const n of NPCS)if((n.k==='merchant'||n.k==='thuthu'||n.k==='duoclao'||n.k==='danlao'||n.k==='smith')&&n.near<170){v=n.k;break}
+  setHid(btn,!v);if(v&&v!==vendor){vendor=v;btn.querySelector('b').textContent=v==='thuthu'?'📚 Mua Công Pháp':v==='duoclao'?'🌿 Dược Lão':v==='danlao'?'⚗️ Đan Lão':v==='smith'?'⚒️ Thợ Rèn':'🛒 Thương Nhân';if(!sh.hidden)open()}
   if(!v&&!sh.hidden)close()};
 })();

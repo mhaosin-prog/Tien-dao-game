@@ -37,7 +37,7 @@ function trainHit(){if(typeof tpOn==='function')tpOn('liet-huyet','hit',3);if(P.
 function trainHurt(){if(typeof tpOn==='function')tpOn('thiet-cot','hurt',6);if(P.lv>=1&&(P.trc.hurt+=trMul())>=HURT_PER){P.trc.hurt=0;trainGain('def')}}
 // sát thương một đòn = Tấn Công × hệ số đòn; có thể chí mạng (× Sát Thương CM)
 function rollDmg(mul,noWeapon){
- let d=(noWeapon?ST.atk:ST.atkT)*mul*(typeof tpDmgMul==='function'?tpDmgMul():1);const crit=Math.random()*100<ST.crT;if(crit)d*=ST.cd/100;
+ let d=(noWeapon?ST.atk:ST.atkT)*mul*(typeof tpDmgMul==='function'?tpDmgMul():1);const crit=Math.random()*100<ST.crT+(P._lbCr||0);P._lbCr=0;if(crit)d*=ST.cd/100;
  return{d:Math.max(1,Math.round(d)),crit};
 }
 // Phòng Thủ giảm sát thương (chung cho người chơi và yêu thú): nhận = sát thương × A/(A + 0,5×Phòng Thủ), A = Tấn Công bên đánh.
