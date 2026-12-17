@@ -70,7 +70,13 @@ const AV_D=46;
 function drawAvatar(L,T){const r=AV_D/2,cx=L+r,cy=T-10+r;ctx.save();
  ctx.beginPath();ctx.arc(cx,cy,r,0,7);ctx.fillStyle='#16282b';ctx.fill();ctx.save();ctx.clip();
  if(avImg.complete&&avImg.naturalWidth)ctx.drawImage(avImg,cx-r,cy-r,AV_D,AV_D);ctx.restore();
- ctx.lineWidth=2.5;ctx.strokeStyle='#d9b45a';ctx.stroke();ctx.lineWidth=1;ctx.strokeStyle='rgba(0,0,0,.6)';ctx.beginPath();ctx.arc(cx,cy,r+1.6,0,7);ctx.stroke();ctx.restore()}
+ const low=typeof lifeLeft==='function'?lifeLeft():99;
+ ctx.lineWidth=2.5;ctx.strokeStyle=low<1?'#8a8a8a':'#d9b45a';ctx.stroke();ctx.lineWidth=1;ctx.strokeStyle='rgba(0,0,0,.6)';ctx.beginPath();ctx.arc(cx,cy,r+1.6,0,7);ctx.stroke();
+ if(typeof lifeMax==='function'){   // tuổi / thọ nguyên phía trên ảnh đại diện
+  const s=Math.floor(P.age)+'/'+lifeMax();ctx.font='bold 10px system-ui';ctx.textAlign='center';const tw=ctx.measureText(s).width+10,ty=cy-r-1;
+  ctx.fillStyle='rgba(11,20,22,.9)';ctx.beginPath();ctx.roundRect(cx-tw/2,ty-7,tw,13,6.5);ctx.fill();ctx.strokeStyle=low<5?'#ff7a5a':'rgba(217,180,90,.8)';ctx.lineWidth=1;ctx.stroke();
+  ctx.fillStyle=low<1?'#ff5a4a':low<5?'#ffb070':'#ffe2a0';ctx.textBaseline='middle';ctx.fillText(s,cx,ty);ctx.textBaseline='alphabetic'}
+ ctx.restore()}
 function drawStatusHUD(L,T){
  const w=150,h=11;let y=T+6;
  hudBar(L,y,w,h,P.hp/ST.hp,'#e0453c',Math.ceil(P.hp)+'/'+ST.hp);y+=h+3;

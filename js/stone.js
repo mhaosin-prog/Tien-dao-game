@@ -27,7 +27,8 @@ function updateStone(dt){
  if(Math.random()<dt*30){const [x,y]=DANT(),a=Math.random()*6.28,r=40+Math.random()*30;   // linh khí từ viên đá tụ vào đan điền
   PFX2.push({k:0,x:x+Math.cos(a)*r,y:y+8+Math.sin(a)*r*.5,vx:-Math.cos(a)*r*1.6,vy:-Math.sin(a)*r*.8,t:0,life:.55,r:1.6+Math.random()*1.6,c:'140,240,235'})}
  if(P.lv>=LV_MAX&&P.exp>=expNeed()){setStone(false);return}
- if(SA.t>=T){SA.t-=T;if(!takeStone()){setStone(false);toast('Đã dùng hết linh thạch.')}}
+ if(SA.t>=T){SA.t-=T;if(typeof addAge==='function')addAge(STONE_YEARS);   // mỗi viên linh thạch: 6 giờ tuổi
+  if(!takeStone()){setStone(false);toast('Đã dùng hết linh thạch.')}}
 }
 function drawStone(){   // viên linh thạch lơ lửng trước đan điền, nhỏ dần khi hấp thụ
  if(!SA.on)return;const im=ITEMS[STONE_ID]._img;if(!im)return;
