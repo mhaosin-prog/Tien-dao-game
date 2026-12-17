@@ -83,6 +83,7 @@ function drawStatusHUD(L,T){
  if(ST.mp>0){hudBar(L,y,w,h,P.mp/ST.mp,'#2f9ee8',Math.floor(P.mp)+'/'+ST.mp);y+=h+3}
  // thể lực: một thanh mỏng
  const sh=4;ctx.fillStyle='rgba(11,20,22,.82)';ctx.fillRect(L,y,w,sh);ctx.fillStyle=spCol(P.sp>=100?1:.5);ctx.fillRect(L+.5,y+.5,(w-1)*Math.max(0,Math.min(1,P.sp/100)),sh-1);
+ if(P.tox>0){y+=sh+2;ctx.fillStyle='rgba(11,20,22,.82)';ctx.fillRect(L,y,w,3);ctx.fillStyle=P.tox>=50?'#c04ad0':'#8a5ab0';ctx.fillRect(L+.5,y+.5,(w-1)*Math.min(1,P.tox/100),2)}   // đan độc: vạch tím mỏng
 }
 // dưới chân nhân vật (toạ độ bản đồ)
 function drawStaminaFeet(){

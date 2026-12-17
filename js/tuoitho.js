@@ -12,7 +12,7 @@ const agePen=()=>{const r=lifeLeft();return r<1?.4:r<3?.25:r<5?.1:0};
 function ageMod(s){const k=agePen();if(!k)return;s.atk=Math.round(s.atk*(1-k));s.atkT=Math.round(s.atkT*(1-k));s.def=Math.round(s.def*(1-k));s.spd=Math.round(s.spd*(1-k))}
 {const _bm=buffMod;buffMod=function(s){_bm(s);ageMod(s)}}
 let ageBand=-1,ageDead=0;
-function addAge(y){P.age+=y;ageTick(0)}
+function addAge(y){P.age+=y;if(P.tox>0&&y>=.5)P.tox=Math.max(0,P.tox-30*y);ageTick(0)}   // bế quan: đan độc tan theo năm tháng
 function ageTick(dt){if(!started||ageDead)return;if(dt&&!paused)P.age+=dt/YEAR_SEC;
  const b=agePen();if(b!==ageBand){const was=ageBand;ageBand=b;refreshStats();
   if(was>=0&&b>was)toast(b>=.4?'Thọ nguyên chỉ còn dưới 1 năm! Khí huyết suy kiệt (−40%)':b>=.25?'Thọ nguyên còn dưới 3 năm, cơ thể suy yếu (−25%)':'Thọ nguyên còn dưới 5 năm, chỉ số bắt đầu suy giảm (−10%)')}

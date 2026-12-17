@@ -19,6 +19,7 @@ adm.innerHTML=`<div class="admbox"><div class="admbar"><span>⚙️ Hệ Thống
  <label class="admsw"><input type="checkbox" data-k="stone"><i></i>+9999 Linh Thạch</label>
  <div class="admrow"><button id="admHerb">🌿 +5 dược liệu</button><button id="admSeed">🌱 +5 hạt giống</button></div>
  <div class="admrow"><button id="admDp">📜 Đủ đan phương Hoàn Mỹ</button></div>
+ <div class="admrow"><button id="admPq">💊 +2 đan mỗi phẩm</button><button id="admTox">☠️ Xoá đan độc</button></div>
  <div class="admsec">⚗️ Luyện Đan Sư</div>
  <div class="admgrid" id="admLds"><button data-s="0">Chưa</button>${[1,2,3,4,5,6,7,8,9].map(s=>'<button data-s="'+s+'">'+['','Nhất','Nhị','Tam','Tứ','Ngũ','Lục','Thất','Bát','Cửu'][s]+'</button>').join('')}</div>
 </div></div>`;
@@ -97,3 +98,6 @@ document.getElementById('admLds').addEventListener('click',e=>{const b=e.target.
  d.on=s?1:0;d.star=s;d.exp=0;if(s){P.title='dan'}else if(P.title==='dan')P.title=null;titleCache={};renderTitles();
  document.querySelectorAll('#admLds button').forEach(x=>x.classList.toggle('on',x===b));
  toast(s?'Luyện Đan Sư · '+STAR_N[s]+' Tinh ('+GIAI[giaiOf(s)]+')':'Đã bỏ nghề Luyện Đan Sư')});
+
+document.getElementById('admPq').addEventListener('click',()=>{for(const p of PILLS)for(const q of [0,1,2,3])invAdd(pqId(p.id,q),2);toast('+2 viên mỗi phẩm (Hạ / Trung / Thượng / Hoàn Mỹ) cho mọi đan');charPanel.refresh()});
+document.getElementById('admTox').addEventListener('click',()=>{P.tox=0;P.pmUsed={};toast('Đã xoá đan độc, Hoàn Mỹ dùng lại được hiệu quả lần đầu')});

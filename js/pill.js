@@ -1,6 +1,6 @@
 // Đan dược Nhất Phẩm (Luyện Khí Kỳ): 20 loại, mua ở Thương Nhân (Thanh Vân Trấn), dùng trong Nhẫn Trữ Vật
 // BUFF (stats.js): id -> giây còn lại. Cùng loại uống lại chỉ làm mới thời gian, khác loại dùng chung được.
-const PCD={},HOT=[];
+const PCD={},HOT=[];let PM=1;   // PM: hệ số hiệu quả của viên đang uống (phẩm chất × đan độc), phamcap.js đặt trước khi gọi
 // [id, tên, giá, nhóm, [dòng chính], hiệu lực, hồi lại (giây), mô tả]
 const PILL_DEF=[
  ['tu-khi','Tụ Khí Đan',0,'Tu luyện',['Tu vi khi tu luyện','×2'],180,0,'Tụ linh khí quanh thân. Trong 180 giây, tu vi nhận được khi tu luyện (kể cả hấp thụ linh thạch) tăng gấp đôi.'],
@@ -23,6 +23,7 @@ const PILL_DEF=[
  ['luyen-cot','Luyện Cốt Đan',0,'Luyện tập',['Tiến độ luyện tập','×3'],180,0,'Rèn gân luyện cốt: trong 180 giây, tiến độ luyện Tấn Công, Phòng Thủ, Tốc Độ nhanh gấp ba.'],
  ['an-tuc','Ẩn Tức Đan',0,'Luyện tập',['Ẩn khí tức','120 giây'],120,0,'Thu liễm khí tức: trong 120 giây, yêu thú không chủ động tấn công (vẫn phản kích nếu bị đánh).'],
  ['trang-khi','Tráng Khí Đan',0,'Luyện tập',['Linh Khí tối đa','+40%'],180,0,'Khí hải mở rộng, Linh Khí tối đa +40% trong 180 giây.'],
+ ['tinh-hoa','Tịnh Hóa Đan',0,'Tịnh hóa',['Đan độc','−40'],0,30,'Đan dược thanh lọc kinh mạch, đẩy tạp chất ra khỏi linh căn: giảm ngay 40 điểm đan độc. Bản thân không sinh đan độc.'],
 ];
 const PILLS=PILL_DEF.map(([id,n,price,grp,main,dur,cd,desc])=>{
  const it={id:'dan-'+id,k:id,name:n,price,grp,dur,cd,cat:'dan',type:'Đan dược · '+grp,grade:'Nhất Phẩm',icon:'assets/items/dan-'+id+'.png',
@@ -30,7 +31,7 @@ const PILLS=PILL_DEF.map(([id,n,price,grp,main,dur,cd,desc])=>{
  it._img=loadImg('items/dan-'+id+'.png');ITEMS[it.id]=it;return it;
 });
 // ===== hệ số do đan dược (gọi từ các hệ thống khác) =====
-const cultMul=()=>(BUFF['tu-khi']?2:1)*(BUFF['tay-tuy']?1.6:1)*(typeof tpCultMul==='function'?tpCultMul():1);    // tu vi khi tu luyện
+const cultMul=()=>(BUFF['tu-khi']?2:1)*(BUFF['tay-tuy']?1.6:1)*(typeof tpCultMul==='function'?tpCultMul():1)*(typeof toxCult==='function'?toxCult():1);   // đan độc làm chậm tu luyện    // tu vi khi tu luyện
 const trMul=()=>BUFF['luyen-cot']?3:1;                       // tiến độ luyện tập
 const dashCost=()=>DASH_COST*(BUFF['nguyen-linh']?.5:1)*(typeof tpDashMul==='function'?tpDashMul():1),skCost=()=>SK_COST*(BUFF['nguyen-linh']?.5:1);
 function buffMod(s){   // chỉ số tạm thời (gọi cuối calcStats)
@@ -51,10 +52,10 @@ function usePill(id){
  if(cult&&!P.root)return no('Chưa khai mở linh căn, không hấp thu được '+it.name);
  const hpFull=P.hp>=ST.hp-.5,mpFull=ST.mp<=0||P.mp>=ST.mp-.5;
  switch(k){
-  case 'tu-khi':case 'linh-tuyen':addBuff(k,it.dur);break;
-  case 'yeu-dan':if(P.peak)return no('Tu vi đã viên mãn');gainExp(100);floats.push({x:P.x,y:P.y-150,t:1.2,s:'+100 tu vi',c:'#ff9a7a'});break;
-  case 'ngung-khi':if(P.peak)return no('Tu vi đã viên mãn');gainExp(400);floats.push({x:P.x,y:P.y-150,t:1.2,s:'+400 tu vi',c:'#bfeee0'});break;
-  case 'tay-tuy':addBuff(k,it.dur);break;
+  case 'tu-khi':case 'linh-tuyen':addBuff(k,it.dur*PM);break;
+  case 'yeu-dan':if(P.peak)return no('Tu vi đã viên mãn');gainExp(100*PM);floats.push({x:P.x,y:P.y-150,t:1.2,s:'+100 tu vi',c:'#ff9a7a'});break;
+  case 'ngung-khi':if(P.peak)return no('Tu vi đã viên mãn');gainExp(400*PM);floats.push({x:P.x,y:P.y-150,t:1.2,s:'+'+Math.round(400*PM)+' tu vi',c:'#bfeee0'});break;
+  case 'tay-tuy':addBuff(k,it.dur*PM);break;
   case 'tay-linh':{
    if(P.root.el.length<=1)return no('Đã là Thiên Linh Căn, không cần tẩy linh');
    let r=null;for(let i=0;i<30&&!r;i++)r=rollRoot();
@@ -62,11 +63,12 @@ function usePill(id){
     ringFx(P.x,P.y-4,ROOTS[r.tier].c,14,110,.9,5);r.el.forEach((e,i)=>spark(P.x,P.y-60,ELI[e].c,8,90,.9,40))}
    else toast('Linh căn tẩy lại không tốt hơn, giữ nguyên '+ROOTS[P.root.tier].n);
    break}
-  case 'sinh-co':case 'hoi-xuan':if(hpFull)return no('Sinh Lực đang đầy');HOT.push({hp:ST.hp*(k==='sinh-co'?.5:1),t:it.dur,d:it.dur});break;
-  case 'bo-huyet':if(hpFull)return no('Sinh Lực đang đầy');healHP(.3);break;
-  case 'hoi-khi':if(ST.mp<=0)return no('Chưa có Linh Khí');if(mpFull)return no('Linh Khí đang đầy');healMP(.6);break;
-  case 'song-nguyen':if(hpFull&&mpFull)return no('Sinh Lực và Linh Khí đang đầy');healHP(.4);if(ST.mp>0)healMP(.4);break;
-  default:addBuff(k,it.dur);
+  case 'sinh-co':case 'hoi-xuan':if(hpFull)return no('Sinh Lực đang đầy');HOT.push({hp:ST.hp*(k==='sinh-co'?.5:1)*Math.min(PM,1.5),t:it.dur,d:it.dur});break;
+  case 'bo-huyet':if(hpFull)return no('Sinh Lực đang đầy');healHP(Math.min(1,.3*PM));break;
+  case 'hoi-khi':if(ST.mp<=0)return no('Chưa có Linh Khí');if(mpFull)return no('Linh Khí đang đầy');healMP(Math.min(1,.6*PM));break;
+  case 'song-nguyen':if(hpFull&&mpFull)return no('Sinh Lực và Linh Khí đang đầy');healHP(Math.min(1,.4*PM));if(ST.mp>0)healMP(Math.min(1,.4*PM));break;
+  case 'tinh-hoa':if(!(P.tox>0))return no('Trong người không có đan độc');P.tox=Math.max(0,P.tox-40*PM);floats.push({x:P.x,y:P.y-150,t:1.2,s:'Đan độc −'+Math.round(40*PM),c:'#bff7e6'});break;
+  default:addBuff(k,it.dur*PM);
  }
  if(it.cd)PCD[k]=it.cd;
  SFX.play('absorb');spark(P.x,P.y-60,'#bfeee0',10,70,.8,30);

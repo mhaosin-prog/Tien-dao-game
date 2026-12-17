@@ -31,7 +31,7 @@ function bossRoarHit(){
  const dx=P.x-B.x,dy=P.y-B.y;
  if((dx/ROAR_R)**2+(dy/(ROAR_R*.5))**2<1&&P.ko<=0){
   const h=P.hp;hurtPlayer(Math.round(B.atk*1.3),B.x,B.y);
-  if(P.hp<h&&P.ko<=0){P.hurt=Math.max(P.hurt,1.2);P.stunT=1.2;floats.push({x:P.x,y:P.y-165,t:1.1,s:'Choáng!',c:'#ffd27a'})}
+  if(P.hp<h&&P.ko<=0){const cs=1.2*(typeof ccMul==='function'?ccMul():1);P.hurt=Math.max(P.hurt,cs);P.stunT=cs;floats.push({x:P.x,y:P.y-165,t:1.1,s:'Choáng!',c:'#ffd27a'})}
  }
 }
 // mỗi khung: tạo boss, nứt đất theo bước chân, phì hơi, đếm hồi sinh

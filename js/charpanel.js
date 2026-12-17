@@ -113,7 +113,7 @@ function syncWeapon(){P.weapon=null;for(const id of EQUIP){const it=id&&ITEMS[id
   const S=ST,n=v=>String(Math.round(v*10)/10).replace('.',','),plus=(v,u='')=>v?'<em>(+'+n(v)+u+')</em>':'';
   const tr=k=>P.lv>=1?' <small>luyện '+P.tr[k][P.lv]+'/'+trCap(k,P.lv)+'</small>':'';   // tiến độ luyện tầng hiện tại
   const rows=[['❤️','Sinh Lực',Math.ceil(P.hp)+'/'+S.hp],['💧','Linh Khí',S.mp>0?Math.floor(P.mp)+'/'+S.mp:'—'],['🛡️','Phòng Thủ'+tr('def'),S.def+(P.lv>=1?' <em class="dp">(−'+defPct(S.def)+'%)</em>':'')],
-   ['⚔️','Tấn Công'+tr('atk'),S.atkT+plus(S.watk)],['💨','Tốc Độ'+tr('spd'),S.spd],['🎯','Tỷ Lệ CM',n(S.crT)+'%'+plus(S.wcr,'%')],['💥','Sát Thương CM',S.cd+'%'],['👁️','Linh Hồn',S.soul],['🧠','Ngộ Tính',P.ngo==null?'—':NGO[P.ngo]],['⏳','Tuổi / Thọ Nguyên',Math.floor(P.age)+' / '+lifeMax()]];
+   ['⚔️','Tấn Công'+tr('atk'),S.atkT+plus(S.watk)],['💨','Tốc Độ'+tr('spd'),S.spd],['🎯','Tỷ Lệ CM',n(S.crT)+'%'+plus(S.wcr,'%')],['💥','Sát Thương CM',S.cd+'%'],['👁️','Linh Hồn',S.soul],['🧠','Ngộ Tính',P.ngo==null?'—':NGO[P.ngo]],['⏳','Tuổi / Thọ Nguyên',Math.floor(P.age)+' / '+lifeMax()],['🛡️','Kháng Hiệu Ứng',(S.res||0)+'%'],['☠️','Đan Độc',Math.round(P.tox||0)+' / 100'+(P.tox>=20?' <em class="dp">(tu luyện ×'+toxCult().toFixed(2).replace('.',',')+')</em>':'')]];
   const h=rows.map(r=>r.join('|')).join('#');if(h===lastStats)return;lastStats=h;
   const row=r=>'<div class="srow"><span class="sn"><i>'+r[0]+'</i>'+r[1]+'</span><span class="sv">'+r[2]+'</span></div>';
   // bảng nhân vật chỉ hiện 5 chỉ số chính, "Xem thêm" mở bảng đầy đủ
