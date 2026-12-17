@@ -29,7 +29,7 @@ const list=LOOTS.filter(it=>!it.id.endsWith('soi')).map(it=>({id:it.id,p:it.id==
   DROPS.push({id:it.id,x,y:y+4,vx:Math.cos(a)*70+(Math.random()-.5)*40,vy:Math.random()*30,z:0,vz:240+Math.random()*60,t:0})}
 }
 function updateDrops(dt){
- if(scene!=='wild')return;
+ if(!FIGHT())return;
  for(let i=DROPS.length-1;i>=0;i--){const d=DROPS[i];d.t+=dt;
   if(d.z>0||d.vz>0){d.vz-=760*dt;d.z=Math.max(0,d.z+d.vz*dt);d.x+=d.vx*dt;d.y+=d.vy*dt;if(d.z===0&&d.vz<0){d.vz=d.vz<-120?-d.vz*.35:0;d.vx*=.5;d.vy*=.5}}
   if(d.t>90){DROPS.splice(i,1);continue}
@@ -43,7 +43,7 @@ function updateDrops(dt){
 }
 // mỗi món là một mục trong danh sách vẽ theo chiều sâu (xác lợn có y=-1 nên đồ luôn nằm trên xác)
 function dropItems(){
- if(scene!=='wild')return [];
+ if(!FIGHT())return [];
  return DROPS.filter(d=>d.x>VIEW.x0-60&&d.x<VIEW.x1+60&&d.y>VIEW.y0-60&&d.y<VIEW.y1+60).map(d=>({y:d.y,f:()=>drawDrop(d)}));
 }
 function drawDrop(d){{

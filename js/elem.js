@@ -41,7 +41,7 @@ function elToggle(k){
 }
 // ===== Thổ: tường đất =====
 function castWall(){
- if(scene!=='wild'){toast('Tường đất chỉ dùng khi chiến đấu ở Hoang Dã');return}
+ if(!FIGHT()){toast('Tường đất chỉ dùng khi chiến đấu ở Hoang Dã, Mỏ Linh Thạch');return}
  if(ES.thoCd>0){toast('Thổ Tường đang hồi, chờ '+Math.ceil(ES.thoCd)+' giây');return}
  if(P.mp<ST.mp*THO_COST){toast('Linh Khí không đủ (cần '+Math.ceil(ST.mp*THO_COST)+')');return}
  const v=V[P.dir],x=P.x+v[0]*95,y=P.y+v[1]*70;
@@ -113,7 +113,7 @@ function updateElem(dt){
  if(EL.moc&&P.hp<ST.hp&&P.ko<=0){P.hp=Math.min(ST.hp,P.hp+ST.hp*.015*dt);ES.heal+=dt;if(ES.heal>2.2){ES.heal=0;fxPlay('moc',1,P.x,P.y-62,215,.8,{follow:1})}}
  const w=ES.wall;if(w){w.t+=dt;if(w.st==='rise'&&w.t>.35){w.st='up';w.t=0}else if(w.st==='up'&&w.t>THO_T){w.st='break';w.t=0;dust(w.x,w.y-20,8,0,0,60,1)}else if(w.st==='break'&&w.t>.7)ES.wall=null}
  for(let i=FXA.length-1;i>=0;i--){FXA[i].t+=dt;if(FXA[i].t>=FXA[i].dur)FXA.splice(i,1)}
- if(scene!=='wild')ES.wall=null;
+ if(!FIGHT())ES.wall=null;
  syncElBar();
 }
 // ===== vẽ =====
@@ -142,7 +142,7 @@ function drawElemFx(){   // hiệu ứng một lần trên cùng (bùng lửa, s
  for(const f of FXA){if(f.follow)continue;const fr=Math.min(3,Math.floor(f.t/f.dur*4));fxDraw(f.k,f.row,fr,f.x,f.y,f.s,1,f.flip)}
 }
 function elemItems(){   // tường đất được sắp xếp theo chiều sâu cùng nhân vật
- const w=ES.wall;if(!w||scene!=='wild')return [];
+ const w=ES.wall;if(!w||!FIGHT())return [];
  return [{y:w.y,f:()=>{const s=185,row=w.st==='rise'?0:1,f=w.st==='rise'?Math.min(3,Math.floor(w.t/.35*4)):w.st==='break'?3:w.hp>=4?0:w.hp>=2?1:2,
   b=row===0?.71:.6,a=w.st==='break'?Math.max(0,1-w.t/.7):w.st==='up'&&THO_T-w.t<1.5?(Math.floor(w.t*6)%2?.55:1):1;
   fxDraw('tho',row,f,w.x,w.y-s*(b-.5),s,a,false,w.side?.6:1)}}];

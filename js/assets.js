@@ -51,5 +51,6 @@ const SPCW=458,SPICW=326,SPWCW=326,SPRCW=330;   // độ rộng khung thương: 
 const BLCW=354;   // độ rộng khung phun máu
 const ACW=320,HCW=320,KCW=400,RCW=240,DCW=272,SCW=292; // độ rộng khung: đánh, bị đánh, gục, chạy, phóng, kỹ năng
 const BC=210,BH=168,BSH=88,BW=BC*BSH/BH;
-const wolfImg=loadImg('enemies/wolf.webp'),WLC=236,WLH=173,WTELE=.38;   // Thanh Lang: cùng bố cục sheet với lợn rừng, ô 236×173           // heo rừng (sheet thu nhỏ 60%)
+const wolfImg=loadImg('enemies/wolf.webp'),WLC=236,WLH=173,WTELE=.38;
+const rockImg=loadImg('enemies/rock.webp'),RKC=264,RKH=210;   // Thạch Giáp Thú: cùng bố cục sheet, ô 264×210   // Thanh Lang: cùng bố cục sheet với lợn rừng, ô 236×173           // heo rừng (sheet thu nhỏ 60%)
 const SI={idle:0,move:1,chase:2,atk:3,fear:4,dead:5}; // nhóm hàng trong sheet heo rừng

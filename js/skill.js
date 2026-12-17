@@ -5,7 +5,7 @@ const angDir=a=>Math.abs(Math.cos(a))>=Math.abs(Math.sin(a))?(Math.cos(a)>0?'rig
 function pickTarget(){
  if(TGT.lock&&TGT.b&&TGT.b.st!=='dead'&&Math.hypot(TGT.b.x-P.x,TGT.b.y-P.y)<SK_RANGE*1.3)return TGT.b;   // ưu tiên mục tiêu đang khoá
  let best=null,bd=SK_RANGE;
- if(scene==='wild')for(const b of BOARS){if(b.st==='dead')continue;const d=Math.hypot(b.x-P.x,b.y-P.y);if(d<bd){bd=d;best=b}}
+ if(FIGHT())for(const b of BOARS){if(b.st==='dead')continue;const d=Math.hypot(b.x-P.x,b.y-P.y);if(d<bd){bd=d;best=b}}
  return best;
 }
 const SKA={x:0,y:0,m:0};   // hướng kéo trên nút Ngự kiếm (m=1 khi kéo ra khỏi vùng giữa)
@@ -52,7 +52,7 @@ function updateSwords(dt){
   }
   s.x+=Math.cos(s.ang)*580*dt;s.y+=Math.sin(s.ang)*580*dt;
   if(Math.random()<dt*50)STR.push({x:s.x-Math.cos(s.ang)*18+(Math.random()-.5)*8,y:s.y-Math.sin(s.ang)*18+(Math.random()-.5)*8,t:.35,m:.35});
-  if(scene==='wild')for(const b of BOARS){
+  if(FIGHT())for(const b of BOARS){
    if(b.st==='dead'||s.hit.has(b))continue;
    if(Math.hypot(s.x-b.x,(s.y-(b.y-50*(b.boss?2:1)))*1.1)<62+(b.boss?40:0)){s.hit.add(b);B=b;const r=rollDmg(SK_MUL,1);hitBoar(r.d,{kb:18,stop:.03,stun:.1,crit:r.crit});for(let i=0;i<6;i++)STR.push({x:s.x+(Math.random()-.5)*20,y:s.y+(Math.random()-.5)*20,t:.45,m:.45})}
   }

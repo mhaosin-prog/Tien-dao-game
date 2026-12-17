@@ -5,7 +5,7 @@ const fmBox=document.createElement('div');fmBox.id='fm';fmBox.hidden=true;
 fmBox.innerHTML='<div class="fmbox"><div class="fmbar"><span id="fmTitle"></span><button class="fmx" id="fmX" aria-label="Đóng">✕</button></div><div class="fmbody"><canvas id="fmCv"></canvas><div class="fmside" id="fmSide"></div></div></div>';
 document.body.appendChild(fmBox);
 const mmCv=document.getElementById('mmCv'),mmx=mmCv.getContext('2d'),fmCv=document.getElementById('fmCv'),fmx=fmCv.getContext('2d');
-const SC_NAME={home:'Gia Viên',town:'Thanh Vân Trấn',wild:'Hoang Dã'};
+const SC_NAME={home:'Gia Viên',town:'Thanh Vân Trấn',wild:'Hoang Dã',mine:'Mỏ Linh Thạch'};
 // ảnh nền bản đồ Hoang Dã: dựng một lần từ tileset (1 ô = 8px)
 let wildMini=null;
 function buildWildMini(){
@@ -20,6 +20,7 @@ function buildWildMini(){
 function mapBg(){   // ảnh nền + số đơn vị thế giới trên mỗi điểm ảnh nền
  if(scene==='wild'){if(!wildMini)wildMini=buildWildMini();return wildMini?{img:wildMini,k:TL/8}:null}
  if(scene==='town')return townImg.complete?{img:townImg,k:TSC}:null;
+ if(scene==='mine')return mineImg.complete?{img:mineImg,k:MSC}:null;
  return mapImg.complete?{img:mapImg,k:HW/2720}:null;
 }
 const fmtT=s=>{s=Math.max(0,Math.ceil(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
@@ -28,7 +29,8 @@ function mapMarks(){
  if(scene==='town'){const m=SHOPS.map(s=>[{'Hồi Xuân Đan Các':'⚗️','Bách Thảo Đường':'🌿','Thiết Hoả Phường':'⚒️','Vạn Pháp Lâu':'📜','Duyệt Lai Khách Điếm':'🏮'}[s.n]||'🏠',s.n,s.x*TSC,s.y*TSC,s.s]);
   if(npcInit)for(const n of NPCS)if(!n.walk)m.push([n.k==='merchant'?'💰':n.k==='thuthu'?'📚':n.k==='danlao'?'🧓':'🔨',n.n,n.x,n.y-40,n.k==='thuthu'?'Bán tâm pháp':n.k==='merchant'?'Bán đan dược, mua yêu liệu':n.k==='danlao'?'Luyện đan':'Rèn binh khí']);
   m.push(['⛩️','Cổng Nam',1360*TSC,1500*TSC,'Về Gia Viên']);return m}
- if(scene==='wild'){const m=[['⛩️','Lối về Gia Viên',47.5*TL,1.2*TL,'Cửa vào Hoang Dã']];
+ if(scene==='mine')return [['🏮','Lán Thợ Mỏ',380*MSC,640*MSC,'Khu an toàn'],['⛩️','Lối ra Hoang Dã',1000*MSC,1500*MSC,'Về Bắc · Sơn Cốc'],['💠','Linh Mạch',2330*MSC,820*MSC,'Linh khí ×2 · Thạch Giáp Thú Vương'],['⬇️','Lối xuống Mạch Sâu',1995*MSC,1180*MSC,'Sắp mở']];
+ if(scene==='wild'){const m=[['⛩️','Lối về Gia Viên',47.5*TL,1.2*TL,'Cửa vào Hoang Dã'],['⛏️','Lối lên Mỏ Linh Thạch',79.5*TL,1.2*TL,'Bậc đá vách núi phía Bắc']];
   const b=typeof BOSS!=='undefined'&&BOSS;m.push([b&&b.st==='dead'?'🪦':'💀','Huyết Nha Lĩnh',BZ.x,BZ.y,!b?'Khu boss':b.st==='dead'?'Boss hồi sinh sau '+fmtT(BOSS_RESP-b.ft):BOSS_NAME+' · Tầng 12 đang sống',1]);return m}
  return [['🪨','Đá Linh Căn',STONE.x,STONE.y,'Khai mở linh căn'],['🪵','Mộc Nhân',DUM.x,DUM.y,'Luyện Tấn Công'],
   ['⛩️','Cổng Nam',680*MS,735*MS,'Ra Hoang Dã'],['🏯','Lối lên Thanh Vân Trấn',724*MS,40*MS,'Đường núi phía Bắc']];
@@ -49,6 +51,8 @@ function drawMapView(g,cw,ch,cx,cy,sc,full){
    g.fillStyle=b.guard?'#ff4040':b.lv>=4?'#ff9a5a':'#e07060';g.beginPath();g.arc(x,y,full?2.6:2,0,7);g.fill()}
   if(full){g.font='bold 12px system-ui';g.textAlign='center';for(const [n,tx,ty] of WILD_REG){g.lineWidth=3;g.strokeStyle='rgba(0,0,0,.7)';g.strokeText(n,X(tx*TL),Y(ty*TL));g.fillStyle='#e6f2ef';g.fillText(n,X(tx*TL),Y(ty*TL))}}
  }
+ if(scene==='mine'){for(const n of ONODES){if(!n.st)continue;g.fillStyle=n.k==='linh'?'#8fe0ff':n.k==='huyet'?'#ff5a5a':'#e8c890';g.fillRect(X(n.x)-(full?2.5:1.8),Y(n.y)-(full?2.5:1.8),full?5:3.6,full?5:3.6)}
+  for(const b of BOARS){if(b.st==='dead')continue;g.fillStyle=b.lead?'#ff4040':'#ff9a5a';g.beginPath();g.arc(X(b.x),Y(b.y),b.lead?(full?4:3):(full?2.6:2),0,7);g.fill()}}
  if(scene==='town'&&npcInit)for(const n of NPCS)if(n.walk){g.fillStyle='#bfe6dc';g.beginPath();g.arc(X(n.x),Y(n.y),full?2.4:1.8,0,7);g.fill()}
  const fs=full?16:12;g.textAlign='center';g.textBaseline='middle';
  for(const [ic,n,x,y,sub,boss,up] of mapMarks().map(m=>m.length<6?m.concat([0,0]):m)){const px=X(x),py=Y(y),ly=py+(n.length&&/Thương Nhân|Đan Lão|Thợ Rèn/.test(n)?-fs*.95:fs*.95);if(px<-10||py<-10||px>cw+10||py>ch+10)continue;
@@ -65,7 +69,7 @@ function updateMinimap(dt){
  mmT-=dt;if(mmT>0)return;mmT=.08;
  const r=mmBox.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);
  if(mmDpr!==d||mmCv.width!==Math.round(r.width*d)){mmDpr=d;mmCv.width=Math.round(r.width*d);mmCv.height=Math.round(r.height*d)}
- const cw=mmCv.width,ch=mmCv.height,span=scene==='wild'?3000:scene==='town'?2000:W;   // khung nhìn quanh bản thân (đơn vị thế giới)
+ const cw=mmCv.width,ch=mmCv.height,span=scene==='wild'?3000:scene==='town'||scene==='mine'?2000:W;   // khung nhìn quanh bản thân (đơn vị thế giới)
  const sc=cw/span;let cx=P.x,cy=P.y;if(scene==='home'){cx=W/2;cy=H/2}
  mmx.setTransform(1,0,0,1,0,0);mmx.save();mmx.scale(1,1);drawMapView(mmx,cw,ch,cx,cy,sc,false);mmx.restore();
  setTxt(document.getElementById('mmName'),scene==='wild'&&curR?curR.split(' · ')[1]||curR:SC_NAME[scene]);
@@ -82,6 +86,7 @@ function renderFullMap(){
  if(fmCv.width!==Math.round(w*d)){fmCv.width=Math.round(w*d);fmCv.height=Math.round(h*d)}
  fmx.setTransform(d,0,0,d,0,0);drawMapView(fmx,w,h,W/2,H/2,w/W,true);
  const rows=mapMarks().map(([ic,n,,,sub,boss])=>'<div class="fmr'+(boss?(BOSS&&BOSS.st==='dead'?' dead':' boss'):'')+'"><i>'+ic+'</i><span><b>'+n+'</b><small>'+sub+'</small></span></div>');
+ if(scene==='mine')rows.push('<div class="fmr"><i>🟧</i><span><b>Mạch quặng</b><small>Vàng: sắt, đồng · xanh: linh thạch · đỏ: huyết tinh</small></span></div>','<div class="fmr"><i>🔴</i><span><b>Thạch Giáp Thú</b><small>Chấm đỏ lớn: Thạch Giáp Thú Vương</small></span></div>');
  if(scene==='wild')rows.push('<div class="fmr"><i>🔴</i><span><b>Yêu thú</b><small>Chấm cam: tầng 4 trở lên · đỏ: hộ vệ boss</small></span></div>');
  setHtml(document.getElementById('fmSide'),rows.join(''));
  requestAnimationFrame(renderFullMap);
@@ -98,7 +103,7 @@ cv.addEventListener('pointerdown',e=>{tapP={x:e.clientX,y:e.clientY,t:performanc
 cv.addEventListener('pointerup',e=>{
  if(!tapP||tapP.id!==e.pointerId)return;const p=tapP;tapP=null;
  if(performance.now()-p.t>350||Math.hypot(e.clientX-p.x,e.clientY-p.y)>14||ptr.size>0)return;   // chỉ tính chạm nhanh, không phải kéo / thu phóng
- if(scene!=='wild'||!started)return;
+ if(!FIGHT()||!started)return;
  const [wx,wy]=screenToWorld(e.clientX,e.clientY);let best=null,bd=1e9;
  for(const b of BOARS){if(b.st==='dead')continue;const sc=b.sc||1,cy=b.y-(b.boss?90:40*sc),r=b.boss?130:70*sc,dd=Math.hypot(wx-b.x,(wy-cy)*1.2);if(dd<r&&dd<bd){bd=dd;best=b}}
  if(best){TGT.b=best;TGT.t=6;TGT.lock=1;P.tgt=best;SFX.play('step')}
@@ -106,12 +111,12 @@ cv.addEventListener('pointerup',e=>{
 });
 function updateLock(){
  if(!TGT.lock)return;const b=TGT.b;
- if(!b||scene!=='wild'||Math.hypot(b.x-P.x,b.y-P.y)>1600){TGT.lock=0;return}
+ if(!b||!FIGHT()||Math.hypot(b.x-P.x,b.y-P.y)>1600){TGT.lock=0;return}
  if(b.st==='dead'){TGT.lock=0;TGT.t=Math.min(TGT.t,1.4);return}
  TGT.t=6;
 }
 function drawLockRing(){   // vòng đỏ xoay dưới chân mục tiêu đang khoá
- if(!TGT.lock||!TGT.b||scene!=='wild')return;const b=TGT.b,sc=b.sc||1,rx=(b.boss?95:42*sc),ry=rx*.32;
+ if(!TGT.lock||!TGT.b||!FIGHT())return;const b=TGT.b,sc=b.sc||1,rx=(b.boss?95:42*sc),ry=rx*.32;
  ctx.save();ctx.translate(b.x,b.y-2);ctx.strokeStyle='rgba(255,80,60,.9)';ctx.lineWidth=3;ctx.setLineDash([10,8]);ctx.lineDashOffset=-t0*30;
  ctx.beginPath();ctx.ellipse(0,0,rx,ry,0,0,7);ctx.stroke();ctx.setLineDash([]);
  ctx.fillStyle='rgba(255,80,60,.9)';for(const s of [-1,1]){ctx.beginPath();ctx.moveTo(s*(rx+10),0);ctx.lineTo(s*(rx+2),-5);ctx.lineTo(s*(rx+2),5);ctx.closePath();ctx.fill()}

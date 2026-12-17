@@ -22,6 +22,7 @@ const A={
 };
 const TL=80,MW=96,MH=72,WW=MW*TL,WH=MH*TL,HW=Math.round(1360*MS),HH=Math.round(765*MS),CX=48,CY=36;
 let curR='';let scene='home';
+const FIGHT=()=>scene==='wild'||scene==='mine';   // cảnh có yêu thú
 const VIEW={x0:0,x1:1,y0:0,y1:1};
 const GR=[],OV=[],WALL=[],WOBJ=[],WCOL=[],WRIDGE=[],BRG=[],BOARS=[B];
 const BR={x0:3*TL,x1:93*TL,y0:6*TL,y1:53.4*TL},RIV={y0:54.2*TL,y1:57.8*TL};
@@ -53,13 +54,13 @@ const CG=160,CGW=Math.ceil(WW/CG),CGH=Math.ceil(WH/CG);let CGRID=null;
  for(let x=3;x<93;x++){set(x,34,'d'+((x*3)&3));set(x,37,'d'+((x*5+1)&3));set(x,35,'rd'+(x&1));set(x,36,'rd'+((x+1)&1))}
  const ns=(y0,y1)=>{for(let y=y0;y<=y1;y++){if(y>=54&&y<=57)continue;set(46,y,'d'+(y&3));set(49,y,'d'+((y+2)&3));set(47,y,'rd'+(y&1));set(48,y,'rd'+((y+1)&1))}};
  ns(9,53);ns(58,69);
- for(const y of [0,1,2,5,6,7,8])OV.push({n:'pathV'+(y&1),x:47,y});
+ for(const y of [0,1,2,5,6,7,8])OV.push({n:'pathV'+(y&1),x:47,y},{n:'pathV'+(y&1),x:79,y});
  // đất lộ thiên
  const under=(x,y,c,r)=>{for(let j=0;j<r;j++)for(let i=0;i<c;i++)OV.push({n:((x+i+y+j)&1)?'rd1':'rd0',x:x+i,y:y+j})};
  const patch=(kind,x,y)=>{const cols=kind==='C'?['l','r']:['l','m','r'];under(x,y,cols.length,2);cols.forEach((k,i)=>{OV.push({n:kind+'t'+k,x:x+i,y});OV.push({n:kind+'b'+k,x:x+i,y:y+1})})};
  for(let i=0;i<20;i++){const x=3+((rnd()*88)|0),y=8+((rnd()*44)|0);if(nearRoad(x+1,y+1,5))continue;patch(pick(['A','B','C']),x,y)}
  // vách núi phía bắc, bậc đá ở lối ra
- for(let x=0;x<MW;x++){if(x===47){WALL.push({n:'stairT',x,y:3},{n:'stairB',x,y:4});continue}WALL.push({n:'w'+((x*5+1)%4),x,y:3},{n:'wb'+((x*3+2)%4),x,y:4})}
+ for(let x=0;x<MW;x++){if(x===47||x===79){WALL.push({n:'stairT',x,y:3},{n:'stairB',x,y:4});continue}WALL.push({n:'w'+((x*5+1)%4),x,y:3},{n:'wb'+((x*3+2)%4),x,y:4})}
  // dải đá nhô rải rác
  const ridge=(x,y)=>{for(let c=0;c<5;c++)WALL.push({n:'st'+c,x:x+c,y},{n:'sb'+c,x:x+c,y:y+1});WRIDGE.push([(x+.18)*TL,(y+.5)*TL,(x+4.85)*TL,(y+1.9)*TL])};
  for(let i=0;i<14;i++){const x=4+((rnd()*84)|0),y=9+((rnd()*40)|0);if(nearRoad(x+2.5,y+1,6)||nearRoad(x,y,6))continue;ridge(x,y)}
@@ -67,12 +68,13 @@ const CG=160,CGW=Math.ceil(WW/CG),CGH=Math.ceil(WH/CG);let CGRID=null;
   pine1:[1.8,.12,.05],pine2:[1.8,.12,.05],oak1:[1.8,.16,.06],oak2:[1.8,.16,.06],tallG1:[.8],tallG2:[.8],fbush:[.75,.3,.1],thorn1:[.8],thorn2:[.8],mush:[.7],log:[.9,.32,.1],stump:[.8,.22,.08],tomb0:[1,.25,.1],tomb1:[1,.25,.1],tablet:[1,.25,.1],sign:[1,.12,.05],fire:[1,.2,.08],taiji:[.9,.45,.2]};
  const add=(n,x,y,flip,nocol)=>{const r=A[n],sp=SP[n]||[1],w=r[2]*k0*sp[0],h=r[3]*k0*sp[0];WOBJ.push({n,x,y,w,h,flip:flip||0});if(sp[1]&&!nocol)WCOL.push([x,y-w*sp[2]*.6,w*sp[1],w*sp[2]])};
  const BB=()=>rnd()<.6?'bambooC':'bambooS';
+ const MX=79.5,addN=(n,x,y,f,c)=>{if(Math.abs(x-MX*TL)<1.7*TL)return;add(n,x,y,f,c)};   // chừa lối lên Mỏ Linh Thạch (vách bắc, cột 79)
  // viền bản đồ: tây thông, đông trúc, nam trúc xen thông
  for(let y=3;y<MH+1;y+=1.1){add(pick(['pine1','pine2','oak1']),(.8+rnd()*.5)*TL,y*TL,rnd()<.5,1);add(pick(['pine1','pine2']),(1.9+rnd()*.5)*TL,(y+.5)*TL,rnd()<.5,1);add(BB(),(MW-.8-rnd()*.5)*TL,y*TL,rnd()<.5,1);add(BB(),(MW-1.9-rnd()*.5)*TL,(y+.5)*TL,rnd()<.5,1)}
  for(let x=2;x<MW-2;x+=1.2){add(pick(['bambooC','pine1','bambooS']),x*TL,(70.2+rnd()*.5)*TL,rnd()<.5,1);add(BB(),(x+.6)*TL,71.4*TL,rnd()<.5,1)}
- for(let x=.4;x<MW;x+=1.3){if(x>45&&x<50)continue;add(BB(),x*TL,(1.2+rnd()*.5)*TL,rnd()<.5,1)}
- for(let x=.9;x<MW;x+=1.5){if(x>45&&x<50)continue;add(BB(),x*TL,(2.7+rnd()*.2)*TL,rnd()<.5,1)}
- add('lanT',46.15*TL,5.45*TL);add('lanT',48.85*TL,5.45*TL,1);
+ for(let x=.4;x<MW;x+=1.3){if(x>45&&x<50)continue;addN(BB(),x*TL,(1.2+rnd()*.5)*TL,rnd()<.5,1)}
+ for(let x=.9;x<MW;x+=1.5){if(x>45&&x<50)continue;addN(BB(),x*TL,(2.7+rnd()*.2)*TL,rnd()<.5,1)}
+ add('lanT',46.15*TL,5.45*TL);add('lanT',48.85*TL,5.45*TL,1);add('lanT',78.15*TL,5.45*TL);add('lanT',80.85*TL,5.45*TL,1);
  // ngã tư: biển chỉ đường, lửa trại, bia đá; cuối đường: Thái cực bia
  add('sign',51.2*TL,33.3*TL);add('fire',44.6*TL,39.2*TL);add('tablet',51.6*TL,39.4*TL);add('lanS',44.4*TL,33.4*TL);
  add('taiji',91.3*TL,36.4*TL);add('taiji',4.7*TL,36.4*TL);add('taiji',48*TL,68.2*TL);
@@ -87,6 +89,8 @@ const CG=160,CGW=Math.ceil(WW/CG),CGH=Math.ceil(WH/CG);let CGRID=null;
   add(pick(sets[reg(tx,ty)]),x,y,rnd()<.5,Math.hypot(tx-CX,ty-CY)<9&&0)}
  // chùm cỏ trên nền
  for(let i=0;i<220;i++){const x=2+((rnd()*92)|0),y=5+((rnd()*64)|0);if(y>=54&&y<=57)continue;OV.push({n:rnd()<.6?'tuftG':'tuftD',x,y})}
+ {const clr=(x,y)=>x>77.4*TL&&x<81.6*TL&&y>4.4*TL&&y<9.6*TL&&!(y<5.6*TL&&(Math.abs(x-78.15*TL)<5||Math.abs(x-80.85*TL)<5));   // dọn cây che lối lên mỏ
+  for(let i=WOBJ.length-1;i>=0;i--)if(clr(WOBJ[i].x,WOBJ[i].y))WOBJ.splice(i,1);for(let i=WCOL.length-1;i>=0;i--)if(clr(WCOL[i][0],WCOL[i][1]))WCOL.splice(i,1)}
  WOBJ.sort((a,b)=>a.y-b.y);
  CGRID=new Array(CGW*CGH);
  for(const c of WCOL){const x0=Math.max(0,Math.floor((c[0]-c[2])/CG)),x1=Math.min(CGW-1,Math.floor((c[0]+c[2])/CG)),
@@ -104,10 +108,11 @@ function walkWild(x,y,boar){
  if(boar)return x>=BR.x0&&x<=BR.x1&&y>=BR.y0&&y<=BR.y1;
  if(inRiver(x,y)&&!(x>47.15*TL&&x<48.85*TL))return false;
  if(x>=2.4*TL&&x<=93.6*TL&&y>=5.3*TL&&y<=69.6*TL)return true;
+ if(x>=79.1*TL&&x<=79.9*TL&&y>=.5*TL&&y<5.3*TL)return true;   // bậc đá lên Mỏ Linh Thạch
  if(x>=47.1*TL&&x<=47.9*TL&&y>=.5*TL&&y<5.3*TL)return true;
  return false;
 }
-function walkOK(x,y,boar){if(boar&&ES.wall&&inWall(x,y))return false;return scene==='home'?walkHome(x,y,boar):scene==='town'?walkTown(x,y)&&!npcBlock(x,y):walkWild(x,y,boar)}
+function walkOK(x,y,boar){if(boar&&ES.wall&&inWall(x,y))return false;return scene==='home'?walkHome(x,y,boar):scene==='town'?walkTown(x,y)&&!npcBlock(x,y):scene==='mine'?walkMine(x,y,boar):walkWild(x,y,boar)}
 function drawT(n,tx,ty){const r=A[n];ctx.drawImage(atlasImg,r[0]+3,r[1]+3,r[2]-6,r[3]-6,tx*TL-.5,ty*TL-.5,TL+1,TL+1)}
 // ô cỏ ba lá đậm (g2/g3): cạnh nào giáp ô cỏ thường thì làm mờ dần, khỏi lộ đường cắt vuông
 const DENSE={g2:1,g3:1},FEA={};
@@ -138,4 +143,4 @@ function drawObj(o){
  if(o.flip){ctx.save();ctx.translate(o.x,0);ctx.scale(-1,1);ctx.drawImage(atlasImg,r[0],r[1],r[2],r[3],-o.w/2,o.y-o.h,o.w,o.h);ctx.restore()}
  else ctx.drawImage(atlasImg,r[0],r[1],r[2],r[3],o.x-o.w/2,o.y-o.h,o.w,o.h);
 }
-function visObjs(){const out=[];for(const o of WOBJ)if(o.x+o.w/2>VIEW.x0&&o.x-o.w/2<VIEW.x1&&o.y>VIEW.y0&&o.y-o.h<VIEW.y1)out.push({y:o.y,f:()=>drawObj(o)});return out}
+function visObjs(){if(scene==='mine')return mineObjs();const out=[];for(const o of WOBJ)if(o.x+o.w/2>VIEW.x0&&o.x-o.w/2<VIEW.x1&&o.y>VIEW.y0&&o.y-o.h<VIEW.y1)out.push({y:o.y,f:()=>drawObj(o)});return out}

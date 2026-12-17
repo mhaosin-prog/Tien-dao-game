@@ -396,6 +396,7 @@ body:not(.playing) #admBtn{display:none}
 body:not(.playing) #ctxB,#ctxB.off{display:none}
 
 #tillBtn{height:42px;padding:0 16px;border-radius:14px;border-color:#e8c890;color:#ffe8c0;background:rgba(70,45,20,.85)}#tillBtn b{font-size:13px}
+#mineBtn{height:42px;padding:0 16px;border-radius:14px;border-color:#e8c890;color:#ffe8c0;background:rgba(60,40,20,.88)}#mineBtn b{font-size:13px}
 #pickBtn{height:42px;padding:0 16px;border-radius:14px;border-color:#9fe8a8;color:#d8ffd8;background:rgba(20,60,30,.85)}#pickBtn b{font-size:13px}
 #seedPick{position:fixed;inset:0;z-index:45;display:flex;align-items:center;justify-content:center;background:rgba(5,10,11,.6);padding:8px}
 #seedPick[hidden]{display:none}

@@ -66,7 +66,7 @@ function elPress(k,b,e){
 }
 function cast2(k,a){
  const S=EL2[k];
- if(scene!=='wild'){toast('Chiêu ngoại phóng chỉ dùng khi chiến đấu ở Hoang Dã');return}
+ if(!FIGHT()){toast('Chiêu ngoại phóng chỉ dùng khi chiến đấu ở Hoang Dã, Mỏ Linh Thạch');return}
  if(P.ko>0||P.lock)return;
  if(ES2.cd[k]>0){toast(S.n+' đang hồi, chờ '+Math.ceil(ES2.cd[k])+' giây');return}
  const c=ST.mp*S.cost*tpElCost();if(P.mp<c){toast('Linh Khí không đủ (cần '+Math.ceil(c)+')');return}
@@ -92,7 +92,7 @@ function updateEl2(dt){
  if(s)for(const b of BOARS)if(b.st==='chase'&&b.st!=='dead'){b.st=b.guard||b.boss?'home':'idle';b.tm=1.5}   // mất dấu
  if(P.lv>=7&&!ES2.told&&P.root){ES2.told=1;banner.s='Linh khí ngoại phóng';banner.t=3;toast('Luyện Khí Hậu Kỳ: giữ biểu tượng thuộc tính để ngắm, thả tay để tung chiêu ngoại phóng')}
  if(AIM&&AIM.on)aimUpdate(AIM);
- if(scene!=='wild'){E2.length=0;return}
+ if(!FIGHT()){E2.length=0;return}
  for(let i=E2.length-1;i>=0;i--){const e=E2[i];e.t+=dt;if(stepE2(e,dt)===false)E2.splice(i,1)}
 }
 function stepE2(e,dt){
@@ -143,7 +143,7 @@ function stepE2(e,dt){
 // ===== vẽ =====
 const f4=(t,d)=>Math.min(3,Math.max(0,Math.floor(t/d*4)));
 function drawEl2Ground(){   // dưới nhân vật: thảm lửa, lĩnh vực băng, chỉ báo ngắm
- if(scene!=='wild')return;
+ if(!FIGHT())return;
  for(const e of E2){
   if(e.k==='patch')fx2('hoa',2,Math.floor(e.t*8)%4,e.x,e.y-30,290,Math.min(1,(3-e.t)*2));
   else if(e.k==='field')fx2('bang',0,Math.floor(e.t*6)%4,P.x,P.y-6,480,Math.min(.9,e.t*4));
@@ -162,7 +162,7 @@ function drawEl2Ground(){   // dưới nhân vật: thảm lửa, lĩnh vực b�
   const h=(b.boss?190:BSH*(b.sc||1))+26;ctx.fillStyle=col;ctx.beginPath();ctx.moveTo(0,-h+14);ctx.lineTo(-9,-h);ctx.lineTo(9,-h);ctx.closePath();ctx.fill();ctx.restore()}
 }
 function drawEl2Top(){   // trên cùng: lưỡi kim, sóng, cầu lửa, gai đá, dây leo, mây sét
- if(scene!=='wild')return;
+ if(!FIGHT())return;
  for(const e of E2){
   switch(e.k){
    case 'fx':fx2(e.img,e.row,f4(e.t,e.dur),e.x,e.y,e.s,1,e.rot);break;

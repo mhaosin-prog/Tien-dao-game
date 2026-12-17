@@ -123,7 +123,7 @@ const kpCanAim=d=>started&&!paused&&wType()===d.wt&&!((KCD[d.k]||0)>0)&&!P.ks;
 // tính hướng/điểm đang ngắm (thế giới): kéo thì theo tay, chưa kéo thì như tự nhắm
 function kpAimCalc(p){const S=KP_AIM[p.k]||['fan',150,1];
  if(p.len>22){p.a=Math.atan2(p.dy,p.dx);p.tg=null;
-  if(S[0]==='tgt'){let best=null,bs=1e9;if(scene==='wild')for(const b of BOARS){if(b.st==='dead')continue;const dd=Math.hypot(b.x-P.x,b.y-P.y);if(dd>S[1]*1.2)continue;let df=Math.atan2(b.y-P.y,b.x-P.x)-p.a;while(df>Math.PI)df-=6.2832;while(df<-Math.PI)df+=6.2832;df=Math.abs(df);if(df>.6)continue;if(df*300+dd*.3<bs){bs=df*300+dd*.3;best=b}}p.tg=best;if(best)p.a=Math.atan2(best.y-P.y,best.x-P.x)}
+  if(S[0]==='tgt'){let best=null,bs=1e9;if(FIGHT())for(const b of BOARS){if(b.st==='dead')continue;const dd=Math.hypot(b.x-P.x,b.y-P.y);if(dd>S[1]*1.2)continue;let df=Math.atan2(b.y-P.y,b.x-P.x)-p.a;while(df>Math.PI)df-=6.2832;while(df<-Math.PI)df+=6.2832;df=Math.abs(df);if(df>.6)continue;if(df*300+dd*.3<bs){bs=df*300+dd*.3;best=b}}p.tg=best;if(best)p.a=Math.atan2(best.y-P.y,best.x-P.x)}
   p.dist=S[0]==='pos'?Math.max(60,S[1]*Math.min(1,p.len/100)):0}
  else{const am=kpAim(S[1]);p.a=am.a;p.tg=am.tg;p.dist=S[0]==='pos'?(am.tg?Math.min(S[1],Math.hypot(am.tg.x-P.x,am.tg.y-P.y)):110):0}}
 function drawKPAim(){const p=KAIM;if(!p||!p.on||!started)return;kpAimCalc(p);
@@ -156,7 +156,7 @@ function updateKPBtns(){
 // ===== tung chiêu =====
 function kpAim(rg){
  let tg=null;
- if(scene==='wild'){
+ if(FIGHT()){
   if(TGT.lock&&TGT.b&&TGT.b.st!=='dead'&&Math.hypot(TGT.b.x-P.x,TGT.b.y-P.y)<rg*1.3)tg=TGT.b;
   else tg=nearBoar(P.x,P.y,rg);
  }
@@ -189,7 +189,7 @@ function kHit(b,mul,o={}){
 }
 const inCone=(b,x,y,a,r,half)=>{const dx=b.x-x,dy=b.y-y,dd=Math.hypot(dx,dy);if(dd>r+boarR(b))return false;let df=Math.atan2(dy,dx)-a;while(df>Math.PI)df-=6.2832;while(df<-Math.PI)df+=6.2832;return Math.abs(df)<half||dd<boarR(b)+20};
 const inLane=(b,x,y,ux,uy,len,w)=>{const rx=b.x-x,ry=b.y-y,al=rx*ux+ry*uy,sd=Math.abs(rx*uy-ry*ux);return al>-20&&al<len+boarR(b)&&sd<w/2+boarR(b)};
-function each(f){if(scene==='wild')for(const b of BOARS)if(b.st!=='dead')f(b)}
+function each(f){if(FIGHT())for(const b of BOARS)if(b.st!=='dead')f(b)}
 let KMUL=0;   // hệ số cảnh giới lĩnh ngộ của chiêu đang gây sát thương (0 = lấy theo chiêu đang thi triển)
 const curKM=()=>KMUL||(P.ks&&typeof kpDmgMul==='function'?kpDmgMul(P.ks.k):1);
 function dumHit(x,y,r,mul){if(scene==='home'&&Math.hypot(DUM.x-x,(DUM.y-y)*1.4)<r+30){DUM.wb=.45;floats.push({x:DUM.x,y:DUM.y-DUM.h-10,t:.8,s:'-'+Math.round(ST.atkT*mul*curKM())});SFX.play('hit')}}
@@ -279,7 +279,7 @@ function stepKP(e,dt){
    if(scene==='home'&&!e.dm&&Math.hypot(DUM.x-e.x,DUM.y-e.y)<60){e.dm=1;dumHit(e.x,e.y,60,2.2)}
    if(e.d>=400){fxK('quyen',1,3,3,e.x,e.y-50,170,.35,e.a);return false}return true}
   case 'dragon':{const v=950*dt;e.x+=e.ux*v;e.y+=e.uy*v;e.d+=v;e.pt+=v;
-   if(e.pt>=170){e.pt=0;if(scene==='wild')E2.push({k:'patch',x:e.x,y:e.y,t:0,tk:0})}
+   if(e.pt>=170){e.pt=0;if(FIGHT())E2.push({k:'patch',x:e.x,y:e.y,t:0,tk:0})}
    each(b=>{if(!e.hit.has(b)&&inLane(b,e.x-e.ux*60,e.y-e.uy*60,e.ux,e.uy,120,110)){e.hit.add(b);kHit(b,4,{el:1,kb:70,heavy:1,after:(b,dm)=>{b.burn={t:4,dps:Math.max(1,dm*.06),tk:0}}})}});
    if(scene==='home'&&!e.dm&&Math.hypot(DUM.x-e.x,DUM.y-e.y)<80){e.dm=1;dumHit(e.x,e.y,80,4)}
    return e.d<700}

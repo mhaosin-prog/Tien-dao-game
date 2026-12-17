@@ -36,7 +36,7 @@ function loop(now){
  setCls(dashBtn,'dis',P.sp<dashCost());
  checkPortal();
  if(scene==='wild'&&!FD.to){const dx=P.x/TL-CX,dy=P.y/TL-CY;let r=Math.abs(dx)>Math.abs(dy)?(dx>0?'Đông · Rừng Trúc':'Tây · Thâm Lâm Cổ Thụ'):(dy>0?'Nam · Sông Suối':'Bắc · Sơn Cốc');if(Math.hypot(dx,dy)<6)r='Ngã Tư Hoang Dã';if(typeof inBossZone==='function'&&inBossZone(P.x,P.y))r='Huyết Nha Lĩnh · Khu Boss';if(r!==curR){curR=r;banner.s=r;banner.t=3}}
- updateAtk(dt);updateRitual(dt);updateStats(dt);updateDummy(dt);updateStone(dt);updateNPC(dt);updatePills(dt);updateShopBtn();updateDrops(dt);updateElem(dt);updateBoss(dt);updateMinimap(dt);updateEl2(dt);updateAdmin();updateTP(dt);updateKP(dt);updateKPBtns();updateFarm(dt);updateFurnace();ageTick(dt);toxTick(dt);updateGear(dt);updateAlchemy(dt);updateWildHerbs(dt);updateLock();if(TGT.t>0)TGT.t-=dt;
+ updateAtk(dt);updateRitual(dt);updateStats(dt);updateDummy(dt);updateStone(dt);updateNPC(dt);updatePills(dt);updateShopBtn();updateDrops(dt);updateElem(dt);updateBoss(dt);updateMinimap(dt);updateEl2(dt);updateAdmin();updateTP(dt);updateKP(dt);updateKPBtns();updateFarm(dt);updateFurnace();ageTick(dt);toxTick(dt);updateGear(dt);updateAlchemy(dt);updateWildHerbs(dt);updateMine(dt);updateLock();if(TGT.t>0)TGT.t-=dt;
  if(P.aiming&&P.skill<=0){P.aiming=0;SKA.m=0;skPadHide()}   // bị đánh trúng / gục khi đang ngắm thì huỷ
  if(P.skill>0){if(P.aiming){updateAim();P.spd=.8}else{if(SKT-P.skill<SK_REL)trackTgt(0);else if(!P.sf){P.sf=1;fireSwords()}P.skill=Math.max(0,P.skill-dt)}}
  if(skCd>0)skCd=Math.max(0,skCd-dt);setVar(skillBtn,'--cd',(skCd/SK_CD).toFixed(3));setCls(skillBtn,'dis',P.sp<skCost()&&skCd<=0);
@@ -49,10 +49,10 @@ function loop(now){
  for(const q of Q){q.t-=dt;q.y+=q.vy*dt}
  while(Q.length&&Q[0].t<=0)Q.shift();
  if(P.hurt>0){P.hurt-=dt;if(P.hurt>.25){P.x+=P.kx*130*dt;P.y+=P.ky*130*dt;clampP()}}
- if(scene==='wild'){for(const b of BOARS){B=b;updateBoar(dt)}updateWolves(dt)}
+ if(FIGHT()){for(const b of BOARS){B=b;updateBoar(dt)}updateWolves(dt)}
  updateFx(dt);
  floats.forEach(f=>{f.t-=dt;f.y-=30*dt});floats=floats.filter(f=>f.t>0);
- camUpdate(dt);if(scene==='home'){drawGround();drawFarm()}else if(scene==='town')drawTownGround();else drawWildGround();
+ camUpdate(dt);if(scene==='home'){drawGround();drawFarm()}else if(scene==='town')drawTownGround();else if(scene==='mine')drawMineGround();else drawWildGround();
  drawFx();
  if(P.med){const pu=.5+.5*Math.sin(P.t*3);
   ctx.strokeStyle='rgba(127,200,180,'+(.35+.35*pu)+')';ctx.lineWidth=3;
@@ -71,7 +71,7 @@ function loop(now){
  (scene==='home'?[{y:P.y,f:drawP},{y:GATE_Y,f:drawGate},{y:DUM.y,f:drawDummy}].concat(farmItems(),furnItems()):OF?[{y:P.y,f:drawP}].concat(NV.map(n=>({y:n.y,f:()=>drawNPC(n)})),OF.items):[{y:P.y,f:drawP}].concat(BOARS.filter(b=>b.x>VIEW.x0-150&&b.x<VIEW.x1+150&&b.y>VIEW.y0&&b.y<VIEW.y1+200).map(b=>({y:b.st==='dead'?-1:b.y,f:()=>{B=b;drawBoar()}})),visObjs(),dropItems())).concat(elemItems()).sort((a,b)=>a.y-b.y).forEach(i=>i.f());
  drawElemFx();drawBossTop();drawEl2Top();   // hiệu ứng thuộc tính chạy một lần (bùng lửa, sét, phản đòn…)
  if(OF&&OF.ghost){ctx.globalAlpha=.4;sprite(P.x+v[0]*lunge,P.y+v[1]*lunge,P.dir==='left',bob-dl,sq,sq);ctx.globalAlpha=1}   // đứng sau nhà: hiện bóng mờ
- if(scene==='town'){drawShopSigns();drawNPCTags()}
+ if(scene==='town'){drawShopSigns();drawNPCTags()}drawMineSigns();
  drawSwords();drawKP();drawFxTop();drawKUlt();drawPickBar();drawTitle();
  ctx.fillStyle='#16282b';ctx.fillRect(P.x-22,P.y-SH-10,44,6);
  ctx.fillStyle='#7fc8b4';ctx.fillRect(P.x-21,P.y-SH-9,42*P.hp/ST.hp,4);
