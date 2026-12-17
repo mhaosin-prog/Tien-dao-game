@@ -12,8 +12,11 @@ const LOOTS=LOOT_DEF.map(([id,name,sell,p,main,desc])=>{
 });
 const DROPS=[];
 const YD_P=[0,.06,.09,.13,.2,.28,.4,.5,.55,.6,.7,.75,.8];   // tỉ lệ Yêu Đan theo tầng yêu thú
-function spawnDrops(x,y,L=1,boss){
+function spawnDrops(x,y,L=1,boss,wolf=0){
  let i=0;
+ if(wolf){   // Thanh Lang: chỉ rơi Yêu Đan (theo tầng); Đầu Đàn rơi thêm vài viên linh thạch
+  const add=(id,n)=>{const a=-1.2-Math.random()*.8+i*.9;i++;DROPS.push({id,n,x,y:y+4,vx:Math.cos(a)*70+(Math.random()-.5)*40,vy:Math.random()*30,z:0,vz:240+Math.random()*60,t:0})};
+  if(Math.random()<YD_P[Math.min(12,L)]*1.1)add('yeu-dan-1',1);if(wolf===2)add(STONE_ID,3+((Math.random()*5)|0));return}
  if(boss){   // boss: chắc chắn rơi nhiều yêu liệu + linh thạch
   const add=(id,n)=>{const a=Math.random()*6.28,s=60+Math.random()*90;DROPS.push({id,n,x,y:y+4,vx:Math.cos(a)*s,vy:Math.sin(a)*s*.5,z:0,vz:260+Math.random()*80,t:0})};
   for(let k=0;k<3;k++)add('yeu-dan-1',1);for(let k=0;k<3;k++)add('da-lon-rung',1);for(let k=0;k<2;k++)add('nanh-lon-rung',1);add(STONE_ID,40+((Math.random()*31)|0))}

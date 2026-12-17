@@ -49,7 +49,7 @@ function loop(now){
  for(const q of Q){q.t-=dt;q.y+=q.vy*dt}
  while(Q.length&&Q[0].t<=0)Q.shift();
  if(P.hurt>0){P.hurt-=dt;if(P.hurt>.25){P.x+=P.kx*130*dt;P.y+=P.ky*130*dt;clampP()}}
- if(scene==='wild')for(const b of BOARS){B=b;updateBoar(dt)}
+ if(scene==='wild'){for(const b of BOARS){B=b;updateBoar(dt)}updateWolves(dt)}
  updateFx(dt);
  floats.forEach(f=>{f.t-=dt;f.y-=30*dt});floats=floats.filter(f=>f.t>0);
  camUpdate(dt);if(scene==='home')drawGround();else if(scene==='town')drawTownGround();else drawWildGround();
