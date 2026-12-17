@@ -410,3 +410,35 @@ body:not(.playing) #ctxB,#ctxB.off{display:none}
 #seedPick .spit i{position:absolute;right:6px;top:4px;font-size:10px;font-style:normal;color:#ffe08a;font-weight:800}
 #seedPick .tpempty{grid-column:1/-1;padding:22px;text-align:center;font-size:12px;color:var(--dim)}
 #placeBtn,#placeX,#furnBtn{height:42px;padding:0 16px;border-radius:14px;border-color:#ffd08a;color:#ffe8c0;background:rgba(70,40,12,.88)}#placeBtn b,#placeX b,#furnBtn b{font-size:13px}#placeBtn.dis{filter:grayscale(.7) brightness(.7)}#placeX{border-color:#d08070;background:rgba(70,25,20,.85)}
+#herbPick{position:fixed;inset:0;z-index:47;display:flex;align-items:center;justify-content:center;background:rgba(5,10,11,.6);padding:8px}
+#herbPick[hidden]{display:none}
+#herbPick .spbox{width:min(560px,100%);max-height:100%;display:flex;flex-direction:column;background:linear-gradient(#18150d,#0d0c08);border:1.5px solid var(--gold);border-radius:12px;overflow:hidden}
+#herbPick .ibar{flex:none;display:flex;align-items:center;justify-content:space-between;padding:5px 7px 5px 12px;border-bottom:1px solid rgba(217,180,90,.3)}
+#herbPick .ibt{color:var(--gold);font-weight:800;font-size:14px}
+#herbPick .ix{width:30px;height:28px;padding:0;border-radius:8px;border:1px solid rgba(217,180,90,.8);background:rgba(11,20,22,.6);color:var(--gold);font-size:14px}
+#herbPick .spgrid{overflow-y:auto;touch-action:pan-y;padding:8px;display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:6px}
+#herbPick .spgrid *{touch-action:pan-y}
+#herbPick .spit{position:relative;display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 4px;border-radius:10px;border:1px solid rgba(217,180,90,.35);background:rgba(11,20,22,.5);color:#e6f2ef;cursor:pointer}
+#herbPick .spit img{width:44px;height:44px;object-fit:contain}#herbPick .spit b{font-size:10.5px;line-height:1.15;text-align:center}#herbPick .spit small{font-size:9.5px;color:var(--dim)}
+#herbPick .spit i{position:absolute;right:6px;top:4px;font-size:10px;font-style:normal;color:#ffe08a;font-weight:800}
+#herbPick .tpempty{grid-column:1/-1;padding:22px;text-align:center;font-size:12px;color:var(--dim)}
+#alcBtn{height:42px;padding:0 16px;border-radius:14px;border-color:#ff9a5a;color:#ffe0c0;background:rgba(90,30,10,.88)}#alcBtn b{font-size:13px}
+#alc{position:fixed;inset:0;z-index:46;display:flex;align-items:center;justify-content:center;background:rgba(5,8,10,.65);padding:6px}
+#alc[hidden]{display:none}
+#alc .alcbox{position:relative;width:min(96vw,calc((100vh - 12px)*16/9),720px);aspect-ratio:16/9;background:url(../assets/alchemy/bg.webp) center/100% 100% no-repeat;border-radius:8px;container-type:inline-size}
+#alc .alct{position:absolute;left:50%;top:9.5%;transform:translate(-50%,-50%);color:#ffe2a0;font-weight:800;font-size:clamp(12px,2.6cqw,17px);text-shadow:0 1px 3px #000;white-space:nowrap}
+#alc .ix{position:absolute;right:6.5%;top:9.5%;transform:translateY(-50%);width:30px;height:28px;padding:0;border-radius:8px;border:1px solid rgba(217,180,90,.8);background:rgba(11,20,22,.6);color:var(--gold);font-size:14px}
+#alc .alcs,#alc .alclo,#alc .alcx{position:absolute;transform:translate(-50%,-50%);padding:0;border:0;background:transparent;cursor:pointer}
+#alc .alcs{width:8.6%;aspect-ratio:1;background:url(../assets/alchemy/herb.webp) center/100% 100% no-repeat}
+#alc .alcs.full{background-image:url(../assets/alchemy/herb-on.webp)}
+#alc .alcs img{position:absolute;inset:16%;width:68%;height:68%;object-fit:contain;pointer-events:none}
+#alc .alcs i{position:absolute;left:50%;top:100%;transform:translateX(-50%);white-space:nowrap;font-style:normal;font-size:clamp(8px,1.5cqw,10.5px);color:#d8ffd8;text-shadow:0 1px 2px #000;pointer-events:none}
+#alc .alclo{width:10.5%;aspect-ratio:1;border-radius:50%;filter:grayscale(.75) brightness(.55);transition:filter .3s}
+#alc .alclo img{width:100%;height:100%;object-fit:contain;pointer-events:none}
+#alc .alclo.ready{filter:none;animation:alcGlow 1.2s ease-in-out infinite}
+@keyframes alcGlow{0%,100%{filter:drop-shadow(0 0 4px rgba(255,170,60,.7)) brightness(1.05)}50%{filter:drop-shadow(0 0 14px rgba(255,200,90,1)) brightness(1.25)}}
+#alc .alcx{width:12.5%;aspect-ratio:1;background:center/100% 100% no-repeat}
+#alc .alcx.fire{background-image:url(../assets/alchemy/fire-lock.webp)}#alc .alcx.stone{background-image:url(../assets/alchemy/stone-lock.webp)}
+#alc .alcx small{position:absolute;left:50%;top:103%;transform:translateX(-50%);white-space:nowrap;font-size:clamp(9px,1.7cqw,12px);color:#ffe2a0;font-weight:700;text-shadow:0 1px 2px #000}
+#alc .alcx.shake{animation:alcsh .35s}@keyframes alcsh{0%,100%{transform:translate(-50%,-50%)}25%{transform:translate(-56%,-50%) rotate(-3deg)}75%{transform:translate(-44%,-50%) rotate(3deg)}}
+#alc .alcmsg{position:absolute;left:50%;top:84%;transform:translate(-50%,-50%);font-size:clamp(10px,1.9cqw,13px);color:#e6f2ef;text-shadow:0 1px 3px #000;white-space:nowrap}

@@ -21,6 +21,7 @@ const DL_LOS=[LOS[0],LOS[1]];   // Đan Lão chỉ bán Nhất Phẩm và Nhị 
 const FURN=[];   // lò đã đặt ở Gia Viên: {id,x,y}
 let FPLACE=null; // đang chọn chỗ đặt: {id,x,y,ok}
 const loImg={};const loI=id=>loImg[id]||(loImg[id]=Object.assign(new Image(),{src:withVer(ITEMS[id].icon)}));
+const alcBtn=document.getElementById('alcBtn');
 const placeBtn=document.getElementById('placeBtn'),placeX=document.getElementById('placeX'),furnBtn=document.getElementById('furnBtn');
 // gọi từ nút "Lấy Ra" trong Nhẫn Trữ Vật; trả về true thì nhẫn trừ 1 lò
 function takeOutFurnace(id){
@@ -42,7 +43,7 @@ function updateFurnace(){
  if(FPLACE){if(!home){invAdd(FPLACE.id,1);FPLACE=null}else{const v=V[P.dir];FPLACE.x=P.x+v[0]*85;FPLACE.y=P.y+v[1]*60+(P.dir==='up'?-10:P.dir==='down'?30:0);FPLACE.ok=loSpotOK(FPLACE.x,FPLACE.y)}}
  setHid(placeBtn,!FPLACE);setHid(placeX,!FPLACE);if(FPLACE)setCls(placeBtn,'dis',!FPLACE.ok);
  let near=null;if(home&&!FPLACE&&!P.ks)for(const f of FURN)if(Math.hypot(P.x-f.x,(P.y-f.y)*1.3)<120){near=f;break}
- furnNear=near;setHid(furnBtn,!near);
+ furnNear=near;setHid(furnBtn,!near);setHid(alcBtn,!near);
 }
 let furnNear=null;
 placeBtn.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();if(!FPLACE)return;if(!FPLACE.ok){toast('Không đặt được ở đây');return}
@@ -62,3 +63,4 @@ function furnItems(){
  if(FPLACE){const F=FPLACE;out.push({y:F.y,f:()=>{drawLo(F.id,F.x,F.y,.6,t0);ctx.save();ctx.strokeStyle=F.ok?'rgba(140,255,170,.9)':'rgba(255,110,90,.9)';ctx.lineWidth=2;ctx.setLineDash([6,5]);
   ctx.beginPath();ctx.ellipse(F.x,F.y-2,50,15,0,0,7);ctx.stroke();ctx.restore()}})}
  return out}
+alcBtn.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();if(furnNear)openAlchemy(furnNear)});
