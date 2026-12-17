@@ -34,7 +34,7 @@ let spPlot=null;
 let spOpenT=0;
 function openSeedPick(p){
  const own=SEEDS.filter(it=>invN(it.id)>0),G=document.getElementById('spGrid');spPlot=p;
- G.innerHTML=own.length?own.map(it=>'<button class="spit" data-id="'+it.id+'"><img src="'+it.icon+'" alt=""><i>'+invN(it.id)+'</i><b>'+ITEMS[it.herb].name+'</b><small>'+it.grade+'</small></button>').join('')
+ G.innerHTML=own.length?own.map(it=>'<button class="spit" data-id="'+it.id+'"><img src="'+it.icon+'" alt=""><i>'+invN(it.id)+'</i><b>'+ITEMS[it.herb].name+'</b><small>'+it.grade+' · ⏳ '+Math.round(GROW_T[it.grade]/60)+' phút</small></button>').join('')
   :'<div class="tpempty">Chưa có hạt giống nào trong Nhẫn Trữ Vật.</div>';
  seedPick.hidden=false;spOpenT=performance.now();eatClick();
 }
@@ -72,11 +72,19 @@ function drawFarm(){
  }
 }
 // cây vẽ cùng chiều sâu với nhân vật (đứng sau cây thì cây che)
+// thời gian còn lại đến khi chín (giây), theo tốc độ hiện tại (đất ướt lớn nhanh gấp đôi)
+const growLeft=p=>(1-p.g)*GROW_T[ITEMS[p.seed].grade]/(p.wet>0?WET_MUL:1)/((typeof ADM!=='undefined'&&ADM.cd)?30:1);
+const fmtGrow=s=>{s=Math.ceil(s);const m=Math.floor(s/60),x=s%60;return m+':'+String(x).padStart(2,'0')};
+function drawGrowTag(p){const T=FARM.tile,txt=(p.wet>0?'💧 ':'⏳ ')+fmtGrow(growLeft(p)),y=p.y+T*.5;
+ ctx.save();ctx.font='bold 12px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';const w=ctx.measureText(txt).width+12;
+ ctx.fillStyle='rgba(11,20,22,.78)';ctx.beginPath();ctx.roundRect(p.x-w/2,y-8,w,16,8);ctx.fill();ctx.strokeStyle=p.wet>0?'rgba(140,200,255,.8)':'rgba(217,180,90,.7)';ctx.lineWidth=1;ctx.stroke();
+ ctx.fillStyle=p.wet>0?'#bfe2ff':'#ffe2a0';ctx.fillText(txt,p.x,y+.5);ctx.restore()}
 function farmItems(){
  if(scene!=='home')return [];const out=[],T=FARM.tile;
  for(const p of FARM.plots){if(!p.seed)continue;const s=p.g>=1?3:p.g>=.55?2:p.g>=.2?1:0;
   out.push({y:p.y+T*.4,f:()=>{if(growImg.complete){const w=T+6,h=w*160/256;ctx.drawImage(growImg,s*256,0,256,160,p.x-w/2,p.y+T*.42-h,w,h)}
    if(s===3){const h=ITEMS[ITEMS[p.seed].herb],img=herbImg(h);const b=Math.sin(t0*3+p.x)*3;
-    if(img.complete){ctx.save();ctx.globalAlpha=.95;ctx.drawImage(img,p.x-17,p.y-T*.55-34+b,34,34);ctx.restore()}}}})}
+    if(img.complete){ctx.save();ctx.globalAlpha=.95;ctx.drawImage(img,p.x-17,p.y-T*.55-34+b,34,34);ctx.restore()}}
+   else drawGrowTag(p)}})}
  return out;
 }
