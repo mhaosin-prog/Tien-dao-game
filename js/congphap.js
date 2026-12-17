@@ -1,9 +1,9 @@
 // Công pháp Hoàng Giai Hạ Phẩm: 3 Quyền · 3 Kiếm · 3 Thương. Mua ở Lão Thủ Thư, lĩnh ngộ trong Nhẫn Trữ Vật,
 // trang bị vào 5 ô dưới Tâm Pháp (tab Công Pháp) → hiện thành nút chiêu quanh nút Đánh. Chiêu phải hợp vũ khí đang cầm.
 const KP_IMG={cast:loadImg('sprites/kp-cast.webp'),phaphong:loadImg('sprites/kp-phaphong.webp'),luuvan:loadImg('sprites/kp-luuvan.webp'),
- hoanhtao:loadImg('sprites/kp-hoanhtao.webp'),phithuong:loadImg('sprites/kp-phithuong.webp'),khaison:loadImg('sprites/kp-khaison.webp'),manhho:loadImg('sprites/kp-manhho.webp')};
-const KP_DIM={cast:[301,292],phaphong:[346,305],luuvan:[348,280],hoanhtao:[431,304],phithuong:[369,301],khaison:[281,302],manhho:[291,302]};
-const KP_FX={quyen:loadImg('fx/kpquyen.webp'),kiem:loadImg('fx/kpkiem.webp'),thuong:loadImg('fx/kpthuong.webp')};
+ hoanhtao:loadImg('sprites/kp-hoanhtao.webp'),phithuong:loadImg('sprites/kp-phithuong.webp'),khaison:loadImg('sprites/kp-khaison.webp'),manhho:loadImg('sprites/kp-manhho.webp'),hauthu:loadImg('sprites/kp-hauthu.webp')};
+const KP_DIM={cast:[301,292],phaphong:[346,305],luuvan:[348,280],hoanhtao:[431,304],phithuong:[369,301],khaison:[281,302],manhho:[291,302],hauthu:[281,302]};
+const KP_FX={quyen:loadImg('fx/kpquyen.webp'),kiem:loadImg('fx/kpkiem.webp'),thuong:loadImg('fx/kpthuong.webp'),tp1:loadImg('fx/kptp1.webp'),tp2:loadImg('fx/kptp2.webp')};
 const KP_ICON='assets/ui/kp-icons.webp';
 const WT_N={quyen:'Quyền (tay không)',kiem:'Kiếm',thuong:'Thương'},WT_EM={quyen:'👊',kiem:'🗡️',thuong:'🔱'};
 const KP_DEF=[
@@ -25,12 +25,27 @@ const KP_DEF=[
   eff:'Quét ngang nửa vòng ×180%, hất lùi mạnh',desc:'Một thương quét ngang, thế như nghìn quân càn lướt, đẩy lùi mọi kẻ địch phía trước.'},
  {k:'phi-thuong',n:'Phi Thương Thuật',w:['Phi','Thương','Thuật'],wt:'thuong',ic:8,ink:'#7a1414',mp:18,cd:9,T:.75,
   eff:'Ném thương bay xa 450 rồi quay về, mỗi lượt ×140%',desc:'Lấy khí dẫn thương, phóng đi như sao băng rồi gọi về tay.'},
+
+ // ===== Hoàng Giai Trung Phẩm: dung hợp linh căn, phải có linh căn tương ứng mới lĩnh ngộ được; phẩm linh căn càng cao càng mạnh =====
+ {k:'hau-tho',n:'Hậu Thổ Chấn Địa',w:['Hậu','Thổ','Chấn','Địa'],wt:'quyen',el:'tho',ic:9,ink:'#6a4a10',mp:24,cd:9,T:.95,grade:'Hoàng Giai Trung Phẩm',price:700,
+  eff:'Nhảy lên đấm xuống đất, sóng chấn quanh thân ×200%, choáng 1 giây',desc:'Mượn sức dày nặng của đất, một quyền giáng xuống khiến mặt đất rạn nứt, chấn động lan ra bốn phía.'},
+ {k:'loi-quang',n:'Lôi Quang Thiểm Kiếm',w:['Lôi','Quang','Thiểm','Kiếm'],wt:'kiem',el:'loi',ic:10,ink:'#3a1a6a',mp:24,cd:9,T:.75,grade:'Hoàng Giai Trung Phẩm',price:750,
+  eff:'Hoá tia chớp lướt 280, xuyên tối đa 3 địch ×180%, mỗi con bị sét đánh thêm, tê liệt',desc:'Người theo kiếm hoá thành tia chớp, chưa thấy bóng đã thấy sét, kẻ địch trên đường đều trúng lôi kích.'},
+ {k:'phan-thien',n:'Phần Thiên Kiếm',w:['Phần','Thiên','Kiếm'],wt:'kiem',el:'hoa',ic:11,ink:'#7a1a08',mp:22,cd:8,T:.75,grade:'Hoàng Giai Trung Phẩm',price:700,
+  eff:'Chém vòng cung lửa lớn ×220%, thiêu đốt, để lại thảm lửa 3 giây',desc:'Dồn hỏa linh vào thân kiếm, một nhát vung ra như muốn thiêu cả bầu trời.'},
+ {k:'bon-loi',n:'Bôn Lôi Thương',w:['Bôn','Lôi','Thương'],wt:'thuong',el:'loi',ic:12,ink:'#2a1a6a',mp:24,cd:9,T:.8,grade:'Hoàng Giai Trung Phẩm',price:750,
+  eff:'Mang sét xung phong 320, mọi địch trên đường ×160% và choáng 0,8 giây',desc:'Thương dẫn lôi đình, người thương hợp nhất lao đi như sấm rền, càn quét cả đường thẳng.'},
+ {k:'han-suong',n:'Hàn Sương Thương',w:['Hàn','Sương','Thương'],wt:'thuong',el:'bang',ic:13,ink:'#0e3a5a',mp:22,cd:8,T:.8,grade:'Hoàng Giai Trung Phẩm',price:700,
+  eff:'Quét nửa vòng sương giá ×170%, làm chậm mạnh; địch dưới 40% máu bị đóng băng',desc:'Hàn khí theo mũi thương toả ra, nơi thương quét qua kết thành sương giá.'},
+ {k:'quy-thuy',n:'Quy Thủy Thương Pháp',w:['Quy','Thủy','Thương','Pháp'],wt:'thuong',el:'thuy',ic:14,ink:'#0e3a6a',mp:26,cd:10,T:1.05,grade:'Hoàng Giai Trung Phẩm',price:800,
+  eff:'Xoáy nước hút địch quanh 230 tụ lại, rồi một mũi đâm xuyên cả cụm ×190%',desc:'Vạn thủy quy nguyên: xoáy nước cuốn kẻ địch về một chỗ, rồi một thương đâm xuyên tất cả.'},
 ];
+const EL_N={kim:'Kim',moc:'Mộc',thuy:'Thủy',hoa:'Hỏa',tho:'Thổ',loi:'Lôi',am:'Ám',bang:'Băng'},EL_EM={tho:'⛰️',loi:'⚡',hoa:'🔥',bang:'❄️',thuy:'🌊',kim:'⚜️',moc:'🌿',am:'🌑'};
 const KPS=[],KPD={};
 for(const d of KP_DEF){
- const it={id:'kp-'+d.k,k:d.k,def:d,name:d.n,price:150,cat:'cong',type:'Công Pháp · '+WT_N[d.wt],grp:'Công Pháp · '+WT_N[d.wt],grade:'Hoàng Giai Hạ Phẩm',
-  icon:'assets/items/book-hoang.webp',main:['Hiệu quả',d.eff],sub:[['Vũ khí',WT_N[d.wt]],['Linh Khí / Hồi chiêu',d.mp+' / '+d.cd+' giây'],['Giá','💎 150']],sec2:'✦ Thông tin',
-  desc:d.desc+' Trang bị ở tab Công Pháp để dùng.',use:1,learn:1,kp:1,useTxt:'📖 Lĩnh Ngộ'};
+ const it={id:'kp-'+d.k,k:d.k,def:d,name:d.n,price:d.price||150,cat:'cong',type:'Công Pháp · '+WT_N[d.wt]+(d.el?' · '+EL_N[d.el]:''),grp:'Công Pháp · '+WT_N[d.wt],grade:d.grade||'Hoàng Giai Hạ Phẩm',
+  icon:'assets/items/book-hoang.webp',main:['Hiệu quả',d.eff],sub:[['Vũ khí',WT_N[d.wt]]].concat(d.el?[['Linh căn cần',EL_EM[d.el]+' '+EL_N[d.el]]]:[],[['Linh Khí / Hồi chiêu',d.mp+' / '+d.cd+' giây'],['Giá','💎 '+(d.price||150)]]),sec2:'✦ Thông tin',
+  desc:d.desc+(d.el?' Cần linh căn '+EL_N[d.el]+' mới lĩnh ngộ được; linh căn càng tinh thuần (Thiên > Địa > Huyền > Hoàng) uy lực càng lớn.':'')+' Trang bị ở tab Công Pháp để dùng.',use:1,learn:1,kp:1,useTxt:'📖 Lĩnh Ngộ'};
  ITEMS[it.id]=it;KPS.push(it);KPD[d.k]=d;
 }
 // bìa sách: 3 hoặc 4 chữ trên nhãn giấy, biểu tượng vũ khí trong ô tròn
@@ -39,7 +54,7 @@ function makeKBook(d){
  const n=d.w.length,sp=n>3?21:26,fs=n>3?19:22;
  g.save();g.translate(152,82);g.rotate(-.26);g.textAlign='center';g.textBaseline='middle';g.fillStyle=d.ink;
  g.font='bold '+fs+'px "Noto Serif","Times New Roman",serif';d.w.forEach((w,i)=>g.fillText(w,0,(i-(n-1)/2)*sp));g.restore();
- g.save();g.translate(208,155);g.font='22px system-ui';g.textAlign='center';g.textBaseline='middle';g.fillText(WT_EM[d.wt],0,1);g.restore();
+ g.save();g.translate(208,155);g.font='22px system-ui';g.textAlign='center';g.textBaseline='middle';g.fillText(d.el?EL_EM[d.el]:WT_EM[d.wt],0,1);g.restore();
  return c;
 }
 function kpBooks(){for(const it of KPS){const c=makeKBook(it.def);it._img=c;try{it.icon=c.toDataURL('image/png')}catch(_){}}if(typeof charPanel!=='undefined')charPanel.refresh()}
@@ -51,6 +66,7 @@ const wType=()=>!P.weapon?'quyen':P.weapon.img===spearAtkImg?'thuong':'kiem';
 function learnKP(id){
  if(!P.root||P.lv<1){toast('Cần đạt Luyện Khí Tầng 1 mới lĩnh ngộ được công pháp');return false}
  if(id in P.kp.learned){toast('Đã lĩnh ngộ '+ITEMS[id].name);return false}
+ {const e=ITEMS[id].def.el;if(e&&!P.root.el.includes(e)){toast(ITEMS[id].name+' cần linh căn '+EL_N[e]+', đạo hữu không có linh căn này');return false}}
  P.kp.learned[id]=1;const e=P.kp.eq.indexOf(null);if(e>=0)P.kp.eq[e]=id;
  SFX.play('ascend');spark(P.x,P.y-60,'#ffe08a',14,90,.9,40);toast('Lĩnh ngộ '+ITEMS[id].name+(e>=0?' · đã trang bị ô '+(e+1):' · vào tab Công Pháp để trang bị'));
  kpButtons();return true;
@@ -89,20 +105,21 @@ function kpCast(i){
  const id=P.kp.eq[i];if(!id||!started)return;const d=ITEMS[id].def;
  if(paused||P.lock||P.ko>0||P.hurt>0||P.ks||P.dash>0||FD.to)return;
  const wt=wType();if(d.wt!==wt){toast(d.n+' cần '+WT_N[d.wt]+(d.wt==='quyen'?' · tháo vũ khí ra':' · trang bị '+WT_N[d.wt]));return}
+ if(d.el&&!(P.root&&P.root.el.includes(d.el))){toast(d.n+' cần linh căn '+EL_N[d.el]);return}
  if((KCD[d.k]||0)>0){toast(d.n+' đang hồi, chờ '+Math.ceil(KCD[d.k])+' giây');return}
  if(ST.mp<=0){toast('Chưa có Linh Khí để vận công pháp');return}
  if(P.mp<d.mp){toast('Linh Khí không đủ (cần '+d.mp+')');return}
  P.mp-=d.mp;KCD[d.k]=ADM&&ADM.cd?0:d.cd;setMed(0);
  P.atk=0;P.cq=0;P.cwin=0;P.rec=0;P.atkHeld=0;
- const am=kpAim(d.k==='phi-thuong'?450:d.k==='khai-son'?400:d.k==='pha-phong'?260:220);
+ const am=kpAim({'phi-thuong':450,'khai-son':400,'pha-phong':260,'loi-quang':300,'bon-loi':330,'quy-thuy':300}[d.k]||220);
  P.dir=angDir(am.a);P.ks={k:d.k,t:0,T:d.T,a:am.a,tg:am.tg,ev:0,hit:new Set(),sx:P.x,sy:P.y};
  floats.push({x:P.x,y:P.y-160,t:1,s:d.n,c:'#ffe08a'});SFX.play('perfect');
 }
 // sát thương công pháp: Tấn Công × hệ số, trừ Phòng Thủ (vẫn tính luyện Tấn Công và hiệu ứng thuộc tính đang bật)
 function kHit(b,mul,o={}){
- if(!b||b.st==='dead')return;const pb=B;B=b;
+ if(!b||b.st==='dead')return;const pb=B;B=b;if(o.el)mul*=elPow();   // công pháp thuộc tính: nhân theo phẩm linh căn
  const crit=Math.random()*100<ST.crT;let dm=ST.atkT*mul*tpDmgMul()*(crit?ST.cd/100:1);dm=Math.max(1,Math.round(dm*defMul(ST.atkT,b.def||0)));
- hitBoar(dm,{raw:1,kb:o.kb||18,stun:o.stun&&!b.boss?o.stun:0,crit,heavy:o.heavy});B=pb;
+ hitBoar(dm,{raw:1,kb:o.kb||18,stun:o.stun&&!b.boss?o.stun*(o.el?Math.sqrt(elSup(b)):1):0,crit,heavy:o.heavy});if(o.after&&b.st!=='dead')o.after(b,dm);B=pb;
 }
 const inCone=(b,x,y,a,r,half)=>{const dx=b.x-x,dy=b.y-y,dd=Math.hypot(dx,dy);if(dd>r+boarR(b))return false;let df=Math.atan2(dy,dx)-a;while(df>Math.PI)df-=6.2832;while(df<-Math.PI)df+=6.2832;return Math.abs(df)<half||dd<boarR(b)+20};
 const inLane=(b,x,y,ux,uy,len,w)=>{const rx=b.x-x,ry=b.y-y,al=rx*ux+ry*uy,sd=Math.abs(rx*uy-ry*ux);return al>-20&&al<len+boarR(b)&&sd<w/2+boarR(b)};
@@ -126,12 +143,21 @@ function kpEvent(K,d){   // thời điểm ra đòn của từng chiêu
    fxK('thuong',0,0,3,cx+ux*95,cy+uy*95-55,190,.28,a);break}
   case 'hoanh-tao':{each(b=>{if(inCone(b,cx,cy,a,175,1.6))kHit(b,1.8,{kb:120,heavy:1})});dumHit(cx+ux*60,cy+uy*60,110,1.8);
    fxK('thuong',1,0,3,cx+ux*60,cy+uy*60-50,300,.45,a);shake(3,.2);break}
+  case 'hau-tho':{const px=cx+ux*30,py=cy+uy*20;each(b=>{if(Math.hypot(b.x-px,(b.y-py)*1.3)<175+boarR(b))kHit(b,2,{el:1,kb:70,stun:1,heavy:1})});dumHit(px,py,175,2);
+   fxK('tp1',0,0,3,px,py-6,380,.65,0,{flat:1});shake(6,.3);dust(px,py,14,0,0,120,1.4);SFX.play('hitH');break}
+  case 'phan-thien':{const px=cx+ux*70,py=cy+uy*70;each(b=>{if(inCone(b,cx,cy,a,195,1.3))kHit(b,2.2,{el:1,kb:40,heavy:1,after:(b,dm)=>{b.burn={t:3,dps:Math.max(1,dm*.12),tk:0}}})});dumHit(px,py,110,2.2);
+   fxK('tp1',2,0,3,cx+ux*70,cy+uy*70-50,300,.5,a);E2.push({k:'patch',x:cx+ux*110,y:cy+uy*110,t:0,tk:0});shake(3,.2);break}
+  case 'han-suong':{each(b=>{if(inCone(b,cx,cy,a,180,1.6))kHit(b,1.7,{el:1,kb:60,after:b=>{b.slow=2.5;b.slowK=.45;if(!b.boss&&b.hp<b.max*.4&&!(b.ccImm>0)){const t=1.5*Math.sqrt(elSup(b));b.frz=t;b.frz0=t;b.stun=Math.max(b.stun||0,t);b.ccImm=t+3;floats.push({x:b.x,y:b.y-BSH*(b.sc||1)-30,t:1,s:'Đóng Băng!',c:'#bfeeff'})}}})});
+   dumHit(cx+ux*60,cy+uy*60,110,1.7);fxK('tp2',1,0,3,cx+ux*60,cy+uy*60-50,320,.5,a);break}
+  case 'quy-thuy':if(K.ev===0){K.vx=cx+ux*150;K.vy=cy+uy*150;KPR.push({k:'vortex',x:K.vx,y:K.vy,t:0,tk:0});SFX.play('perfect')}
+   else{const len=Math.hypot(K.vx-cx,K.vy-cy)+120,vx=(K.vx-cx)/(len-120||1),vy=(K.vy-cy)/(len-120||1);each(b=>{if(inLane(b,cx,cy,vx,vy,len,70))kHit(b,1.9,{el:1,kb:50,heavy:1})});dumHit(K.vx,K.vy,90,1.9);
+    fxK('thuong',0,0,3,cx+vx*110,cy+vy*110-55,230,.3,Math.atan2(vy,vx));shake(3,.15)}break;
   case 'phi-thuong':KPR.push({k:'spear',x:cx+ux*30,y:cy+uy*30,ux,uy,a,d:0,back:0,hit:new Set(),t:0});break;
  }
 }
 // lịch ra đòn [thời điểm] của mỗi chiêu
-const KP_REACH={'thiet-quyen':60,'co-so-kiem':70,'luu-van':80,'thiet-thuong':120,'hoanh-tao':110};
-const KP_EV={'thiet-quyen':[.14,.36,.58],'khai-son':[.3],'manh-ho':[.4],'co-so-kiem':[.16,.4,.62],'pha-phong':[],'luu-van':[.25,.55],'thiet-thuong':[.16,.4,.62],'hoanh-tao':[.32],'phi-thuong':[.3]};
+const KP_REACH={'thiet-quyen':60,'co-so-kiem':70,'luu-van':80,'thiet-thuong':120,'hoanh-tao':110,'hau-tho':70,'phan-thien':110,'han-suong':110,'quy-thuy':140};
+const KP_EV={'thiet-quyen':[.14,.36,.58],'khai-son':[.3],'manh-ho':[.4],'co-so-kiem':[.16,.4,.62],'pha-phong':[],'luu-van':[.25,.55],'thiet-thuong':[.16,.4,.62],'hoanh-tao':[.32],'phi-thuong':[.3],'hau-tho':[.45],'loi-quang':[],'phan-thien':[.3],'bon-loi':[],'han-suong':[.32],'quy-thuy':[.25,.78]};
 function updateKP(dt){
  for(const k in KCD)if(KCD[k]>0)KCD[k]=Math.max(0,KCD[k]-dt);
  const K=P.ks;
@@ -140,7 +166,7 @@ function updateKP(dt){
   else{
    K.t+=dt;const d=KPD[K.k],ev=KP_EV[K.k];
    // theo dõi mục tiêu trong lúc vận chiêu (trừ lúc đang lướt)
-   if(K.tg&&K.tg.st!=='dead'&&K.k!=='pha-phong'&&K.k!=='manh-ho'){K.a=Math.atan2(K.tg.y-P.y,K.tg.x-P.x);P.dir=angDir(K.a)}
+   if(K.tg&&K.tg.st!=='dead'&&K.k!=='pha-phong'&&K.k!=='manh-ho'&&K.k!=='loi-quang'&&K.k!=='bon-loi'){K.a=Math.atan2(K.tg.y-P.y,K.tg.x-P.x);P.dir=angDir(K.a)}
    // áp sát mục tiêu đầu chiêu (tối đa 130) để đòn cận chiến không chém vào khoảng không
    const RE=KP_REACH[K.k];if(RE&&K.tg&&K.tg.st!=='dead'&&K.t<.16&&(K.mv||0)<130){const dx=K.tg.x-P.x,dy=K.tg.y-P.y,dd=Math.hypot(dx,dy);
     if(dd>RE){const m=Math.min(dd-RE,800*dt,130-(K.mv||0)),ox=P.x,oy=P.y;P.x+=dx/dd*m;P.y+=dy/dd*m;resolve(P,ox,oy,0);K.mv=(K.mv||0)+m}}
@@ -151,6 +177,12 @@ function updateKP(dt){
    if(K.k==='pha-phong'&&K.t>.14&&K.t<.36){const m=210/.22*dt,ox=P.x,oy=P.y;P.x+=ux*m;P.y+=uy*m;resolve(P,ox,oy,0);
     each(b=>{if(!K.hit.has(b)&&Math.hypot(b.x-P.x,(b.y-P.y)*1.25)<60+boarR(b)){K.hit.add(b);kHit(b,2,{kb:40,heavy:1})}});
     if(!K.fx){K.fx=1;dumHit(P.x+ux*120,P.y+uy*120,120,2);fxK('kiem',1,0,3,0,0,240,.36,K.a,{follow:1,off:70})}}
+   if(K.k==='loi-quang'&&K.t>.14&&K.t<.34){const m=280/.2*dt,ox=P.x,oy=P.y;P.x+=ux*m;P.y+=uy*m;resolve(P,ox,oy,0);
+    each(b=>{if(!K.hit.has(b)&&K.hit.size<3&&Math.hypot(b.x-P.x,(b.y-P.y)*1.25)<60+boarR(b)){K.hit.add(b);kHit(b,1.8,{el:1,kb:30,stun:.7,heavy:1});fxPlay('loi',2,b.x,b.y-150,300,.5);shake(3,.15)}});
+    if(Math.random()<dt*40)spark(P.x,P.y-50,'#d8c0ff',2,60,.4,20);if(!K.fx){K.fx=1;dumHit(P.x+ux*140,P.y+uy*140,140,1.8);fxK('tp1',1,0,3,0,0,300,.42,K.a,{follow:1,off:90})}}
+   if(K.k==='bon-loi'&&K.t>.12&&K.t<.47){const m=320/.35*dt,ox=P.x,oy=P.y;P.x+=ux*m;P.y+=uy*m;resolve(P,ox,oy,0);
+    each(b=>{if(!K.hit.has(b)&&Math.hypot(b.x-P.x,(b.y-P.y)*1.25)<70+boarR(b)){K.hit.add(b);kHit(b,1.6,{el:1,kb:60,stun:.8,heavy:1})}});
+    if(Math.random()<dt*30)spark(P.x,P.y-40,'#c8b8ff',2,70,.4,20);if(!K.fx){K.fx=1;dumHit(P.x+ux*160,P.y+uy*160,160,1.6);fxK('tp2',0,0,3,0,0,300,.5,K.a,{follow:1,off:80})}}
    if(K.t>=K.T)P.ks=null;
   }
  }
@@ -163,6 +195,8 @@ function stepKP(e,dt){
    each(b=>{if(!e.hit.has(b)&&Math.hypot(b.x-e.x,(b.y-e.y)*1.3)<55+boarR(b)){e.hit.add(b);kHit(b,2.2,{kb:110,heavy:1})}});
    if(scene==='home'&&!e.dm&&Math.hypot(DUM.x-e.x,DUM.y-e.y)<60){e.dm=1;dumHit(e.x,e.y,60,2.2)}
    if(e.d>=400){fxK('quyen',1,3,3,e.x,e.y-50,170,.35,e.a);return false}return true}
+  case 'vortex':{const k=e.t;if(k<.6){e.tk+=dt;each(b=>{const dx=e.x-b.x,dy=e.y-b.y,d=Math.hypot(dx,dy*1.2);if(d<230+boarR(b)&&d>20&&!b.boss){const m=Math.min(d-20,260*dt),ox=b.x,oy=b.y;b.x+=dx/d*m;b.y+=dy/d*m;resolve(b,ox,oy,1)}});
+    if(e.tk>=.2){e.tk-=.2;each(b=>{if(Math.hypot(b.x-e.x,(b.y-e.y)*1.2)<120+boarR(b))kHit(b,.3,{el:1,kb:2})})}}return k<.85}
   case 'spear':{const v=900*dt;
    if(!e.back){e.x+=e.ux*v;e.y+=e.uy*v;e.d+=v;if(e.d>=450){e.back=1;e.hit=new Set()}}
    else{const dx=P.x-e.x,dy=P.y-40-e.y,n=Math.hypot(dx,dy)||1;e.a=Math.atan2(dy,dx);e.x+=dx/n*v;e.y+=dy/n*v;if(n<40)return false}
@@ -181,6 +215,7 @@ function drawKP(){
   if(e.k==='fx'){const k=e.t/e.dur,f=Math.min(e.f1,e.f0+Math.floor(k*(e.f1-e.f0+1)));let x=e.x,y=e.y;
    if(e.follow){x=P.x+Math.cos(e.rot)*(e.off||40);y=P.y-55+Math.sin(e.rot)*(e.off||40)}
    kfx(e.sh,e.row,f,x,y,e.s,1-Math.max(0,k-.6)/.4,e.rot,e.flip)}
+  else if(e.k==='vortex'){const f=e.t<.55?Math.min(2,Math.floor(e.t*6)):3;kfx('tp2',2,f,e.x,e.y-10,300+f*20,1-Math.max(0,e.t-.7)/.15,0)}
   else if(e.k==='palm'){const f=Math.min(2,Math.floor(e.t*8));kfx('quyen',1,f,e.x,e.y-50,130+f*20,1,e.a)}
   else if(e.k==='spear'){kfx('thuong',2,Math.floor(e.t*12)%4,e.x,e.y-(e.back?0:50),190,1,e.a)}
  }
@@ -200,6 +235,12 @@ function kpSprite(){
   case 'thiet-thuong':return rep(spearAtkImg,SPCW,3,.7);
   case 'hoanh-tao':return S('hoanhtao',t<.16?0:t<.3?1:t<.5?2:3);
   case 'phi-thuong':return S('phithuong',t<.14?0:t<.26?1:t<.5?2:3);
+  case 'hau-tho':return S('hauthu',t<.15?0:t<.4?1:t<.72?2:3);
+  case 'loi-quang':return S('phaphong',t<.14?0:t<.22?1:t<.42?2:3);
+  case 'phan-thien':return [swordAtkImg,SWCW,CH,t<.12?0:t<.26?1:t<.48?2:3];
+  case 'bon-loi':return [spearAtkImg,SPCW,CH,t<.12?0:t<.5?2:3];
+  case 'han-suong':return S('hoanhtao',t<.16?0:t<.3?1:t<.5?2:3);
+  case 'quy-thuy':return t<.6?S('hoanhtao',Math.floor(t*10)%4):[spearAtkImg,SPCW,CH,t<.72?1:t<.9?2:3];
  }
  return null;
 }
