@@ -5,7 +5,7 @@
 const YEAR_SEC=20*60,STONE_YEARS=6/8760;
 const LIFE_LK=[102,104,106,112,114,116,122,124,125,128,129,130];   // Luyện Khí tầng 1–12 (Sơ · Trung · Hậu · Đỉnh Phong)
 // các cảnh giới sau (khi mở): Trúc Cơ → 300, Kim Đan → 600, Nguyên Anh → 1500, Hóa Thần → 3300 ở Đỉnh Phong
-const lifeMax=(lv=P.lv)=>lv<=0?100:LIFE_LK[Math.min(12,lv)-1];
+const lifeMax=(lv=P.lv)=>(lv<=0?100:LIFE_LK[Math.min(12,lv)-1])+(typeof tpLifeBonus==='function'?tpLifeBonus():0);   // + tâm pháp (Thanh Mộc VM, Âm Dương)
 P.age=16;
 const lifeLeft=()=>lifeMax()-P.age;
 const agePen=()=>{const r=lifeLeft();return r<1?.4:r<3?.25:r<5?.1:0};
@@ -28,7 +28,8 @@ P.ngo=null;
 function rollNgo(){let r=Math.random()*100;for(let i=0;i<9;i++){r-=NGO_P[i];if(r<0)return i}return 2}
 // hệ số lĩnh ngộ công pháp: ngộ tính × linh hồn (linh hồn bù tối đa +30%: SS có linh hồn cao vẫn chưa bằng SSS)
 const soulF=()=>1+Math.min(.3,(ST.soul||0)/400);
-const ngoF=()=>NGO_F[P.ngo==null?2:P.ngo];
+const ngoI=()=>Math.min(8,(P.ngo==null?2:P.ngo)+(typeof tpNgoBonus==='function'?tpNgoBonus():0));   // + tâm pháp (Thanh Tâm, Thái Hư)
+const ngoF=()=>NGO_F[ngoI()];
 {const _sc=showCard;showCard=function(){_sc();if(RT.res){if(P.ngo==null)P.ngo=rollNgo();const el=document.getElementById('rcSub');
  el.innerHTML=el.textContent+' · Ngộ Tính <b style="color:'+NGO_C[P.ngo]+'">'+NGO[P.ngo]+'</b>'}}}
 // luyện đan: kinh nghiệm Luyện Đan Sư nhân theo ngộ tính
@@ -66,12 +67,12 @@ function openKPTrain(id){const it=ITEMS[id],s=kpStage(id),e=kpExpOf(id),full=s>=
  document.getElementById('ktT').textContent='🧘 Tu Luyện · '+it.name;
  document.getElementById('ktB').innerHTML='<div class="kttop"><img src="'+it.icon+'" alt=""><div><b style="color:'+KPM_COL[s]+'">'+KPM_N[s]+'</b><small>Sát thương '+(s?'+'+Math.round((KPM_DMG[s]-1)*100)+'%':'cơ bản')+(s<4?' · '+KPM_N[s+1]+': +'+Math.round((KPM_DMG[s+1]-1)*100)+'%':' · hồi chiêu −15%')+'</small>'+
   '<div class="ktbar"><i style="width:'+(pv*100).toFixed(1)+'%"></i><span>'+(full?'Viên Mãn':Math.floor(e)+' / '+nx)+'</span></div></div></div>'+
-  '<div class="ktinfo">Ngộ Tính <b style="color:'+NGO_C[P.ngo==null?2:P.ngo]+'">'+NGO[P.ngo==null?2:P.ngo]+'</b> ×'+String(ngoF()).replace('.',',')+' · Linh Hồn '+ST.soul+' ×'+soulF().toFixed(2).replace('.',',')+' → <b>'+per+' kinh nghiệm / năm</b></div>'+
+  '<div class="ktinfo">Ngộ Tính <b style="color:'+NGO_C[ngoI()]+'">'+NGO[ngoI()]+'</b> ×'+String(ngoF()).replace('.',',')+' · Linh Hồn '+ST.soul+' ×'+soulF().toFixed(2).replace('.',',')+' → <b>'+per+' kinh nghiệm / năm</b></div>'+
   '<div class="ktinfo">Tuổi '+Math.floor(P.age)+' / '+lifeMax()+' · còn '+Math.max(0,lifeLeft()).toFixed(1).replace('.',',')+' năm thọ nguyên</div>'+
   (full?'<div class="ktinfo ok">Công pháp đã Viên Mãn.</div>':'<div class="ktyears">'+[1,2,5,10].map(y=>'<button data-y="'+y+'"'+(lifeLeft()<=y?' class="risk"':'')+'><b>'+y+' năm</b><small>+'+per*y+'</small></button>').join('')+'</div>');
  document.getElementById('ktB').querySelectorAll('[data-y]').forEach(b=>b.onclick=()=>{const y=+b.dataset.y;
   if(lifeLeft()<=y&&!b.dataset.ok){b.dataset.ok=1;toast('Tu luyện '+y+' năm sẽ cạn thọ nguyên! Bấm lần nữa để xác nhận');return}
-  const s0=kpStage(id);kpAddExp(id,per*y);addAge(y);SFX.play('absorb');toast('Bế quan '+y+' năm: '+it.name+' +'+per*y+' kinh nghiệm'+(kpStage(id)>s0?' · đạt '+KPM_N[kpStage(id)]:''));
+  const s0=kpStage(id);kpAddExp(id,per*y);addAge(y);tpOn(null,'train',60*y);SFX.play('absorb');toast('Bế quan '+y+' năm: '+it.name+' +'+per*y+' kinh nghiệm'+(kpStage(id)>s0?' · đạt '+KPM_N[kpStage(id)]:''));
   if(!ageDead)openKPTrain(id);if(typeof renderCong==='function')renderCong()});
  kpTrain.hidden=false}
 document.getElementById('ktX').addEventListener('click',()=>{kpTrain.hidden=true});

@@ -71,10 +71,11 @@ function makeKBook(d){
  g.save();g.translate(152,82);g.rotate(-.26);g.textAlign='center';g.textBaseline='middle';g.fillStyle=d.ink;
  g.font='bold '+fs+'px "Noto Serif","Times New Roman",serif';d.w.forEach((w,i)=>g.fillText(w,0,(i-(n-1)/2)*sp));g.restore();
  g.save();g.translate(208,155);g.font='22px system-ui';g.textAlign='center';g.textBaseline='middle';g.fillText(d.el?EL_EM[kEls(d)[0]]:WT_EM[d.wt],0,1);g.restore();
+ drawSubBadge(g,d.grade||'Hoàng Giai Hạ Phẩm');   // huy hiệu Hạ / Trung / Thượng Phẩm
  return c;
 }
 function kpBooks(){for(const it of KPS){const c=makeKBook(it.def);it._img=c;try{it.icon=c.toDataURL('image/png')}catch(_){}}if(typeof charPanel!=='undefined')charPanel.refresh()}
-if(bookImg.complete&&bookImg.naturalWidth)kpBooks();else bookImg.addEventListener('load',kpBooks);
+subBadgeReady(kpBooks);
 // ===== trạng thái =====
 P.kp={learned:{},eq:[null,null,null,null,null]};P.ks=null;
 const KCD={};const KPR=[];KPR.push=function(...a){for(const o of a)if(P.ks&&o&&o.k!=='fx'&&typeof kpDmgMul==='function')o.km=kpDmgMul(P.ks.k);return Array.prototype.push.apply(this,a)};let KULT=0;   // hồi chiêu; hiệu ứng / đạn đang bay

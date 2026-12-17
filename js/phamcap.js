@@ -41,7 +41,7 @@ const PERM_K=[['hp','Sinh Lực'],['mp','Linh Khí'],['atk','Tấn Công'],['def
  if(m.def)s.def=Math.round(s.def*(1+m.def));if(m.spd)s.spd=Math.round(s.spd*(1+m.spd));if(m.soul)s.soul=Math.round(s.soul*(1+m.soul));
  s.res=Math.min(75,(P.lv>0?2+P.lv:0)+Math.round((m.res||0)*100))}}
 const ccMul=()=>1-Math.min(75,ST.res||0)/100;
-function toxTick(dt){if(!started||paused||!(P.tox>0))return;P.tox=Math.max(0,P.tox-dt*1.5/60)}
+function toxTick(dt){if(!started||paused||!(P.tox>0))return;P.tox=Math.max(0,P.tox-dt*1.5/60*(typeof tpVM==='function'&&tpVM('thanh-tam')?2:1))}
 // phẩm chất khi luyện thành
 function pqOfBrew(ess,heat,dpLv){const e=ess+2*((P.prof&&P.prof.dan&&P.prof.dan.star)||0);
  if(e>=95&&heat===1&&dpLv>=5)return 3;if(e>=80)return 2;if(e>=50)return 1;return 0}

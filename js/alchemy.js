@@ -122,7 +122,7 @@ function stageHeat(f){MG.fire=f;
    mini.querySelector('.mgside').innerHTML='<div class="mgres bad">💥 Nổ lò!<br><small>Hỏa hầu lệch quá xa, dược liệu hóa tro.</small></div><button class="mggo">Đóng</button>';mini.querySelector('.mggo').onclick=mgClose;return}
   SFX.play(MG.heat===1?'perfect':'step');mini.querySelector('.mgside').innerHTML='<div class="mgres '+(MG.heat===1?'ok':'mid')+'">'+(MG.heat===1?'Hỏa hầu vừa vặn':'Hỏa hầu hơi lệch')+'<br><small>Hệ số nhiệt ×'+String(MG.heat).replace('.',',')+'</small></div><button class="mggo">Tinh luyện ›</button>';
   mini.querySelector('.mggo').onclick=stageRefine}}
-function stageRefine(){const T=1.1+ST.soul*.025;   // chu kỳ co giãn (giây): linh hồn cao → chậm
+function stageRefine(){const T=(1.1+ST.soul*.025)*(typeof tpVM==='function'&&tpVM('thai-hu')?1.5:1);   // chu kỳ co giãn (giây): linh hồn cao → chậm
  mini.innerHTML='<div class="mgt">③ Tinh luyện dược liệu · Linh Hồn '+ST.soul+'</div><div class="mgrow"><canvas class="mgc ring" width="300" height="300"></canvas><div class="mgside"><div class="mghint">Bấm khi vòng sáng<br>thu nhỏ sát tâm</div><button class="mggo">Tinh Luyện</button></div></div>';
  const cv=mini.querySelector('canvas'),g=cv.getContext('2d');fitCv(cv);const R0=12,R1=138,C=150;let t=0,last=performance.now(),r=R1;
  const pct=()=>Math.max(1,Math.min(99,Math.round(100*(1-(r-R0)/(R1-R0)))));
@@ -133,7 +133,7 @@ function stageRefine(){const T=1.1+ST.soul*.025;   // chu kỳ co giãn (giây):
   g.beginPath();g.arc(C,C,R0,0,7);g.fillStyle='#ffe08a';g.fill();g.fillStyle='#3a2a0a';g.font='bold 9px system-ui';g.fillText('100',C,C+3);
   g.beginPath();g.arc(C,C,r,0,7);g.strokeStyle='#bff7ff';g.lineWidth=4;g.shadowColor='#7fe8ff';g.shadowBlur=10;g.stroke();g.shadowBlur=0};
  const loop=now=>{const dt=Math.min(.05,(now-last)/1000);last=now;t+=dt;r=R0+(R1-R0)*(.5+.5*Math.cos(2*Math.PI*t/T));draw();mgRaf=requestAnimationFrame(loop)};mgRaf=requestAnimationFrame(loop);
- mini.querySelector('.mggo').onclick=()=>{mgStop();draw();MG.ess=pct();SFX.play(MG.ess>=76?'perfect':'absorb');stageResult()}}
+ mini.querySelector('.mggo').onclick=()=>{mgStop();draw();MG.ess=Math.min(99,pct()+(typeof tpEssBonus==='function'?tpEssBonus():0));SFX.play(MG.ess>=76?'perfect':'absorb');stageResult()}}
 // không có đan phương vẫn luyện được (mò mẫm / hỏi người khác): hệ số ×0,3, thành công → ngộ ra Hoàn Mỹ.
 // Bảng tổng kết hiện hệ số theo đan phương đang chọn, không theo tổ hợp thật, để không lộ tổ hợp đúng hay sai trước khi khai lò.
 const DP_NONE=.3;
@@ -152,7 +152,7 @@ function stageResult(){const p=MG.p,n=p?dpN(p.k):0,rf=n>=2?DP_F[Math.min(5,n)]:D
    if(!p)msg='Dược tính xung khắc, tổ hợp này không thành đan. Dược liệu hoá tro.';
    else if(Math.random()*100<rate){ok=true;const k=1+(MG.ess>=90?1:0)+(lo>=2&&Math.random()<.3?1:0),q=pqOfBrew(MG.ess,MG.heat,n);MG.q=q;invAdd(pqId(p.id,q),k);P.brewOk=(P.brewOk||0)+1;P.brewBest=Math.max(P.brewBest==null?-1:P.brewBest,q);msg='Thành đan! Nhận '+k+' '+p.name+' · '+PQ_N[q]+'.';if(dpEnlighten(p))msg+=' ✦ Ngộ đạo: '+p.name+' thành Hoàn Mỹ Đan Phương!'}
    else msg=p.name+' luyện thất bại (tỉ lệ '+rate+'%).';
-   profExp('dan',ok?12+(MG.ess>=90?6:0)+[0,0,6,15][MG.q||0]:4);SFX.play(ok?'perfect':'hitH');spark(ALC.f.x,ALC.f.y-60,ok?'#ffe08a':'#888',ok?16:8,90,.8,40);charPanel.refresh();
+   tpOn(null,'brew',40);profExp('dan',ok?12+(MG.ess>=90?6:0)+[0,0,6,15][MG.q||0]:4);SFX.play(ok?'perfect':'hitH');spark(ALC.f.x,ALC.f.y-60,ok?'#ffe08a':'#888',ok?16:8,90,.8,40);charPanel.refresh();
    mini.innerHTML='<div class="mgres big '+(ok?'ok':'bad')+'">'+(ok?'✦ Đan thành ✦<br><b style="color:'+PQ_COL[MG.q]+'">'+PQ_N[MG.q]+'</b>':'Luyện đan thất bại')+'<br><small>'+msg+'</small></div><button class="mggo">Đóng</button>';mini.querySelector('.mggo').onclick=mgClose},1300)}}
 function updateAlchemy(){}
 const _alcX=document.getElementById('alcX');_alcX.addEventListener('click',()=>{if(!mini.hidden)mgClose()},true);
