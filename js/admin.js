@@ -95,7 +95,7 @@ document.getElementById('admSeed').addEventListener('click',()=>{for(const it of
 
 // thử danh hiệu: đặt thẳng Luyện Đan Sư Nhất → Cửu Tinh (Chưa = bỏ nghề)
 document.getElementById('admLds').addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(!b)return;const s=+b.dataset.s,d=P.prof.dan;
- d.on=s?1:0;d.star=s;d.exp=0;if(s){P.title='dan'}else if(P.title==='dan')P.title=null;titleCache={};renderTitles();
+ d.on=1;d.star=s;d.exp=0;if(s){P.title='dan'}else if(P.title==='dan')P.title=null;titleCache={};renderTitles();
  document.querySelectorAll('#admLds button').forEach(x=>x.classList.toggle('on',x===b));
  toast(s?'Luyện Đan Sư · '+STAR_N[s]+' Tinh ('+GIAI[giaiOf(s)]+')':'Đã bỏ nghề Luyện Đan Sư')});
 

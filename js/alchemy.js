@@ -150,7 +150,7 @@ function stageResult(){const p=MG.p,n=p?dpN(p.k):0,rf=n>=2?DP_F[Math.min(5,n)]:D
   setTimeout(()=>{document.getElementById('alcLo').classList.remove('busy');MG.done=1;
    const lo=ITEMS[ALC.f.id].lo||1;let msg,ok=false;
    if(!p)msg='Dược tính xung khắc, tổ hợp này không thành đan. Dược liệu hoá tro.';
-   else if(Math.random()*100<rate){ok=true;const k=1+(MG.ess>=90?1:0)+(lo>=2&&Math.random()<.3?1:0),q=pqOfBrew(MG.ess,MG.heat,n);MG.q=q;invAdd(pqId(p.id,q),k);msg='Thành đan! Nhận '+k+' '+p.name+' · '+PQ_N[q]+'.';if(dpEnlighten(p))msg+=' ✦ Ngộ đạo: '+p.name+' thành Hoàn Mỹ Đan Phương!'}
+   else if(Math.random()*100<rate){ok=true;const k=1+(MG.ess>=90?1:0)+(lo>=2&&Math.random()<.3?1:0),q=pqOfBrew(MG.ess,MG.heat,n);MG.q=q;invAdd(pqId(p.id,q),k);P.brewOk=(P.brewOk||0)+1;P.brewBest=Math.max(P.brewBest==null?-1:P.brewBest,q);msg='Thành đan! Nhận '+k+' '+p.name+' · '+PQ_N[q]+'.';if(dpEnlighten(p))msg+=' ✦ Ngộ đạo: '+p.name+' thành Hoàn Mỹ Đan Phương!'}
    else msg=p.name+' luyện thất bại (tỉ lệ '+rate+'%).';
    profExp('dan',ok?12+(MG.ess>=90?6:0)+[0,0,6,15][MG.q||0]:4);SFX.play(ok?'perfect':'hitH');spark(ALC.f.x,ALC.f.y-60,ok?'#ffe08a':'#888',ok?16:8,90,.8,40);charPanel.refresh();
    mini.innerHTML='<div class="mgres big '+(ok?'ok':'bad')+'">'+(ok?'✦ Đan thành ✦<br><b style="color:'+PQ_COL[MG.q]+'">'+PQ_N[MG.q]+'</b>':'Luyện đan thất bại')+'<br><small>'+msg+'</small></div><button class="mggo">Đóng</button>';mini.querySelector('.mggo').onclick=mgClose},1300)}}

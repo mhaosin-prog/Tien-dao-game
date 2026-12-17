@@ -618,3 +618,32 @@ body:not(.playing) #ctxB,#ctxB.off{display:none}
 #book .bkl{margin:0;padding-left:2.4cqw;display:flex;flex-direction:column;gap:.5cqw}#book .bkl li{font-size:clamp(10px,1.35cqw,13px)}#book .bkl li>*{vertical-align:middle}
 #book .bkl img{width:3.2cqw;height:3.2cqw;object-fit:contain;margin-right:.6cqw}#book .bkl i{font-style:normal;font-size:.8em;color:#8a6a3a;margin-left:.6cqw}#book .bkl li.unk span{color:#9a8a72;font-weight:800;letter-spacing:2px}#book .bkl li.new span{color:#1a7a3a;font-weight:800}
 #alc .mgsum .warn{border:0;color:#ff9a7a;font-size:clamp(9px,1.6cqw,11px);justify-content:center;text-align:center}
+
+#lds{position:fixed;inset:0;z-index:47;display:flex;align-items:center;justify-content:center;background:rgba(5,5,10,.72)}#lds[hidden]{display:none}
+#lds .ldbox{position:relative;width:min(99vw,176vh);aspect-ratio:16/9;background:url(../assets/ui/lds-bg.webp) center/100% 100% no-repeat;container-type:inline-size;color:#4a3518;perspective:220cqw}
+#lds .bkx{position:absolute;right:3%;top:2.2%;width:3.6cqw;height:3.6cqw;min-width:28px;min-height:28px;border-radius:50%;border:1.5px solid #d9b45a;background:rgba(40,20,40,.85);color:#ffe2a0;font-size:clamp(12px,1.8cqw,16px);cursor:pointer;z-index:5}
+#lds .ldnav{position:absolute;top:46%;width:3.4cqw;height:6cqw;min-width:24px;border-radius:1cqw;border:1px solid rgba(217,180,90,.7);background:rgba(40,20,40,.75);color:#ffe2a0;font-size:clamp(11px,1.6cqw,15px);cursor:pointer;z-index:5}
+#lds .ldnav.prev{left:2.2%}#lds .ldnav.next{right:2.2%}#lds .ldnav:disabled{opacity:.3}
+#lds .ldpage{position:absolute;top:12%;height:76%;display:flex;flex-direction:column}
+#lds .ldpage.l{left:14%;width:33%;overflow-y:auto;touch-action:pan-y}#lds .ldpage.l *{touch-action:pan-y}#lds .ldpage.r{left:56%;width:31%;align-items:center;text-align:center;gap:.8cqw}
+#lds .ldt{font-weight:800;font-size:clamp(12px,1.9cqw,18px);color:#5a2a08;text-align:center}
+#lds .ldst{font-weight:800;font-size:clamp(11px,1.6cqw,15px);text-align:center;margin-bottom:.6cqw}
+#lds .lds{font-weight:800;font-size:clamp(9.5px,1.35cqw,13px);color:#7a4a14;margin-top:.6cqw;border-bottom:1px solid rgba(122,74,20,.3)}
+#lds ol{list-style:none;margin:.4cqw 0;padding:0;display:flex;flex-direction:column;gap:.45cqw}
+#lds li{display:flex;align-items:center;gap:.8cqw;font-size:clamp(9px,1.3cqw,12.5px)}#lds li b{flex:none;width:2.2cqw;height:2.2cqw;min-width:15px;min-height:15px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.9em;color:#fff}
+#lds li.ok b{background:#2f9a4a}#lds li.no b{background:#c8302a}#lds li span{flex:1}#lds li i{font-style:normal;font-weight:700;color:#8a6a3a;font-size:.9em}
+#lds li.ok span{color:#2a6a32}#lds li.no span{color:#6a3a22}
+#lds .ldgo{margin-top:auto;align-self:center;padding:1cqw 2.4cqw;border-radius:1.2cqw;border:1.5px solid #8a6a3a;background:rgba(120,100,80,.35);color:#7a6a5a;font-weight:800;font-size:clamp(10px,1.5cqw,14px)}
+#lds .ldgo.ready{border-color:#ffd56a;background:linear-gradient(#c8861e,#8a4a10);color:#fff6d0;cursor:pointer;animation:ldGlow 1.1s ease-in-out infinite}@keyframes ldGlow{0%,100%{box-shadow:0 0 6px rgba(255,214,106,.6)}50%{box-shadow:0 0 22px rgba(255,214,106,1),0 0 40px rgba(255,180,60,.6)}}
+#lds .ldstamp{margin-top:auto;align-self:center;padding:.6cqw 2cqw;border:2px solid #c8302a;border-radius:.8cqw;color:#c8302a;font-weight:900;font-size:clamp(11px,1.7cqw,16px);transform:rotate(-6deg);letter-spacing:2px}
+#lds .ldbadge img{width:12cqw;height:12cqw;object-fit:contain;filter:drop-shadow(0 0 6px rgba(255,214,106,.7))}#lds .ldbadge img.dim{filter:grayscale(.8) brightness(.8);opacity:.7}
+#lds .ldnm{font-weight:800;font-size:clamp(11px,1.7cqw,16px);color:#5a2a08}#lds .ldp{font-size:clamp(9px,1.25cqw,12px);line-height:1.5}#lds .ldp.cur{color:#7a4a14;font-weight:700}#lds .ldpg{margin-top:auto;font-size:clamp(8px,1.1cqw,11px);color:#8a6a3a}
+#lds .ldfx{position:absolute;left:56%;top:8%;width:31%;aspect-ratio:1;pointer-events:none;mix-blend-mode:screen;background:url(../assets/fx/lds-up.webp) 0 0/400% 100% no-repeat;opacity:0;z-index:4}
+#lds .ldfx.on{animation:ldFx 1s steps(1) forwards}
+@keyframes ldFx{0%{opacity:1;background-position:0 0}22%{background-position:33.333% 0}45%{background-position:66.666% 0}70%{background-position:100% 0}99%{opacity:1}100%{opacity:0;background-position:100% 0}}
+#lds .ldflip{position:absolute;top:5cqw;height:45cqw;width:39cqw;transform-style:preserve-3d;z-index:3;pointer-events:none}
+#lds .ldflip i{position:absolute;inset:0;backface-visibility:hidden;background-image:url(../assets/ui/lds-bg.webp);background-size:100cqw 56.25cqw}
+#lds .ldflip i::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(60,30,10,.35),rgba(255,255,255,0) 30%,rgba(60,30,10,.12))}
+#lds .ldflip.fwd{left:50cqw;transform-origin:0 50%;animation:ldFlipF .7s ease-in-out forwards}#lds .ldflip.fwd .a{background-position:-50cqw -5cqw}#lds .ldflip.fwd .b{background-position:-11cqw -5cqw;transform:rotateY(180deg)}
+#lds .ldflip.back{left:11cqw;transform-origin:100% 50%;animation:ldFlipB .7s ease-in-out forwards}#lds .ldflip.back .a{background-position:-11cqw -5cqw}#lds .ldflip.back .b{background-position:-50cqw -5cqw;transform:rotateY(180deg)}
+@keyframes ldFlipF{from{transform:rotateY(0)}to{transform:rotateY(-180deg)}}@keyframes ldFlipB{from{transform:rotateY(0)}to{transform:rotateY(180deg)}}

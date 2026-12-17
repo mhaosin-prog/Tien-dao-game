@@ -77,6 +77,7 @@ function syncWeapon(){P.weapon=null;for(const id of EQUIP){const it=id&&ITEMS[id
   if(!sel)return;const it=ITEMS[sel.id];
   if(it.dpky){openKy();return}
   if(it.tdduoc){bookOpen('duoc');return}
+  if(it.ldsb){openLDS();return}
   if(it.dpv){openFragment(sel.id);closeInfo();return}
   if(it.use){if(it.lo?takeOutFurnace(sel.id):it.profBook?learnProf(sel.id):it.learn?(it.kp?learnKP(sel.id):learnTP(sel.id)):usePill(sel.id)){invTake(sel.id,1);closeInfo();renderBag()}return}
   if(sel.from==='bag'){
