@@ -17,10 +17,12 @@ function calcStats(){
   :{hp:100,mp:0,def:0,atk:8,cr:5,cd:150};   // Phàm Nhân
  s.tAtk=sumA(P.tr.atk);s.tDef=sumA(P.tr.def);s.tSpd=sumA(P.tr.spd);
  s.atk+=s.tAtk;s.def+=s.tDef;s.spd=100+s.tSpd;
- s.soul=L>0?5+3*L:3;   // Linh Hồn: Luyện Khí còn thấp (8 → 41), sau này thành Thần Thức
+ s.soul=L>0?SOUL_LK[Math.min(12,L)-1]:5;   // Linh Hồn tăng theo tu vi, nhảy mạnh khi qua kỳ; đạt 50 (Luyện Khí Hậu Kỳ) mới luyện đan được
  s.watk=W?W.atk:0;s.wcr=W?(W.cr||0):0;s.atkT=s.atk+s.watk;s.crT=s.cr+s.wcr;if(typeof buffMod==='function')buffMod(s);if(typeof elemMod==='function')elemMod(s);if(typeof tpMod==='function')tpMod(s);return s;
 }
 let ST=calcStats();
+const SOUL_LK=[10,14,18,26,30,34,50,54,58,72,76,80];   // Luyện Khí tầng 1–12: Sơ · Trung · Hậu · Đỉnh Phong
+const SOUL_ALC=50;   // linh hồn tối thiểu để luyện đan
 function refreshStats(){ST=calcStats();P.hp=Math.min(P.hp,ST.hp);P.mp=Math.min(P.mp||0,ST.mp)}
 const mpRate=()=>ST.mp>0?(P.med?MP_MED:MP_IDLE)*rootMult()*(typeof tpMpMul==='function'?tpMpMul():1):0;
 // ===== luyện tập =====

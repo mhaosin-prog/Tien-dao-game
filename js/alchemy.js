@@ -18,7 +18,7 @@ const ALC={f:null,slots:Array(ALC_N).fill(null),sel:null};   // sel: đan phươ
 const used=id=>ALC.slots.filter(s=>s===id).length;
 function openAlchemy(f){ALC.f=f;ALC.slots=Array(ALC_N).fill(null);const it=ITEMS[f.id];
  document.getElementById('alcT').textContent='⚗️ Luyện Đan · '+it.name;const img=document.getElementById('alcLoImg');img.src=withVer(it.icon);
- alc.hidden=false;renderAlc()}
+ alc.hidden=false;renderAlc();if(ST.soul<SOUL_ALC)toast('Linh Hồn '+ST.soul+'/'+SOUL_ALC+': chưa đủ hồn lực luyện đan, tỉ lệ thành đan chỉ 0,1% (Linh Hồn 50 ở Luyện Khí Hậu Kỳ)')}
 function renderAlc(){
  alc.querySelectorAll('.alcs').forEach((b,i)=>{const id=ALC.slots[i];b.classList.toggle('full',!!id);
   b.innerHTML=id?'<img src="'+withVer(ITEMS[id].icon)+'" alt="">':'<span class="plus">+</span>';b.title=id?ITEMS[id].name:''});
@@ -122,7 +122,7 @@ function stageHeat(f){MG.fire=f;
    mini.querySelector('.mgside').innerHTML='<div class="mgres bad">💥 Nổ lò!<br><small>Hỏa hầu lệch quá xa, dược liệu hóa tro.</small></div><button class="mggo">Đóng</button>';mini.querySelector('.mggo').onclick=mgClose;return}
   SFX.play(MG.heat===1?'perfect':'step');mini.querySelector('.mgside').innerHTML='<div class="mgres '+(MG.heat===1?'ok':'mid')+'">'+(MG.heat===1?'Hỏa hầu vừa vặn':'Hỏa hầu hơi lệch')+'<br><small>Hệ số nhiệt ×'+String(MG.heat).replace('.',',')+'</small></div><button class="mggo">Tinh luyện ›</button>';
   mini.querySelector('.mggo').onclick=stageRefine}}
-function stageRefine(){const T=1.1+ST.soul*.03;   // chu kỳ co giãn (giây): linh hồn cao → chậm
+function stageRefine(){const T=1.1+ST.soul*.025;   // chu kỳ co giãn (giây): linh hồn cao → chậm
  mini.innerHTML='<div class="mgt">③ Tinh luyện dược liệu · Linh Hồn '+ST.soul+'</div><div class="mgrow"><canvas class="mgc ring" width="300" height="300"></canvas><div class="mgside"><div class="mghint">Bấm khi vòng sáng<br>thu nhỏ sát tâm</div><button class="mggo">Tinh Luyện</button></div></div>';
  const cv=mini.querySelector('canvas'),g=cv.getContext('2d');fitCv(cv);const R0=12,R1=138,C=150;let t=0,last=performance.now(),r=R1;
  const pct=()=>Math.max(1,Math.min(99,Math.round(100*(1-(r-R0)/(R1-R0)))));
@@ -137,14 +137,15 @@ function stageRefine(){const T=1.1+ST.soul*.03;   // chu kỳ co giãn (giây): 
 // không có đan phương vẫn luyện được (mò mẫm / hỏi người khác): hệ số ×0,3, thành công → ngộ ra Hoàn Mỹ.
 // Bảng tổng kết hiện hệ số theo đan phương đang chọn, không theo tổ hợp thật, để không lộ tổ hợp đúng hay sai trước khi khai lò.
 const DP_NONE=.3;
-function stageResult(){const p=MG.p,n=p?dpN(p.k):0,rf=n>=2?DP_F[Math.min(5,n)]:DP_NONE,rate=Math.round(MG.ess*rf*MG.heat);
- const sn=ALC.sel?dpN(ALC.sel):0,sf=sn>=2?DP_F[Math.min(5,sn)]:DP_NONE,shown=Math.round(MG.ess*sf*MG.heat);
+function stageResult(){const p=MG.p,n=p?dpN(p.k):0,rf=n>=2?DP_F[Math.min(5,n)]:DP_NONE,rate=ST.soul<SOUL_ALC?0.1:Math.round(MG.ess*rf*MG.heat);
+ const weak=ST.soul<SOUL_ALC;   // linh hồn dưới 50: hồn lực không khống chế nổi lò đan, tỉ lệ chỉ 0,1%
+ const sn=ALC.sel?dpN(ALC.sel):0,sf=sn>=2?DP_F[Math.min(5,sn)]:DP_NONE,shown=weak?0.1:Math.round(MG.ess*sf*MG.heat);
  const tier=MG.ess>=76?'Cực phẩm tinh hoa':MG.ess>=51?'Thượng phẩm tinh hoa':MG.ess>=26?'Trung phẩm tinh hoa':'Hạ phẩm tinh hoa';
  mini.innerHTML='<div class="mgt">④ Đan thành</div><div class="mgsum">'+
   '<div><span>Tinh hoa</span><b>'+MG.ess+'% <small>'+tier+'</small></b></div>'+
   '<div><span>Hỏa hầu</span><b>×'+String(MG.heat).replace('.',',')+'</b></div>'+
   '<div><span>Đan phương</span><b>'+(sn>=2?'×'+String(sf).replace('.',',')+' <small>'+DP_LV[Math.min(5,sn)][0]+'</small>':'×0,3 <small>Không có · mò mẫm</small>')+'</b></div>'+
-  '<div class="tot"><span>Tỉ lệ thành đan</span><b>'+shown+'%'+'</b></div></div><button class="mggo">⚗️ Khai Lò</button>';
+  '<div class="tot"><span>Tỉ lệ thành đan</span><b>'+String(shown).replace('.',',')+'%'+'</b></div>'+(weak?'<div class="warn">Linh Hồn '+ST.soul+'/'+SOUL_ALC+': hồn lực chưa đủ khống chế lò đan (cần Luyện Khí Hậu Kỳ)</div>':'')+'</div><button class="mggo">⚗️ Khai Lò</button>';
  mini.querySelector('.mggo').onclick=e=>{e.currentTarget.disabled=true;document.getElementById('alcLo').classList.add('busy');SFX.play('ascend');
   setTimeout(()=>{document.getElementById('alcLo').classList.remove('busy');MG.done=1;
    const lo=ITEMS[ALC.f.id].lo||1;let msg,ok=false;

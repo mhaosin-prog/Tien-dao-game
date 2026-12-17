@@ -617,3 +617,4 @@ body:not(.playing) #ctxB,#ctxB.off{display:none}
 #book .bkp{font-size:clamp(9.5px,1.3cqw,12.5px);line-height:1.5;color:#4a3518}#book .bkp i{font-style:normal;font-weight:800;color:#7a4a14}#book .bkp a{color:#a0401a;font-weight:700;text-decoration:underline;cursor:pointer}#book .bkp.ok{color:#a06a10;font-weight:800}
 #book .bkl{margin:0;padding-left:2.4cqw;display:flex;flex-direction:column;gap:.5cqw}#book .bkl li{font-size:clamp(10px,1.35cqw,13px)}#book .bkl li>*{vertical-align:middle}
 #book .bkl img{width:3.2cqw;height:3.2cqw;object-fit:contain;margin-right:.6cqw}#book .bkl i{font-style:normal;font-size:.8em;color:#8a6a3a;margin-left:.6cqw}#book .bkl li.unk span{color:#9a8a72;font-weight:800;letter-spacing:2px}#book .bkl li.new span{color:#1a7a3a;font-weight:800}
+#alc .mgsum .warn{border:0;color:#ff9a7a;font-size:clamp(9px,1.6cqw,11px);justify-content:center;text-align:center}

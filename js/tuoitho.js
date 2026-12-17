@@ -27,7 +27,7 @@ const NGO_C=['#9a9a9a','#b8b8b8','#8ff0b0','#6fe0a0','#6ab8ff','#4a9cff','#c07af
 P.ngo=null;
 function rollNgo(){let r=Math.random()*100;for(let i=0;i<9;i++){r-=NGO_P[i];if(r<0)return i}return 2}
 // hệ số lĩnh ngộ công pháp: ngộ tính × linh hồn (linh hồn bù tối đa +30%: SS có linh hồn cao vẫn chưa bằng SSS)
-const soulF=()=>1+Math.min(.3,(ST.soul||0)/200);
+const soulF=()=>1+Math.min(.3,(ST.soul||0)/400);
 const ngoF=()=>NGO_F[P.ngo==null?2:P.ngo];
 {const _sc=showCard;showCard=function(){_sc();if(RT.res){if(P.ngo==null)P.ngo=rollNgo();const el=document.getElementById('rcSub');
  el.innerHTML=el.textContent+' · Ngộ Tính <b style="color:'+NGO_C[P.ngo]+'">'+NGO[P.ngo]+'</b>'}}}
