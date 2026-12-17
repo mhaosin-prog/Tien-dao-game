@@ -1,0 +1,51 @@
+// ===== Từ Điển: Dược Liệu và Đan Phương (một cuốn sách mở hai trang) =====
+// Từ Điển Dược Liệu: đủ 46 vị, vị chưa từng có trong nhẫn chỉ hiện bóng đen và tên. Có vào nhẫn lần đầu → mở khóa, có thông báo.
+// Từ Điển Đan Phương: đan chưa từng thấy đen hoàn toàn (???), đang dang dở sáng mờ, Hoàn Mỹ sáng rực. Ghi được / lên bậc → thông báo.
+const HERB_ALL=[...Array(30)].map((_,i)=>'duoc-n1-'+String(i+1).padStart(2,'0')).concat([...Array(16)].map((_,i)=>'duoc-n2-'+String(i+1).padStart(2,'0')));
+P.seenH={};
+ITEMS['td-duoc']={id:'td-duoc',name:'Từ Điển Dược Liệu',cat:'phuong',type:'Bảo vật · Từ điển',grade:'Nhất Phẩm',icon:'assets/recipe/tudien-duoc.png',
+ main:['Dược liệu đã biết','—'],sub:[],sec2:'✦ Thông tin',desc:'Cuốn từ điển ghi chép mọi dược liệu trong thiên hạ. Dược liệu từng qua tay (có trong Nhẫn Trữ Vật) sẽ hiện rõ hình dạng và công dụng; chưa từng gặp chỉ là một bóng đen.',use:1,useTxt:'📖 Mở Từ Điển',tdduoc:1,nosell:1};
+// thông báo gộp: nhiều vị cùng lúc (ví dụ nút quản trị) chỉ báo một lần
+let tdQ=[],tdT=0;
+function tdNote(s){tdQ.push(s);clearTimeout(tdT);tdT=setTimeout(()=>{const q=tdQ;tdQ=[];toast(q.length===1?q[0]:q[0].split(':')[0]+': mở khóa '+q.length+' mục mới');SFX.play('perfect')},60)}
+{const _ia=invAdd;invAdd=function(id,n){const r=_ia(id,n);if(r&&ITEMS[id]&&ITEMS[id].cat==='lieu'&&!P.seenH[id]){P.seenH[id]=1;if(started)tdNote('📗 Từ Điển Dược Liệu: mở khóa '+ITEMS[id].name)}return r}}
+{const _g=dpGiveKy;dpGiveKy=function(){_g();if(!invN('td-duoc'))invAdd('td-duoc',1)}}
+// theo dõi Từ Điển Đan Phương: ghi chép mới / lên bậc
+let dpSeen={};
+setInterval(()=>{if(!started)return;for(const p of PILLS){if(!p.recipe)continue;const n=dpN(p.k),o=dpSeen[p.k]||0;if(n!==o){dpSeen[p.k]=n;
+ if(n>o)tdNote('📕 Từ Điển Đan Phương: '+(o?p.name+' lên '+DP_LV[n][0]+' '+DP_LV[n][1]+'%':'ghi chép '+p.name+' ('+DP_LV[n][0]+' '+DP_LV[n][1]+'%)'))}}},700);
+// ===== giao diện sách =====
+const book=document.createElement('div');book.id='book';book.hidden=true;
+book.innerHTML='<div class="bkbox"><div class="bktabs"><button data-m="duoc">📗 Dược Liệu</button><button data-m="dan">📕 Đan Phương</button></div><button class="bkx" id="bkX">✕</button>'+
+ '<div class="bkpage l"><div class="bkt" id="bkT"></div><div class="bkgrid" id="bkG"></div></div><div class="bkpage r" id="bkR"></div></div>';
+document.body.appendChild(book);
+const $b=id=>document.getElementById(id);let BK={m:'duoc',sel:null,fresh:null};
+function bookOpen(m,sel,fresh){BK={m,sel:sel||null,fresh:fresh||null};book.hidden=false;bookRender()}
+function bookRender(){const m=BK.m;book.querySelectorAll('.bktabs button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));
+ if(m==='duoc'){const n=HERB_ALL.filter(h=>P.seenH[h]).length;$b('bkT').innerHTML='Từ Điển Dược Liệu <small>'+n+'/'+HERB_ALL.length+'</small>';
+  $b('bkG').innerHTML=HERB_ALL.map((h,i)=>(i===0?'<div class="bksec">Nhất Phẩm</div>':i===30?'<div class="bksec">Nhị Phẩm</div>':'')+'<button class="bkc'+(P.seenH[h]?'':' dark')+(BK.sel===h?' sel':'')+'" data-id="'+h+'"><img src="'+withVer(ITEMS[h].icon)+'" alt=""><b>'+ITEMS[h].name+'</b></button>').join('')}
+ else{const ks=PILLS.filter(p=>p.recipe),seen=ks.filter(p=>dpN(p.k)).length,full=ks.filter(p=>dpN(p.k)>=5).length;$b('bkT').innerHTML='Từ Điển Đan Phương <small>'+seen+'/'+ks.length+' · Hoàn Mỹ '+full+'</small>';
+  $b('bkG').innerHTML=ks.map(p=>{const n=dpN(p.k);return '<button class="bkc '+(n>=5?'full':n?'part':'dark')+(BK.sel===p.k?' sel':'')+'" data-id="'+p.k+'"><img src="'+withVer(p.icon)+'" alt=""><b>'+(n?p.name:'???')+'</b>'+(n?'<small>'+DP_LV[n][1]+'%</small>':'')+'</button>'}).join('')}
+ $b('bkG').querySelectorAll('.bkc').forEach(b=>b.onclick=()=>{BK.sel=b.dataset.id;BK.fresh=null;bookRender()});
+ $b('bkR').innerHTML=m==='duoc'?herbPage(BK.sel):danPage(BK.sel)}
+function herbPage(h){if(!h)return '<div class="bkhint">Chọn một dược liệu bên trái để xem.</div>';const it=ITEMS[h],seen=P.seenH[h],n2=h.includes('-n2-');
+ const src=[];if(DL_HERBS.includes(h.slice(5)))src.push('Dược Lão bán');if(SEED_OF.includes(h.slice(5)))src.push('Trồng được ở Gia Viên');src.push(n2?'Mọc hiếm ở khu boss Huyết Nha Lĩnh':'Mọc ngoài Hoang Dã');
+ if(!seen)return '<div class="bkhd"><img class="dark" src="'+withVer(it.icon)+'" alt=""><div><b>'+it.name+'</b><small>'+it.grade+'</small></div></div><div class="bkp">Chưa từng có trong Nhẫn Trữ Vật, hình dạng và công dụng còn là bí ẩn.</div><div class="bkp"><i>Gợi ý:</i> '+src.join(' · ')+'.</div>';
+ const use=PILLS.filter(p=>p.recipe&&dpKnown(p.k).some(i=>p.recipe[i]===h));
+ return '<div class="bkhd"><img src="'+withVer(it.icon)+'" alt=""><div><b>'+it.name+'</b><small>'+it.grade+' · Dược tính: '+it.main[1]+'</small><small>Giá: 💎 '+it.price+' · Thu mua 💎 '+it.sell+' · Đang có: '+invN(h)+'</small></div></div>'+
+  '<div class="bkp">'+it.desc+'</div><div class="bkp"><i>Nguồn:</i> '+src.join(' · ')+'.</div>'+
+  '<div class="bkp"><i>Dùng trong:</i> '+(use.length?use.map(p=>'<a data-k="'+p.k+'">'+p.name+'</a>').join(', '):'chưa biết đan phương nào dùng vị này')+'</div>'}
+function danPage(k){if(!k)return '<div class="bkhint">Chọn một đan phương bên trái để xem.</div>';const p=ITEMS['dan-'+k],kn=dpKnown(k),n=kn.length;
+ if(!n)return '<div class="bkhd"><img class="dark" src="'+withVer(p.icon)+'" alt=""><div><b>???</b><small>Nhất Phẩm</small></div></div><div class="bkp">Chưa từng thấy đan phương này. Mua Tàn Phương ở Đan Lão, hoặc tự mò mẫm luyện thành để ngộ ra.</div>';
+ const L=DP_LV[n],fr=BK.fresh||[];
+ return '<div class="bkhd"><img src="'+withVer(p.icon)+'" alt=""><div><b>'+p.name+'</b><small>'+L[0]+' · tỉ lệ đan phương '+L[1]+'%</small><small>'+p.main[0]+': '+p.main[1]+'</small><small>Hỏa hầu: <em>'+heatName(heatBand(p)[0])+'</em></small></div></div>'+
+  '<ol class="bkl">'+p.recipe.map((h,i)=>kn.includes(i)?'<li'+(fr.includes(i)?' class="new"':'')+'><img src="'+withVer(ITEMS[h].icon)+'" alt=""><span>'+ITEMS[h].name+'</span><i>'+(invN(h)?'Có '+invN(h):'Chưa có')+'</i></li>':'<li class="unk"><span>???</span></li>').join('')+'</ol>'+
+  (n<5?'<div class="bkp">Còn '+(5-n)+' vị "???". Mua thêm Tàn Phương để kết hợp, hoặc đoán đúng và luyện thành để ngộ ra Hoàn Mỹ.</div>':'<div class="bkp ok">✦ Hoàn Mỹ Đan Phương</div>')}
+book.addEventListener('click',e=>{const t=e.target.closest('.bktabs button');if(t){BK={m:t.dataset.m,sel:null,fresh:null};bookRender();return}
+ const a=e.target.closest('a[data-k]');if(a){BK={m:'dan',sel:a.dataset.k,fresh:null};bookRender()}});
+$b('bkX').addEventListener('click',()=>{book.hidden=true});
+book.addEventListener('pointerdown',e=>{if(e.target===book)book.hidden=true});
+// Từ Điển Đan Phương cũ (bảng nhỏ) chuyển sang mở sách
+openKy=()=>bookOpen('dan');
+viewRecipe=(k,fresh)=>{dpView.hidden=true;bookOpen('dan',k,fresh)};
+{const _of=openFragment;openFragment=function(id){book.hidden=true;return _of(id)}}

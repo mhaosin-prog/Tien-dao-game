@@ -59,7 +59,7 @@ const dpp=id=>document.getElementById(id);
 function dpPickList(){const ks=PILLS.filter(p=>p.recipe&&dpN(p.k)>=2);dpp('dppT').textContent='📜 Chọn đan phương';dpp('dppBk').hidden=true;
  dpp('dppB').innerHTML=ks.length?'<div class="kygrid">'+ks.map(p=>{const n=dpN(p.k);return '<button class="kyc '+(n>=5?'full':'part')+(ALC.sel===p.k?' sel':'')+'" data-k="'+p.k+'"><img src="'+withVer(p.icon)+'" alt=""><b>'+p.name+'</b><small>'+DP_LV[n][0]+' '+DP_LV[n][1]+'%</small></button>'}).join('')+'</div>'+
   (ALC.sel?'<button class="dpgo ghost" id="dppNone">Bỏ chọn đan phương</button>':'')
-  :'<div class="tpempty">Đan Phương Ký chưa có đan phương nào.<br>Mua Tàn Phương ở Đan Lão rồi mở xem trong Nhẫn Trữ Vật.</div>';
+  :'<div class="tpempty">Từ Điển Đan Phương chưa có đan phương nào.<br>Mua Tàn Phương ở Đan Lão rồi mở xem trong Nhẫn Trữ Vật.</div>';
  dpp('dppB').querySelectorAll('.kyc').forEach(b=>b.onclick=()=>dpPickOne(b.dataset.k));
  if(dpp('dppNone'))dpp('dppNone').onclick=()=>{ALC.sel=null;dpPick.hidden=true;renderAlc()};
  dpPick.hidden=false}
