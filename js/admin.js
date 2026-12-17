@@ -19,6 +19,8 @@ adm.innerHTML=`<div class="admbox"><div class="admbar"><span>⚙️ Hệ Thống
  <label class="admsw"><input type="checkbox" data-k="stone"><i></i>+9999 Linh Thạch</label>
  <div class="admrow"><button id="admHerb">🌿 +5 dược liệu</button><button id="admSeed">🌱 +5 hạt giống</button></div>
  <div class="admrow"><button id="admDp">📜 Đủ đan phương Hoàn Mỹ</button></div>
+ <div class="admsec">⚗️ Luyện Đan Sư</div>
+ <div class="admgrid" id="admLds"><button data-s="0">Chưa</button>${[1,2,3,4,5,6,7,8,9].map(s=>'<button data-s="'+s+'">'+['','Nhất','Nhị','Tam','Tứ','Ngũ','Lục','Thất','Bát','Cửu'][s]+'</button>').join('')}</div>
 </div></div>`;
 document.body.appendChild(adm);
 function admSetLv(L){
@@ -89,3 +91,9 @@ admBtn.addEventListener('click',()=>{if(started)admEls()});
 document.getElementById('admHerb').addEventListener('click',()=>{for(const it of HERBS)invAdd(it.id,5);toast('+5 mỗi loại dược liệu');charPanel.refresh()});
 document.getElementById('admDp').addEventListener('click',()=>{for(const it of DPS)P.dpk[it.dpOf]=[0,1,2,3,4];toast('Đan Phương Ký: đủ 20 Hoàn Mỹ Đan Phương');charPanel.refresh()});
 document.getElementById('admSeed').addEventListener('click',()=>{for(const it of SEEDS)invAdd(it.id,5);toast('+5 mỗi loại hạt giống');charPanel.refresh()});
+
+// thử danh hiệu: đặt thẳng Luyện Đan Sư Nhất → Cửu Tinh (Chưa = bỏ nghề)
+document.getElementById('admLds').addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(!b)return;const s=+b.dataset.s,d=P.prof.dan;
+ d.on=s?1:0;d.star=s;d.exp=0;if(s){P.title='dan'}else if(P.title==='dan')P.title=null;titleCache={};renderTitles();
+ document.querySelectorAll('#admLds button').forEach(x=>x.classList.toggle('on',x===b));
+ toast(s?'Luyện Đan Sư · '+STAR_N[s]+' Tinh ('+GIAI[giaiOf(s)]+')':'Đã bỏ nghề Luyện Đan Sư')});

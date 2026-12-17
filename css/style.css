@@ -591,3 +591,5 @@ body:not(.playing) #ctxB,#ctxB.off{display:none}
 #stFull .srow .sn{color:#c9bfa6;white-space:nowrap}#stFull .srow .sn i{font-style:normal;display:inline-block;width:20px;font-size:12px}#stFull .srow .sn small{font-size:10px;color:#7fb8a6;margin-left:3px;font-weight:600}
 #stFull .srow .sv{font-weight:800;color:var(--ink);white-space:nowrap}#stFull .srow .sv em{font-style:normal;color:#7fe0a0;font-weight:700;margin-left:3px;font-size:11px}#stFull .srow .sv em.dp{color:#9fd0ff}
 #cpStats .sv em.dp{display:none}
+#adm .admgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:4px 0}#adm .admgrid button{padding:6px 0;font-size:12px}#adm .admgrid button.on{outline:2px solid #ffd56a}
+#adm .admgrid button{height:30px;border:1px solid rgba(217,180,90,.6);background:rgba(60,45,15,.55);color:#ffe2a0}
