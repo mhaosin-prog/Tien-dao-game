@@ -23,18 +23,36 @@ function updateWildHerbs(dt){
  // nút hái
  const ok=scene==='wild'&&started&&!P.lock&&!P.ks&&P.ko<=0&&!FD.to;let best=null,bd=80;
  if(ok)for(const h of WHERB){const d=Math.hypot(P.x-h.x,(P.y-h.y)*1.2);if(d<bd){bd=d;best=h}}
- whAct=best;setHid(pickBtn,!best);
+ updatePick(dt);
+ whAct=P.pick?null:best;setHid(pickBtn,!whAct);
  if(best){const t='🌿 Hái '+ITEMS[best.id].name;if(pickBtn._t!==t){pickBtn._t=t;pickBtn.querySelector('b').textContent=t}}
 }
-pickBtn.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();const h=whAct;if(!h||P.ks)return;
- setMed(0);P.atk=0;P.dash=0;const a=Math.atan2(h.y-P.y,h.x-P.x);P.dir=angDir(a);P.ks={k:'f-pick',t:0,T:.7,a,tg:null,ev:0,hit:new Set(),herb:h}});
-KPD['f-pick']={T:.7};KP_EV['f-pick']=[.4];
-const _whEvent=kpEvent;kpEvent=function(K,d){if(K.k!=='f-pick')return _whEvent(K,d);const h=K.herb,i=WHERB.indexOf(h);if(i<0)return;
- WHERB.splice(i,1);const it=ITEMS[h.id],n=h.rare?1:1+(Math.random()<.35?1:0);
- if(INV.length>=INV_CAP&&!invN(h.id)){toast('Nhẫn trữ vật đã đầy');WHERB.push(h);return}
- invAdd(h.id,n);floats.push({x:h.x,y:h.y-40,t:1.1,s:'+'+n+' '+it.name,c:h.rare?'#ffb0ff':'#bfeec0',big:h.rare?1:0});
- spark(h.x,h.y-20,h.rare?'#ffb0ff':'#bfeec0',h.rare?14:6,70,.6,30);SFX.play(h.rare?'perfect':'absorb');charPanel.refresh()};
-const _whSprite=kpSprite;kpSprite=function(){const K=P.ks;if(K&&K.k==='f-pick'){const t=K.t;return [KP_IMG.hauthu,KP_DIM.hauthu[0],KP_DIM.hauthu[1],t<.2?0:t<.55?2:3]}return _whSprite()};
+// hái cần thời gian: Nhất Phẩm 3 giây, Nhị Phẩm 20 giây. Di chuyển, đánh, Phóng hay bị tấn công đều làm ngắt.
+// Hái Nhị Phẩm trong khu boss làm lộ thân (Ám tàng hình mất tác dụng) suốt lúc hái.
+const PICK_T={0:3,1:20};
+pickBtn.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();const h=whAct;if(!h||P.ks||P.pick)return;
+ setMed(0);P.atk=0;P.dash=0;P.dir=angDir(Math.atan2(h.y-P.y,h.x-P.x));P.pick={h,t:0,T:PICK_T[h.rare]};
+ if(h.rare){elReveal();toast('Linh khí dược liệu dao động… bị phát hiện rồi!')}});
+const movingInput=()=>!!(joy.x||joy.y||(typeof held!=='undefined'&&(held.left||held.right||held.up||held.down)));
+function pickCancel(why){const k=P.pick;P.pick=null;floats.push({x:P.x,y:P.y-150,t:.9,s:why||'Bị ngắt',c:'#ff9a8a'})}
+function updatePick(dt){
+ const k=P.pick;if(!k)return;
+ if(scene!=='wild'||WHERB.indexOf(k.h)<0){P.pick=null;return}
+ if(P.hurt>0){pickCancel('Bị tấn công, ngắt hái');return}
+ if(movingInput()||P.ks||P.atk>0||P.dash>0||P.ko>0){pickCancel('Ngắt hái');return}
+ if(k.h.rare)elReveal();   // lộ thân suốt lúc hái
+ k.t+=dt;if(Math.random()<dt*(k.h.rare?10:5))spark(k.h.x+(Math.random()-.5)*26,k.h.y-16,k.h.rare?'#ffb0ff':'#bfeec0',1,40,.5,14);
+ if(k.t>=k.T){P.pick=null;const h=k.h,i=WHERB.indexOf(h),it=ITEMS[h.id],n=h.rare?1:1+(Math.random()<.35?1:0);
+  if(INV.length>=INV_CAP&&!invN(h.id)){toast('Nhẫn trữ vật đã đầy');return}
+  WHERB.splice(i,1);invAdd(h.id,n);floats.push({x:h.x,y:h.y-40,t:1.1,s:'+'+n+' '+it.name,c:h.rare?'#ffb0ff':'#bfeec0',big:h.rare?1:0});
+  spark(h.x,h.y-20,h.rare?'#ffb0ff':'#bfeec0',h.rare?14:6,70,.6,30);SFX.play(h.rare?'perfect':'absorb');charPanel.refresh()}
+}
+const _whSprite=kpSprite;kpSprite=function(){if(P.pick&&!P.ks){const f=Math.floor(P.pick.t*2.5)%2?2:3;return [KP_IMG.hauthu,KP_DIM.hauthu[0],KP_DIM.hauthu[1],f]}return _whSprite()};   // cúi xuống hái
+// thanh tiến độ hái trên đầu nhân vật
+function drawPickBar(){const k=P.pick;if(!k||scene!=='wild')return;const w=76,h=8,x=P.x-w/2,y=P.y+16,f=Math.min(1,k.t/k.T);
+ ctx.save();ctx.fillStyle='rgba(0,0,0,.65)';ctx.fillRect(x-2,y-2,w+4,h+4);ctx.fillStyle=k.h.rare?'#e08aff':'#8fe8a0';ctx.fillRect(x,y,w*f,h);
+ ctx.font='bold 11px system-ui';ctx.textAlign='center';ctx.lineWidth=3;ctx.strokeStyle='rgba(0,0,0,.75)';const s='Đang hái '+ITEMS[k.h.id].name+' · '+Math.ceil(k.T-k.t)+'s';
+ ctx.strokeText(s,P.x,y+h+14);ctx.fillStyle="#fff";ctx.fillText(s,P.x,y+h+14);ctx.restore()}
 function drawWildHerbs(){
  if(scene!=='wild')return;
  for(const h of WHERB){if(h.x<VIEW.x0-60||h.x>VIEW.x1+60||h.y<VIEW.y0-60||h.y>VIEW.y1+60)continue;
