@@ -35,9 +35,9 @@ const ngoF=()=>NGO_F[P.ngo==null?2:P.ngo];
 {const _pe=profExp;profExp=function(k,n){_pe(k,Math.max(1,Math.round(n*ngoF())))}}
 // ===== Công pháp: 5 cảnh giới lĩnh ngộ =====
 // Nhập Môn → Tiểu Thành → Trung Thành → Đại Thành → Viên Mãn. Kinh nghiệm cần (Hạ Phẩm) 150 · 400 · 800 · 1500; Trung Phẩm ×1,6; Thượng Phẩm ×2,5.
-// Uy lực ×1 · 1,12 · 1,25 · 1,4 · 1,6; Viên Mãn hồi chiêu −15%.
+// Sát thương +0% · +15% · +35% · +60% · +100%; Viên Mãn hồi chiêu −15%. (áp cho cả chưởng/rồng/thương ném/ngục đá bay ra sau khi tung chiêu và cọc gỗ)
 // Kinh nghiệm: tu luyện tiêu hao năm tháng (75/năm × ngộ tính × linh hồn) và mỗi lần thi triển +2 × ngộ tính.
-const KPM_N=['Nhập Môn','Tiểu Thành','Trung Thành','Đại Thành','Viên Mãn'],KPM_ST=[0,150,400,800,1500],KPM_DMG=[1,1.12,1.25,1.4,1.6];
+const KPM_N=['Nhập Môn','Tiểu Thành','Trung Thành','Đại Thành','Viên Mãn'],KPM_ST=[0,150,400,800,1500],KPM_DMG=[1,1.15,1.35,1.6,2];
 const KPM_COL=['#c8c8c8','#8ff0b0','#6ab8ff','#c07aff','#ffd84a'];
 const KP_YEAR_EXP=75;
 const kpGradeF=d=>d.ult?2.5:d.el?1.6:1;
@@ -48,12 +48,11 @@ function kpAddExp(id,n){if(!(id in P.kp.learned))return;const s0=kpStage(id),cap
  if(s1>s0){SFX.play('ascend');floats.push({x:P.x,y:P.y-180,t:1.8,s:ITEMS[id].name+' · '+KPM_N[s1],c:KPM_COL[s1]});if(s1===4){banner.s=ITEMS[id].name+' · Viên Mãn';banner.t=3}}}
 const kpDmgMul=k=>{const id='kp-'+k;return id in P.kp.learned?KPM_DMG[kpStage(id)]:1};
 // gắn vào sát thương, hồi chiêu và kinh nghiệm khi thi triển
-{const _kh=kHit;kHit=function(b,mul,o){return _kh(b,mul*(P.ks?kpDmgMul(P.ks.k):1),o)}}
 {const _kc=kpCast;kpCast=function(i,man){const id=P.kp.eq[i],had=id&&ITEMS[id].def.k,before=P.ks;const r=_kc(i,man);
   if(id&&P.ks&&P.ks!==before&&P.ks.k===had){kpAddExp(id,2*ngoF());if(kpStage(id)===4&&KCD[had]>0)KCD[had]*=.85}return r}}
 // ===== Ô công pháp (bên phải): mở thêm theo cảnh giới =====
-// Luyện Khí Sơ Kỳ 3 ô · Luyện Khí Hậu Kỳ +1 · Trúc Cơ Sơ Kỳ +1 · Trúc Cơ Hậu Kỳ +1 · Kim Đan Sơ Kỳ +1 …(mỗi cảnh giới Sơ Kỳ và Hậu Kỳ +1)
-const KP_CAP_BASE=3;
+// Luyện Khí Hậu Kỳ 1 ô · Trúc Cơ Sơ Kỳ 2 · Trúc Cơ Hậu Kỳ 3 · Kim Đan Sơ Kỳ 4 … (mỗi cảnh giới Sơ Kỳ và Hậu Kỳ +1) · Trúc Cơ Sơ Kỳ +1 · Trúc Cơ Hậu Kỳ +1 · Kim Đan Sơ Kỳ +1 …(mỗi cảnh giới Sơ Kỳ và Hậu Kỳ +1)
+const KP_CAP_BASE=0;   // chưa có ô nào trước Luyện Khí Hậu Kỳ
 const KP_CAP_STEPS=[[7,'Luyện Khí Hậu Kỳ'],[13,'Trúc Cơ Sơ Kỳ'],[19,'Trúc Cơ Hậu Kỳ'],[25,'Kim Đan Sơ Kỳ'],[31,'Kim Đan Hậu Kỳ'],[37,'Nguyên Anh Sơ Kỳ'],[43,'Nguyên Anh Hậu Kỳ'],[49,'Hóa Thần Sơ Kỳ'],[55,'Hóa Thần Hậu Kỳ']];
 const kpCap=()=>P.lv<1?0:KP_CAP_BASE+KP_CAP_STEPS.filter(s=>P.lv>=s[0]).length;
 const kpSlotReq=i=>i<KP_CAP_BASE?'Luyện Khí Tầng 1':KP_CAP_STEPS[i-KP_CAP_BASE]?KP_CAP_STEPS[i-KP_CAP_BASE][1]:'cảnh giới cao hơn';
@@ -65,7 +64,7 @@ document.body.appendChild(kpTrain);
 function openKPTrain(id){const it=ITEMS[id],s=kpStage(id),e=kpExpOf(id),full=s>=4,per=Math.round(KP_YEAR_EXP*ngoF()*soulF());
  const nx=full?kpNeed(id,4):kpNeed(id,s+1),pv=full?1:(e-kpNeed(id,s))/(nx-kpNeed(id,s));
  document.getElementById('ktT').textContent='🧘 Tu Luyện · '+it.name;
- document.getElementById('ktB').innerHTML='<div class="kttop"><img src="'+it.icon+'" alt=""><div><b style="color:'+KPM_COL[s]+'">'+KPM_N[s]+'</b><small>Uy lực ×'+String(KPM_DMG[s]).replace('.',',')+(s>=4?' · hồi chiêu −15%':'')+'</small>'+
+ document.getElementById('ktB').innerHTML='<div class="kttop"><img src="'+it.icon+'" alt=""><div><b style="color:'+KPM_COL[s]+'">'+KPM_N[s]+'</b><small>Sát thương '+(s?'+'+Math.round((KPM_DMG[s]-1)*100)+'%':'cơ bản')+(s<4?' · '+KPM_N[s+1]+': +'+Math.round((KPM_DMG[s+1]-1)*100)+'%':' · hồi chiêu −15%')+'</small>'+
   '<div class="ktbar"><i style="width:'+(pv*100).toFixed(1)+'%"></i><span>'+(full?'Viên Mãn':Math.floor(e)+' / '+nx)+'</span></div></div></div>'+
   '<div class="ktinfo">Ngộ Tính <b style="color:'+NGO_C[P.ngo==null?2:P.ngo]+'">'+NGO[P.ngo==null?2:P.ngo]+'</b> ×'+String(ngoF()).replace('.',',')+' · Linh Hồn '+ST.soul+' ×'+soulF().toFixed(2).replace('.',',')+' → <b>'+per+' kinh nghiệm / năm</b></div>'+
   '<div class="ktinfo">Tuổi '+Math.floor(P.age)+' / '+lifeMax()+' · còn '+Math.max(0,lifeLeft()).toFixed(1).replace('.',',')+' năm thọ nguyên</div>'+
@@ -80,5 +79,5 @@ kpTrain.addEventListener('pointerdown',e=>{if(e.target===kpTrain)kpTrain.hidden=
 // thêm nút Tu Luyện và cảnh giới lĩnh ngộ vào danh sách công pháp
 {const _op=openKPPick;openKPPick=function(slot,only){_op(slot,only);
  document.querySelectorAll('#kpList .tpr').forEach(r=>{const b=r.querySelector('button[data-id]');if(!b)return;const id=b.dataset.id,s=kpStage(id),tpi=r.querySelector('.tpi');
-  const tag=document.createElement('small');tag.className='kpm';tag.innerHTML='<b style="color:'+KPM_COL[s]+'">'+KPM_N[s]+'</b> · uy lực ×'+String(KPM_DMG[s]).replace('.',',');tpi.insertBefore(tag,tpi.children[1]);
+  const tag=document.createElement('small');tag.className='kpm';tag.innerHTML='<b style="color:'+KPM_COL[s]+'">'+KPM_N[s]+'</b> · sát thương '+(s?'+'+Math.round((KPM_DMG[s]-1)*100)+'%':'cơ bản');tpi.insertBefore(tag,tpi.children[1]);
   const t=document.createElement('button');t.className='kptr';t.textContent='Tu Luyện';t.onclick=e=>{e.stopPropagation();openKPTrain(id)};b.parentNode.insertBefore(t,b)})}}

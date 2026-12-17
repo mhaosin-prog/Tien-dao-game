@@ -77,7 +77,7 @@ function kpBooks(){for(const it of KPS){const c=makeKBook(it.def);it._img=c;try{
 if(bookImg.complete&&bookImg.naturalWidth)kpBooks();else bookImg.addEventListener('load',kpBooks);
 // ===== trạng thái =====
 P.kp={learned:{},eq:[null,null,null,null,null]};P.ks=null;
-const KCD={};const KPR=[];let KULT=0;   // hồi chiêu; hiệu ứng / đạn đang bay
+const KCD={};const KPR=[];KPR.push=function(...a){for(const o of a)if(P.ks&&o&&o.k!=='fx'&&typeof kpDmgMul==='function')o.km=kpDmgMul(P.ks.k);return Array.prototype.push.apply(this,a)};let KULT=0;   // hồi chiêu; hiệu ứng / đạn đang bay
 const wType=()=>!P.weapon?'quyen':P.weapon.img===spearAtkImg?'thuong':'kiem';
 function learnKP(id){
  if(!P.root||P.lv<1){toast('Cần đạt Luyện Khí Tầng 1 mới lĩnh ngộ được công pháp');return false}
@@ -183,13 +183,15 @@ function kpCast(i,man){
 // sát thương công pháp: Tấn Công × hệ số, trừ Phòng Thủ (vẫn tính luyện Tấn Công và hiệu ứng thuộc tính đang bật)
 function kHit(b,mul,o={}){
  if(!b||b.st==='dead')return;const pb=B;B=b;if(o.el)mul*=elPow();   // công pháp thuộc tính: nhân theo phẩm linh căn
- const crit=Math.random()*100<ST.crT;let dm=ST.atkT*mul*tpDmgMul()*(crit?ST.cd/100:1);dm=Math.max(1,Math.round(dm*defMul(ST.atkT,b.def||0)));
+ const crit=Math.random()*100<ST.crT;let dm=ST.atkT*mul*curKM()*tpDmgMul()*(crit?ST.cd/100:1);dm=Math.max(1,Math.round(dm*defMul(ST.atkT,b.def||0)));
  hitBoar(dm,{raw:1,kb:o.kb||18,stun:o.stun&&!b.boss?o.stun*(o.el?Math.sqrt(elSup(b)):1):0,crit,heavy:o.heavy});if(o.after&&b.st!=='dead')o.after(b,dm);B=pb;
 }
 const inCone=(b,x,y,a,r,half)=>{const dx=b.x-x,dy=b.y-y,dd=Math.hypot(dx,dy);if(dd>r+boarR(b))return false;let df=Math.atan2(dy,dx)-a;while(df>Math.PI)df-=6.2832;while(df<-Math.PI)df+=6.2832;return Math.abs(df)<half||dd<boarR(b)+20};
 const inLane=(b,x,y,ux,uy,len,w)=>{const rx=b.x-x,ry=b.y-y,al=rx*ux+ry*uy,sd=Math.abs(rx*uy-ry*ux);return al>-20&&al<len+boarR(b)&&sd<w/2+boarR(b)};
 function each(f){if(scene==='wild')for(const b of BOARS)if(b.st!=='dead')f(b)}
-function dumHit(x,y,r,mul){if(scene==='home'&&Math.hypot(DUM.x-x,(DUM.y-y)*1.4)<r+30){DUM.wb=.45;floats.push({x:DUM.x,y:DUM.y-DUM.h-10,t:.8,s:'-'+Math.round(ST.atkT*mul)});SFX.play('hit')}}
+let KMUL=0;   // hệ số cảnh giới lĩnh ngộ của chiêu đang gây sát thương (0 = lấy theo chiêu đang thi triển)
+const curKM=()=>KMUL||(P.ks&&typeof kpDmgMul==='function'?kpDmgMul(P.ks.k):1);
+function dumHit(x,y,r,mul){if(scene==='home'&&Math.hypot(DUM.x-x,(DUM.y-y)*1.4)<r+30){DUM.wb=.45;floats.push({x:DUM.x,y:DUM.y-DUM.h-10,t:.8,s:'-'+Math.round(ST.atkT*mul*curKM())});SFX.play('hit')}}
 const fxK=(sh,row,f0,f1,x,y,s,dur,rot,o={})=>KPR.push(Object.assign({k:'fx',sh,row,f0,f1,x,y,s,dur,rot,t:0},o));
 function kpEvent(K,d){   // thời điểm ra đòn của từng chiêu
  const a=K.a,ux=Math.cos(a),uy=Math.sin(a),cx=P.x,cy=P.y;
@@ -266,7 +268,7 @@ function updateKP(dt){
    if(K.t>=K.T)P.ks=null;
   }
  }
- for(let i=KPR.length-1;i>=0;i--){const e=KPR[i];e.t+=dt;if(stepKP(e,dt)===false)KPR.splice(i,1)}
+ for(let i=KPR.length-1;i>=0;i--){const e=KPR[i];e.t+=dt;KMUL=e.km||1;if(stepKP(e,dt)===false)KPR.splice(i,1)}KMUL=0;   // chưởng, rồng, thương ném, ngục đá… giữ hệ số lúc tung chiêu
 }
 function stepKP(e,dt){
  switch(e.k){
