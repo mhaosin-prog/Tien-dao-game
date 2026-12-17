@@ -1,10 +1,10 @@
 // Khu ruộng Gia Viên (góc dưới bên trái trong hàng rào): 5 × 2 ô.
-// Vòng trồng: ⛏️ Sới Đất → 🌱 Gieo Hạt → 💧 Tưới Nước (cây chỉ lớn khi đất ướt) → 🧺 Thu Hoạch → đất trở lại đã sới.
+// Vòng trồng: ⛏️ Sới Đất → 🌱 Gieo Hạt → 💧 Tưới Nước (đất ướt cây lớn nhanh gấp đôi) → 🧺 Thu Hoạch → đất trở lại đã sới.
 // Trạng thái ô: st 0 cỏ (chưa sới), 1 đã sới; wet>0: đất còn ướt (giây); seed: id hạt đang trồng; g: tiến độ lớn 0..1.
 const herbImg=h=>h._img||(h._img=Object.assign(new Image(),{src:withVer(h.icon)}));   // ảnh dược liệu để vẽ trên bản đồ (tải khi cần)
 const soilImg=loadImg('farm/soil.webp'),growImg=loadImg('farm/grow.webp');
 const FARM={x0:268,y0:652,tile:84,gap:10,cols:5,rows:2,plots:[]};
-const WET_T=150,GROW_T={'Nhất Phẩm':240,'Nhị Phẩm':600};   // đất ướt 150 giây; thời gian lớn (giây đất ướt) theo phẩm
+const WET_T=120,GROW_T={'Nhất Phẩm':360,'Nhị Phẩm':900},WET_MUL=2;   // cây tự lớn: Nhất Phẩm 6 phút, Nhị Phẩm 15 phút; đất ướt (2 phút mỗi lần tưới) lớn nhanh gấp đôi
 (function(){const F=FARM;for(let r=0;r<F.rows;r++)for(let c=0;c<F.cols;c++){const x=F.x0+c*(F.tile+F.gap)+F.tile/2,y=F.y0+r*(F.tile+F.gap)+F.tile/2;F.plots.push({x,y,st:0,v:(c*7+r*3)%2,wet:0,seed:null,g:0})}})();
 const tillBtn=document.getElementById('tillBtn');
 let farmAct=null;   // {p, k:'till'|'plant'|'water'|'harvest'}
@@ -12,11 +12,11 @@ const ripe=p=>p.seed&&p.g>=1;
 function plotAct(p){if(!p.st)return 'till';if(!p.seed)return 'plant';if(ripe(p))return 'harvest';if(p.wet<=0)return 'water';return null}
 const ACT_TXT={till:'⛏️ Sới Đất',plant:'🌱 Gieo Hạt',water:'💧 Tưới Nước',harvest:'🧺 Thu Hoạch'};
 function nearPlot(){let best=null,bd=95;for(const p of FARM.plots){const k=plotAct(p);if(!k)continue;const d=Math.hypot(P.x-p.x,(P.y-p.y)*1.2);if(d<bd){bd=d;best={p,k}}}return best}
-// cây lớn theo thời gian thật, kể cả khi đang ở bản đồ khác (chỉ khi đất còn ướt)
+// cây lớn theo thời gian thật, kể cả khi đang ở bản đồ khác; đất ướt thì lớn nhanh gấp đôi
 function updateFarm(dt){
  const sp=(typeof ADM!=='undefined'&&ADM.cd)?30:1;   // Admin "hủy hồi chiêu": cây lớn nhanh ×30 để thử
  for(const p of FARM.plots){if(p.wet>0)p.wet=Math.max(0,p.wet-dt*sp);
-  if(p.seed&&p.g<1&&p.wet>0){p.g=Math.min(1,p.g+dt*sp/GROW_T[ITEMS[p.seed].grade]);if(p.g>=1&&scene==='home')floats.push({x:p.x,y:p.y-40,t:1.2,s:'Đã chín!',c:'#ffe08a'})}}
+  if(p.seed&&p.g<1){p.g=Math.min(1,p.g+dt*sp*(p.wet>0?WET_MUL:1)/GROW_T[ITEMS[p.seed].grade]);if(p.g>=1&&scene==='home')floats.push({x:p.x,y:p.y-40,t:1.2,s:'Đã chín!',c:'#ffe08a'})}}
  const ok=scene==='home'&&started&&!P.lock&&!P.ks&&P.ko<=0&&!FD.to&&seedPick.hidden;
  farmAct=ok?nearPlot():null;setHid(tillBtn,!farmAct);
  if(farmAct){const t=ACT_TXT[farmAct.k]+(farmAct.k==='harvest'?' '+ITEMS[ITEMS[farmAct.p.seed].herb].name:'');if(tillBtn._t!==t){tillBtn._t=t;tillBtn.querySelector('b').textContent=t}}
@@ -48,7 +48,7 @@ const _kpEvent=kpEvent;kpEvent=function(K,d){if(!K.k.startsWith('f-'))return _kp
  switch(K.k){
   case 'f-till':if(p.st)return;p.st=1;dust(p.x,p.y,12,0,0,90,1.2);grass(p.x,p.y,6,0,90);shake(2,.12);SFX.play('fall');floats.push({x:p.x,y:p.y-30,t:.8,s:'Đã sới đất',c:'#e8c890'});break;
   case 'f-plant':if(p.seed||!invTake(K.seed,1))return;p.seed=K.seed;p.g=0;dust(p.x,p.y,5,0,0,40,.8);SFX.play('step');
-   floats.push({x:p.x,y:p.y-30,t:.9,s:'Đã gieo '+ITEMS[ITEMS[K.seed].herb].name,c:'#bfeec0'});if(p.wet<=0)toast('Nhớ tưới nước: cây chỉ lớn khi đất còn ướt');charPanel.refresh();break;
+   floats.push({x:p.x,y:p.y-30,t:.9,s:'Đã gieo '+ITEMS[ITEMS[K.seed].herb].name,c:'#bfeec0'});if(p.wet<=0)toast('Tưới nước để cây lớn nhanh gấp đôi');charPanel.refresh();break;
   case 'f-water':for(let i=0;i<6;i++)spark(p.x+(Math.random()-.5)*60,p.y-10+(Math.random()-.5)*40,'#8fd0ff',2,60,.5,20);
    if(K.ev===2){p.wet=WET_T;floats.push({x:p.x,y:p.y-30,t:.8,s:'Đã tưới',c:'#8fd0ff'});SFX.play('absorb')}break;
   case 'f-harvest':{if(!ripe(p))return;const s=ITEMS[p.seed],h=ITEMS[s.herb],n2=s.grade==='Nhị Phẩm',n=n2?1+(Math.random()<.4?1:0):2+((Math.random()*2)|0);

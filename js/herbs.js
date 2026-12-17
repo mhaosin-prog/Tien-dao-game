@@ -51,17 +51,23 @@ const HERB_N2=[
  ['Tử Vân Đằng','Mộc · Linh động','Dây leo tím lá hình mây, giúp linh khí vận chuyển linh hoạt.'],
 ];
 const HERBS=[];
-function addHerbs(list,g,pre){list.forEach(([name,tinh,desc],i)=>{const id='duoc-'+pre+'-'+String(i+1).padStart(2,'0');
+// giá trị gốc V: Nhất Phẩm 10–22, Nhị Phẩm 60–120. Dược Lão bán dược liệu giá V, thu mua 50% V;
+// hạt giống bán ~35% V, thu mua 40% giá hạt → mua hạt về trồng lời (2–3 cây/ô), hái ngoài hoang dã lời nhất (không tốn vốn).
+const HERB_V1=[10,12,14,14,16,12,12,14,16,10,16,10,12,18,22,18,16,14,14,16,18,18,14,16,14,14,16,16,14,20],
+ HERB_V2=[110,90,120,95,85,85,80,100,90,95,105,100,120,90,85,85];
+const DL_HERBS=['n1-01','n1-03','n1-04','n1-05','n1-08','n1-10','n1-11','n1-12','n1-13','n1-16','n1-19','n1-26'];   // Dược Lão bán 12 vị thông dụng
+function addHerbs(list,g,pre){list.forEach(([name,tinh,desc],i)=>{const id='duoc-'+pre+'-'+String(i+1).padStart(2,'0'),V=(pre==='n1'?HERB_V1:HERB_V2)[i];
  const it={id,name,cat:'lieu',type:'Dược liệu',grp:'Dược Liệu',grade:g,icon:'assets/herbs/'+pre+'-'+String(i+1).padStart(2,'0')+'.png',
-  main:['Dược tính',tinh],sub:[['Phẩm cấp',g],['Công dụng','Luyện đan (sắp có)']],sec2:'✦ Thông tin',desc};
+  main:['Dược tính',tinh],sub:[['Phẩm cấp',g],['Giá thu mua','💎 '+Math.round(V*.5)],['Công dụng','Luyện đan (sắp có)']],sec2:'✦ Thông tin',desc,V,price:V,sell:Math.round(V*.5),dl:1};
  ITEMS[id]=it;HERBS.push(it)})}
 addHerbs(HERB_N1,'Nhất Phẩm','n1');addHerbs(HERB_N2,'Nhị Phẩm','n2');
 // Hạt giống: 39 loại trồng được (nấm, Lôi Kích Mộc, Thiên Tinh Quả không có hạt). Ảnh assets/seeds/s-01..39.
 const SEED_OF=[...[1,2,3,4,5,6,7,8,9,10,11,12,13,17,18,19,20,21,22,23,24,25,26,27,28,29,30].map(i=>'n1-'+String(i).padStart(2,'0')),
  ...[1,2,4,5,6,7,9,10,12,14,15,16].map(i=>'n2-'+String(i).padStart(2,'0'))];
 const SEEDS=[];
-SEED_OF.forEach((hk,i)=>{const h=ITEMS['duoc-'+hk],id='hat-'+hk,g=h.grade;
+SEED_OF.forEach((hk,i)=>{const h=ITEMS['duoc-'+hk],id='hat-'+hk,g=h.grade,pr=Math.max(3,Math.round(h.V*.35)),sl=Math.max(1,Math.round(pr*.4));
  const it={id,name:'Hạt '+h.name,cat:'giong',type:'Hạt giống',grp:'Hạt Giống',grade:g,icon:'assets/seeds/s-'+String(i+1).padStart(2,'0')+'.png',herb:h.id,
-  main:['Thu hoạch',h.name],sub:[['Phẩm cấp',g],['Trồng ở','Ruộng Gia Viên (đất đã sới)']],sec2:'✦ Thông tin',
-  desc:'Hạt giống '+h.name+'. Gieo xuống ô đất đã sới ở ruộng Gia Viên, chăm tưới sẽ lớn thành dược liệu (sắp có).'};
+  main:['Thu hoạch',h.name],sub:[['Phẩm cấp',g],['Trồng ở','Ruộng Gia Viên (đất đã sới)'],['Thời gian chín',g==='Nhị Phẩm'?'15 phút (tưới: 7,5 phút)':'6 phút (tưới: 3 phút)']],sec2:'✦ Thông tin',price:pr,sell:sl,dl:1,
+  desc:'Hạt giống '+h.name+'. Gieo xuống ô đất đã sới ở ruộng Gia Viên. Cây tự lớn, tưới nước thì lớn nhanh gấp đôi. Thu hoạch được '+(g==='Nhị Phẩm'?'1–2':'2–3')+' cây, có khi được lại hạt.'};
  ITEMS[id]=it;SEEDS.push(it)});
+const DL_SEEDS=SEEDS.filter(it=>it.grade==='Nhất Phẩm');   // Dược Lão bán toàn bộ hạt Nhất Phẩm

@@ -95,17 +95,18 @@ const invN=id=>{const e=INV.find(i=>i.id===id);return e?e.n:0};
 // ===== cửa hàng Thương Nhân =====
 (function(){
  const sh=$('shop'),grid=$('shGrid'),btn=$('shopBtn');let mode='buy',sel=PILLS[0],q=1,vendor='merchant';
- const buyList=()=>vendor==='thuthu'?TPS.concat(KPS.filter(it=>!it.def.grade)):PILLS.concat(KPS.filter(it=>it.def.grade)),owned=it=>it.learn&&((it.id in P.tp.learned)||(it.id in P.kp.learned)||invN(it.id)>0);
+ const buyList=()=>vendor==='thuthu'?TPS.concat(KPS.filter(it=>!it.def.grade)):vendor==='duoclao'?DL_HERBS.map(k=>ITEMS['duoc-'+k]).concat(DL_SEEDS):PILLS.concat(KPS.filter(it=>it.def.grade)),owned=it=>it.learn&&((it.id in P.tp.learned)||(it.id in P.kp.learned)||invN(it.id)>0);
  const icon=it=>'<img class="it" src="'+withVer(it.icon)+'" alt="'+it.name+'" draggable="false">';
- const sellList=()=>INV.filter(i=>ITEMS[i.id].sell).map(i=>ITEMS[i.id]);
+ const sellList=()=>INV.filter(i=>ITEMS[i.id].sell&&(vendor==='duoclao'?ITEMS[i.id].dl:!ITEMS[i.id].dl)).map(i=>ITEMS[i.id]);   // Dược Lão thu mua dược liệu & hạt giống; Thương Nhân thu mua yêu liệu
  function render(){
   setTxt($('shStone'),'💎 '+stoneN());
   document.querySelectorAll('#shop .shtab').forEach(b=>b.classList.toggle('on',b.dataset.m===mode));
   const list=mode==='buy'?buyList():sellList();
-  document.querySelectorAll('#shop .shtab').forEach(b=>b.hidden=vendor==='thuthu');$('shop').querySelector('.sht').textContent=vendor==='thuthu'?'📚 Lão Thủ Thư · Tâm Pháp & Công Pháp Hoàng Giai':'🧓 Thương Nhân';
+  document.querySelectorAll('#shop .shtab').forEach(b=>b.hidden=vendor==='thuthu');
+  {const t=document.querySelector('#shop .shtab[data-m=sell]');setTxt(t,vendor==='duoclao'?'Bán Dược Liệu':'Bán Yêu Liệu')}$('shop').querySelector('.sht').textContent=vendor==='thuthu'?'📚 Lão Thủ Thư · Tâm Pháp & Công Pháp Hoàng Giai':vendor==='duoclao'?'🌿 Dược Lão · Bách Thảo Đường':'🧓 Thương Nhân';
   document.querySelector('#shop .shq').style.visibility=vendor==='thuthu'?'hidden':'';
   if(!list.includes(sel))sel=list[0]||null;
-  grid.innerHTML=list.length?'':'<div class="shempty">Chưa có yêu liệu để bán.<br>Giết yêu thú ở Hoang Dã để nhặt yêu liệu.</div>';
+  grid.innerHTML=list.length?'':(vendor==='duoclao'?'<div class="shempty">Chưa có dược liệu hay hạt giống để bán.<br>Hái dược liệu ở Hoang Dã hoặc trồng ở ruộng Gia Viên.</div>':'<div class="shempty">Chưa có yêu liệu để bán.<br>Giết yêu thú ở Hoang Dã để nhặt yêu liệu.</div>');
   for(const it of list){const d=document.createElement('div');d.className='slot full'+(it===sel?' on':'');
    d.innerHTML=icon(it)+'<b>'+(mode==='buy'?(owned(it)?'Đã có':'💎'+it.price):'×'+invN(it.id))+'</b>';d.onclick=()=>{sel=it;q=1;render()};grid.appendChild(d)}
   detail();
@@ -142,7 +143,7 @@ const invN=id=>{const e=INV.find(i=>i.id===id);return e?e.n:0};
  function ctxPanels(){setCls(CTXB,'off',PNL.some(p=>!p.hidden))}
  // nút "Mua Đan Dược" hiện khi đứng gần Thương Nhân
  window.updateShopBtn=()=>{ctxPanels();let v=null;
-  if(scene==='town'&&npcInit&&!P.lock)for(const n of NPCS)if((n.k==='merchant'||n.k==='thuthu')&&n.near<170){v=n.k;break}
-  setHid(btn,!v);if(v&&v!==vendor){vendor=v;btn.querySelector('b').textContent=v==='thuthu'?'📚 Mua Công Pháp':'🛒 Thương Nhân';if(!sh.hidden)open()}
+  if(scene==='town'&&npcInit&&!P.lock)for(const n of NPCS)if((n.k==='merchant'||n.k==='thuthu'||n.k==='duoclao')&&n.near<170){v=n.k;break}
+  setHid(btn,!v);if(v&&v!==vendor){vendor=v;btn.querySelector('b').textContent=v==='thuthu'?'📚 Mua Công Pháp':v==='duoclao'?'🌿 Dược Lão':'🛒 Thương Nhân';if(!sh.hidden)open()}
   if(!v&&!sh.hidden)close()};
 })();
