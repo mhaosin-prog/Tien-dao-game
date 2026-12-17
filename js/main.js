@@ -66,13 +66,13 @@ function loop(now){
  drawBoarLanes();   // đường tông của yêu thú, vẽ trên mặt đất
  drawBossGround();   // khu boss, vết nứt, vòng Gầm Chấn
  drawLockRing();   // mục tiêu đang khoá
- drawEl2Ground();   // thảm lửa, lĩnh vực băng, chỉ báo ngắm chiêu ngoại phóng
+ drawEl2Ground();drawKPGround();   // thảm lửa, lĩnh vực băng, chỉ báo ngắm chiêu ngoại phóng
  const NV=scene==='town'?npcVisible():null,OF=NV?townOccItems([P].concat(NV)):null;
  (scene==='home'?[{y:P.y,f:drawP},{y:GATE_Y,f:drawGate},{y:DUM.y,f:drawDummy}]:OF?[{y:P.y,f:drawP}].concat(NV.map(n=>({y:n.y,f:()=>drawNPC(n)})),OF.items):[{y:P.y,f:drawP}].concat(BOARS.filter(b=>b.x>VIEW.x0-150&&b.x<VIEW.x1+150&&b.y>VIEW.y0&&b.y<VIEW.y1+200).map(b=>({y:b.st==='dead'?-1:b.y,f:()=>{B=b;drawBoar()}})),visObjs(),dropItems())).concat(elemItems()).sort((a,b)=>a.y-b.y).forEach(i=>i.f());
  drawElemFx();drawBossTop();drawEl2Top();   // hiệu ứng thuộc tính chạy một lần (bùng lửa, sét, phản đòn…)
  if(OF&&OF.ghost){ctx.globalAlpha=.4;sprite(P.x+v[0]*lunge,P.y+v[1]*lunge,P.dir==='left',bob-dl,sq,sq);ctx.globalAlpha=1}   // đứng sau nhà: hiện bóng mờ
  if(scene==='town'){drawShopSigns();drawNPCTags()}
- drawSwords();drawKP();drawFxTop();
+ drawSwords();drawKP();drawFxTop();drawKUlt();
  ctx.fillStyle='#16282b';ctx.fillRect(P.x-22,P.y-SH-10,44,6);
  ctx.fillStyle='#7fc8b4';ctx.fillRect(P.x-21,P.y-SH-9,42*P.hp/ST.hp,4);
  drawStaminaFeet();

@@ -1,9 +1,10 @@
 // Công pháp Hoàng Giai Hạ Phẩm: 3 Quyền · 3 Kiếm · 3 Thương. Mua ở Lão Thủ Thư, lĩnh ngộ trong Nhẫn Trữ Vật,
 // trang bị vào 5 ô dưới Tâm Pháp (tab Công Pháp) → hiện thành nút chiêu quanh nút Đánh. Chiêu phải hợp vũ khí đang cầm.
 const KP_IMG={cast:loadImg('sprites/kp-cast.webp'),phaphong:loadImg('sprites/kp-phaphong.webp'),luuvan:loadImg('sprites/kp-luuvan.webp'),
- hoanhtao:loadImg('sprites/kp-hoanhtao.webp'),phithuong:loadImg('sprites/kp-phithuong.webp'),khaison:loadImg('sprites/kp-khaison.webp'),manhho:loadImg('sprites/kp-manhho.webp'),hauthu:loadImg('sprites/kp-hauthu.webp')};
-const KP_DIM={cast:[301,292],phaphong:[346,305],luuvan:[348,280],hoanhtao:[431,304],phithuong:[369,301],khaison:[281,302],manhho:[291,302],hauthu:[281,302]};
-const KP_FX={quyen:loadImg('fx/kpquyen.webp'),kiem:loadImg('fx/kpkiem.webp'),thuong:loadImg('fx/kpthuong.webp'),tp1:loadImg('fx/kptp1.webp'),tp2:loadImg('fx/kptp2.webp')};
+ hoanhtao:loadImg('sprites/kp-hoanhtao.webp'),phithuong:loadImg('sprites/kp-phithuong.webp'),khaison:loadImg('sprites/kp-khaison.webp'),manhho:loadImg('sprites/kp-manhho.webp'),hauthu:loadImg('sprites/kp-hauthu.webp'),giokiem:loadImg('sprites/kp-giokiem.webp'),camthuong:loadImg('sprites/kp-camthuong.webp')};
+const KP_DIM={cast:[301,292],phaphong:[346,305],luuvan:[348,280],hoanhtao:[431,304],phithuong:[369,301],khaison:[281,302],manhho:[291,302],hauthu:[281,302],giokiem:[330,294],camthuong:[348,305]};
+const KP_FX={quyen:loadImg('fx/kpquyen.webp'),kiem:loadImg('fx/kpkiem.webp'),thuong:loadImg('fx/kpthuong.webp'),tp1:loadImg('fx/kptp1.webp'),tp2:loadImg('fx/kptp2.webp'),tp3:loadImg('fx/kptp3.webp'),tp4:loadImg('fx/kptp4.webp')};
+const KP_RING=loadImg('fx/kpring.webp');
 const KP_ICON='assets/ui/kp-icons.webp';
 const WT_N={quyen:'Quyền (tay không)',kiem:'Kiếm',thuong:'Thương'},WT_EM={quyen:'👊',kiem:'🗡️',thuong:'🔱'};
 const KP_DEF=[
@@ -39,13 +40,28 @@ const KP_DEF=[
   eff:'Quét nửa vòng sương giá ×170%, làm chậm mạnh; địch dưới 40% máu bị đóng băng',desc:'Hàn khí theo mũi thương toả ra, nơi thương quét qua kết thành sương giá.'},
  {k:'quy-thuy',n:'Quy Thủy Thương Pháp',w:['Quy','Thủy','Thương','Pháp'],wt:'thuong',el:'thuy',ic:14,ink:'#0e3a6a',mp:26,cd:10,T:1.05,grade:'Hoàng Giai Trung Phẩm',price:800,
   eff:'Xoáy nước hút địch quanh 230 tụ lại, rồi một mũi đâm xuyên cả cụm ×190%',desc:'Vạn thủy quy nguyên: xoáy nước cuốn kẻ địch về một chỗ, rồi một thương đâm xuyên tất cả.'},
+
+ // ===== Hoàng Giai Thượng Phẩm: tuyệt kỹ, uy lực lớn, hồi chiêu dài; cần Luyện Khí tầng 7 =====
+ {k:'am-anh',n:'Ám Ảnh Phân Thân Quyền',w:['Ám','Ảnh','Phân','Thân'],wt:'quyen',el:'am',ic:15,ink:'#2a0e4a',mp:45,cd:35,T:1.4,grade:'Hoàng Giai Thượng Phẩm',price:2600,minLv:7,ult:1,
+  eff:'Tách 3 phân thân bóng tối, cả 4 cùng đấm liên hoàn một mục tiêu, tổng ×600%',desc:'Hoá thân vào bóng tối, một thành bốn, quyền ảnh vây kín kẻ địch không chừa đường thoát.'},
+ {k:'loi-hoa',n:'Lôi Hỏa Bạo Quyền',w:['Lôi','Hỏa','Bạo','Quyền'],wt:'quyen',el:['loi','hoa'],ic:16,ink:'#6a1a08',mp:50,cd:40,T:1.1,grade:'Hoàng Giai Thượng Phẩm',price:3000,minLv:7,ult:1,
+  eff:'Dồn sét và lửa vào một quyền, nổ tung bán kính lớn ×500%, thiêu đốt và tê liệt',desc:'Lôi hỏa song tu, một quyền dung hợp hai luồng linh lực đối nghịch, nổ tung như thiên kiếp.'},
+ {k:'thien-loi',n:'Thiên Lôi Kiếm Ý',w:['Thiên','Lôi','Kiếm','Ý'],wt:'kiem',el:'loi',ic:17,ink:'#2a1a6a',mp:45,cd:30,T:1.4,grade:'Hoàng Giai Thượng Phẩm',price:2600,minLv:7,ult:1,
+  eff:'Giơ kiếm dẫn thiên lôi: 5 tia sét đánh xuống những kẻ gần nhất, mỗi tia ×200%, choáng',desc:'Lấy kiếm làm cầu, dẫn thiên lôi giáng thế. Kiếm chỉ đến đâu, sấm sét theo tới đó.'},
+ {k:'bang-phong',n:'Băng Phong Thiên Lý',w:['Băng','Phong','Thiên','Lý'],wt:'kiem',el:'bang',ic:18,ink:'#0e3a5a',mp:45,cd:35,T:.85,grade:'Hoàng Giai Thượng Phẩm',price:2600,minLv:7,ult:1,
+  eff:'Một nhát chém tạo con đường băng dài 600, đóng băng mọi kẻ trên đường 2 giây, ×350%',desc:'Một kiếm chém ra, hàn khí ngưng kết nghìn dặm, vạn vật trên đường đều hoá thành băng.'},
+ {k:'hoa-long',n:'Hỏa Long Phá Thiên Thương',w:['Hỏa','Long','Phá','Thiên'],wt:'thuong',el:'hoa',ic:19,ink:'#7a1a08',mp:50,cd:35,T:.85,grade:'Hoàng Giai Thượng Phẩm',price:2800,minLv:7,ult:1,
+  eff:'Đâm ra rồng lửa bay thẳng 700, xuyên mọi kẻ ×400%, thiêu đốt, để lại vệt lửa',desc:'Mũi thương hoá rồng, hỏa long gầm thét phá trời mà đi, thiêu rụi mọi thứ trên đường.'},
+ {k:'son-ha',n:'Sơn Hà Trấn Ngục Thương',w:['Sơn','Hà','Trấn','Ngục'],wt:'thuong',el:'tho',ic:20,ink:'#5a3a10',mp:55,cd:45,T:1,grade:'Hoàng Giai Thượng Phẩm',price:3000,minLv:7,ult:1,
+  eff:'Cắm thương xuống đất, núi đá nhốt quái trong vòng 4 giây, gai đá trồi 3 đợt, mỗi đợt ×150%',desc:'Một thương trấn núi sông, đá núi dựng thành ngục, kẻ địch bị nhốt chỉ còn chờ chết.'},
 ];
 const EL_N={kim:'Kim',moc:'Mộc',thuy:'Thủy',hoa:'Hỏa',tho:'Thổ',loi:'Lôi',am:'Ám',bang:'Băng'},EL_EM={tho:'⛰️',loi:'⚡',hoa:'🔥',bang:'❄️',thuy:'🌊',kim:'⚜️',moc:'🌿',am:'🌑'};
 const KPS=[],KPD={};
+const kEls=d=>[].concat(d.el||[]),kElN=d=>kEls(d).map(e=>EL_N[e]).join(' + '),hasEls=d=>kEls(d).every(e=>P.root&&P.root.el.includes(e));
 for(const d of KP_DEF){
- const it={id:'kp-'+d.k,k:d.k,def:d,name:d.n,price:d.price||150,cat:'cong',type:'Công Pháp · '+WT_N[d.wt]+(d.el?' · '+EL_N[d.el]:''),grp:'Công Pháp · '+WT_N[d.wt],grade:d.grade||'Hoàng Giai Hạ Phẩm',
-  icon:'assets/items/book-hoang.webp',main:['Hiệu quả',d.eff],sub:[['Vũ khí',WT_N[d.wt]]].concat(d.el?[['Linh căn cần',EL_EM[d.el]+' '+EL_N[d.el]]]:[],[['Linh Khí / Hồi chiêu',d.mp+' / '+d.cd+' giây'],['Giá','💎 '+(d.price||150)]]),sec2:'✦ Thông tin',
-  desc:d.desc+(d.el?' Cần linh căn '+EL_N[d.el]+' mới lĩnh ngộ được; linh căn càng tinh thuần (Thiên > Địa > Huyền > Hoàng) uy lực càng lớn.':'')+' Trang bị ở tab Công Pháp để dùng.',use:1,learn:1,kp:1,useTxt:'📖 Lĩnh Ngộ'};
+ const it={id:'kp-'+d.k,k:d.k,def:d,name:d.n,price:d.price||150,cat:'cong',type:'Công Pháp · '+WT_N[d.wt]+(d.el?' · '+kElN(d):''),grp:'Công Pháp · '+WT_N[d.wt],grade:d.grade||'Hoàng Giai Hạ Phẩm',
+  icon:'assets/items/book-hoang.webp',main:['Hiệu quả',d.eff],sub:[['Vũ khí',WT_N[d.wt]]].concat(d.el?[['Linh căn cần',kEls(d).map(e=>EL_EM[e]+' '+EL_N[e]).join(' + ')]].concat(d.minLv?[['Cảnh giới cần','Luyện Khí tầng '+d.minLv]]:[]):[],[['Linh Khí / Hồi chiêu',d.mp+' / '+d.cd+' giây'],['Giá','💎 '+(d.price||150)]]),sec2:'✦ Thông tin',
+  desc:d.desc+(d.el?' Cần linh căn '+kElN(d)+' mới lĩnh ngộ được; linh căn càng tinh thuần (Thiên > Địa > Huyền > Hoàng) uy lực càng lớn.':'')+' Trang bị ở tab Công Pháp để dùng.',use:1,learn:1,kp:1,useTxt:'📖 Lĩnh Ngộ'};
  ITEMS[it.id]=it;KPS.push(it);KPD[d.k]=d;
 }
 // bìa sách: 3 hoặc 4 chữ trên nhãn giấy, biểu tượng vũ khí trong ô tròn
@@ -54,19 +70,20 @@ function makeKBook(d){
  const n=d.w.length,sp=n>3?21:26,fs=n>3?19:22;
  g.save();g.translate(152,82);g.rotate(-.26);g.textAlign='center';g.textBaseline='middle';g.fillStyle=d.ink;
  g.font='bold '+fs+'px "Noto Serif","Times New Roman",serif';d.w.forEach((w,i)=>g.fillText(w,0,(i-(n-1)/2)*sp));g.restore();
- g.save();g.translate(208,155);g.font='22px system-ui';g.textAlign='center';g.textBaseline='middle';g.fillText(d.el?EL_EM[d.el]:WT_EM[d.wt],0,1);g.restore();
+ g.save();g.translate(208,155);g.font='22px system-ui';g.textAlign='center';g.textBaseline='middle';g.fillText(d.el?EL_EM[kEls(d)[0]]:WT_EM[d.wt],0,1);g.restore();
  return c;
 }
 function kpBooks(){for(const it of KPS){const c=makeKBook(it.def);it._img=c;try{it.icon=c.toDataURL('image/png')}catch(_){}}if(typeof charPanel!=='undefined')charPanel.refresh()}
 if(bookImg.complete&&bookImg.naturalWidth)kpBooks();else bookImg.addEventListener('load',kpBooks);
 // ===== trạng thái =====
 P.kp={learned:{},eq:[null,null,null,null,null]};P.ks=null;
-const KCD={};const KPR=[];   // hồi chiêu; hiệu ứng / đạn đang bay
+const KCD={};const KPR=[];let KULT=0;   // hồi chiêu; hiệu ứng / đạn đang bay
 const wType=()=>!P.weapon?'quyen':P.weapon.img===spearAtkImg?'thuong':'kiem';
 function learnKP(id){
  if(!P.root||P.lv<1){toast('Cần đạt Luyện Khí Tầng 1 mới lĩnh ngộ được công pháp');return false}
  if(id in P.kp.learned){toast('Đã lĩnh ngộ '+ITEMS[id].name);return false}
- {const e=ITEMS[id].def.el;if(e&&!P.root.el.includes(e)){toast(ITEMS[id].name+' cần linh căn '+EL_N[e]+', đạo hữu không có linh căn này');return false}}
+ {const d=ITEMS[id].def;if(d.minLv&&P.lv<d.minLv){toast(d.n+' cần Luyện Khí tầng '+d.minLv+' (Hậu Kỳ) mới lĩnh ngộ được');return false}
+  if(d.el&&!hasEls(d)){toast(d.n+' cần linh căn '+kElN(d)+', đạo hữu chưa đủ linh căn');return false}}
  P.kp.learned[id]=1;const e=P.kp.eq.indexOf(null);if(e>=0)P.kp.eq[e]=id;
  SFX.play('ascend');spark(P.x,P.y-60,'#ffe08a',14,90,.9,40);toast('Lĩnh ngộ '+ITEMS[id].name+(e>=0?' · đã trang bị ô '+(e+1):' · vào tab Công Pháp để trang bị'));
  kpButtons();return true;
@@ -105,15 +122,16 @@ function kpCast(i){
  const id=P.kp.eq[i];if(!id||!started)return;const d=ITEMS[id].def;
  if(paused||P.lock||P.ko>0||P.hurt>0||P.ks||P.dash>0||FD.to)return;
  const wt=wType();if(d.wt!==wt){toast(d.n+' cần '+WT_N[d.wt]+(d.wt==='quyen'?' · tháo vũ khí ra':' · trang bị '+WT_N[d.wt]));return}
- if(d.el&&!(P.root&&P.root.el.includes(d.el))){toast(d.n+' cần linh căn '+EL_N[d.el]);return}
+ if(d.el&&!hasEls(d)){toast(d.n+' cần linh căn '+kElN(d));return}
  if((KCD[d.k]||0)>0){toast(d.n+' đang hồi, chờ '+Math.ceil(KCD[d.k])+' giây');return}
  if(ST.mp<=0){toast('Chưa có Linh Khí để vận công pháp');return}
  if(P.mp<d.mp){toast('Linh Khí không đủ (cần '+d.mp+')');return}
  P.mp-=d.mp;KCD[d.k]=ADM&&ADM.cd?0:d.cd;setMed(0);
  P.atk=0;P.cq=0;P.cwin=0;P.rec=0;P.atkHeld=0;
- const am=kpAim({'phi-thuong':450,'khai-son':400,'pha-phong':260,'loi-quang':300,'bon-loi':330,'quy-thuy':300}[d.k]||220);
+ const am=kpAim({'phi-thuong':450,'khai-son':400,'pha-phong':260,'loi-quang':300,'bon-loi':330,'quy-thuy':300,'am-anh':280,'thien-loi':420,'bang-phong':600,'hoa-long':700,'son-ha':260,'loi-hoa':240}[d.k]||220);
  P.dir=angDir(am.a);P.ks={k:d.k,t:0,T:d.T,a:am.a,tg:am.tg,ev:0,hit:new Set(),sx:P.x,sy:P.y};
- floats.push({x:P.x,y:P.y-160,t:1,s:d.n,c:'#ffe08a'});SFX.play('perfect');
+ if(!d.ult)floats.push({x:P.x,y:P.y-160,t:1,s:d.n,c:'#ffe08a'});SFX.play('perfect');
+ if(d.ult){banner.s='✦ '+d.n+' ✦';banner.t=1.8;KULT=.9;shake(3,.25)}   // tuyệt kỹ: tên chiêu lớn, màn hình tối lại thoáng chốc
 }
 // sát thương công pháp: Tấn Công × hệ số, trừ Phòng Thủ (vẫn tính luyện Tấn Công và hiệu ứng thuộc tính đang bật)
 function kHit(b,mul,o={}){
@@ -152,17 +170,32 @@ function kpEvent(K,d){   // thời điểm ra đòn của từng chiêu
   case 'quy-thuy':if(K.ev===0){K.vx=cx+ux*150;K.vy=cy+uy*150;KPR.push({k:'vortex',x:K.vx,y:K.vy,t:0,tk:0});SFX.play('perfect')}
    else{const len=Math.hypot(K.vx-cx,K.vy-cy)+120,vx=(K.vx-cx)/(len-120||1),vy=(K.vy-cy)/(len-120||1);each(b=>{if(inLane(b,cx,cy,vx,vy,len,70))kHit(b,1.9,{el:1,kb:50,heavy:1})});dumHit(K.vx,K.vy,90,1.9);
     fxK('thuong',0,0,3,cx+vx*110,cy+vy*110-55,230,.3,Math.atan2(vy,vx));shake(3,.15)}break;
+  case 'am-anh':{const tg=K.tg&&K.tg.st!=='dead'?K.tg:nearBoar(cx,cy,140);
+   if(K.ev===0){K.cl=[0,1,2].map(i=>({a:a+2.1+i*1.4}));const ox=tg?tg.x:cx+ux*60,oy=tg?tg.y:cy+uy*60;for(const c of K.cl){c.x=ox+Math.cos(c.a)*75;c.y=oy+Math.sin(c.a)*55;fxK('tp3',0,0,3,c.x,c.y-50,200,.5,0)}KPR.push({k:'clones',K,t:0})}
+   if(tg)kHit(tg,.5,{el:1,kb:4,stun:.25});else dumHit(cx+ux*60,cy+uy*60,80,.5);
+   if(K.ev===11&&K.cl)for(const c of K.cl)fxK('tp3',0,1,3,c.x,c.y-50,220,.45,0);break}
+  case 'loi-hoa':{const px=cx+ux*90,py=cy+uy*70;each(b=>{if(Math.hypot(b.x-px,(b.y-py)*1.25)<200+boarR(b))kHit(b,5,{el:1,kb:110,stun:.8,heavy:1,after:(b,dm)=>{b.burn={t:4,dps:Math.max(1,dm*.08),tk:0}}})});dumHit(px,py,200,5);
+   fxK('tp3',1,0,3,px,py-30,480,.7,0);shake(9,.45);hitStop(.08);SFX.play('hitH');break}
+  case 'thien-loi':if(K.ev===0){fxK('tp4',2,0,3,cx,cy-150,330,.9,0);shake(3,.2)}
+   else{const L=[];each(b=>{if(Math.hypot(b.x-cx,b.y-cy)<420)L.push(b)});L.sort((p,q)=>Math.hypot(p.x-cx,p.y-cy)-Math.hypot(q.x-cx,q.y-cy));
+    const b=L.length?L[(K.ev-1)%Math.min(5,L.length)]:null;
+    if(b){fxPlay('loi',2,b.x,b.y-150,340,.55);kHit(b,2,{el:1,kb:20,stun:.8,heavy:1})}else{const r=Math.random()*6.28;fxPlay('loi',2,cx+Math.cos(r)*160,cy+Math.sin(r)*100-150,320,.55);dumHit(cx,cy,300,2)}shake(4,.18)}break;
+  case 'bang-phong':{each(b=>{if(inLane(b,cx,cy,ux,uy,600,96))kHit(b,3.5,{el:1,kb:20,heavy:1,after:b=>{b.slow=4;b.slowK=.4;if(!b.boss){const t=2*Math.sqrt(elSup(b));b.frz=t;b.frz0=t;b.stun=Math.max(b.stun||0,t);b.ccImm=t+3}}})});
+   for(let i=0;i<3;i++)fxK('tp4',0,0,3,cx+ux*(110+i*190),cy+uy*(110+i*190)-30,260,.9,a,{t:-i*.06});dumHit(cx+ux*200,cy+uy*200,200,3.5);shake(4,.25);break}
+  case 'hoa-long':KPR.push({k:'dragon',x:cx+ux*50,y:cy+uy*50,ux,uy,a,d:0,hit:new Set(),t:0,pt:0});shake(4,.2);break;
+  case 'son-ha':{const tg=K.tg&&K.tg.st!=='dead'?K.tg:null,px=tg?tg.x:cx+ux*110,py=tg?tg.y:cy+uy*90,R=190,inn=[];
+   each(b=>{if(Math.hypot(b.x-px,(b.y-py)*1.3)<R+boarR(b))inn.push(b)});KPR.push({k:'prison',x:px,y:py,R,inn,t:0,w:0});dumHit(px,py,R,1.5);shake(7,.35);dust(px,py,16,0,0,140,1.5);SFX.play('hitH');break}
   case 'phi-thuong':KPR.push({k:'spear',x:cx+ux*30,y:cy+uy*30,ux,uy,a,d:0,back:0,hit:new Set(),t:0});break;
  }
 }
 // lịch ra đòn [thời điểm] của mỗi chiêu
-const KP_REACH={'thiet-quyen':60,'co-so-kiem':70,'luu-van':80,'thiet-thuong':120,'hoanh-tao':110,'hau-tho':70,'phan-thien':110,'han-suong':110,'quy-thuy':140};
-const KP_EV={'thiet-quyen':[.14,.36,.58],'khai-son':[.3],'manh-ho':[.4],'co-so-kiem':[.16,.4,.62],'pha-phong':[],'luu-van':[.25,.55],'thiet-thuong':[.16,.4,.62],'hoanh-tao':[.32],'phi-thuong':[.3],'hau-tho':[.45],'loi-quang':[],'phan-thien':[.3],'bon-loi':[],'han-suong':[.32],'quy-thuy':[.25,.78]};
+const KP_REACH={'am-anh':55,'loi-hoa':80,'son-ha':120,'thiet-quyen':60,'co-so-kiem':70,'luu-van':80,'thiet-thuong':120,'hoanh-tao':110,'hau-tho':70,'phan-thien':110,'han-suong':110,'quy-thuy':140};
+const KP_EV={'thiet-quyen':[.14,.36,.58],'khai-son':[.3],'manh-ho':[.4],'co-so-kiem':[.16,.4,.62],'pha-phong':[],'luu-van':[.25,.55],'thiet-thuong':[.16,.4,.62],'hoanh-tao':[.32],'phi-thuong':[.3],'hau-tho':[.45],'loi-quang':[],'phan-thien':[.3],'bon-loi':[],'han-suong':[.32],'quy-thuy':[.25,.78],'am-anh':[.15,.25,.35,.45,.55,.65,.75,.85,.95,1.05,1.15,1.25],'loi-hoa':[.55],'thien-loi':[.35,.6,.75,.9,1.05,1.2],'bang-phong':[.3],'hoa-long':[.3],'son-ha':[.4]};
 function updateKP(dt){
- for(const k in KCD)if(KCD[k]>0)KCD[k]=Math.max(0,KCD[k]-dt);
+ for(const k in KCD)if(KCD[k]>0)KCD[k]=Math.max(0,KCD[k]-dt);if(KULT>0)KULT=Math.max(0,KULT-dt);
  const K=P.ks;
  if(K){
-  if(P.hurt>0||P.ko>0){P.ks=null}
+  if(P.ko>0||(P.hurt>0&&!KPD[K.k].ult)){P.ks=null}
   else{
    K.t+=dt;const d=KPD[K.k],ev=KP_EV[K.k];
    // theo dõi mục tiêu trong lúc vận chiêu (trừ lúc đang lướt)
@@ -195,6 +228,16 @@ function stepKP(e,dt){
    each(b=>{if(!e.hit.has(b)&&Math.hypot(b.x-e.x,(b.y-e.y)*1.3)<55+boarR(b)){e.hit.add(b);kHit(b,2.2,{kb:110,heavy:1})}});
    if(scene==='home'&&!e.dm&&Math.hypot(DUM.x-e.x,DUM.y-e.y)<60){e.dm=1;dumHit(e.x,e.y,60,2.2)}
    if(e.d>=400){fxK('quyen',1,3,3,e.x,e.y-50,170,.35,e.a);return false}return true}
+  case 'dragon':{const v=950*dt;e.x+=e.ux*v;e.y+=e.uy*v;e.d+=v;e.pt+=v;
+   if(e.pt>=170){e.pt=0;if(scene==='wild')E2.push({k:'patch',x:e.x,y:e.y,t:0,tk:0})}
+   each(b=>{if(!e.hit.has(b)&&inLane(b,e.x-e.ux*60,e.y-e.uy*60,e.ux,e.uy,120,110)){e.hit.add(b);kHit(b,4,{el:1,kb:70,heavy:1,after:(b,dm)=>{b.burn={t:4,dps:Math.max(1,dm*.06),tk:0}}})}});
+   if(scene==='home'&&!e.dm&&Math.hypot(DUM.x-e.x,DUM.y-e.y)<80){e.dm=1;dumHit(e.x,e.y,80,4)}
+   return e.d<700}
+  case 'prison':{e.w+=dt;   // ngục đá: giữ quái trong vòng, 3 đợt gai đá
+   for(const b of e.inn){if(b.st==='dead'||b.boss)continue;const dx=b.x-e.x,dy=(b.y-e.y)*1.3,d=Math.hypot(dx,dy),lim=e.R-35;if(d>lim){b.x=e.x+dx/d*lim;b.y=e.y+dy/d*lim/1.3;b.kb=0}}
+   for(const at of [.35,1.65,2.95])if(e.w>=at&&e.w-dt<at){for(const b of e.inn)if(b.st!=='dead'){fxK('tho2',0,0,3,b.x,b.y-55,190,.7,0);kHit(b,1.5,{el:1,kb:6,stun:.5})}shake(3,.15)}
+   return e.t<4.3}
+  case 'clones':return P.ks===e.K&&e.t<1.5;
   case 'vortex':{const k=e.t;if(k<.6){e.tk+=dt;each(b=>{const dx=e.x-b.x,dy=e.y-b.y,d=Math.hypot(dx,dy*1.2);if(d<230+boarR(b)&&d>20&&!b.boss){const m=Math.min(d-20,260*dt),ox=b.x,oy=b.y;b.x+=dx/d*m;b.y+=dy/d*m;resolve(b,ox,oy,1)}});
     if(e.tk>=.2){e.tk-=.2;each(b=>{if(Math.hypot(b.x-e.x,(b.y-e.y)*1.2)<120+boarR(b))kHit(b,.3,{el:1,kb:2})})}}return k<.85}
   case 'spear':{const v=900*dt;
@@ -205,16 +248,20 @@ function stepKP(e,dt){
    return e.t<3}
  }
 }
-function kfx(sh,row,f,x,y,s,a,rot,flip){const img=KP_FX[sh];if(!img.complete||a<=0)return;
+function kfx(sh,row,f,x,y,s,a,rot,flip){const img=sh==='tho2'?EL2_FX.tho:KP_FX[sh];if(!img.complete||a<=0)return;
  ctx.save();ctx.globalAlpha=Math.min(1,a);ctx.globalCompositeOperation='lighter';ctx.translate(x,y);
  // ảnh hướng sang phải: xoay theo góc; hướng sang trái thì lật dọc để hiệu ứng không bị lộn ngược
  ctx.rotate(rot);if(Math.cos(rot)<0)ctx.scale(1,-1);if(flip)ctx.scale(1,-1);
  ctx.drawImage(img,f*256,row*256,256,256,-s/2,-s/2,s,s);ctx.restore()}
 function drawKP(){
  for(const e of KPR){
-  if(e.k==='fx'){const k=e.t/e.dur,f=Math.min(e.f1,e.f0+Math.floor(k*(e.f1-e.f0+1)));let x=e.x,y=e.y;
+  if(e.k==='fx'){if(e.t<0)continue;const k=e.t/e.dur,f=Math.min(e.f1,e.f0+Math.floor(k*(e.f1-e.f0+1)));let x=e.x,y=e.y;
    if(e.follow){x=P.x+Math.cos(e.rot)*(e.off||40);y=P.y-55+Math.sin(e.rot)*(e.off||40)}
    kfx(e.sh,e.row,f,x,y,e.s,1-Math.max(0,k-.6)/.4,e.rot,e.flip)}
+  else if(e.k==='dragon'){kfx('tp3',2,Math.floor(e.t*10)%4,e.x,e.y-55,300,1-Math.max(0,e.d-600)/100,e.a)}
+  else if(e.k==='prison'){}   // vẽ ở lớp mặt đất (drawKPGround)
+  else if(e.k==='prison_'){const k=e.t,f=k<.2?0:k<.4?1:k<3.9?2:3,al=k>3.9?Math.max(0,1-(k-3.9)/.4):1;if(KP_RING.complete){ctx.save();ctx.globalAlpha=al;const S=e.R*2.6;ctx.drawImage(KP_RING,f*256,0,256,256,e.x-S/2,e.y-S*.5,S,S);ctx.restore()}}
+  else if(e.k==='clones'){const K=e.K;if(K.cl)for(const c of K.cl)drawClone(c,K)}
   else if(e.k==='vortex'){const f=e.t<.55?Math.min(2,Math.floor(e.t*6)):3;kfx('tp2',2,f,e.x,e.y-10,300+f*20,1-Math.max(0,e.t-.7)/.15,0)}
   else if(e.k==='palm'){const f=Math.min(2,Math.floor(e.t*8));kfx('quyen',1,f,e.x,e.y-50,130+f*20,1,e.a)}
   else if(e.k==='spear'){kfx('thuong',2,Math.floor(e.t*12)%4,e.x,e.y-(e.back?0:50),190,1,e.a)}
@@ -235,6 +282,12 @@ function kpSprite(){
   case 'thiet-thuong':return rep(spearAtkImg,SPCW,3,.7);
   case 'hoanh-tao':return S('hoanhtao',t<.16?0:t<.3?1:t<.5?2:3);
   case 'phi-thuong':return S('phithuong',t<.14?0:t<.26?1:t<.5?2:3);
+  case 'am-anh':return [atkImg,ACW,CH,Math.floor(t*14)%4];
+  case 'loi-hoa':return S('khaison',t<.2?0:t<.5?1:t<.85?2:3);
+  case 'thien-loi':return S('giokiem',t<.12?0:t<.26?1:t<1.2?2+(Math.floor(t*6)%2):3);
+  case 'bang-phong':return [swordAtkImg,SWCW,CH,t<.12?0:t<.26?1:t<.5?2:3];
+  case 'hoa-long':return [spearAtkImg,SPCW,CH,t<.14?0:t<.28?1:t<.6?2:3];
+  case 'son-ha':return S('camthuong',t<.18?0:t<.34?1:t<.8?2:3);
   case 'hau-tho':return S('hauthu',t<.15?0:t<.4?1:t<.72?2:3);
   case 'loi-quang':return S('phaphong',t<.14?0:t<.22?1:t<.42?2:3);
   case 'phan-thien':return [swordAtkImg,SWCW,CH,t<.12?0:t<.26?1:t<.48?2:3];
@@ -262,3 +315,15 @@ kpPick.addEventListener('click',e=>{const b=e.target.closest('button[data-id]');
  if((kpSlot>=0&&s===kpSlot)||(kpSlot<0&&s>=0))kpEquip(id,null);else kpEquip(id,kpSlot);kpPick.hidden=true;renderCong()});
 document.getElementById('kpX').addEventListener('click',()=>{kpPick.hidden=true});
 kpPick.addEventListener('pointerdown',e=>{if(e.target===kpPick)kpPick.hidden=true});
+
+// phân thân bóng tối: vẽ lại nhân vật (động tác đấm) phủ màu tím sẫm, quay về phía mục tiêu
+const CLC=document.createElement('canvas');CLC.width=ACW;CLC.height=CH;const clx=CLC.getContext('2d');
+function drawClone(c,K){if(!atkImg.complete)return;const tg=K.tg&&K.tg.st!=='dead'?K.tg:null,dx=(tg?tg.x:P.x)-c.x,dy=(tg?tg.y:P.y)-c.y;
+ const dir=Math.abs(dx)>=Math.abs(dy)?(dx>0?'right':'left'):(dy>0?'down':'up'),row=dir==='down'?0:dir==='up'?1:2,f=(Math.floor(K.t*14)+((c.a*10)|0))%4;
+ clx.globalCompositeOperation='source-over';clx.clearRect(0,0,ACW,CH);clx.drawImage(atkImg,f*ACW,row*CH,ACW,CH,0,0,ACW,CH);
+ clx.globalCompositeOperation='source-atop';clx.fillStyle='rgba(40,10,70,.78)';clx.fillRect(0,0,ACW,CH);
+ const w=ACW*SH/CH;ctx.save();ctx.translate(c.x,c.y);if(dir==='left')ctx.scale(-1,1);ctx.globalAlpha=.82;ctx.drawImage(CLC,-w/2,-SH,w,SH);ctx.restore()}
+// tuyệt kỹ: màn tối thoáng chốc (vẽ theo toạ độ màn hình)
+function drawKUlt(){if(KULT<=0)return;ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='rgba(5,5,15,'+(.38*Math.min(1,KULT/.3))+')';ctx.fillRect(0,0,ctx.canvas.width,ctx.canvas.height);ctx.restore()}
+function drawKPGround(){for(const e of KPR)if(e.k==='prison'){const k=e.t,f=k<.2?0:k<.4?1:k<3.9?2:3,al=k>3.9?Math.max(0,1-(k-3.9)/.4):1;
+ if(KP_RING.complete){ctx.save();ctx.globalAlpha=al;const S=e.R*2.6;ctx.drawImage(KP_RING,f*256,0,256,256,e.x-S/2,e.y-S*.5,S,S);ctx.restore()}}}
