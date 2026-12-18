@@ -11,9 +11,11 @@ const MP_IDLE=.6,MP_MED=3;                    // Linh Khí hồi mỗi giây × 
 P.tr={atk:Array(13).fill(0),def:Array(13).fill(0),spd:Array(13).fill(0)};P.trc={hit:0,hurt:0,run:0};
 const BUFF={};   // đan dược đang có hiệu lực: id -> giây còn lại (pill.js)
 const sumA=a=>a.reduce((s,v)=>s+v,0);
+// Linh khí (Mana) theo linh căn: tạp linh căn hấp thu chậm nhưng chứa được nhiều linh khí hơn. Thiên ×1 · Địa ×2 · Huyền ×3 / ×4 · Hoàng ×5 (hồi linh khí vẫn theo tốc độ hấp thu: Thiên nhanh nhất)
+const rootMpMul=()=>P.root?Math.min(5,P.root.el.length):1;
 function calcStats(){
  const L=Math.max(0,P.lv),W=P.weapon,k=SER[L];
- const s=L>0?{hp:Math.round(200*k),mp:Math.round(100*k),def:Math.round(10*k),atk:Math.round(20*k),cr:CRP[phaseIdx(L)],cd:CDP[phaseIdx(L)]}
+ const s=L>0?{hp:Math.round(200*k),mp:Math.round(100*k*rootMpMul()),def:Math.round(10*k),atk:Math.round(20*k),cr:CRP[phaseIdx(L)],cd:CDP[phaseIdx(L)]}
   :{hp:100,mp:0,def:0,atk:8,cr:5,cd:150};   // Phàm Nhân
  s.tAtk=sumA(P.tr.atk);s.tDef=sumA(P.tr.def);s.tSpd=sumA(P.tr.spd);
  s.atk+=s.tAtk;s.def+=s.tDef;s.spd=100+s.tSpd;

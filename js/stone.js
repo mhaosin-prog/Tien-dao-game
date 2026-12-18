@@ -2,7 +2,8 @@
 // thời gian hấp thụ một viên theo linh căn; tu vi mỗi viên cố định nên linh căn tốt hấp thụ nhanh hơn
 const STONE_ID='linh-thach-ha',STONE_T={thien:1.5,dia:3,huyen:5,hoang:7.5},STONE_EXP=30,STONE_MP=20;
 // tu vi mỗi viên ngẫu nhiên theo tư chất (tư chất cao ít hao phí hơn); mỗi viên để lại chút tạp chất (đan độc), ít hơn nhiều so với uống đan
-const STONE_RNG={thien:[27,30],dia:[25,30],huyen:[22,30],hoang:[18,30]},STONE_TOX=.3;
+const STONE_RNG={thien:[27,30],dia:[25,30],huyen:[22,30],hoang:[18,30]},STONE_TOXR={thien:.1,dia:.2,huyen:.3,hoang:.45};   // tạp chất mỗi viên: linh căn tinh thuần lọc sạch hơn
+const stoneTox=()=>STONE_TOXR[P.root.tier]||.3;
 const rollStone=()=>{const r=STONE_RNG[P.root.tier]||[18,30];return r[0]+Math.floor(Math.random()*(r[1]-r[0]+1))};
 const SA={on:0,t:0};   // đang hấp thụ, thời gian đã hấp thụ viên hiện tại
 const stoneBtn=document.getElementById('stone');
@@ -33,7 +34,7 @@ function updateStone(dt){
  if(P.lv>=LV_MAX&&P.exp>=expNeed()){setStone(false);return}
  if(SA.t>=T){SA.t-=T;if(typeof addAge==='function')addAge(STONE_YEARS);   // mỗi viên linh thạch: 6 giờ tuổi
   floats.push({x:P.x+26,y:P.y-120,t:.8,s:'+'+Math.round(SA.g*cultMul())+' tu vi',c:SA.g>=29?'#ffe08a':'#bfeee0'});
-  const was=P.tox||0;P.tox=Math.min(100,was+STONE_TOX);if(was<50&&P.tox>=50)toast('Tạp chất linh thạch tích tụ, đan độc đã tới 50: tu luyện chậm lại');
+  const was=P.tox||0;P.tox=Math.min(100,was+stoneTox());if(was<50&&P.tox>=50)toast('Tạp chất linh thạch tích tụ, đan độc đã tới 50: tu luyện chậm lại');
   if(P.tox>=100){setStone(false);toast('Tạp chất quá nhiều (đan độc 100), ngừng hấp thụ linh thạch');return}
   if(!takeStone()){setStone(false);toast('Đã dùng hết linh thạch.')}else SA.g=rollStone()}
 }
