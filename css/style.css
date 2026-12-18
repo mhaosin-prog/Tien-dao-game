@@ -649,3 +649,41 @@ body:not(.playing) #ctxB,#ctxB.off{display:none}
 #lds .ldflip.back{left:11cqw;transform-origin:100% 50%;animation:ldFlipB .7s ease-in-out forwards}#lds .ldflip.back .a{background-position:-11cqw -5cqw}#lds .ldflip.back .b{background-position:-50cqw -5cqw;transform:rotateY(180deg)}
 @keyframes ldFlipF{from{transform:rotateY(0)}to{transform:rotateY(-180deg)}}@keyframes ldFlipB{from{transform:rotateY(0)}to{transform:rotateY(180deg)}}
 #cp .slot:not(.full)::after{content:attr(data-lbl);font-size:10px;color:rgba(217,180,90,.55);font-weight:700}
+/* ===== Lò Rèn ===== */
+#forgeBtn{height:42px;padding:0 16px;border-radius:14px;border-color:#ffb070;color:#ffe0c0;background:rgba(80,36,12,.88)}#forgeBtn b{font-size:13px}
+#forge{position:fixed;inset:0;z-index:46;display:flex;align-items:center;justify-content:center;background:rgba(5,8,10,.7);padding:6px}
+#forge[hidden]{display:none}
+#forge .fgbox{position:relative;width:min(96vw,calc((100vh - 12px)*16/9),760px);aspect-ratio:16/9;background:url(../assets/forge/bg.webp) center/100% 100% no-repeat;border-radius:8px;container-type:inline-size;overflow:hidden}
+#fgCv{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#forge .fgt{position:absolute;left:50%;top:4.2%;transform:translate(-50%,-50%);color:#ffe2a0;font-weight:800;font-size:clamp(12px,2.6cqw,17px);text-shadow:0 1px 3px #000;white-space:nowrap}
+#forge .ix{position:absolute;right:3.5%;top:4.6%;transform:translateY(-50%);width:30px;height:28px;padding:0;border-radius:8px;border:1px solid rgba(217,180,90,.8);background:rgba(11,20,22,.7);color:var(--gold);font-size:14px;z-index:3}
+#forge .fgsel,#forge .fginfo{position:absolute;top:10%;bottom:9%;background:rgba(14,9,6,.86);border:1px solid rgba(217,160,90,.6);border-radius:10px;padding:1.2cqw;display:flex;flex-direction:column;gap:.9cqw;overflow-y:auto}
+#forge .fgsel{left:6%;width:31%}#forge .fginfo{right:6%;width:31%}
+#forge [hidden]{display:none!important}
+#forge .fgtabs{display:flex;gap:.6cqw}
+#forge .fgtab{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:.5cqw;border-radius:8px;border:1px solid rgba(217,160,90,.4);background:rgba(40,24,12,.7);color:#e8d0b0;font-size:clamp(9px,1.6cqw,11.5px);font-weight:700}
+#forge .fgtab img{width:5.4cqw;height:5.4cqw;object-fit:contain}
+#forge .fgtab.on{border-color:#ffc070;background:rgba(110,52,16,.85);color:#fff0c8;box-shadow:0 0 8px rgba(255,170,80,.45)}
+#forge .fggrid{display:grid;grid-template-columns:repeat(3,1fr);gap:.6cqw}
+#forge .fgpc{display:flex;flex-direction:column;align-items:center;gap:1px;padding:.5cqw .2cqw;border-radius:8px;border:1px solid rgba(217,160,90,.35);background:rgba(30,18,10,.7);color:#e8d8c0}
+#forge .fgpc img{width:6.4cqw;height:6.4cqw;object-fit:contain}#forge .fgpc small{font-size:clamp(8px,1.45cqw,10.5px);white-space:nowrap}
+#forge .fgpc.on{border-color:#ffd080;background:rgba(100,58,20,.85);box-shadow:0 0 8px rgba(255,190,90,.5)}
+#forge .fgnm{color:#ffe2a0;font-weight:800;font-size:clamp(11px,2.1cqw,14px)}
+#forge .fgst{color:#cfe8e0;font-size:clamp(8.5px,1.5cqw,11px)}
+#forge .fgmat{display:flex;flex-direction:column;gap:.4cqw}
+#forge .fgmat div{display:flex;align-items:center;gap:.6cqw;font-size:clamp(9px,1.6cqw,11.5px);color:#e8e0d0}
+#forge .fgmat img{width:3.6cqw;height:3.6cqw;object-fit:contain}#forge .fgmat span{flex:1}#forge .fgmat .ok b{color:#9fffb0}#forge .fgmat .no b{color:#ff8a7a}
+#forge .fgrow{display:flex;justify-content:space-between;gap:1cqw;font-size:clamp(9px,1.6cqw,11.5px);color:#e0d4c0;border-top:1px dashed rgba(217,160,90,.25);padding-top:.4cqw}
+#forge .fgrow b{text-align:right}#forge .fgrow.ok b{color:#9fffb0}#forge .fgrow.no b{color:#ff9a8a}#forge .fgrow.tot b{color:#ffe08a;font-size:clamp(11px,2cqw,14px)}#forge .fgrow i{font-style:normal;font-weight:800}
+#forge .fggo{margin-top:auto;padding:1cqw;border-radius:10px;border:1px solid #ffc070;background:linear-gradient(180deg,#a8541c,#6a2c0c);color:#fff0d0;font-weight:800;font-size:clamp(11px,2cqw,14px)}
+#forge .fggo.dis{filter:grayscale(.8) brightness(.65)}#forge .fggo.ghost{background:rgba(30,20,12,.8)}
+#forge .fghud{position:absolute;left:50%;top:10.5%;transform:translateX(-50%);padding:.6cqw 1.4cqw;border-radius:9px;background:rgba(10,6,4,.78);border:1px solid rgba(217,160,90,.5);color:#f0e2c8;font-size:clamp(9px,1.7cqw,12px);white-space:nowrap}
+#forge .fghud .bad{color:#ff8a7a}
+#forge .fgact{position:absolute;left:50%;bottom:5%;transform:translateX(-50%);min-width:30%;padding:1.4cqw 2cqw;border-radius:14px;border:2px solid #ffc070;background:linear-gradient(180deg,#b85a1e,#702e0c);color:#fff3d6;font-weight:900;font-size:clamp(12px,2.4cqw,17px);box-shadow:0 0 14px rgba(255,150,60,.5);touch-action:none;user-select:none;-webkit-user-select:none}
+#forge .fgact:active{transform:translateX(-50%) scale(.96)}#forge .fgact.dis{filter:grayscale(.7) brightness(.7)}
+#forge .fgres{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);width:46%;background:rgba(14,9,6,.94);border:1px solid rgba(217,160,90,.7);border-radius:12px;padding:1.4cqw 1.8cqw;display:flex;flex-direction:column;gap:.6cqw}
+#forge .fgrt{text-align:center;color:#ffe2a0;font-weight:800;font-size:clamp(11px,2.2cqw,15px)}
+#forge .fgwin{display:flex;align-items:center;gap:1.4cqw;padding:.6cqw}#forge .fgwin img{width:10cqw;height:10cqw;object-fit:contain}
+#forge .fgwin div{display:flex;flex-direction:column;gap:.4cqw}#forge .fgwin b{font-size:clamp(12px,2.3cqw,16px)}#forge .fgwin span{color:#e8e0d0;font-size:clamp(9.5px,1.7cqw,12px)}
+#forge .fgwin.bad b{color:#ff8a7a}
+#forge .fgbtns{display:flex;gap:1cqw}#forge .fgbtns .fggo{flex:1}

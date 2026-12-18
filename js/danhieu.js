@@ -21,7 +21,7 @@ function learnProf(id){const k=ITEMS[id].profBook,s=P.prof[k];
  s.on=1;SFX.play('ascend');toast('Lĩnh ngộ '+ITEMS[id].name+': bước vào con đường '+profName(k,0));renderTitles();return true}
 // kinh nghiệm dồn tới đầy thanh rồi dừng; lên sao phải tấn thăng trong sách Luyện Đan Sư
 function profExp(k,n){const s=P.prof[k];if(!s||!s.on||s.star>=9)return;const need=PROF_EXP[s.star],was=s.exp;s.exp=Math.min(need,s.exp+n);
- if(was<need&&s.exp>=need&&s.star>=1)toast('Kinh nghiệm '+profName(k,s.star)+' đã đầy · mở sách Luyện Đan Sư để tấn thăng');
+ if(k==='dan'&&was<need&&s.exp>=need&&s.star>=1)toast('Kinh nghiệm '+profName(k,s.star)+' đã đầy · mở sách Luyện Đan Sư để tấn thăng');
  renderTitles()}
 // ===== danh hiệu trên đầu =====
 let titleCache={};
@@ -43,6 +43,6 @@ function renderTitles(){const box=document.getElementById('cpTitle');if(!box||bo
   return '<div class="dhrow'+(s.on?'':' off')+'"><div class="dhb">'+(s.star?'<img src="'+withVer('assets/title/badge'+s.star+'.png')+'" alt="">':'<span>Chưa</span>')+'</div>'+
    '<div class="dhm"><div class="dhn"><b>'+p.n+'</b>'+(s.star?'<em style="color:'+GIAI_COL[giaiOf(s.star)]+'">'+STAR_N[s.star]+' Tinh · '+GIAI[giaiOf(s.star)]+'</em>':'<small>(Chưa)</small>')+'</div>'+
    (s.on?(s.star<9?'<div class="dhbar"><i style="width:'+(100*s.exp/need).toFixed(1)+'%"></i><span>'+s.exp+' / '+need+'</span></div>':'<div class="dhbar max"><i style="width:100%"></i><span>Viên mãn</span></div>')
-    :'<div class="dhlock">🔒 Nghề '+p.n+' sắp mở</div>')+(p.k==='dan'&&s.star<9?'<div class="dhlock">📖 Tấn thăng bằng sách Luyện Đan Sư (Đan Lão bán)</div>':'')+'</div>'+
+    :'<div class="dhlock">🔒 Nghề '+p.n+' sắp mở</div>')+(p.k==='dan'&&s.star<9?'<div class="dhlock">📖 Tấn thăng bằng sách Luyện Đan Sư (Đan Lão bán)</div>':p.k==='khi'&&s.on&&s.star<9?'<div class="dhlock">⚒️ Rèn ở Lò Rèn, đầy kinh nghiệm tự tấn thăng · mỗi sao +3% tỉ lệ rèn</div>':'')+'</div>'+
    (s.star?'<button class="dhwear'+(P.title===p.k?' on':'')+'" data-k="'+p.k+'">'+(P.title===p.k?'Đang đeo':'Đeo')+'</button>':'')+'</div>'}).join('')+'</div>';
  box.querySelectorAll('.dhwear').forEach(b=>b.onclick=()=>{P.title=P.title===b.dataset.k?null:b.dataset.k;renderTitles();toast(P.title?'Đeo danh hiệu '+profName(P.title,P.prof[P.title].star):'Đã gỡ danh hiệu')})}
