@@ -9,7 +9,7 @@ ITEMS['td-duoc']={id:'td-duoc',name:'Từ Điển Dược Liệu',cat:'phuong',t
 let tdQ=[],tdT=0;
 function tdNote(s){tdQ.push(s);clearTimeout(tdT);tdT=setTimeout(()=>{const q=tdQ;tdQ=[];toast(q.length===1?q[0]:q[0].split(':')[0]+': mở khóa '+q.length+' mục mới');SFX.play('perfect')},60)}
 {const _ia=invAdd;invAdd=function(id,n){const r=_ia(id,n);if(r&&ITEMS[id]&&ITEMS[id].cat==='lieu'&&!P.seenH[id]){P.seenH[id]=1;if(started)tdNote('📗 Từ Điển Dược Liệu: mở khóa '+ITEMS[id].name)}return r}}
-{const _g=dpGiveKy;dpGiveKy=function(){_g();if(!invN('td-duoc'))invAdd('td-duoc',1)}}
+{const _g=dpGiveKy;dpGiveKy=function(){_g();if(!invN('td-duoc'))invAdd('td-duoc',1);if(ITEMS['td-khi']&&!invN('td-khi'))invAdd('td-khi',1)}}   // khởi đầu: Từ Điển Dược Liệu + Từ Điển Khí Đồ
 // theo dõi Từ Điển Đan Phương: ghi chép mới / lên bậc
 let dpSeen={};
 setInterval(()=>{if(!started)return;for(const p of PILLS){if(!p.recipe)continue;const n=dpN(p.k),o=dpSeen[p.k]||0;if(n!==o){dpSeen[p.k]=n;
@@ -21,7 +21,7 @@ book.innerHTML='<div class="bkbox"><div class="bktabs"><button data-m="duoc">�
 document.body.appendChild(book);
 const $b=id=>document.getElementById(id);let BK={m:'duoc',sel:null,fresh:null};
 function bookOpen(m,sel,fresh){BK={m,sel:sel||null,fresh:fresh||null};book.hidden=false;bookRender()}
-function bookRender(){const m=BK.m;book.querySelectorAll('.bktabs button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));
+function bookRender(){const m=BK.m;book.querySelectorAll('.bktabs button').forEach(b=>{b.classList.toggle('on',b.dataset.m===m);b.hidden=b.dataset.m!==m});   // mở cuốn nào chỉ xem cuốn đó
  if(m==='duoc'){const n=HERB_ALL.filter(h=>P.seenH[h]).length;$b('bkT').innerHTML='Từ Điển Dược Liệu <small>'+n+'/'+HERB_ALL.length+'</small>';
   $b('bkG').innerHTML=HERB_ALL.map((h,i)=>(i===0?'<div class="bksec">Nhất Phẩm</div>':i===30?'<div class="bksec">Nhị Phẩm</div>':'')+'<button class="bkc'+(P.seenH[h]?'':' dark')+(BK.sel===h?' sel':'')+'" data-id="'+h+'"><img src="'+withVer(ITEMS[h].icon)+'" alt=""><b>'+ITEMS[h].name+'</b></button>').join('')}
  else if(m==='khi'){const all=FG_SETS.flatMap(s=>FG_P.map(p=>[s,p])),seen=all.filter(([s,p])=>kdN(s,p)).length;$b('bkT').innerHTML='Từ Điển Khí Đồ <small>'+seen+'/'+all.length+' · Hoàn Mỹ '+kdHM()+'</small>';
