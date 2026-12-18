@@ -13,7 +13,7 @@ const GSETS=[
 ];
 // ===== chỉ số trang bị =====
 // Chỉ số chính: loại cố định theo món (roll 1 trong các loại cho phép), giá trị cố định theo bộ + phẩm.
-// Chỉ số phụ: roll ngẫu nhiên khi mua / rèn, không trùng chỉ số chính, không trùng nhau. Hạ 2 · Trung 3 · Thượng 4 · Cực 5 dòng, giá trị 70–130%.
+// Chỉ số phụ: roll ngẫu nhiên khi mua / rèn, không trùng chỉ số chính, không trùng nhau, không có cả dạng phẳng lẫn % của cùng một chỉ số. Hạ 2 · Trung 3 · Thượng 4 · Cực 5 dòng, giá trị 70–130%.
 // Mỗi món nhận về là một món riêng (id gốc + '#số'), không chồng lên nhau.
 const GMAIN={ao:['def','defP'],quan:['hp','hpP'],giay:['spd','atkP'],gang:['atkP','cr','cd'],kiem:['cr','cd'],thuong:['cr','cd']};
 const GMV={def:12,defP:8,hp:120,hpP:8,spd:6,atkP:6,cr:6,cd:14};   // chính (Trung Phẩm, bộ cấp 1)
@@ -39,8 +39,8 @@ for(const S of GSETS)for(const p in S.pn)for(let q=0;q<4;q++){const id='tb-'+S.k
 let gSeq=0;
 function gearMake(tid){const T=ITEMS[tid],g=T.gear,S=GSETS.find(x=>x.k===g.set),q=g.q,mk=GMAIN[g.p][(Math.random()*GMAIN[g.p].length)|0],st={},subs=[];
  st[mk]=gVal(mk,GMV[mk],S,q);
- const pool=Object.keys(GSV).filter(k=>k!==mk);
- for(let i=0;i<GSUBN[q]&&pool.length;i++){const k=pool.splice((Math.random()*pool.length)|0,1)[0],r=.7+Math.random()*.6,v=gIsP(k)?Math.max(.5,Math.round(GSV[k]*r*(.6+.4*S.tm)*GQ_M[q]*10)/10):Math.max(1,Math.round(GSV[k]*r*(GPCT[k]?.6+.4*S.tm:S.tm)*GQ_M[q]));subs.push(k);st[k]=v}
+ const fam=k=>k.replace(/P$/,''),pool=Object.keys(GSV).filter(k=>fam(k)!==fam(mk));   // một loại chỉ số chỉ có dạng phẳng hoặc % (HP / HP%, Mana / Mana%…), kể cả với chỉ số chính
+ for(let i=0;i<GSUBN[q]&&pool.length;i++){const k=pool.splice((Math.random()*pool.length)|0,1)[0];for(let j=pool.length-1;j>=0;j--)if(fam(pool[j])===fam(k))pool.splice(j,1);const r=.7+Math.random()*.6,v=gIsP(k)?Math.max(.5,Math.round(GSV[k]*r*(.6+.4*S.tm)*GQ_M[q]*10)/10):Math.max(1,Math.round(GSV[k]*r*(GPCT[k]?.6+.4*S.tm:S.tm)*GQ_M[q]));subs.push(k);st[k]=v}
  const id=tid+'#'+(++gSeq)+Math.random().toString(36).slice(2,5),wpn=!!T.weapon;
  const it=Object.assign({},T,{id,inst:1,tpl:tid,gear:Object.assign({},g,{st,mk,subs}),main:[glbl(mk),gfmt(mk,st[mk])],
   sub:(wpn?[['Công binh khí','+'+g.watk]]:[]).concat(subs.map(k=>[glbl(k),gfmt(k,st[k])]),g.setL),
