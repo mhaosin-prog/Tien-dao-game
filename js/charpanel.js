@@ -65,7 +65,7 @@ function syncWeapon(){P.weapon=null;for(const id of EQUIP){const it=id&&ITEMS[id
   $('iIcon').innerHTML=icon(s.id);$('iName').textContent=it.name;$('iGrade').textContent=it.grade+' · '+it.type;
   $('iMain').innerHTML='<span>'+it.main[0]+'</span><b>'+it.main[1]+'</b>';
   $('iSec2').textContent=it.sec2||'✦ Chỉ số phụ';
-  $('iSub').innerHTML=it.sub.map(([k,v])=>'<div><span>'+k+'</span><b>'+v+'</b></div>').join('');
+  $('iSub').innerHTML=it.sub.map(([k,v])=>'<div'+(String(k).length+String(v).length>30?' class="wide"':'')+'><span>'+k+'</span><b>'+v+'</b></div>').join('');   // dòng dài (hiệu ứng bộ) chiếm cả hàng
   $('iDesc').textContent=it.desc;
   // nút luôn nằm cột bên phải: Trang Bị (ô trống), Thay Thế (ô đã có vũ khí), Tháo Xuống (đang mặc)
   const act=$('iAct'),k=it.use?'use':s.from==='equip'?'un':EQUIP[it.slot]?'sw':'eq';act.hidden=it.slot==null&&!it.use;

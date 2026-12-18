@@ -54,7 +54,7 @@ function renderFgSel(){const s=FG.s,S=GSETS.find(x=>x.k===s);
  fq('fgSel').innerHTML='<div class="fgtabs">'+FG_SETS.map(k=>'<button class="fgtab'+(k===s?' on':'')+'" data-s="'+k+'"><img src="'+withVer('assets/forge/kd-'+k+'.png')+'" alt=""><span>'+GSETS.find(x=>x.k===k).n+'</span></button>').join('')+'</div>'+
   '<div class="fggrid">'+FG_P.map(p=>'<button class="fgpc'+(p===FG.p?' on':'')+'" data-p="'+p+'"><img src="'+withVer('assets/gear/'+s+'-'+p+'.png')+'" alt=""><small>'+S.pn[p].replace(S.n+' ','')+'</small></button>').join('')+'</div>';
  const m=fgMat(s,FG.p),it=ITEMS[gid(s,FG.p,1)],kd=fgHasKd(s),req=FG_REQ[s],L=ST.soul,okM=Object.keys(m).every(id=>invN(id)>=m[id]);
- const st=it.gear.st,stTxt=Object.keys(st).map(k=>GLBL[k]+' '+gfmt(k,st[k])).join(' · ');
+ const stTxt='Chính: '+it.gear.opts+(it.gear.watk?' · Công binh khí +'+it.gear.watk:'')+' · Phụ ngẫu nhiên: Hạ 2 · Trung 3 · Thượng 4 · Cực 5 dòng';
  fq('fgInfo').innerHTML='<div class="fgnm">'+S.pn[FG.p]+'</div><div class="fgst">Trung Phẩm: '+stTxt+'</div>'+
   '<div class="fgmat">'+Object.keys(m).map(id=>{const h=invN(id);return '<div class="'+(h>=m[id]?'ok':'no')+'"><img src="'+withVer(ITEMS[id].icon)+'" alt=""><span>'+ITEMS[id].name+'</span><b>'+h+'/'+m[id]+'</b></div>'}).join('')+'</div>'+
   '<div class="fgrow '+(kd?'ok':'no')+'"><span>📜 Khí Đồ</span><b>'+(kd?'✓ Có · ×1':'✗ Không · ×0,3, không ra Cực')+'</b></div>'+
@@ -115,8 +115,8 @@ function fgResult(){if(fgEl.hidden)return;FG.ph='res';fq('fgAct').hidden=true;fq
   '<div class="fgrow tot"><span>Tỉ lệ thành</span><b>'+rate+'%</b></div><button class="fggo" id="fgDo">🔨 Thành Hình</button>';
  fq('fgDo').onclick=()=>{fq('fgDo').disabled=true;SFX.play('ascend');shake(3,.3);setTimeout(()=>fgFinish(),900)}}
 function fgFinish(){const ok=Math.random()*100<FG.rate,s=FG.s,R=fq('fgRes');FG.ph='done';FG.paid=0;let html;
- if(ok){const id=gid(s,FG.p,FG.q);invAdd(id,1);khiExp(10+[0,2,6,15][FG.q]);P.forgeOk=(P.forgeOk||0)+1;SFX.play('perfect');
-  html='<div class="fgwin"><img src="'+withVer(ITEMS[id].icon)+'" alt=""><div><b style="color:'+PQ_COL[FG.q]+'">✦ Rèn thành ✦</b><span>'+ITEMS[id].name+'</span></div></div>'}
+ if(ok){const tid=gid(s,FG.p,FG.q);invAdd(tid,1);const id=INV[INV.length-1].id;khiExp(10+[0,2,6,15][FG.q]);P.forgeOk=(P.forgeOk||0)+1;SFX.play('perfect');
+  html='<div class="fgwin"><img src="'+withVer(ITEMS[id].icon)+'" alt=""><div><b style="color:'+PQ_COL[FG.q]+'">✦ Rèn thành ✦</b><span>'+ITEMS[id].name+'</span><small class="fgsub">Chính: '+ITEMS[id].main.join(' ')+'<br>'+ITEMS[id].gear.subs.map(k=>glbl(k)+' '+gfmt(k,ITEMS[id].gear.st[k])).join(' · ')+'</small></div></div>'}
  else{let back=[];for(const id in FG.mat)if(FG_ORE[id]){const n=Math.floor(FG.mat[id]/2);if(n){invAdd(id,n);back.push(n+' '+ITEMS[id].name)}}khiExp(3);SFX.play('hitH');
   html='<div class="fgwin bad"><div><b>Phôi nứt vỡ, rèn thất bại</b><span>Tỉ lệ '+FG.rate+'%'+(back.length?' · nhặt lại '+back.join(', '):'')+'</span></div></div>'}
  charPanel.refresh();R.innerHTML='<div class="fgrt">'+(ok?'Thành công':'Thất bại')+'</div>'+html+'<div class="fgbtns"><button class="fggo" id="fgAgain">⚒️ Rèn tiếp</button><button class="fggo ghost" id="fgEnd">Đóng</button></div>';

@@ -108,7 +108,7 @@ body:not(.playing) #charBtn{display:none}
 #cpInfo .isec{font-size:10px;font-weight:800;color:var(--gold);letter-spacing:.6px;text-transform:uppercase;margin-top:1px}
 #cpInfo .imain{display:flex;justify-content:space-between;align-items:center;padding:4px 10px;border:1px solid rgba(217,180,90,.6);border-radius:8px;background:rgba(217,180,90,.08);font-size:13px}
 #cpInfo .imain b{color:#ffe08a;font-size:16px}
-#cpInfo .isub{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+#cpInfo .isub{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px}#cpInfo .isub div.wide{grid-column:1/-1;white-space:normal}#cpInfo .isub div.wide b{text-align:right}
 #cpInfo .isub div{display:flex;justify-content:space-between;gap:4px;padding:3px 8px;border:1px solid rgba(127,200,180,.2);border-radius:6px;background:rgba(11,20,22,.5);font-size:11.5px;white-space:nowrap}
 #cpInfo .isub span{color:var(--dim)}#cpInfo .isub b{color:#9ff0d8}
 #cpInfo .idesc{font-size:11px;line-height:1.4;color:rgba(230,242,239,.72);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
@@ -687,3 +687,4 @@ body:not(.playing) #ctxB,#ctxB.off{display:none}
 #forge .fgwin div{display:flex;flex-direction:column;gap:.4cqw}#forge .fgwin b{font-size:clamp(12px,2.3cqw,16px)}#forge .fgwin span{color:#e8e0d0;font-size:clamp(9.5px,1.7cqw,12px)}
 #forge .fgwin.bad b{color:#ff8a7a}
 #forge .fgbtns{display:flex;gap:1cqw}#forge .fgbtns .fggo{flex:1}
+#forge .fgsub{color:#bfe8d8;font-size:clamp(8.5px,1.5cqw,11px);line-height:1.35}
