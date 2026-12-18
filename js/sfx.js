@@ -43,6 +43,10 @@ const SFX=(()=>{
   grand(){const t=ac.currentTime;[392,523,659,784,1047,1319].forEach((f,i)=>tone(t+i*.07,.9,'sine',f,0,.15,.01));tone(t,1.2,'triangle',196,196,.12,.05);noise(t,.8,'bandpass',600,3600,.7,.12,.2)},   // Thiên Linh Căn
   cough(){const t=ac.currentTime;noise(t,.14,'lowpass',900,300,.7,.45,.01);tone(t,.18,'triangle',200,90,.3);noise(t+.22,.1,'lowpass',800,300,.7,.3,.01)},   // phun máu
   ascend(){const t=ac.currentTime;[392,494,587,784].forEach((f,i)=>tone(t+i*.06,.9,'triangle',f,f*1.01,.1,.02));noise(t,.7,'bandpass',800,3000,.6,.1,.2)},   // đột phá
+  voidOpen(){const t=ac.currentTime;tone(t,2.4,'sine',140,38,.55,.3,400);tone(t+.1,2.2,'sawtooth',70,30,.18,.4,260);noise(t,2.3,'lowpass',300,1400,2,.35,.8)},   // Hư Vô giáng thế: tiếng gầm trầm hút vào
+  voidBurst(){const t=ac.currentTime;tone(t,.9,'sine',90,28,.8,.004);noise(t,.7,'lowpass',2600,200,.8,.6,.005);[1319,988,740].forEach((f,i)=>tone(t+.05+i*.06,.9,'sine',f,f*.5,.12,.01))},
+  devour(){const t=ac.currentTime;noise(t,.35,'bandpass',300,2400,2,.3,.2);tone(t+.3,.4,'sine',660,990,.14,.01)},
+  rift(){const t=ac.currentTime;noise(t,.12,'highpass',2400,6000,.8,.35,.002);tone(t,.25,'square',220,60,.12,.003,900)},
   fade(){const t=ac.currentTime;noise(t,.4,'bandpass',2200,500,1,.12,.05)},   // thuộc tính tan biến
  };
  let dr=null;   // tiếng ngân khi khai mở linh căn, cao dần theo tiến độ

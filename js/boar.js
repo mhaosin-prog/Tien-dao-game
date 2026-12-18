@@ -22,7 +22,7 @@ function hitBoar(dmg,o={}){
  if(!o.dot)elReveal();   // Ám tàng hình: ra tay là lộ thân
  if(o.dot){B.hp=Math.max(0,B.hp-dmg);floats.push({x:B.x+(Math.random()-.5)*30,y:B.y-BSH*(B.sc||1)-6,t:.6,s:'-'+dmg,c:'#ff9a4a'});TGT.b=B;TGT.t=Math.max(TGT.t,3);if(B.hp<=0)boarDie(18);return}
  if(!o.el)trainHit();   // luyện Tấn Công: đủ số đòn trúng thì +1
- if(!o.raw)dmg=Math.max(1,Math.round(dmg*defMul(ST.atkT,B.def||0)));   // phòng thủ yêu thú
+ if(!o.raw)dmg=Math.max(1,Math.round(dmg*defMul(ST.atkT,voidDef(B.def||0))));   // phòng thủ yêu thú
  TGT.b=B;TGT.t=6;   // khung mục tiêu phía trên màn hình
  const kb=(o.kb||18)/(B.sc||1)/(B.boss?2.5:1),heavy=!!o.heavy,busy=B.st==='tele'||B.st==='atk'||B.st==='rtele'||B.st==='rush'||B.st==='roart'||B.st==='roar'||B.st==='howl'||B.st==='ptele'||B.st==='pounce'||B.st==='stele';
  B.hp=Math.max(0,B.hp-dmg);B.fl=.13;

@@ -12,7 +12,7 @@ const elSup=b=>{const d=(b&&b.lv||1)-Math.max(1,P.lv);return d>0?Math.pow(.5,d):
 const EL_INFO={
  kim:'Kim Cương Hộ Thể: Phòng Thủ +25%',moc:'Mộc Sinh: hồi 1,5% Sinh Lực mỗi giây',thuy:'Thủy Nhu: giảm 15% sát thương nhận',
  hoa:'Hỏa Viêm: đòn trúng bùng lửa, thiêu đốt 3 giây',tho:'Thổ Tường: dựng tường đất chặn yêu thú',
- loi:'Lôi Đình: có tỉ lệ làm tê liệt, hiếm khi giáng sét',am:'Ám Ảnh: có tỉ lệ phản đòn, nguy cấp thì dịch chuyển',bang:'Hàn Băng: đòn trúng làm chậm, có tỉ lệ đóng băng'};
+ loi:'Lôi Đình: có tỉ lệ làm tê liệt, hiếm khi giáng sét',am:'Ám Ảnh: có tỉ lệ phản đòn, nguy cấp thì dịch chuyển · Hư Vô (luôn có): bỏ qua 30% phòng thủ, đôi khi xuyên toàn bộ; hạ yêu thú hút lại linh khí',bang:'Hàn Băng: đòn trúng làm chậm, có tỉ lệ đóng băng'};
 const THO_COST=.25,THO_CD=12,THO_T=8,THO_HP=4;   // tường đất: tốn 25% Linh Khí, hồi 12 giây, đứng 8 giây, chịu 4 đòn (đòn tông tính 2)
 const ES={thoCd:0,amCd:0,heal:0,kimHit:0,thuyHit:0,thuyFlip:0,wall:null};
 const FXA=[];   // hiệu ứng chạy một lần
@@ -66,7 +66,7 @@ function elOnHit(dmg){
  if(EL.bang){B.slow=1.5;B.slowK=.6;fxPlay('bang',0,cx,cy,140*sc,.35);
   if(cc&&Math.random()<.05*sup){const t=1.5*Math.sqrt(sup);B.frz=t;B.frz0=t;B.stun=Math.max(B.stun||0,t);B.ccImm=t+3;floats.push({x:B.x,y:B.y-BSH*sc-30,t:1,s:'Đóng Băng!',c:'#bfeeff'})}}
  if(EL.loi){
-  if(Math.random()<.03*sup){const d=Math.max(1,Math.round(ST.atkT*1.2*defMul(ST.atkT,B.def||0)));
+  if(Math.random()<.03*sup){const d=Math.max(1,Math.round(ST.atkT*1.2*defMul(ST.atkT,voidDef(B.def||0))));
    fxPlay('loi',2,B.x,B.y-150,340,.55);shake(5,.25);floats.push({x:B.x,y:B.y-BSH*sc-40,t:1.2,s:'Lôi Kích!',c:'#e0c8ff',big:1});
    hitBoar(d,{el:1,raw:1,kb:10,stun:cc?1.2*Math.sqrt(sup):0});if(B.st==='dead')return;if(cc)B.ccImm=4}
   else if(cc&&Math.random()<.08*sup)paralyze(1)}
@@ -90,7 +90,7 @@ function elBeforeHurt(dmg,sx,sy){   // trả về true nếu né/phản hoàn to
   if(ok){ES.amCd=30;fxPlay('am',2,ox,oy-60,220,.5);fxPlay('am',2,P.x,P.y-60,220,.5);floats.push({x:P.x,y:P.y-150,t:1.2,s:'Ám Độn!',c:'#d8b8ff'});SFX.play('perfect');return true}
  }
  if(Math.random()<.15*sup){   // phản đòn: cổng hư vô nuốt đòn rồi trả về (yêu thú cao tầng khó phản)
-  const d=Math.max(1,Math.round(dmg*defMul(B.atk,B.def||0)));
+  const d=Math.max(1,Math.round(dmg*defMul(B.atk,voidDef(B.def||0))));
   fxPlay('am',1,P.x,P.y-62,215,.45,{flip:sx>P.x});floats.push({x:P.x,y:P.y-150,t:1,s:'Phản Kích!',c:'#d8b8ff'});
   const b=B;hitBoar(d,{el:1,raw:1,kb:24,stun:.3});B=b;return true}
  return false;

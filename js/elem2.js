@@ -24,13 +24,13 @@ const fx1=(k,row,x,y,s,dur=.45,rot=0)=>E2.push({k:'fx',img:k,row,x,y,s,dur,rot,t
 // sát thương chiêu: Tấn Công × hệ số × sức mạnh linh căn, trừ Phòng Thủ yêu thú; khống chế bị cảnh giới áp chế
 function exHit(b,mul,o={}){
  if(!b||b.st==='dead')return 0;const pb=B;B=b;
- const crit=Math.random()*100<ST.crT;let d=ST.atkT*mul*elPow()*tpDmgMul()*(crit?ST.cd/100:1);d=Math.max(1,Math.round(d*defMul(ST.atkT,b.def||0)));
+ const crit=Math.random()*100<ST.crT;let d=ST.atkT*mul*elPow()*tpDmgMul()*(crit?ST.cd/100:1);d=Math.max(1,Math.round(d*defMul(ST.atkT,voidDef(b.def||0))));
  const st=o.stun&&!b.boss?o.stun*Math.sqrt(elSup(b)):0;
  hitBoar(d,{el:1,raw:1,kb:o.kb||14,stun:st,crit,heavy:o.heavy});
  if(st>0&&b.st!=='dead')b.stun=Math.max(b.stun||0,st);
  B=pb;return d;
 }
-function dotHit(b,mul){if(!b||b.st==='dead')return;const pb=B;B=b;hitBoar(Math.max(1,Math.round(ST.atkT*mul*elPow()*defMul(ST.atkT,b.def||0))),{dot:1});B=pb}
+function dotHit(b,mul){if(!b||b.st==='dead')return;const pb=B;B=b;hitBoar(Math.max(1,Math.round(ST.atkT*mul*elPow()*defMul(ST.atkT,voidDef(b.def||0)))),{dot:1});B=pb}
 const boarR=b=>b.boss?55:20*(b.sc||1);
 function inOval(b,x,y,r){const R=r+boarR(b);return ((b.x-x)/R)**2+((b.y-y)/(R*.6))**2<1}
 function nearBoar(x,y,r){let best=null,bd=r;for(const b of BOARS){if(b.st==='dead')continue;const d=Math.hypot(b.x-x,b.y-y);if(d<bd){bd=d;best=b}}return best}

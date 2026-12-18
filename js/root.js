@@ -110,9 +110,9 @@ function resolveOk(dt){
  if(t>=TA&&once('absorb')){
   const [x,y]=DANT();SFX.play(thien?'grand':'absorb');shake(thien?3:2,.25);RT.flash=.5;RT.aura=1.8;
   for(const k of RT.res.el){const c=ELI[k].c;ringFx(x,y+40,c,10,thien?130:95,1,4);spark(x,y,c,thien?26:14,110,1,30)}
-  P.root=RT.res;
+  P.root=RT.res;if(RT.res.el.includes('am')&&typeof voidCine==='function')voidCine();
  }
- if(t>=TA+.9&&once('card')){RT.st='card';showCard()}
+ if(t>=TA+(RT.res.el.includes('am')?3.4:.9)&&once('card')){RT.st='card';showCard()}   // Ám: chờ cảnh Hư Vô Pháp Tắc
 }
 function resolveFail(dt){
  const t=RT.t,j=t<.9?2+10*(t/.9):0;
