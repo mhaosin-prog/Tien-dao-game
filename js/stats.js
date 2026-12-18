@@ -12,7 +12,7 @@ P.tr={atk:Array(13).fill(0),def:Array(13).fill(0),spd:Array(13).fill(0)};P.trc={
 const BUFF={};   // đan dược đang có hiệu lực: id -> giây còn lại (pill.js)
 const sumA=a=>a.reduce((s,v)=>s+v,0);
 // Linh khí (Mana) theo linh căn: tạp linh căn hấp thu chậm nhưng chứa được nhiều linh khí hơn. Thiên ×1 · Địa ×2 · Huyền ×3 / ×4 · Hoàng ×5 (hồi linh khí vẫn theo tốc độ hấp thu: Thiên nhanh nhất)
-const rootMpMul=()=>P.root?Math.min(5,P.root.el.length):1;
+const rootMpMul=()=>P.root?P.root.el.length:1;   // linh khí: Thiên ×1 … Hoàng ×5–7, Hoàn Mỹ ×8
 function calcStats(){
  const L=Math.max(0,P.lv),W=P.weapon,k=SER[L];
  const s=L>0?{hp:Math.round(200*k),mp:Math.round(100*k*rootMpMul()),def:Math.round(10*k),atk:Math.round(20*k),cr:CRP[phaseIdx(L)],cd:CDP[phaseIdx(L)]}

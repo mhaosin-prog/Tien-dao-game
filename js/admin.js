@@ -65,9 +65,9 @@ function updateAdmin(){
  if(ADM.cd){skCd=0;ES.thoCd=0;ES.amCd=0;for(const k in ES2.cd)ES2.cd[k]=0;for(const k in PCD)PCD[k]=0;if(typeof KCD!=='undefined')for(const k in KCD)KCD[k]=0}
 }
 
-// ===== chọn linh căn tự do: 1 thuộc tính Thiên, 2 Địa, 3–4 Huyền, 5–6 Hoàng =====
+// ===== chọn linh căn tự do: 1 thuộc tính Thiên, 2 Địa, 3–4 Huyền, 5–7 Hoàng, 8 Hoàn Mỹ =====
 const ADM_SEL=new Set();
-const tierOf=n=>n===1?'thien':n===2?'dia':n<=4?'huyen':n<=6?'hoang':null;
+const tierOf=n=>n===1?'thien':n===2?'dia':n<=4?'huyen':n<=7?'hoang':n===8?'hoanmy':null;
 function admEls(){
  const box=document.getElementById('admEls');
  if(!box.children.length){for(const e of ELEMS){const b=document.createElement('button');b.className='admel';b.dataset.el=e.k;b.style.setProperty('--c',e.c);
@@ -78,10 +78,10 @@ function admEls(){
 function admElsSync(){
  for(const b of document.querySelectorAll('#admEls .admel'))b.classList.toggle('on',ADM_SEL.has(b.dataset.el));
  const n=ADM_SEL.size,t=tierOf(n),el=document.getElementById('admTier');
- el.textContent=n?(t?ROOTS[t].n+' · '+n+' thuộc tính · ×'+fmtN(5/n):'Tối đa 6 thuộc tính'):'Chọn thuộc tính';el.style.color=t?ROOTS[t].c:'#ff9a8a';
+ el.textContent=n?(t?ROOTS[t].n+' · '+n+' thuộc tính · ×'+fmtN(n===8?5:5/n):'Chọn thuộc tính'):'Chọn thuộc tính';el.style.color=t?ROOTS[t].c:'#ff9a8a';
 }
 function admApplyRoot(){
- const n=ADM_SEL.size,t=tierOf(n);if(!t){toast(n?'Linh căn tối đa 6 thuộc tính':'Hãy chọn ít nhất 1 thuộc tính');return}
+ const n=ADM_SEL.size,t=tierOf(n);if(!t){toast('Hãy chọn ít nhất 1 thuộc tính');return}
  if(!P.root&&RT.st!=='ready'&&RT.st!=='card'){toast('Đang khai mở linh căn, chờ xong rồi chỉnh');return}
  const r={tier:t,el:ELEMS.map(e=>e.k).filter(k=>ADM_SEL.has(k))};
  if(!P.root){P.root=r;RT.res=r;closeCard()}   // phàm nhân: bỏ qua nghi thức, nhận linh căn ngay

@@ -2,7 +2,7 @@
 // Ám không có chiêu ngoại phóng: trạng thái bật được nâng thành tàng hình hoàn toàn.
 const EL2_FX={};for(const k of ['kim','moc','thuy','hoa','tho','loi','loic','am','bang'])EL2_FX[k]=loadImg('fx/'+k+'2.webp');
 const EL2_SOLID={tho:1,loic:1};   // ảnh có nền trong suốt (vẽ thường), còn lại vẽ cộng sáng
-const ROOT_POW={thien:1.5,dia:1.25,huyen:1,hoang:.8};   // linh căn càng tinh thuần chiêu càng mạnh
+const ROOT_POW={hoanmy:1.5,thien:1.5,dia:1.25,huyen:1,hoang:.8};   // linh căn càng tinh thuần chiêu càng mạnh
 const EL2={
  kim:{n:'Kim Nhận Phong Bạo',t:'fan',rg:520,cost:.35,cd:9},
  moc:{n:'Đằng Mạn Triền Thân',t:'point',rg:380,r:115,cost:.35,cd:12},

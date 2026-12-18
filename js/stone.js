@@ -1,8 +1,8 @@
 // Linh Thạch Hạ Phẩm: khi đang tu luyện, hấp thụ linh thạch để tăng tu vi nhanh hơn và hồi Linh Khí
 // thời gian hấp thụ một viên theo linh căn; tu vi mỗi viên cố định nên linh căn tốt hấp thụ nhanh hơn
-const STONE_ID='linh-thach-ha',STONE_T={thien:1.5,dia:3,huyen:5,hoang:7.5},STONE_EXP=30,STONE_MP=20;
+const STONE_ID='linh-thach-ha',STONE_T={hoanmy:1.5,thien:1.5,dia:3,huyen:5,hoang:7.5},STONE_EXP=30,STONE_MP=20;
 // tu vi mỗi viên ngẫu nhiên theo tư chất (tư chất cao ít hao phí hơn); mỗi viên để lại chút tạp chất (đan độc), ít hơn nhiều so với uống đan
-const STONE_RNG={thien:[27,30],dia:[25,30],huyen:[22,30],hoang:[18,30]},STONE_TOXR={thien:.1,dia:.2,huyen:.3,hoang:.45};   // tạp chất mỗi viên: linh căn tinh thuần lọc sạch hơn
+const STONE_RNG={hoanmy:[27,30],thien:[27,30],dia:[25,30],huyen:[22,30],hoang:[18,30]},STONE_TOXR={hoanmy:.1,thien:.1,dia:.2,huyen:.3,hoang:.45};   // tạp chất mỗi viên: linh căn tinh thuần lọc sạch hơn
 const stoneTox=()=>STONE_TOXR[P.root.tier]||.3;
 const rollStone=()=>{const r=STONE_RNG[P.root.tier]||[18,30];return r[0]+Math.floor(Math.random()*(r[1]-r[0]+1))};
 const SA={on:0,t:0};   // đang hấp thụ, thời gian đã hấp thụ viên hiện tại
