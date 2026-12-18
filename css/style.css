@@ -688,3 +688,7 @@ body:not(.playing) #ctxB,#ctxB.off{display:none}
 #forge .fgwin.bad b{color:#ff8a7a}
 #forge .fgbtns{display:flex;gap:1cqw}#forge .fgbtns .fggo{flex:1}
 #forge .fgsub{color:#bfe8d8;font-size:clamp(8.5px,1.5cqw,11px);line-height:1.35}
+#lds .ldbox.khi{background-image:url(../assets/ui/lks-bg.webp)}#lds .ldbox.khi .ldflip i{background-image:url(../assets/ui/lks-bg.webp)}
+#forge .fgpc{position:relative}#forge .kdb{position:absolute;right:2px;top:2px;font-style:normal;font-size:clamp(7px,1.25cqw,9.5px);font-weight:800;padding:0 3px;border-radius:5px;background:rgba(0,0,0,.65);color:#aaa}#forge .kdb.kd2,#forge .kdb.kd3{color:#ffd88a}#forge .kdb.kd4{color:#ffe46a;box-shadow:0 0 5px rgba(255,214,90,.7)}#forge .kdb.kd1{color:#cfe8e0}
+#book .kdimg{width:46%;margin:.6cqw auto;display:block}
+#lds .ldbox.khi .ldpage.l{left:19.5%;width:28%}#lds .ldbox.khi .ldpage.r{left:55%;width:25%}#lds .ldbox.khi .ldfx{left:52.5%;width:30%}
