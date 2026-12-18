@@ -9,11 +9,11 @@ const clampZ=z=>Math.max(.6,Math.min(2.5,z));
 // khung hình chậm kéo dài (dưới ~42 hình/giây) thì hạ độ phân giải từng bước 0,25, thấp nhất 1,25
 const FT=[];let ftCool=2;
 function perfWatch(raw){
- if(!started||paused||document.hidden||raw<=0)return;
+ if(!started||paused||document.hidden||raw<=0||(typeof GFX!=='undefined'&&GFX.q!=='auto'))return;   // chỉ tự hạ khi chọn Tự động
  if(ftCool>0){ftCool-=raw;return}
  FT.push(raw);if(FT.length<90)return;
  const med=FT.slice().sort((a,b)=>a-b)[45];FT.length=0;
- if(med>.024&&DPR>1.25){DPR_CAP=Math.max(1.25,DPR-.25);resize();ftCool=3}
+ if(med>.024&&DPR>1){DPR_CAP=Math.max(1,DPR-.25);resize();ftCool=3}
 }
 // chỉ ghi vào DOM khi giá trị thật sự đổi (ghi mỗi khung hình làm trình duyệt tính lại giao diện liên tục)
 const setCls=(el,c,on)=>{on=!!on;if(el['_'+c]!==on){el['_'+c]=on;el.classList.toggle(c,on)}};

@@ -24,6 +24,7 @@ document.addEventListener('fullscreenchange',fsSync);document.addEventListener('
  document.querySelectorAll('#mainv [data-act]').forEach(b=>b.addEventListener('click',()=>{
   const a=b.dataset.act;
   if(a==='new'){view('name');inp.value='';err.textContent='';inp.focus()}
+  else if(a==='settings')openGfx();
   else toast(SOON[a]+': tính năng này sẽ có trong bản sau.');
  }));
  $('nback').addEventListener('click',()=>{inp.blur();view('main')});

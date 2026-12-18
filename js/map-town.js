@@ -47,7 +47,7 @@ function townOccItems(ents){
 }
 function drawOcc(o){ctx.drawImage(o.c,o.x0*TSC,o.y0*TSC,o.c.width*TSC,o.c.height*TSC)}
 function drawTownGround(){
- ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='medium';
+ ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality=(GFX.q==='low'?'low':'medium');
  const sx=Math.max(0,Math.floor(VIEW.x0/TSC)-2),sy=Math.max(0,Math.floor(VIEW.y0/TSC)-2),
   ex=Math.min(2720,Math.ceil(VIEW.x1/TSC)+2),ey=Math.min(1530,Math.ceil(VIEW.y1/TSC)+2);
  if(ex>sx&&ey>sy)ctx.drawImage(townImg,sx,sy,ex-sx,ey-sy,sx*TSC,sy*TSC,(ex-sx)*TSC,(ey-sy)*TSC);

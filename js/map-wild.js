@@ -127,7 +127,7 @@ function drawG(x,y){const n=GR[y*MW+x];if(!DENSE[n]||!atlasImg.naturalWidth){dra
  if(!m){drawT(n,x,y);return}
  drawT('g0',x,y);ctx.drawImage(featherTile(n,m),x*TL-.5,y*TL-.5,TL+1,TL+1)}
 function drawWildGround(){
- ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
+ ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality=GFX_SQ();
  const x0=Math.max(0,Math.floor(VIEW.x0/TL)-1),x1=Math.min(MW-1,Math.ceil(VIEW.x1/TL)),y0=Math.max(0,Math.floor(VIEW.y0/TL)-1),y1=Math.min(MH-1,Math.ceil(VIEW.y1/TL));
  for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++)drawG(x,y);
  if(riverImg.naturalWidth&&VIEW.y1>RW.y0&&VIEW.y0<RW.y0+RW.h){const k0=Math.floor(VIEW.x0/RW.p),k1=Math.floor(VIEW.x1/RW.p);

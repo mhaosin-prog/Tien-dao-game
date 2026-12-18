@@ -33,7 +33,7 @@ function camUpdate(dt){
  ctx.setTransform(DPR,0,0,DPR,0,0);ctx.fillStyle='#0b1416';ctx.fillRect(0,0,VW,VH);
  const [ox,oy]=shakeOff();ctx.setTransform(DPR*s,0,0,DPR*s,DPR*(VW/2-cam.x*s+ox),DPR*(VH/2-cam.y*s+oy));VIEW.x0=cam.x-hw;VIEW.x1=cam.x+hw;VIEW.y0=cam.y-hh;VIEW.y1=cam.y+hh;
 }
-function drawGround(){ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';ctx.drawImage(mapImg,0,0,W,H)}
+function drawGround(){ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality=GFX_SQ();ctx.drawImage(mapImg,0,0,W,H)}
 function drawGate(){
  const ov=(x,y,w,h)=>ctx.drawImage(mapImg,x*2,y*2,w*2,h*2,x*MS,y*MS,w*MS,h*MS);
  ov(598,553,166,57);ov(604,610,38,92);ov(716,610,36,92);

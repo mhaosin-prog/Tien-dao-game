@@ -1,6 +1,7 @@
 // Vòng lặp chính: cập nhật & vẽ mỗi khung hình
 let last=performance.now();
 function loop(now){
+ if(gfxSkip(now)){requestAnimationFrame(loop);return}   // giới hạn 30 hình/giây (cài đặt đồ hoạ)
  const raw=paused?0:Math.min(.05,(now-last)/1000);last=now;
  perfWatch(raw);
  let dt=raw;if(TS.hs>0){TS.hs-=raw;dt=0}else if(TS.slow>0)dt=raw*.35;   // khựng hình / chậm thời gian

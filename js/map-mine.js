@@ -32,7 +32,7 @@ function mineOccItems(ents){
  return out}
 const MLAMP=[[959,507],[1100,629],[993,915],[1113,1103]],MFIRE=[570,600];
 function drawMineGround(){
- ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='medium';
+ ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality=(GFX.q==='low'?'low':'medium');
  const sx=Math.max(0,Math.floor(VIEW.x0/MSC)-2),sy=Math.max(0,Math.floor(VIEW.y0/MSC)-2),
   ex=Math.min(2720,Math.ceil(VIEW.x1/MSC)+2),ey=Math.min(1530,Math.ceil(VIEW.y1/MSC)+2);
  if(ex>sx&&ey>sy)ctx.drawImage(mineImg,sx,sy,ex-sx,ey-sy,sx*MSC,sy*MSC,(ex-sx)*MSC,(ey-sy)*MSC);
