@@ -50,7 +50,8 @@ function drawDrop(d){{
   const it=ITEMS[d.id],a=d.t>85?Math.max(0,(90-d.t)/5):1,bob=d.z>0?0:Math.sin(d.t*3.2)*3,s=40;
   ctx.globalAlpha=a*.35;ctx.fillStyle='#000';ctx.beginPath();ctx.ellipse(d.x,d.y,15,5,0,0,7);ctx.fill();
   glow(d.id==='yeu-dan-1'?'255,110,70':'255,220,150',d.x,d.y-16-d.z,30,22,a*(.35+.15*Math.sin(d.t*4)));
-  ctx.globalAlpha=a;if(it._img.complete)ctx.drawImage(it._img,d.x-s/2,d.y-s-6-d.z+bob,s,s);
+  ctx.globalAlpha=a;const im=it._img||(it._img=Object.assign(new Image(),{src:withVer(it.icon)}));   // vật phẩm thêm sau (Tàn Đồ, quặng…) chưa có ảnh rơi sẵn
+  if(im.complete&&im.naturalWidth)ctx.drawImage(im,d.x-s/2,d.y-s-6-d.z+bob,s,s);
  }
  ctx.globalAlpha=1;
 }

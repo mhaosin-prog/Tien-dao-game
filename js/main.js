@@ -1,4 +1,6 @@
 // Vòng lặp chính: cập nhật & vẽ mỗi khung hình
+// vẽ từng vật an toàn: một vật lỗi không làm đen cả màn hình (ghi lỗi một lần)
+let drawErr=0;function drawSafe(i){ctx.save();try{i.f()}catch(e){if(!drawErr++)console.warn('Lỗi vẽ:',e)}ctx.restore()}
 let last=performance.now();
 function loop(now){
  if(gfxSkip(now)){requestAnimationFrame(loop);return}   // giới hạn 30 hình/giây (cài đặt đồ hoạ)
@@ -69,7 +71,7 @@ function loop(now){
  drawLockRing();   // mục tiêu đang khoá
  drawEl2Ground();drawKPGround();drawWildHerbs();   // thảm lửa, lĩnh vực băng, chỉ báo ngắm chiêu ngoại phóng
  const NV=scene==='town'?npcVisible():null,OF=NV?townOccItems([P].concat(NV)):null;
- (scene==='home'?[{y:P.y,f:drawP},{y:GATE_Y,f:drawGate},{y:DUM.y,f:drawDummy}].concat(farmItems(),furnItems()):OF?[{y:P.y,f:drawP}].concat(NV.map(n=>({y:n.y,f:()=>drawNPC(n)})),OF.items):[{y:P.y,f:drawP}].concat(BOARS.filter(b=>b.x>VIEW.x0-150&&b.x<VIEW.x1+150&&b.y>VIEW.y0&&b.y<VIEW.y1+200).map(b=>({y:b.st==='dead'?-1:b.y,f:()=>{B=b;drawBoar()}})),visObjs(),dropItems())).concat(elemItems()).sort((a,b)=>a.y-b.y).forEach(i=>i.f());
+ (scene==='home'?[{y:P.y,f:drawP},{y:GATE_Y,f:drawGate},{y:DUM.y,f:drawDummy}].concat(farmItems(),furnItems()):OF?[{y:P.y,f:drawP}].concat(NV.map(n=>({y:n.y,f:()=>drawNPC(n)})),OF.items):[{y:P.y,f:drawP}].concat(BOARS.filter(b=>b.x>VIEW.x0-150&&b.x<VIEW.x1+150&&b.y>VIEW.y0&&b.y<VIEW.y1+200).map(b=>({y:b.st==='dead'?-1:b.y,f:()=>{B=b;drawBoar()}})),visObjs(),dropItems())).concat(elemItems()).sort((a,b)=>a.y-b.y).forEach(drawSafe);
  drawElemFx();drawBossTop();drawEl2Top();   // hiệu ứng thuộc tính chạy một lần (bùng lửa, sét, phản đòn…)
  if(OF&&OF.ghost){ctx.globalAlpha=.4;sprite(P.x+v[0]*lunge,P.y+v[1]*lunge,P.dir==='left',bob-dl,sq,sq);ctx.globalAlpha=1}   // đứng sau nhà: hiện bóng mờ
  if(scene==='town'){drawShopSigns();drawNPCTags()}drawMineSigns();
