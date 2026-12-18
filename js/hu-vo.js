@@ -19,12 +19,12 @@ function voidRift(b){
  const sc=b.sc||1;voidFx('rift',b.x,b.y-40*sc,150*sc,.42,{flip:Math.random()<.5});
  floats.push({x:b.x,y:b.y-BSH*sc-26,t:.9,s:'Hư Vô',c:'#e6c2ff'});SFX.play('rift');
 }
-function voidDevour(b){
- const g=Math.round(ST.mp*(b.boss?VOID_DEV_BOSS:VOID_DEV));if(g<=0)return;
+function voidDevour(b,test){
+ const g=Math.round(ST.mp*(b.boss?VOID_DEV_BOSS:VOID_DEV));if(g<=0&&!test)return;
  P.mp=Math.min(ST.mp,P.mp+g);
  const sc=b.sc||1,n=gfxFx()?6:3;
  for(let i=0;i<n;i++)VS.fly.push({x:b.x+(Math.random()-.5)*40*sc,y:b.y-30*sc-Math.random()*30,t:-i*.05,d:.45+Math.random()*.15,v:[0,1,6,7][i%4],s:14});
- setTimeout(()=>{voidFx('ab',0,0,180,.6,{follow:1});floats.push({x:P.x,y:P.y-150,t:1.2,s:'Thôn Phệ +'+g+' Linh Khí',c:'#d8b0ff'});SFX.play('devour')},380);
+ setTimeout(()=>{voidFx('ab',0,0,180,.6,{follow:1});floats.push({x:P.x,y:P.y-150,t:1.2,s:g>0?'Thôn Phệ +'+g+' Linh Khí':'Thôn Phệ',c:'#d8b0ff'});SFX.play('devour')},380);
 }
 // ===== hào quang =====
 function moteNew(m){
@@ -37,7 +37,7 @@ function voidUpdate(dt){
  for(let i=VS.fx.length-1;i>=0;i--){VS.fx[i].t+=dt;if(VS.fx[i].t>=VS.fx[i].dur)VS.fx.splice(i,1)}
  for(let i=VS.fly.length-1;i>=0;i--){const f=VS.fly[i];f.t+=dt;if(f.t>=f.d)VS.fly.splice(i,1)}
  if(VS.cine)voidCineUpdate(dt);
- const on=hasVoid(),N=on?[4,6,8][gfxFx()]||6:0;
+ const on=hasVoid()||VS.force,N=on?[4,6,8][gfxFx()]||6:0;
  while(VS.motes.length<N){const m=moteNew({});m.t=Math.random()*m.life;VS.motes.push(m)}
  VS.motes.length=Math.min(VS.motes.length,N);
  for(const m of VS.motes){m.t+=dt;m.a+=m.sp*dt;if(m.t>=m.life)moteNew(m)}
@@ -56,7 +56,7 @@ function moteGlow(x,y,s,a){   // quầng tím mờ quanh hạt (đồ hoạ cao)
  ctx.globalCompositeOperation='lighter';ctx.fillStyle=g;ctx.fillRect(x-s,y-s,s*2,s*2);ctx.globalCompositeOperation='source-over';
 }
 function voidAura(front){
- if(!hasVoid()||VS.cine&&VS.cine.t<2.6)return;
+ if(!(hasVoid()||VS.force)||VS.cine&&VS.cine.t<2.6)return;
  const st=typeof stealthOn==='function'&&stealthOn()?.35:1,glow=gfxFx()>=1;ctx.save();
  if(!front)for(const q of VS.trail){const k=q.t/q.life,a=(1-k)*.8*st;moteDraw(q.v,q.x,q.y,q.s*(1-k*.4),a,q.rot)}
  for(const m of VS.motes){const sn=Math.sin(m.a);if(front!==(sn>=0))continue;
