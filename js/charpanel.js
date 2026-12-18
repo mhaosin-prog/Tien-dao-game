@@ -146,14 +146,14 @@ const CONG_N=30,CONG={tam:null,slots:Array(CONG_N).fill(null),open:0};   // open
 function renderCong(){
  const g=document.getElementById('cgGrid');
  if(!g.children.length)for(let i=0;i<CONG_N;i++){const d=document.createElement('div');d.className='cgslot';d.dataset.i=i;
-  d.addEventListener('click',()=>{if(!Object.keys(P.kp.learned)[i]){d.classList.remove('shake');void d.offsetWidth;d.classList.add('shake');toast(i<kpCap()?'Ô trống: mua sách công pháp ở Lão Thủ Thư rồi lĩnh ngộ':'Ô công pháp thứ '+(i+1)+' mở khi đạt '+kpSlotReq(i));SFX.play('step')}});g.appendChild(d)}
+  d.addEventListener('click',()=>{if(!Object.keys(P.kp.learned)[i]){d.classList.remove('shake');void d.offsetWidth;d.classList.add('shake');toast('Ô trống: mua sách công pháp ở Lão Thủ Thư rồi lĩnh ngộ');SFX.play('step')}});g.appendChild(d)}
  const L=Object.keys(P.kp.learned);CONG.open=L.length;
  const cap=kpCap();for(const d of g.children){const i=+d.dataset.i,id=L[i];d.classList.toggle('lock',!id&&i>=cap);d.classList.toggle('open',!id&&i<cap);d.classList.toggle('full',!!id);d.classList.toggle('on',!!id&&P.kp.eq.includes(id));
   d.innerHTML=id?'<img src="'+ITEMS[id].icon+'" alt="">':'';d.onclick=id?()=>openKPPick(-1,id):null}
- const q=document.getElementById('cgEq'),op=P.lv>=1;
+ const q=document.getElementById('cgEq'),ec=kpEqCap();
  if(!q.children.length)for(let i=0;i<5;i++){const d=document.createElement('div');d.className='cgslot';q.appendChild(d)}
- [...q.children].forEach((d,i)=>{const id=P.kp.eq[i];d.className='cgslot'+(!op?' lock':id?' full':' plus');d.innerHTML=id?'<img src="'+ITEMS[id].icon+'" alt=""><i>'+(i+1)+'</i>':'';
-  d.onclick=()=>{if(!op){d.classList.remove('shake');void d.offsetWidth;d.classList.add('shake');toast('Ô trang bị công pháp mở khi đạt Luyện Khí Tầng 1');SFX.play('step');return}openKPPick(i)}});
+ [...q.children].forEach((d,i)=>{const id=P.kp.eq[i],op=i<ec;d.className='cgslot'+(!op?' lock':id?' full':' plus');d.innerHTML=id?'<img src="'+ITEMS[id].icon+'" alt=""><i>'+(i+1)+'</i>':'';
+  d.onclick=()=>{if(!op){d.classList.remove('shake');void d.offsetWidth;d.classList.add('shake');toast('Ô trang bị công pháp thứ '+(i+1)+' mở khi đạt '+kpSlotReq(i));SFX.play('step');return}openKPPick(i)}});
  const t=document.getElementById('cgTam'),open=P.lv>=1,id=P.tp.main,it=id&&ITEMS[id];
  t.className='cgbig '+(!open?'lock':it?'full':'');t.innerHTML=it?'<img src="'+it.icon+'" alt="">':'';
  document.getElementById('cgNote').innerHTML=it?'<b>'+it.name+'</b><br>'+TP_SN[tpStage(id)]:open?'Chạm để chọn tâm pháp':'Mở ở Luyện Khí Tầng 1';

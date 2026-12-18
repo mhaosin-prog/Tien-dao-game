@@ -55,9 +55,10 @@ const kpDmgMul=k=>{const id='kp-'+k;return id in P.kp.learned?KPM_DMG[kpStage(id
 // Luyện Khí Hậu Kỳ 1 ô · Trúc Cơ Sơ Kỳ 2 · Trúc Cơ Hậu Kỳ 3 · Kim Đan Sơ Kỳ 4 … (mỗi cảnh giới Sơ Kỳ và Hậu Kỳ +1) · Trúc Cơ Sơ Kỳ +1 · Trúc Cơ Hậu Kỳ +1 · Kim Đan Sơ Kỳ +1 …(mỗi cảnh giới Sơ Kỳ và Hậu Kỳ +1)
 const KP_CAP_BASE=0;   // chưa có ô nào trước Luyện Khí Hậu Kỳ
 const KP_CAP_STEPS=[[7,'Luyện Khí Hậu Kỳ'],[13,'Trúc Cơ Sơ Kỳ'],[19,'Trúc Cơ Hậu Kỳ'],[25,'Kim Đan Sơ Kỳ'],[31,'Kim Đan Hậu Kỳ'],[37,'Nguyên Anh Sơ Kỳ'],[43,'Nguyên Anh Hậu Kỳ'],[49,'Hóa Thần Sơ Kỳ'],[55,'Hóa Thần Hậu Kỳ']];
-const kpCap=()=>P.lv<1?0:KP_CAP_BASE+KP_CAP_STEPS.filter(s=>P.lv>=s[0]).length;
+const kpCap=()=>30;   // ô công pháp đã học (bên phải): mở hết
+const kpEqCap=()=>KP_CAP_BASE+KP_CAP_STEPS.slice(0,5).filter(s=>P.lv>=s[0]).length;   // ô trang bị công pháp: 5 ô, mở ở LK Hậu Kỳ · Trúc Cơ Sơ/Hậu · Kim Đan Sơ/Hậu
 const kpSlotReq=i=>i<KP_CAP_BASE?'Luyện Khí Tầng 1':KP_CAP_STEPS[i-KP_CAP_BASE]?KP_CAP_STEPS[i-KP_CAP_BASE][1]:'cảnh giới cao hơn';
-{const _lk=learnKP;learnKP=function(id){if(!(id in P.kp.learned)&&P.lv>=1&&Object.keys(P.kp.learned).length>=kpCap()){toast('Ô công pháp đã đầy ('+kpCap()+'). Mở thêm ô khi đạt '+kpSlotReq(kpCap()));return false}return _lk(id)}}
+
 // ===== Tu luyện công pháp: tiêu hao năm tháng =====
 const kpTrain=document.createElement('div');kpTrain.id='kpTrain';kpTrain.hidden=true;
 kpTrain.innerHTML='<div class="ktbox"><div class="ibar"><span class="ibt" id="ktT">🧘 Tu Luyện Công Pháp</span><button class="ix" id="ktX">✕</button></div><div class="ktbody" id="ktB"></div></div>';

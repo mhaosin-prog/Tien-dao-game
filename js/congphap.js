@@ -85,13 +85,15 @@ function learnKP(id){
  if(id in P.kp.learned){toast('Đã lĩnh ngộ '+ITEMS[id].name);return false}
  {const d=ITEMS[id].def;if(d.minLv&&P.lv<d.minLv){toast(d.n+' cần Luyện Khí tầng '+d.minLv+' (Hậu Kỳ) mới lĩnh ngộ được');return false}
   if(d.el&&!hasEls(d)){toast(d.n+' cần linh căn '+kElN(d)+', đạo hữu chưa đủ linh căn');return false}}
- P.kp.learned[id]=1;const e=P.kp.eq.indexOf(null);if(e>=0)P.kp.eq[e]=id;
- SFX.play('ascend');spark(P.x,P.y-60,'#ffe08a',14,90,.9,40);toast('Lĩnh ngộ '+ITEMS[id].name+(e>=0?' · đã trang bị ô '+(e+1):' · vào tab Công Pháp để trang bị'));
+ P.kp.learned[id]=1;let e=P.kp.eq.indexOf(null);if(e>=kpEqCap())e=-1;if(e>=0)P.kp.eq[e]=id;
+ SFX.play('ascend');spark(P.x,P.y-60,'#ffe08a',14,90,.9,40);toast('Lĩnh ngộ '+ITEMS[id].name+(e>=0?' · đã trang bị ô '+(e+1):kpEqCap()?' · vào tab Công Pháp để trang bị':' · ô trang bị công pháp mở khi đạt Luyện Khí Hậu Kỳ'));
  kpButtons();return true;
 }
 function kpEquip(id,slot){
  const i=P.kp.eq.indexOf(id);if(i>=0)P.kp.eq[i]=null;
- if(slot!=null){if(slot<0)slot=P.kp.eq.indexOf(null);if(slot<0){toast('5 ô công pháp đã đầy, gỡ bớt một bộ');return}P.kp.eq[slot]=id}
+ if(slot!=null){const cap=kpEqCap();if(slot<0){slot=P.kp.eq.indexOf(null);if(slot>=cap)slot=-1}
+  if(slot<0){toast(cap?'Đã dùng hết '+cap+' ô trang bị công pháp, gỡ bớt một bộ':'Ô trang bị công pháp mở khi đạt Luyện Khí Hậu Kỳ');if(i>=0)P.kp.eq[i]=id;return}
+  if(slot>=cap){toast('Ô trang bị thứ '+(slot+1)+' mở khi đạt '+kpSlotReq(slot));if(i>=0)P.kp.eq[i]=id;return}P.kp.eq[slot]=id}
  kpButtons();
 }
 // ===== nút chiêu quanh nút Đánh =====
