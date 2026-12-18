@@ -98,7 +98,7 @@ const invN=id=>{const e=INV.find(i=>i.id===id);return e?e.n:0};
 // ===== cửa hàng Thương Nhân =====
 (function(){
  const sh=$('shop'),grid=$('shGrid'),btn=$('shopBtn');let mode='buy',sel=PILLS[0],q=1,vendor='merchant';
- const buyList=()=>vendor==='thuthu'?TPS.concat(KPS.filter(it=>!it.def.grade)):vendor==='duoclao'?DL_HERBS.map(k=>ITEMS['duoc-'+k]).concat(DL_SEEDS):vendor==='danlao'?DL_LOS.concat(DL_BOOKS,DL_DPS):vendor==='smith'?SMITH_BUY:PILLS.concat(KPS.filter(it=>it.def.grade)),owned=it=>(it.dpOf&&dpN(it.dpOf)>=5)||(it.profBook&&(P.prof[it.profBook].on||invN(it.id)))||it.learn&&((it.id in P.tp.learned)||(it.id in P.kp.learned)||invN(it.id)>0);
+ const buyList=()=>vendor==='thuthu'?TPS.concat(KPS.filter(it=>!it.def.grade),typeof PHU_BUY!=='undefined'?PHU_BUY:[]):vendor==='duoclao'?DL_HERBS.map(k=>ITEMS['duoc-'+k]).concat(DL_SEEDS):vendor==='danlao'?DL_LOS.concat(DL_BOOKS,DL_DPS):vendor==='smith'?SMITH_BUY:PILLS.concat(typeof PHU_MATS!=='undefined'?PHU_MATS:[],KPS.filter(it=>it.def.grade)),owned=it=>(it.dpOf&&dpN(it.dpOf)>=5)||(it.profBook&&(P.prof[it.profBook].on||invN(it.id)))||it.learn&&((it.id in P.tp.learned)||(it.id in P.kp.learned)||invN(it.id)>0);
  const icon=it=>'<img class="it" src="'+withVer(it.icon)+'" alt="'+it.name+'" draggable="false">';
  const sellList=()=>INV.filter(i=>ITEMS[i.id].sell&&(vendor==='duoclao'?ITEMS[i.id].dl:vendor==='smith'?(ITEMS[i.id].cat==='yeu'||ITEMS[i.id].gear):!ITEMS[i.id].dl)).map(i=>ITEMS[i.id]);   // Thợ Rèn thu mua da, nanh yêu thú và trang bị   // Dược Lão thu mua dược liệu & hạt giống; Thương Nhân thu mua yêu liệu
  function render(){

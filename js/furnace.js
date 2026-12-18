@@ -20,7 +20,7 @@ const LOS=LO_DEF.map(([n,d,price],i)=>{const id='dan-lo-'+(i+1),g=LO_GRADE[i]+' 
 const DL_LOS=[LOS[0],LOS[1]];   // Đan Lão chỉ bán Nhất Phẩm và Nhị Phẩm Đan Lò
 const FURN=[];   // lò đã đặt ở Gia Viên: {id,x,y}
 let FPLACE=null; // đang chọn chỗ đặt: {id,x,y,ok}
-const loImg={};const loI=id=>loImg[id]||(loImg[id]=Object.assign(new Image(),{src:withVer(ITEMS[id].icon)}));
+const loImg={};const loI=id=>loImg[id]||(loImg[id]=Object.assign(new Image(),{src:withVer(ITEMS[id].sprite||ITEMS[id].icon)}));
 const alcBtn=document.getElementById('alcBtn');
 const placeBtn=document.getElementById('placeBtn'),placeX=document.getElementById('placeX'),furnBtn=document.getElementById('furnBtn');
 // gọi từ nút "Lấy Ra" trong Nhẫn Trữ Vật; trả về true thì nhẫn trừ 1 lò
@@ -28,7 +28,8 @@ function takeOutFurnace(id){
  if(scene!=='home'){toast('Chỉ đặt được Đan Lò ở Gia Viên');return false}
  if(FPLACE){toast('Đang đặt một lò khác');return false}
  const fg=ITEMS[id].forge;if(fg&&FURN.some(f=>ITEMS[f.id].forge)){toast('Gia Viên chỉ đặt 1 Lò Rèn');return false}
- if(!fg&&FURN.filter(f=>!ITEMS[f.id].forge).length>=3){toast('Gia Viên đặt tối đa 3 Đan Lò');return false}
+ if(ITEMS[id].phuan&&FURN.some(f=>ITEMS[f.id].phuan)){toast('Gia Viên chỉ đặt 1 Phù Án');return false}
+ if(ITEMS[id].lo&&FURN.filter(f=>ITEMS[f.id].lo).length>=3){toast('Gia Viên đặt tối đa 3 Đan Lò');return false}
  FPLACE={id,x:P.x,y:P.y};setTimeout(()=>charPanel.close(),0);
  toast('Đi lại để chọn chỗ, rồi bấm "Đặt Lò"');return true;
 }
@@ -44,7 +45,7 @@ function updateFurnace(){
  if(FPLACE){if(!home){invAdd(FPLACE.id,1);FPLACE=null}else{const v=V[P.dir];FPLACE.x=P.x+v[0]*85;FPLACE.y=P.y+v[1]*60+(P.dir==='up'?-10:P.dir==='down'?30:0);FPLACE.ok=loSpotOK(FPLACE.x,FPLACE.y)}}
  setHid(placeBtn,!FPLACE);setHid(placeX,!FPLACE);if(FPLACE)setCls(placeBtn,'dis',!FPLACE.ok);
  let near=null;if(home&&!FPLACE&&!P.ks)for(const f of FURN)if(Math.hypot(P.x-f.x,(P.y-f.y)*1.3)<120){near=f;break}
- furnNear=near;setHid(furnBtn,!near);const fgN=!!(near&&ITEMS[near.id].forge);setHid(alcBtn,!near||fgN);setHid(document.getElementById('forgeBtn'),!fgN);
+ furnNear=near;setHid(furnBtn,!near);const fgN=!!(near&&ITEMS[near.id].forge),phN=!!(near&&ITEMS[near.id].phuan);setHid(alcBtn,!near||fgN||phN);setHid(document.getElementById('forgeBtn'),!fgN);setHid(document.getElementById('phuBtn'),!phN);
 }
 let furnNear=null;
 placeBtn.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();if(!FPLACE)return;if(!FPLACE.ok){toast('Không đặt được ở đây');return}
@@ -55,7 +56,7 @@ furnBtn.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation(
 // lò chặn đường đi
 const walkHomeRaw=walkHome;
 walkHome=function(x,y,boar){if(!walkHomeRaw(x,y,boar))return false;for(const f of FURN){const dx=(x-f.x)/LO_R[0],dy=(y-f.y)/LO_R[1];if(dx*dx+dy*dy<1)return false}return true};
-function drawLo(id,x,y,al,t){const img=loI(id);if(!img.complete)return;const S=ITEMS[id].forge?150:118,lv=ITEMS[id].lo;
+function drawLo(id,x,y,al,t){const img=loI(id);if(!img.complete)return;const S=ITEMS[id].forge?150:ITEMS[id].phuan?150:118,lv=ITEMS[id].lo;
  ctx.save();ctx.globalAlpha=al;ctx.fillStyle='rgba(0,0,0,.3)';ctx.beginPath();ctx.ellipse(x,y-2,46,13,0,0,7);ctx.fill();
  if(lv>=4)glow('255,220,160',x,y-50,70,60,.18+.08*Math.sin(t*2));
  ctx.drawImage(img,x-S/2,y-S+8,S,S);ctx.restore()}

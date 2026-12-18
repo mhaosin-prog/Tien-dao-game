@@ -23,6 +23,7 @@ adm.innerHTML=`<div class="admbox"><div class="admbar"><span>⚙️ Hệ Thống
  <div class="admrow"><button id="admPq">💊 +2 đan mỗi phẩm</button><button id="admTox">☠️ Xoá đan độc</button></div>
  <div class="admrow"><button id="admGear">⚔️ Đủ 3 bộ trang bị (mọi phẩm)</button></div>
  <div class="admrow"><button id="admForge">⚒️ Lò Rèn + Khí Đồ + nguyên liệu</button></div>
+ <div class="admrow"><button id="admPhu">🧧 Phù Án + giấy, chu sa, bút, Phù Đồ</button><button id="admPhu2">🧧 +2 mỗi loại phù</button></div>
  <div class="admsec">✨ Thử hiệu ứng · Hư Vô</div>
  <div class="admrow"><button id="admVCine">🌀 Cảnh khai mở Ám</button><button id="admVAura">✨ Hào quang: <b id="admVAuraS">tắt</b></button></div>
  <div class="admrow"><button id="admVRift">⚡ Hư Vô Trảm</button><button id="admVDev">🌑 Thôn Phệ</button></div>
@@ -120,3 +121,7 @@ document.getElementById('admGear').addEventListener('click',()=>{for(const it of
  $a('admVRift').addEventListener('click',()=>{close();let n=0;const t=front(),go=()=>{voidRift(t);if(++n<3)setTimeout(go,550)};setTimeout(go,250)});
  $a('admVDev').addEventListener('click',()=>{close();setTimeout(()=>voidDevour(front(),1),250)});
  admBtn.addEventListener('click',syncA)}
+
+{const $a=id=>document.getElementById(id);
+ $a('admPhu').addEventListener('click',()=>{if(typeof PHU_DEF==='undefined')return;invAdd('phu-an',1);invAdd('phu-giay',20);invAdd('phu-chusa',20);for(let t=1;t<=3;t++)invAdd('phu-but-'+t,1);for(const d of PHU_DEF)invAdd('pdt-'+d.k,4);charPanel.refresh();toast('Đã thêm Phù Án, 20 giấy, 20 chu sa, 3 bút, 4 Tàn Phù Đồ mỗi loại')});
+ $a('admPhu2').addEventListener('click',()=>{if(typeof PHU_DEF==='undefined')return;for(const d of PHU_DEF)for(let q=0;q<4;q++)invAdd('phu-'+d.k+'-'+q,2);charPanel.refresh();toast('Đã thêm 2 lá mỗi loại phù, mỗi phẩm')})}
