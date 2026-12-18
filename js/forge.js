@@ -1,9 +1,10 @@
 // Lò Rèn: mua ở Thợ Rèn, đặt ở Gia Viên (như Đan Lò). Luyện Khí Tầng 4 trở lên mới rèn được.
 // Rèn 3 bước: ① Nung (giữ Thổi Bễ đưa nhiệt vào vùng vàng trắng, giữ đủ 2,5 giây) · ② Rèn (5 nhịp búa) · ③ Tôi (nhúng nước lúc phôi đỏ anh đào).
 // Điểm rèn = Nung 30 + Rèn 50 (Hoàn Hảo 10 · Tốt 6 · Hụt 0) + Tôi 20.
-// Tỉ lệ thành = Điểm × Khí Đồ (có ×1 · không ×0,3) × Linh Hồn (thiếu: ×(LH/yêu cầu)²; dư: +1% mỗi điểm, tối đa +15%) + 3% mỗi sao Luyện Khí Sư; kẹp 5–98%.
+// Tỉ lệ thành = [Điểm × Khí Đồ (có ×1 · không ×0,3) × Linh Hồn (thiếu: ×(LH/yêu cầu)²; dư: +1% mỗi điểm, tối đa +15%) + 3% mỗi sao Luyện Khí Sư] × hệ số phẩm; kẹp 5–95%.
+// Hệ số phẩm (phẩm càng cao càng khó thành): Hạ ×1 · Trung ×0,85 · Thượng ×0,6 · Cực ×0,35.
 // Ngộ Tính mở rộng vùng Hoàn Hảo của nhịp búa: C ×1 → SSS ×1,5.
-// Phẩm: < 50 Hạ · ≥ 50 Trung · ≥ 75 Thượng · ≥ 92 + 4 nhịp Hoàn Hảo + đủ Linh Hồn + có Khí Đồ → Cực.
+// Phẩm: < 55 Hạ · ≥ 55 Trung · ≥ 82 + 3 nhịp Hoàn Hảo Thượng · ≥ 96 + đủ 5 nhịp Hoàn Hảo + Nung ≥ 27 + Tôi 20 + đủ Linh Hồn + có Khí Đồ → Cực.
 // Thất bại: mất hết nguyên liệu, trả lại 50% quặng (sắt, đồng, linh thạch khoáng).
 ITEMS['lo-ren']={id:'lo-ren',name:'Lò Rèn',cat:'trang',type:'Lò Rèn',grp:'Lò Rèn',grade:'Nhất Phẩm',icon:'assets/forge/lo-ren.png',forge:1,price:400,sell:120,
  main:['Rèn','Lang Bì · Hắc Thiết · Huyết Nha'],sub:[['Đặt ở','Gia Viên'],['Yêu cầu','Luyện Khí Tầng 4']],sec2:'✦ Thông tin',use:1,useTxt:'📦 Lấy Ra',
@@ -32,7 +33,8 @@ function khiExp(n){const s=P.prof.khi;s.on=1;profExp('khi',n);if(s.star<9&&s.exp
 const fgStar=()=>P.prof.khi?P.prof.khi.star:0;
 const fgNgoMul=()=>1+.5*ngoI()/8;
 const fgHasKd=s=>invN('kd-'+s)>0;
-function fgRate(score,s,kd){const req=FG_REQ[s],L=ST.soul;let r=score*(kd?1:.3);if(L<req)r*=(L/req)**2;else r+=Math.min(15,L-req);r+=fgStar()*3;return Math.max(5,Math.min(98,Math.round(r)))}
+const FG_QF=[1,.85,.6,.35];
+function fgRate(score,s,kd,q=1){const req=FG_REQ[s],L=ST.soul;let r=score*(kd?1:.3);if(L<req)r*=(L/req)**2;else r+=Math.min(15,L-req);r+=fgStar()*3;return Math.max(5,Math.min(95,Math.round(r*FG_QF[q])))}
 // ===== giao diện =====
 const fgBtn=document.getElementById('forgeBtn');
 const fgEl=document.createElement('div');fgEl.id='forge';fgEl.hidden=true;
@@ -60,14 +62,14 @@ function renderFgSel(){const s=FG.s,S=GSETS.find(x=>x.k===s);
   '<div class="fgrow '+(kd?'ok':'no')+'"><span>📜 Khí Đồ</span><b>'+(kd?'✓ Có · ×1':'✗ Không · ×0,3, không ra Cực')+'</b></div>'+
   '<div class="fgrow '+(L>=req?'ok':'no')+'"><span>🧠 Linh Hồn</span><b>'+L+' / '+req+(L>=req?' · +'+Math.min(15,L-req)+'%':' · ×'+((L/req)**2).toFixed(2).replace('.',','))+'</b></div>'+
   (fgStar()?'<div class="fgrow ok"><span>⚒️ Luyện Khí Sư</span><b>'+STAR_N[fgStar()]+' Tinh · +'+fgStar()*3+'%</b></div>':'')+
-  '<div class="fgrow tot"><span>Tỉ lệ tối đa (điểm 100)</span><b>'+fgRate(100,s,kd)+'%</b></div>'+
+  '<div class="fgrow tot"><span>Tỉ lệ tối đa (điểm 100)</span><b>Thượng '+fgRate(100,s,kd,2)+'% · Cực '+(kd?fgRate(100,s,kd,3)+'%':'✗')+'</b></div>'+
   '<button class="fggo'+(okM?'':' dis')+'" id="fgGo">⚒️ Bắt Đầu Rèn</button>';
  fq('fgSel').querySelectorAll('.fgtab').forEach(b=>b.onclick=()=>{FG.s=b.dataset.s;renderFgSel();SFX.play('step')});
  fq('fgSel').querySelectorAll('.fgpc').forEach(b=>b.onclick=()=>{FG.p=b.dataset.p;renderFgSel();SFX.play('step')});
  fq('fgGo').onclick=()=>{if(!okM){toast('Thiếu nguyên liệu: '+Object.keys(m).filter(id=>invN(id)<m[id]).map(id=>ITEMS[id].name).join(', '));return}
   for(const id in m)invTake(id,m[id]);charPanel.refresh();Object.assign(FG,{paid:1,mat:Object.assign({},m),kd,sc:[0,0,0],beats:[],perf:0,qt:undefined,dip:-1,fxT:-1,lab:null,T:.12});startHeat()}}
 // ===== ① Nung =====
-const HEAT_Z=[.70,.86];
+const HEAT_Z=[.72,.84];
 function startHeat(){fq('fgSel').hidden=true;fq('fgInfo').hidden=true;Object.assign(FG,{ph:'heat',T:.12,hold:0,zone:0,over:0,el:0,emb:[]});
  setAct('🌬️ Giữ để Thổi Bễ');fq('fgHud').hidden=false}
 function setAct(t){const b=fq('fgAct');b.hidden=false;b.textContent=t;b.classList.remove('dis')}
@@ -83,36 +85,36 @@ function heatTick(dt){FG.el+=dt;const T=FG.T;
   fgFloat(s>=24?'Nung chuẩn! +'+s:s>=12?'Nung tạm được +'+s:'Phôi nung hỏng +'+s,s>=24?'#ffe08a':s>=12?'#ffc07a':'#ff8a7a');SFX.play(s>=24?'perfect':'absorb');FG.ph='wait';setTimeout(startHam,700)}}
 // ===== ② Rèn =====
 function startHam(){if(fgEl.hidden)return;Object.assign(FG,{ph:'ham',bi:0,bt:0,lab:null,strike:-9});setAct('🔨 Đánh');nextBeat()}
-function nextBeat(){FG.bt=0;FG.dur=FG_T[FG.s]*Math.pow(.94,FG.bi)}
-const R1=.17,R0=.04,ringR=()=>R1-(R1)*(FG.bt/FG.dur);   // bán kính (tỉ lệ chiều rộng) từ R1 về 0
-function hamTap(){if(FG.lab&&FG.lab.t<.45)return;const W=1,d=Math.abs(ringR()-R0),pw=.0085*fgNgoMul();
+function nextBeat(){FG.bt=0;FG.dur=FG_T[FG.s]*Math.pow(.9,FG.bi)*(.85+Math.random()*.3)}   // nhanh dần, mỗi nhịp lệch ngẫu nhiên ±15%: không đếm nhịp được
+const FG_PW=.0062,R1=.17,R0=.04,ringR=()=>R1-(R1)*(FG.bt/FG.dur);   // bán kính (tỉ lệ chiều rộng) từ R1 về 0
+function hamTap(){if(FG.lab&&FG.lab.t<.45)return;const W=1,d=Math.abs(ringR()-R0),pw=FG_PW*fgNgoMul();
  const res=d<=pw?2:d<=pw*2.6?1:0;beatDone(res)}
 function beatDone(res){const pts=[0,6,10][res];FG.beats.push(res);if(res===2)FG.perf++;FG.sc[1]+=pts;FG.strike=FG.el2||0;
  FG.lab={s:['Hụt!','Tốt','Hoàn Hảo!'][res],c:['#ff8a7a','#ffe2a0','#9fffb0'][res],t:0};SFX.play(res===2?'perfect':res===1?'hitH':'step');if(res)shake(res*1.5,.08);
  FG.fxT=res?0:-1;FG.bi++;if(FG.bi>=5){FG.ph='wait';setTimeout(startQue,750)}else nextBeat()}
 function hamTick(dt){FG.bt+=dt;if(FG.lab)FG.lab.t+=dt;if(FG.fxT>=0)FG.fxT+=dt;
- if(ringR()<R0-.0085*fgNgoMul()*2.6)beatDone(0);   // vòng đã qua khuôn: hụt
+ if(ringR()<R0-FG_PW*fgNgoMul()*2.6)beatDone(0);   // vòng đã qua khuôn: hụt
  fq('fgHud').innerHTML='<b>② Rèn</b> · bấm khi vòng sáng trùng khuôn · nhịp <b>'+Math.min(5,FG.bi+1)+' / 5</b> · '+FG.beats.map(r=>['✗','○','★'][r]).join(' ')}
 // ===== ③ Tôi =====
 const QUE_T=3.4;
 function startQue(){if(fgEl.hidden)return;Object.assign(FG,{ph:'que',qt:0,dip:-1});setAct('💧 Nhúng Nước')}
 const queC=()=>Math.max(0,4-4*FG.qt/QUE_T);
-function queDip(){if(FG.dip>=0)return;const c=queC(),d=Math.abs(c-2),s=c<=0?0:d<=.35?20:d<=.8?12:4;FG.sc[2]=s;FG.dip=0;FG.cDip=c;
+function queDip(){if(FG.dip>=0)return;const c=queC(),d=Math.abs(c-2),s=c<=0?0:d<=.25?20:d<=.6?12:4;FG.sc[2]=s;FG.dip=0;FG.cDip=c;
  SFX.play('absorb');fgFloat(s===20?'Tôi chuẩn! +20':s===12?'Tôi hơi lệch +12':'Tôi sai lúc +'+s,s===20?'#9fffb0':s===12?'#ffe2a0':'#ff8a7a');fq('fgAct').classList.add('dis');setTimeout(fgResult,1100)}
 function queTick(dt){if(FG.dip>=0){FG.dip+=dt;return}FG.qt+=dt;
  fq('fgHud').innerHTML='<b>③ Tôi</b> · nhúng nước khi phôi <b style="color:#ff6a4a">đỏ anh đào</b>';
  if(queC()<=0){FG.sc[2]=0;FG.dip=0;FG.cDip=0;fgFloat('Phôi nguội mất rồi +0','#ff8a7a');fq('fgAct').classList.add('dis');setTimeout(fgResult,900)}}
 // ===== kết quả =====
 function fgResult(){if(fgEl.hidden)return;FG.ph='res';fq('fgAct').hidden=true;fq('fgHud').hidden=true;
- const s=FG.s,score=FG.sc[0]+FG.sc[1]+FG.sc[2],req=FG_REQ[s],L=ST.soul,rate=fgRate(score,s,FG.kd);FG.score=score;FG.rate=rate;
- const q=score>=92&&FG.perf>=4&&L>=req&&FG.kd?3:score>=75?2:score>=50?1:0;FG.q=q;
- const R=fq('fgRes');R.hidden=false;
+ const s=FG.s,score=FG.sc[0]+FG.sc[1]+FG.sc[2],req=FG_REQ[s],L=ST.soul,rate=0;FG.score=score;
+ const q=score>=96&&FG.perf>=5&&FG.sc[0]>=27&&FG.sc[2]>=20&&L>=req&&FG.kd?3:score>=82&&FG.perf>=3?2:score>=55?1:0;FG.q=q;
+ const R=fq('fgRes');R.hidden=false;FG.rate=fgRate(score,s,FG.kd,q);const rate2=FG.rate;
  R.innerHTML='<div class="fgrt">Tổng kết mẻ rèn</div>'+
   '<div class="fgrow"><span>① Nung</span><b>'+FG.sc[0]+' / 30</b></div><div class="fgrow"><span>② Rèn · '+FG.perf+' Hoàn Hảo</span><b>'+FG.sc[1]+' / 50</b></div><div class="fgrow"><span>③ Tôi</span><b>'+FG.sc[2]+' / 20</b></div>'+
   '<div class="fgrow"><span>Điểm rèn</span><b>'+score+' · <i style="color:'+PQ_COL[q]+'">'+GQ_N[q]+'</i></b></div>'+
   '<div class="fgrow"><span>Khí Đồ · Linh Hồn '+L+'/'+req+'</span><b>'+(FG.kd?'×1':'×0,3')+' · '+(L>=req?'+'+Math.min(15,L-req)+'%':'×'+((L/req)**2).toFixed(2).replace('.',','))+'</b></div>'+
-  (fgStar()?'<div class="fgrow"><span>Luyện Khí Sư</span><b>+'+fgStar()*3+'%</b></div>':'')+
-  '<div class="fgrow tot"><span>Tỉ lệ thành</span><b>'+rate+'%</b></div><button class="fggo" id="fgDo">🔨 Thành Hình</button>';
+  (fgStar()?'<div class="fgrow"><span>Luyện Khí Sư</span><b>+'+fgStar()*3+'%</b></div>':'')+'<div class="fgrow"><span>Độ khó phẩm '+GQ_N[q]+'</span><b>×'+String(FG_QF[q]).replace('.',',')+'</b></div>'+
+  '<div class="fgrow tot"><span>Tỉ lệ thành</span><b>'+rate2+'%</b></div><button class="fggo" id="fgDo">🔨 Thành Hình</button>';
  fq('fgDo').onclick=()=>{fq('fgDo').disabled=true;SFX.play('ascend');shake(3,.3);setTimeout(()=>fgFinish(),900)}}
 function fgFinish(){const ok=Math.random()*100<FG.rate,s=FG.s,R=fq('fgRes');FG.ph='done';FG.paid=0;let html;
  if(ok){const tid=gid(s,FG.p,FG.q);invAdd(tid,1);const id=INV[INV.length-1].id;khiExp(10+[0,2,6,15][FG.q]);P.forgeOk=(P.forgeOk||0)+1;SFX.play('perfect');
@@ -148,7 +150,7 @@ function fgLoop(now){const dt=Math.min(.05,(now-fgLast)/1000);fgLast=now;fgRaf=r
   g.font='bold '+Math.round(W*.016)+'px system-ui';g.textAlign='left';g.fillStyle='#ffe2a0';g.fillText(Math.round(400+FG.T*1100)+'°',bx+bw+10,my+4)}
  else if(ph==='ham'||(ph==='wait'&&FG.qt===undefined)){
   const cx=W*.5,cy=H*.578;drawBlank(g,W,cx,cy+H*.008,W*.15,Math.max(2.6,4-FG.beats.length*.28),Math.PI/2);
-  if(ph==='ham'){const r=ringR()*W,r0=R0*W,pw=.0085*fgNgoMul()*W;
+  if(ph==='ham'){const r=ringR()*W,r0=R0*W,pw=FG_PW*fgNgoMul()*W;
    g.save();g.translate(cx,cy);g.scale(1,.55);g.strokeStyle='rgba(159,255,176,.35)';g.lineWidth=pw*2;g.beginPath();g.arc(0,0,r0,0,7);g.stroke();
    g.strokeStyle='#9fffb0';g.lineWidth=2;g.beginPath();g.arc(0,0,r0,0,7);g.stroke();
    g.strokeStyle='#fff3c0';g.shadowColor='#ffb040';g.shadowBlur=12;g.lineWidth=4;g.beginPath();g.arc(0,0,Math.max(1,r),0,7);g.stroke();g.restore()}
@@ -164,7 +166,7 @@ function fgLoop(now){const dt=Math.min(.05,(now-fgLast)/1000);fgLast=now;fgRaf=r
   if(ph==='que'&&FG.dip<0){const x0=W*.78,y0=H*.3,w=W*.018,h=H*.3,lg=g.createLinearGradient(0,y0+h,0,y0);
    lg.addColorStop(0,'#4a4a52');lg.addColorStop(.25,'#7a2a20');lg.addColorStop(.5,'#e0402a');lg.addColorStop(.75,'#ff9a30');lg.addColorStop(1,'#fff0b0');
    g.fillStyle='rgba(0,0,0,.6)';g.fillRect(x0-4,y0-4,w+8,h+8);g.fillStyle=lg;g.fillRect(x0,y0,w,h);
-   g.strokeStyle='#9fffb0';g.lineWidth=2;g.strokeRect(x0-5,y0+h*(1-2.35/4),w+10,h*.7/4);
+   g.strokeStyle='#9fffb0';g.lineWidth=2;g.strokeRect(x0-5,y0+h*(1-2.25/4),w+10,h*.5/4);
    const my=y0+h*(1-c/4);g.fillStyle='#fff';g.fillRect(x0-8,my-2,w+16,4)}}
  drawFloats(g,W,H,dt)}
 function drawFloats(g,W,H,dt){for(let i=FGF.length-1;i>=0;i--){const f=FGF[i];f.t+=dt;if(f.t>1.4){FGF.splice(i,1);continue}
