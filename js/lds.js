@@ -42,10 +42,10 @@ const $l=id=>document.getElementById(id);let LD={pg:1,busy:0,k:'dan'};
 function openLDS(k='dan'){LD.k=k;P.prof[k].on=1;LD.pg=Math.min(9,P.prof[k].star+1);lds.querySelector('.ldbox').classList.toggle('khi',k==='khi');lds.hidden=false;ldsRender()}
 function ldsRender(){const K=LD.k,B_=PROFB[K],t=LD.pg,s=P.prof[K].star,done=t<=s,cur=t===s+1,req=B_.req(t),all=req.every(r=>r[1]>=r[2]),g=giaiOf(t);
  const row=r=>{const ok=done||r[1]>=r[2];return '<li class="'+(ok?'ok':'no')+'"><b>'+(ok?'✓':'✗')+'</b><span>'+r[0]+'</span><i>'+(done?'':Math.min(r[1],r[2])+'/'+r[2])+'</i></li>'};
- $l('ldL').innerHTML='<div class="ldt">Tấn Thăng '+B_.n+'</div><div class="ldst" style="color:'+['#2f7a3a','#5a3aa0','#a0401a'][g]+'">'+STAR_N[t]+' Tinh · '+GIAI[g]+'</div>'+
+ $l('ldL').innerHTML='<div class="ldt">Tấn Thăng '+B_.n+'</div><div class="ldst" style="color:'+(K==='khi'?['#4a5662','#2a5aa8','#a8501a']:['#2f7a3a','#5a3aa0','#a0401a'])[g]+'">'+STAR_N[t]+' Tinh · '+GIAI[g]+'</div>'+
   '<div class="lds">Điều Kiện Chính</div><ol>'+req.filter(r=>r[3]).map(row).join('')+'</ol><div class="lds">Điều Kiện Phụ</div><ol>'+req.filter(r=>!r[3]).map(row).join('')+'</ol>'+
   (done?'<div class="ldstamp">✦ Đã Đạt ✦</div>':'<button class="ldgo'+(cur&&all?' ready':'')+'" id="ldGo"'+(cur&&all?'':' disabled')+'>'+(cur?(all?'✦ Tấn Thăng '+B_.n+' ✦':'Chưa đủ điều kiện'):'Cần đạt '+STAR_N[t-1]+' Tinh trước')+'</button>');
- $l('ldR').innerHTML='<div class="ldbadge"><img src="'+withVer('assets/title/badge'+t+'.png')+'" alt=""'+(done||cur?'':' class="dim"')+'></div><div class="ldnm">'+B_.n+' · '+STAR_N[t]+' Tinh</div>'+
+ $l('ldR').innerHTML='<div class="ldbadge"><img src="'+withVer(badgeSrc(K,t))+'" alt=""'+(done||cur?'':' class="dim"')+'></div><div class="ldnm">'+B_.n+' · '+STAR_N[t]+' Tinh</div>'+
   '<div class="ldp">'+B_.perk(t)+'</div><div class="ldp cur">Hiện tại: '+(s?profName(K,s):'chưa là '+B_.n)+'</div><div class="ldpg">Trang '+t+' / 9</div>';
  $l('ldPrev').disabled=t<=1;$l('ldNext').disabled=t>=9;
  const go=$l('ldGo');if(go)go.onclick=ldsPromote}
@@ -56,7 +56,7 @@ function ldsFlip(dir,after){if(LD.busy)return;LD.busy=1;const box=lds.querySelec
 function ldsPromote(){const t=LD.pg,K=LD.k,s=P.prof[K];if(LD.busy||t!==s.star+1||!ldsDone(t))return;
  LD.busy=1;s.star=t;s.exp=0;if(!P.title)P.title=K;titleCache={};renderTitles();
  const fx=$l('ldFx');fx.classList.remove('on');void fx.offsetWidth;fx.classList.add('on');SFX.play('grand');
- floats.push({x:P.x,y:P.y-190,t:2.2,s:'✦ '+profName(K,t)+' ✦',c:GIAI_COL[giaiOf(t)],big:1});banner.s='Tấn thăng '+profName(K,t);banner.t=3;
+ floats.push({x:P.x,y:P.y-190,t:2.2,s:'✦ '+profName(K,t)+' ✦',c:giaiCol(K,t),big:1});banner.s='Tấn thăng '+profName(K,t);banner.t=3;
  ldsRender();setTimeout(()=>{LD.busy=0;if(t<9)ldsFlip(1,()=>{LD.pg=t+1;ldsRender()})},1000)}
 $l('ldPrev').onclick=()=>{if(LD.pg>1)ldsFlip(-1,()=>{LD.pg--;ldsRender()})};
 $l('ldNext').onclick=()=>{if(LD.pg<9)ldsFlip(1,()=>{LD.pg++;ldsRender()})};

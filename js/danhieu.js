@@ -5,9 +5,12 @@
 const PROF=[{k:'dan',n:'Luyện Đan Sư',book:'nm-dan'},{k:'khi',n:'Luyện Khí Sư',book:'nm-khi'},{k:'phu',n:'Luyện Phù Sư',book:'nm-phu'},{k:'tran',n:'Trận Pháp Sư',book:'nm-tran'}];
 const PROF_EXP=[100,250,500,900,1500,2400,3600,5200,7500];   // kinh nghiệm cần để lên sao kế tiếp
 const STAR_N=['','Nhất','Nhị','Tam','Tứ','Ngũ','Lục','Thất','Bát','Cửu'],GIAI=['Sơ Giai','Trung Giai','Cao Giai'];
-const GIAI_COL=['#d6ffd6','#e6dcff','#ffe7a0'];
+const GIAI_COL=['#d6ffd6','#e6dcff','#ffe7a0'],GIAI_COL_K={khi:['#eef2f6','#bfe0ff','#ffd27a']};   // Luyện Khí Sư: bạc · lam thép · vàng cam
+const giaiCol=(k,s)=>(GIAI_COL_K[k]||GIAI_COL)[giaiOf(s)];
+const badgeSrc=(k,s)=>'assets/title/'+(k==='khi'?'khi-':'')+'badge'+s+'.png';
 const giaiOf=s=>Math.min(2,Math.floor((s-1)/3));
 P.prof={};for(const p of PROF)P.prof[p.k]={on:p.k==='dan'?1:0,exp:0,star:0};P.title=null;
+const TITLE_IMG_K={khi:{plaque:[1,2,3].map(i=>loadImg('title/khi-plaque'+i+'.png')),badge:[1,2,3,4,5,6,7,8,9].map(i=>loadImg('title/khi-badge'+i+'.png'))}};
 const TITLE_IMG={plaque:[1,2,3].map(i=>loadImg('title/plaque'+i+'.png')),badge:[1,2,3,4,5,6,7,8,9].map(i=>loadImg('title/badge'+i+'.png'))};
 const profName=(k,s)=>{const p=PROF.find(x=>x.k===k);return p.n+(s?' · '+STAR_N[s]+' Tinh':'')};
 // sách nhập môn
@@ -26,11 +29,11 @@ function profExp(k,n){const s=P.prof[k];if(!s||!s.on||s.star>=9)return;const nee
 // ===== danh hiệu trên đầu =====
 let titleCache={};
 function titleCanvas(k,s){const key=k+s;if(titleCache[key])return titleCache[key];
- const pl=TITLE_IMG.plaque[giaiOf(s)],bd=TITLE_IMG.badge[s-1];if(!pl.complete||!bd.complete||!pl.naturalWidth)return null;
+ const TI=TITLE_IMG_K[k]||TITLE_IMG,pl=TI.plaque[giaiOf(s)],bd=TI.badge[s-1];if(!pl.complete||!bd.complete||!pl.naturalWidth)return null;
  const W=440,PH=Math.round(W*pl.naturalHeight/pl.naturalWidth),B=104,c=document.createElement('canvas');c.width=W+B*.62;c.height=Math.max(PH,B);
  const g=c.getContext('2d'),py=(c.height-PH)/2,px=B*.62;g.drawImage(pl,px,py,W,PH);
  let fs=30;const fnt=()=>g.font='bold '+fs+'px "Noto Serif","Times New Roman",serif';fnt();while(fs>16&&g.measureText(profName(k,s)).width>W*.6){fs--;fnt()}g.textAlign='center';g.textBaseline='middle';
- const txt=profName(k,s),cx=px+W*.55,cy=py+PH/2+1;g.lineWidth=6;g.strokeStyle='rgba(20,8,0,.9)';g.strokeText(txt,cx,cy);g.fillStyle=GIAI_COL[giaiOf(s)];g.fillText(txt,cx,cy);
+ const txt=profName(k,s),cx=px+W*.55,cy=py+PH/2+1;g.lineWidth=6;g.strokeStyle='rgba(20,8,0,.9)';g.strokeText(txt,cx,cy);g.fillStyle=giaiCol(k,s);g.fillText(txt,cx,cy);
  g.drawImage(bd,0,(c.height-B)/2,B,B);
  return titleCache[key]=c}
 function drawTitle(){if(!P.title||!started)return;const s=P.prof[P.title];if(!s||!s.star)return;const c=titleCanvas(P.title,s.star);if(!c)return;
@@ -40,8 +43,8 @@ function drawTitle(){if(!P.title||!started)return;const s=P.prof[P.title];if(!s|
 // ===== mục Danh Hiệu trong bảng nhân vật =====
 function renderTitles(){const box=document.getElementById('cpTitle');if(!box||box.hidden)return;
  box.innerHTML='<div class="dhlist">'+PROF.map(p=>{const s=P.prof[p.k],need=s.star<9?PROF_EXP[s.star]:0;
-  return '<div class="dhrow'+(s.on?'':' off')+'"><div class="dhb">'+(s.star?'<img src="'+withVer('assets/title/badge'+s.star+'.png')+'" alt="">':'<span>Chưa</span>')+'</div>'+
-   '<div class="dhm"><div class="dhn"><b>'+p.n+'</b>'+(s.star?'<em style="color:'+GIAI_COL[giaiOf(s.star)]+'">'+STAR_N[s.star]+' Tinh · '+GIAI[giaiOf(s.star)]+'</em>':'<small>(Chưa)</small>')+'</div>'+
+  return '<div class="dhrow'+(s.on?'':' off')+'"><div class="dhb">'+(s.star?'<img src="'+withVer(badgeSrc(p.k,s.star))+'" alt="">':'<span>Chưa</span>')+'</div>'+
+   '<div class="dhm"><div class="dhn"><b>'+p.n+'</b>'+(s.star?'<em style="color:'+giaiCol(p.k,s.star)+'">'+STAR_N[s.star]+' Tinh · '+GIAI[giaiOf(s.star)]+'</em>':'<small>(Chưa)</small>')+'</div>'+
    (s.on?(s.star<9?'<div class="dhbar"><i style="width:'+(100*s.exp/need).toFixed(1)+'%"></i><span>'+s.exp+' / '+need+'</span></div>':'<div class="dhbar max"><i style="width:100%"></i><span>Viên mãn</span></div>')
     :'<div class="dhlock">🔒 Nghề '+p.n+' sắp mở</div>')+(p.k==='dan'&&s.star<9?'<div class="dhlock">📖 Tấn thăng bằng sách Luyện Đan Sư (Đan Lão bán)</div>':p.k==='khi'&&s.on&&s.star<9?'<div class="dhlock">📖 Tấn thăng bằng sách Luyện Khí Sư (Thợ Rèn bán) · mỗi sao +3% tỉ lệ rèn</div>':'')+'</div>'+
    (s.star?'<button class="dhwear'+(P.title===p.k?' on':'')+'" data-k="'+p.k+'">'+(P.title===p.k?'Đang đeo':'Đeo')+'</button>':'')+'</div>'}).join('')+'</div>';
