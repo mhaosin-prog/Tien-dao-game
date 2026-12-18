@@ -27,8 +27,21 @@ function lksReq(t){const s=P.prof.khi,ex=t>=2?[['Kinh nghiệm Luyện Khí Sư 
   case 3:return ex.concat([['Linh Hồn đạt 54',ST.soul,54,1],['Rèn thành 30 lần',P.forgeOk||0,30,1],['Rèn được một trang bị Cực Phẩm',fb>=3?1:0,1,1],['Sở hữu 8 Khí Đồ Hoàn Mỹ',hm,8,0],['Một mẻ rèn đủ 5/5 nhịp Hoàn Hảo',P.forgePerf5?1:0,1,0]]);
   default:return ex.concat([['Trang bị cấp cao hơn (sắp mở)',0,1,1],['Linh Hồn cảnh giới cao hơn (sắp mở)',0,1,1]]);
  }}
+// Sách Luyện Phù Sư (Lão Thủ Thư bán)
+ITEMS['lps-book']={id:'lps-book',name:'Luyện Phù Sư',cat:'phuong',type:'Bảo vật · Sách tấn thăng',grade:'Nhất Phẩm',icon:'assets/recipe/lps-book.png',price:150,sell:0,
+ main:['Tấn thăng','Luyện Phù Sư'],sub:[['Bán tại','Lão Thủ Thư']],sec2:'✦ Thông tin',desc:'Điển tịch của Phù Minh, bìa sơn son dán một lá phù trấn thư, ghi điều kiện khảo hạch từng bậc Luyện Phù Sư. Đủ điều kiện thì tấn thăng ngay trong sách. Mỗi sao cộng 3% tỉ lệ luyện phù.',use:1,useTxt:'📖 Mở Sách',lpsb:1,nosell:1};
+const phuBrush=()=>!!(P.phuBut&&P.phuBut.n>0)||[1,2,3].some(t=>invN('phu-but-'+t)>0);
+function lpsReq(t){const s=P.prof.phu,ex=t>=2?[['Kinh nghiệm Luyện Phù Sư đầy thanh',s.star===t-1?s.exp:0,PROF_EXP[t-1],1]]:[],best=P.phuBest==null?-1:P.phuBest,ok=P.phuOk||0,
+ hm=typeof PHU_DEF!=='undefined'?PHU_DEF.filter(d=>pdN(d.k)>=4).length:0,kinds=Object.keys(P.phuKinds||{}).length;
+ switch(t){
+  case 1:return [['Linh Hồn đạt 26',ST.soul,26,1],['Luyện thành 1 lá phù Nhất Phẩm',ok,1,1],['Sở hữu Giấy Phù',invN('phu-giay')>0?1:0,1,0],['Sở hữu bút phù',phuBrush()?1:0,1,0]];
+  case 2:return ex.concat([['Linh Hồn đạt 34',ST.soul,34,1],['Luyện thành 10 lá phù',ok,10,1],['Luyện được phù Thượng Phẩm',best>=2?1:0,1,1],['Sở hữu 3 Phù Đồ Hoàn Mỹ',hm,3,0],['Luyện thành 4 loại phù khác nhau',kinds,4,0]]);
+  case 3:return ex.concat([['Linh Hồn đạt 54',ST.soul,54,1],['Luyện thành 30 lá phù',ok,30,1],['Luyện được phù Cực Phẩm',best>=3?1:0,1,1],['Sở hữu 6 Phù Đồ Hoàn Mỹ',hm,6,0],['Một lá phù mọi nét đều "Tuyệt bút"',P.phuPerf?1:0,1,0]]);
+  default:return ex.concat([['Phù lục Nhị Phẩm (sắp mở)',0,1,1],['Linh Hồn cảnh giới cao hơn (sắp mở)',0,1,1]]);
+ }}
+const LPS_PERK={1:'Được công nhận là Luyện Phù Sư, đeo danh hiệu và huy hiệu Nhất Tinh. Mỗi sao cộng 3% tỉ lệ luyện phù.',2:'Nhị Tinh: tỉ lệ luyện phù +6%. Lão Thủ Thư sẽ nể trọng đạo hữu hơn.',3:'Tam Tinh: tỉ lệ luyện phù +9%, đỉnh cao Sơ Giai.',4:'Trung Giai: vẽ được phù Nhị Phẩm (sắp mở).'};
 const LKS_PERK={1:'Được công nhận là Luyện Khí Sư, đeo danh hiệu và huy hiệu Nhất Tinh. Mỗi sao cộng 3% tỉ lệ rèn.',2:'Nhị Tinh: tỉ lệ rèn +6%. Thợ Rèn trong trấn sẽ nể trọng đạo hữu hơn.',3:'Tam Tinh: tỉ lệ rèn +9%, đỉnh cao Sơ Giai.',4:'Trung Giai: rèn được trang bị cấp cao hơn (sắp mở).'};
-const PROFB={dan:{n:'Luyện Đan Sư',req:t=>ldsReq(t),perk:t=>LDS_PERK[t]||'Tinh hoa +'+2*t+'% khi luyện đan.'},khi:{n:'Luyện Khí Sư',req:t=>lksReq(t),perk:t=>LKS_PERK[t]||'Tỉ lệ rèn +'+3*t+'%.'}};
+const PROFB={dan:{n:'Luyện Đan Sư',req:t=>ldsReq(t),perk:t=>LDS_PERK[t]||'Tinh hoa +'+2*t+'% khi luyện đan.'},khi:{n:'Luyện Khí Sư',req:t=>lksReq(t),perk:t=>LKS_PERK[t]||'Tỉ lệ rèn +'+3*t+'%.'},phu:{n:'Luyện Phù Sư',req:t=>lpsReq(t),perk:t=>LPS_PERK[t]||'Tỉ lệ luyện phù +'+3*t+'%.'}};
 const ldsDone=t=>PROFB[LD.k].req(t).every(r=>r[1]>=r[2]);
 const LDS_PERK={1:'Được công nhận là Luyện Đan Sư, đeo danh hiệu và huy hiệu Nhất Tinh. Mỗi sao cộng 2% tinh hoa khi luyện đan, dễ ra đan Thượng Phẩm và Hoàn Mỹ hơn.',
  2:'Nhị Tinh: tinh hoa +4%. Đan Lão và các luyện đan sư sẽ coi trọng đạo hữu hơn.',3:'Tam Tinh: tinh hoa +6%, đỉnh cao Sơ Giai, chuẩn bị bước vào Trung Giai.',
@@ -39,10 +52,10 @@ lds.innerHTML='<div class="ldbox"><button class="bkx" id="ldX">✕</button><butt
  '<div class="ldpage l" id="ldL"></div><div class="ldpage r" id="ldR"></div><div class="ldfx" id="ldFx"></div></div>';
 document.body.appendChild(lds);
 const $l=id=>document.getElementById(id);let LD={pg:1,busy:0,k:'dan'};
-function openLDS(k='dan'){LD.k=k;P.prof[k].on=1;LD.pg=Math.min(9,P.prof[k].star+1);lds.querySelector('.ldbox').classList.toggle('khi',k==='khi');lds.hidden=false;ldsRender()}
+function openLDS(k='dan'){LD.k=k;P.prof[k].on=1;LD.pg=Math.min(9,P.prof[k].star+1);{const bx=lds.querySelector('.ldbox');bx.classList.toggle('khi',k==='khi');bx.classList.toggle('phu',k==='phu')}lds.hidden=false;ldsRender()}
 function ldsRender(){const K=LD.k,B_=PROFB[K],t=LD.pg,s=P.prof[K].star,done=t<=s,cur=t===s+1,req=B_.req(t),all=req.every(r=>r[1]>=r[2]),g=giaiOf(t);
  const row=r=>{const ok=done||r[1]>=r[2];return '<li class="'+(ok?'ok':'no')+'"><b>'+(ok?'✓':'✗')+'</b><span>'+r[0]+'</span><i>'+(done?'':Math.min(r[1],r[2])+'/'+r[2])+'</i></li>'};
- $l('ldL').innerHTML='<div class="ldt">Tấn Thăng '+B_.n+'</div><div class="ldst" style="color:'+(K==='khi'?['#4a5662','#2a5aa8','#a8501a']:['#2f7a3a','#5a3aa0','#a0401a'])[g]+'">'+STAR_N[t]+' Tinh · '+GIAI[g]+'</div>'+
+ $l('ldL').innerHTML='<div class="ldt">Tấn Thăng '+B_.n+'</div><div class="ldst" style="color:'+(K==='khi'?['#4a5662','#2a5aa8','#a8501a']:K==='phu'?['#b0201a','#1f7a5a','#7a3a10']:['#2f7a3a','#5a3aa0','#a0401a'])[g]+'">'+STAR_N[t]+' Tinh · '+GIAI[g]+'</div>'+
   '<div class="lds">Điều Kiện Chính</div><ol>'+req.filter(r=>r[3]).map(row).join('')+'</ol><div class="lds">Điều Kiện Phụ</div><ol>'+req.filter(r=>!r[3]).map(row).join('')+'</ol>'+
   (done?'<div class="ldstamp">✦ Đã Đạt ✦</div>':'<button class="ldgo'+(cur&&all?' ready':'')+'" id="ldGo"'+(cur&&all?'':' disabled')+'>'+(cur?(all?'✦ Tấn Thăng '+B_.n+' ✦':'Chưa đủ điều kiện'):'Cần đạt '+STAR_N[t-1]+' Tinh trước')+'</button>');
  $l('ldR').innerHTML='<div class="ldbadge"><img src="'+withVer(badgeSrc(K,t))+'" alt=""'+(done||cur?'':' class="dim"')+'></div><div class="ldnm">'+B_.n+' · '+STAR_N[t]+' Tinh</div>'+

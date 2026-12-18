@@ -35,7 +35,9 @@ const PH_QV=[0,1,2,3];
 for(const d of PHU_DEF)for(const q of PH_QV){const id='phu-'+d.k+'-'+q;
  ITEMS[id]={id,name:d.n+' · '+GQ_N[q],cat:'phu',type:'Phù Lục · Dùng một lần',grade:GQ_N[q],icon:'assets/phu/i-phu.png',phu:{k:d.k,q},price:0,sell:[20,45,110,300][q]+Math.round(d.mp/4),use:1,useTxt:'🧧 Dùng Phù',
   main:['Hiệu quả',d.val[q]],sub:[['Phù văn',d.c],['Cách dùng','Gắn vào ô nhanh để dùng trong trận']],sec2:'✦ Thông tin',desc:d.eff+'. Phẩm càng cao hiệu lực càng mạnh.'}}
-const PHU_BUY=[ITEMS['phu-an'],ITEMS['phu-but-1'],ITEMS['phu-but-2'],ITEMS['phu-but-3']].concat(PHU_DEF.filter(d=>d.shop).map(d=>ITEMS['pdt-'+d.k]));
+ITEMS['td-phu']={id:'td-phu',name:'Từ Điển Phù Đồ',cat:'phuong',type:'Bảo vật · Từ điển',grade:'Nhất Phẩm',icon:'assets/recipe/tudien-phu.png',main:['Phù Đồ đã biết','—'],sub:[],sec2:'✦ Thông tin',desc:'Cuốn từ điển bìa da khắc Bát Quái, kẹp đầy lá phù vàng, ghi chép phù đồ của mọi loại phù lục. Phù Đồ đã ghép hiện rõ cách vẽ và công dụng từng phẩm; chưa có mảnh nào chỉ là một bóng đen.',use:1,useTxt:'📖 Mở Từ Điển',tdphu:1,nosell:1};
+const PH_SURL={};function phStripUrl(k){if(PH_SURL[k])return PH_SURL[k];const c=document.createElement('canvas');c.width=120;c.height=Math.round(120/PH_AR);drawTalisman(c.getContext('2d'),k,0,0,120,null);try{return PH_SURL[k]=c.toDataURL('image/png')}catch(_){return ''}}
+const PHU_BUY=[ITEMS['phu-an'],ITEMS['lps-book'],ITEMS['phu-but-1'],ITEMS['phu-but-2'],ITEMS['phu-but-3']].concat(PHU_DEF.filter(d=>d.shop).map(d=>ITEMS['pdt-'+d.k]));
 const PHU_MATS=[ITEMS['phu-giay'],ITEMS['phu-chusa']];
 // boss rơi Tàn Phù Đồ Lôi / Kim Cang 50%
 {const _sd=spawnDrops;spawnDrops=function(x,y,L,boss,wolf){_sd(x,y,L,boss,wolf);if(boss&&B&&B.boss&&Math.random()<.5){const a=Math.random()*6.28;DROPS.push({id:'pdt-'+(Math.random()<.5?'loi':'ho'),n:1,x,y:y+4,vx:Math.cos(a)*80,vy:Math.sin(a)*40,z:0,vz:300,t:0})}}}
@@ -237,7 +239,7 @@ function phResult(){if(phEl.hidden)return;PH.ph='res';pq('phHud').hidden=true;
  pq('phDo').onclick=()=>{pq('phDo').disabled=true;SFX.play('ascend');setTimeout(()=>phFinish(Math.random()*100<PH.rate),700)}}
 function phFinish(ok,why){const R=pq('phRes'),k=PH.k,d=PHD[k];PH.paid=0;let html;
  if(ok){let r=Math.random(),acc=0;PH.q=0;for(let i=0;i<4;i++){acc+=PH.dist[i];if(r<acc){PH.q=i;break}}
-  const id='phu-'+k+'-'+PH.q;invAdd(id,1);phuExp(10+[0,2,6,15][PH.q]);P.phuOk=(P.phuOk||0)+1;P.phuBest=Math.max(P.phuBest==null?-1:P.phuBest,PH.q);SFX.play('perfect');PH.fxs={row:0,t:0};
+  const id='phu-'+k+'-'+PH.q;invAdd(id,1);phuExp(10+[0,2,6,15][PH.q]);P.phuOk=(P.phuOk||0)+1;(P.phuKinds||(P.phuKinds={}))[k]=1;if(PH.acc.length&&PH.acc.every(a=>a>=.85))P.phuPerf=1;P.phuBest=Math.max(P.phuBest==null?-1:P.phuBest,PH.q);SFX.play('perfect');PH.fxs={row:0,t:0};
   html='<div class="fgwin"><img src="'+ITEMS[id].icon+'" alt=""><div><b style="color:'+PQ_COL[PH.q]+'">✦ Phù thành ✦</b><span>'+ITEMS[id].name+'</span><small class="fgsub">'+d.val[PH.q]+'</small></div></div>'}
  else{phuExp(3);SFX.play('hitH');if(!PH.fxs)PH.fxs={row:1,t:0,late:1};html='<div class="fgwin bad"><div><b>Phù văn tan rã, luyện phù thất bại</b><span>'+(why||'Tỉ lệ '+PH.rate+'%')+'</span></div></div>'}
  PH.ph='done';R.hidden=false;charPanel.refresh();

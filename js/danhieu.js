@@ -5,12 +5,12 @@
 const PROF=[{k:'dan',n:'Luyện Đan Sư',book:'nm-dan'},{k:'khi',n:'Luyện Khí Sư',book:'nm-khi'},{k:'phu',n:'Luyện Phù Sư',book:'nm-phu'},{k:'tran',n:'Trận Pháp Sư',book:'nm-tran'}];
 const PROF_EXP=[100,250,500,900,1500,2400,3600,5200,7500];   // kinh nghiệm cần để lên sao kế tiếp
 const STAR_N=['','Nhất','Nhị','Tam','Tứ','Ngũ','Lục','Thất','Bát','Cửu'],GIAI=['Sơ Giai','Trung Giai','Cao Giai'];
-const GIAI_COL=['#d6ffd6','#e6dcff','#ffe7a0'],GIAI_COL_K={khi:['#eef2f6','#bfe0ff','#ffd27a']};   // Luyện Khí Sư: bạc · lam thép · vàng cam
+const GIAI_COL=['#d6ffd6','#e6dcff','#ffe7a0'],GIAI_COL_K={khi:['#eef2f6','#bfe0ff','#ffd27a'],phu:['#ff5040','#b8ffe0','#ffd86a']};   // Luyện Phù Sư: đỏ chu sa · ngọc bích · kim hoàng   // Luyện Khí Sư: bạc · lam thép · vàng cam
 const giaiCol=(k,s)=>(GIAI_COL_K[k]||GIAI_COL)[giaiOf(s)];
-const badgeSrc=(k,s)=>'assets/title/'+(k==='khi'?'khi-':'')+'badge'+s+'.png';
+const badgeSrc=(k,s)=>'assets/title/'+(k==='khi'||k==='phu'?k+'-':'')+'badge'+s+'.png';
 const giaiOf=s=>Math.min(2,Math.floor((s-1)/3));
 P.prof={};for(const p of PROF)P.prof[p.k]={on:p.k==='dan'?1:0,exp:0,star:0};P.title=null;
-const TITLE_IMG_K={khi:{plaque:[1,2,3].map(i=>loadImg('title/khi-plaque'+i+'.png')),badge:[1,2,3,4,5,6,7,8,9].map(i=>loadImg('title/khi-badge'+i+'.png'))}};
+const TITLE_IMG_K={};for(const k of ['khi','phu'])TITLE_IMG_K[k]={plaque:[1,2,3].map(i=>loadImg('title/'+k+'-plaque'+i+'.png')),badge:[1,2,3,4,5,6,7,8,9].map(i=>loadImg('title/'+k+'-badge'+i+'.png'))};
 const TITLE_IMG={plaque:[1,2,3].map(i=>loadImg('title/plaque'+i+'.png')),badge:[1,2,3,4,5,6,7,8,9].map(i=>loadImg('title/badge'+i+'.png'))};
 const profName=(k,s)=>{const p=PROF.find(x=>x.k===k);return p.n+(s?' · '+STAR_N[s]+' Tinh':'')};
 // sách nhập môn
@@ -24,7 +24,7 @@ function learnProf(id){const k=ITEMS[id].profBook,s=P.prof[k];
  s.on=1;SFX.play('ascend');toast('Lĩnh ngộ '+ITEMS[id].name+': bước vào con đường '+profName(k,0));renderTitles();return true}
 // kinh nghiệm dồn tới đầy thanh rồi dừng; lên sao phải tấn thăng trong sách Luyện Đan Sư
 function profExp(k,n){const s=P.prof[k];if(!s||!s.on||s.star>=9)return;const need=PROF_EXP[s.star],was=s.exp;s.exp=Math.min(need,s.exp+n);
- if(was<need&&s.exp>=need&&(k==='khi'||s.star>=1))toast('Kinh nghiệm '+profName(k,s.star)+' đã đầy · mở sách '+(k==='khi'?'Luyện Khí Sư':'Luyện Đan Sư')+' để tấn thăng');
+ if(was<need&&s.exp>=need&&(k!=='dan'||s.star>=1))toast('Kinh nghiệm '+profName(k,s.star)+' đã đầy · mở sách '+PROF.find(x=>x.k===k).n+' để tấn thăng');
  renderTitles()}
 // ===== danh hiệu trên đầu =====
 let titleCache={};

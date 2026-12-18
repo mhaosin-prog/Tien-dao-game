@@ -9,14 +9,14 @@ ITEMS['td-duoc']={id:'td-duoc',name:'Từ Điển Dược Liệu',cat:'phuong',t
 let tdQ=[],tdT=0;
 function tdNote(s){tdQ.push(s);clearTimeout(tdT);tdT=setTimeout(()=>{const q=tdQ;tdQ=[];toast(q.length===1?q[0]:q[0].split(':')[0]+': mở khóa '+q.length+' mục mới');SFX.play('perfect')},60)}
 {const _ia=invAdd;invAdd=function(id,n){const r=_ia(id,n);if(r&&ITEMS[id]&&ITEMS[id].cat==='lieu'&&!P.seenH[id]){P.seenH[id]=1;if(started)tdNote('📗 Từ Điển Dược Liệu: mở khóa '+ITEMS[id].name)}return r}}
-{const _g=dpGiveKy;dpGiveKy=function(){_g();if(!invN('td-duoc'))invAdd('td-duoc',1);if(ITEMS['td-khi']&&!invN('td-khi'))invAdd('td-khi',1)}}   // khởi đầu: Từ Điển Dược Liệu + Từ Điển Khí Đồ
+{const _g=dpGiveKy;dpGiveKy=function(){_g();if(!invN('td-duoc'))invAdd('td-duoc',1);if(ITEMS['td-khi']&&!invN('td-khi'))invAdd('td-khi',1);if(!invN('td-phu'))invAdd('td-phu',1)}}   // khởi đầu: Từ Điển Dược Liệu + Từ Điển Khí Đồ
 // theo dõi Từ Điển Đan Phương: ghi chép mới / lên bậc
 let dpSeen={};
 setInterval(()=>{if(!started)return;for(const p of PILLS){if(!p.recipe)continue;const n=dpN(p.k),o=dpSeen[p.k]||0;if(n!==o){dpSeen[p.k]=n;
  if(n>o)tdNote('📕 Từ Điển Đan Phương: '+(o?p.name+' lên '+DP_LV[n][0]+' '+DP_LV[n][1]+'%':'ghi chép '+p.name+' ('+DP_LV[n][0]+' '+DP_LV[n][1]+'%)'))}}},700);
 // ===== giao diện sách =====
 const book=document.createElement('div');book.id='book';book.hidden=true;
-book.innerHTML='<div class="bkbox"><div class="bktabs"><button data-m="duoc">📗 Dược Liệu</button><button data-m="dan">📕 Đan Phương</button><button data-m="khi">📘 Khí Đồ</button></div><button class="bkx" id="bkX">✕</button>'+
+book.innerHTML='<div class="bkbox"><div class="bktabs"><button data-m="duoc">📗 Dược Liệu</button><button data-m="dan">📕 Đan Phương</button><button data-m="khi">📘 Khí Đồ</button><button data-m="phu">📙 Phù Đồ</button></div><button class="bkx" id="bkX">✕</button>'+
  '<div class="bkpage l"><div class="bkt" id="bkT"></div><div class="bkgrid" id="bkG"></div></div><div class="bkpage r" id="bkR"></div></div>';
 document.body.appendChild(book);
 const $b=id=>document.getElementById(id);let BK={m:'duoc',sel:null,fresh:null};
@@ -26,10 +26,12 @@ function bookRender(){const m=BK.m;book.querySelectorAll('.bktabs button').forEa
   $b('bkG').innerHTML=HERB_ALL.map((h,i)=>(i===0?'<div class="bksec">Nhất Phẩm</div>':i===30?'<div class="bksec">Nhị Phẩm</div>':'')+'<button class="bkc'+(P.seenH[h]?'':' dark')+(BK.sel===h?' sel':'')+'" data-id="'+h+'"><img src="'+withVer(ITEMS[h].icon)+'" alt=""><b>'+ITEMS[h].name+'</b></button>').join('')}
  else if(m==='khi'){const all=FG_SETS.flatMap(s=>FG_P.map(p=>[s,p])),seen=all.filter(([s,p])=>kdN(s,p)).length;$b('bkT').innerHTML='Từ Điển Khí Đồ <small>'+seen+'/'+all.length+' · Hoàn Mỹ '+kdHM()+'</small>';
   $b('bkG').innerHTML=all.map(([s,p],i)=>{const n=kdN(s,p),S=GSETS.find(x=>x.k===s),k=s+'-'+p;return (i%6===0?'<div class="bksec">Bộ '+S.n+'</div>':'')+'<button class="bkc '+(n>=4?'full':n?'part':'dark')+(BK.sel===k?' sel':'')+'" data-id="'+k+'"><img src="'+withVer('assets/gear/'+s+'-'+p+'.png')+'" alt=""><b>'+(n?S.pn[p]:'???')+'</b>'+(n?'<small>'+KD_LV[n][1]+'%</small>':'')+'</button>'}).join('')}
+ else if(m==='phu'){const seen=PHU_DEF.filter(d=>pdN(d.k)).length,hm=PHU_DEF.filter(d=>pdN(d.k)>=4).length;$b('bkT').innerHTML='Từ Điển Phù Đồ <small>'+seen+'/'+PHU_DEF.length+' · Hoàn Mỹ '+hm+'</small>';
+  $b('bkG').innerHTML='<div class="bksec">Nhất Phẩm · Hoàng Giai</div>'+PHU_DEF.map(d=>{const n=pdN(d.k);return '<button class="bkc '+(n>=4?'full':n?'part':'dark')+(BK.sel===d.k?' sel':'')+'" data-id="'+d.k+'"><img src="'+ITEMS['phu-'+d.k+'-0'].icon+'" alt=""><b>'+(n?d.n:'???')+'</b>'+(n?'<small>'+KD_LV[n][1]+'%</small>':'')+'</button>'}).join('')}
  else{const ks=PILLS.filter(p=>p.recipe),seen=ks.filter(p=>dpN(p.k)).length,full=ks.filter(p=>dpN(p.k)>=5).length;$b('bkT').innerHTML='Từ Điển Đan Phương <small>'+seen+'/'+ks.length+' · Hoàn Mỹ '+full+'</small>';
   $b('bkG').innerHTML=ks.map(p=>{const n=dpN(p.k);return '<button class="bkc '+(n>=5?'full':n?'part':'dark')+(BK.sel===p.k?' sel':'')+'" data-id="'+p.k+'"><img src="'+withVer(p.icon)+'" alt=""><b>'+(n?p.name:'???')+'</b>'+(n?'<small>'+DP_LV[n][1]+'%</small>':'')+'</button>'}).join('')}
  $b('bkG').querySelectorAll('.bkc').forEach(b=>b.onclick=()=>{BK.sel=b.dataset.id;BK.fresh=null;bookRender()});
- $b('bkR').innerHTML=m==='duoc'?herbPage(BK.sel):m==='khi'?khiPage(BK.sel):danPage(BK.sel)}
+ $b('bkR').innerHTML=m==='duoc'?herbPage(BK.sel):m==='khi'?khiPage(BK.sel):m==='phu'?phuPage(BK.sel):danPage(BK.sel)}
 function khiPage(k){if(!k)return '<div class="bkhint">Chọn một Khí Đồ bên trái để xem.</div>';const [s,p]=k.split('-'),n=kdN(s,p),S=GSETS.find(x=>x.k===s),T=ITEMS[gid(s,p,1)],drop=s==='huyet';
  if(!n)return '<div class="bkhd"><img class="dark" src="'+withVer('assets/gear/'+s+'-'+p+'.png')+'" alt=""><div><b>???</b><small>Bộ '+S.n+'</small></div></div><div class="bkp">Chưa có mảnh Tàn Đồ nào của món này.</div><div class="bkp"><i>Gợi ý:</i> '+(drop?'Tàn Đồ Huyết Nha chỉ rơi từ Huyết Nha Lợn Vương và Thạch Giáp Thú Vương.':'Thợ Rèn bán Tàn Đồ.')+'</div>';
  const m=fgMat(s,p);
@@ -38,6 +40,15 @@ function khiPage(k){if(!k)return '<div class="bkhint">Chọn một Khí Đồ b�
   '<div class="bkp"><i>Chỉ số chính (1 trong):</i> '+T.gear.opts+'</div>'+
   '<ol class="bkl">'+Object.keys(m).map(id=>'<li><img src="'+withVer(ITEMS[id].icon)+'" alt=""><span>'+m[id]+' '+ITEMS[id].name+'</span><i>Có '+invN(id)+'</i></li>').join('')+'</ol>'+
   (n<4?'<div class="bkp">Còn '+(4-n)+' mảnh Tàn Đồ nữa để thành Hoàn Mỹ. '+(drop?'Săn boss để nhặt thêm.':'Mua ở Thợ Rèn.')+'</div>':'<div class="bkp ok">✦ Khí Đồ Hoàn Mỹ · có thể rèn ra Cực Phẩm</div>')}
+function phuPage(k){if(!k)return '<div class="bkhint">Chọn một Phù Đồ bên trái để xem.</div>';const d=PHD[k],n=pdN(k),ic=ITEMS['phu-'+k+'-0'].icon;
+ if(!n)return '<div class="bkhd"><img class="dark" src="'+ic+'" alt=""><div><b>???</b><small>Phù Lục Nhất Phẩm</small></div></div><div class="bkp">Chưa có mảnh Tàn Phù Đồ nào của lá phù này.</div><div class="bkp"><i>Gợi ý:</i> '+(d.shop?'Lão Thủ Thư bán Tàn Phù Đồ.':'Tàn Phù Đồ này chỉ rơi từ Huyết Nha Lợn Vương và Thạch Giáp Thú Vương.')+'</div>';
+ const cap=KD_CAP[n];
+ return '<div class="bkhd"><img src="'+ic+'" alt=""><div><b>'+d.n+' <span class="phc">'+d.c+'</span></b><small>'+KD_LV[n][0]+' '+KD_LV[n][1]+'% · hệ số tỉ lệ ×'+String(KD_F[n]).replace('.',',')+'</small><small>Phẩm cao nhất: <em>'+GQ_N[cap]+'</em> · Linh Hồn cần '+d.req+' · Linh Khí rót ~'+d.mp+'</small></div></div>'+
+  '<img class="kdimg phstrip" src="'+phStripUrl(k)+'" alt="">'+
+  '<div class="bkp"><i>Công dụng:</i> '+d.eff+'.</div>'+
+  '<ol class="bkl">'+[0,1,2,3].map(q=>'<li'+(q>cap?' class="lock"':'')+'><span style="color:'+['#7a6a4a','#3a6a5a','#7a3ab0','#b07a10'][q]+'">'+GQ_N[q]+'</span><i>'+d.val[q]+(q>cap?' · 🔒':'')+'</i></li>').join('')+'</ol>'+
+  '<div class="bkp">Nguyên liệu mỗi lá: 1 Giấy Phù Vàng · 1 Chu Sa · 1 lần bút lông.</div>'+
+  (n<4?'<div class="bkp">Còn '+(4-n)+' mảnh Tàn Phù Đồ nữa để thành Hoàn Mỹ. '+(d.shop?'Mua ở Lão Thủ Thư.':'Săn boss để nhặt thêm.')+'</div>':'<div class="bkp ok">✦ Phù Đồ Hoàn Mỹ · vẽ thuộc lòng có thể ra Cực Phẩm</div>')}
 function herbPage(h){if(!h)return '<div class="bkhint">Chọn một dược liệu bên trái để xem.</div>';const it=ITEMS[h],seen=P.seenH[h],n2=h.includes('-n2-');
  const src=[];if(DL_HERBS.includes(h.slice(5)))src.push('Dược Lão bán');if(SEED_OF.includes(h.slice(5)))src.push('Trồng được ở Gia Viên');src.push(n2?'Mọc hiếm ở khu boss Huyết Nha Lĩnh':'Mọc ngoài Hoang Dã');
  if(!seen)return '<div class="bkhd"><img class="dark" src="'+withVer(it.icon)+'" alt=""><div><b>'+it.name+'</b><small>'+it.grade+'</small></div></div><div class="bkp">Chưa từng có trong Nhẫn Trữ Vật, hình dạng và công dụng còn là bí ẩn.</div><div class="bkp"><i>Gợi ý:</i> '+src.join(' · ')+'.</div>';
