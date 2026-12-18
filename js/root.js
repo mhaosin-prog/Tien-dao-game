@@ -3,6 +3,8 @@
 const ELEMS=[
  {k:'kim',n:'Kim',c:'#f2c94c'},{k:'moc',n:'Mộc',c:'#5fc35a'},{k:'thuy',n:'Thủy',c:'#4aa3f0'},{k:'hoa',n:'Hỏa',c:'#f2643a'},
  {k:'tho',n:'Thổ',c:'#c8924a'},{k:'loi',n:'Lôi',c:'#b072f2'},{k:'am',n:'Ám',c:'#8a5cc8'},{k:'bang',n:'Băng',c:'#9fdcf5'}];
+const EL_W={kim:1,moc:1,thuy:1,hoa:1,tho:1,loi:.3,bang:.3,am:.013};   // ~20% khai mở có Lôi (Băng tương tự), ~1% có Ám (ngang Thiên Linh Căn)
+const EL_RARE={loi:'Hiếm',bang:'Hiếm',am:'Rất hiếm'};
 const ELI={};for(const e of ELEMS){e.img=loadImg('elements/'+e.k+'.png');e.rgb=hexRgb(e.c);ELI[e.k]=e}
 // ===== 4 loại linh căn: ít thuộc tính = tinh thuần = tu luyện nhanh =====
 const ROOTS={
@@ -53,8 +55,9 @@ function rollRoot(){
  let r=Math.random(),tier='fail';for(const [k,p] of ROOT_P){if(r<p){tier=k;break}r-=p}
  if(tier==='fail')return null;
  const n=tier==='thien'?1:tier==='dia'?2:tier==='huyen'?3+(Math.random()<.5?1:0):tier==='hoanmy'?8:5+Math.floor(Math.random()*3);   // Hoàng 5–7
- const ks=ELEMS.map(e=>e.k);for(let i=ks.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[ks[i],ks[j]]=[ks[j],ks[i]]}
- const pick=ks.slice(0,n);return{tier,el:ELEMS.map(e=>e.k).filter(k=>pick.includes(k))};
+ const pool=ELEMS.map(e=>e.k),pick=[];   // bốc theo trọng số, không lặp: Ngũ Hành thường gặp, Lôi/Băng hiếm, Ám rất hiếm
+ for(let i=0;i<n;i++){let s=0;for(const k of pool)s+=EL_W[k];let y=Math.random()*s,j=0;for(;j<pool.length-1;j++){y-=EL_W[pool[j]];if(y<0)break}pick.push(pool.splice(j,1)[0])}
+return{tier,el:ELEMS.map(e=>e.k).filter(k=>pick.includes(k))};
 }
 function crackLines(){   // vết nứt trên quả cầu: vài đường gấp khúc từ tâm ra mép (đơn vị = bán kính)
  const L=[];for(let i=0;i<3;i++){let a=Math.random()*6.28,x=0,y=0;const pts=[[0,0]];for(let s=0;s<4;s++){a+=(Math.random()-.5)*1.2;x+=Math.cos(a)*.13;y+=Math.sin(a)*.13;pts.push([x,y])}L.push(pts)}return L}
@@ -128,7 +131,7 @@ function showCard(){
  const r=RT.res,T=$('rcTitle'),E=$('rcEls');
  if(r){const R=ROOTS[r.tier];T.textContent=R.n;T.style.color=R.c;T.className='rct'+(r.tier==='thien'?' thien':r.tier==='hoanmy'?' hoanmy':'');
   $('rcSub').textContent=r.el.length+' thuộc tính · Tu luyện ×'+fmtN(rootSpd(r))+' · Linh khí ×'+r.el.length;
-  E.classList.toggle('many',r.el.length>=6);E.innerHTML=r.el.map(k=>'<div class="rce"><img src="'+withVer('assets/elements/'+k+'-art.webp')+'" alt=""><span style="color:'+ELI[k].c+'">'+ELI[k].n+'</span></div>').join('');
+  E.classList.toggle('many',r.el.length>=6);E.innerHTML=r.el.map(k=>'<div class="rce"><img src="'+withVer('assets/elements/'+k+'-art.webp')+'" alt=""><span style="color:'+ELI[k].c+'">'+ELI[k].n+'</span>'+(EL_RARE[k]?'<i class="rcr'+(k==='am'?' am':'')+'">'+EL_RARE[k]+'</i>':'')+'</div>').join('');
   $('rcDesc').textContent=R.d+' Hãy tiếp tục tu luyện để dẫn khí nhập thể, đột phá Luyện Khí Tầng 1.';$('rcBtn').textContent='Bước vào tiên đồ'}
  else{T.textContent='Khai Mở Thất Bại';T.style.color='#ff7a6a';T.className='rct';$('rcSub').textContent='Linh khí nghịch loạn';E.innerHTML='';
   $('rcDesc').textContent='Tám luồng linh khí va chạm trong kinh mạch rồi vỡ tan, phản phệ làm mất 30 khí huyết. Ngồi điều tức cho khí huyết hồi lại rồi thử lần nữa.';$('rcBtn').textContent='Thử lại'}
