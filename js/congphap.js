@@ -179,7 +179,7 @@ function kpCast(i,man){
  P.mp-=mpc;KCD[d.k]=ADM&&ADM.cd?0:d.cd;setMed(0);
  P.atk=0;P.cq=0;P.cwin=0;P.rec=0;P.atkHeld=0;
  const am=man?{a:man.a,tg:man.tg}:kpAim({'phi-thuong':450,'khai-son':400,'pha-phong':260,'loi-quang':300,'bon-loi':330,'quy-thuy':300,'am-anh':280,'thien-loi':420,'bang-phong':600,'hoa-long':700,'son-ha':260,'loi-hoa':240}[d.k]||220);
- P.dir=angDir(am.a);P.ks={k:d.k,t:0,T:d.T,a:am.a,tg:am.tg,ev:0,hit:new Set(),sx:P.x,sy:P.y,pd:man&&man.dist||0,man:!!man};
+ P.dir=kpDir(d.k,am.a);P.ks={k:d.k,t:0,T:d.T,a:am.a,tg:am.tg,ev:0,hit:new Set(),sx:P.x,sy:P.y,pd:man&&man.dist||0,man:!!man};
  if(!d.ult)floats.push({x:P.x,y:P.y-160,t:1,s:d.n,c:'#ffe08a'});SFX.play('perfect');
  if(d.ult){banner.s='✦ '+d.n+' ✦';banner.t=1.8;KULT=.9;shake(3,.25)}   // tuyệt kỹ: tên chiêu lớn, màn hình tối lại thoáng chốc
 }
@@ -252,7 +252,7 @@ function updateKP(dt){
   else{
    K.t+=dt;const d=KPD[K.k],ev=KP_EV[K.k];
    // theo dõi mục tiêu trong lúc vận chiêu (trừ lúc đang lướt)
-   if(K.tg&&K.tg.st!=='dead'&&K.k!=='pha-phong'&&K.k!=='manh-ho'&&K.k!=='loi-quang'&&K.k!=='bon-loi'){K.a=Math.atan2(K.tg.y-P.y,K.tg.x-P.x);P.dir=angDir(K.a)}
+   if(K.tg&&K.tg.st!=='dead'&&K.k!=='pha-phong'&&K.k!=='manh-ho'&&K.k!=='loi-quang'&&K.k!=='bon-loi'){K.a=Math.atan2(K.tg.y-P.y,K.tg.x-P.x);P.dir=kpDir(K.k,K.a)}
    // áp sát mục tiêu đầu chiêu (tối đa 130) để đòn cận chiến không chém vào khoảng không
    const RE=KP_REACH[K.k];if(RE&&K.tg&&K.tg.st!=='dead'&&K.t<.16&&(K.mv||0)<130){const dx=K.tg.x-P.x,dy=K.tg.y-P.y,dd=Math.hypot(dx,dy);
     if(dd>RE){const m=Math.min(dd-RE,800*dt,130-(K.mv||0)),ox=P.x,oy=P.y;P.x+=dx/dd*m;P.y+=dy/dd*m;resolve(P,ox,oy,0);K.mv=(K.mv||0)+m}}
@@ -321,32 +321,35 @@ function drawKP(){
  }
 }
 // động tác nhân vật khi vận công pháp: trả về [ảnh, rộng ô, cao ô, khung] hoặc null
+const KP_P8={'co-so-kiem':1,'thiet-thuong':1,'bang-phong':1,'hoa-long':1,'phan-thien':1,'bon-loi':1};
+const kpDir=(k,a)=>KP_P8[k]?D8[(Math.round(a/(Math.PI/4))+8)%8]:angDir(a);
+// p8: chiêu dùng lại khung đánh thường (đủ 8 hướng) → {p8:[đòn 0–2, nhịp 0–3]}
 function kpSprite(){
  const K=P.ks;if(!K)return null;const t=K.t,T=K.T;
- const rep=(img,cw,n,dur)=>[img,cw,CH,Math.min(3,Math.floor((t%(dur/n))/(dur/n)*4))];
+ const N=(cs,f)=>({p8:[cs,f]}),rep=(n,dur)=>{const u=(t%dur)/dur*n,c=Math.floor(u);return N(c%3,Math.min(3,Math.floor((u-c)*4)))};
  const S=(k,f)=>[KP_IMG[k],KP_DIM[k][0],KP_DIM[k][1],f];
  switch(K.k){
   case 'thiet-quyen':return [fistImg,ACW,CH,Math.floor((t%.66)/.11)%6];
   case 'khai-son':return S('khaison',t<.12?0:t<.26?1:t<.6?2:3);
   case 'manh-ho':return S('manhho',t<.08?0:t<.36?1:t<.56?2:3);
-  case 'co-so-kiem':return rep(swordAtkImg,SWCW,3,.7);
+  case 'co-so-kiem':return rep(3,.7);
   case 'pha-phong':return S('phaphong',t<.14?0:t<.22?1:t<.4?2:3);
   case 'luu-van':return S('luuvan',Math.floor(t/T*8)%4);
-  case 'thiet-thuong':return rep(spearAtkImg,SPCW,3,.7);
+  case 'thiet-thuong':return rep(3,.7);
   case 'hoanh-tao':return S('hoanhtao',t<.16?0:t<.3?1:t<.5?2:3);
   case 'phi-thuong':return S('phithuong',t<.14?0:t<.26?1:t<.5?2:3);
   case 'am-anh':return [fistImg,ACW,CH,Math.floor(t*16)%6];
   case 'loi-hoa':return S('khaison',t<.2?0:t<.5?1:t<.85?2:3);
   case 'thien-loi':return S('giokiem',t<.12?0:t<.26?1:t<1.2?2+(Math.floor(t*6)%2):3);
-  case 'bang-phong':return [swordAtkImg,SWCW,CH,t<.12?0:t<.26?1:t<.5?2:3];
-  case 'hoa-long':return [spearAtkImg,SPCW,CH,t<.14?0:t<.28?1:t<.6?2:3];
+  case 'bang-phong':return N(0,t<.12?0:t<.26?1:t<.5?2:3);
+  case 'hoa-long':return N(2,t<.14?0:t<.28?1:t<.6?2:3);
   case 'son-ha':return S('camthuong',t<.18?0:t<.34?1:t<.8?2:3);
   case 'hau-tho':return S('hauthu',t<.15?0:t<.4?1:t<.72?2:3);
   case 'loi-quang':return S('phaphong',t<.14?0:t<.22?1:t<.42?2:3);
-  case 'phan-thien':return [swordAtkImg,SWCW,CH,t<.12?0:t<.26?1:t<.48?2:3];
-  case 'bon-loi':return [spearAtkImg,SPCW,CH,t<.12?0:t<.5?2:3];
+  case 'phan-thien':return N(1,t<.12?0:t<.26?1:t<.48?2:3);
+  case 'bon-loi':return N(2,t<.12?0:t<.5?2:3);
   case 'han-suong':return S('hoanhtao',t<.16?0:t<.3?1:t<.5?2:3);
-  case 'quy-thuy':return t<.6?S('hoanhtao',Math.floor(t*10)%4):[spearAtkImg,SPCW,CH,t<.72?1:t<.9?2:3];
+  case 'quy-thuy':return t<.6?S('hoanhtao',Math.floor(t*10)%4):N(2,t<.72?1:t<.9?2:3);
  }
  return null;
 }

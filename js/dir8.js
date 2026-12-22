@@ -11,7 +11,7 @@ function dir8(vx,vy){
 }
 const cardDir=d=>D8_DIAG[d]?(D8_LEFT[d]?'left':'right'):d;   // hướng gần nhất trong 4 hướng cũ (cho tư thế chưa có ảnh chéo)
 const P8H=290,P8B=284,P8IMG={},P8IC={};
-for(const n of ['idle','walk','run','ko','fist','sword','spear','idle4','walk4','run4','ko4','sword4','spear4','vo5','th5','vrun','vrun4'])P8IMG[n]=loadImg('sprites/p8-'+n+'.webp');
+for(const n of ['idle','walk','run','ko','fist','sword','spear','idle4','walk4','run4','ko4','sword4','spear4','vo5','th5','vrun','vrun4','ngoi5'])P8IMG[n]=loadImg('sprites/p8-'+n+'.webp');
 for(const k in P8I)P8IC[k]=loadImg(k+'.png');
 // Kịch bản từng đòn 1, 2, 3: 4 nhịp [khung thân, góc vũ khí, điểm nắm, độ dài]; bỏ trống = theo ảnh gốc.
 // Góc ghi đè để đòn luôn hướng đúng phía nhân vật nhìn (0 = phải, + = xuống, − = lên)
@@ -68,9 +68,11 @@ function p8Stand(n,im){
 function p8Pick(){   // [ảnh, hàng, khung, góc, điểm nắm, độ dài] hoặc null nếu tư thế này dùng ảnh cũ
  const dg=D8_DIAG[P.dir],row=P8ROW[P.dir],x=dg?'':'4';
  if(P.dash>0&&!(P.ko>0||P.hurt>0)){const e=DASH_T-P.dash,k=P.weapon&&P8K&&wType()!=='thuong'&&!wpnOut();return [(k?'vrun':'run')+x,row,e<.08||e>=.34?1:e<.2?0:2]}
+ if(!P.weapon){const K=kpSprite();if(K&&K.p8)return ['idle'+x,row,0]}
  if(!dg&&!P.weapon)return null;   // 4 hướng thẳng tay không: ảnh cũ vốn đã đủ
- if(kpSprite()&&P.weapon)P.wdEnd=P.t+3;
- if(kpSprite()||P.blood>0||P.med||P.skill>0)return null;
+ const K=kpSprite();if(K&&P.weapon)P.wdEnd=P.t+3;
+ if(K&&K.p8){const n=P.weapon.img===spearAtkImg?'spear':'sword',S=P8F[n+x][row][K.p8[0]];return [n+x,row,...S[Math.floor(K.p8[1]*S.length/4)]]}
+ if(K||P.blood>0||P.med||P.skill>0)return null;
  if(P.ko>0){const e=KO_T-P.ko;return ['ko'+x,row,e<.5?1:e<.9?2:e<2.4?3:e<2.8?2:1]}
  if(P.hurt>0)return ['ko'+x,row,0];
  const n=!P.weapon?'fist':(wType()==='thuong'?'spear':'sword')+x;
@@ -96,6 +98,34 @@ function p8Hip(x,y,bob){
  if(wType()==='thuong')p8Line(P8K,d==='up'?96:-96,-3,-Math.PI/2,325,0,d!=='up');
  else if(m){const a=Math.atan2(m[3]-m[1],m[2]-m[0]);ctx.translate(0,bob/s);p8Line(voKey(),m[2],m[3],a,Math.min(205,Math.max(172,Math.hypot(m[2]-m[0],m[3]-m[1]))),1)}
  ctx.restore()}
+// công pháp kiếm/thương: thân → vũ khí đang trang bị → tay nắm
+function p8KP(x,y,bob,sx,sy){
+ const S=kpSprite();if(!S||S.p8)return false;let k='';for(const n in P8KP)if(S[0]===KP_IMG[n]){k=n;break}
+ if(!k||!S[0].naturalWidth)return false;
+ const [im,cw,h,f]=S,d=cardDir(P.dir),r=d==='down'?0:d==='up'?1:2,m=P8KP[k][r][f],s=SH/CH;
+ ctx.save();ctx.translate(x,y);if(!DSH.gh){ctx.fillStyle='rgba(0,0,0,.35)';ctx.beginPath();ctx.ellipse(0,-2,28,7,0,0,7);ctx.fill()}
+ if(D8_LEFT[P.dir])ctx.scale(-1,1);ctx.translate(0,bob);ctx.scale(sx*s,sy*s);
+ const cell=q=>ctx.drawImage(im,f*cw,q*h,cw,h,-cw/2,-h,cw,h);
+ // quay lưng cầm thương trước bụng: thương ở phía bên kia thân nên vẽ trước
+ const bk=r===1&&(k==='hoanhtao'||k==='camthuong'&&f<3);if(!bk)cell(r);
+ if(m&&P.weapon&&P8K){
+  if(wType()==='thuong')p8Line(P8K,m[0],m[1],m[4],Math.min(325,Math.max(290,m[5])));
+  else if(m[5]<115)p8Line(P8K,m[2],m[3],m[4],158,1);   // chuôi khuất sau tay/thân: neo theo mũi
+  else p8Line(P8K,m[0],m[1],m[4],Math.min(172,Math.max(158,m[5])))}
+ cell(bk?r:r+3);ctx.restore();return true}
+// ngồi thiền 5 góc nhìn: kiếm trong vỏ đặt trên đùi, thương cắm bên cạnh
+function p8Med(x,y,bob,sx,sy){
+ const im=P8IMG.ngoi5;if(!P.med||!im.naturalWidth||kpSprite()||P.blood>0||P.ko>0||P.hurt>0)return false;
+ const c=P8C5[P.dir],w=im.naturalWidth/5,s=SH/CH,wp=P.weapon&&P8K,sp=wp&&wType()==='thuong',m=P8MED[c],br=1+.009*Math.sin(P.t*1.7);
+ ctx.save();ctx.translate(x,y);ctx.fillStyle='rgba(0,0,0,.35)';ctx.beginPath();ctx.ellipse(0,-3,c===2?38:43,9,0,0,7);ctx.fill();
+ if(D8_LEFT[P.dir])ctx.scale(-1,1);ctx.translate(0,bob);ctx.scale(sx*s,sy*s);
+ if(sp)p8Line(P8K,c>2?112:-112,-6,-Math.PI/2,325,0,c<3);
+ ctx.scale(1,br);
+ const cell=r=>ctx.drawImage(im,c*w,r*P8H,w,P8H,-w/2,-P8B,w,P8H);
+ if(wp&&!sp){if(c>2){voSword(m);cell(0)}else{cell(1);
+   if(c===2){ctx.save();ctx.translate(34,-28);ctx.rotate(-1.9);ctx.scale(.36,1);p8Line(voKey(),0,0,0,190);ctx.restore()}else voSword(m);cell(2)}}
+ else cell(0);
+ ctx.restore();return true}
 // ===== Phóng: dáng chạy đổ người về trước, bóng mờ phía sau, vệt gió =====
 const DSH={tr:[],on:0,gh:0};
 function dashTrail(){if(P.dash>0){if(!DSH.on||P.dash>DSH.last){DSH.tr.length=0;DSH.on=1;DSH.x0=P.x;DSH.y0=P.y;DSH.sd=Array.from({length:9},()=>[Math.random(),Math.random(),Math.random()])}
@@ -111,6 +141,7 @@ function dashGhost(bob,sx,sy){const n=DSH.tr.length,A=ctx.globalAlpha;if(n<3)ret
 {const _sp=sprite;sprite=function(x,y,flip,bob,sx,sy){
  if(!DSH.gh){dashTrail();if(P.dash>0){dashGhost(bob,sx,sy);dashWind(x,y)}}
  const q=p8Pick(),im=q&&P8IMG[q[0]];
+ if(!q&&(p8KP(x,y,bob,sx,sy)||p8Med(x,y,bob,sx,sy)))return;
  if(!q||!im.naturalWidth){p8Hip(x,y,bob);return _sp(x,y,!!D8_LEFT[P.dir],bob,sx,sy)}
  const [n,row,f]=q,s=SH/CH,R=n.endsWith('4')?3:2,w=im.naturalWidth/(/^(fist|sword|spear)/.test(n)?6:4);
  ctx.save();ctx.translate(x,y);
