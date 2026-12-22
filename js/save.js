@@ -4,7 +4,7 @@ const SV=1,SAVE_N=3,SAVE_EVERY=15,SK_=i=>'tt-save-'+i;
 const SAVE={slot:0,t:0,sig:'',sid:Math.random().toString(36).slice(2,8),off:0,lost:[],play:0,made:0,boss:null};
 const saveOK=(()=>{try{localStorage.setItem('tt-t','1');localStorage.removeItem('tt-t');return true}catch(_){return false}})();
 // ===== đọc / ghi =====
-const SAVE_P=['name','av','root','law','peak','mp','hp','exp','lv','sp','tr','trc','tp','dpk','tox','perm','pmUsed','prof','title','kp','seenH','age','ngo','kdk','pdk','qs',
+const SAVE_P=['name','av','root','law','km','peak','mp','hp','exp','lv','sp','tr','trc','tp','dpk','tox','perm','pmUsed','prof','title','kp','seenH','age','ngo','kdk','pdk','qs',
  'brewOk','brewBest','forgeOk','forgeBest','forgePerf5','phuOk','phuBest','phuKinds','phuPerf','phuBut','lifeExtra'];
 const allBoars=()=>[...new Set([...BOARS,...MINE_B,...(WILD_B||[])])];
 const bossTag=b=>(b.rock?'m':'w')+(b.boss?'b':'g')+Math.round(b.hx)+','+Math.round(b.hy);

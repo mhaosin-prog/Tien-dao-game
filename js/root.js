@@ -83,7 +83,7 @@ function crackLines(){   // vết nứt trên quả cầu: vài đường gấp 
 function groundCracks(){
  const L=[];for(let i=0;i<7;i++){let a=i/7*6.28+Math.random()*.5,x=0,y=0;const pts=[[0,0]];for(let s=0;s<6;s++){a+=(Math.random()-.5)*.9;x+=Math.cos(a)*14;y+=Math.sin(a)*5;pts.push([x,y])}L.push(pts)}return L}
 function beginMortal(){   // vào game: phàm nhân ngồi thiền trên đá âm dương, chờ khai mở linh căn
- P.lock=1;P.lv=0;P.exp=0;P.root=null;P.law=null;P.peak=0;P.mp=0;refreshStats();P.hp=ST.hp;
+ P.lock=1;P.lv=0;P.exp=0;P.root=null;P.law=null;P.km={};P.peak=0;P.mp=0;refreshStats();P.hp=ST.hp;
  P.x=STONE.x;P.y=STONE.y;LP.x=P.x;LP.y=P.y;cam.x=P.x;cam.y=P.y-55;P.dir='down';setMed(1);
  RT.st='ready';RT.zoom=1.4;document.body.classList.add('rootlock');rootUI();
 }

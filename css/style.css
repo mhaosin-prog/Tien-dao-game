@@ -832,21 +832,30 @@ body:not(.playing) #lcBtn,body.rootlock #lcBtn{display:none}
 .lclaw b{font-size:12px;display:block}.lclaw small{font-size:10px;line-height:1.3;display:block}
 .lclaw.on{border:1px solid #8a5cc8;background:rgba(90,40,150,.22);color:#d8b8ff}
 .lcnone{margin:auto;color:var(--dim);font-size:13px}
-.lcr{flex:1;min-width:0;display:flex;background:radial-gradient(ellipse at 38% 50%,rgba(127,200,180,.13),transparent 65%)}
-.kmfig{flex:1;min-width:0;display:flex;justify-content:center;gap:2px;padding:5px 2px 3px}
-.kmfig figure{margin:0;flex:1;min-width:0;height:100%;display:flex;flex-direction:column;align-items:center}
-.kmfig svg{flex:1;min-height:0;width:100%;overflow:visible}.kmfig figcaption{font-size:10px;color:var(--dim)}
-.kmb{filter:drop-shadow(0 0 2px rgba(159,240,216,.55)) drop-shadow(0 0 9px rgba(95,184,164,.45))}
-.kml{cursor:pointer}.kml path{fill:none;stroke-linecap:round}.kml .hit{stroke:transparent;stroke-width:9}
-.kml .ln{stroke:var(--c);stroke-width:1.5;opacity:.5}.kml circle{fill:var(--c);opacity:.65}
-.kml.on .ln{stroke-width:3;opacity:.95;filter:drop-shadow(0 0 3px var(--c))}.kml.on circle{fill:#fff;stroke:var(--c);stroke-width:1.4;opacity:1}
-.kml .fl{stroke:#fff;stroke-width:1.6;stroke-dasharray:5 22;animation:kmFl 1.3s linear infinite}
-.kml text{font-size:10px;font-weight:700;fill:#fff;paint-order:stroke;stroke:#0b1416;stroke-width:3px;pointer-events:none}
-@keyframes kmFl{to{stroke-dashoffset:-27}}
-.kmb~.dt{fill:rgba(255,224,138,.16);stroke:rgba(255,224,138,.7);stroke-width:1;stroke-dasharray:2 2;pointer-events:none}
-.kmside{flex:none;width:136px;padding:7px 8px 7px 2px;box-sizing:border-box;display:flex;flex-direction:column;gap:5px;min-height:0}
-.kmlist{display:flex;flex-direction:column;gap:3px}
-.kmlist button{display:flex;align-items:center;gap:5px;width:100%;height:21px;padding:0 6px;border-radius:7px;background:rgba(11,20,22,.6);border:1px solid rgba(127,200,180,.2);color:#b9cfca;font-size:10.5px;font-weight:700;text-align:left}
-.kmlist i{width:8px;height:8px;border-radius:50%;background:var(--c);flex:none}.kmlist .on{border-color:var(--c);color:#fff;background:color-mix(in srgb,var(--c) 20%,#0b1416)}
-.kminfo{flex:1;min-height:0;overflow-y:auto;font-size:10px;line-height:1.35;color:#b9cfca}.kminfo b{font-size:12px}.kminfo p{margin:2px 0 3px}.kminfo small{color:var(--dim)}
+.lcr{flex:1;min-width:0;display:flex}
+.kmmain{flex:1;min-width:0;display:flex;flex-direction:column}
+.kmfig{position:relative;flex:1;min-height:0;display:flex;justify-content:center;overflow:hidden}.kmfig svg{width:100%;height:100%}
+.kmflip{position:absolute;left:6px;top:6px;height:24px;padding:0 8px;border-radius:8px;background:rgba(11,20,22,.75);border:1px solid rgba(127,200,180,.45);color:#cfe9e2;font-size:10.5px;font-weight:700}
+.kmr{fill:none;stroke:rgba(190,255,236,.28);stroke-width:1}
+.kmb{fill:#050b0d;fill-opacity:.86;filter:drop-shadow(0 0 1.2px rgba(170,255,232,.75)) drop-shadow(0 0 6px rgba(120,230,205,.45))}
+.kmc path{fill:none;stroke:rgba(150,235,212,.2);stroke-width:1.2;stroke-linecap:round}
+.kml{cursor:pointer}.kml path{fill:none;stroke-linecap:round}.kml .hit{stroke:transparent;stroke-width:8}
+.kml .ln{stroke:var(--c);stroke-width:1;opacity:.38;stroke-dasharray:2.5 3}.kml circle{fill:var(--c);opacity:.5}
+.kml.n1 .ln,.kml.n2 .ln,.kml.n3 .ln{stroke-dasharray:none;opacity:.6;stroke-width:1.2}.kml.n2 .ln{opacity:.8;stroke-width:1.6}.kml.n3 .ln{opacity:1;stroke-width:2;filter:drop-shadow(0 0 2.5px var(--c))}.kml.n3 circle{opacity:1}
+.kml.on .ln{opacity:.95;stroke-width:2.2}.kml.on circle{fill:#fff;stroke:var(--c);stroke-width:1.2;opacity:1}
+.kml .fl{stroke:#fff;stroke-width:1.1;stroke-dasharray:4 23;opacity:.8;animation:kmFl 1.5s linear infinite}
+.kml.fsh .ln{animation:kmFs .9s ease-out}
+.kml text{font-size:7.5px;font-weight:700;fill:#fff;paint-order:stroke;stroke:#050b0d;stroke-width:2.6px;pointer-events:none}
+@keyframes kmFl{to{stroke-dashoffset:-27}}@keyframes kmFs{0%{stroke:#fff;stroke-width:9;opacity:1}100%{stroke-width:2.2}}
+.kmfig .dt{fill:rgba(255,224,138,.14);stroke:rgba(255,224,138,.65);stroke-width:.9;stroke-dasharray:2 2;pointer-events:none}
+.kminfo{flex:none;display:flex;align-items:center;gap:8px;min-height:62px;padding:5px 8px;border-top:1px solid rgba(217,180,90,.25);background:rgba(11,20,22,.55)}
+.kminfo .kmt{flex:1;min-width:0;font-size:10px;line-height:1.35;color:#9fb5b0}.kmt b{font-size:12.5px}.kmt p{margin:1px 0}.kmt .ef{font-size:10.5px;color:#d9e8e4}.kmt em{font-style:normal;color:#8ff0a8}
+.kmgo{flex:none;width:112px;height:42px;padding:0 4px;border-radius:10px;background:linear-gradient(#e8c66c,#c9993a);border:1px solid #ffe6a0;color:#2a1c04;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2}
+.kmgo b{font-size:12px}.kmgo small{font-size:9.5px;font-weight:600}.kmgo.dis{background:rgba(11,20,22,.8);border-color:rgba(217,180,90,.4);color:var(--dim)}
+.kmdone{flex:none;width:90px;text-align:center;color:var(--gold);font-weight:800;font-size:12px;line-height:1.25}
+.kmside{flex:none;width:126px;padding:6px 7px;box-sizing:border-box;border-left:1px solid rgba(217,180,90,.25);display:flex;flex-direction:column;gap:3px;overflow-y:auto;scrollbar-width:none;touch-action:pan-y}
+.kmside button{flex:none;display:flex;align-items:center;justify-content:space-between;width:100%;height:21px;padding:0 7px;border-radius:7px;background:rgba(11,20,22,.6);border:1px solid rgba(127,200,180,.2);color:#cfe0dc;font-size:11px;font-weight:700}
+.kmside button.on{border-color:var(--c);color:#fff;background:color-mix(in srgb,var(--c) 20%,#0b1416)}
+.kmside u{display:flex;gap:3px;text-decoration:none}.kmside i{width:7px;height:7px;border-radius:50%;border:1px solid var(--c);opacity:.55;box-sizing:border-box}.kmside i.f{background:var(--c);opacity:1;box-shadow:0 0 4px var(--c)}
+.zt{flex:none;margin-top:1px;padding:2px 7px;border-radius:7px;border:1px dashed rgba(156,143,114,.45);font-size:9px;line-height:1.22;color:var(--dim)}.zt b{display:block;font-size:10.5px}.zt.on{border:1px solid var(--gold);color:#ffe7ad;background:rgba(217,180,90,.14)}
 #elBar.many{display:grid;grid-template-columns:repeat(5,35px);gap:4px;padding:4px 6px;border-radius:20px}#elBar.many[hidden]{display:none}#elBar.many .elb{width:35px;height:35px}#elBar.many .elb img{width:23px;height:23px}
