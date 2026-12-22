@@ -35,7 +35,7 @@ function fxDraw(k,row,f,x,y,s,a=1,flip=false,sx=1){
 }
 function fxPlay(k,row,x,y,s,dur=.45,o={}){FXA.push(Object.assign({k,row,x,y,s,dur,t:0},o))}
 function elemMod(s){if(EL.kim)s.def=Math.round(s.def*(1+.25*elPow('kim')))}   // gọi cuối calcStats
-const elDmgMul=()=>EL.thuy?1-.15*elPow('thuy'):1;   // Thủy: dòng nước nuốt bớt sát thương
+const elDmgMul=()=>(EL.thuy?1-.15*elPow('thuy'):1)*(P.kt>0?.65:1);   // Thủy: dòng nước nuốt bớt sát thương
 // ===== bật / tắt =====
 function elToggle(k){
  if(!elOwn(k)){toast(k==='vo'?'Chưa giác ngộ Quy Tắc Vô':'Linh căn không có thuộc tính '+ELI[k].n);return}

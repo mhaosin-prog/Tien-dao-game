@@ -371,7 +371,7 @@ body:not(.playing) #admBtn{display:none}
 .acts>button{position:absolute;padding:0;margin:0;transform:translate(50%,50%)}
 #atk{width:84px;height:84px;font-size:17px;right:40px;bottom:40px}
 #skill{display:none!important}
-.acts .ks{width:52px;height:52px;border-color:#ffe08a;background:rgba(30,22,8,.8) url(../assets/ui/kp-icons.webp) calc(var(--ix,0)*-52px) 0/1092px 52px no-repeat;overflow:hidden;box-shadow:0 0 6px rgba(255,224,138,.35);background-origin:border-box;background-clip:border-box}
+.acts .ks{width:52px;height:52px;border-color:#ffe08a;background:rgba(30,22,8,.8) url(../assets/ui/kp-icons.webp) calc(var(--ix,0)*-52px) 0/1560px 52px no-repeat;overflow:hidden;box-shadow:0 0 6px rgba(255,224,138,.35);background-origin:border-box;background-clip:border-box}
 .acts .ks::after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(rgba(0,0,0,.66) calc(var(--cd,0)*360deg),transparent 0);pointer-events:none}
 .acts .ks.dis{filter:grayscale(.7) brightness(.7)}
 .acts .ks.wt::before{content:"✕";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#ff8a7a;font-size:18px;z-index:1;text-shadow:0 0 3px #000}

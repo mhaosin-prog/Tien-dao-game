@@ -58,12 +58,16 @@ const KP_DEF=[
 const EL_N={kim:'Kim',moc:'Mộc',thuy:'Thủy',hoa:'Hỏa',tho:'Thổ',loi:'Lôi',am:'Ám',bang:'Băng',quang:'Quang'},EL_EM={tho:'⛰️',loi:'⚡',hoa:'🔥',bang:'❄️',thuy:'🌊',kim:'⚜️',moc:'🌿',am:'🌑',quang:'☀️'};
 const KPS=[],KPD={};
 const kEls=d=>[].concat(d.el||[]),kElN=d=>kEls(d).map(e=>EL_N[e]).join(' + '),hasEls=d=>kEls(d).every(rootHas);
-for(const d of KP_DEF){
+// KPX: chiêu viết theo khung mới (kp-quang.js…): {ev:mốc giờ, fn(K,ux,uy,a), tick(K,dt,ux,uy), sp(t,T,S,N,rep), rg:tầm tự nhắm, aim, reach}
+const KPX={};
+function kpItem(d){
  const it={id:'kp-'+d.k,k:d.k,def:d,name:d.n,price:d.price||150,cat:'cong',type:'Công Pháp · '+WT_N[d.wt]+(d.el?' · '+kElN(d):''),grp:'Công Pháp · '+WT_N[d.wt],grade:d.grade||'Hoàng Giai Hạ Phẩm',
   icon:'assets/items/book-hoang.webp',main:['Hiệu quả',d.eff],sub:[['Vũ khí',WT_N[d.wt]]].concat(d.el?[['Linh căn cần',kEls(d).map(e=>EL_EM[e]+' '+EL_N[e]).join(' + ')]].concat(d.minLv?[['Cảnh giới cần','Luyện Khí tầng '+d.minLv]]:[]):[],[['Linh Khí / Hồi chiêu',d.mp+' / '+d.cd+' giây'],['Giá','💎 '+(d.price||150)]]),sec2:'✦ Thông tin',
-  desc:d.desc+(d.el?' Cần linh căn '+kElN(d)+' mới lĩnh ngộ được; linh căn càng tinh thuần (Thiên > Địa > Huyền > Hoàng) uy lực càng lớn.':'')+' Trang bị ở tab Công Pháp để dùng.',use:1,learn:1,kp:1,useTxt:'📖 Lĩnh Ngộ'};
- ITEMS[it.id]=it;KPS.push(it);KPD[d.k]=d;
+  desc:d.desc+(d.el?' Cần linh căn '+kElN(d)+' mới lĩnh ngộ được; cảm ứng thuộc tính đó càng cao uy lực càng lớn.':'')+' Trang bị ở tab Công Pháp để dùng.',use:1,learn:1,kp:1,useTxt:'📖 Lĩnh Ngộ'};
+ ITEMS[it.id]=it;KPS.push(it);KPD[d.k]=d;return it;
 }
+for(const d of KP_DEF)kpItem(d);
+function kpAdd(d,x){kpItem(d);KPX[d.k]=x;KP_EV[d.k]=x.ev;if(x.aim)KP_AIM[d.k]=x.aim;if(x.reach)KP_REACH[d.k]=x.reach;if(x.d8)KP_P8[d.k]=1}
 // bìa sách: 3 hoặc 4 chữ trên nhãn giấy, biểu tượng vũ khí trong ô tròn
 function makeKBook(d){
  const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');g.drawImage(bookImg,0,0,256,256);
@@ -107,7 +111,7 @@ const KP_AIM={'thiet-quyen':['fan',105,.9],'manh-ho':['lane',290,90],'co-so-kiem
  'luu-van':['self',150],'thiet-thuong':['lane',170,56],'hoanh-tao':['fan',185,1.6],'phi-thuong':['lane',450,56],'hau-tho':['self',175],'loi-quang':['lane',300,80],
  'phan-thien':['fan',205,1.3],'bon-loi':['lane',340,90],'han-suong':['fan',190,1.6],'quy-thuy':['at',150,150,270],'am-anh':['tgt',280],'loi-hoa':['at',110,200],
  'thien-loi':['self',420],'bang-phong':['lane',600,96],'hoa-long':['lane',700,100],'son-ha':['pos',260,190]};
-const KP_COL={tho:'#e0a84a',loi:'#b48cff',hoa:'#ff7a3a',bang:'#8fe0ff',thuy:'#5ab0ff',am:'#b06aff'};
+const KP_COL={tho:'#e0a84a',loi:'#b48cff',hoa:'#ff7a3a',bang:'#8fe0ff',thuy:'#5ab0ff',am:'#b06aff',quang:'#ffe9a0',kim:'#ffd24a',moc:'#7fe07a'};
 let KAIM=null;
 const kpCancelEl=document.createElement('div');kpCancelEl.id='kpCancel';kpCancelEl.textContent='✕ Kéo lên đây để huỷ chiêu';kpCancelEl.hidden=true;document.body.appendChild(kpCancelEl);
 function kpPress(i,b,e){const id=P.kp.eq[i];if(!id)return;const d=ITEMS[id].def;
@@ -178,7 +182,7 @@ function kpCast(i,man){
  if(P.mp<mpc){toast('Linh Khí không đủ (cần '+mpc+')');return}
  P.mp-=mpc;KCD[d.k]=ADM&&ADM.cd?0:d.cd;setMed(0);
  P.atk=0;P.cq=0;P.cwin=0;P.rec=0;P.atkHeld=0;
- const am=man?{a:man.a,tg:man.tg}:kpAim({'phi-thuong':450,'khai-son':400,'pha-phong':260,'loi-quang':300,'bon-loi':330,'quy-thuy':300,'am-anh':280,'thien-loi':420,'bang-phong':600,'hoa-long':700,'son-ha':260,'loi-hoa':240}[d.k]||220);
+ const am=man?{a:man.a,tg:man.tg}:kpAim({'phi-thuong':450,'khai-son':400,'pha-phong':260,'loi-quang':300,'bon-loi':330,'quy-thuy':300,'am-anh':280,'thien-loi':420,'bang-phong':600,'hoa-long':700,'son-ha':260,'loi-hoa':240}[d.k]||KPX[d.k]&&KPX[d.k].rg||220);
  P.dir=kpDir(d.k,am.a);P.ks={k:d.k,t:0,T:d.T,a:am.a,tg:am.tg,ev:0,hit:new Set(),sx:P.x,sy:P.y,pd:man&&man.dist||0,man:!!man};
  if(!d.ult)floats.push({x:P.x,y:P.y-160,t:1,s:d.n,c:'#ffe08a'});SFX.play('perfect');
  if(d.ult){banner.s='✦ '+d.n+' ✦';banner.t=1.8;KULT=.9;shake(3,.25)}   // tuyệt kỹ: tên chiêu lớn, màn hình tối lại thoáng chốc
@@ -186,7 +190,7 @@ function kpCast(i,man){
 // sát thương công pháp: Tấn Công × hệ số, trừ Phòng Thủ (vẫn tính luyện Tấn Công và hiệu ứng thuộc tính đang bật)
 const kBoost=()=>{const d=P.ks&&KPD[P.ks.k];return !d?2:d.ult?2.6:2+Math.max(0,d.cd-5)*.25};   // công pháp có hồi chiêu: mạnh hơn hẳn đánh thường
 function kHit(b,mul,o={}){
- if(!b||b.st==='dead')return;mul*=kBoost();const pb=B;B=b;if(o.el)mul*=elPow(o.elk||(P.ks&&KPD[P.ks.k]&&kEls(KPD[P.ks.k])[0]));   // công pháp thuộc tính: nhân theo % cảm ứng thuộc tính đó
+ if(!b||b.st==='dead')return;mul*=o.bst||kBoost();const pb=B;B=b;if(o.el)mul*=elPow(o.elk||(P.ks&&KPD[P.ks.k]&&kEls(KPD[P.ks.k])[0]));   // công pháp thuộc tính: nhân theo % cảm ứng thuộc tính đó
  const crit=Math.random()*100<ST.crT;let dm=ST.atkT*mul*curKM()*tpDmgMul()*(crit?ST.cd/100:1);dm=Math.max(1,Math.round(dm*defMul(ST.atkT,voidDef(b.def||0))));
  hitBoar(dm,{raw:1,kb:o.kb||18,stun:o.stun&&!b.boss?o.stun*(o.el?Math.sqrt(elSup(b)):1):0,crit,heavy:o.heavy});if(o.after&&b.st!=='dead')o.after(b,dm);B=pb;
 }
@@ -199,6 +203,7 @@ function dumHit(x,y,r,mul){if(scene==='home'&&Math.hypot(DUM.x-x,(DUM.y-y)*1.4)<
 const fxK=(sh,row,f0,f1,x,y,s,dur,rot,o={})=>KPR.push(Object.assign({k:'fx',sh,row,f0,f1,x,y,s,dur,rot,t:0},o));
 function kpEvent(K,d){   // thời điểm ra đòn của từng chiêu
  const a=K.a,ux=Math.cos(a),uy=Math.sin(a),cx=P.x,cy=P.y;
+ if(KPX[K.k]){KPX[K.k].fn(K,ux,uy,a);return}
  switch(K.k){
   case 'thiet-quyen':{const px=cx+ux*60,py=cy+uy*60;each(b=>{if(inCone(b,cx,cy,a,95,.9))kHit(b,.9,{kb:14})});dumHit(px,py,60,.9);
    fxK('quyen',0,0,3,px+ux*20,py-55,120,.3,a);dust(px,py,2,ux*60,0,30);break}
@@ -258,6 +263,7 @@ function updateKP(dt){
     if(dd>RE){const m=Math.min(dd-RE,800*dt,130-(K.mv||0)),ox=P.x,oy=P.y;P.x+=dx/dd*m;P.y+=dy/dd*m;resolve(P,ox,oy,0);K.mv=(K.mv||0)+m}}
    while(K.ev<ev.length&&K.t>=ev[K.ev]){kpEvent(K,d);K.ev++}
    const ux=Math.cos(K.a),uy=Math.sin(K.a);
+   if(KPX[K.k]&&KPX[K.k].tick)KPX[K.k].tick(K,dt,ux,uy);
    if(K.k==='manh-ho'&&K.t>.08&&K.t<.36&&!(K.tg&&K.tg.st!=='dead'&&Math.hypot(K.tg.x-P.x,K.tg.y-P.y)<55+boarR(K.tg))&&(K.mv||0)<230){const m=230/.28*dt;K.mv=(K.mv||0)+m;const ox=P.x,oy=P.y;P.x+=ux*m;P.y+=uy*m;resolve(P,ox,oy,0);
     if(Math.random()<dt*30)dust(P.x,P.y-2,1,-ux*60,0,25);if(!K.fx){K.fx=1;fxK('quyen',2,0,1,0,0,150,.3,K.a,{follow:1})}}
    if(K.k==='pha-phong'&&K.t>.14&&K.t<.36){const m=210/.22*dt,ox=P.x,oy=P.y;P.x+=ux*m;P.y+=uy*m;resolve(P,ox,oy,0);
@@ -275,6 +281,7 @@ function updateKP(dt){
  for(let i=KPR.length-1;i>=0;i--){const e=KPR[i];e.t+=dt;KMUL=e.km||1;if(stepKP(e,dt)===false)KPR.splice(i,1)}KMUL=0;   // chưởng, rồng, thương ném, ngục đá… giữ hệ số lúc tung chiêu
 }
 function stepKP(e,dt){
+ if(e.step)return e.step(e,dt);
  switch(e.k){
   case 'fx':return e.t<e.dur;
   case 'palm':{const v=720*dt;e.x+=e.ux*v;e.y+=e.uy*v;e.d+=v;
@@ -308,9 +315,10 @@ function kfx(sh,row,f,x,y,s,a,rot,flip){const img=sh==='tho2'?EL2_FX.tho:KP_FX[s
  ctx.drawImage(img,f*256,row*256,256,256,-s/2,-s/2,s,s);ctx.restore()}
 function drawKP(){
  for(const e of KPR){
+  if(e.draw){e.draw(e);continue}
   if(e.k==='fx'){if(e.t<0)continue;const k=e.t/e.dur,f=Math.min(e.f1,e.f0+Math.floor(k*(e.f1-e.f0+1)));let x=e.x,y=e.y;
    if(e.follow){x=P.x+Math.cos(e.rot)*(e.off||40);y=P.y-55+Math.sin(e.rot)*(e.off||40)}
-   kfx(e.sh,e.row,f,x,y,e.s,1-Math.max(0,k-.6)/.4,e.rot,e.flip)}
+   kfx(e.sh,e.row,f,x,y,e.s,(1-Math.max(0,k-.6)/.4)*(e.al||1),e.rot,e.flip)}
   else if(e.k==='dragon'){kfx('tp3',2,Math.floor(e.t*10)%4,e.x,e.y-55,300,1-Math.max(0,e.d-600)/100,e.a)}
   else if(e.k==='prison'){}   // vẽ ở lớp mặt đất (drawKPGround)
   else if(e.k==='prison_'){const k=e.t,f=k<.2?0:k<.4?1:k<3.9?2:3,al=k>3.9?Math.max(0,1-(k-3.9)/.4):1;if(KP_RING.complete){ctx.save();ctx.globalAlpha=al;const S=e.R*2.6;ctx.drawImage(KP_RING,f*256,0,256,256,e.x-S/2,e.y-S*.5,S,S);ctx.restore()}}
@@ -351,6 +359,7 @@ function kpSprite(){
   case 'han-suong':return S('hoanhtao',t<.16?0:t<.3?1:t<.5?2:3);
   case 'quy-thuy':return t<.6?S('hoanhtao',Math.floor(t*10)%4):N(2,t<.72?1:t<.9?2:3);
  }
+ if(KPX[K.k])return KPX[K.k].sp(t,T,S,N,rep);
  return null;
 }
 // ===== chọn công pháp cho ô trang bị (tab Công Pháp) =====

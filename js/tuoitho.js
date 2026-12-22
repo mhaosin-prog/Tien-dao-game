@@ -41,7 +41,7 @@ const ngoF=()=>NGO_F[ngoI()];
 const KPM_N=['Nhập Môn','Tiểu Thành','Trung Thành','Đại Thành','Viên Mãn'],KPM_ST=[0,150,400,800,1500],KPM_DMG=[1,1.2,1.5,2,2.8];
 const KPM_COL=['#c8c8c8','#8ff0b0','#6ab8ff','#c07aff','#ffd84a'];
 const KP_YEAR_EXP=75;
-const kpGradeF=d=>d.ult?2.5:d.el?1.6:1;
+const kpGradeF=d=>d.ult?2.5:d.el&&d.grade?1.6:1;
 const kpExpOf=id=>{const v=P.kp.learned[id];return typeof v==='number'?Math.max(0,v-1):0};   // lưu exp+1 (1 = vừa lĩnh ngộ)
 const kpNeed=(id,s)=>Math.round(KPM_ST[s]*kpGradeF(ITEMS[id].def));
 function kpStage(id){const e=kpExpOf(id);let s=0;while(s<4&&e>=kpNeed(id,s+1))s++;return s}
