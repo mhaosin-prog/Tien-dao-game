@@ -11,7 +11,7 @@ function dir8(vx,vy){
 }
 const cardDir=d=>D8_DIAG[d]?(D8_LEFT[d]?'left':'right'):d;   // hướng gần nhất trong 4 hướng cũ (cho tư thế chưa có ảnh chéo)
 const P8H=290,P8B=284,P8IMG={},P8IC={};
-for(const n of ['idle','walk','run','ko','fist','sword','spear','idle4','walk4','run4','ko4','sword4','spear4'])P8IMG[n]=loadImg('sprites/p8-'+n+'.webp');
+for(const n of ['idle','walk','run','ko','fist','sword','spear','idle4','walk4','run4','ko4','sword4','spear4','vo5','th5','vrun','vrun4'])P8IMG[n]=loadImg('sprites/p8-'+n+'.webp');
 for(const k in P8I)P8IC[k]=loadImg(k+'.png');
 // Kịch bản từng đòn 1, 2, 3: 4 nhịp [khung thân, góc vũ khí, điểm nắm, độ dài]; bỏ trống = theo ảnh gốc.
 // Góc ghi đè để đòn luôn hướng đúng phía nhân vật nhìn (0 = phải, + = xuống, − = lên)
@@ -40,9 +40,35 @@ function p8Wpn(){
   if(!P8I[P8K])P8K=it.weapon.img===spearAtkImg?'items/thanh-van-thuong':'items/thanh-van-kiem'}
 }
 {const _s=syncWeapon;syncWeapon=function(){_s();p8Wpn()}}p8Wpn();
+// ===== thu kiếm / chống thương lúc bình thường =====
+// Đánh thì rút vũ khí, ngừng đánh WD_T giây thì tra kiếm vào vỏ (thương thì chống dựng bên người).
+const WD_T=4.5,P8C5={down:0,dr:1,dl:1,right:2,left:2,ur:3,ul:3,up:4};P.wdEnd=0;
+const wpnOut=()=>P.t<P.wdEnd;
+{const _a=startAtk;startAtk=function(s){P.wdEnd=P.t+WD_T;return _a(s)}}
+const voKey=()=>{const k=P8K==='items/thanh-van-kiem'?'gear/vo-thanh-van':'gear/vo-'+(P8K||'').replace(/^gear\/|-kiem$/g,'');return P8I[k]?k:'gear/vo-thanh-van'};
+// vẽ một cây vũ khí theo hai điểm: đuôi cán và mũi
+function p8Line(key,x,y,ang,len,atTip,mir){
+ const im=P8IC[key],c=P8I[key];if(!im||!im.naturalWidth)return;const vx=c[2]-c[0],vy=c[3]-c[1],k=len/Math.hypot(vx,vy),b=atTip?2:0;
+ ctx.save();ctx.translate(x,y);ctx.rotate(ang);if(mir)ctx.scale(1,-1);ctx.rotate(-Math.atan2(vy,vx));ctx.scale(k,k);ctx.drawImage(im,-c[b],-c[b+1]);ctx.restore()}
+function voSword(m,hid){const L=Math.hypot(m[2]-m[0],m[3]-m[1]),a=Math.atan2(m[3]-m[1],m[2]-m[0]);   // hid: chuôi khuất sau thân, chỉ biết mũi vỏ
+ if(hid)p8Line(voKey(),m[2],m[3],a,176,1);else p8Line(voKey(),m[0],m[1],a,Math.min(205,Math.max(168,L)))}
+// tư thế đứng và đi: dựng từ một hình mỗi hướng, thở và bước chân bằng code
+const WALK5=[[9,0,-7,-6,3],[2,0,0,-9,0],[-7,-6,9,0,-3],[0,-9,2,0,0]],WALK5V=[[0,1,0,-8,2],[0,0,0,-3,0],[0,-8,0,1,-2],[0,-3,0,0,0]];
+function p8Stand(n,im){
+ const c=P8C5[P.dir],w=im.naturalWidth/5,mv=P.moving,m=P8M[n][0][c],HEM=P8B-17,CUT=P8B-62,xm=w/2+P8X[n][c],f=Math.floor(P.t*(mv?8:3.5))%4,dy=mv?0:[0,1.5,3,1.5][f];
+ const blit=(r,x,y,ww,h,dx,ddy)=>ctx.drawImage(im,c*w+x,r*P8H+y,ww,h,x-w/2+dx,y-P8B+ddy,ww,h);
+ if(mv){const k=(c===0||c===4?WALK5V:WALK5)[f];
+  blit(0,0,HEM,xm,P8H-HEM,k[0],k[1]);blit(0,xm,HEM,w-xm,P8H-HEM,k[2],k[3]);
+  const h=(HEM-CUT)/3;for(let i=0;i<3;i++)blit(0,0,CUT+i*h,w,h+(i<2?.5:0),Math.round(k[4]*(i+1)/3),0)}
+ else blit(0,0,CUT,w,P8H-CUT,0,0);
+ blit(0,0,0,w,CUT+(mv?0:1),0,dy);
+ ctx.save();ctx.translate(0,dy);
+ if(n==='vo5')voSword(m,c>2);else p8Line(P8K,m[0]+(c===2?8:0),mv?-7:-dy,-Math.PI/2,325,0,c<2);
+ ctx.drawImage(im,c*w,P8H,w,P8H,-w/2,-P8B,w,P8H);ctx.restore()}
 function p8Pick(){   // [ảnh, hàng, khung, góc, điểm nắm, độ dài] hoặc null nếu tư thế này dùng ảnh cũ
  const dg=D8_DIAG[P.dir],row=P8ROW[P.dir],x=dg?'':'4';
  if(!dg&&!P.weapon)return null;   // 4 hướng thẳng tay không: ảnh cũ vốn đã đủ
+ if(kpSprite()&&P.weapon)P.wdEnd=P.t+3;
  if(kpSprite()||P.blood>0||P.med||P.skill>0)return null;
  if(P.ko>0){const e=KO_T-P.ko;return ['ko'+x,row,e<.5?1:e<.9?2:e<2.4?3:e<2.8?2:1]}
  if(P.hurt>0)return ['ko'+x,row,0];
@@ -51,6 +77,8 @@ function p8Pick(){   // [ảnh, hàng, khung, góc, điểm nắm, độ dài] h
  if(P.atk>0){if(n==='fist')return [n,row,atkFrame()];
   const S=P8F[n][row][Math.min(2,Math.max(0,P.cs))];return [n,row,...S[Math.floor(Math.min(.999,1-P.atk/P.atkT)*S.length)]]}
  if(P.rec>0)return n==='fist'?[n,row,0]:[n,row,...P8F[n][row][2][3]];
+ if(P.weapon&&!wpnOut()&&P8K){const kiem=wType()!=='thuong';
+  if(P.moving&&P.run){if(kiem)return ['vrun'+x,row,Math.floor(P.t*12)%4]}else return [kiem?'vo5':'th5',0,0]}
  if(P.moving&&P.run)return ['run'+x,row,Math.floor(P.t*12)%4];
  return P.moving?['walk'+x,row,Math.floor(P.t*8)%4]:['idle'+x,row,Math.floor(P.t*3.5)%4];
 }
@@ -68,10 +96,11 @@ function p8Weapon(q){
  ctx.fillStyle='rgba(0,0,0,.35)';ctx.beginPath();ctx.ellipse(0,-2,28,7,0,0,7);ctx.fill();
  if(D8_LEFT[P.dir])ctx.scale(-1,1);
  ctx.translate(0,bob);ctx.scale(sx*s,sy*s);
+ if(n==='vo5'||n==='th5'){p8Stand(n,im);ctx.restore();return}
  const cell=r=>ctx.drawImage(im,f*w,r*P8H,w,P8H,-w/2,-P8B,w,P8H),wp=P.weapon&&n!=='fist';
  // quay lưng vung thương lên trước: vũ khí ở phía bên kia thân nên vẽ trước
  const back=wp&&P.dir[0]==='u'&&q[3]!==undefined&&n.startsWith('spear');
  if(back)p8Weapon(q);
- cell(row);if(wp&&!back){p8Weapon(q);cell(row+R)}
+ cell(row);if(wp&&!back){if(n.startsWith('vrun'))voSword(P8M[n][row][f],row===R-1);else p8Weapon(q);cell(row+R)}
  ctx.restore();
 }}
