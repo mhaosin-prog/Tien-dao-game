@@ -139,10 +139,10 @@ function stepE2(e,dt){
    if(!e.done&&e.t>=.55){e.done=1;shake(5,.3);SFX.play('hitH');let n=0;
     for(const b of BOARS)if(b.st!=='dead'&&inOval(b,e.x,e.y,EL2.quang.r)){n++;exHit(b,1.5,{kb:20,heavy:1});if(b.st!=='dead')blind(b,2.5)}
     const h=Math.round(ST.hp*(n?.1:.05)*elPow('quang'));if(P.hp<ST.hp&&P.ko<=0){P.hp=Math.min(ST.hp,P.hp+h);floats.push({x:P.x,y:P.y-150,t:1,s:'+'+h,c:'#fff3c0'})}
-    fxPlay('quang',1,P.x,P.y-62,200,.5,{follow:1})}
+    fxPlay('quang',2,P.x,P.y-62,190,.6,{follow:1})}
    return e.t<1.25}
   case 'abyss':{const r=EL2.am.r;   // vực tối kéo yêu thú vào giữa, rồi nổ: càng nhiều tầng Ám Thực càng mạnh
-   if(e.t<1.9){for(const b of BOARS)if(b.st!=='dead'&&inOval(b,e.x,e.y,r*1.15)){b.slow=.2;b.slowK=.45;if(b.boss)continue;
+   if(e.t<1.9){for(const b of BOARS)if(b.st!=='dead'&&inOval(b,e.x,e.y,r*1.15)){b.slow=.2;b.slowK=.45;b.amPull=.3;if(b.boss)continue;
      const dx=e.x-b.x,dy=e.y-b.y,d=Math.hypot(dx,dy),v=Math.min(d,130*Math.sqrt(elSup(b))*dt);if(d>12){const nx=b.x+dx/d*v,ny=b.y+dy/d*v;if(walkOK(nx,ny,1)){b.x=nx;b.y=ny}}}
     e.tk+=dt;if(e.tk>=.5){e.tk-=.5;for(const b of BOARS)if(b.st!=='dead'&&inOval(b,e.x,e.y,r)){dotHit(b,.15);amAdd(b)}}}
    else if(!e.done){e.done=1;shake(5,.3);SFX.play('hitH');
@@ -164,8 +164,8 @@ function drawEl2Ground(){   // dưới nhân vật: thảm lửa, lĩnh vực b�
  if(!FIGHT())return;
  for(const e of E2){
   if(e.k==='patch')fx2('hoa',2,Math.floor(e.t*8)%4,e.x,e.y-30,290,Math.min(1,(3-e.t)*2));
-  else if(e.k==='holy')fx2('quang',1,Math.floor(e.t*8)%4,e.x,e.y-4,300,Math.min(.5,e.t*3)*(e.t>.95?Math.max(0,(1.25-e.t)/.3):1));
-  else if(e.k==='abyss'&&e.t<2)fx2('am',0,Math.floor(e.t*6)%4,e.x,e.y-6,340,Math.min(.95,e.t*4));
+  else if(e.k==='holy')fx2('quang',1,Math.floor(e.t*8)%4,e.x,e.y-23,300,Math.min(.85,e.t*3)*(e.t>.95?Math.max(0,(1.25-e.t)/.3):1));
+  else if(e.k==='abyss'&&e.t<2)fx2('am',0,Math.floor(e.t*6)%4,e.x,e.y-27,340,Math.min(.92,e.t*4));
   else if(e.k==='field')fx2('bang',0,Math.floor(e.t*6)%4,P.x,P.y-6,480,Math.min(.9,e.t*4));
  }
  const a=AIM;if(!a||!a.on)return;const S=EL2[a.k],col=ELI[a.k].c;
@@ -185,8 +185,8 @@ function drawEl2Top(){   // trên cùng: lưỡi kim, sóng, cầu lửa, gai đ
  if(!FIGHT())return;
  for(const e of E2){
   switch(e.k){
-   case 'holy':if(e.t>.38){const f=e.t<.5?0:e.t<.62?1:e.t<.92?2:3;fx2('quang',0,f,e.x,e.y-128,400,e.t>1.05?Math.max(0,(1.25-e.t)/.2)*.7:.7)}break;
-   case 'abyss':if(e.t>1.75){const f=e.t<1.9?0:e.t<2.08?1:e.t<2.28?2:3;fx2('am',1,f,e.x,e.y-40,350,e.t>2.3?Math.max(0,(2.5-e.t)/.2):.95)}break;
+   case 'holy':if(e.t>.38){const f=e.t<.5?0:e.t<.62?1:e.t<.92?2:3;fx2('quang',0,f,e.x,e.y-128,400,e.t>1.05?Math.max(0,(1.25-e.t)/.2)*.85:.85)}break;
+   case 'abyss':if(e.t>1.75){const f=e.t<1.9?0:e.t<2.08?1:e.t<2.28?2:3;fx2('am',1,f,e.x,e.y-28,350,e.t>2.3?Math.max(0,(2.5-e.t)/.2):.95)}break;
    case 'fx':fx2(e.img,e.row,f4(e.t,e.dur),e.x,e.y,e.s,1,e.rot);break;
    case 'blade':fx2('kim',0,Math.floor(e.t*14)%4,e.x,e.y-50,170,Math.min(1,(EL2.kim.rg-e.d)/80),e.ang);break;
    case 'wave':fx2('thuy',0,Math.floor(e.t*10)%4,e.x,e.y-55,230,Math.min(1,(EL2.thuy.rg-e.d)/90),0,e.ux<0);break;

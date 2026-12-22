@@ -76,7 +76,7 @@ function elOnHit(dmg){
  if(EL.bang){B.slow=1.5;B.slowK=.6;fxPlay('bang',0,cx,cy,140*sc,.35);
   if(cc&&Math.random()<.05*sup*elPow('bang')){const t=1.5*Math.sqrt(sup);B.frz=t;B.frz0=t;B.stun=Math.max(B.stun||0,t);B.ccImm=t+3;floats.push({x:B.x,y:B.y-BSH*sc-30,t:1,s:'Đóng Băng!',c:'#bfeeff'})}}
  if(EL.quang){fxPlay('quang',1,cx,cy,125*sc,.3);if(Math.random()<BL_P*sup*elPow('quang'))blind(B,BL_T)}
- if(EL.am){fxPlay('am',1,cx,cy,125*sc,.35);amAdd(B)}
+ if(EL.am){fxPlay('am',1,cx,cy,140*sc,.35);amAdd(B)}
  if(EL.loi){
   if(Math.random()<.03*sup*elPow('loi')){const d=Math.max(1,Math.round(ST.atkT*1.2*defMul(ST.atkT,voidDef(B.def||0))));
    fxPlay('loi',2,B.x,B.y-150,340,.55);shake(5,.25);floats.push({x:B.x,y:B.y-BSH*sc-40,t:1.2,s:'Lôi Kích!',c:'#e0c8ff',big:1});
@@ -86,7 +86,7 @@ function elOnHit(dmg){
 function paralyze(t){if(B.st==='dead'||B.ccImm>0)return;t*=Math.sqrt(elSup(B));B.par=Math.max(B.par||0,t);B.stun=Math.max(B.stun||0,t);B.ccImm=t+3;floats.push({x:B.x,y:B.y-BSH*(B.sc||1)-30,t:.9,s:'Tê liệt!',c:'#d8b8ff'})}
 // cập nhật trạng thái trên yêu thú (gọi đầu updateBoar)
 function boarStatus(dt){
- if(B.blind>0)B.blind-=dt;if(B.blImm>0)B.blImm-=dt;if(B.amT>0){B.amT-=dt;if(B.amT<=0)B.amN=0}if(B.st==='dead'){B.blind=0;B.amN=0;B.amT=0}
+ if(B.amPull>0)B.amPull-=dt;if(B.blind>0)B.blind-=dt;if(B.blImm>0)B.blImm-=dt;if(B.amT>0){B.amT-=dt;if(B.amT<=0)B.amN=0}if(B.st==='dead'){B.blind=0;B.amN=0;B.amT=0}
  if(B.slow>0)B.slow-=dt;if(B.par>0)B.par-=dt;if(B.frz>0)B.frz-=dt;if(B.ccImm>0)B.ccImm-=dt;
  if(B.burn&&B.st!=='dead'){const b=B.burn;b.t-=dt;b.tk+=dt;
   if(b.tk>=.5){b.tk-=.5;hitBoar(Math.max(1,Math.round(b.dps*.5)),{dot:1})}
@@ -146,12 +146,12 @@ function elemFront(){   // hào quang quanh người (sau khi vẽ nhân vật)
  for(const f of FXA)if(f.follow)fxDraw(f.k,f.row,Math.min(3,Math.floor(f.t/f.dur*4)),P.x,P.y-62,f.s,1-Math.max(0,f.t/f.dur-.75)*4);
 }
 function boarFxBack(){   // dưới chân yêu thú
- const sc=B.sc||1;if(B.slow>0&&B.st!=='dead')fxDraw('bang',1,loopF(5),B.x,B.y-4,175*sc,Math.min(1,B.slow*1.5)*.85);
+ const sc=B.sc||1;if(B.slow>0&&!(B.amPull>0)&&B.st!=='dead')fxDraw('bang',1,loopF(5),B.x,B.y-4,175*sc,Math.min(1,B.slow*1.5)*.85);
 }
 function boarFxFront(){
  if(B.st==='dead'&&!(B.ft<.4))return;const sc=B.sc||1,cy=B.y-38*sc;
  if(B.amN>0)fxDraw('am',2,loopF(6),B.x,cy,(120+22*B.amN)*sc,Math.min(1,B.amT)*(.35+.2*B.amN));
- if(B.blind>0)fxDraw('quang',2,loopF(9),B.x,cy-14*sc,150*sc,Math.min(1,B.blind*2)*.95);
+ if(B.blind>0)fxDraw('quang',2,loopF(9),B.x,cy-24*sc,135*sc,Math.min(1,B.blind*2));
  if(B.burn)fxDraw('hoa',1,loopF(9),B.x,cy-8*sc,165*sc,Math.min(1,B.burn.t*1.5)*.9);
  if(B.par>0)fxDraw('loi',1,loopF(12),B.x,cy,170*sc,.9);
  if(B.frz>0){const e=B.frz0-B.frz,f=e<.25?0:B.frz>.4?1:2;fxDraw('bang',2,f,B.x,B.y-62*sc,170*sc,.85,false,1.55)}
