@@ -2,7 +2,7 @@
 // Quăng vào yêu thú: Định Thân, Hỏa, Lôi. Tự dán lên mình: Tốc Hành, Kim Cang, Truyền Tống, Ảo Ảnh, Độn Thổ.
 const PX_IMG={niem:loadImg('sprites/phu-niem.webp'),quang:loadImg('sprites/phu-quang.webp')};
 // ảnh hiệu ứng: [tệp, cỡ ô, vị trí mặt đất trong ô theo từng hàng]
-const PX_SH={bay:['fx-bay',192,[.5,.5]],dinh:['fx-dinh',256,[.85,.84]],toc:['fx-toc',192,[.5,.67]],khien:['fx-khien',256,[.82,.82,.82]],truyen:['fx-truyen',256,[.826,.826]],ao:['fx-ao',224,[.5,.88]],loi:['fx-loi',256,[.87,.77]],dat:['fx-dat',224,[.7,.69,.58]]};
+const PX_SH={bay:['fx-bay',192,[.5,.5]],dinh:['fx-dinh',256,[.85,.84]],toc:['fx-toc',192,[.5,.67]],khien:['fx-khien',256,[.82,.82,.82]],truyen:['fx-truyen',256,[.826,.826]],ao:['fx-ao',224,[.5,.88]],loi:['fx-loi',256,[.87,.77]],hoa:['fx-hoa',256,[.5,.735]],dat:['fx-dat',224,[.7,.69,.58]]};
 for(const k in PX_SH)PX_IMG[k]=loadImg('phu/'+PX_SH[k][0]+'.webp');
 const PXF=[],PX_FLY=[],PX_TR=[],AO={t:0,sw:0},KC={hp:0,max:0,fl:0,t:0},DTH={d:0,x:0,y:0},PX={hide:0,arr:0,aoe:0};
 // vẽ một khung: (x,y) là điểm chạm đất
@@ -49,12 +49,14 @@ function phArrive(f){const b=f.b,q=f.q;pxPlay('bay',1,f.x,f.y,110,.4);if(b.st===
  if(f.k==='dinh'){const D=[3,3.8,4.6,6][q]*(b.boss?.5:1);b.stun=Math.max(b.stun||0,D);b.phuStk=D;b.phuT0=D;b.phuK='dinh';floats.push({x:b.x,y:b.y-BSH*(b.sc||1)-30,t:1.1,s:'Định Thân!',c:'#ffe08a'});SFX.play('hitH');shake(2,.1)}
  else if(f.k==='loi'){floats.push({x:b.x,y:b.y-BSH*(b.sc||1)-30,t:1,s:'Lôi Phù!',c:'#e0c8ff'});
   BOARS.filter(e=>e.st!=='dead'&&Math.hypot(e.x-b.x,(e.y-b.y)*1.3)<300).sort((x,y)=>(x===b?-1:Math.hypot(x.x-b.x,x.y-b.y))-(y===b?-1:Math.hypot(y.x-b.x,y.y-b.y))).slice(0,3).forEach((e,i)=>setTimeout(()=>phLoi(e,q),i*140))}
- else if(f.k==='hoa'){const x=b.x,y=b.y;fx1('hoa',1,x,y-40,300,.5);shake(5,.3);SFX.play('hitH');ringFx(x,y-20,'#ff7a3a',20,130,.5,5);spark(x,y-30,'#ff9a4a',24,140,.7,30);
+ else if(f.k==='hoa'){const x=b.x,y=b.y;pxPlay('hoa',0,x,y-46,330,.6);pxPlay('hoa',1,x,y,330,3,{loop:1,gr:1,tk:.6,q});shake(5,.3);SFX.play('hitH');ringFx(x,y-20,'#ff7a3a',20,130,.5,5);spark(x,y-30,'#ff9a4a',24,140,.7,30);
   for(const e of BOARS)if(e.st!=='dead'&&Math.hypot(e.x-x,(e.y-y)*1.3)<140){phHit(e,[3.2,4,5,6.5][q],{kb:30,heavy:1});if(e.st!=='dead')e.burn={t:3,dps:Math.max(1,ST.atkT*.3*(1+q*.3)),tk:0}}}}
+// biển lửa còn cháy 3 giây: yêu thú bước vào cũng bị thiêu
+function fireZone(f,dt){f.tk-=dt;if(f.tk>0)return;f.tk=.4;for(const e of BOARS)if(e.st!=='dead'&&Math.hypot(e.x-f.x,(e.y-f.y)*2.4)<130&&!(e.burn&&e.burn.t>1))e.burn={t:1.2,dps:Math.max(1,ST.atkT*.3*(1+f.q*.3)),tk:0}}
 // ===== mỗi khung =====
 function phuFxTick(dt){
  const c=P.phc;if(c){c.t+=dt;if(P.hurt>0||P.ko>0){if(!c.done){invAdd(c.id,1);toast('Bị đánh ngắt, thu phù lại')}P.phc=null}else{if(!c.done&&c.t>=c.rel){c.done=1;phuFire(c)}if(c.t>=c.T)P.phc=null}}
- for(let i=PXF.length-1;i>=0;i--){const f=PXF[i];f.t+=dt;if(f.t>=f.dur||f.on&&f.on.st==='dead')PXF.splice(i,1)}
+ for(let i=PXF.length-1;i>=0;i--){const f=PXF[i];f.t+=dt;if(f.gr)fireZone(f,dt);if(f.t>=f.dur||f.on&&f.on.st==='dead')PXF.splice(i,1)}
  for(let i=PX_FLY.length-1;i>=0;i--){const f=PX_FLY[i];f.t+=dt;const k=Math.min(1,f.t/f.d),b=f.b,ty=b.y-BSH*(b.sc||1)*.7;f.x=f.sx+(b.x-f.sx)*k;f.y=f.sy+(ty-f.sy)*k-Math.sin(k*Math.PI)*26;if(k>=1){PX_FLY.splice(i,1);phArrive(f)}}
  for(let i=PX_TR.length-1;i>=0;i--){PX_TR[i].t+=dt;if(PX_TR[i].t>2.4)PX_TR.splice(i,1)}
  if(PX.hide>0)PX.hide-=dt;
@@ -82,13 +84,14 @@ updateBoar=pxDecoy(updateBoar);updateWolves=pxDecoy(updateWolves);
 // ===== vẽ =====
 {const _d=drawFx;drawFx=function(){_d();
  for(const q of PX_TR){ctx.save();ctx.translate(q.x,q.y);if(q.fl)ctx.scale(-1,1);pxDraw('dat',2,q.v,0,0,78,Math.min(1,(2.4-q.t)*1.2));ctx.restore()}
+ for(const f of PXF)if(f.gr)pxDraw(f.k,f.row,pxLoop(f.t,9),f.x,f.y,f.s,Math.min(1,(f.t-.12)*5,(f.dur-f.t)*2));
  for(const f of PXF)if(f.k==='dat'&&f.row===0)pxDraw('dat',0,Math.min(5,Math.floor(f.t/f.dur*6)),f.x,f.y,f.s)}}
 {const _b=elemBack;elemBack=function(){_b();if(BUFF['phu-tt']>0&&P.ko<=0)pxDraw('toc',1,pxLoop(P.t,11),P.x,P.y-6,118,Math.min(1,BUFF['phu-tt']),-1)}}
 {const _f=elemFront;elemFront=function(){_f();if(BUFF['phu-tt']>0&&P.ko<=0)pxDraw('toc',1,pxLoop(P.t,11),P.x,P.y-6,118,Math.min(1,BUFF['phu-tt']),1);
  if(KC.on){const s=230,y=P.y+6;if(KC.t<.45)pxDraw('khien',0,Math.min(5,Math.floor(KC.t/.45*6)),P.x,y,s);else{const low=KC.hp<KC.max*.25;pxDraw('khien',low?2:1,low?0:pxLoop(KC.t,7),P.x,y,s,.72+(KC.fl>0?.28:0));if(KC.fl>0){ctx.save();ctx.globalCompositeOperation='lighter';pxDraw('khien',1,2,P.x,y,s,KC.fl*4);ctx.restore()}}
   const w=60,x=P.x-w/2,yy=P.y-176;ctx.fillStyle='rgba(20,12,0,.8)';ctx.fillRect(x-1,yy-1,w+2,6);ctx.fillStyle='#ffcf4a';ctx.fillRect(x,yy,w*Math.max(0,KC.hp/KC.max),4)}}}
 {const _t=drawFxTop;drawFxTop=function(){_t();ctx.save();
- for(const f of PXF){if(f.k==='dat'&&f.row===0)continue;const n=f.loop?pxLoop(f.t,10):Math.min(5,Math.floor(f.t/f.dur*6)),x=f.follow?P.x+f.x:f.on?f.on.x:f.x,y=f.follow?P.y+f.y+(f.k==='khien'?6:0):f.on?f.on.y:f.y;pxDraw(f.k,f.row,n,x,y,f.s,f.loop?Math.min(1,(f.dur-f.t)*3):1)}
+ for(const f of PXF){if(f.gr||f.k==='dat'&&f.row===0)continue;const n=f.loop?pxLoop(f.t,10):Math.min(5,Math.floor(f.t/f.dur*6)),x=f.follow?P.x+f.x:f.on?f.on.x:f.x,y=f.follow?P.y+f.y+(f.k==='khien'?6:0):f.on?f.on.y:f.y;pxDraw(f.k,f.row,n,x,y,f.s,f.loop?Math.min(1,(f.dur-f.t)*3):1)}
  for(const f of PX_FLY)pxDraw('bay',0,Math.floor(f.t*20)%6,f.x,f.y,86);
  ctx.restore()}}
 // xích vàng quanh yêu thú bị định thân
@@ -96,6 +99,6 @@ updateBoar=pxDecoy(updateBoar);updateWolves=pxDecoy(updateWolves);
 // người chơi đang ở dưới đất: chỉ thấy mô đất di chuyển
 function phuHideDraw(){if(phuUnder())pxDraw('dat',2,P.moving?(Math.floor(P.t*8)%2?0:3):0,P.x,P.y+(P.moving?Math.sin(P.t*16)*1.5:0),92)}
 // ảo ảnh đứng lại đấm đá
-function phuDecoyItem(){if(!(AO.t>0))return [];return [{y:AO.y,f(){const st=Math.floor(AO.T/.34)%3,f=(AO.T%.34)<.09?3:st,row=AO.dir==='down'?0:AO.dir==='up'?1:2,w=ACW*SH/CH;ctx.save();ctx.globalAlpha=.9*Math.min(1,AO.t*2.5,AO.T*3)-(AO.hit>.3?.35:0);ctx.translate(AO.x+(AO.hit>.3?Math.sin(AO.T*60)*3:0),AO.y);
- ctx.fillStyle='rgba(0,0,0,.3)';ctx.beginPath();ctx.ellipse(0,-2,28,7,0,0,7);ctx.fill();if(AO.dir==='left')ctx.scale(-1,1);ctx.drawImage(atkImg,f*ACW,row*CH,ACW,CH,-w/2,-SH,w,SH);
- ctx.globalCompositeOperation='lighter';ctx.globalAlpha=.1+.06*Math.sin(AO.T*9);ctx.drawImage(atkImg,f*ACW,row*CH,ACW,CH,-w/2,-SH,w,SH);ctx.restore()}}]}
+function phuDecoyItem(){if(!(AO.t>0))return [];return [{y:AO.y,f(){const st=Math.floor(AO.T/.34)%3,f=st*2+((AO.T%.34)<.09?0:1),row=AO.dir==='down'?0:AO.dir==='up'?1:2,w=ACW*SH/CH;ctx.save();ctx.globalAlpha=.9*Math.min(1,AO.t*2.5,AO.T*3)-(AO.hit>.3?.35:0);ctx.translate(AO.x+(AO.hit>.3?Math.sin(AO.T*60)*3:0),AO.y);
+ ctx.fillStyle='rgba(0,0,0,.3)';ctx.beginPath();ctx.ellipse(0,-2,28,7,0,0,7);ctx.fill();if(AO.dir==='left')ctx.scale(-1,1);ctx.drawImage(fistImg,f*ACW,row*CH,ACW,CH,-w/2,-SH,w,SH);
+ ctx.globalCompositeOperation='lighter';ctx.globalAlpha=.1+.06*Math.sin(AO.T*9);ctx.drawImage(fistImg,f*ACW,row*CH,ACW,CH,-w/2,-SH,w,SH);ctx.restore()}}]}

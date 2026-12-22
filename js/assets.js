@@ -25,7 +25,7 @@ function loadImg(path){
 const img=loadImg('sprites/player-idle.webp');        // đứng yên
 const walk=loadImg('sprites/player-walk.webp');       // đi bộ
 const runImg=loadImg('sprites/player-run.webp');     // chạy
-const atkImg=loadImg('sprites/player-attack.webp');     // đánh thường (tay không)
+const fistImg=loadImg('sprites/player-fist.webp');   // tay không 6 khung: lấy đà, đấm trái, lấy đà, đấm phải, co gối, đá
 // cầm Thanh Vân Kiếm: đứng, đi, chạy, vung kiếm
 const swordIdleImg=loadImg('sprites/player-sword-idle.webp'),swordWalkImg=loadImg('sprites/player-sword-walk.webp'),
  swordRunImg=loadImg('sprites/player-sword-run.webp'),swordAtkImg=loadImg('sprites/player-sword-attack.webp');

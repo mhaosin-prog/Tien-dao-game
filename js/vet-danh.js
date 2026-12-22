@@ -14,7 +14,7 @@ function vetTick(dt){
  if(P.atk<=0){vetArm=0;return}
  if(!vetArm||!P.sw)return;vetArm=0;
  const C=curCombo();if(!C)return;const K=VET_K[wType()]||VET_K.quyen,n=Math.min(2,Math.max(0,P.cs)),big=n===2;
- VET.push({t:0,life:K.life[n],a:VET_A[P.dir],dir:P.dir,s:n===1?-1:1,r:K.r[n],w:K.w[n],sp:K.sp[n],th:C.thrust?1:0,big,c:vetColor(K.c,n)});
+ VET.push({t:0,life:K.life[n],a:VET_A[P.dir],dir:P.dir,s:(n===1?-1:1)*(!P.weapon&&P.dir==='down'&&!big?-1:1),r:K.r[n],w:K.w[n],sp:K.sp[n],th:C.thrust?1:0,big,c:vetColor(K.c,n)});
  if(big){const v=V[P.dir];dust(P.x+v[0]*30,P.y-2,5,v[0]*70,v[1]*20,50,1.1);shake(1.6,.1)}
 }
 {const _u=updatePills;updatePills=function(dt){_u(dt);vetTick(dt)}}

@@ -3,11 +3,11 @@ function setMed(v){P.med=v?1:0;medBtn.classList.toggle('on',!!v)}
 function toggleMed(){if(!started||P.lock)return;if(P.med)setMed(0);else if(!P.ks&&P.skill<=0&&P.atk<=0&&P.rec<=0&&P.hurt<=0&&P.ko<=0&&P.dash<=0)setMed(1)}
 // Đánh: tay không / thương 1 đòn; vũ khí có combo (kiếm) đánh liên hoàn 3 đòn, bấm tiếp trong lúc hoặc ngay sau đòn trước
 P.atkT=.5;P.cs=-1;P.cq=0;P.cwin=0;P.agap=0;P.atkHeld=0;P.rec=0;P.sw=0;P.pdg=0;P.stepF=-1;P.hitSet=new Set();
-// Tay không: đấm trái → đấm phải → đá quét ngang (khung hình trong player-attack: 0 đấm trái, 1 đấm phải, 2 đá, 3 thu tay)
+// Tay không: đấm trái → đấm phải → đá quét ngang (khung hình: xem fistImg)
 const FIST={pitch:1.2,rec:.2,missRec:.2,gap:.16,combo:[
- {t:.28,fr:[3,0,0,0],hit:[.25,.8],mul:.8,reach:58,rad:74,lunge:7,kb:14,stop:.035,stun:.1},
- {t:.28,fr:[3,1,1,1],hit:[.25,.8],mul:.9,reach:62,rad:74,lunge:9,kb:16,stop:.035,stun:.1},
- {t:.44,fr:[1,2,2,2,3],hit:[.22,.8],mul:1.5,reach:74,rad:88,lunge:12,kb:42,stop:.07,stun:.3,heavy:1}]};
+ {t:.28,fr:[0,1,1,1],hit:[.25,.8],mul:.8,reach:58,rad:74,lunge:7,kb:14,stop:.035,stun:.1},
+ {t:.28,fr:[2,3,3,3],hit:[.25,.8],mul:.9,reach:62,rad:74,lunge:9,kb:16,stop:.035,stun:.1},
+ {t:.44,fr:[4,5,5,5,4],hit:[.22,.8],mul:1.5,reach:74,rad:88,lunge:12,kb:42,stop:.07,stun:.3,heavy:1}]};
 const wpnC=()=>P.weapon||FIST;
 const curCombo=()=>{const W=wpnC();return W.combo?W.combo[P.cs]||null:null};
 function startAtk(step){
@@ -64,8 +64,8 @@ function sprite(x,y,flip,bob,sx,sy){
  else if(P.hurt>0){f=P.hurt>.22?0:1;src=hurtImg;cw=HCW}
  else if(P.skill>0){const e=SKT-P.skill;f=e<.6?0:e<.8?1:e<1?2:3;src=skillImg;cw=SCW}
   else if(P.dash>0){const e=DASH_T-P.dash;f=e<.08?0:e<.2?1:e<.32?2:3;src=dashImg;cw=DCW}
- else if(A){f=atkFrame();if(P.weapon){src=P.weapon.img;cw=P.weapon.cw}else{src=atkImg;cw=ACW}}
- else if(P.rec>0&&!P.weapon){f=3;src=atkImg;cw=ACW}
+ else if(A){f=atkFrame();if(P.weapon){src=P.weapon.img;cw=P.weapon.cw}else{src=fistImg;cw=ACW}}
+ else if(P.rec>0&&!P.weapon){f=0;src=fistImg;cw=ACW}
  else if(P.rec>0&&P.weapon){f=3;src=P.weapon.img;cw=P.weapon.cw}   // giữ thế thu đòn khi đang hồi
  else if(P.moving&&P.run){f=Math.floor(P.t*12)%4;const R=P.weapon&&P.weapon.run;src=R?R[0]:runImg;cw=R?R[1]:RCW}
  else{f=Math.floor(P.t*(P.moving?8:3.5))%4;const S=P.weapon&&(P.moving?P.weapon.walk:P.weapon.idle);src=S?S[0]:P.moving?walk:img;cw=S?S[1]:CW}

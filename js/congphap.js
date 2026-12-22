@@ -326,7 +326,7 @@ function kpSprite(){
  const rep=(img,cw,n,dur)=>[img,cw,CH,Math.min(3,Math.floor((t%(dur/n))/(dur/n)*4))];
  const S=(k,f)=>[KP_IMG[k],KP_DIM[k][0],KP_DIM[k][1],f];
  switch(K.k){
-  case 'thiet-quyen':return rep(atkImg,ACW,3,.66);
+  case 'thiet-quyen':return [fistImg,ACW,CH,Math.floor((t%.66)/.11)%6];
   case 'khai-son':return S('khaison',t<.12?0:t<.26?1:t<.6?2:3);
   case 'manh-ho':return S('manhho',t<.08?0:t<.36?1:t<.56?2:3);
   case 'co-so-kiem':return rep(swordAtkImg,SWCW,3,.7);
@@ -335,7 +335,7 @@ function kpSprite(){
   case 'thiet-thuong':return rep(spearAtkImg,SPCW,3,.7);
   case 'hoanh-tao':return S('hoanhtao',t<.16?0:t<.3?1:t<.5?2:3);
   case 'phi-thuong':return S('phithuong',t<.14?0:t<.26?1:t<.5?2:3);
-  case 'am-anh':return [atkImg,ACW,CH,Math.floor(t*14)%4];
+  case 'am-anh':return [fistImg,ACW,CH,Math.floor(t*16)%6];
   case 'loi-hoa':return S('khaison',t<.2?0:t<.5?1:t<.85?2:3);
   case 'thien-loi':return S('giokiem',t<.12?0:t<.26?1:t<1.2?2+(Math.floor(t*6)%2):3);
   case 'bang-phong':return [swordAtkImg,SWCW,CH,t<.12?0:t<.26?1:t<.5?2:3];
@@ -371,9 +371,9 @@ kpPick.addEventListener('pointerdown',e=>{if(e.target===kpPick)kpPick.hidden=tru
 
 // phân thân bóng tối: vẽ lại nhân vật (động tác đấm) phủ màu tím sẫm, quay về phía mục tiêu
 const CLC=document.createElement('canvas');CLC.width=ACW;CLC.height=CH;const clx=CLC.getContext('2d');
-function drawClone(c,K){if(!atkImg.complete)return;const tg=K.tg&&K.tg.st!=='dead'?K.tg:null,dx=(tg?tg.x:P.x)-c.x,dy=(tg?tg.y:P.y)-c.y;
- const dir=Math.abs(dx)>=Math.abs(dy)?(dx>0?'right':'left'):(dy>0?'down':'up'),row=dir==='down'?0:dir==='up'?1:2,f=(Math.floor(K.t*14)+((c.a*10)|0))%4;
- clx.globalCompositeOperation='source-over';clx.clearRect(0,0,ACW,CH);clx.drawImage(atkImg,f*ACW,row*CH,ACW,CH,0,0,ACW,CH);
+function drawClone(c,K){if(!fistImg.complete)return;const tg=K.tg&&K.tg.st!=='dead'?K.tg:null,dx=(tg?tg.x:P.x)-c.x,dy=(tg?tg.y:P.y)-c.y;
+ const dir=Math.abs(dx)>=Math.abs(dy)?(dx>0?'right':'left'):(dy>0?'down':'up'),row=dir==='down'?0:dir==='up'?1:2,f=(Math.floor(K.t*16)+((c.a*10)|0))%6;
+ clx.globalCompositeOperation='source-over';clx.clearRect(0,0,ACW,CH);clx.drawImage(fistImg,f*ACW,row*CH,ACW,CH,0,0,ACW,CH);
  clx.globalCompositeOperation='source-atop';clx.fillStyle='rgba(40,10,70,.78)';clx.fillRect(0,0,ACW,CH);
  const w=ACW*SH/CH;ctx.save();ctx.translate(c.x,c.y);if(dir==='left')ctx.scale(-1,1);ctx.globalAlpha=.82;ctx.drawImage(CLC,-w/2,-SH,w,SH);ctx.restore()}
 // tuyệt kỹ: màn tối thoáng chốc (vẽ theo toạ độ màn hình)
