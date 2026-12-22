@@ -8,7 +8,7 @@ const lcP=document.createElement('div');lcP.id='lcP';lcP.hidden=true;
 lcP.innerHTML='<div class="lcbox" role="dialog" aria-label="Linh căn và kinh mạch"><div class="lcbar"><span class="lct">🌱 Linh Căn</span><span class="lct r">🧘 Kinh Mạch <small id="kmN"></small></span><button class="lcx" id="lcX" aria-label="Đóng">✕</button></div><div class="lcbody"><div class="lcl" id="lcL"></div><div class="lcr"><div class="kmfig" id="kmF"></div><div class="kmside"><div class="kmlist" id="kmL"></div><div class="kminfo" id="kmI"></div></div></div></div></div>';
 document.body.appendChild(lcP);
 // ===== hình người: toạ độ theo khung 200×360, dx tính từ trục giữa, đối xứng hai bên =====
-const KM_BODY=[[0,57],[7,57],[8,64],[24,70],[38,76],[45,98],[52,130],[60,176],[63,196],[57,200],[53,178],[42,134],[31,98],[27,116],[23,142],[29,170],[28,205],[24,245],[21,282],[16,318],[24,334],[6,335],[8,316],[7,282],[7,245],[4,205],[0,188]];
+const KM_BODY=[[0,50],[6.5,52],[7,61],[12,66],[26,71],[37,77],[43,87],[46,104],[50,128],[56,152],[61,174],[65,189],[64,202],[59,207],[55.5,198],[53,182],[46,158],[40,134],[35,113],[31.5,102],[29,118],[25.5,136],[24.5,147],[27.5,161],[30,177],[30,198],[27,222],[23.5,246],[24.5,266],[22,288],[17.5,310],[18,321],[25,332],[21,337],[9.5,336.5],[7.5,326],[8.5,310],[9.5,286],[6.5,262],[6.5,244],[5,215],[1.2,191],[0,189]];
 // s: mặt vẽ (t trước, l lưng, tl cả hai) · one: chỉ một đường giữa · h: huyệt [tên, dx, y]
 const KM=[
  {k:'nham',n:'Nhâm Mạch',c:'#ff9a8a',s:'t',one:1,p:[[0,186],[0,150],[0,104],[0,66],[0,47]],h:[['Hội Âm',0,186],['Quan Nguyên',0,166],['Đản Trung',0,104],['Thiên Đột',0,66],['Thừa Tương',0,47]],d:'Bể của các kinh âm. Chạy giữa thân trước, từ Hội Âm lên bụng, ngực, tới dưới môi.'},
@@ -24,7 +24,11 @@ const kmPath=(pts,sg)=>{const P_=pts.map(([x,y])=>[100+x*sg,y]);let s='M'+P_[0].
  s+='C'+q(b[0]+(c[0]-a[0])/6)+' '+q(b[1]+(c[1]-a[1])/6)+' '+q(c[0]-(d[0]-b[0])/6)+' '+q(c[1]-(d[1]-b[1])/6)+' '+q(c[0])+' '+q(c[1])}return s};
 function kmFigure(side){
  const back=side==='l',body=kmPath(KM_BODY,1)+' '+kmPath(KM_BODY.slice().reverse(),-1).replace('M','L')+'Z';
- let g='<g class="kmb"><path d="'+body+'"/><ellipse cx="100" cy="36" rx="16" ry="21"/><circle cx="100" cy="10" r="6.5"/></g>';
+ // bóng người: một khối liền không viền, sáng mờ, chân tan vào sương
+ const id='km'+side;let g='<defs><linearGradient id="'+id+'g" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="344"><stop offset="0" stop-color="#a9f5e0" stop-opacity=".5"/><stop offset=".45" stop-color="#5fb8a4" stop-opacity=".38"/><stop offset="1" stop-color="#2f6f68" stop-opacity=".2"/></linearGradient>'+
+  '<radialGradient id="'+id+'h"><stop offset="0" stop-color="#8ff0d8" stop-opacity=".2"/><stop offset=".6" stop-color="#5fb8a4" stop-opacity=".07"/><stop offset="1" stop-color="#5fb8a4" stop-opacity="0"/></radialGradient>'+
+  '<clipPath id="'+id+'c"><path d="'+body+'"/><path d="M100 17C109.5 17 114 25 113.6 35C113.2 45 107 56 100 56C93 56 86.8 45 86.4 35C86 25 90.5 17 100 17Z"/><path d="M100 4C105 4 107.5 7.6 107 11.5C106.6 15 104 18.5 100 18.5C96 18.5 93.4 15 93 11.5C92.5 7.6 95 4 100 4Z"/></clipPath></defs>'+
+  '<ellipse cx="100" cy="150" rx="98" ry="172" fill="url(#'+id+'h)"/><g class="kmb"><rect x="20" y="0" width="160" height="344" fill="url(#'+id+'g)" clip-path="url(#'+id+'c)"/></g>';
  for(const m of KM){if(!m.s.includes(side))continue;const on=m.k===kmSel,cl='class="kml'+(on?' on':'')+'" style="--c:'+m.c+'"';
   const ds=m.one?[kmPath(m.p,1)]:m.belt?[kmPath(m.p.concat(m.p.slice(0,-1).reverse().map(([x,y])=>[-x,y])),1)]:[kmPath(m.p,1),kmPath(m.p,-1)];
   g+='<g '+cl+' data-k="'+m.k+'">'+ds.map(d=>'<path class="hit" d="'+d+'"/><path class="ln" d="'+d+'"/>'+(on?'<path class="fl" d="'+d+'"/>':'')).join('')+

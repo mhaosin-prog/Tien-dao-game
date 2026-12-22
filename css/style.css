@@ -836,7 +836,7 @@ body:not(.playing) #lcBtn,body.rootlock #lcBtn{display:none}
 .kmfig{flex:1;min-width:0;display:flex;justify-content:center;gap:2px;padding:5px 2px 3px}
 .kmfig figure{margin:0;flex:1;min-width:0;height:100%;display:flex;flex-direction:column;align-items:center}
 .kmfig svg{flex:1;min-height:0;width:100%;overflow:visible}.kmfig figcaption{font-size:10px;color:var(--dim)}
-.kmb *{fill:rgba(36,66,68,.75);stroke:rgba(159,240,216,.55);stroke-width:1.2}
+.kmb{filter:drop-shadow(0 0 2px rgba(159,240,216,.55)) drop-shadow(0 0 9px rgba(95,184,164,.45))}
 .kml{cursor:pointer}.kml path{fill:none;stroke-linecap:round}.kml .hit{stroke:transparent;stroke-width:9}
 .kml .ln{stroke:var(--c);stroke-width:1.5;opacity:.5}.kml circle{fill:var(--c);opacity:.65}
 .kml.on .ln{stroke-width:3;opacity:.95;filter:drop-shadow(0 0 3px var(--c))}.kml.on circle{fill:#fff;stroke:var(--c);stroke-width:1.4;opacity:1}
