@@ -38,7 +38,6 @@ for(const ev of ['pointerup','pointercancel','lostpointercapture'])atkBtn.addEve
 addEventListener('keyup',e=>{if(e.key===' '||e.key==='j'||e.key==='J')P.atkHeld=0});
 addEventListener('blur',()=>{P.atkHeld=0});
 const dashBtn=document.getElementById('dash');
-dashBtn.addEventListener('pointerdown',dash);
 const skillBtn=document.getElementById('skill');
 // Ngự kiếm: giữ nút để ngắm, kéo ngón tay khỏi tâm nút để chỉnh hướng, thả ra để phóng
 const skPad=document.getElementById('skpad'),skDot=document.getElementById('skdot');let skId=null,skCx=0,skCy=0;

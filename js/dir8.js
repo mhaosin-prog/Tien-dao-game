@@ -130,9 +130,9 @@ function p8Med(x,y,bob,sx,sy){
 const DSH={tr:[],on:0,gh:0};
 function dashTrail(){if(P.dash>0){if(!DSH.on||P.dash>DSH.last){DSH.tr.length=0;DSH.on=1;DSH.x0=P.x;DSH.y0=P.y;DSH.sd=Array.from({length:9},()=>[Math.random(),Math.random(),Math.random()])}
   DSH.last=P.dash;DSH.tr.push([P.x,P.y,P.t]);if(DSH.tr.length>40)DSH.tr.shift()}else DSH.on=0}
-function dashWind(x,y){const e=DASH_T-P.dash,k=e<.06?0:Math.min(1,(e-.06)/.12)*Math.min(1,P.dash/.12);if(k<=0||!DSH.sd)return;const u=V[P.dir];
+function dashWind(x,y){const e=DASH_T-P.dash,k=e<.06?0:Math.min(1,(e-.06)/.12)*Math.min(1,P.dash/.12);if(k<=0||!DSH.sd)return;const u=[Math.cos(P.da),Math.sin(P.da)];
  ctx.save();ctx.translate(x,y-58);ctx.rotate(Math.atan2(u[1],u[0]));ctx.lineCap='round';
- for(const [a,b,c] of DSH.sd){const o=(a-.5)*(u[1]?74:104),l=(40+b*75)*k,s=-26-c*46;const g=ctx.createLinearGradient(s,0,s-l,0);g.addColorStop(0,'rgba(236,255,250,'+.75*k+')');g.addColorStop(1,'rgba(190,240,228,0)');
+ for(const [a,b,c] of DSH.sd){const o=(a-.5)*(104-30*Math.abs(u[1])),l=(40+b*75)*k,s=-26-c*46;const g=ctx.createLinearGradient(s,0,s-l,0);g.addColorStop(0,'rgba(236,255,250,'+.75*k+')');g.addColorStop(1,'rgba(190,240,228,0)');
   ctx.strokeStyle=g;ctx.lineWidth=1.4+c*2;ctx.beginPath();ctx.moveTo(s,o);ctx.quadraticCurveTo(s-l*.5,o+(b-.5)*10,s-l,o*(1+.12*b));ctx.stroke()}
  ctx.restore()}
 function dashGhost(bob,sx,sy){const n=DSH.tr.length,A=ctx.globalAlpha;if(n<3)return;DSH.gh=1;const L=[[50,.2],[27,.36]];

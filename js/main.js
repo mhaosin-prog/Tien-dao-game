@@ -27,7 +27,7 @@ function loop(now){
  if(P.dash>0){
   const e=DASH_T-P.dash;
   if(e>=.08&&e<.32){
-   const k=(e-.08)/.24,m=DASH_D/.24*(1.4-.8*k)*dt,u=V[P.dir],n=Math.max(1,Math.ceil(m/8));
+   const k=(e-.08)/.24,m=DASH_D/.24*(1.4-.8*k)*dt,u=[Math.cos(P.da),Math.sin(P.da)],n=Math.max(1,Math.ceil(m/8));
    for(let i=0;i<n;i++){const ox=P.x,oy=P.y;P.x+=u[0]*m/n;P.y+=u[1]*m/n;resolve(P,ox,oy,0)}
   }
   P.dash=Math.max(0,P.dash-dt);

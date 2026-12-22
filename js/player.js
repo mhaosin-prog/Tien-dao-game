@@ -40,12 +40,16 @@ function atkFrame(){
  const e=Math.min(.999,1-P.atk/P.atkT),C=curCombo();
  return C?C.fr[Math.floor(e*C.fr.length)]:Math.min(3,Math.floor(e*4));
 }
-function dash(){
- if(paused||P.lock||P.ks||P.skill>0||P.atk>0||P.rec>0||P.hurt>0||P.ko>0||P.dash>0||FD.to)return;
+const dashBusy=()=>P.ks||P.skill>0||P.atk>0||P.rec>0||P.hurt>0||P.ko>0||P.dash>0;
+// a: góc phóng tự do (radian); bỏ trống = theo cần điều khiển, không thì hướng đang nhìn
+function dash(a){
+ if(paused||P.lock||FD.to||dashBusy())return;
  if(P.sp<dashCost()){floats.push({x:P.x,y:P.y-150,t:.8,s:'Hết thể lực',c:'#ffd27a'});return}
- setMed(0);P.sp-=dashCost();if(typeof tpOn==='function'){tpOn('phong-hanh','dash',4);P.pdNext=tpVM('phong-hanh')?1:0}if(typeof gearSet==='function')P.lbNext=gearSet('lang')>=4?1:0;P.spd=.8;P.dash=DASH_T;P.pdg=0;
- const v=V[P.dir];dust(P.x,P.y-2,6,-v[0]*70,-v[1]*20,60);SFX.play('dash');
+ if(a===undefined){const vx=held.right-held.left+joy.x,vy=held.down-held.up+joy.y;a=vx||vy?Math.atan2(vy,vx):DIRANG[P.dir]}
+ dashTurn(a);setMed(0);P.sp-=dashCost();if(typeof tpOn==='function'){tpOn('phong-hanh','dash',4);P.pdNext=tpVM('phong-hanh')?1:0}if(typeof gearSet==='function')P.lbNext=gearSet('lang')>=4?1:0;P.spd=.8;P.dash=DASH_T;P.pdg=0;
+ dust(P.x,P.y-2,6,-Math.cos(a)*70,-Math.sin(a)*20,60);SFX.play('dash');
 }
+function dashTurn(a){P.da=a;P.dir=D8[(Math.round(a/(Math.PI/4))+8)%8]}   // thân quay về hướng gần nhất trong 8 hướng, còn đường phóng theo đúng góc
 // Phóng có khoảnh khắc bất tử: từ 0,03 tới 0,36 giây đầu không bị trúng đòn
 function dashInv(){if(P.dash<=0)return false;const e=DASH_T-P.dash;return e>=.03&&e<.36}
 function perfectDodge(){   // né đúng lúc đòn đánh tới: hoàn thể lực và chậm thời gian một chút
