@@ -36,7 +36,7 @@ function exHit(b,mul,o={}){
 function dotHit(b,mul){if(!b||b.st==='dead')return;const pb=B;B=b;hitBoar(Math.max(1,Math.round(ST.atkT*mul*elPow(EPK)*defMul(ST.atkT,voidDef(b.def||0)))),{dot:1});B=pb}
 const boarR=b=>b.boss?55:20*(b.sc||1);
 function inOval(b,x,y,r){const R=r+boarR(b);return ((b.x-x)/R)**2+((b.y-y)/(R*.6))**2<1}
-function nearBoar(x,y,r){let best=null,bd=r;for(const b of BOARS){if(b.st==='dead')continue;const d=Math.hypot(b.x-x,b.y-y);if(d<bd){bd=d;best=b}}return best}
+function nearBoar(x,y,r){let best=null,bd=r;for(const b of BOARS){if(b.st==='dead'||b.hid)continue;const d=Math.hypot(b.x-x,b.y-y);if(d<bd){bd=d;best=b}}return best}
 // ===== ngắm =====
 function aimUpdate(a){
  const S=EL2[a.k],rg=S.rg||0;

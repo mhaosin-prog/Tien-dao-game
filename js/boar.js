@@ -6,7 +6,7 @@ const BLV_W=[0,30,27,23,11,6,3],BLV_C=['','#e6f2ef','#e6f2ef','#e6f2ef','#c59bff
 function rollBoarLv(y){let L;do{let r=Math.random()*100;L=1;while(L<6&&r>=BLV_W[L]){r-=BLV_W[L];L++}}while(y<18*TL&&L>3);return L}   // gần lối vào chỉ có tầng 1–3
 function setBoarLv(b,L){const k=SER[L];b.lv=L;b.max=b.hp=Math.round(230*k);b.atk=Math.round(23*k);b.def=Math.round(11*k);b.sc=Math.min(1.35,1+.06*(L-1));b.rcd=2+Math.random()*3;
  if(b.wolf){b.max=b.hp=Math.round(170*k);b.atk=Math.round(20*k);b.def=Math.round(7*k);b.sc=Math.min(1.3,.98+.05*(L-1)+(b.lead?.1:0))}}   // Thanh Lang: ít máu, ít giáp hơn lợn nhưng nhanh, đi theo bầy
-const bName=b=>b.rock?(b.boss?'Thạch Giáp Thú Vương':b.guard?'Thạch Giáp Hộ Vệ':'Thạch Giáp Thú'):b.boss?BOSS_NAME:b.wolf?(b.lead?'Thanh Lang Đầu Đàn':'Thanh Lang'):'Lợn Rừng';
+const bName=b=>b.yt?YT[b.yt].n:b.rock?(b.boss?'Thạch Giáp Thú Vương':b.guard?'Thạch Giáp Hộ Vệ':'Thạch Giáp Thú'):b.boss?BOSS_NAME:b.wolf?(b.lead?'Thanh Lang Đầu Đàn':'Thanh Lang'):'Lợn Rừng';
 const TGT={b:null,t:0};   // yêu thú đang giao chiến (hiện avatar + thanh máu phía trên)
 const RUSH_SP=620,RUSH_W=72;   // tông thẳng: tốc độ, bề ngang đường tông
 const rushTele=()=>B.wolf?.72-.04*(B.lv-1):1.05-.06*(B.lv-1);   // tầng càng cao báo trước càng ngắn
@@ -36,7 +36,7 @@ function hitBoar(dmg,o={}){
  hitStop((o.stop||.045)+(o.crit?.03:0));if(heavy)shake(3,.15);SFX.play(heavy?'hitH':'hit');
  if(heavy&&busy&&B.st!=='rush'&&!B.boss){B.st='chase';B.cd=.9;if(B.rcd<2)B.rcd=2}            // đòn nặng cắt ngang đòn húc / lúc báo trước tông
  if(!B.boss&&(heavy||!busy))B.stun=Math.max(B.stun||0,o.stun||.12,B.kb0);   // boss: bá thể, đòn thường không làm khựng   // choáng ít nhất hết quãng bị đẩy
- if(B.hp<=B.max*.3&&B.st!=='fear'&&!B.boss&&!B.guard&&!B.wolf&&!B.rock){B.st='fear';B.at=0;floats.push({x:B.x,y:B.y-BSH-26,t:1,s:'Bỏ chạy!',c:'#ffd27a'})}
+ if(B.hp<=B.max*.3&&B.st!=='fear'&&!B.boss&&!B.guard&&!B.wolf&&!B.rock&&!B.yt){B.st='fear';B.at=0;floats.push({x:B.x,y:B.y-BSH-26,t:1,s:'Bỏ chạy!',c:'#ffd27a'})}
  else if(B.st==='idle'||B.st==='move'){B.st='chase';floats.push({x:B.x,y:B.y-BSH-26,t:.7,s:'!',c:'#ff6a6a'})}
  if(!o.el)elOnHit(dmg);   // hiệu ứng thuộc tính đang bật (Hỏa, Băng, Lôi)
 }
@@ -202,7 +202,7 @@ function drawTargetHUD(cx,y){
  ctx.beginPath();ctx.roundRect?ctx.roundRect(x,y,w,h,10):ctx.rect(x,y,w,h);ctx.fill();ctx.stroke();
  const ax=x+22,ay=y+h/2;   // avatar tròn: mặt lợn rừng (khung đứng yên, hướng xuống)
  ctx.save();ctx.beginPath();ctx.arc(ax,ay,17,0,7);ctx.fillStyle='#2a3a36';ctx.fill();ctx.clip();
- if(b.rock&&b.boss){if(kingImg.complete)ctx.drawImage(kingImg,78,70,100,100,ax-19,ay-17,38,38)}else if(b.boss){if(bossImg.complete)ctx.drawImage(bossImg,62,22,128,128,ax-19,ay-17,38,38)}else if(b.rock){if(rockImg.complete)ctx.drawImage(rockImg,84,46,100,100,ax-19,ay-17,38,38)}else if(b.wolf){if(wolfImg.complete)ctx.drawImage(wolfImg,72,14,92,92,ax-19,ay-17,38,38)}else if(boarImg.complete)ctx.drawImage(boarImg,52,18,106,106,ax-19,ay-17,38,38);ctx.restore();
+ if(b.yt)ytAvatar(b,ax,ay);else if(b.rock&&b.boss){if(kingImg.complete)ctx.drawImage(kingImg,78,70,100,100,ax-19,ay-17,38,38)}else if(b.boss){if(bossImg.complete)ctx.drawImage(bossImg,62,22,128,128,ax-19,ay-17,38,38)}else if(b.rock){if(rockImg.complete)ctx.drawImage(rockImg,84,46,100,100,ax-19,ay-17,38,38)}else if(b.wolf){if(wolfImg.complete)ctx.drawImage(wolfImg,72,14,92,92,ax-19,ay-17,38,38)}else if(boarImg.complete)ctx.drawImage(boarImg,52,18,106,106,ax-19,ay-17,38,38);ctx.restore();
  ctx.beginPath();ctx.arc(ax,ay,17,0,7);ctx.strokeStyle=col;ctx.lineWidth=2;ctx.stroke();
  ctx.textAlign='left';ctx.textBaseline='alphabetic';ctx.font='bold 11.5px system-ui';ctx.fillStyle='#fff';const nm=bName(b);ctx.fillText(nm,x+46,y+15);
  const nw=ctx.measureText(nm+' ').width;ctx.fillStyle=col;ctx.font='bold 10.5px system-ui';ctx.fillText('· Luyện Khí Tầng '+b.lv,x+46+nw,y+15);

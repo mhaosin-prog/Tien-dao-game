@@ -44,12 +44,12 @@ function drawMapView(g,cw,ch,cx,cy,sc,full){
  if(scene==='wild'){
   g.save();g.strokeStyle='rgba(255,60,50,.85)';g.lineWidth=full?2.5:1.5;g.setLineDash([5,4]);g.fillStyle='rgba(160,20,20,.22)';
   g.beginPath();g.ellipse(X(BZ.x),Y(BZ.y),BZ.r*sc,BZ.r*.6*sc,0,0,7);g.fill();g.stroke();g.restore();
-  for(const b of BOARS){if(b.st==='dead'||b.boss)continue;const x=X(b.x),y=Y(b.y);if(x<-4||y<-4||x>cw+4||y>ch+4)continue;
+  for(const b of BOARS){if(b.st==='dead'||b.boss||b.hid)continue;const x=X(b.x),y=Y(b.y);if(x<-4||y<-4||x>cw+4||y>ch+4)continue;
    g.fillStyle=b.guard?'#ff4040':b.lv>=4?'#ff9a5a':'#e07060';g.beginPath();g.arc(x,y,full?2.6:2,0,7);g.fill()}
   if(full){g.font='bold 12px system-ui';g.textAlign='center';for(const [n,tx,ty] of WILD_REG){g.lineWidth=3;g.strokeStyle='rgba(0,0,0,.7)';g.strokeText(n,X(tx*TL),Y(ty*TL));g.fillStyle='#e6f2ef';g.fillText(n,X(tx*TL),Y(ty*TL))}}
  }
  if(scene==='mine'){for(const n of ONODES){if(!n.st)continue;g.fillStyle=n.k==='linh'?'#8fe0ff':n.k==='huyet'?'#ff5a5a':'#e8c890';g.fillRect(X(n.x)-(full?2.5:1.8),Y(n.y)-(full?2.5:1.8),full?5:3.6,full?5:3.6)}
-  for(const b of BOARS){if(b.st==='dead')continue;g.fillStyle=b.boss?'#ff2020':b.guard?'#ff4040':'#ff9a5a';g.beginPath();g.arc(X(b.x),Y(b.y),b.boss?(full?5:3.6):(full?2.6:2),0,7);g.fill()}
+  for(const b of BOARS){if(b.st==='dead'||b.hid)continue;g.fillStyle=b.boss?'#ff2020':b.guard?'#ff4040':'#ff9a5a';g.beginPath();g.arc(X(b.x),Y(b.y),b.boss?(full?5:3.6):(full?2.6:2),0,7);g.fill()}
   g.save();g.strokeStyle='rgba(255,60,50,.85)';g.lineWidth=full?2.5:1.5;g.setLineDash([5,4]);g.fillStyle='rgba(160,20,20,.2)';g.beginPath();g.ellipse(X(MBZ.x),Y(MBZ.y),MBZ.r*sc,MBZ.r*MBZ.k*sc,0,0,7);g.fill();g.stroke();g.restore()}
  if(scene==='town'&&npcInit)for(const n of NPCS)if(n.walk){g.fillStyle='#bfe6dc';g.beginPath();g.arc(X(n.x),Y(n.y),full?2.4:1.8,0,7);g.fill()}
  const fs=full?16:12;g.textAlign='center';g.textBaseline='middle';

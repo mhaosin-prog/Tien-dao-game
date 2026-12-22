@@ -9,7 +9,8 @@ function loop(now){
  let dt=raw;if(TS.hs>0){TS.hs-=raw;dt=0}else if(TS.slow>0)dt=raw*.35;   // khựng hình / chậm thời gian
  if(TS.slow>0)TS.slow-=raw;if(TS.shk>0)TS.shk-=raw;
  P.t+=dt;LP.x=P.x;LP.y=P.y;stepFade(dt);
- let vx=held.right-held.left+joy.x,vy=held.down-held.up+joy.y;
+ const mz=P.mezT>0?-1:1;let vx=(held.right-held.left+joy.x)*mz,vy=(held.down-held.up+joy.y)*mz;   // bị Huyễn Hồ mê hoặc: đi ngược hướng
+
  if(P.lock){vx=0;vy=0}   // chưa khai mở linh căn: ngồi yên trên đá
  if(P.med&&(vx||vy))setMed(0);
  P.moving=(vx||vy)&&!P.ks&&P.skill<=0&&P.atk<=0&&P.rec<=0&&P.hurt<=0&&P.ko<=0&&P.dash<=0;

@@ -15,6 +15,8 @@ adm.innerHTML=`<div class="admbox"><div class="admbar"><span>⚙️ Hệ Thống
  <div class="admrow"><span class="admtier" id="admTier"></span><button data-a="root">Áp dụng linh căn</button></div>
  <div class="admrow"><button id="admPc">🎲 Roll lại % cảm ứng</button><button id="admPc100">💯 Mọi % = 100</button><button id="admLaw">🌀 Quy Tắc Vô</button></div>
  <div class="admrow"><button id="admKm">🧘 Thông hết kinh mạch</button><button id="admKm0">↺ Xoá kinh mạch</button></div>
+ <div class="admrow"><button data-yt="xa">🐍 Gọi Bích Lân Xà</button><button data-yt="vuon">🦍 Gọi Cử Phụ</button></div>
+ <div class="admrow"><button data-yt="qua">🐦‍⬛ Gọi bầy Hỏa Nha</button><button data-yt="cao">🦊 Gọi Huyễn Hồ</button></div>
  <div class="admsec">🛠️ Tuỳ chỉnh</div>
  <label class="admsw"><input type="checkbox" data-k="sp"><i></i>Vô hạn thể lực</label>
  <label class="admsw"><input type="checkbox" data-k="cd"><i></i>Huỷ hồi chiêu</label>
@@ -102,6 +104,7 @@ admBtn.addEventListener('click',()=>{if(started)admEls()});
  document.getElementById('admPc').addEventListener('click',()=>{if(!need())return;P.root.pc={};rootFill(P.root);done('Cảm ứng: '+P.root.el.map(k=>ELI[k].n+' '+rootPc(k)+'%').join(', '))});
  document.getElementById('admPc100').addEventListener('click',()=>{if(!need())return;for(const k of P.root.el)P.root.pc[k]=100;done('Mọi thuộc tính 100%')});
  document.getElementById('admKm').addEventListener('click',()=>{if(!need())return;for(const m of KM)P.km[m.k]=3;done('Đã thông đủ 8 mạch')});
+ document.querySelectorAll('[data-yt]').forEach(e=>e.addEventListener('click',()=>{const r=ytCall(e.dataset.yt);r?done(r):toast('Ra Hoang Dã rồi gọi')}));
  document.getElementById('admKm0').addEventListener('click',()=>{P.km={};done('Đã xoá kinh mạch')});
  document.getElementById('admLaw').addEventListener('click',()=>{if(!need())return;P.law=P.law?null:'vo';if(!P.law)delete EL.vo;done(P.law?'Đã giác ngộ Quy Tắc Vô':'Đã bỏ Quy Tắc Vô')})}
 document.getElementById('admHerb').addEventListener('click',()=>{for(const it of HERBS)invAdd(it.id,5);toast('+5 mỗi loại dược liệu');charPanel.refresh()});
