@@ -6,6 +6,7 @@ const VET_A={right:0,down:Math.PI/2,left:Math.PI,up:-Math.PI/2};
 const VET_K={quyen:{c:[255,214,176],r:[78,82,94],w:[19,20,30],sp:[1.8,1.9,2.9],life:[.26,.26,.36]},
  kiem:{c:[130,240,214],r:[78,84,100],w:[14,15,25],sp:[2.1,2.2,3],life:[.26,.27,.36]},
  thuong:{c:[255,196,120],r:[102,106,132],w:[14,16,22],sp:[2.2,2.3,0],life:[.32,.34,.34]}};
+const VET_TH={up:[32,0],ur:[6,16],ul:[-6,16],dr:[4,-30],dl:[-4,-30],right:[0,-11],left:[0,-11]};
 const vetRgb={};function vetHex(h){return vetRgb[h]||(vetRgb[h]=[1,3,5].map(i=>parseInt(h.substr(i,2),16)))}
 function vetColor(d,n){const ks=Object.keys(EL);if(!ks.length)return d;const k=ks[n%ks.length];return k==='am'?[168,96,255]:vetHex(ELI[k].c)}
 {const _s=startAtk;startAtk=function(step){_s(step);vetArm=1}}
@@ -22,6 +23,7 @@ function vetDraw(q){
  const k=q.t/q.life,grow=Math.min(1,k/.38),fade=k<.45?1:1-(k-.45)/.55,x=P.x,y=P.y-44,[r,g,b]=q.c,col=(a,m)=>'rgba('+[r,g,b].map(c=>Math.round(c+(255-c)*m)).join(',')+','+a+')';
  ctx.save();ctx.translate(x,y);
  if(q.th){   // đâm: mũi vệt thẳng lao ra
+  const o=VET_TH[q.dir];if(o)ctx.translate(o[0],o[1]);   // khớp với đường mũi thương
   ctx.rotate(q.a);const L=(q.r+30)*(1-(1-grow)*(1-grow)),s=20+L*Math.max(0,k-.35)*.9;
   for(const [w,m,a] of [[q.w,0,.55],[q.w*.5,.55,.8],[q.w*.2,1,.95]]){ctx.fillStyle=col(a*fade,m);ctx.beginPath();ctx.moveTo(s,0);ctx.lineTo(L*.72,-w/2);ctx.lineTo(L,0);ctx.lineTo(L*.72,w/2);ctx.fill()}
   ctx.restore();return}

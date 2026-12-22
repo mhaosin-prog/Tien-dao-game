@@ -4,7 +4,7 @@ const INV_CATS=[['all','Tất Cả'],['dan','Đan Dược'],['lieu','Dược Li�
 // danh mục vật phẩm; slot = ô trang bị (0-2 cột trái từ trên xuống, 3-5 cột phải)
 const ITEMS={
  'thanh-van-kiem':{name:'Thanh Vân Kiếm',cat:'trang',type:'Vũ khí · Kiếm',grade:'Hạ Phẩm',icon:'assets/items/thanh-van-kiem.png',slot:2,
-  weapon:{atk:4,cr:5,reach1:72,reach2:95,img:swordAtkImg,cw:SWCW,idle:[swordIdleImg,SWICW],walk:[swordWalkImg,SWWCW],run:[swordRunImg,SWRCW],
+  weapon:{atk:4,cr:5,reach1:72,reach2:95,img:swordAtkImg,cw:SWCW,
    // 3 đòn liên hoàn: t thời gian, fr khung hình, hit khoảng trúng (tỉ lệ), mul hệ số sát thương (× Tấn Công), kb quãng đẩy lùi, stop khựng hình, stun choáng, heavy đòn nặng
    // pitch cao độ tiếng vung, rec hồi sau đòn cuối, missRec hồi thêm nếu đòn cuối hụt, gap nghỉ trước khi lặp chuỗi khi giữ nút
    combo:[
@@ -15,7 +15,7 @@ const ITEMS={
   main:['Tấn Công','+4'],sub:[['Tỷ Lệ CM','+5%'],['Tốc Đánh','Nhanh'],['Tầm Đánh','Vừa'],['Đẩy Lùi','Vừa']],
   desc:'Hàn thiết kiếm khảm ngọc bích. Ra đòn nhanh; giữ Đánh để chém liên hoàn 3 đòn, đòn cuối làm yêu thú choáng.'},
  'thanh-van-thuong':{name:'Thanh Vân Thương',cat:'trang',type:'Vũ khí · Thương',grade:'Hạ Phẩm',icon:'assets/items/thanh-van-thuong.png',slot:2,
-  weapon:{atk:3,reach1:95,reach2:125,img:spearAtkImg,cw:SPCW,idle:[spearIdleImg,SPICW],walk:[spearWalkImg,SPWCW],run:[spearRunImg,SPRCW],
+  weapon:{atk:3,reach1:95,reach2:125,img:spearAtkImg,cw:SPCW,
    // 3 đòn: quét ngang, vung chém, đâm thẳng (thrust = trúng theo đường đâm)
    combo:[
     {t:.38,fr:[3,0,0,0],hit:[.35,.8],mul:1.1,reach:95,rad:92,lunge:6,kb:34,stop:.055,stun:.18},

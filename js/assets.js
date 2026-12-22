@@ -27,11 +27,9 @@ const walk=loadImg('sprites/player-walk.webp');       // đi bộ
 const runImg=loadImg('sprites/player-run.webp');     // chạy
 const fistImg=loadImg('sprites/player-fist.webp');   // tay không 6 khung: lấy đà, đấm trái, lấy đà, đấm phải, co gối, đá
 // cầm Thanh Vân Kiếm: đứng, đi, chạy, vung kiếm
-const swordIdleImg=loadImg('sprites/player-sword-idle.webp'),swordWalkImg=loadImg('sprites/player-sword-walk.webp'),
- swordRunImg=loadImg('sprites/player-sword-run.webp'),swordAtkImg=loadImg('sprites/player-sword-attack.webp');
+const swordAtkImg=new Image();   // chỉ để phân biệt loại vũ khí; hình vẽ nằm ở p8-*
 // cầm Thanh Vân Thương: đứng, đi, chạy, đánh
-const spearIdleImg=loadImg('sprites/player-spear-idle.webp'),spearWalkImg=loadImg('sprites/player-spear-walk.webp'),
- spearRunImg=loadImg('sprites/player-spear-run.webp'),spearAtkImg=loadImg('sprites/player-spear-attack.webp');
+const spearAtkImg=new Image();
 const dashImg=loadImg('sprites/player-dash.webp');    // phóng
 const hurtImg=loadImg('sprites/player-hurt.webp');    // bị đánh
 const koImg=loadImg('sprites/player-ko.webp');      // gục ngã
