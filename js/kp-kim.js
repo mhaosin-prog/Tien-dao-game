@@ -3,7 +3,7 @@
 for(const [k,f] of [['k1','kpk1'],['k2','kpk2'],['k3','kpk3'],['m1','kpm1'],['m2','kpm2'],['m3','kpm3']]){KP_FX[k]=loadImg('fx/'+f+'.webp');KP_SOLID[k]=k[0]==='k'?.45:.2}
 const kO=(el,o={})=>Object.assign({el:1,elk:el},o);
 function kpDot(b,k,t,dps,c){if(b.st==='dead')return;b.kdot=b.kdot||{};b.kdot[k]={t,dps:Math.max(1,dps),tk:0,c}}   // cùng loại: làm mới, không cộng dồn
-function kpRoot(b,t){if(b.st==='dead')return;if(b.boss){kSlow(b,t,.5,P.ks&&/^(thuy-lao)$/.test(P.ks.k)?'t2':'a3');return}if(b.ccImm>0)return;t*=Math.sqrt(elSup(b));b.stun=Math.max(b.stun||0,t);b.ccImm=t+3;b.rootT=b.rootT0=t}
+function kpRoot(b,t){if(b.st==='dead')return;if(b.boss){kSlow(b,t,.5,P.ks?({thuy:'t2',am:'a3'})[kEls(KPD[P.ks.k])[0]]||'':'');return}if(b.ccImm>0)return;t*=Math.sqrt(elSup(b));b.stun=Math.max(b.stun||0,t);b.ccImm=t+3;b.rootT=b.rootT0=t}
 function kpTether(L,t){const g={t,L};for(const b of L)b.link=g}
 {const _b=boarStatus;boarStatus=function(dt){_b(dt);if(B.st==='dead'){B.kdot=null;B.link=null;B.rootT=0;B.brkT=0;return}
  if(B.brkT>0)B.brkT-=dt;if(B.rootT>0)B.rootT-=dt;

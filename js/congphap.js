@@ -151,7 +151,7 @@ function drawKPAim(){const p=KAIM;if(!p||!p.on||!started)return;kpAimCalc(p);
  ctx.restore()}
 function kpButtons(){
  KB.forEach((b,i)=>{const id=P.kp.eq[i],d=id&&ITEMS[id].def;b.hidden=!d;if(!d)return;
-  b.style.setProperty('--ix',d.ic);b.dataset.wt=d.wt;b.title=d.n});
+  b.style.setProperty('--ix',d.ic%16);b.style.setProperty('--iy',Math.floor(d.ic/16));b.dataset.wt=d.wt;b.title=d.n});
 }
 kpButtons();
 function updateKPBtns(){

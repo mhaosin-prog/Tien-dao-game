@@ -24,7 +24,7 @@ const FXA=[];   // hiệu ứng chạy một lần
 const elOwn=k=>k==='vo'?!!(P.law==='vo'&&P.root&&P.lv>=1):!!(P.root&&P.lv>=1&&P.root.el.includes(k));
 // Quang: lóa mắt (đánh trượt một nửa số đòn), sau đó miễn 4 giây. Ám: tầng ăn mòn giữ 5 giây
 const BL_P=.08,BL_T=2,BL_MISS=.5,AM_MAX=3,AM_K=.06,AM_T=5;
-const amCut=b=>b&&b.amN>0?1-Math.min(.35,AM_K*b.amN*elPow('am')):1;
+const amCut=b=>(b&&b.amN>0?1-Math.min(.35,AM_K*b.amN*elPow('am')):1)*(b&&b.wkT>0?.75:1);   // wkT: bị Trọng Nhạc đè, đánh yếu đi
 function amAdd(b,n=1){b.amN=Math.min(AM_MAX,(b.amN||0)+n);b.amT=AM_T}
 function blind(b,t){if(b.st==='dead'||b.blImm>0)return;if(b.boss)t*=.6;b.blind=t;b.blImm=t+4;floats.push({x:b.x,y:b.y-BSH*(b.sc||1)-30,t:.9,s:'Lóa mắt!',c:'#fff3c0'})}
 function fxDraw(k,row,f,x,y,s,a=1,flip=false,sx=1){
@@ -146,7 +146,7 @@ function elemFront(){   // hào quang quanh người (sau khi vẽ nhân vật)
  for(const f of FXA)if(f.follow)fxDraw(f.k,f.row,Math.min(3,Math.floor(f.t/f.dur*4)),P.x,P.y-62,f.s,1-Math.max(0,f.t/f.dur-.75)*4);
 }
 function boarFxBack(){   // dưới chân yêu thú
- const sc=B.sc||1;if(B.slow>0&&B.slowE>0&&B.st!=='dead')kfx(B.slowEl,B.slowEl==='t2'?2:1,B.slowEl==='t2'?1+Math.floor(t0*4)%2:Math.floor(t0*6)%4,B.x,B.y-2,150*sc,Math.min(1,B.slow*2)*.6,0);else if(B.slow>0&&!(B.amPull>0)&&B.st!=='dead')fxDraw('bang',1,loopF(5),B.x,B.y-4,175*sc,Math.min(1,B.slow*1.5)*.85);
+ const sc=B.sc||1;if(B.slow>0&&B.slowE>0&&B.st!=='dead'){if(B.slowEl)kfx(B.slowEl,B.slowEl==='t2'?2:1,B.slowEl==='t2'?1+Math.floor(t0*4)%2:Math.floor(t0*6)%4,B.x,B.y-2,150*sc,Math.min(1,B.slow*2)*.6,0)}else if(B.slow>0&&!(B.amPull>0)&&B.st!=='dead')fxDraw('bang',1,loopF(5),B.x,B.y-4,165*sc,Math.min(1,B.slow*1.5)*.5);
 }
 function boarFxFront(){
  if(B.st==='dead'&&!(B.ft<.4))return;const sc=B.sc||1,cy=B.y-38*sc;
@@ -154,7 +154,7 @@ function boarFxFront(){
  if(B.blind>0)fxDraw('quang',2,loopF(9),B.x,cy-24*sc,135*sc,Math.min(1,B.blind*2));
  if(B.burn)fxDraw('hoa',1,loopF(9),B.x,cy-8*sc,165*sc,Math.min(1,B.burn.t*1.5)*.9);
  if(B.par>0)fxDraw('loi',1,loopF(12),B.x,cy,170*sc,.9);
- if(B.frz>0){const e=B.frz0-B.frz,f=e<.25?0:B.frz>.4?1:2;fxDraw('bang',2,f,B.x,B.y-62*sc,170*sc,.85,false,1.55)}
+ if(B.frz>0){const e=B.frz0-B.frz,f=e<.25?0:B.frz>.4?1:2;kfx('b2',2,e<.08?0:e<.18?1:B.frz>.14?2:3,B.x,B.y-62*sc,172*sc,.95,0)}
 }
 function drawElemFx(){   // hiệu ứng một lần trên cùng (bùng lửa, sét, phản đòn, dịch chuyển, băng vỡ)
  for(const f of FXA){if(f.follow)continue;const fr=Math.min(3,Math.floor(f.t/f.dur*4));fxDraw(f.k,f.row,fr,f.x,f.y,f.s,1,f.flip)}

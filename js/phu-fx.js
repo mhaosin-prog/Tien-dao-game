@@ -13,7 +13,7 @@ function pxDraw(k,row,f,x,y,s,a=1,clip=0){const S=PX_SH[k],im=PX_IMG[k],c=S[1];i
  ctx.globalAlpha=ga}
 const pxPlay=(k,row,x,y,s,dur,o={})=>PXF.push(Object.assign({k,row,x,y,s,dur,t:0},o));
 const pxLoop=(t,fps=9)=>Math.floor(t*fps)%5;   // hàng lặp dùng 5 khung đầu
-const phuUnder=()=>BUFF['phu-dt']>0,phuHid=()=>phuUnder()||P.dh>0||AO.t>0&&!AO.sw,phuHide=()=>phuUnder()||PX.hide>0;
+const phuUnder=()=>BUFF['phu-dt']>0,phuHid=()=>phuUnder()||P.dh>0||P.tx>0||AO.t>0&&!AO.sw,phuHide=()=>phuUnder()||PX.hide>0;
 // ===== bắt đầu dùng phù =====
 const PH_THROW={dinh:1,hoa:1,loi:1};
 function usePhu(id){const {k,q}=ITEMS[id].phu,no=s=>{toast(s);return false};
