@@ -192,7 +192,7 @@ const kBoost=()=>{const d=P.ks&&KPD[P.ks.k];return !d?2:d.ult?2.6:2+Math.max(0,d
 function kHit(b,mul,o={}){
  if(!b||b.st==='dead')return;mul*=o.bst||kBoost();const pb=B;B=b;if(o.el)mul*=elPow(o.elk||(P.ks&&KPD[P.ks.k]&&kEls(KPD[P.ks.k])[0]));   // công pháp thuộc tính: nhân theo % cảm ứng thuộc tính đó
  const crit=Math.random()*100<ST.crT;let dm=ST.atkT*mul*curKM()*tpDmgMul()*(crit?ST.cd/100:1);dm=Math.max(1,Math.round(dm*defMul(ST.atkT,voidDef(b.def||0)*(1-(o.pier||0)))));
- if(o.elk)kpImpact(b,o);hitBoar(dm,{raw:1,kb:o.kb||18,stun:o.stun&&!b.boss?o.stun*(o.el?Math.sqrt(elSup(b)):1):0,crit,heavy:o.heavy});if(o.after&&b.st!=='dead')o.after(b,dm);B=pb;
+ kpImpact(b,o);hitBoar(dm,{raw:1,kb:o.kb||18,stun:o.stun&&!b.boss?o.stun*(o.el?Math.sqrt(elSup(b)):1):0,crit,heavy:o.heavy});if(o.after&&b.st!=='dead')o.after(b,dm);B=pb;
 }
 const inCone=(b,x,y,a,r,half)=>{const dx=b.x-x,dy=b.y-y,dd=Math.hypot(dx,dy);if(dd>r+boarR(b))return false;let df=Math.atan2(dy,dx)-a;while(df>Math.PI)df-=6.2832;while(df<-Math.PI)df+=6.2832;return Math.abs(df)<half||dd<boarR(b)+20};
 const inLane=(b,x,y,ux,uy,len,w)=>{const rx=b.x-x,ry=b.y-y,al=rx*ux+ry*uy,sd=Math.abs(rx*uy-ry*ux);return al>-20&&al<len+boarR(b)&&sd<w/2+boarR(b)};

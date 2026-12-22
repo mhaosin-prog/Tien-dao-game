@@ -1,25 +1,6 @@
 // Công pháp hệ Kim: xuyên giáp, chảy máu, xích khoá, khiên chuông. Cần linh căn Kim.
 // Phần đầu file: trạng thái dùng chung cho các hệ (chảy máu, trúng độc, phá giáp, trói chân, xích).
 for(const [k,f] of [['k1','kpk1'],['k2','kpk2'],['k3','kpk3'],['m1','kpm1'],['m2','kpm2'],['m3','kpm3']]){KP_FX[k]=loadImg('fx/'+f+'.webp');KP_SOLID[k]=k[0]==='k'?.45:.2}
-// ===== hạt phụ: tia thép (kim), lá và cánh hoa (moc), sóng chấn =====
-const KPT=[],KPT_MAX=[60,130,240];
-function kpBurst(ty,x,y,n,pw,o={}){n=Math.round(n*[.35,.7,1][gfxFx()]);for(let i=0;i<n&&KPT.length<KPT_MAX[gfxFx()];i++){const a=o.a!==undefined?o.a+(Math.random()-.5)*(o.w||1):Math.random()*6.283,v=pw*(.35+Math.random()*.9);
- KPT.push({ty,x:x+(Math.random()-.5)*(o.r||10),y:y+(Math.random()-.5)*(o.r||10)*.7,vx:Math.cos(a)*v,vy:Math.sin(a)*v*.75-(ty==='kim'?40:30),t:0,L:ty==='kim'?.28+Math.random()*.34:.7+Math.random()*.8,s:ty==='kim'?1.2+Math.random()*2:4+Math.random()*5,q:Math.random()*6.28,w:(Math.random()-.5)*9,c:ty==='kim'?['#fff6d0','#ffd76a','#e8f2ff','#ffb84a'][i&3]:ty==='hoa'?['#ffc4dc','#ff9cc4','#ffe4ee'][i%3]:['#8ff0a0','#5fd080','#c4f58a'][i%3]})}}
-function kpWave(x,y,r,c,o={}){KPT.push({ty:'song',x,y,r,c,t:0,L:o.L||.42,lw:o.lw||9})}
-function kpFlash(x,y,r,c,L=.16){KPT.push({ty:'loe',x,y,r,c:hexRgb(c),t:0,L})}
-{const _u=updateKP;updateKP=function(dt){_u(dt);for(let i=KPT.length-1;i>=0;i--){const p=KPT[i];p.t+=dt;if(p.t>=p.L){KPT.splice(i,1);continue}if(p.vx===undefined)continue;p.x+=p.vx*dt;p.y+=p.vy*dt;p.q+=p.w*dt;
-  if(p.ty==='kim'){p.vy+=520*dt;p.vx*=1-1.6*dt}else{p.vx*=1-2.6*dt;p.vy=p.vy*(1-2.6*dt)+46*dt;p.x+=Math.sin(p.t*7+p.q)*18*dt}}}}
-{const _d=drawKP;drawKP=function(){_d();if(!KPT.length)return;ctx.save();
- for(const p of KPT){const k=p.t/p.L,a=1-k;
-  if(p.ty==='song'){const e=1-(1-k)**3,r=p.r*e;ctx.globalCompositeOperation='lighter';ctx.strokeStyle=p.c;ctx.globalAlpha=a*.85;ctx.lineWidth=p.lw*a+1;ctx.beginPath();ctx.ellipse(p.x,p.y,r,r*.52,0,0,7);ctx.stroke();ctx.globalAlpha=a*.3;ctx.lineWidth=p.lw*2.6*a+1;ctx.stroke()}
-  else if(p.ty==='loe'){const r=p.r*(.7+.5*k),g=ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,r);g.addColorStop(0,'rgba(255,255,245,'+.7*a+')');g.addColorStop(.35,'rgba('+p.c+','+.42*a+')');g.addColorStop(1,'rgba('+p.c+',0)');ctx.globalCompositeOperation='lighter';ctx.globalAlpha=1;ctx.fillStyle=g;ctx.fillRect(p.x-r,p.y-r,r*2,r*2)}
-  else if(p.ty==='kim'){ctx.globalCompositeOperation='lighter';ctx.globalAlpha=Math.min(1,a*1.6);ctx.strokeStyle=p.c;ctx.lineWidth=p.s;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(p.x-p.vx*.045,p.y-p.vy*.045);ctx.stroke()}
-  else{ctx.globalCompositeOperation='source-over';ctx.globalAlpha=Math.min(1,a*2);ctx.fillStyle=p.c;const c=Math.cos(p.q),s=Math.sin(p.q),w=p.s*(.25+.75*Math.abs(Math.sin(p.t*6+p.q)))*.5;ctx.beginPath();ctx.moveTo(p.x+c*p.s,p.y+s*p.s);ctx.quadraticCurveTo(p.x-s*w,p.y+c*w,p.x-c*p.s,p.y-s*p.s);ctx.quadraticCurveTo(p.x+s*w,p.y-c*w,p.x+c*p.s,p.y+s*p.s);ctx.fill()}}
- ctx.restore()}}
-// mỗi lần đòn hệ Kim / Mộc chạm địch
-function kpImpact(b,o){if(o.elk!=='kim'&&o.elk!=='moc')return;const y=b.y-38*(b.sc||1),a=Math.atan2(b.y-P.y,b.x-P.x);
- if(o.elk==='kim'){kpBurst('kim',b.x,y,o.heavy?16:7,o.heavy?420:290,{a,w:2.2});kpFlash(b.x,y,o.heavy?70:42,'#ffd27a')}
- else{kpBurst('la',b.x,y,o.heavy?11:5,o.heavy?260:180);if(o.heavy)kpBurst('hoa',b.x,y,5,220);kpFlash(b.x,y,o.heavy?62:38,'#7dffa0')}}
 const kO=(el,o={})=>Object.assign({el:1,elk:el},o);
 function kpDot(b,k,t,dps,c){if(b.st==='dead')return;b.kdot=b.kdot||{};b.kdot[k]={t,dps:Math.max(1,dps),tk:0,c}}   // cùng loại: làm mới, không cộng dồn
 function kpRoot(b,t){if(b.st==='dead')return;if(b.boss){b.slow=Math.max(b.slow||0,t);b.slowK=.5;return}if(b.ccImm>0)return;t*=Math.sqrt(elSup(b));b.stun=Math.max(b.stun||0,t);b.ccImm=t+3;b.rootT=b.rootT0=t}
