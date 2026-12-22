@@ -4,26 +4,27 @@ const EL2_FX={};for(const k of ['kim','moc','thuy','hoa','tho','loi','loic','am'
 const EL2_SOLID={tho:1,loic:1};   // ảnh có nền trong suốt (vẽ thường), còn lại vẽ cộng sáng
 const ROOT_POW={hoanmy:1.5,thien:1.5,dia:1.25,huyen:1,hoang:.8};   // linh căn càng tinh thuần chiêu càng mạnh
 const EL2={
- kim:{n:'Kim Nhận Phong Bạo',t:'fan',rg:520,cost:.35,cd:9},
- moc:{n:'Đằng Mạn Triền Thân',t:'point',rg:380,r:115,cost:.35,cd:12},
- thuy:{n:'Thủy Long Ba',t:'lane',rg:520,w:150,cost:.35,cd:10},
- hoa:{n:'Liệt Diễm Cầu',t:'point',rg:450,r:125,cost:.35,cd:10},
- tho:{n:'Địa Thứ Đột',t:'lane',rg:470,w:110,cost:.35,cd:11},
- loi:{n:'Thiên Lôi Giáng',t:'target',rg:460,r:70,cost:.4,cd:13},
- bang:{n:'Hàn Băng Lĩnh Vực',t:'self',r:210,cost:.4,cd:14},
+ kim:{n:'Kim Nhận Phong Bạo',t:'fan',rg:520,cost:70,cd:9},
+ moc:{n:'Đằng Mạn Triền Thân',t:'point',rg:380,r:115,cost:70,cd:12},
+ thuy:{n:'Thủy Long Ba',t:'lane',rg:520,w:150,cost:70,cd:10},
+ hoa:{n:'Liệt Diễm Cầu',t:'point',rg:450,r:125,cost:70,cd:10},
+ tho:{n:'Địa Thứ Đột',t:'lane',rg:470,w:110,cost:70,cd:11},
+ loi:{n:'Thiên Lôi Giáng',t:'target',rg:460,r:70,cost:85,cd:13},
+ bang:{n:'Hàn Băng Lĩnh Vực',t:'self',r:210,cost:85,cd:14},
 };
 const ES2={cd:{},prevS:false,told:0},E2=[];let AIM=null;
 const exOwn=k=>P.lv>=7&&k!=='am'&&elOwn(k);
 const elPow=()=>P.root?ROOT_POW[P.root.tier]||1:1;
-const stealthOn=()=>!!(EL.am&&P.lv>=7&&!(ES.reveal>0));
+const stealthOn=()=>!!(EL.am&&P.lv>=7&&!(ES.reveal>0))||(typeof phuHid==='function'&&phuHid());
 function elReveal(){if(EL.am&&P.lv>=7)ES.reveal=3}
 function fx2(k,row,f,x,y,s,a=1,rot=0,flip=false){const img=EL2_FX[k];if(!img.complete||a<=0)return;
  ctx.save();ctx.globalAlpha=Math.min(1,a);if(!EL2_SOLID[k])ctx.globalCompositeOperation='lighter';ctx.translate(x,y);if(rot)ctx.rotate(rot);if(flip)ctx.scale(-1,1);
  ctx.drawImage(img,f*256,row*256,256,256,-s/2,-s/2,s,s);ctx.restore()}
 const fx1=(k,row,x,y,s,dur=.45,rot=0)=>E2.push({k:'fx',img:k,row,x,y,s,dur,rot,t:0});
 // sát thương chiêu: Tấn Công × hệ số × sức mạnh linh căn, trừ Phòng Thủ yêu thú; khống chế bị cảnh giới áp chế
+const EX_BOOST=2.2;   // chiêu ngoại phóng có hồi chiêu và tốn Linh Khí nên phải mạnh hơn hẳn đánh thường
 function exHit(b,mul,o={}){
- if(!b||b.st==='dead')return 0;const pb=B;B=b;
+ if(!b||b.st==='dead')return 0;mul*=EX_BOOST;const pb=B;B=b;
  const crit=Math.random()*100<ST.crT;let d=ST.atkT*mul*elPow()*tpDmgMul()*(crit?ST.cd/100:1);d=Math.max(1,Math.round(d*defMul(ST.atkT,voidDef(b.def||0))));
  const st=o.stun&&!b.boss?o.stun*Math.sqrt(elSup(b)):0;
  hitBoar(d,{el:1,raw:1,kb:o.kb||14,stun:st,crit,heavy:o.heavy});
@@ -69,7 +70,7 @@ function cast2(k,a){
  if(!FIGHT()){toast('Chiêu ngoại phóng chỉ dùng khi chiến đấu ở Hoang Dã, Mỏ Linh Thạch');return}
  if(P.ko>0||P.lock)return;
  if(ES2.cd[k]>0){toast(S.n+' đang hồi, chờ '+Math.ceil(ES2.cd[k])+' giây');return}
- const c=ST.mp*S.cost*tpElCost();if(P.mp<c){toast('Linh Khí không đủ (cần '+Math.ceil(c)+')');return}
+ const c=S.cost*elCastTier()*tpElCost();if(P.mp<c){toast('Linh Khí không đủ (cần '+Math.ceil(c)+')');return}
  aimUpdate(a);P.mp-=c;ES2.cd[k]=S.cd;setMed(0);elReveal();
  const ang=a.ang,ux=Math.cos(ang),uy=Math.sin(ang);
  if(k!=='bang')P.dir=Math.abs(ux)>=Math.abs(uy)?(ux>0?'right':'left'):(uy>0?'down':'up');
@@ -88,7 +89,7 @@ function cast2(k,a){
 function updateEl2(dt){
  for(const k in ES2.cd)if(ES2.cd[k]>0)ES2.cd[k]-=dt;
  if(ES.reveal>0)ES.reveal-=dt;
- const s=stealthOn();if(s!==ES2.prevS){ES2.prevS=s;fx1('am',s?0:1,P.x,P.y-62,230,.5);if(s)SFX.play('perfect')}
+ const s=!!(EL.am&&P.lv>=7&&!(ES.reveal>0));if(s!==ES2.prevS){ES2.prevS=s;fx1('am',s?0:1,P.x,P.y-62,230,.5);if(s)SFX.play('perfect')}
  if(s)for(const b of BOARS)if(b.st==='chase'&&b.st!=='dead'){b.st=b.guard||b.boss?'home':'idle';b.tm=1.5}   // mất dấu
  if(P.lv>=7&&!ES2.told&&P.root){ES2.told=1;banner.s='Linh khí ngoại phóng';banner.t=3;toast('Luyện Khí Hậu Kỳ: giữ biểu tượng thuộc tính để ngắm, thả tay để tung chiêu ngoại phóng')}
  if(AIM&&AIM.on)aimUpdate(AIM);

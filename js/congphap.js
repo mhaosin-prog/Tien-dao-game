@@ -184,8 +184,9 @@ function kpCast(i,man){
  if(d.ult){banner.s='✦ '+d.n+' ✦';banner.t=1.8;KULT=.9;shake(3,.25)}   // tuyệt kỹ: tên chiêu lớn, màn hình tối lại thoáng chốc
 }
 // sát thương công pháp: Tấn Công × hệ số, trừ Phòng Thủ (vẫn tính luyện Tấn Công và hiệu ứng thuộc tính đang bật)
+const kBoost=()=>{const d=P.ks&&KPD[P.ks.k];return !d?2:d.ult?2.6:2+Math.max(0,d.cd-5)*.25};   // công pháp có hồi chiêu: mạnh hơn hẳn đánh thường
 function kHit(b,mul,o={}){
- if(!b||b.st==='dead')return;const pb=B;B=b;if(o.el)mul*=elPow();   // công pháp thuộc tính: nhân theo phẩm linh căn
+ if(!b||b.st==='dead')return;mul*=kBoost();const pb=B;B=b;if(o.el)mul*=elPow();   // công pháp thuộc tính: nhân theo phẩm linh căn
  const crit=Math.random()*100<ST.crT;let dm=ST.atkT*mul*curKM()*tpDmgMul()*(crit?ST.cd/100:1);dm=Math.max(1,Math.round(dm*defMul(ST.atkT,voidDef(b.def||0))));
  hitBoar(dm,{raw:1,kb:o.kb||18,stun:o.stun&&!b.boss?o.stun*(o.el?Math.sqrt(elSup(b)):1):0,crit,heavy:o.heavy});if(o.after&&b.st!=='dead')o.after(b,dm);B=pb;
 }
@@ -194,7 +195,7 @@ const inLane=(b,x,y,ux,uy,len,w)=>{const rx=b.x-x,ry=b.y-y,al=rx*ux+ry*uy,sd=Mat
 function each(f){if(FIGHT())for(const b of BOARS)if(b.st!=='dead')f(b)}
 let KMUL=0;   // hệ số cảnh giới lĩnh ngộ của chiêu đang gây sát thương (0 = lấy theo chiêu đang thi triển)
 const curKM=()=>KMUL||(P.ks&&typeof kpDmgMul==='function'?kpDmgMul(P.ks.k):1);
-function dumHit(x,y,r,mul){if(scene==='home'&&Math.hypot(DUM.x-x,(DUM.y-y)*1.4)<r+30){DUM.wb=.45;floats.push({x:DUM.x,y:DUM.y-DUM.h-10,t:.8,s:'-'+Math.round(ST.atkT*mul*curKM())});SFX.play('hit')}}
+function dumHit(x,y,r,mul){if(scene==='home'&&Math.hypot(DUM.x-x,(DUM.y-y)*1.4)<r+30){DUM.wb=.45;floats.push({x:DUM.x,y:DUM.y-DUM.h-10,t:.8,s:'-'+Math.round(ST.atkT*mul*curKM()*kBoost())});SFX.play('hit')}}
 const fxK=(sh,row,f0,f1,x,y,s,dur,rot,o={})=>KPR.push(Object.assign({k:'fx',sh,row,f0,f1,x,y,s,dur,rot,t:0},o));
 function kpEvent(K,d){   // thời điểm ra đòn của từng chiêu
  const a=K.a,ux=Math.cos(a),uy=Math.sin(a),cx=P.x,cy=P.y;

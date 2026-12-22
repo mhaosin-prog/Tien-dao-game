@@ -4,7 +4,11 @@
 const EL_KEYS=['kim','moc','thuy','hoa','tho','loi','am','bang'],EL_FX={};
 for(const k of EL_KEYS)EL_FX[k]=loadImg('fx/'+k+'.webp');
 const EL={};   // thuộc tính đang bật
-const EL_COST={kim:.03,moc:.035,thuy:.03,hoa:.03,loi:.03,am:.035,bang:.03};   // phần Linh Khí tối đa tiêu hao mỗi giây
+// Linh Khí tiêu hao là con số cố định (không theo % tối đa). Bản cơ bản (tầng 1–6) nhẹ, bản nâng cao Hậu Kỳ (tầng 7–8) tốn hơn, từ tầng 9 và Đỉnh Phong đã thuần thục nên tốn ít lại.
+const EL_COST={kim:1.5,moc:2,thuy:1.5,hoa:1.5,loi:1.5,am:2,bang:1.5};   // Linh Khí mỗi giây (cơ bản)
+const elTier=()=>P.lv>=9?1.25:P.lv>=7?2:1,elCastTier=()=>P.lv>=9?.9:P.lv>=7?1.3:1;
+const elCps=k=>EL_COST[k]*elTier()*(k==='am'&&P.lv>=7?1.25:1)*tpElCost();   // Ám từ tầng 7 là tàng hình: 5/giây ở tầng 7–8, 3,1/giây từ tầng 9
+const elNum=v=>String(Math.round(v*10)/10).replace('.',',');
 // số thuộc tính bật cùng lúc theo kỳ: Sơ Kỳ 1, Trung Kỳ 2, Hậu Kỳ 3, Đỉnh Phong 4
 const elMax=()=>P.lv>=1?[1,2,3,4][phaseIdx(P.lv)]:0;
 // cảnh giới áp chế: đánh yêu thú cao tầng hơn thì tỉ lệ khống chế / phản đòn giảm một nửa mỗi tầng chênh lệch
@@ -13,7 +17,7 @@ const EL_INFO={
  kim:'Kim Cương Hộ Thể: Phòng Thủ +25%',moc:'Mộc Sinh: hồi 1,5% Sinh Lực mỗi giây',thuy:'Thủy Nhu: giảm 15% sát thương nhận',
  hoa:'Hỏa Viêm: đòn trúng bùng lửa, thiêu đốt 3 giây',tho:'Thổ Tường: dựng tường đất chặn yêu thú',
  loi:'Lôi Đình: có tỉ lệ làm tê liệt, hiếm khi giáng sét',am:'Ám Ảnh: có tỉ lệ phản đòn, nguy cấp thì dịch chuyển · Hư Vô (luôn có): bỏ qua 30% phòng thủ, đôi khi xuyên toàn bộ; hạ yêu thú hút lại linh khí',bang:'Hàn Băng: đòn trúng làm chậm, có tỉ lệ đóng băng'};
-const THO_COST=.25,THO_CD=12,THO_T=8,THO_HP=4;   // tường đất: tốn 25% Linh Khí, hồi 12 giây, đứng 8 giây, chịu 4 đòn (đòn tông tính 2)
+const THO_COST=50,THO_CD=12,THO_T=8,THO_HP=4;   // tường đất: tốn 50 Linh Khí, hồi 12 giây, đứng 8 giây, chịu 4 đòn (đòn tông tính 2)
 const ES={thoCd:0,amCd:0,heal:0,kimHit:0,thuyHit:0,thuyFlip:0,wall:null};
 const FXA=[];   // hiệu ứng chạy một lần
 const elOwn=k=>!!(P.root&&P.lv>=1&&P.root.el.includes(k));
@@ -32,20 +36,20 @@ function elToggle(k){
  if(ST.mp<=0)return;
  if(k==='tho'){castWall();return}
  if(EL[k]){delete EL[k];if(k==='kim')refreshStats();return}
- if(P.mp<ST.mp*EL_COST[k]*2){toast('Linh Khí không đủ');return}
+ if(P.mp<elCps(k)*2){toast('Linh Khí không đủ');return}
  const on=Object.keys(EL).length;if(on>=elMax()){toast('Luyện Khí '+phaseOf(P.lv)+' chỉ vận được '+elMax()+' thuộc tính cùng lúc');return}
  EL[k]=1;if(k==='kim')refreshStats();
- SFX.play('absorb');if(k==='am'&&P.lv>=7)toast('Ám Ảnh Ẩn Thân: tàng hình, mọi yêu thú không phát hiện · tấn công sẽ lộ thân 3 giây · tốn 5% Linh Khí/giây');
- else toast(EL_INFO[k]+' · tốn '+Math.round(EL_COST[k]*1000)/10+'% Linh Khí/giây');
+ SFX.play('absorb');if(k==='am'&&P.lv>=7)toast('Ám Ảnh Ẩn Thân: tàng hình, mọi yêu thú không phát hiện · tấn công sẽ lộ thân 3 giây · tốn '+elNum(elCps(k))+' Linh Khí/giây');
+ else toast(EL_INFO[k]+' · tốn '+elNum(elCps(k))+' Linh Khí/giây');
  spark(P.x,P.y-60,ELI[k].c,10,80,.8,30);
 }
 // ===== Thổ: tường đất =====
 function castWall(){
  if(!FIGHT()){toast('Tường đất chỉ dùng khi chiến đấu ở Hoang Dã, Mỏ Linh Thạch');return}
  if(ES.thoCd>0){toast('Thổ Tường đang hồi, chờ '+Math.ceil(ES.thoCd)+' giây');return}
- if(P.mp<ST.mp*THO_COST){toast('Linh Khí không đủ (cần '+Math.ceil(ST.mp*THO_COST)+')');return}
+ const thoC=THO_COST*elCastTier()*tpElCost();if(P.mp<thoC){toast('Linh Khí không đủ (cần '+Math.ceil(thoC)+')');return}
  const v=V[P.dir],x=P.x+v[0]*95,y=P.y+v[1]*70;
- P.mp-=ST.mp*THO_COST;ES.thoCd=THO_CD;
+ P.mp-=thoC;ES.thoCd=THO_CD;
  ES.wall={x,y,side:P.dir==='left'||P.dir==='right',t:0,hp:THO_HP,st:'rise'};
  shake(3,.2);dust(x,y-2,10,0,0,90,1.2);SFX.play('fall');
 }
@@ -106,7 +110,7 @@ function updateElem(dt){
  while(Object.keys(EL).length>elMax()){const k=Object.keys(EL).pop();delete EL[k];refreshStats()}
  for(const k in EL){
   if(!elOwn(k)){delete EL[k];continue}
-  const c=(k==='am'&&P.lv>=7?.05:EL_COST[k])*ST.mp*dt*tpElCost();   // Ám tầng 7: tàng hình tốn 5%/giây
+  const c=elCps(k)*dt;
   if(P.mp<c){delete EL[k];if(k==='kim')refreshStats();toast('Linh Khí cạn, '+ELI[k].n+' tự tắt');continue}
   P.mp-=c;
  }

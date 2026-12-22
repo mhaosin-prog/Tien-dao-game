@@ -10,10 +10,7 @@ const SC_NAME={home:'Gia Viên',town:'Thanh Vân Trấn',wild:'Hoang Dã',mine:'
 let wildMini=null;
 function buildWildMini(){
  if(!atlasImg.complete)return null;const k=8/TL,c=document.createElement('canvas');c.width=MW*8;c.height=MH*8;const g=c.getContext('2d');
- const t=(n,x,y)=>{const r=A[n];if(r)g.drawImage(atlasImg,r[0]+3,r[1]+3,r[2]-6,r[3]-6,x*8,y*8,8.6,8.6)};
- for(let y=0;y<MH;y++)for(let x=0;x<MW;x++)t(GR[y*MW+x],x,y);
- for(const o of OV)t(o.n,o.x,o.y);for(const o of WALL)t(o.n,o.x,o.y);
- for(const b of BRG){const r=A[b[0]];g.drawImage(atlasImg,r[0],r[1],r[2],r[3],b[1]*k,b[2]*k,b[3]*k,b[4]*k)}
+ if(!riverImg.naturalWidth||!paintWild(g,0,0,WW,WH,k))return null;g.setTransform(1,0,0,1,0,0);
  for(const o of WOBJ){const r=A[o.n];g.drawImage(atlasImg,r[0],r[1],r[2],r[3],(o.x-o.w/2)*k,(o.y-o.h)*k,o.w*k,o.h*k)}
  return c;
 }

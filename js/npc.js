@@ -16,32 +16,43 @@ const NPC_WP=[[1360,520],[1180,640],[1540,640],[1360,760],[1360,950],[1360,1150]
 let npcInit=0;
 function initNPC(){
  npcInit=1;let i=0;
- for(let k=NPC_WP.length-1;k>=0;k--)if(!walkTown(NPC_WP[k][0]*TSC,NPC_WP[k][1]*TSC))NPC_WP.splice(k,1);   // bỏ điểm rơi vào chỗ chặn
+ for(let k=NPC_WP.length-1;k>=0;k--)if(npcGrid()[((NPC_WP[k][1]/4)|0)*TOWN_GW+((NPC_WP[k][0]/4)|0)])NPC_WP.splice(k,1);   // bỏ điểm rơi vào chỗ chặn
  for(const n of NPCS){n.x*=TSC||1;n.y*=TSC||1;n.t=Math.random()*4;
   if(n.walk){const w=NPC_WP[(i*7+3)%NPC_WP.length];i++;n.x=w[0]*TSC;n.y=w[1]*TSC;n.dir='down';n.path=null;n.wait=1+Math.random()*3;n.mv=0}}
 }
+// lưới đi của dân làng: như lưới va chạm nhưng bỏ thêm mọi ô mà mái nhà, tán cây, cổng che mất người, nên dân không còn lúc ẩn lúc hiện
+let NGRID=null;
+function npcGrid(){
+ if(NGRID)return NGRID;if(!OCCS){if(!townImg.naturalWidth)return TGRID;buildOcc()}
+ const G=Uint8Array.from(TGRID),gw=TOWN_GW,H=SH/TSC;
+ for(const o of OCCS){let I;try{I=o.c.getContext('2d').getImageData(0,0,o.c.width,o.c.height)}catch(e){continue}
+  const w=o.c.width,h=o.c.height,op=(x,y)=>{x=Math.round(x-o.x0);y=Math.round(y-o.y0);return x>=0&&y>=0&&x<w&&y<h&&I.data[(y*w+x)*4+3]>120};
+  for(let cy=Math.max(0,o.y0/4|0);cy<Math.min(TOWN_GH,(o.y1+H)/4);cy++)for(let cx=Math.max(0,(o.x0-20)/4|0);cx<Math.min(gw,(o.x1+20)/4);cx++){const i=cy*gw+cx;if(G[i])continue;
+   const px=cx*4+2,py=cy*4+2,b=o.bot[Math.max(0,Math.min(o.bot.length-1,((px-o.x0)/4)|0))];if(b<=py)continue;
+   for(const dx of [-12,0,12])for(const k of [.08,.35,.6,.85])if(op(px+dx,py-H*k)){G[i]=1}}}
+ return NGRID=G}
 // tìm đường trên lưới va chạm (BFS 4 hướng), trả về dãy ô
 let NPB=null;
 function npcPath(sx,sy,tx,ty){
- const gw=TOWN_GW,gh=TOWN_GH,a=((sy/TSC/4)|0)*gw+((sx/TSC/4)|0),b=((ty/TSC/4)|0)*gw+((tx/TSC/4)|0);
- if(TGRID[a]||TGRID[b])return null;
+ const NG=npcGrid(),gw=TOWN_GW,gh=TOWN_GH,a=((sy/TSC/4)|0)*gw+((sx/TSC/4)|0),b=((ty/TSC/4)|0)*gw+((tx/TSC/4)|0);
+ if(NG[a]||NG[b])return null;
  if(!NPB||NPB.n!==gw*gh)NPB={n:gw*gh,prev:new Int32Array(gw*gh),q:new Int32Array(gw*gh),seen:new Uint32Array(gw*gh),gen:0};
  const S=NPB,prv=S.prev,q=S.q,seen=S.seen,g=++S.gen;let h=0,e=0;q[e++]=a;prv[a]=a;seen[a]=g;
  while(h<e){const c=q[h++];if(c===b)break;const x=c%gw;
-  if(x+1<gw&&seen[c+1]!==g&&!TGRID[c+1]){seen[c+1]=g;prv[c+1]=c;q[e++]=c+1}
-  if(x>0&&seen[c-1]!==g&&!TGRID[c-1]){seen[c-1]=g;prv[c-1]=c;q[e++]=c-1}
-  if(c+gw<gw*gh&&seen[c+gw]!==g&&!TGRID[c+gw]){seen[c+gw]=g;prv[c+gw]=c;q[e++]=c+gw}
-  if(c-gw>=0&&seen[c-gw]!==g&&!TGRID[c-gw]){seen[c-gw]=g;prv[c-gw]=c;q[e++]=c-gw}}
+  if(x+1<gw&&seen[c+1]!==g&&!NG[c+1]){seen[c+1]=g;prv[c+1]=c;q[e++]=c+1}
+  if(x>0&&seen[c-1]!==g&&!NG[c-1]){seen[c-1]=g;prv[c-1]=c;q[e++]=c-1}
+  if(c+gw<gw*gh&&seen[c+gw]!==g&&!NG[c+gw]){seen[c+gw]=g;prv[c+gw]=c;q[e++]=c+gw}
+  if(c-gw>=0&&seen[c-gw]!==g&&!NG[c-gw]){seen[c-gw]=g;prv[c-gw]=c;q[e++]=c-gw}}
  if(seen[b]!==g)return null;
  const p=[];for(let c=b;c!==a;c=prv[c])p.push(c);p.reverse();
  return p.map(c=>[((c%gw)*4+2)*TSC,(((c/gw)|0)*4+2)*TSC]);
 }
-function npcLos(ax,ay,bx,by){const n=Math.ceil(Math.hypot(bx-ax,by-ay)/4);
- for(let i=1;i<=n;i++){const x=ax+(bx-ax)*i/n,y=ay+(by-ay)*i/n;if(!walkTown(x+6,y)||!walkTown(x-6,y)||!walkTown(x,y-4)||!walkTown(x,y+4))return false}return true}
+function npcLos(ax,ay,bx,by){const NG=npcGrid(),n=Math.ceil(Math.hypot(bx-ax,by-ay)/4);
+ for(let i=1;i<=n;i++){const x=ax+(bx-ax)*i/n,y=ay+(by-ay)*i/n;if(NG[((y/TSC/4)|0)*TOWN_GW+((x/TSC/4)|0)]||!walkTown(x+6,y)||!walkTown(x-6,y)||!walkTown(x,y-4)||!walkTown(x,y+4))return false}return true}
 // chặn người chơi đi xuyên NPC đứng yên
 function npcBlock(x,y){if(!npcInit)return false;for(const n of NPCS)if(!n.walk&&((x-n.x)/30)**2+((y-n.y)/13)**2<1)return true;return false}
 function updateNPC(dt){
- if(scene!=='town')return;if(!npcInit)initNPC();
+ if(scene!=='town'||!townImg.naturalWidth)return;if(!npcInit)initNPC();
  for(const n of NPCS){n.t+=dt;
   if(!n.walk){n.near=Math.hypot(P.x-n.x,P.y-n.y);continue}
   if(n.wait>0){n.wait-=dt;n.mv=0;if(n.wait<=0){const w=NPC_WP[(Math.random()*NPC_WP.length)|0];n.path=npcPath(n.x,n.y,w[0]*TSC,w[1]*TSC);n.pi=0;if(!n.path)n.wait=1}continue}

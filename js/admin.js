@@ -64,7 +64,7 @@ adm.addEventListener('pointerdown',e=>{if(e.target===adm)adm.hidden=true});
 // áp dụng mỗi khung (gọi cuối update)
 function updateAdmin(){
  setHid(admBtn,!started);
- if(ADM.sp){P.sp=100;P.tired=0}
+ if(ADM.sp){P.sp=spMax();P.tired=0}
  if(ADM.mp&&ST.mp>0)P.mp=ST.mp;
  if(ADM.cd){skCd=0;ES.thoCd=0;ES.amCd=0;for(const k in ES2.cd)ES2.cd[k]=0;for(const k in PCD)PCD[k]=0;if(typeof KCD!=='undefined')for(const k in KCD)KCD[k]=0}
 }

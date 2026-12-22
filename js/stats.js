@@ -45,13 +45,13 @@ function rollDmg(mul,noWeapon){
 // Phòng Thủ giảm sát thương (chung cho người chơi và yêu thú): nhận = sát thương × A/(A + 0,5×Phòng Thủ), A = Tấn Công bên đánh.
 // Tính theo tỉ lệ nên cảnh giới nào cũng cân: cùng tầng giảm ~20–25%, chênh tầng thì chênh lệch rõ.
 const DEF_K=.5,defMul=(A,D)=>A>0?A/(A+DEF_K*D):1;
-const takeDmg=(d,A)=>Math.max(1,Math.round(d*defMul(A||ST.atk,ST.def)*(BUFF['kim-cang']?.3:1)*(typeof elDmgMul==='function'?elDmgMul():1)*(typeof tpTakeMul==='function'?tpTakeMul(d):1)*(typeof phuTakeMul==='function'?phuTakeMul():1)));
+const takeDmg=(d,A)=>Math.max(1,Math.round(d*defMul(A||ST.atk,ST.def)*(BUFF['kim-cang']?.3:1)*(typeof elDmgMul==='function'?elDmgMul():1)*(typeof tpTakeMul==='function'?tpTakeMul(d):1)));
 const defPct=D=>{const L=Math.max(1,P.lv);return Math.round((1-defMul(23*SER[L],D))*100)};   // % giảm trước yêu thú cùng tầng (hiện trong bảng)   // phòng thủ giảm sát thương nhận vào
 function updateStats(dt){
  if(ST.mp>0)P.mp=Math.min(ST.mp,(P.mp||0)+mpRate()*dt);
  if(P.moving&&P.run&&P.lv>=1){P.trc.run+=dt*trMul();tpOn('phong-hanh','run',dt);if(P.trc.run>=RUN_PER){P.trc.run-=RUN_PER;trainGain('spd')}}else P.trc.run=0;   // phải chạy liên tục mới luyện Tốc Độ
  // thanh thể lực dưới chân: hiện khi đang tiêu hao hoặc đang hồi, ẩn khoảng 1 giây sau khi đầy
- if(P.sp<99.5||P.spd>0)P.spH=1;else if(P.spH>0)P.spH-=dt;
+ if(P.sp<spMax()-.5||P.spd>0)P.spH=1;else if(P.spH>0)P.spH-=dt;
  const want=P.spH>0&&!P.lock?1:0;P.spA+=(want-P.spA)*Math.min(1,dt*(want?10:5));
 }
 // ===== vẽ =====
@@ -64,6 +64,7 @@ function hudBar(x,y,w,h,f,col,txt){
  ctx.fillStyle=col;ctx.fillRect(x+1,y+1,(w-2)*Math.max(0,Math.min(1,f)),h-2);
  hudTxt(txt,x+w/2,y+h/2+.5);
 }
+const spMax=()=>100+15*Math.max(0,Math.min(12,P.lv));   // Thể Lực: Phàm Nhân 100, mỗi tầng +15, tầng 12 là 280
 const spSeg=i=>Math.max(0,Math.min(1,(P.sp-25*i)/25));   // mức đầy của đoạn thể lực thứ i (mỗi đoạn = 25 = 1 lần Phóng)
 const spCol=f=>P.tired?'#8a7a45':f<1?'#c9a93e':'#f2cf4a';
 // góc trên trái: HP (đỏ), Mana (xanh nước, từ Luyện Khí), Thể lực (4 đoạn vàng); số nằm trong thanh
@@ -86,15 +87,15 @@ function drawStatusHUD(L,T){
  hudBar(L,y,w,h,P.hp/ST.hp,'#e0453c',Math.ceil(P.hp)+'/'+ST.hp);y+=h+3;
  if(ST.mp>0){hudBar(L,y,w,h,P.mp/ST.mp,'#2f9ee8',Math.floor(P.mp)+'/'+ST.mp);y+=h+3}
  // thể lực: một thanh mỏng
- const sh=4;ctx.fillStyle='rgba(11,20,22,.82)';ctx.fillRect(L,y,w,sh);ctx.fillStyle=spCol(P.sp>=100?1:.5);ctx.fillRect(L+.5,y+.5,(w-1)*Math.max(0,Math.min(1,P.sp/100)),sh-1);
+ const sh=4;ctx.fillStyle='rgba(11,20,22,.82)';ctx.fillRect(L,y,w,sh);ctx.fillStyle=spCol(P.sp>=spMax()?1:.5);ctx.fillRect(L+.5,y+.5,(w-1)*Math.max(0,Math.min(1,P.sp/spMax())),sh-1);
  if(P.tox>0){y+=sh+2;ctx.fillStyle='rgba(11,20,22,.82)';ctx.fillRect(L,y,w,3);ctx.fillStyle=P.tox>=50?'#c04ad0':'#8a5ab0';ctx.fillRect(L+.5,y+.5,(w-1)*Math.min(1,P.tox/100),2)}   // đan độc: vạch tím mỏng
 }
 // dưới chân nhân vật (toạ độ bản đồ)
 function drawStaminaFeet(){
  if(!(P.spA>.02))return;
- const w=48,h=5,g=2,sw=(w-3*g)/4,x0=P.x-w/2,y=P.y+8;
+ const N=Math.ceil(spMax()/25),g=N>6?1.5:2,h=5,w=Math.min(84,48+(N-4)*6),sw=(w-(N-1)*g)/N,x0=P.x-w/2,y=P.y+8;
  ctx.globalAlpha=P.spA;
- for(let i=0;i<4;i++){const x=x0+i*(sw+g),f=spSeg(i);
+ for(let i=0;i<N;i++){const x=x0+i*(sw+g),f=spSeg(i);
   ctx.fillStyle='rgba(10,16,18,.6)';ctx.fillRect(x-.5,y-.5,sw+1,h+1);
   if(f>0){ctx.fillStyle=spCol(f);ctx.fillRect(x,y,sw*f,h)}}
  ctx.globalAlpha=1;

@@ -6,11 +6,13 @@
 // Mỗi lá: 1 Giấy Phù + 1 Chu Sa + 1 lần bút; Linh Khí rót vào bị tiêu hao thật (Hoàng/Hoàn Mỹ Linh Căn nhiều Linh Khí nên lợi thế).
 const PHU_DEF=[
  {k:'dinh',n:'Định Thân Phù',c:'定',req:26,mp:120,shop:1,eff:'Ném vào yêu thú gần nhất, lá phù dán lên trán, yêu thú đứng cứng',val:['3 giây','3,8 giây','4,6 giây','6 giây']},
- {k:'hoa',n:'Hỏa Phù',c:'火',req:26,mp:100,shop:1,eff:'Ném ra nổ tung thành biển lửa, gây sát thương vùng và thiêu đốt',val:['×2 Tấn Công','×2,6 Tấn Công','×3,2 Tấn Công','×4,2 Tấn Công']},
- {k:'tt',n:'Thần Hành Phù',c:'疾',req:28,mp:120,shop:1,eff:'Dán lên chân, Tốc Độ tăng trong 15 giây',val:['+25 Tốc Độ','+30 Tốc Độ','+38 Tốc Độ','+50 Tốc Độ']},
- {k:'don',n:'Truyền Tống Phù',c:'遁',req:30,mp:200,shop:1,eff:'Hóa thành kim quang, lập tức trở về Gia Viên',val:['Về Gia Viên','Về Gia Viên','Về Gia Viên','Về Gia Viên']},
- {k:'loi',n:'Lôi Phù',c:'雷',req:32,mp:260,shop:0,eff:'Triệu lôi đình giáng xuống tối đa 3 yêu thú gần, gây sát thương và tê liệt',val:['×2,5 Tấn Công','×3 Tấn Công','×3,6 Tấn Công','×4,6 Tấn Công']},
- {k:'ho',n:'Kim Cang Phù',c:'護',req:34,mp:300,shop:0,eff:'Kim quang hộ thể, giảm sát thương phải nhận',val:['−35% · 10 giây','−40% · 13 giây','−45% · 16 giây','−50% · 20 giây']}];
+ {k:'hoa',n:'Hỏa Phù',c:'火',req:26,mp:100,shop:1,eff:'Ném ra nổ tung thành biển lửa, gây sát thương vùng và thiêu đốt',val:['×3,2 Tấn Công','×4 Tấn Công','×5 Tấn Công','×6,5 Tấn Công']},
+ {k:'tt',n:'Tốc Hành Phù',c:'疾',req:28,mp:120,shop:1,eff:'Tự bay lên trán rồi tan thành gió, Tốc Độ tăng trong 15 giây',val:['+25 Tốc Độ','+30 Tốc Độ','+38 Tốc Độ','+50 Tốc Độ']},
+ {k:'don',n:'Truyền Tống Phù',c:'送',req:30,mp:200,shop:1,eff:'Hóa thành kim quang, lập tức trở về Gia Viên',val:['Về Gia Viên','Về Gia Viên','Về Gia Viên','Về Gia Viên']},
+ {k:'loi',n:'Lôi Phù',c:'雷',req:32,mp:260,shop:0,eff:'Triệu lôi đình giáng xuống tối đa 3 yêu thú gần, gây sát thương và tê liệt',val:['×4 Tấn Công','×4,8 Tấn Công','×5,8 Tấn Công','×7,5 Tấn Công']},
+ {k:'ao',n:'Ảo Ảnh Phù',c:'幻',req:30,mp:220,shop:1,eff:'Bản thân tàng hình, để lại ảo ảnh đứng đấm đá đánh lừa yêu thú',val:['5 giây','6 giây','7 giây','9 giây']},
+ {k:'dt',n:'Độn Thổ Phù',c:'遁',req:34,mp:280,shop:0,eff:'Chui xuống đất 10 giây, chạy cực nhanh, đòn thường không trúng; chỉ bị ngắt khi choáng hoặc tự dừng',val:['+70 Tốc Độ','+80 Tốc Độ','+95 Tốc Độ','+120 Tốc Độ']},
+ {k:'ho',n:'Kim Cang Phù',c:'護',req:34,mp:300,shop:0,eff:'Khiên vàng bao quanh thân, chịu đòn thay trong 20 giây hoặc tới khi vỡ',val:['Khiên 40% Sinh Lực','Khiên 55% Sinh Lực','Khiên 75% Sinh Lực','Khiên 100% Sinh Lực']}];
 const PHD={};for(const d of PHU_DEF)PHD[d.k]=d;
 const PH_BUT=[null,{n:'Trúc Bút',uses:10,tol:1,rate:0,price:60},{n:'Ngọc Bút',uses:25,tol:1.15,rate:0,price:400},{n:'Kim Long Bút',uses:60,tol:1.3,rate:3,price:2400}];
 const PH_IMG={an:loadImg('phu/phu-an.png'),sheet:loadImg('phu/paper-sheet.webp'),strip:loadImg('phu/paper-strip.webp'),brush:loadImg('phu/tool-brush.png'),knife:loadImg('phu/tool-knife.png'),ink:loadImg('phu/tool-ink.png'),fx:loadImg('phu/fx.webp')};
@@ -39,8 +41,8 @@ ITEMS['td-phu']={id:'td-phu',name:'Từ Điển Phù Đồ',cat:'phuong',type:'B
 const PH_SURL={};function phStripUrl(k){if(PH_SURL[k])return PH_SURL[k];const c=document.createElement('canvas');c.width=120;c.height=Math.round(120/PH_AR);drawTalisman(c.getContext('2d'),k,0,0,120,null);try{return PH_SURL[k]=c.toDataURL('image/png')}catch(_){return ''}}
 const PHU_BUY=[ITEMS['phu-an'],ITEMS['lps-book'],ITEMS['phu-but-1'],ITEMS['phu-but-2'],ITEMS['phu-but-3']].concat(PHU_DEF.filter(d=>d.shop).map(d=>ITEMS['pdt-'+d.k]));
 const PHU_MATS=[ITEMS['phu-giay'],ITEMS['phu-chusa']];
-// boss rơi Tàn Phù Đồ Lôi / Kim Cang 50%
-{const _sd=spawnDrops;spawnDrops=function(x,y,L,boss,wolf){_sd(x,y,L,boss,wolf);if(boss&&B&&B.boss&&Math.random()<.5){const a=Math.random()*6.28;DROPS.push({id:'pdt-'+(Math.random()<.5?'loi':'ho'),n:1,x,y:y+4,vx:Math.cos(a)*80,vy:Math.sin(a)*40,z:0,vz:300,t:0})}}}
+// boss rơi Tàn Phù Đồ Lôi / Kim Cang / Độn Thổ 50%
+{const _sd=spawnDrops;spawnDrops=function(x,y,L,boss,wolf){_sd(x,y,L,boss,wolf);if(boss&&B&&B.boss&&Math.random()<.5){const a=Math.random()*6.28;DROPS.push({id:'pdt-'+['loi','ho','dt'][(Math.random()*3)|0],n:1,x,y:y+4,vx:Math.cos(a)*80,vy:Math.sin(a)*40,z:0,vz:300,t:0})}}}
 // ===== chữ Hán: vẽ từ dữ liệu nét =====
 const HZP={};const hzPaths=c=>HZP[c]||(HZP[c]=HZ[c].s.map(s=>new Path2D(s)));
 function hzFill(g,c,x,y,S,col,from=0,to=99){   // vẽ chữ c trong ô vuông (x,y) cạnh S
@@ -66,45 +68,27 @@ function drawTalisman(g,k,x,y,w,ink,o={}){const L=phLayout(w),d=PHD[k],red=o.red
  return L.h}
 // biểu tượng phù và lá phù dán trên quái (vẽ khi giấy đã tải)
 const PH_STK={};
-for(const k of ['tt','ho'])ITEMS['dan-phu-'+k]={id:'dan-phu-'+k,name:PHD[k].n,_img:loadImg('phu/i-phu.png'),nosel:1};
+for(const k of ['tt','ho','ao','dt'])ITEMS['dan-phu-'+k]={id:'dan-phu-'+k,name:PHD[k].n,_img:loadImg('phu/i-phu.png'),nosel:1};
 function phMakeIcons(){for(const d of PHU_DEF){
  const s=document.createElement('canvas');s.width=60;s.height=Math.round(60/PH_AR);drawTalisman(s.getContext('2d'),d.k,0,0,60,null,{seal:false});PH_STK[d.k]=s;
  for(const q of PH_QV){const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d'),w=46,h=w/PH_AR;
   if(q>0){g.save();g.shadowColor=PQ_COL[q];g.shadowBlur=14+q*4;g.fillStyle=PQ_COL[q];g.globalAlpha=.55;g.fillRect(64-w/2,64-h/2,w,h);g.restore()}
   g.save();g.translate(64,64);g.rotate(-.12);drawTalisman(g,d.k,-w/2,-h/2,w,null);g.restore();
   const it=ITEMS['phu-'+d.k+'-'+q];try{it.icon=c.toDataURL('image/png')}catch(_){}it._img=c}}
- for(const k of ['tt','ho']){const im=new Image();im.onload=()=>{ITEMS['dan-phu-'+k]._img=im};im.src=ITEMS['phu-'+k+'-0'].icon}   // biểu tượng hiệu lực trên thanh trạng thái
+ for(const k of ['tt','ho','ao','dt']){const im=new Image();im.onload=()=>{ITEMS['dan-phu-'+k]._img=im};im.src=ITEMS['phu-'+k+'-0'].icon}   // biểu tượng hiệu lực trên thanh trạng thái
  if(typeof charPanel!=='undefined')charPanel.refresh()}
 {let n=0;const ok=()=>{if(++n===1)phMakeIcons()};if(PH_IMG.strip.complete)ok();else PH_IMG.strip.addEventListener('load',ok)}
 // ===== dùng phù =====
-const PH_FLY=[],PH_CD={t:0};
+const PH_CD={t:0};   // động tác, đường bay và hiệu ứng từng loại phù: phu-fx.js
 const phTargets=r=>FIGHT()?BOARS.filter(b=>b.st!=='dead'&&Math.hypot(b.x-P.x,(b.y-P.y)*1.3)<r).sort((a,b)=>Math.hypot(a.x-P.x,a.y-P.y)-Math.hypot(b.x-P.x,b.y-P.y)):[];
-let PH_HO=1;const phuTakeMul=()=>BUFF['phu-ho']?PH_HO:1;let PH_TT=0;
+let PH_TT=0;
 {const _m=buffMod;buffMod=function(s){_m(s);if(BUFF['phu-tt'])s.spd+=PH_TT}}
-function usePhu(id){const {k,q}=ITEMS[id].phu,d=PHD[k],no=s=>{toast(s);return false};
- if(PH_CD.t>0)return no('Vừa dùng phù, chờ '+PH_CD.t.toFixed(1).replace('.',',')+' giây');
- if(k==='dinh'||k==='hoa'||k==='loi'){const T=phTargets(k==='loi'?330:300);if(!T.length)return no('Không có yêu thú nào ở gần');
-  if(k==='loi'){T.slice(0,3).forEach((b,i)=>setTimeout(()=>phLoi(b,q),i*140));floats.push({x:P.x,y:P.y-150,t:1,s:'Lôi Phù!',c:'#e0c8ff'})}
-  else PH_FLY.push({k,q,b:T[0],x:P.x,y:P.y-60,sx:P.x,sy:P.y-60,t:0,d:.28});SFX.play('swing')}
- else if(k==='tt'){PH_TT=[25,30,38,50][q];addBuff('phu-tt',15);fxPlay('kim',1,P.x,P.y-62,200,.5,{follow:1});floats.push({x:P.x,y:P.y-150,t:1.2,s:'Thần Hành +'+PH_TT+' Tốc Độ',c:'#bfffd0'});SFX.play('dash')}
- else if(k==='ho'){PH_HO=[.65,.6,.55,.5][q];addBuff('phu-ho',[10,13,16,20][q]);fxPlay('kim',1,P.x,P.y-62,230,.6,{follow:1});ringFx(P.x,P.y-40,'#ffd84a',20,120,.6,4);floats.push({x:P.x,y:P.y-150,t:1.2,s:'Kim Cang Hộ Thể',c:'#ffe08a'});SFX.play('perfect')}
- else if(k==='don'){if(scene==='home')return no('Đang ở Gia Viên rồi');if(FD.to)return no('Đang chuyển cảnh');
-  ringFx(P.x,P.y-30,'#ffe08a',10,140,.7,5);spark(P.x,P.y-60,'#ffe08a',30,120,.9,40);SFX.play('ascend');floats.push({x:P.x,y:P.y-150,t:1,s:'Truyền Tống!',c:'#ffe08a'});setTimeout(()=>goScene('home'),350)}
- PH_CD.t=1.2;return true}
-function phHit(b,mul,o={}){const pb=B;B=b;hitBoar(Math.max(1,Math.round(ST.atkT*mul*defMul(ST.atkT,voidDef(b.def||0)))),Object.assign({raw:1,el:1},o));B=pb}
-function phLoi(b,q){if(b.st==='dead')return;fxPlay('loi',2,b.x,b.y-150,340,.55);shake(5,.25);SFX.play('crack');phHit(b,[2.5,3,3.6,4.6][q],{kb:10});if(b.st!=='dead'){const pb=B;B=b;b.ccImm=0;paralyze(1.5);B=pb}}
-function phArrive(f){const b=f.b,q=f.q;if(b.st==='dead')return;
- if(f.k==='dinh'){const D=[3,3.8,4.6,6][q]*(b.boss?.5:1);b.stun=Math.max(b.stun||0,D);b.phuStk=D;b.phuK='dinh';floats.push({x:b.x,y:b.y-BSH*(b.sc||1)-30,t:1.1,s:'Định Thân!',c:'#ffe08a'});SFX.play('hitH');shake(2,.1)}
- else if(f.k==='hoa'){const x=b.x,y=b.y;fx1('hoa',1,x,y-40,300,.5);shake(5,.3);SFX.play('hitH');ringFx(x,y-20,'#ff7a3a',20,130,.5,5);spark(x,y-30,'#ff9a4a',24,140,.7,30);
-  for(const e of phTargets(9999))if(Math.hypot(e.x-x,(e.y-y)*1.3)<130){phHit(e,[2,2.6,3.2,4.2][q],{kb:30,heavy:1});if(e.st!=='dead')e.burn={t:3,dps:Math.max(1,ST.atkT*.25*(1+q*.3)),tk:0}}}}
 function phuUpdate(dt){if(PH_CD.t>0)PH_CD.t-=dt;
- for(let i=PH_FLY.length-1;i>=0;i--){const f=PH_FLY[i];f.t+=dt;const k=Math.min(1,f.t/f.d),b=f.b,tx=b.x,ty=b.y-BSH*(b.sc||1)*.75;f.x=f.sx+(tx-f.sx)*k;f.y=f.sy+(ty-f.sy)*k-Math.sin(k*Math.PI)*40;if(k>=1){PH_FLY.splice(i,1);phArrive(f)}}
  for(const b of BOARS)if(b.phuStk>0){b.phuStk-=dt;if(b.st==='dead'||b.stun<=0)b.phuStk=0}
  qsTick(dt)}
 {const _u=updatePills;updatePills=function(dt){_u(dt);phuUpdate(dt)}}
 {const _f=boarFxFront;boarFxFront=function(){_f();if(B.phuStk>0&&B.st!=='dead'){const im=PH_STK[B.phuK];if(!im)return;const sc=B.sc||1,w=17*sc,h=w/PH_AR,x=B.x+(B.dir==='left'?-14:14)*sc,y=B.y-BSH*sc*.78,fl=Math.sin(t0*9)*.08;
  ctx.save();ctx.translate(x,y);ctx.rotate(fl);ctx.globalAlpha=Math.min(1,B.phuStk*2);ctx.drawImage(im,-w/2,0,w,h);ctx.restore()}}}
-{const _d=drawFxTop;drawFxTop=function(){_d();if(!PH_FLY.length)return;ctx.save();for(const f of PH_FLY){const im=PH_STK[f.k];if(!im)continue;ctx.save();ctx.translate(f.x,f.y);ctx.rotate(f.t*18);ctx.drawImage(im,-9,-23,18,46);ctx.restore()}ctx.restore()}}
 {const _p=usePill;usePill=function(id){return ITEMS[id]&&ITEMS[id].phu?usePhu(id):_p(id)}}
 // ===== ô dùng nhanh (2 ô): đan dược hoặc phù =====
 P.qs=[null,null];

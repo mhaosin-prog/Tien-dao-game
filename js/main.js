@@ -35,7 +35,7 @@ function loop(now){
  if(P.moving&&P.run){P.sp=Math.max(0,P.sp-RUN_COST*dt);P.spd=.8;if(P.sp<=0)P.tired=1}
  else if(P.dash>0)P.spd=.8;
  else if(P.spd>0)P.spd-=dt;
- else P.sp=Math.min(100,P.sp+(P.med?30:P.moving?12:20)*(BUFF['thong-mach']?1.3:1)*tpSpMul()*dt);
+ else P.sp=Math.min(spMax(),P.sp+(P.med?30:P.moving?12:20)*(spMax()/100)**.5*(BUFF['thong-mach']?1.3:1)*tpSpMul()*dt);
  setCls(dashBtn,'dis',P.sp<dashCost());
  checkPortal();
  if(scene==='wild'&&!FD.to){const dx=P.x/TL-CX,dy=P.y/TL-CY;let r=Math.abs(dx)>Math.abs(dy)?(dx>0?'Đông · Rừng Trúc':'Tây · Thâm Lâm Cổ Thụ'):(dy>0?'Nam · Sông Suối':'Bắc · Sơn Cốc');if(Math.hypot(dx,dy)<6)r='Ngã Tư Hoang Dã';if(typeof inBossZone==='function'&&inBossZone(P.x,P.y))r='Huyết Nha Lĩnh · Khu Boss';if(r!==curR){curR=r;banner.s=r;banner.t=3}}
@@ -65,15 +65,15 @@ function loop(now){
  const CB=curCombo(),lunge=P.atk>0?Math.sin((1-P.atk/P.atkT)*Math.PI)*(CB?CB.lunge:8):0,v=V[P.dir];
  const bob=P.moving?-Math.abs(Math.sin(P.t*(P.run?12:8)*Math.PI/2))*(P.run?3:2):0;
  const sq=1;let dl=0;if(P.dash>0){const e=DASH_T-P.dash;if(e>=.08&&e<.32)dl=Math.sin((e-.08)/.24*Math.PI)*16}
- const drawP=()=>{drawRootBack();elemBack();if(stealthOn())ctx.globalAlpha=.3;sprite(P.x+v[0]*lunge,P.y+v[1]*lunge,P.dir==='left',bob-dl,sq,sq);ctx.globalAlpha=1;drawRootFront();elemFront();drawStone();slash();slashDummy()};
+ const drawP=()=>{if(phuHide()){phuHideDraw();return}drawRootBack();elemBack();if(stealthOn())ctx.globalAlpha=.3;sprite(P.x+v[0]*lunge,P.y+v[1]*lunge,P.dir==='left',bob-dl,sq,sq);ctx.globalAlpha=1;drawRootFront();elemFront();drawStone();slash();slashDummy()};
  drawBoarLanes();   // đường tông của yêu thú, vẽ trên mặt đất
  drawBossGround();   // khu boss, vết nứt, vòng Gầm Chấn
  drawLockRing();   // mục tiêu đang khoá
  drawEl2Ground();drawKPGround();drawWildHerbs();   // thảm lửa, lĩnh vực băng, chỉ báo ngắm chiêu ngoại phóng
  const NV=scene==='town'?npcVisible():null,OF=NV?townOccItems([P].concat(NV)):null;
- (scene==='home'?[{y:P.y,f:drawP},{y:GATE_Y,f:drawGate},{y:DUM.y,f:drawDummy}].concat(farmItems(),furnItems()):OF?[{y:P.y,f:drawP}].concat(NV.map(n=>({y:n.y,f:()=>drawNPC(n)})),OF.items):[{y:P.y,f:drawP}].concat(BOARS.filter(b=>b.x>VIEW.x0-150&&b.x<VIEW.x1+150&&b.y>VIEW.y0&&b.y<VIEW.y1+200).map(b=>({y:b.st==='dead'?-1:b.y,f:()=>{B=b;drawBoar()}})),visObjs(),dropItems())).concat(elemItems()).sort((a,b)=>a.y-b.y).forEach(drawSafe);
+ (scene==='home'?[{y:P.y,f:drawP},{y:GATE_Y,f:drawGate},{y:DUM.y,f:drawDummy}].concat(farmItems(),furnItems()):OF?[{y:P.y,f:drawP}].concat(NV.map(n=>({y:n.y,f:()=>drawNPC(n)})),OF.items):[{y:P.y,f:drawP}].concat(BOARS.filter(b=>b.x>VIEW.x0-150&&b.x<VIEW.x1+150&&b.y>VIEW.y0&&b.y<VIEW.y1+200).map(b=>({y:b.st==='dead'?-1:b.y,f:()=>{B=b;drawBoar()}})),visObjs(),dropItems(),phuDecoyItem())).concat(elemItems()).sort((a,b)=>a.y-b.y).forEach(drawSafe);
  drawElemFx();drawBossTop();drawEl2Top();   // hiệu ứng thuộc tính chạy một lần (bùng lửa, sét, phản đòn…)
- if(OF&&OF.ghost){ctx.globalAlpha=.4;sprite(P.x+v[0]*lunge,P.y+v[1]*lunge,P.dir==='left',bob-dl,sq,sq);ctx.globalAlpha=1}   // đứng sau nhà: hiện bóng mờ
+ if(OF&&OF.ghost&&!phuHide()){ctx.globalAlpha=.4;sprite(P.x+v[0]*lunge,P.y+v[1]*lunge,P.dir==='left',bob-dl,sq,sq);ctx.globalAlpha=1}   // đứng sau nhà: hiện bóng mờ
  if(scene==='town'){drawShopSigns();drawNPCTags()}drawMineSigns();
  drawSwords();drawKP();drawFxTop();drawKUlt();drawPickBar();drawTitle();
  ctx.fillStyle='#16282b';ctx.fillRect(P.x-22,P.y-SH-10,44,6);

@@ -3,16 +3,22 @@ function setMed(v){P.med=v?1:0;medBtn.classList.toggle('on',!!v)}
 function toggleMed(){if(!started||P.lock)return;if(P.med)setMed(0);else if(!P.ks&&P.skill<=0&&P.atk<=0&&P.rec<=0&&P.hurt<=0&&P.ko<=0&&P.dash<=0)setMed(1)}
 // Đánh: tay không / thương 1 đòn; vũ khí có combo (kiếm) đánh liên hoàn 3 đòn, bấm tiếp trong lúc hoặc ngay sau đòn trước
 P.atkT=.5;P.cs=-1;P.cq=0;P.cwin=0;P.agap=0;P.atkHeld=0;P.rec=0;P.sw=0;P.pdg=0;P.stepF=-1;P.hitSet=new Set();
-const curCombo=()=>P.weapon&&P.weapon.combo?P.weapon.combo[P.cs]:null;
+// Tay không: đấm trái → đấm phải → đá quét ngang (khung hình trong player-attack: 0 đấm trái, 1 đấm phải, 2 đá, 3 thu tay)
+const FIST={pitch:1.2,rec:.2,missRec:.2,gap:.16,combo:[
+ {t:.28,fr:[3,0,0,0],hit:[.25,.8],mul:.8,reach:58,rad:74,lunge:7,kb:14,stop:.035,stun:.1},
+ {t:.28,fr:[3,1,1,1],hit:[.25,.8],mul:.9,reach:62,rad:74,lunge:9,kb:16,stop:.035,stun:.1},
+ {t:.44,fr:[1,2,2,2,3],hit:[.22,.8],mul:1.5,reach:74,rad:88,lunge:12,kb:42,stop:.07,stun:.3,heavy:1}]};
+const wpnC=()=>P.weapon||FIST;
+const curCombo=()=>{const W=wpnC();return W.combo?W.combo[P.cs]||null:null};
 function startAtk(step){
  setMed(0);P.hit=0;P.hitSet.clear();P.cq=0;P.sw=0;
- const C=P.weapon&&P.weapon.combo;
+ const C=wpnC().combo;
  if(C){P.cs=step;P.atkT=C[step].t}else{P.cs=-1;P.atkT=ATKT}
  P.atk=P.atkT;
 }
 function attack(){
  if(paused||P.lock||P.ks||P.skill>0||P.hurt>0||P.ko>0||P.dash>0||P.rec>0)return;
- const C=P.weapon&&P.weapon.combo;
+ const C=wpnC().combo;
  if(P.atk>0){if(C&&P.cs<C.length-1&&1-P.atk/P.atkT>.4)P.cq=1;return}   // xếp hàng đòn kế
  startAtk(C&&P.cwin>0&&P.cs<C.length-1?P.cs+1:0);
 }
@@ -22,7 +28,7 @@ function updateAtk(dt){
  if(P.agap>0){P.agap-=dt;if(P.agap<=0&&P.atkHeld&&P.atk<=0)attack()}   // giữ nút: hết chuỗi nghỉ chút rồi đánh lại
  if(P.atk<=0)return;
  P.atk-=dt;
- const W=P.weapon,CC=curCombo(),e=1-Math.max(0,P.atk)/P.atkT;
+ const W=wpnC(),CC=curCombo(),e=1-Math.max(0,P.atk)/P.atkT;
  if(!P.sw&&e>=Math.max(0,(CC?CC.hit[0]:.25)-.15)){P.sw=1;   // tiếng vung gió + bụi dưới chân khi ra đòn
   SFX.play('swing',W?W.pitch*(1+P.cs*.06):1.15);const v=V[P.dir];dust(P.x-v[0]*8,P.y-2,2,v[0]*50,0,30,.8)}
  if(P.atk<=0){P.atk=0;const C=W&&W.combo;
@@ -43,7 +49,7 @@ function dash(){
 // Phóng có khoảnh khắc bất tử: từ 0,03 tới 0,36 giây đầu không bị trúng đòn
 function dashInv(){if(P.dash<=0)return false;const e=DASH_T-P.dash;return e>=.03&&e<.36}
 function perfectDodge(){   // né đúng lúc đòn đánh tới: hoàn thể lực và chậm thời gian một chút
- if(P.pdg)return;P.pdg=1;P.sp=Math.min(100,P.sp+DASH_COST);slowMo(.4);SFX.play('perfect');
+ if(P.pdg)return;P.pdg=1;P.sp=Math.min(spMax(),P.sp+DASH_COST);slowMo(.4);SFX.play('perfect');
  floats.push({x:P.x,y:P.y-150,t:.7,s:'Né!',c:'#bfeee0'});
 }
 const ATKT=.5;
@@ -59,6 +65,7 @@ function sprite(x,y,flip,bob,sx,sy){
  else if(P.skill>0){const e=SKT-P.skill;f=e<.6?0:e<.8?1:e<1?2:3;src=skillImg;cw=SCW}
   else if(P.dash>0){const e=DASH_T-P.dash;f=e<.08?0:e<.2?1:e<.32?2:3;src=dashImg;cw=DCW}
  else if(A){f=atkFrame();if(P.weapon){src=P.weapon.img;cw=P.weapon.cw}else{src=atkImg;cw=ACW}}
+ else if(P.rec>0&&!P.weapon){f=3;src=atkImg;cw=ACW}
  else if(P.rec>0&&P.weapon){f=3;src=P.weapon.img;cw=P.weapon.cw}   // giữ thế thu đòn khi đang hồi
  else if(P.moving&&P.run){f=Math.floor(P.t*12)%4;const R=P.weapon&&P.weapon.run;src=R?R[0]:runImg;cw=R?R[1]:RCW}
  else{f=Math.floor(P.t*(P.moving?8:3.5))%4;const S=P.weapon&&(P.moving?P.weapon.walk:P.weapon.idle);src=S?S[0]:P.moving?walk:img;cw=S?S[1]:CW}
