@@ -800,3 +800,53 @@ body:not(.playing) #qsBar,body.rootlock #qsBar{display:none}
 #dash{touch-action:none;transition:translate .14s ease-out,box-shadow .12s}
 #dash.drag{transition:box-shadow .12s;box-shadow:0 0 0 3px #bff5e4,0 0 18px #7fe6c8;filter:brightness(1.2)}
 #dash.cancel{box-shadow:0 0 0 3px #ff7a6a,0 0 14px #ff5a4a;filter:none}
+
+/* ===== bảng Linh Căn · Kinh Mạch ===== */
+#lcBtn{position:fixed;left:calc(110px + env(safe-area-inset-left,0px));top:calc(82px + env(safe-area-inset-top,0px));width:54px;height:54px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0;font-size:9px;font-weight:600;cursor:pointer}
+#lcBtn svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+body:not(.playing) #lcBtn,body.rootlock #lcBtn{display:none}
+#cpRoot{cursor:pointer}
+#lcP{position:fixed;inset:0;z-index:35;display:flex;align-items:center;justify-content:center;background:rgba(5,10,11,.74);padding:8px calc(8px + env(safe-area-inset-right,0px)) 8px calc(8px + env(safe-area-inset-left,0px))}
+#lcP[hidden]{display:none}
+.lcbox{width:min(780px,100%);height:min(400px,100%);display:flex;flex-direction:column;background:linear-gradient(#142225,#0b1416);border:2px solid var(--gold);border-radius:14px;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.6)}
+.lcbar{flex:none;display:flex;align-items:center;height:36px;border-bottom:1px solid rgba(217,180,90,.35);color:var(--gold);font-weight:800;font-size:14px}
+.lcbar .lct{flex:none;width:41%;padding-left:12px;box-sizing:border-box}.lcbar .lct.r{flex:1;width:auto}
+.lcbar small{font-size:11px;color:var(--jade);font-weight:600;margin-left:4px}
+.lcx{flex:none;width:34px;height:28px;margin-right:5px;border-radius:8px;background:rgba(11,20,22,.8);border:1px solid var(--gold);color:var(--gold);font-size:15px;padding:0}
+.lcbody{flex:1;min-height:0;display:flex}
+.lcl{width:41%;box-sizing:border-box;padding:8px 10px;border-right:1px solid rgba(217,180,90,.3);display:flex;flex-direction:column;gap:6px;min-height:0}
+.lchead{display:flex;align-items:baseline;justify-content:space-between}.lchead b{font-size:16px}.lchead span{font-size:11px;color:var(--dim)}
+.lcst{display:flex;gap:5px}.lcst div{flex:1;text-align:center;background:rgba(11,20,22,.6);border:1px solid rgba(127,200,180,.22);border-radius:8px;padding:2px 0}
+.lcst small{display:block;font-size:9.5px;color:var(--dim)}.lcst b{font-size:13px;color:var(--ink)}
+.lcels{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:4px;scrollbar-width:none;touch-action:pan-y}.lcels::-webkit-scrollbar{display:none}.lcels *{touch-action:pan-y}
+.lce{flex:none;display:grid;grid-template-columns:22px 36px 1fr 42px 34px;align-items:center;gap:0 5px;padding:4px 6px;border-radius:8px;background:rgba(11,20,22,.55);border:1px solid color-mix(in srgb,var(--c) 28%,transparent);cursor:pointer}
+.lcels.many{gap:2px}.many .lce{padding:0 6px;min-height:18px}.many .lce img{width:16px;height:16px}.many .lce .br{height:7px}.many~.lclaw{padding:2px 8px}.many~.lclaw small{display:none}
+.lce img{width:21px;height:21px;object-fit:contain}.lce .nm{font-size:12px;font-weight:700;color:var(--c)}
+.lce .br{position:relative;height:9px;border-radius:5px;background:rgba(0,0,0,.55);overflow:hidden}
+.lce .br i{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:linear-gradient(90deg,color-mix(in srgb,var(--c) 45%,#0b1416),var(--c))}
+.lce .br u{position:absolute;top:0;bottom:0;width:1px;background:rgba(255,255,255,.35)}
+.lce .gr{font-size:11px;font-weight:800;text-align:right}.lce>b{font-size:12px;text-align:right;color:var(--ink);font-variant-numeric:tabular-nums}
+.lce p{grid-column:1/-1;margin:3px 0 1px;font-size:10.5px;line-height:1.4;color:#b9cfca}
+.lclaw{flex:none;display:flex;align-items:center;gap:8px;padding:4px 8px;border-radius:8px;border:1px dashed rgba(156,143,114,.45);color:var(--dim)}
+.lclaw img,.lclaw i{width:24px;height:24px;flex:none}.lclaw i{border-radius:50%;border:1px dashed currentColor;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12px;box-sizing:border-box}
+.lclaw b{font-size:12px;display:block}.lclaw small{font-size:10px;line-height:1.3;display:block}
+.lclaw.on{border:1px solid #8a5cc8;background:rgba(90,40,150,.22);color:#d8b8ff}
+.lcnone{margin:auto;color:var(--dim);font-size:13px}
+.lcr{flex:1;min-width:0;display:flex;background:radial-gradient(ellipse at 38% 50%,rgba(127,200,180,.13),transparent 65%)}
+.kmfig{flex:1;min-width:0;display:flex;justify-content:center;gap:2px;padding:5px 2px 3px}
+.kmfig figure{margin:0;flex:1;min-width:0;height:100%;display:flex;flex-direction:column;align-items:center}
+.kmfig svg{flex:1;min-height:0;width:100%;overflow:visible}.kmfig figcaption{font-size:10px;color:var(--dim)}
+.kmb *{fill:rgba(36,66,68,.75);stroke:rgba(159,240,216,.55);stroke-width:1.2}
+.kml{cursor:pointer}.kml path{fill:none;stroke-linecap:round}.kml .hit{stroke:transparent;stroke-width:9}
+.kml .ln{stroke:var(--c);stroke-width:1.5;opacity:.5}.kml circle{fill:var(--c);opacity:.65}
+.kml.on .ln{stroke-width:3;opacity:.95;filter:drop-shadow(0 0 3px var(--c))}.kml.on circle{fill:#fff;stroke:var(--c);stroke-width:1.4;opacity:1}
+.kml .fl{stroke:#fff;stroke-width:1.6;stroke-dasharray:5 22;animation:kmFl 1.3s linear infinite}
+.kml text{font-size:10px;font-weight:700;fill:#fff;paint-order:stroke;stroke:#0b1416;stroke-width:3px;pointer-events:none}
+@keyframes kmFl{to{stroke-dashoffset:-27}}
+.kmb~.dt{fill:rgba(255,224,138,.16);stroke:rgba(255,224,138,.7);stroke-width:1;stroke-dasharray:2 2;pointer-events:none}
+.kmside{flex:none;width:136px;padding:7px 8px 7px 2px;box-sizing:border-box;display:flex;flex-direction:column;gap:5px;min-height:0}
+.kmlist{display:flex;flex-direction:column;gap:3px}
+.kmlist button{display:flex;align-items:center;gap:5px;width:100%;height:21px;padding:0 6px;border-radius:7px;background:rgba(11,20,22,.6);border:1px solid rgba(127,200,180,.2);color:#b9cfca;font-size:10.5px;font-weight:700;text-align:left}
+.kmlist i{width:8px;height:8px;border-radius:50%;background:var(--c);flex:none}.kmlist .on{border-color:var(--c);color:#fff;background:color-mix(in srgb,var(--c) 20%,#0b1416)}
+.kminfo{flex:1;min-height:0;overflow-y:auto;font-size:10px;line-height:1.35;color:#b9cfca}.kminfo b{font-size:12px}.kminfo p{margin:2px 0 3px}.kminfo small{color:var(--dim)}
+#elBar.many{display:grid;grid-template-columns:repeat(5,35px);gap:4px;padding:4px 6px;border-radius:20px}#elBar.many[hidden]{display:none}#elBar.many .elb{width:35px;height:35px}#elBar.many .elb img{width:23px;height:23px}

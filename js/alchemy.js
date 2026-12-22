@@ -85,7 +85,7 @@ function heatBand(p,key){if(!p){const h=hash(key);return [.2+(h%60)/100,.14]}   
  if(p.k==='tay-tuy'||p.k==='tay-linh')return [.86,.09];const g=HEAT_G[p.grp]||[.5,.14];return [g[0]+((hash(p.k)%11)-5)/100,g[1]]}
 const heatName=c=>HEAT_LB[Math.min(4,Math.round(c*4))];
 const DP_F={2:.6,3:.75,4:.9,5:1};
-const fireLinh=()=>P.root&&P.root.el.includes('hoa')&&P.lv>=7,fireDiem=()=>false;
+const fireLinh=()=>rootHas('hoa')&&P.lv>=7,fireDiem=()=>false;
 const mini=document.createElement('div');mini.className='alcmini';mini.hidden=true;alc.querySelector('.alcbox').appendChild(mini);
 const MG={};let mgRaf=0;
 const fitCv=cv=>{const r=cv.parentElement,h=mini.clientHeight-mini.querySelector('.mgt').offsetHeight-22;cv.style.height=Math.max(80,h)+'px';r.style.height=Math.max(80,h)+'px'};

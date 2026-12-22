@@ -4,7 +4,7 @@
 // Bậc cũng là tỉ lệ thành đan. Luyện thành công khi chưa hoàn mỹ (tự đoán đúng các vị "???") → ngộ đạo, đan phương thành Hoàn Mỹ.
 // Giá: đan = tổng giá 5 vị × 2,4 (Thương Nhân bán), thu mua tổng × 1,5. Tàn Phương = 60% giá đan.
 const DP_RECIPE={   // số thứ tự dược liệu Nhất Phẩm (n1-xx)
- 'tu-khi':[1,19,16,10,28],'ngung-khi':[1,4,5,25,10],'linh-tuyen':[28,17,19,1,8],'tay-tuy':[15,20,18,16,30],'tay-linh':[14,15,20,30,21],
+ 'tu-khi':[1,19,16,10,28],'ngung-khi':[1,4,5,25,10],'linh-tuyen':[28,17,19,1,8],'tay-tuy':[15,20,18,16,30],
  'sinh-co':[3,27,11,10,2],'hoi-khi':[1,12,2,28,18],'bo-huyet':[11,26,6,3,10],'song-nguyen':[3,1,11,19,25],'hoi-xuan':[3,15,27,26,17],
  'cuong-luc':[6,22,26,13,24],'thiet-bi':[4,25,24,5,16],'khinh-than':[12,23,2,29,8],'bao-huyet':[22,6,9,13,26],'kim-cang':[25,24,9,4,15],
  'nguyen-linh':[5,23,12,17,19],'thong-mach':[24,23,13,11,7],'luyen-cot':[23,24,5,4,22],'an-tuc':[14,30,7,21,29],'trang-khi':[1,17,28,18,5],'tinh-hoa':[2,9,16,21,27],

@@ -13,6 +13,7 @@ adm.innerHTML=`<div class="admbox"><div class="admbar"><span>⚙️ Hệ Thống
  <div class="admsec">🌱 Linh căn</div>
  <div class="admels" id="admEls"></div>
  <div class="admrow"><span class="admtier" id="admTier"></span><button data-a="root">Áp dụng linh căn</button></div>
+ <div class="admrow"><button id="admPc">🎲 Roll lại % cảm ứng</button><button id="admPc100">💯 Mọi % = 100</button><button id="admLaw">🌀 Quy Tắc Vô</button></div>
  <div class="admsec">🛠️ Tuỳ chỉnh</div>
  <label class="admsw"><input type="checkbox" data-k="sp"><i></i>Vô hạn thể lực</label>
  <label class="admsw"><input type="checkbox" data-k="cd"><i></i>Huỷ hồi chiêu</label>
@@ -25,7 +26,7 @@ adm.innerHTML=`<div class="admbox"><div class="admbar"><span>⚙️ Hệ Thống
  <div class="admrow"><button id="admForge">⚒️ Lò Rèn + Khí Đồ + nguyên liệu</button></div>
  <div class="admrow"><button id="admPhu">🧧 Phù Án + giấy, chu sa, bút, Phù Đồ</button><button id="admPhu2">🧧 +2 mỗi loại phù</button></div>
  <div class="admsec">✨ Thử hiệu ứng · Hư Vô</div>
- <div class="admrow"><button id="admVCine">🌀 Cảnh khai mở Ám</button><button id="admVAura">✨ Hào quang: <b id="admVAuraS">tắt</b></button></div>
+ <div class="admrow"><button id="admVCine">🌀 Cảnh giác ngộ Vô</button><button id="admVAura">✨ Hào quang: <b id="admVAuraS">tắt</b></button></div>
  <div class="admrow"><button id="admVRift">⚡ Hư Vô Trảm</button><button id="admVDev">🌑 Thôn Phệ</button></div>
  <div class="admsec">⚗️ Luyện Đan Sư</div>
  <div class="admgrid" id="admLds"><button data-s="0">Chưa</button>${[1,2,3,4,5,6,7,8,9].map(s=>'<button data-s="'+s+'">'+['','Nhất','Nhị','Tam','Tứ','Ngũ','Lục','Thất','Bát','Cửu'][s]+'</button>').join('')}</div>
@@ -43,7 +44,7 @@ function admRender(){
  const need=expNeed(),f=P.root?Math.min(1,P.exp/need):0;
  document.getElementById('admExpFill').style.width=f*100+'%';
  setTxt(document.getElementById('admExp'),P.root?'Tu vi '+Math.floor(P.exp)+' / '+need:'Chưa khai mở linh căn');
- setTxt(document.getElementById('admNote'),P.root?'Linh căn: '+ROOTS[P.root.tier].n+' · '+P.root.el.map(k=>ELI[k].n).join(', '):'Chỉnh cảnh giới cần khai mở linh căn trước.');
+ setTxt(document.getElementById('admNote'),P.root?'Linh căn: '+ROOTS[P.root.tier].n+' · '+P.root.el.map(k=>ELI[k].n+' '+rootPc(k)+'%').join(', ')+(P.law?' · Quy Tắc Vô':''):'Chỉnh cảnh giới cần khai mở linh căn trước.');
  for(const c of adm.querySelectorAll('input[data-k]'))c.checked=!!ADM[c.dataset.k];
  requestAnimationFrame(admRender);
 }
@@ -69,9 +70,9 @@ function updateAdmin(){
  if(ADM.cd){skCd=0;ES.thoCd=0;ES.amCd=0;for(const k in ES2.cd)ES2.cd[k]=0;for(const k in PCD)PCD[k]=0;if(typeof KCD!=='undefined')for(const k in KCD)KCD[k]=0}
 }
 
-// ===== chọn linh căn tự do: 1 thuộc tính Thiên, 2 Địa, 3–4 Huyền, 5–7 Hoàng, 8 Hoàn Mỹ =====
+// ===== chọn linh căn tự do: 1 thuộc tính Thiên, 2 Địa, 3–4 Huyền, 5–8 Hoàng, 9 Hoàn Mỹ =====
 const ADM_SEL=new Set();
-const tierOf=n=>n===1?'thien':n===2?'dia':n<=4?'huyen':n<=7?'hoang':n===8?'hoanmy':null;
+const tierOf=n=>n===1?'thien':n===2?'dia':n<=4?'huyen':n<=8?'hoang':n===9?'hoanmy':null;
 function admEls(){
  const box=document.getElementById('admEls');
  if(!box.children.length){for(const e of ELEMS){const b=document.createElement('button');b.className='admel';b.dataset.el=e.k;b.style.setProperty('--c',e.c);
@@ -82,22 +83,26 @@ function admEls(){
 function admElsSync(){
  for(const b of document.querySelectorAll('#admEls .admel'))b.classList.toggle('on',ADM_SEL.has(b.dataset.el));
  const n=ADM_SEL.size,t=tierOf(n),el=document.getElementById('admTier');
- el.textContent=n?(t?ROOTS[t].n+' · '+n+' thuộc tính · ×'+fmtN(n===8?5:5/n):'Chọn thuộc tính'):'Chọn thuộc tính';el.style.color=t?ROOTS[t].c:'#ff9a8a';
+ el.textContent=n?(t?ROOTS[t].n+' · '+n+' thuộc tính · ×'+fmtN(n===9?5:5/n):'Chọn thuộc tính'):'Chọn thuộc tính';el.style.color=t?ROOTS[t].c:'#ff9a8a';
 }
 function admApplyRoot(){
  const n=ADM_SEL.size,t=tierOf(n);if(!t){toast('Hãy chọn ít nhất 1 thuộc tính');return}
  if(!P.root&&RT.st!=='ready'&&RT.st!=='card'){toast('Đang khai mở linh căn, chờ xong rồi chỉnh');return}
- const r={tier:t,el:ELEMS.map(e=>e.k).filter(k=>ADM_SEL.has(k))};
+ const r=rootFill({tier:t,el:ELEMS.map(e=>e.k).filter(k=>ADM_SEL.has(k)),pc:Object.assign({},P.root&&P.root.pc)});   // thuộc tính đã có giữ nguyên %
  if(!P.root){P.root=r;RT.res=r;closeCard()}   // phàm nhân: bỏ qua nghi thức, nhận linh căn ngay
- else{P.root=r;for(const k in EL)if(!r.el.includes(k))delete EL[k];refreshStats();elSig=''}
+ else{P.root=r;for(const k in EL)if(k!=='vo'&&!r.el.includes(k))delete EL[k];refreshStats();elSig=''}
  SFX.play('ascend');toast('Linh căn: '+ROOTS[t].n+' · '+r.el.map(k=>ELI[k].n).join(', '));
  for(const k of r.el)spark(P.x,P.y-60,ELI[k].c,8,90,.9,40);
 }
 adm.addEventListener('click',e=>{if(e.target.closest('button[data-a=root]'))admApplyRoot()});
 admBtn.addEventListener('click',()=>{if(started)admEls()});
 
+{const need=()=>{if(P.root)return true;toast('Chưa khai mở linh căn');return false},done=s=>{refreshStats();toast(s)};
+ document.getElementById('admPc').addEventListener('click',()=>{if(!need())return;P.root.pc={};rootFill(P.root);done('Cảm ứng: '+P.root.el.map(k=>ELI[k].n+' '+rootPc(k)+'%').join(', '))});
+ document.getElementById('admPc100').addEventListener('click',()=>{if(!need())return;for(const k of P.root.el)P.root.pc[k]=100;done('Mọi thuộc tính 100%')});
+ document.getElementById('admLaw').addEventListener('click',()=>{if(!need())return;P.law=P.law?null:'vo';if(!P.law)delete EL.vo;done(P.law?'Đã giác ngộ Quy Tắc Vô':'Đã bỏ Quy Tắc Vô')})}
 document.getElementById('admHerb').addEventListener('click',()=>{for(const it of HERBS)invAdd(it.id,5);toast('+5 mỗi loại dược liệu');charPanel.refresh()});
-document.getElementById('admDp').addEventListener('click',()=>{for(const it of DPS)P.dpk[it.dpOf]=[0,1,2,3,4];toast('Từ Điển Đan Phương: đủ 20 Hoàn Mỹ Đan Phương');charPanel.refresh()});
+document.getElementById('admDp').addEventListener('click',()=>{for(const it of DPS)P.dpk[it.dpOf]=[0,1,2,3,4];toast('Từ Điển Đan Phương: đủ mọi Hoàn Mỹ Đan Phương');charPanel.refresh()});
 document.getElementById('admSeed').addEventListener('click',()=>{for(const it of SEEDS)invAdd(it.id,5);toast('+5 mỗi loại hạt giống');charPanel.refresh()});
 
 // thử danh hiệu: đặt thẳng Luyện Đan Sư Nhất → Cửu Tinh (Chưa = bỏ nghề)
@@ -113,11 +118,11 @@ document.getElementById('admGfx').addEventListener('click',()=>openGfx());docume
 document.getElementById('admForge').addEventListener('click',()=>{if(typeof FG_SETS==='undefined')return;invAdd('lo-ren',1);invAdd('lks-book',1);for(const s of FG_SETS)for(const p of FG_P)invAdd('kdt-'+s+'-'+p,4);for(const id of ['da-soi','nanh-soi','quang-dong','quang-sat','da-lon-rung','nanh-lon-rung','linh-khoang','huyet-tinh','yeu-dan-1'])invAdd(id,20);toast('Nhận Lò Rèn, sách Luyện Khí Sư, mỗi món 4 Tàn Đồ, mỗi nguyên liệu ×20');charPanel.refresh()});
 document.getElementById('admGear').addEventListener('click',()=>{for(const it of GEARS)invAdd(it.id,1);toast('Nhận đủ 3 bộ trang bị, mỗi món 4 phẩm');charPanel.refresh()});
 
-// thử hiệu ứng Hư Vô (xem được cả khi linh căn không có Ám)
+// thử hiệu ứng Hư Vô (xem được cả khi chưa giác ngộ Vô)
 {const $a=id=>document.getElementById(id),close=()=>{adm.hidden=true},front=()=>({x:P.x+(V[P.dir][0]<0?-80:80),y:P.y+V[P.dir][1]*40,sc:1});
- const syncA=()=>{$a('admVAuraS').textContent=hasVoid()?'có Ám':VS.force?'bật':'tắt'};syncA();
+ const syncA=()=>{$a('admVAuraS').textContent=hasVoid()?'có Vô':VS.force?'bật':'tắt'};syncA();
  $a('admVCine').addEventListener('click',()=>{close();setTimeout(voidCine,250)});
- $a('admVAura').addEventListener('click',()=>{if(hasVoid()){toast('Linh căn đã có Ám, hào quang luôn bật');return}VS.force=!VS.force;syncA()});
+ $a('admVAura').addEventListener('click',()=>{if(hasVoid()){toast('Đã giác ngộ Vô, hào quang luôn bật');return}VS.force=!VS.force;syncA()});
  $a('admVRift').addEventListener('click',()=>{close();let n=0;const t=front(),go=()=>{voidRift(t);if(++n<3)setTimeout(go,550)};setTimeout(go,250)});
  $a('admVDev').addEventListener('click',()=>{close();setTimeout(()=>voidDevour(front(),1),250)});
  admBtn.addEventListener('click',syncA)}

@@ -91,7 +91,7 @@ function learnTP(id){
  if(!P.root||P.lv<1){toast('Cần đạt Luyện Khí Tầng 1 mới lĩnh ngộ được tâm pháp');return false}
  if(id in P.tp.learned){toast('Đã lĩnh ngộ '+ITEMS[id].name);return false}
  {const d=ITEMS[id].def;if(P.lv<TP_MINLV[d.tier]){toast(d.n+' cần '+(d.tier===1?'Luyện Khí Trung Kỳ (tầng 4)':'Luyện Khí Hậu Kỳ (tầng 7)'));return false}
-  if(d.el&&!P.root.el.includes(d.el)){toast(d.n+' cần linh căn '+EL_NAME[d.el]);return false}}
+  if(d.el&&!rootHas(d.el)){toast(d.n+' cần linh căn '+EL_NAME[d.el]);return false}}
  P.tp.learned[id]=0;if(!P.tp.main){P.tp.main=id;refreshStats()}
  SFX.play('ascend');spark(P.x,P.y-60,'#ffe08a',14,90,.9,40);toast('Lĩnh ngộ '+ITEMS[id].name+(P.tp.main===id?' · đã chủ tu':' · vào tab Công Pháp để chủ tu'));
  return true;

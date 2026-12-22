@@ -55,9 +55,9 @@ const KP_DEF=[
  {k:'son-ha',n:'Sơn Hà Trấn Ngục Thương',w:['Sơn','Hà','Trấn','Ngục'],wt:'thuong',el:'tho',ic:20,ink:'#5a3a10',mp:55,cd:45,T:1,grade:'Hoàng Giai Thượng Phẩm',price:3000,minLv:7,ult:1,
   eff:'Cắm thương xuống đất, núi đá nhốt quái trong vòng 4 giây, gai đá trồi 3 đợt, mỗi đợt ×150%',desc:'Một thương trấn núi sông, đá núi dựng thành ngục, kẻ địch bị nhốt chỉ còn chờ chết.'},
 ];
-const EL_N={kim:'Kim',moc:'Mộc',thuy:'Thủy',hoa:'Hỏa',tho:'Thổ',loi:'Lôi',am:'Ám',bang:'Băng'},EL_EM={tho:'⛰️',loi:'⚡',hoa:'🔥',bang:'❄️',thuy:'🌊',kim:'⚜️',moc:'🌿',am:'🌑'};
+const EL_N={kim:'Kim',moc:'Mộc',thuy:'Thủy',hoa:'Hỏa',tho:'Thổ',loi:'Lôi',am:'Ám',bang:'Băng',quang:'Quang'},EL_EM={tho:'⛰️',loi:'⚡',hoa:'🔥',bang:'❄️',thuy:'🌊',kim:'⚜️',moc:'🌿',am:'🌑',quang:'☀️'};
 const KPS=[],KPD={};
-const kEls=d=>[].concat(d.el||[]),kElN=d=>kEls(d).map(e=>EL_N[e]).join(' + '),hasEls=d=>kEls(d).every(e=>P.root&&P.root.el.includes(e));
+const kEls=d=>[].concat(d.el||[]),kElN=d=>kEls(d).map(e=>EL_N[e]).join(' + '),hasEls=d=>kEls(d).every(rootHas);
 for(const d of KP_DEF){
  const it={id:'kp-'+d.k,k:d.k,def:d,name:d.n,price:d.price||150,cat:'cong',type:'Công Pháp · '+WT_N[d.wt]+(d.el?' · '+kElN(d):''),grp:'Công Pháp · '+WT_N[d.wt],grade:d.grade||'Hoàng Giai Hạ Phẩm',
   icon:'assets/items/book-hoang.webp',main:['Hiệu quả',d.eff],sub:[['Vũ khí',WT_N[d.wt]]].concat(d.el?[['Linh căn cần',kEls(d).map(e=>EL_EM[e]+' '+EL_N[e]).join(' + ')]].concat(d.minLv?[['Cảnh giới cần','Luyện Khí tầng '+d.minLv]]:[]):[],[['Linh Khí / Hồi chiêu',d.mp+' / '+d.cd+' giây'],['Giá','💎 '+(d.price||150)]]),sec2:'✦ Thông tin',
@@ -186,7 +186,7 @@ function kpCast(i,man){
 // sát thương công pháp: Tấn Công × hệ số, trừ Phòng Thủ (vẫn tính luyện Tấn Công và hiệu ứng thuộc tính đang bật)
 const kBoost=()=>{const d=P.ks&&KPD[P.ks.k];return !d?2:d.ult?2.6:2+Math.max(0,d.cd-5)*.25};   // công pháp có hồi chiêu: mạnh hơn hẳn đánh thường
 function kHit(b,mul,o={}){
- if(!b||b.st==='dead')return;mul*=kBoost();const pb=B;B=b;if(o.el)mul*=elPow();   // công pháp thuộc tính: nhân theo phẩm linh căn
+ if(!b||b.st==='dead')return;mul*=kBoost();const pb=B;B=b;if(o.el)mul*=elPow(o.elk||(P.ks&&KPD[P.ks.k]&&kEls(KPD[P.ks.k])[0]));   // công pháp thuộc tính: nhân theo % cảm ứng thuộc tính đó
  const crit=Math.random()*100<ST.crT;let dm=ST.atkT*mul*curKM()*tpDmgMul()*(crit?ST.cd/100:1);dm=Math.max(1,Math.round(dm*defMul(ST.atkT,voidDef(b.def||0))));
  hitBoar(dm,{raw:1,kb:o.kb||18,stun:o.stun&&!b.boss?o.stun*(o.el?Math.sqrt(elSup(b)):1):0,crit,heavy:o.heavy});if(o.after&&b.st!=='dead')o.after(b,dm);B=pb;
 }
@@ -283,16 +283,16 @@ function stepKP(e,dt){
    if(e.d>=400){fxK('quyen',1,3,3,e.x,e.y-50,170,.35,e.a);return false}return true}
   case 'dragon':{const v=950*dt;e.x+=e.ux*v;e.y+=e.uy*v;e.d+=v;e.pt+=v;
    if(e.pt>=170){e.pt=0;if(FIGHT())E2.push({k:'patch',x:e.x,y:e.y,t:0,tk:0})}
-   each(b=>{if(!e.hit.has(b)&&inLane(b,e.x-e.ux*60,e.y-e.uy*60,e.ux,e.uy,120,110)){e.hit.add(b);kHit(b,4,{el:1,kb:70,heavy:1,after:(b,dm)=>{b.burn={t:4,dps:Math.max(1,dm*.06),tk:0}}})}});
+   each(b=>{if(!e.hit.has(b)&&inLane(b,e.x-e.ux*60,e.y-e.uy*60,e.ux,e.uy,120,110)){e.hit.add(b);kHit(b,4,{el:1,elk:'hoa',kb:70,heavy:1,after:(b,dm)=>{b.burn={t:4,dps:Math.max(1,dm*.06),tk:0}}})}});
    if(scene==='home'&&!e.dm&&Math.hypot(DUM.x-e.x,DUM.y-e.y)<80){e.dm=1;dumHit(e.x,e.y,80,4)}
    return e.d<700}
   case 'prison':{e.w+=dt;   // ngục đá: giữ quái trong vòng, 3 đợt gai đá
    for(const b of e.inn){if(b.st==='dead'||b.boss)continue;const dx=b.x-e.x,dy=(b.y-e.y)*1.3,d=Math.hypot(dx,dy),lim=e.R-35;if(d>lim){b.x=e.x+dx/d*lim;b.y=e.y+dy/d*lim/1.3;b.kb=0}}
-   for(const at of [.35,1.65,2.95])if(e.w>=at&&e.w-dt<at){for(const b of e.inn)if(b.st!=='dead'){fxK('tho2',0,0,3,b.x,b.y-55,190,.7,0);kHit(b,1.5,{el:1,kb:6,stun:.5})}shake(3,.15)}
+   for(const at of [.35,1.65,2.95])if(e.w>=at&&e.w-dt<at){for(const b of e.inn)if(b.st!=='dead'){fxK('tho2',0,0,3,b.x,b.y-55,190,.7,0);kHit(b,1.5,{el:1,elk:'tho',kb:6,stun:.5})}shake(3,.15)}
    return e.t<4.3}
   case 'clones':return P.ks===e.K&&e.t<1.5;
   case 'vortex':{const k=e.t;if(k<.6){e.tk+=dt;each(b=>{const dx=e.x-b.x,dy=e.y-b.y,d=Math.hypot(dx,dy*1.2);if(d<230+boarR(b)&&d>20&&!b.boss){const m=Math.min(d-20,260*dt),ox=b.x,oy=b.y;b.x+=dx/d*m;b.y+=dy/d*m;resolve(b,ox,oy,1)}});
-    if(e.tk>=.2){e.tk-=.2;each(b=>{if(Math.hypot(b.x-e.x,(b.y-e.y)*1.2)<120+boarR(b))kHit(b,.3,{el:1,kb:2})})}}return k<.85}
+    if(e.tk>=.2){e.tk-=.2;each(b=>{if(Math.hypot(b.x-e.x,(b.y-e.y)*1.2)<120+boarR(b))kHit(b,.3,{el:1,elk:'thuy',kb:2})})}}return k<.85}
   case 'spear':{const v=900*dt;
    if(!e.back){e.x+=e.ux*v;e.y+=e.uy*v;e.d+=v;if(e.d>=450){e.back=1;e.hit=new Set()}}
    else{const dx=P.x-e.x,dy=P.y-40-e.y,n=Math.hypot(dx,dy)||1;e.a=Math.atan2(dy,dx);e.x+=dx/n*v;e.y+=dy/n*v;if(n<40)return false}

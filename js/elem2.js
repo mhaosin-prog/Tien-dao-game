@@ -1,8 +1,7 @@
 // Linh khí ngoại phóng (từ Luyện Khí Hậu Kỳ, tầng 7): giữ biểu tượng thuộc tính để ngắm, thả để tung chiêu.
-// Ám không có chiêu ngoại phóng: trạng thái bật được nâng thành tàng hình hoàn toàn.
-const EL2_FX={};for(const k of ['kim','moc','thuy','hoa','tho','loi','loic','am','bang'])EL2_FX[k]=loadImg('fx/'+k+'2.webp');
+// Vô không có chiêu ngoại phóng: trạng thái bật được nâng thành tàng hình hoàn toàn.
+const EL2_FX={};for(const k of ['kim','moc','thuy','hoa','tho','loi','loic','bang','quang','am','vo'])EL2_FX[k]=loadImg('fx/'+k+'2.webp');
 const EL2_SOLID={tho:1,loic:1};   // ảnh có nền trong suốt (vẽ thường), còn lại vẽ cộng sáng
-const ROOT_POW={hoanmy:1.5,thien:1.5,dia:1.25,huyen:1,hoang:.8};   // linh căn càng tinh thuần chiêu càng mạnh
 const EL2={
  kim:{n:'Kim Nhận Phong Bạo',t:'fan',rg:520,cost:70,cd:9},
  moc:{n:'Đằng Mạn Triền Thân',t:'point',rg:380,r:115,cost:70,cd:12},
@@ -11,27 +10,30 @@ const EL2={
  tho:{n:'Địa Thứ Đột',t:'lane',rg:470,w:110,cost:70,cd:11},
  loi:{n:'Thiên Lôi Giáng',t:'target',rg:460,r:70,cost:85,cd:13},
  bang:{n:'Hàn Băng Lĩnh Vực',t:'self',r:210,cost:85,cd:14},
+ quang:{n:'Thánh Quang Trụ',t:'point',rg:430,r:115,cost:80,cd:13},
+ am:{n:'Ám Uyên',t:'point',rg:400,r:135,cost:80,cd:14},
 };
 const ES2={cd:{},prevS:false,told:0},E2=[];let AIM=null;
-const exOwn=k=>P.lv>=7&&k!=='am'&&elOwn(k);
-const elPow=()=>P.root?ROOT_POW[P.root.tier]||1:1;
-const stealthOn=()=>!!(EL.am&&P.lv>=7&&!(ES.reveal>0))||(typeof phuHid==='function'&&phuHid());
-function elReveal(){if(EL.am&&P.lv>=7)ES.reveal=3}
+const exOwn=k=>P.lv>=7&&k!=='vo'&&elOwn(k);
+let EPK=null;   // thuộc tính của chiêu đang gây sát thương (để nhân theo % cảm ứng)
+const E2_EL={blade:'kim',wave:'thuy',fball:'hoa',patch:'hoa',spike:'tho',vine:'moc',storm:'loi',field:'bang',holy:'quang',abyss:'am'};
+const stealthOn=()=>!!(EL.vo&&P.lv>=7&&!(ES.reveal>0))||(typeof phuHid==='function'&&phuHid());
+function elReveal(){if(EL.vo&&P.lv>=7)ES.reveal=3}
 function fx2(k,row,f,x,y,s,a=1,rot=0,flip=false){const img=EL2_FX[k];if(!img.complete||a<=0)return;
- ctx.save();ctx.globalAlpha=Math.min(1,a);if(!EL2_SOLID[k])ctx.globalCompositeOperation='lighter';ctx.translate(x,y);if(rot)ctx.rotate(rot);if(flip)ctx.scale(-1,1);
+ ctx.save();ctx.globalAlpha=Math.min(1,a);if(k==='am')ctx.globalCompositeOperation='multiply';else if(!EL2_SOLID[k])ctx.globalCompositeOperation='lighter';ctx.translate(x,y);if(rot)ctx.rotate(rot);if(flip)ctx.scale(-1,1);
  ctx.drawImage(img,f*256,row*256,256,256,-s/2,-s/2,s,s);ctx.restore()}
 const fx1=(k,row,x,y,s,dur=.45,rot=0)=>E2.push({k:'fx',img:k,row,x,y,s,dur,rot,t:0});
 // sát thương chiêu: Tấn Công × hệ số × sức mạnh linh căn, trừ Phòng Thủ yêu thú; khống chế bị cảnh giới áp chế
 const EX_BOOST=2.2;   // chiêu ngoại phóng có hồi chiêu và tốn Linh Khí nên phải mạnh hơn hẳn đánh thường
 function exHit(b,mul,o={}){
  if(!b||b.st==='dead')return 0;mul*=EX_BOOST;const pb=B;B=b;
- const crit=Math.random()*100<ST.crT;let d=ST.atkT*mul*elPow()*tpDmgMul()*(crit?ST.cd/100:1);d=Math.max(1,Math.round(d*defMul(ST.atkT,voidDef(b.def||0))));
+ const crit=Math.random()*100<ST.crT;let d=ST.atkT*mul*elPow(EPK)*tpDmgMul()*(crit?ST.cd/100:1);d=Math.max(1,Math.round(d*defMul(ST.atkT,voidDef(b.def||0))));
  const st=o.stun&&!b.boss?o.stun*Math.sqrt(elSup(b)):0;
  hitBoar(d,{el:1,raw:1,kb:o.kb||14,stun:st,crit,heavy:o.heavy});
  if(st>0&&b.st!=='dead')b.stun=Math.max(b.stun||0,st);
  B=pb;return d;
 }
-function dotHit(b,mul){if(!b||b.st==='dead')return;const pb=B;B=b;hitBoar(Math.max(1,Math.round(ST.atkT*mul*elPow()*defMul(ST.atkT,voidDef(b.def||0)))),{dot:1});B=pb}
+function dotHit(b,mul){if(!b||b.st==='dead')return;const pb=B;B=b;hitBoar(Math.max(1,Math.round(ST.atkT*mul*elPow(EPK)*defMul(ST.atkT,voidDef(b.def||0)))),{dot:1});B=pb}
 const boarR=b=>b.boss?55:20*(b.sc||1);
 function inOval(b,x,y,r){const R=r+boarR(b);return ((b.x-x)/R)**2+((b.y-y)/(R*.6))**2<1}
 function nearBoar(x,y,r){let best=null,bd=r;for(const b of BOARS){if(b.st==='dead')continue;const d=Math.hypot(b.x-x,b.y-y);if(d<bd){bd=d;best=b}}return best}
@@ -83,18 +85,20 @@ function cast2(k,a){
   case 'tho':for(let i=0;i<5;i++)E2.push({k:'spike',x:P.x+ux*(85+i*85),y:P.y+uy*(85+i*85),t:-i*.09,hit:0});break;
   case 'loi':E2.push({k:'storm',tg:a.tg,x:a.px,y:a.py,t:0,n:0});break;
   case 'bang':E2.push({k:'field',t:0,tk:0});break;
+  case 'quang':E2.push({k:'holy',x:a.px,y:a.py,t:0,done:0});break;
+  case 'am':E2.push({k:'abyss',x:a.px,y:a.py,t:0,tk:0,done:0});break;
  }
 }
 // ===== mỗi khung =====
 function updateEl2(dt){
  for(const k in ES2.cd)if(ES2.cd[k]>0)ES2.cd[k]-=dt;
  if(ES.reveal>0)ES.reveal-=dt;
- const s=!!(EL.am&&P.lv>=7&&!(ES.reveal>0));if(s!==ES2.prevS){ES2.prevS=s;fx1('am',s?0:1,P.x,P.y-62,230,.5);if(s)SFX.play('perfect')}
+ const s=!!(EL.vo&&P.lv>=7&&!(ES.reveal>0));if(s!==ES2.prevS){ES2.prevS=s;fx1('vo',s?0:1,P.x,P.y-62,230,.5);if(s)SFX.play('perfect')}
  if(s)for(const b of BOARS)if(b.st==='chase'&&b.st!=='dead'){b.st=b.guard||b.boss?'home':'idle';b.tm=1.5}   // mất dấu
  if(P.lv>=7&&!ES2.told&&P.root){ES2.told=1;banner.s='Linh khí ngoại phóng';banner.t=3;toast('Luyện Khí Hậu Kỳ: giữ biểu tượng thuộc tính để ngắm, thả tay để tung chiêu ngoại phóng')}
  if(AIM&&AIM.on)aimUpdate(AIM);
  if(!FIGHT()){E2.length=0;return}
- for(let i=E2.length-1;i>=0;i--){const e=E2[i];e.t+=dt;if(stepE2(e,dt)===false)E2.splice(i,1)}
+ for(let i=E2.length-1;i>=0;i--){const e=E2[i];e.t+=dt;EPK=E2_EL[e.k]||null;if(stepE2(e,dt)===false)E2.splice(i,1)}EPK=null;
 }
 function stepE2(e,dt){
  switch(e.k){
@@ -131,6 +135,19 @@ function stepE2(e,dt){
     if(e.tg&&e.tg.st!=='dead')exHit(e.tg,1,{kb:6,stun:.5});   // thiên lôi chắc chắn đánh trúng mục tiêu
     else for(const b of BOARS)if(b.st!=='dead'&&Math.hypot(b.x-e.x,(b.y-e.y)*1.3)<EL2.loi.r+boarR(b))exHit(b,1,{kb:6,stun:.5})}
    return e.t<1.75}
+  case 'holy':{   // vòng sáng báo trước, cột sáng giáng xuống: sát thương, lóa mắt, hồi máu cho mình
+   if(!e.done&&e.t>=.55){e.done=1;shake(5,.3);SFX.play('hitH');let n=0;
+    for(const b of BOARS)if(b.st!=='dead'&&inOval(b,e.x,e.y,EL2.quang.r)){n++;exHit(b,1.5,{kb:20,heavy:1});if(b.st!=='dead')blind(b,2.5)}
+    const h=Math.round(ST.hp*(n?.1:.05)*elPow('quang'));if(P.hp<ST.hp&&P.ko<=0){P.hp=Math.min(ST.hp,P.hp+h);floats.push({x:P.x,y:P.y-150,t:1,s:'+'+h,c:'#fff3c0'})}
+    fxPlay('quang',1,P.x,P.y-62,200,.5,{follow:1})}
+   return e.t<1.25}
+  case 'abyss':{const r=EL2.am.r;   // vực tối kéo yêu thú vào giữa, rồi nổ: càng nhiều tầng Ám Thực càng mạnh
+   if(e.t<1.9){for(const b of BOARS)if(b.st!=='dead'&&inOval(b,e.x,e.y,r*1.15)){b.slow=.2;b.slowK=.45;if(b.boss)continue;
+     const dx=e.x-b.x,dy=e.y-b.y,d=Math.hypot(dx,dy),v=Math.min(d,130*Math.sqrt(elSup(b))*dt);if(d>12){const nx=b.x+dx/d*v,ny=b.y+dy/d*v;if(walkOK(nx,ny,1)){b.x=nx;b.y=ny}}}
+    e.tk+=dt;if(e.tk>=.5){e.tk-=.5;for(const b of BOARS)if(b.st!=='dead'&&inOval(b,e.x,e.y,r)){dotHit(b,.15);amAdd(b)}}}
+   else if(!e.done){e.done=1;shake(5,.3);SFX.play('hitH');
+    for(const b of BOARS)if(b.st!=='dead'&&inOval(b,e.x,e.y,r*1.1)){const n=b.amN||0;exHit(b,1.1+.25*n,{kb:14,heavy:1,stun:.6});b.amN=0;b.amT=0}}
+   return e.t<2.5}
   case 'field':{e.tk+=dt;const r=EL2.bang.r;
    for(const b of BOARS)if(b.st!=='dead'&&inOval(b,P.x,P.y,r)){b.slow=.2;b.slowK=.4}
    if(e.tk>=.5){e.tk-=.5;for(const b of BOARS)if(b.st!=='dead'&&inOval(b,P.x,P.y,r))dotHit(b,.15)}
@@ -147,6 +164,8 @@ function drawEl2Ground(){   // dưới nhân vật: thảm lửa, lĩnh vực b�
  if(!FIGHT())return;
  for(const e of E2){
   if(e.k==='patch')fx2('hoa',2,Math.floor(e.t*8)%4,e.x,e.y-30,290,Math.min(1,(3-e.t)*2));
+  else if(e.k==='holy')fx2('quang',1,Math.floor(e.t*8)%4,e.x,e.y-4,300,Math.min(.5,e.t*3)*(e.t>.95?Math.max(0,(1.25-e.t)/.3):1));
+  else if(e.k==='abyss'&&e.t<2)fx2('am',0,Math.floor(e.t*6)%4,e.x,e.y-6,340,Math.min(.95,e.t*4));
   else if(e.k==='field')fx2('bang',0,Math.floor(e.t*6)%4,P.x,P.y-6,480,Math.min(.9,e.t*4));
  }
  const a=AIM;if(!a||!a.on)return;const S=EL2[a.k],col=ELI[a.k].c;
@@ -166,6 +185,8 @@ function drawEl2Top(){   // trên cùng: lưỡi kim, sóng, cầu lửa, gai đ
  if(!FIGHT())return;
  for(const e of E2){
   switch(e.k){
+   case 'holy':if(e.t>.38){const f=e.t<.5?0:e.t<.62?1:e.t<.92?2:3;fx2('quang',0,f,e.x,e.y-128,400,e.t>1.05?Math.max(0,(1.25-e.t)/.2)*.7:.7)}break;
+   case 'abyss':if(e.t>1.75){const f=e.t<1.9?0:e.t<2.08?1:e.t<2.28?2:3;fx2('am',1,f,e.x,e.y-40,350,e.t>2.3?Math.max(0,(2.5-e.t)/.2):.95)}break;
    case 'fx':fx2(e.img,e.row,f4(e.t,e.dur),e.x,e.y,e.s,1,e.rot);break;
    case 'blade':fx2('kim',0,Math.floor(e.t*14)%4,e.x,e.y-50,170,Math.min(1,(EL2.kim.rg-e.d)/80),e.ang);break;
    case 'wave':fx2('thuy',0,Math.floor(e.t*10)%4,e.x,e.y-55,230,Math.min(1,(EL2.thuy.rg-e.d)/90),0,e.ux<0);break;

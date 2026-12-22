@@ -8,7 +8,7 @@ const VET_K={quyen:{c:[255,214,176],r:[78,82,94],w:[19,20,30],sp:[1.8,1.9,2.9],l
  thuong:{c:[255,196,120],r:[102,106,132],w:[14,16,22],sp:[2.2,2.3,0],life:[.32,.34,.34]}};
 const VET_TH={up:[32,0],ur:[6,16],ul:[-6,16],dr:[4,-30],dl:[-4,-30],right:[0,-11],left:[0,-11]};
 const vetRgb={};function vetHex(h){return vetRgb[h]||(vetRgb[h]=[1,3,5].map(i=>parseInt(h.substr(i,2),16)))}
-function vetColor(d,n){const ks=Object.keys(EL);if(!ks.length)return d;const k=ks[n%ks.length];return k==='am'?[168,96,255]:vetHex(ELI[k].c)}
+function vetColor(d,n){const ks=Object.keys(EL);if(!ks.length)return d;const k=ks[n%ks.length];return k==='vo'?[168,96,255]:vetHex(ELI[k].c)}
 {const _s=startAtk;startAtk=function(step){_s(step);vetArm=1}}
 function vetTick(dt){
  for(let i=VET.length-1;i>=0;i--){VET[i].t+=dt;if(VET[i].t>=VET[i].life)VET.splice(i,1)}

@@ -108,7 +108,7 @@ function syncWeapon(){P.weapon=null;for(const id of EQUIP){const it=id&&ITEMS[id
  }
  function renderHead(){
   $('cpName').textContent=P.name||'Vô Danh';$('cpRealm').textContent=realmName();
-  $('cpRoot').innerHTML=P.root?'<b style="color:'+ROOTS[P.root.tier].c+'">'+ROOTS[P.root.tier].n+'</b>'+P.root.el.map(k=>'<span class="rel"><img src="'+withVer('assets/elements/'+k+'.png')+'" alt="">'+ELI[k].n+'</span>').join(''):'<span class="none">Chưa khai mở linh căn</span>';
+  $('cpRoot').innerHTML=P.root?'<b style="color:'+ROOTS[P.root.tier].c+'">'+ROOTS[P.root.tier].n+'</b>'+P.root.el.concat(P.law||[]).map(k=>'<span class="rel"><img src="'+withVer('assets/elements/'+k+'.png')+'" alt="">'+ELI[k].n+'</span>').join(''):'<span class="none">Chưa khai mở linh căn</span>';
   const need=expNeed(),full=P.lv>=LV_MAX&&P.exp>=need;   // thanh tu vi (đã bỏ khỏi màn hình chơi)
   $('cpExpFill').style.width=(P.root?Math.min(1,P.exp/need)*100:0)+'%';
   setTxt($('cpExpTxt'),!P.root?'Chưa khai mở linh căn':full?'Tu vi viên mãn':'Tu vi '+Math.floor(P.exp)+'/'+need+' · +'+fmtN(cultRate())+'/giây khi tu luyện');
