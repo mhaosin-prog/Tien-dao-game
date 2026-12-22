@@ -144,7 +144,7 @@ function syncWeapon(){P.weapon=null;for(const id of EQUIP){const it=id&&ITEMS[id
 })();
 
 // ===== tab Công Pháp: 1 ô Tâm Pháp + 30 ô Công Pháp (hiện tất cả đang khoá, sẽ mở dần theo cảnh giới / công pháp học được) =====
-const CONG_N=80,CONG={tam:null,slots:Array(CONG_N).fill(null),open:0};   // open: số ô đã mở khoá
+const CONG_N=100,CONG={tam:null,slots:Array(CONG_N).fill(null),open:0};   // open: số ô đã mở khoá
 function renderCong(){
  const g=document.getElementById('cgGrid');
  if(!g.children.length)for(let i=0;i<CONG_N;i++){const d=document.createElement('div');d.className='cgslot';d.dataset.i=i;

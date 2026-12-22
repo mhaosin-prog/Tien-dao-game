@@ -51,4 +51,3 @@ kpAdd({k:'huyen-vu',n:'Huyền Vũ Trấn Thế',w:['Huyền','Vũ','Trấn','Th
 function hvBreak(){P.hv=0;fxK('o2',2,3,3,P.x,P.y-60,230,.42,0);kpBurst('da',P.x,P.y-60,24,420,{r:120});SFX.play('shatter')}
 {const _u=updateKP;updateKP=function(dt){_u(dt);if(P.hv>0){P.hvT-=dt;P.hvH-=dt;P.hvA+=dt;if(P.ko>0)P.hv=0;else if(P.hvT<=0)hvBreak()}}}
 {const _f=elemFront;elemFront=function(){_f();if(P.hv>0)kfx('o2',2,Math.floor(P.hvA*5)%3,P.x,P.y-60,186*(P.hvH>0?1.07:1),Math.min(.92,P.hvA*5,P.hvT*2),0)}}
-subBadgeReady(kpBooks);
