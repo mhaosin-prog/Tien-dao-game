@@ -16,12 +16,16 @@ function walkHome(x,y,boar){
 }
 function resolve(o,ox,oy,boar){
  if(walkOK(o.x,o.y,boar))return;
- if(walkOK(o.x,oy,boar)){o.y=oy;return}
- if(walkOK(ox,o.y,boar)){o.x=ox;return}
- // vướng góc chéo: thử lệch hướng đi 30°/55° để trượt theo mép (lối hẹp, cầu xéo)
- const dx=o.x-ox,dy=o.y-oy;
- for(const a of [.52,-.52,.96,-.96]){const c=Math.cos(a),s=Math.sin(a),nx=ox+(dx*c-dy*s)*.9,ny=oy+(dx*s+dy*c)*.9;
-  if(walkOK(nx,ny,boar)){o.x=nx;o.y=ny;return}}
+ const ax=Math.abs(o.x-ox)>.05,ay=Math.abs(o.y-oy)>.05;
+ if(ax&&walkOK(o.x,oy,boar)){o.y=oy;return}
+ if(ay&&walkOK(ox,o.y,boar)){o.x=ox;return}
+ const dx=o.x-ox,dy=o.y-oy,L=Math.hypot(dx,dy);
+ if(boar){for(const a of [.52,-.52,.96,-.96]){const c=Math.cos(a),s=Math.sin(a),nx=ox+(dx*c-dy*s)*.9,ny=oy+(dx*s+dy*c)*.9;if(walkOK(nx,ny,boar)){o.x=nx;o.y=ny;return}}}
+ else if(L>.01){   // người chơi vướng vật nhỏ (gốc cây, đèn, ghế, người, góc tường): dò thử hai bên, lách theo bên thoát nhanh hơn; tường dài thì đứng lại
+  const A=[.52,.96,1.4,1.85],h=Math.atan2(dy,dx),go=(x,y,sd,m)=>{for(const a of A){const nx=x+Math.cos(h+a*sd)*m,ny=y+Math.sin(h+a*sd)*m;if(walkOK(nx,ny))return [nx,ny]}return null};
+  const K=ax&&ay?46:24;let bs=0,bk=99;for(const sd of [1,-1]){let x=ox,y=oy,fw=0;for(let k=1;k<=K;k++){const fx=x+Math.cos(h)*5,fy=y+Math.sin(h)*5;if(walkOK(fx,fy)){x=fx;y=fy;if(++fw>=5){const c=k-(o.sd===sd&&o.sdT>t0-.5?12:0);if(c<bk){bk=c;bs=sd}break}continue}fw=0;const q=go(x,y,sd,5);if(!q)break;[x,y]=q}}
+  if(bs){const q=go(ox,oy,bs,L*.9);if(q){o.sd=bs;o.sdT=t0;o.x=q[0];o.y=q[1];return}}
+  else for(const a of [.52,-.52]){const nx=ox+Math.cos(h+a)*L*.8,ny=oy+Math.sin(h+a)*L*.8;if(walkOK(nx,ny)){o.x=nx;o.y=ny;return}}}
  o.x=ox;o.y=oy;
 }
 const LP={x:P.x,y:P.y};
