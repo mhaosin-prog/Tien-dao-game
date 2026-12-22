@@ -67,12 +67,12 @@ function p8Stand(n,im){
  ctx.drawImage(im,c*w,P8H,w,P8H,-w/2,-P8B,w,P8H);ctx.restore()}
 function p8Pick(){   // [ảnh, hàng, khung, góc, điểm nắm, độ dài] hoặc null nếu tư thế này dùng ảnh cũ
  const dg=D8_DIAG[P.dir],row=P8ROW[P.dir],x=dg?'':'4';
+ if(P.dash>0&&!(P.ko>0||P.hurt>0)){const e=DASH_T-P.dash,k=P.weapon&&P8K&&wType()!=='thuong'&&!wpnOut();return [(k?'vrun':'run')+x,row,e<.08||e>=.34?1:e<.2?0:2]}
  if(!dg&&!P.weapon)return null;   // 4 hướng thẳng tay không: ảnh cũ vốn đã đủ
  if(kpSprite()&&P.weapon)P.wdEnd=P.t+3;
  if(kpSprite()||P.blood>0||P.med||P.skill>0)return null;
  if(P.ko>0){const e=KO_T-P.ko;return ['ko'+x,row,e<.5?1:e<.9?2:e<2.4?3:e<2.8?2:1]}
  if(P.hurt>0)return ['ko'+x,row,0];
- if(P.dash>0)return null;
  const n=!P.weapon?'fist':(wType()==='thuong'?'spear':'sword')+x;
  if(P.atk>0){if(n==='fist')return [n,row,atkFrame()];
   const S=P8F[n][row][Math.min(2,Math.max(0,P.cs))];return [n,row,...S[Math.floor(Math.min(.999,1-P.atk/P.atkT)*S.length)]]}
@@ -88,14 +88,38 @@ function p8Weapon(q){
  ctx.save();ctx.translate(tip?m[2]:m[0],tip?m[3]:m[1]);ctx.rotate((ang===undefined?m[4]:ang)-Math.atan2(vy,vx));ctx.scale(k,k);
  ctx.drawImage(im,-(c[0]+vx*g),-(c[1]+vy*g));ctx.restore();
 }
+// vũ khí khi hai tay bận (niệm phù, quăng phù, tưới cây): kiếm giắt hông, thương cắm bên cạnh
+function p8Hip(x,y,bob){
+ if(!P.weapon||!P8K||!(P.phc||P.ks&&P.ks.k==='f-water'))return;const S=kpSprite();if(!S)return;
+ const H=P8HIP[S[0]===PX_IMG.niem?'niem':S[0]===PX_IMG.quang?'quang':'cast'],d=cardDir(P.dir),m=H[d==='down'?0:d==='up'?1:2][S[3]],s=SH/CH;
+ ctx.save();ctx.translate(x,y);if(D8_LEFT[P.dir])ctx.scale(-1,1);ctx.scale(s,s);
+ if(wType()==='thuong')p8Line(P8K,d==='up'?96:-96,-3,-Math.PI/2,325,0,d!=='up');
+ else if(m){const a=Math.atan2(m[3]-m[1],m[2]-m[0]);ctx.translate(0,bob/s);p8Line(voKey(),m[2],m[3],a,Math.min(205,Math.max(172,Math.hypot(m[2]-m[0],m[3]-m[1]))),1)}
+ ctx.restore()}
+// ===== Phóng: dáng chạy đổ người về trước, bóng mờ phía sau, vệt gió =====
+const DSH={tr:[],on:0,gh:0};
+function dashTrail(){if(P.dash>0){if(!DSH.on||P.dash>DSH.last){DSH.tr.length=0;DSH.on=1;DSH.x0=P.x;DSH.y0=P.y;DSH.sd=Array.from({length:9},()=>[Math.random(),Math.random(),Math.random()])}
+  DSH.last=P.dash;DSH.tr.push([P.x,P.y,P.t]);if(DSH.tr.length>40)DSH.tr.shift()}else DSH.on=0}
+function dashWind(x,y){const e=DASH_T-P.dash,k=e<.06?0:Math.min(1,(e-.06)/.12)*Math.min(1,P.dash/.12);if(k<=0||!DSH.sd)return;const u=V[P.dir];
+ ctx.save();ctx.translate(x,y-58);ctx.rotate(Math.atan2(u[1],u[0]));ctx.lineCap='round';
+ for(const [a,b,c] of DSH.sd){const o=(a-.5)*(u[1]?74:104),l=(40+b*75)*k,s=-26-c*46;const g=ctx.createLinearGradient(s,0,s-l,0);g.addColorStop(0,'rgba(236,255,250,'+.75*k+')');g.addColorStop(1,'rgba(190,240,228,0)');
+  ctx.strokeStyle=g;ctx.lineWidth=1.4+c*2;ctx.beginPath();ctx.moveTo(s,o);ctx.quadraticCurveTo(s-l*.5,o+(b-.5)*10,s-l,o*(1+.12*b));ctx.stroke()}
+ ctx.restore()}
+function dashGhost(bob,sx,sy){const n=DSH.tr.length,A=ctx.globalAlpha;if(n<3)return;DSH.gh=1;const L=[[50,.2],[27,.36]];
+ for(const [d,a] of L){let i=n-1;while(i>0&&Math.hypot(DSH.tr[i][0]-P.x,DSH.tr[i][1]-P.y)<d)i--;if(Math.hypot(DSH.tr[i][0]-P.x,DSH.tr[i][1]-P.y)<d*.8)continue;ctx.globalAlpha=A*a;sprite(DSH.tr[i][0],DSH.tr[i][1],false,bob,sx,sy)}
+ ctx.globalAlpha=A;DSH.gh=0}
 {const _sp=sprite;sprite=function(x,y,flip,bob,sx,sy){
+ if(!DSH.gh){dashTrail();if(P.dash>0){dashGhost(bob,sx,sy);dashWind(x,y)}}
  const q=p8Pick(),im=q&&P8IMG[q[0]];
- if(!q||!im.naturalWidth)return _sp(x,y,!!D8_LEFT[P.dir],bob,sx,sy);
+ if(!q||!im.naturalWidth){p8Hip(x,y,bob);return _sp(x,y,!!D8_LEFT[P.dir],bob,sx,sy)}
  const [n,row,f]=q,s=SH/CH,R=n.endsWith('4')?3:2,w=im.naturalWidth/(/^(fist|sword|spear)/.test(n)?6:4);
  ctx.save();ctx.translate(x,y);
- ctx.fillStyle='rgba(0,0,0,.35)';ctx.beginPath();ctx.ellipse(0,-2,28,7,0,0,7);ctx.fill();
+ if(!DSH.gh){ctx.fillStyle='rgba(0,0,0,.35)';ctx.beginPath();ctx.ellipse(0,-2,28,7,0,0,7);ctx.fill()}
  if(D8_LEFT[P.dir])ctx.scale(-1,1);
- ctx.translate(0,bob);ctx.scale(sx*s,sy*s);
+ ctx.translate(0,bob);
+ if(P.dash>0){const e=DASH_T-P.dash,k=e<.08?-.35*e/.08:Math.min(1,(e-.08)/.06)*Math.min(1,P.dash/.1),ud=P.dir==='up'||P.dir==='down';   // lấy đà hơi ngả sau rồi lao tới
+  if(ud)ctx.scale(1+.04*k,1-.07*k);else{ctx.translate(0,-40);ctx.rotate((P8ROW[P.dir]===1&&D8_DIAG[P.dir]?.14:.2)*k);ctx.translate(0,40)}}
+ ctx.scale(sx*s,sy*s);
  if(n==='vo5'||n==='th5'){p8Stand(n,im);ctx.restore();return}
  const cell=r=>ctx.drawImage(im,f*w,r*P8H,w,P8H,-w/2,-P8B,w,P8H),wp=P.weapon&&n!=='fist';
  // quay lưng vung thương lên trước: vũ khí ở phía bên kia thân nên vẽ trước
