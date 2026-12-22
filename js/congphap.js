@@ -192,7 +192,7 @@ const kBoost=()=>{const d=P.ks&&KPD[P.ks.k];return !d?2:d.ult?2.6:2+Math.max(0,d
 function kHit(b,mul,o={}){
  if(!b||b.st==='dead')return;mul*=o.bst||kBoost();const pb=B;B=b;if(o.el)mul*=elPow(o.elk||(P.ks&&KPD[P.ks.k]&&kEls(KPD[P.ks.k])[0]));   // công pháp thuộc tính: nhân theo % cảm ứng thuộc tính đó
  const crit=Math.random()*100<ST.crT;let dm=ST.atkT*mul*curKM()*tpDmgMul()*(crit?ST.cd/100:1);dm=Math.max(1,Math.round(dm*defMul(ST.atkT,voidDef(b.def||0)*(1-(o.pier||0)))));
- hitBoar(dm,{raw:1,kb:o.kb||18,stun:o.stun&&!b.boss?o.stun*(o.el?Math.sqrt(elSup(b)):1):0,crit,heavy:o.heavy});if(o.after&&b.st!=='dead')o.after(b,dm);B=pb;
+ if(o.elk)kpImpact(b,o);hitBoar(dm,{raw:1,kb:o.kb||18,stun:o.stun&&!b.boss?o.stun*(o.el?Math.sqrt(elSup(b)):1):0,crit,heavy:o.heavy});if(o.after&&b.st!=='dead')o.after(b,dm);B=pb;
 }
 const inCone=(b,x,y,a,r,half)=>{const dx=b.x-x,dy=b.y-y,dd=Math.hypot(dx,dy);if(dd>r+boarR(b))return false;let df=Math.atan2(dy,dx)-a;while(df>Math.PI)df-=6.2832;while(df<-Math.PI)df+=6.2832;return Math.abs(df)<half||dd<boarR(b)+20};
 const inLane=(b,x,y,ux,uy,len,w)=>{const rx=b.x-x,ry=b.y-y,al=rx*ux+ry*uy,sd=Math.abs(rx*uy-ry*ux);return al>-20&&al<len+boarR(b)&&sd<w/2+boarR(b)};
@@ -313,8 +313,11 @@ function kfx(sh,row,f,x,y,s,a,rot,flip){const img=sh==='tho2'?EL2_FX.tho:KP_FX[s
  ctx.save();ctx.globalAlpha=Math.min(1,a);if(!KP_SOLID[sh])ctx.globalCompositeOperation='lighter';ctx.translate(x,y);   // Kim, Mộc: ảnh có khối, vẽ thường
  // ảnh hướng sang phải: xoay theo góc; hướng sang trái thì lật dọc để hiệu ứng không bị lộn ngược
  ctx.rotate(rot);if(Math.cos(rot)<0)ctx.scale(1,-1);if(flip)ctx.scale(1,-1);
- ctx.drawImage(img,f*256,row*256,256,256,-s/2,-s/2,s,s);ctx.restore()}
+ ctx.drawImage(img,f*256,row*256,256,256,-s/2,-s/2,s,s);
+ if(KP_SOLID[sh]&&gfxFx()){const S=s*1.05;ctx.globalCompositeOperation='lighter';ctx.globalAlpha=Math.min(1,a)*KP_SOLID[sh];ctx.drawImage(img,f*256,row*256,256,256,-S/2,-S/2,S,S)}   // lớp phát sáng
+ ctx.restore()}
 function drawKP(){
+ drawKUltW();
  for(const e of KPR){
   if(e.draw){e.draw(e);continue}
   if(e.k==='fx'){if(e.t<0)continue;const k=e.t/e.dur,f=Math.min(e.f1,e.f0+Math.floor(k*(e.f1-e.f0+1)));let x=e.x,y=e.y;
@@ -390,6 +393,8 @@ function drawClone(c,K){if(!fistImg.complete)return;const tg=K.tg&&K.tg.st!=='de
  clx.globalCompositeOperation='source-atop';clx.fillStyle='rgba(40,10,70,.78)';clx.fillRect(0,0,ACW,CH);
  const w=ACW*SH/CH;ctx.save();ctx.translate(c.x,c.y);if(dir==='left')ctx.scale(-1,1);ctx.globalAlpha=.82;ctx.drawImage(CLC,-w/2,-SH,w,SH);ctx.restore()}
 // tuyệt kỹ: màn tối thoáng chốc (vẽ theo toạ độ màn hình)
-function drawKUlt(){if(KULT<=0)return;ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='rgba(5,5,15,'+(.38*Math.min(1,KULT/.3))+')';ctx.fillRect(0,0,ctx.canvas.width,ctx.canvas.height);ctx.restore()}
+// vẽ trước hiệu ứng chiêu: cảnh vật tối đi còn chiêu vẫn sáng rực
+function drawKUlt(){}
+function drawKUltW(){if(KULT<=0)return;ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='rgba(5,5,15,'+(.38*Math.min(1,KULT/.3))+')';ctx.fillRect(0,0,ctx.canvas.width,ctx.canvas.height);ctx.restore()}
 function drawKPGround(){drawKPAim();for(const e of KPR)if(e.k==='prison'){const k=e.t,f=k<.2?0:k<.4?1:k<3.9?2:3,al=k>3.9?Math.max(0,1-(k-3.9)/.4):1;
  if(KP_RING.complete){ctx.save();ctx.globalAlpha=al;const S=e.R*2.6;ctx.drawImage(KP_RING,f*256,0,256,256,e.x-S/2,e.y-S*.5,S,S);ctx.restore()}}}
