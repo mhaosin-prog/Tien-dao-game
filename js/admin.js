@@ -7,7 +7,7 @@ adm.innerHTML=`<div class="admbox"><div class="admbar"><span>⚙️ Hệ Thống
  <div class="admsec">🧘 Tu vi · Cảnh giới</div>
  <div class="admlv"><button data-a="lv-">−</button><b id="admLv"></b><button data-a="lv+">+</button></div>
  <div class="admexp"><i id="admExpFill"></i><span id="admExp"></span></div>
- <div class="admrow"><button id="admGfx">🎛️ Cài đặt đồ hoạ</button></div>
+ <div class="admrow"><button id="admGfx">🎛️ Lưu game · Cài đặt</button><button id="admSave">💾 Lưu ngay</button></div>
  <div class="admrow"><button data-a="e100">+100</button><button data-a="e1k">+1.000</button><button data-a="e10k">+10.000</button><button data-a="efull">Đầy tầng</button></div>
  <div class="admnote" id="admNote"></div>
  <div class="admsec">🌱 Linh căn</div>
@@ -109,7 +109,7 @@ document.getElementById('admLds').addEventListener('click',e=>{const b=e.target.
 document.getElementById('admPq').addEventListener('click',()=>{for(const p of PILLS)for(const q of [0,1,2,3])invAdd(pqId(p.id,q),2);toast('+2 viên mỗi phẩm (Hạ / Trung / Thượng / Hoàn Mỹ) cho mọi đan');charPanel.refresh()});
 document.getElementById('admTox').addEventListener('click',()=>{P.tox=0;P.pmUsed={};toast('Đã xoá đan độc, Hoàn Mỹ dùng lại được hiệu quả lần đầu')});
 
-document.getElementById('admGfx').addEventListener('click',()=>openGfx());
+document.getElementById('admGfx').addEventListener('click',()=>openGfx());document.getElementById('admSave').addEventListener('click',()=>saveNow(1));
 document.getElementById('admForge').addEventListener('click',()=>{if(typeof FG_SETS==='undefined')return;invAdd('lo-ren',1);invAdd('lks-book',1);for(const s of FG_SETS)for(const p of FG_P)invAdd('kdt-'+s+'-'+p,4);for(const id of ['da-soi','nanh-soi','quang-dong','quang-sat','da-lon-rung','nanh-lon-rung','linh-khoang','huyet-tinh','yeu-dan-1'])invAdd(id,20);toast('Nhận Lò Rèn, sách Luyện Khí Sư, mỗi món 4 Tàn Đồ, mỗi nguyên liệu ×20');charPanel.refresh()});
 document.getElementById('admGear').addEventListener('click',()=>{for(const it of GEARS)invAdd(it.id,1);toast('Nhận đủ 3 bộ trang bị, mỗi món 4 phẩm');charPanel.refresh()});
 

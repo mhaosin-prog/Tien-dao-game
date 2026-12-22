@@ -41,7 +41,9 @@ function gearMake(tid){const T=ITEMS[tid],g=T.gear,S=GSETS.find(x=>x.k===g.set),
  st[mk]=gVal(mk,GMV[mk],S,q);
  const fam=k=>k.replace(/P$/,''),pool=Object.keys(GSV).filter(k=>fam(k)!==fam(mk));   // một loại chỉ số chỉ có dạng phẳng hoặc % (HP / HP%, Mana / Mana%…), kể cả với chỉ số chính
  for(let i=0;i<GSUBN[q]&&pool.length;i++){const k=pool.splice((Math.random()*pool.length)|0,1)[0];for(let j=pool.length-1;j>=0;j--)if(fam(pool[j])===fam(k))pool.splice(j,1);const r=.7+Math.random()*.6,v=gIsP(k)?Math.max(.5,Math.round(GSV[k]*r*(.6+.4*S.tm)*GQ_M[q]*10)/10):Math.max(1,Math.round(GSV[k]*r*(GPCT[k]?.6+.4*S.tm:S.tm)*GQ_M[q]));subs.push(k);st[k]=v}
- const id=tid+'#'+(++gSeq)+Math.random().toString(36).slice(2,5),wpn=!!T.weapon;
+ return gearBuild(tid,tid+'#'+(++gSeq)+Math.random().toString(36).slice(2,5),mk,st,subs)}
+// dựng món trang bị từ chỉ số đã có (dùng chung cho món mới và món đọc từ bản lưu)
+function gearBuild(tid,id,mk,st,subs){const T=ITEMS[tid],g=T.gear,wpn=!!T.weapon;
  const it=Object.assign({},T,{id,inst:1,tpl:tid,gear:Object.assign({},g,{st,mk,subs}),main:[glbl(mk),gfmt(mk,st[mk])],
   sub:(wpn?[['Công binh khí','+'+g.watk]]:[]).concat(subs.map(k=>[glbl(k),gfmt(k,st[k])]),g.setL),
   desc:T.desc.split('. Chỉ số chính')[0]+'. Chính: '+glbl(mk)+' '+gfmt(mk,st[mk])+'. Phụ: '+subs.map(k=>glbl(k)+' '+gfmt(k,st[k])).join(', ')+'.'});

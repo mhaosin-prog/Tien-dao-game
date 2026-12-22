@@ -20,10 +20,12 @@ document.addEventListener('fullscreenchange',fsSync);document.addEventListener('
 (function(){
  const menu=$('menu'),mainv=$('mainv'),namev=$('namev'),inp=$('pname'),err=$('nerr');
  const avav=$('avav');const view=v=>{mainv.hidden=v!=='main';namev.hidden=v!=='name';avav.hidden=v!=='ava'};
+ const newName=window.uiNewName=()=>{view('name');inp.value='';err.textContent='';inp.focus()};
  const SOON={login:'Đăng nhập',settings:'Cài đặt',quit:'Thoát'};
  document.querySelectorAll('#mainv [data-act]').forEach(b=>b.addEventListener('click',()=>{
   const a=b.dataset.act;
-  if(a==='new'){view('name');inp.value='';err.textContent='';inp.focus()}
+  if(a==='new'){if(!saveNewSlot())return;newName()}
+  else if(a==='cont')saveOpen('load');
   else if(a==='settings')openGfx();
   else toast(SOON[a]+': tính năng này sẽ có trong bản sau.');
  }));
@@ -44,12 +46,12 @@ document.addEventListener('fullscreenchange',fsSync);document.addEventListener('
  $('aback').addEventListener('click',()=>{view('name');inp.focus()});
  $('ngo').addEventListener('click',()=>{const n=pname;if(!GAME_READY){pend=n;const b=$('ngo');b.textContent='Đang tải…';b.disabled=true;return}startGame(n)});
  function startGame(name){
-  P.name=name;setAvatar(avUse==='mine'&&avMine?avMine:null);
+  P.name=name;P.av=avUse==='mine'&&avMine?avMine:null;setAvatar(P.av);
   started=1;paused=0;if(typeof dpGiveKy==='function')dpGiveKy();t0=0;inp.blur();
   beginMortal();   // phàm nhân: ngồi thiền trên đá âm dương, chờ khai mở linh căn
   document.body.classList.add('playing');
   menu.classList.add('out');setTimeout(()=>{menu.style.display='none'},400);
-  toast('Chào mừng đạo hữu '+name+'!');
+  toast('Chào mừng đạo hữu '+name+'!');saveStart();
  }
  function submit(){
   const n=inp.value.normalize('NFC').replace(/\s+/g,' ').trim();
