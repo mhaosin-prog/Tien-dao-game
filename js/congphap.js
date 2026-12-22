@@ -59,7 +59,7 @@ const EL_N={kim:'Kim',moc:'Mộc',thuy:'Thủy',hoa:'Hỏa',tho:'Thổ',loi:'Lô
 const KPS=[],KPD={};
 const kEls=d=>[].concat(d.el||[]),kElN=d=>kEls(d).map(e=>EL_N[e]).join(' + '),hasEls=d=>kEls(d).every(rootHas);
 // KPX: chiêu viết theo khung mới (kp-quang.js…): {ev:mốc giờ, fn(K,ux,uy,a), tick(K,dt,ux,uy), sp(t,T,S,N,rep), rg:tầm tự nhắm, aim, reach}
-const KPX={};
+const KPX={},KP_SOLID={};
 function kpItem(d){
  const it={id:'kp-'+d.k,k:d.k,def:d,name:d.n,price:d.price||150,cat:'cong',type:'Công Pháp · '+WT_N[d.wt]+(d.el?' · '+kElN(d):''),grp:'Công Pháp · '+WT_N[d.wt],grade:d.grade||'Hoàng Giai Hạ Phẩm',
   icon:'assets/items/book-hoang.webp',main:['Hiệu quả',d.eff],sub:[['Vũ khí',WT_N[d.wt]]].concat(d.el?[['Linh căn cần',kEls(d).map(e=>EL_EM[e]+' '+EL_N[e]).join(' + ')]].concat(d.minLv?[['Cảnh giới cần','Luyện Khí tầng '+d.minLv]]:[]):[],[['Linh Khí / Hồi chiêu',d.mp+' / '+d.cd+' giây'],['Giá','💎 '+(d.price||150)]]),sec2:'✦ Thông tin',
@@ -191,7 +191,7 @@ function kpCast(i,man){
 const kBoost=()=>{const d=P.ks&&KPD[P.ks.k];return !d?2:d.ult?2.6:2+Math.max(0,d.cd-5)*.25};   // công pháp có hồi chiêu: mạnh hơn hẳn đánh thường
 function kHit(b,mul,o={}){
  if(!b||b.st==='dead')return;mul*=o.bst||kBoost();const pb=B;B=b;if(o.el)mul*=elPow(o.elk||(P.ks&&KPD[P.ks.k]&&kEls(KPD[P.ks.k])[0]));   // công pháp thuộc tính: nhân theo % cảm ứng thuộc tính đó
- const crit=Math.random()*100<ST.crT;let dm=ST.atkT*mul*curKM()*tpDmgMul()*(crit?ST.cd/100:1);dm=Math.max(1,Math.round(dm*defMul(ST.atkT,voidDef(b.def||0))));
+ const crit=Math.random()*100<ST.crT;let dm=ST.atkT*mul*curKM()*tpDmgMul()*(crit?ST.cd/100:1);dm=Math.max(1,Math.round(dm*defMul(ST.atkT,voidDef(b.def||0)*(1-(o.pier||0)))));
  hitBoar(dm,{raw:1,kb:o.kb||18,stun:o.stun&&!b.boss?o.stun*(o.el?Math.sqrt(elSup(b)):1):0,crit,heavy:o.heavy});if(o.after&&b.st!=='dead')o.after(b,dm);B=pb;
 }
 const inCone=(b,x,y,a,r,half)=>{const dx=b.x-x,dy=b.y-y,dd=Math.hypot(dx,dy);if(dd>r+boarR(b))return false;let df=Math.atan2(dy,dx)-a;while(df>Math.PI)df-=6.2832;while(df<-Math.PI)df+=6.2832;return Math.abs(df)<half||dd<boarR(b)+20};
@@ -250,7 +250,8 @@ function kpEvent(K,d){   // thời điểm ra đòn của từng chiêu
 const KP_REACH={'am-anh':55,'loi-hoa':80,'son-ha':120,'thiet-quyen':60,'co-so-kiem':70,'luu-van':80,'thiet-thuong':120,'hoanh-tao':110,'hau-tho':70,'phan-thien':110,'han-suong':110,'quy-thuy':140};
 const KP_EV={'thiet-quyen':[.14,.36,.58],'khai-son':[.3],'manh-ho':[.4],'co-so-kiem':[.16,.4,.62],'pha-phong':[],'luu-van':[.25,.55],'thiet-thuong':[.16,.4,.62],'hoanh-tao':[.32],'phi-thuong':[.3],'hau-tho':[.45],'loi-quang':[],'phan-thien':[.3],'bon-loi':[],'han-suong':[.32],'quy-thuy':[.25,.78],'am-anh':[.15,.25,.35,.45,.55,.65,.75,.85,.95,1.05,1.15,1.25],'loi-hoa':[.55],'thien-loi':[.35,.6,.75,.9,1.05,1.2],'bang-phong':[.3],'hoa-long':[.3],'son-ha':[.4]};
 function updateKP(dt){
- for(const k in KCD)if(KCD[k]>0)KCD[k]=Math.max(0,KCD[k]-dt*(BUFF['thong-mach']?1.3:1));   // Thông Mạch Đan: hồi chiêu nhanh 30%if(KULT>0)KULT=Math.max(0,KULT-dt);
+ for(const k in KCD)if(KCD[k]>0)KCD[k]=Math.max(0,KCD[k]-dt*(BUFF['thong-mach']?1.3:1));   // Thông Mạch Đan: hồi chiêu nhanh 30%
+ if(KULT>0)KULT=Math.max(0,KULT-dt);
  const K=P.ks;
  if(K){
   if(P.ko>0||(P.hurt>0&&!KPD[K.k].ult)){P.ks=null}
@@ -309,7 +310,7 @@ function stepKP(e,dt){
  }
 }
 function kfx(sh,row,f,x,y,s,a,rot,flip){const img=sh==='tho2'?EL2_FX.tho:KP_FX[sh];if(!img.complete||a<=0)return;
- ctx.save();ctx.globalAlpha=Math.min(1,a);ctx.globalCompositeOperation='lighter';ctx.translate(x,y);
+ ctx.save();ctx.globalAlpha=Math.min(1,a);if(!KP_SOLID[sh])ctx.globalCompositeOperation='lighter';ctx.translate(x,y);   // Kim, Mộc: ảnh có khối, vẽ thường
  // ảnh hướng sang phải: xoay theo góc; hướng sang trái thì lật dọc để hiệu ứng không bị lộn ngược
  ctx.rotate(rot);if(Math.cos(rot)<0)ctx.scale(1,-1);if(flip)ctx.scale(1,-1);
  ctx.drawImage(img,f*256,row*256,256,256,-s/2,-s/2,s,s);ctx.restore()}
