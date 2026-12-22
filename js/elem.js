@@ -87,7 +87,7 @@ function paralyze(t){if(B.st==='dead'||B.ccImm>0)return;t*=Math.sqrt(elSup(B));B
 // cập nhật trạng thái trên yêu thú (gọi đầu updateBoar)
 function boarStatus(dt){
  if(B.amPull>0)B.amPull-=dt;if(B.blind>0)B.blind-=dt;if(B.blImm>0)B.blImm-=dt;if(B.amT>0){B.amT-=dt;if(B.amT<=0)B.amN=0}if(B.st==='dead'){B.blind=0;B.amN=0;B.amT=0}
- if(B.slow>0)B.slow-=dt;if(B.par>0)B.par-=dt;if(B.frz>0)B.frz-=dt;if(B.ccImm>0)B.ccImm-=dt;
+ if(B.slow>0){B.slow-=dt;if(B.slowE>0)B.slowE-=dt}if(B.par>0)B.par-=dt;if(B.frz>0)B.frz-=dt;if(B.ccImm>0)B.ccImm-=dt;
  if(B.burn&&B.st!=='dead'){const b=B.burn;b.t-=dt;b.tk+=dt;
   if(b.tk>=.5){b.tk-=.5;hitBoar(Math.max(1,Math.round(b.dps*.5)),{dot:1})}
   if(b.t<=0)B.burn=null}
@@ -146,7 +146,7 @@ function elemFront(){   // hào quang quanh người (sau khi vẽ nhân vật)
  for(const f of FXA)if(f.follow)fxDraw(f.k,f.row,Math.min(3,Math.floor(f.t/f.dur*4)),P.x,P.y-62,f.s,1-Math.max(0,f.t/f.dur-.75)*4);
 }
 function boarFxBack(){   // dưới chân yêu thú
- const sc=B.sc||1;if(B.slow>0&&!(B.amPull>0)&&B.st!=='dead')fxDraw('bang',1,loopF(5),B.x,B.y-4,175*sc,Math.min(1,B.slow*1.5)*.85);
+ const sc=B.sc||1;if(B.slow>0&&B.slowE>0&&B.st!=='dead')kfx(B.slowEl,B.slowEl==='t2'?2:1,B.slowEl==='t2'?1+Math.floor(t0*4)%2:Math.floor(t0*6)%4,B.x,B.y-2,150*sc,Math.min(1,B.slow*2)*.6,0);else if(B.slow>0&&!(B.amPull>0)&&B.st!=='dead')fxDraw('bang',1,loopF(5),B.x,B.y-4,175*sc,Math.min(1,B.slow*1.5)*.85);
 }
 function boarFxFront(){
  if(B.st==='dead'&&!(B.ft<.4))return;const sc=B.sc||1,cy=B.y-38*sc;

@@ -52,4 +52,4 @@ kpAdd({k:'phuoc-long',n:'Phược Long Đằng Thương',w:['Phược','Long','�
  {ev:[.3,.44],rg:230,aim:['self',230],sp:(t,T,S)=>S('camthuong',t<.14?0:t<.3?1:t<.75?2:3),
  fn(K){if(!K.ev){kGround('m3',2,[[0,.14],[1,.14],[2,.5],[3,.22]],P.x,P.y,560,1.15,{dy:-22});SFX.play('crack');return}each(b=>{if(qR(b,P.x,P.y,230)){kHit(b,4,kO('moc',{kb:4,heavy:1}));kpRoot(b,2)}});dumHit(P.x,P.y,220,4);kpWave(P.x,P.y-4,310,'#8ff0a0',{lw:16,L:.55});kpWave(P.x,P.y-4,190,'#e0ffe8',{lw:8,L:.4});kpBurst('la',P.x,P.y-20,56,560,{r:200});kpFlash(P.x,P.y-20,230,'#7dffa0',.24);shake(9,.42);SFX.play('hitH')}});
 }
-subBadgeReady(kpBooks);
+

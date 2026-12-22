@@ -314,7 +314,7 @@ function kfx(sh,row,f,x,y,s,a,rot,flip){const img=sh==='tho2'?EL2_FX.tho:KP_FX[s
  // ảnh hướng sang phải: xoay theo góc; hướng sang trái thì lật dọc để hiệu ứng không bị lộn ngược
  ctx.rotate(rot);if(Math.cos(rot)<0)ctx.scale(1,-1);if(flip)ctx.scale(1,-1);
  ctx.drawImage(img,f*256,row*256,256,256,-s/2,-s/2,s,s);
- if(KP_SOLID[sh]&&gfxFx()){const S=s*1.05;ctx.globalCompositeOperation='lighter';ctx.globalAlpha=Math.min(1,a)*KP_SOLID[sh];ctx.drawImage(img,f*256,row*256,256,256,-S/2,-S/2,S,S)}   // lớp phát sáng
+ if(KP_SOLID[sh]>0&&gfxFx()){const S=s*1.05;ctx.globalCompositeOperation='lighter';ctx.globalAlpha=Math.min(1,a)*KP_SOLID[sh];ctx.drawImage(img,f*256,row*256,256,256,-S/2,-S/2,S,S)}   // lớp phát sáng
  ctx.restore()}
 function drawKP(){
  drawKUltW();
