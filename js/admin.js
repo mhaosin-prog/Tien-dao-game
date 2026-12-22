@@ -114,7 +114,7 @@ document.getElementById('admForge').addEventListener('click',()=>{if(typeof FG_S
 document.getElementById('admGear').addEventListener('click',()=>{for(const it of GEARS)invAdd(it.id,1);toast('Nhận đủ 3 bộ trang bị, mỗi món 4 phẩm');charPanel.refresh()});
 
 // thử hiệu ứng Hư Vô (xem được cả khi linh căn không có Ám)
-{const $a=id=>document.getElementById(id),close=()=>{adm.hidden=true},front=()=>({x:P.x+(P.dir==='left'?-80:80),y:P.y+(P.dir==='up'?-40:P.dir==='down'?40:0),sc:1});
+{const $a=id=>document.getElementById(id),close=()=>{adm.hidden=true},front=()=>({x:P.x+(V[P.dir][0]<0?-80:80),y:P.y+V[P.dir][1]*40,sc:1});
  const syncA=()=>{$a('admVAuraS').textContent=hasVoid()?'có Ám':VS.force?'bật':'tắt'};syncA();
  $a('admVCine').addEventListener('click',()=>{close();setTimeout(voidCine,250)});
  $a('admVAura').addEventListener('click',()=>{if(hasVoid()){toast('Linh căn đã có Ám, hào quang luôn bật');return}VS.force=!VS.force;syncA()});

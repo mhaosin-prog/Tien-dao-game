@@ -35,7 +35,7 @@ function phuFire(c){const {k,q}=c,fl=(s,col)=>floats.push({x:P.x,y:P.y-150,t:1.2
  if(k==='tt'){PH_TT=[25,30,38,50][q];addBuff('phu-tt',15);pxPlay('toc',0,0,-96,120,.75,{follow:1});fl('Tốc Hành +'+PH_TT+' Tốc Độ','#bfffd0');SFX.play('dash')}
  else if(k==='ho'){KC.max=KC.hp=Math.round(ST.hp*[.4,.55,.75,1][q]);KC.t=0;KC.fl=0;KC.on=1;addBuff('phu-ho',20);fl('Kim Cang Hộ Thể · '+KC.max,'#ffe08a');SFX.play('perfect')}
  else if(k==='don'){pxPlay('truyen',0,P.x,P.y,250,.9);fl('Truyền Tống!','#ffe08a');SFX.play('ascend');P.rec=1.2;setTimeout(()=>{PX.hide=.9},380);setTimeout(()=>{PX.arr=1;goScene('home')},620)}
- else if(k==='ao'){pxPlay('ao',0,P.x,P.y-62,210,.7);Object.assign(AO,{t:[5,6,7,9][q],T:0,x:P.x,y:P.y,dir:P.dir,hit:0});addBuff('phu-ao',AO.t);fl('Ảo Ảnh Phân Thân','#cdb8ff');SFX.play('perfect')}
+ else if(k==='ao'){pxPlay('ao',0,P.x,P.y-62,210,.7);Object.assign(AO,{t:[5,6,7,9][q],T:0,x:P.x,y:P.y,dir:cardDir(P.dir),hit:0});addBuff('phu-ao',AO.t);fl('Ảo Ảnh Phân Thân','#cdb8ff');SFX.play('perfect')}
  else if(k==='dt'){pxPlay('dat',0,P.x,P.y,170,.6);PH_DTS=[70,80,95,120][q];addBuff('phu-dt',10);DTH.d=0;DTH.x=P.x;DTH.y=P.y;fl('Độn Thổ!','#e8c08a');SFX.play('fall');shake(3,.2);
   for(const b of BOARS)if(!b.boss&&b.st==='chase'){b.st='idle';b.tm=1+Math.random()}}}
 let PH_DTS=0;

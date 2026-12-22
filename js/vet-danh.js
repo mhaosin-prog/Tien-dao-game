@@ -34,5 +34,5 @@ function vetDraw(q){
  ctx.restore();
 }
 // quay lưng: vệt ở phía trước nhân vật nên vẽ sau lưng áo; các hướng khác vẽ đè lên
-{const _b=elemBack;elemBack=function(){_b();for(const q of VET)if(q.dir==='up')vetDraw(q)}}
-{const _f=elemFront;elemFront=function(){_f();for(const q of VET)if(q.dir!=='up')vetDraw(q)}}
+{const _b=elemBack;elemBack=function(){_b();for(const q of VET)if(q.dir[0]==='u')vetDraw(q)}}
+{const _f=elemFront;elemFront=function(){_f();for(const q of VET)if(q.dir[0]!=='u')vetDraw(q)}}

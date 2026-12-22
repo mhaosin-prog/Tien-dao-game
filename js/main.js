@@ -17,7 +17,7 @@ function loop(now){
  if(P.tired&&runT){runT=0;runBtn.classList.remove('on')}
  P.run=(runT||runK)&&!P.tired;
  if(P.moving){
-  if(Math.abs(vx)>=Math.abs(vy)&&vx)P.dir=vx>0?'right':'left';else if(vy)P.dir=vy>0?'down':'up';
+  P.dir=dir8(vx,vy);
   const n=Math.hypot(vx,vy),m=Math.min(1,n);const sp=(P.run?200:115)*ST.spd/100;P.x+=vx/n*sp*m*dt;P.y+=vy/n*sp*m*dt;   // Tốc Độ 100 = tốc độ gốc
   clampP();
  }

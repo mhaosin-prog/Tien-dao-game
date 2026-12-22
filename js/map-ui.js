@@ -33,7 +33,7 @@ function mapMarks(){
   ['⛩️','Cổng Nam',680*MS,735*MS,'Ra Hoang Dã'],['🏯','Lối lên Thanh Vân Trấn',724*MS,40*MS,'Đường núi phía Bắc']];
 }
 const WILD_REG=[['Bắc · Sơn Cốc',48,14],['Nam · Sông Suối',40,50],['Tây · Thâm Lâm Cổ Thụ',16,34],['Đông · Rừng Trúc',86,20],['Ngã Tư Hoang Dã',48,36]];
-function drawPlayerArrow(g,x,y,r){const a={down:1.571,up:-1.571,left:3.1416,right:0}[P.dir]||0;
+function drawPlayerArrow(g,x,y,r){const a=DIRANG[P.dir]||0;
  g.save();g.translate(x,y);g.rotate(a);g.beginPath();g.moveTo(r,0);g.lineTo(-r*.7,r*.75);g.lineTo(-r*.35,0);g.lineTo(-r*.7,-r*.75);g.closePath();
  g.fillStyle='#fff';g.strokeStyle='#0b1416';g.lineWidth=2;g.stroke();g.fill();g.restore()}
 // vẽ một khung nhìn bản đồ: (cx,cy) tâm thế giới, sc = điểm ảnh canvas / đơn vị thế giới

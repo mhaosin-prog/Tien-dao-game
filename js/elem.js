@@ -50,7 +50,7 @@ function castWall(){
  const thoC=THO_COST*elCastTier()*tpElCost();if(P.mp<thoC){toast('Linh Khí không đủ (cần '+Math.ceil(thoC)+')');return}
  const v=V[P.dir],x=P.x+v[0]*95,y=P.y+v[1]*70;
  P.mp-=thoC;ES.thoCd=THO_CD;
- ES.wall={x,y,side:P.dir==='left'||P.dir==='right',t:0,hp:THO_HP,st:'rise'};
+ ES.wall={x,y,side:P.dir!=='up'&&P.dir!=='down',t:0,hp:THO_HP,st:'rise'};
  shake(3,.2);dust(x,y-2,10,0,0,90,1.2);SFX.play('fall');
 }
 function inWall(x,y){const w=ES.wall;if(!w||w.st==='break')return false;
