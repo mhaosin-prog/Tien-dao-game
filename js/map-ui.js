@@ -7,13 +7,18 @@ document.body.appendChild(fmBox);
 const mmCv=document.getElementById('mmCv'),mmx=mmCv.getContext('2d'),fmCv=document.getElementById('fmCv'),fmx=fmCv.getContext('2d');
 const SC_NAME={home:'Gia Viên',town:'Thanh Vân Trấn',wild:'Hoang Dã',mine:'Mỏ Linh Thạch',dam:'Hắc Thủy Đàm'};
 // ảnh nền bản đồ Hoang Dã: dựng một lần từ tileset (1 ô = 8px)
-let wildMini=null;
-function buildWildMini(){
- if(!atlasImg.complete)return null;const k=8/TL,c=document.createElement('canvas');c.width=MW*8;c.height=MH*8;const g=c.getContext('2d');
- if(!riverImg.naturalWidth||!paintWild(g,0,0,WW,WH,k))return null;g.setTransform(1,0,0,1,0,0);
- for(const o of WOBJ){const r=A[o.n];g.drawImage(atlasImg,r[0],r[1],r[2],r[3],(o.x-o.w/2)*k,(o.y-o.h)*k,o.w*k,o.h*k)}
+// Dựng sẵn từng chút từ lúc ở menu và Gia Viên (wildMiniStep mỗi khung), để vừa vào Hoang Dã không bị khựng; chưa kịp xong thì dựng nốt phần còn lại.
+let wildMini=null,wmJob=null;
+function* wildMiniG(){
+ const k=8/TL,c=document.createElement('canvas');c.width=MW*8;c.height=MH*8;const g=c.getContext('2d');
+ if(!(yield* paintWildG(g,0,0,WW,WH,k)))return null;g.setTransform(1,0,0,1,0,0);let n=0;
+ for(const o of WOBJ){const r=A[o.n];g.drawImage(atlasImg,r[0],r[1],r[2],r[3],(o.x-o.w/2)*k,(o.y-o.h)*k,o.w*k,o.h*k);if(++n%30===0)yield}
  return c;
 }
+function wildMiniStep(ms){
+ if(wildMini||!atlasImg.naturalWidth||!riverImg.naturalWidth)return;if(!wmJob)wmJob=wildMiniG();
+ const e=performance.now()+ms;for(;;){const r=wmJob.next();if(r.done){wildMini=r.value||null;wmJob=null;return}if(performance.now()>=e)return}}
+function buildWildMini(){if(!wildMini)wildMiniStep(1e9);return wildMini}
 function mapBg(){   // ảnh nền + số đơn vị thế giới trên mỗi điểm ảnh nền
  if(scene==='wild'){if(!wildMini)wildMini=buildWildMini();return wildMini?{img:wildMini,k:TL/8}:null}
  if(scene==='dam')return {img:damMap(),k:DK};

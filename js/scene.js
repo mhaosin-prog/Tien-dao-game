@@ -1,21 +1,23 @@
 // Chuyển cảnh Gia Viên <-> Hoang Dã / Thanh Vân Trấn, banner tên vùng
 const FD={t:0,to:null,sw:0},banner={t:0,s:''};let gdt=0;
-function goScene(to){if(!FD.to){FD.to=to;FD.t=0;FD.sw=0}}
+function goScene(to){if(!FD.to){FD.to=to;FD.t=0;FD.sw=0;warmFirst(to)}}
+// chỗ hiện ra lùi vào trong một đoạn so với cổng, để nhân vật không bị mép màn hình hay thanh nút che
 function switchScene(to){
  const from=scene;if(typeof mineSwap==='function')mineSwap(from,to);scene=to;
  if(to==='wild'&&from==='dam'){const g=DGATE[damG];W=WW;H=WH;P.x=g.ox;P.y=g.oy;P.dir=['right','up','left'][damG];banner.s='Hoang Dã · Nam · Sông Suối'}
  else if(to==='dam'){damEnter();const g=DGATE[from==='wild'?damG:1];W=DWW;H=DWH;P.x=g.dx;P.y=g.dy+175;P.dir='down';banner.s='Hắc Thủy Đàm';damR=''}
- else if(to==='wild'&&from==='mine'){W=WW;H=WH;P.x=79.5*TL;P.y=1.6*TL;P.dir='down';banner.s='Hoang Dã · Bắc · Sơn Cốc'}
- else if(to==='mine'){W=MNW;H=MNH;P.x=MINE_IN.x;P.y=MINE_IN.y;P.dir='up';banner.s='Mỏ Linh Thạch';mnZone='Mỏ Ngoài'}
- else if(to==='wild'){W=WW;H=WH;P.x=47.5*TL;P.y=1.6*TL;P.dir='down';banner.s='Hoang Dã · Yêu thú lai vãng'}
- else if(to==='town'){W=TW;H=TH;P.x=TOWN_IN.x;P.y=TOWN_IN.y;P.dir='up';banner.s='Thanh Vân Trấn'}
- else if(from==='town'){W=HW;H=HH;P.x=724*MS;P.y=48*MS;P.dir='down';banner.s='Gia Viên'}
- else{W=HW;H=HH;P.x=680*MS;P.y=715*MS;P.dir='up';banner.s='Gia Viên'}
+ else if(to==='wild'&&from==='mine'){W=WW;H=WH;P.x=79.5*TL;P.y=2.6*TL;P.dir='down';banner.s='Hoang Dã · Bắc · Sơn Cốc'}
+ else if(to==='mine'){W=MNW;H=MNH;P.x=MINE_IN.x;P.y=MINE_IN.y-70;P.dir='up';banner.s='Mỏ Linh Thạch';mnZone='Mỏ Ngoài'}
+ else if(to==='wild'){W=WW;H=WH;P.x=47.5*TL;P.y=2.6*TL;P.dir='down';banner.s='Hoang Dã · Yêu thú lai vãng'}
+ else if(to==='town'){W=TW;H=TH;P.x=TOWN_IN.x;P.y=TOWN_IN.y-60;P.dir='up';banner.s='Thanh Vân Trấn'}
+ else if(from==='town'){W=HW;H=HH;P.x=724*MS;P.y=48*MS+90;P.dir='down';banner.s='Gia Viên'}
+ else{W=HW;H=HH;P.x=680*MS;P.y=715*MS-60;P.dir='up';banner.s='Gia Viên'}
  banner.t=3;LP.x=P.x;LP.y=P.y;cam.x=P.x;cam.y=P.y-55;floats=[];SWD.length=0;STR.length=0;P.skill=0;
 }
 function stepFade(dt){
  gdt=dt;if(banner.t>0)banner.t-=dt;
- if(FD.to){FD.t+=dt;if(FD.t>=.35&&!FD.sw){switchScene(FD.to);FD.sw=1}if(FD.t>=.7){FD.to=null;FD.sw=0;FD.t=0}}
+ if(FD.to){FD.t+=dt;if(FD.t>=.35&&!FD.sw){switchScene(FD.to);FD.sw=1;FD.w=performance.now()}else if(FD.sw&&warmLeft(FD.to)&&performance.now()-FD.w<700)FD.t=.35;   // lần đầu tới: giữ màn tối thêm tối đa 0,7 giây cho hình của cảnh kịp giải nén
+  if(FD.t>=.7){FD.to=null;FD.sw=0;FD.t=0}}
 }
 function checkPortal(){
  if(FD.to)return;

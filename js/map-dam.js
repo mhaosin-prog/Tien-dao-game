@@ -146,7 +146,7 @@ function damHome(g){const s=DISL[g.isl];for(let k=0;k<160;k++){const a=Math.rand
 function damInit(){   // vào đầm lần đầu
  for(const i of [0,0,1,1,2,2,3,3,4,4,6,6,7,7,8,8]){const g={ar:'dam',isl:i,m:[]};YG.push(g);yRoll(g)}
  if(typeof macSpawn==='function')macSpawn()}
-function damEnter(){damBuild();const f=!DAM.init;if(f){DAM.init=1;damInit()}}
+function damEnter(){damBuild();const f=!DAM.init;if(f){DAM.init=1;damInit();damMap()}}   // dựng luôn ảnh thu nhỏ lúc màn hình còn tối
 // vùng đang đứng
 function damZone(){if(inBossZone(P.x,P.y))return 'Huyền Đàm · Khu Boss';const k=damK(P.x,P.y),T=DAM.T[k],s=DISL[DAM.isl[k]];return DAM.land[k]<0&&s[0]?s[0]:T===4?'Bãi Thủy Triều':''}
 // ===== Linh Tuyền: đứng cạnh đài nước khi không giao chiến thì hồi 8% máu, linh lực mỗi giây; mỗi đài dùng được 12 giây rồi cạn 3 phút =====

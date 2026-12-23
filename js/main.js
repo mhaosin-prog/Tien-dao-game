@@ -9,9 +9,24 @@ function loop(now){
  try{frame(now)}catch(e){for(let i=0;i<24;i++)ctx.restore();ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';
   const m=String(e&&e.message||e);if(!loopErrs.has(m)&&loopErrs.size<8){loopErrs.add(m);setTimeout(()=>{throw e});if(typeof toast==='function')toast('Có lỗi, game vẫn chạy tiếp: '+m.slice(0,90))}}
  requestAnimationFrame(loop)}
+// ===== giải nén ảnh trước khi cần =====
+// Hình vẽ lần đầu phải giải nén (vài chục mili giây một tấm lớn), rơi vào lúc đánh nhau thì khựng. Trước đây dồn cả mấy trăm tấm vào một khung hình lúc tải xong nên màn hình đứng rất lâu;
+// nay rải mỗi khung một ít: lúc ở menu, lúc chuyển cảnh, lúc ngồi thiền hoặc đứng yên. Hình của nhân vật và của cảnh sắp tới làm trước.
+const WARM=[],WARM_SC={home:/gia-vien|\/farm\//,town:/thanh-van|npc-/,wild:/hoang-da|river|enemies\/(boar|wolf|xa|vuon|qua|cao|nhen|coc|dieu|bao)\./,dam:/dam-vat|enemies\/(mac|mac2|xa|vuon|qua|cao|nhen|coc|dieu|bao)\./,mine:/mo-linh|\/rock|ore-nodes/};
+let warmIdle=0,warmN=0;
+function warmInit(){const k=i=>/sprites\/(p8|player)-|gia-vien/.test(i.src)?0:WARM_SC.wild.test(i.src)?1:/\/fx\//.test(i.src)?2:3;WARM.push(...IMGS.map((i,n)=>[k(i),n,i]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(a=>a[2]));
+ try{let b=null;for(let i=1;i<=SAVE_N;i++){const d=saveRead(i);if(d&&(!b||d.at>b.at))b=d}if(b)warmFirst(b.sc)}catch(_){}}   // cảnh của bản lưu gần nhất: sắp vào lại ngay
+function warmFirst(sc){const R=WARM_SC[sc];if(!R||!WARM.length)return;const a=[],b=[];for(const i of WARM)(R.test(i.src)?a:b).push(i);WARM.length=0;WARM.push(...a,...b)}
+const warmLeft=sc=>WARM.length>0&&!!WARM_SC[sc]&&WARM_SC[sc].test(WARM[0].src);
+function warmStep(dt){
+ if(!WARM.length)return;
+ if(started&&!FD.to){warmIdle=P.moving||P.atk>0||P.ks||P.skill>0||P.dash>0||TGT.t>0?0:warmIdle+dt;if(!(P.lock||P.med||warmIdle>1.2)||++warmN%3)return}
+ let px=0;ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=.02;   // vẽ mờ trước khi vẽ nền nên không ai thấy
+ while(WARM.length&&px<2.4e6){const i=WARM.shift(),w=Math.min(i.naturalWidth,420),h=Math.min(i.naturalHeight,300);if(w&&h){ctx.drawImage(i,0,0,w,h,0,0,w*.6,h*.6);px+=i.naturalWidth*i.naturalHeight}}
+ ctx.restore()}
 let hintT=0;
 function frame(now){
- const raw=paused?0:Math.min(.05,(now-last)/1000);last=now;
+ const raw=paused?0:Math.min(.05,(now-last)/1000);last=now;warmStep(raw);if(scene!=='wild'&&!FD.to)wildMiniStep(started?2:6);
  perfWatch(raw);
  let dt=raw;if(TS.hs>0){TS.hs-=raw;dt=0}else if(TS.slow>0)dt=raw*.35;   // khựng hình / chậm thời gian
  if(TS.slow>0)TS.slow-=raw;if(TS.shk>0)TS.shk-=raw;
@@ -100,11 +115,7 @@ function frame(now){
 }
 // bắt đầu khi đã nạp xong toàn bộ ảnh (gọi từ assets.js)
 function onAssetsReady(){
- if(GAME_READY)return;GAME_READY=1;setTimeout(prewarmTown,1500);
- // vẽ thử mỗi ảnh một lần lúc còn ở menu để GPU nạp sẵn, không bị khựng khi lần đầu dùng trong game
- ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=.02;
- for(const i of IMGS){const w=Math.min(i.naturalWidth,420),h=Math.min(i.naturalHeight,300);if(w&&h)ctx.drawImage(i,0,0,w,h,0,0,w*.6,h*.6)}
- ctx.restore();ctx.clearRect(0,0,cv.width,cv.height);
+ if(GAME_READY)return;GAME_READY=1;setTimeout(prewarmTown,1500);warmInit();
  loadProgress();requestAnimationFrame(loop);if(typeof onGameReady==='function')onGameReady();
 }
 if(loaded===IMGS.length)onAssetsReady();
