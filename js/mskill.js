@@ -32,7 +32,7 @@ function mWalk(x,y){return scene==='mine'?walkMine(x,y,0):scene==='dam'?walkDam(
    B.st='chase';B.cd=1;B.rcd=4+Math.random()*2-B.lv*.15}}
  else if(S==='stele'){if(B.tt>B.tt0*.45){B.tx=P.x;B.ty=P.y}B.dir=boarDir(B.tx-B.x,B.ty-B.y);
   if(B.tt<=0){MSK.push({k:'spike',x:B.tx,y:B.ty,t:0,src:B,dmg:B.atk*1.25,stun:.5,g:{}});shake(2,.1);B.st='chase';B.cd=.7;B.skCd=5+Math.random()*2.5}}
- else if(S==='petri'){B.hp=Math.min(B.max,B.hp+B.max*.02*dt);if(B.tt<=0){B.st='chase';B.cd=.3}}
+ else if(S==='petri'){B.hp=Math.min(B.max,B.hp+B.max*(B.tc?.004:.02)*dt);if(B.tt<=0){B.st='chase';B.cd=.3}}
  else kingTick(dt,S);
 }}
 // ===== Thạch Giáp Thú Vương =====
