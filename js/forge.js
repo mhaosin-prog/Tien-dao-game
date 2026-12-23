@@ -7,7 +7,7 @@
 // Thành công → tung phẩm: phẩm trần = thấp hơn giữa (phẩm theo điểm, phẩm Khí Đồ cho phép); từ Hạ lên Trung 90% · lên Thượng 60% · lên Cực 40%, dừng ở trần.
 // Phẩm theo điểm: < 55 Hạ · ≥ 55 Trung · ≥ 82 + 3 nhịp Hoàn Hảo Thượng · ≥ 96 + đủ 5 nhịp Hoàn Hảo + Nung ≥ 27 + Tôi 20 + đủ Linh Hồn → Cực.
 // Ngộ Tính mở rộng vùng Hoàn Hảo của nhịp búa: C ×1 → SSS ×1,5.
-// Thất bại: mất hết nguyên liệu, trả lại 50% quặng (sắt, đồng, linh thạch khoáng).
+// Thất bại: mất hết nguyên liệu, trả lại 50% quặng (sắt, đồng, linh thạch khoáng) và 1/3 Huyết Tinh Thạch, nguyên liệu hiếm.
 ITEMS['lo-ren']={id:'lo-ren',name:'Lò Rèn',cat:'trang',type:'Lò Rèn',grp:'Lò Rèn',grade:'Nhất Phẩm',icon:'assets/forge/lo-ren.png',forge:1,price:400,sell:120,
  main:['Rèn','Lang Bì · Hắc Thiết · Huyết Nha'],sub:[['Đặt ở','Gia Viên'],['Yêu cầu','Luyện Khí Tầng 4']],sec2:'✦ Thông tin',use:1,useTxt:'📦 Lấy Ra',
  desc:'Lò rèn đá tròn có ống khói, đe sắt đặt trên gốc cây, bễ da và thùng nước tôi. Ở Gia Viên bấm "Lấy Ra" để đặt lò, lại gần bấm ⚒️ Rèn.'};
@@ -24,6 +24,7 @@ const FG_MAT={   // mỗi món một công thức: áo quần tốn da và quặ
   giay:{'huyet-tinh':3,'linh-khoang':4,'quang-sat':6,'da-bao':2,'kim-vu':4,'yeu-dan-1':2},gang:{'huyet-tinh':3,'linh-khoang':4,'quang-sat':6,'da-bao':2,'trao-hoa-nha':4,'yeu-dan-1':2},
   kiem:{'huyet-tinh':5,'linh-khoang':6,'quang-sat':10,'loi-giac':2,'ho-hoa-chau':2,'yeu-dan-1':4},thuong:{'huyet-tinh':5,'linh-khoang':6,'quang-sat':12,'loi-giac':2,'sung-dieu':2,'yeu-dan-1':4}}};
 const FG_ORE={'quang-sat':1,'quang-dong':1,'linh-khoang':1};
+const fgBack=(id,n)=>FG_ORE[id]?Math.floor(n/2):ITEMS[id].grade==='Nhị Giai'?Math.round(n/3):0;   // rèn hỏng: quặng lại 1/2, Huyết Tinh và nguyên liệu hiếm lại 1/3
 const fgMat=(s,p)=>FG_MAT[s][p];
 const matTxt=m=>Object.keys(m).map(id=>m[id]+' '+ITEMS[id].name).join(', ');
 // ===== Khí Đồ theo món, ghép từ Tàn Đồ =====
@@ -140,7 +141,7 @@ function fgFinish(){const ok=Math.random()*100<FG.rate,s=FG.s,R=fq('fgRes');FG.p
  if(ok){let r=Math.random(),acc=0;FG.q=0;for(let i=0;i<4;i++){acc+=FG.dist[i];if(r<acc){FG.q=i;break}}
   P.forgeBest=Math.max(P.forgeBest==null?-1:P.forgeBest,FG.q);if(FG.perf>=5)P.forgePerf5=1;const tid=gid(s,FG.p,FG.q);invAdd(tid,1);const id=INV[INV.length-1].id;khiExp(10+[0,2,6,15][FG.q]);P.forgeOk=(P.forgeOk||0)+1;SFX.play('perfect');
   html='<div class="fgwin"><img src="'+withVer(ITEMS[id].icon)+'" alt=""><div><b style="color:'+PQ_COL[FG.q]+'">✦ Rèn thành ✦</b><span>'+ITEMS[id].name+'</span><small class="fgsub">Chính: '+ITEMS[id].main.join(' ')+'<br>'+ITEMS[id].gear.subs.map(k=>glbl(k)+' '+gfmt(k,ITEMS[id].gear.st[k])).join(' · ')+'</small></div></div>'}
- else{let back=[];for(const id in FG.mat)if(FG_ORE[id]){const n=Math.floor(FG.mat[id]/2);if(n){invAdd(id,n);back.push(n+' '+ITEMS[id].name)}}khiExp(3);SFX.play('hitH');
+ else{let back=[];for(const id in FG.mat){const n=fgBack(id,FG.mat[id]);if(n){invAdd(id,n);back.push(n+' '+ITEMS[id].name)}}khiExp(3);SFX.play('hitH');
   html='<div class="fgwin bad"><div><b>Phôi nứt vỡ, rèn thất bại</b><span>Tỉ lệ '+FG.rate+'%'+(back.length?' · nhặt lại '+back.join(', '):'')+'</span></div></div>'}
  charPanel.refresh();R.innerHTML='<div class="fgrt">'+(ok?'Thành công':'Thất bại')+'</div>'+html+'<div class="fgbtns"><button class="fggo" id="fgAgain">⚒️ Rèn tiếp</button><button class="fggo ghost" id="fgEnd">Đóng</button></div>';
  fq('fgAgain').onclick=fgSelect;fq('fgEnd').onclick=fgClose}
