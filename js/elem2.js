@@ -17,7 +17,7 @@ const ES2={cd:{},prevS:false,told:0},E2=[];let AIM=null;
 const exOwn=k=>P.lv>=7&&k!=='vo'&&elOwn(k);
 let EPK=null;   // thuộc tính của chiêu đang gây sát thương (để nhân theo % cảm ứng)
 const E2_EL={blade:'kim',wave:'thuy',fball:'hoa',patch:'hoa',spike:'tho',vine:'moc',storm:'loi',field:'bang',holy:'quang',abyss:'am'};
-const stealthOn=()=>!!(EL.vo&&P.lv>=7&&!(ES.reveal>0))||(typeof phuHid==='function'&&phuHid());
+const stealthOn=()=>!(typeof LTS!=='undefined'&&LTS.o)&&(!!(EL.vo&&P.lv>=7&&!(ES.reveal>0))||(typeof phuHid==='function'&&phuHid()));
 function elReveal(){if(EL.vo&&P.lv>=7)ES.reveal=3}
 function fx2(k,row,f,x,y,s,a=1,rot=0,flip=false){const img=EL2_FX[k];if(!img.complete||a<=0)return;
  ctx.save();ctx.globalAlpha=Math.min(1,a);if(k==='am')ctx.globalCompositeOperation='multiply';else if(!EL2_SOLID[k])ctx.globalCompositeOperation='lighter';ctx.translate(x,y);if(rot)ctx.rotate(rot);if(flip)ctx.scale(-1,1);
