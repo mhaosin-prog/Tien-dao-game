@@ -16,7 +16,7 @@ setInterval(()=>{if(!started)return;for(const p of PILLS){if(!p.recipe)continue;
  if(n>o)tdNote('📕 Từ Điển Đan Phương: '+(o?p.name+' lên '+DP_LV[n][0]+' '+DP_LV[n][1]+'%':'ghi chép '+p.name+' ('+DP_LV[n][0]+' '+DP_LV[n][1]+'%)'))}}},700);
 // ===== giao diện sách =====
 const book=document.createElement('div');book.id='book';book.hidden=true;
-book.innerHTML='<div class="bkbox"><div class="bktabs"><button data-m="duoc">📗 Dược Liệu</button><button data-m="dan">📕 Đan Phương</button><button data-m="khi">📘 Khí Đồ</button><button data-m="phu">📙 Phù Đồ</button></div><button class="bkx" id="bkX">✕</button>'+
+book.innerHTML='<div class="bkbox"><div class="bktabs"><button data-m="duoc">📗 Dược Liệu</button><button data-m="dan">📕 Đan Phương</button><button data-m="khi">📘 Khí Đồ</button><button data-m="phu">📙 Phù Đồ</button><button data-m="tran">🚩 Trận Đồ</button></div><button class="bkx" id="bkX">✕</button>'+
  '<div class="bkpage l"><div class="bkt" id="bkT"></div><div class="bkgrid" id="bkG"></div></div><div class="bkpage r" id="bkR"></div></div>';
 document.body.appendChild(book);
 const $b=id=>document.getElementById(id);let BK={m:'duoc',sel:null,fresh:null};
@@ -28,10 +28,11 @@ function bookRender(){const m=BK.m;book.querySelectorAll('.bktabs button').forEa
   $b('bkG').innerHTML=all.map(([s,p],i)=>{const n=kdN(s,p),S=GSETS.find(x=>x.k===s),k=s+'-'+p;return (i%6===0?'<div class="bksec">Bộ '+S.n+'</div>':'')+'<button class="bkc '+(n>=4?'full':n?'part':'dark')+(BK.sel===k?' sel':'')+'" data-id="'+k+'"><img src="'+withVer('assets/gear/'+s+'-'+p+'.png')+'" alt=""><b>'+(n?S.pn[p]:'???')+'</b>'+(n?'<small>'+KD_LV[n][1]+'%</small>':'')+'</button>'}).join('')}
  else if(m==='phu'){const seen=PHU_DEF.filter(d=>pdN(d.k)).length,hm=PHU_DEF.filter(d=>pdN(d.k)>=4).length;$b('bkT').innerHTML='Từ Điển Phù Đồ <small>'+seen+'/'+PHU_DEF.length+' · Hoàn Mỹ '+hm+'</small>';
   $b('bkG').innerHTML='<div class="bksec">Nhất Phẩm · Hoàng Giai</div>'+PHU_DEF.map(d=>{const n=pdN(d.k);return '<button class="bkc '+(n>=4?'full':n?'part':'dark')+(BK.sel===d.k?' sel':'')+'" data-id="'+d.k+'"><img src="'+ITEMS['phu-'+d.k+'-0'].icon+'" alt=""><b>'+(n?d.n:'???')+'</b>'+(n?'<small>'+KD_LV[n][1]+'%</small>':'')+'</button>'}).join('')}
+ else if(m==='tran'){$b('bkT').innerHTML='Từ Điển Trận Đồ <small>'+TRF.filter(d=>trN(d.k)).length+'/'+TRF.length+' · Hoàn Mỹ '+TRF.filter(d=>trN(d.k)>=4).length+'</small>';$b('bkG').innerHTML=tranGrid()}
  else{const ks=PILLS.filter(p=>p.recipe),seen=ks.filter(p=>dpN(p.k)).length,full=ks.filter(p=>dpN(p.k)>=5).length;$b('bkT').innerHTML='Từ Điển Đan Phương <small>'+seen+'/'+ks.length+' · Hoàn Mỹ '+full+'</small>';
   $b('bkG').innerHTML=ks.map(p=>{const n=dpN(p.k);return '<button class="bkc '+(n>=5?'full':n?'part':'dark')+(BK.sel===p.k?' sel':'')+'" data-id="'+p.k+'"><img src="'+withVer(p.icon)+'" alt=""><b>'+(n?p.name:'???')+'</b>'+(n?'<small>'+DP_LV[n][1]+'%</small>':'')+'</button>'}).join('')}
  $b('bkG').querySelectorAll('.bkc').forEach(b=>b.onclick=()=>{BK.sel=b.dataset.id;BK.fresh=null;bookRender()});
- $b('bkR').innerHTML=m==='duoc'?herbPage(BK.sel):m==='khi'?khiPage(BK.sel):m==='phu'?phuPage(BK.sel):danPage(BK.sel)}
+ $b('bkR').innerHTML=m==='duoc'?herbPage(BK.sel):m==='khi'?khiPage(BK.sel):m==='phu'?phuPage(BK.sel):m==='tran'?tranPage(BK.sel):danPage(BK.sel)}
 function khiPage(k){if(!k)return '<div class="bkhint">Chọn một Khí Đồ bên trái để xem.</div>';const [s,p]=k.split('-'),n=kdN(s,p),S=GSETS.find(x=>x.k===s),T=ITEMS[gid(s,p,1)],drop=s==='huyet';
  if(!n)return '<div class="bkhd"><img class="dark" src="'+withVer('assets/gear/'+s+'-'+p+'.png')+'" alt=""><div><b>???</b><small>Bộ '+S.n+'</small></div></div><div class="bkp">Chưa có mảnh Tàn Đồ nào của món này.</div><div class="bkp"><i>Gợi ý:</i> '+(drop?'Tàn Đồ Huyết Nha chỉ rơi từ Huyết Nha Lợn Vương và Thạch Giáp Thú Vương.':'Thợ Rèn bán Tàn Đồ.')+'</div>';
  const m=fgMat(s,p);

@@ -81,9 +81,12 @@ function syncWeapon(){P.weapon=null;for(const id of EQUIP){const it=id&&ITEMS[id
   if(it.lksb){openLDS('khi');return}
   if(it.lpsb){openLDS('phu');return}
   if(it.tdphu){bookOpen('phu');return}
+  if(it.ltsb){openLDS('tran');return}
+  if(it.tdtran){bookOpen('tran');return}
+  if(it.trk){if(trDeploy(sel.id))closeInfo();return}
   if(it.tdkhi){bookOpen('khi');return}
   if(it.dpv){openFragment(sel.id);closeInfo();return}
-  if(it.use){if(it.lo||it.forge||it.phuan?takeOutFurnace(sel.id):it.kdt?kdLearn(sel.id):it.pdt?pdLearn(sel.id):it.profBook?learnProf(sel.id):it.learn?(it.kp?learnKP(sel.id):learnTP(sel.id)):usePill(sel.id)){invTake(sel.id,1);closeInfo();renderBag()}return}
+  if(it.use){if(it.lo||it.forge||it.phuan||it.tranb?takeOutFurnace(sel.id):it.kdt?kdLearn(sel.id):it.pdt?pdLearn(sel.id):it.trdo?trLearn(sel.id):it.profBook?learnProf(sel.id):it.learn?(it.kp?learnKP(sel.id):learnTP(sel.id)):usePill(sel.id)){invTake(sel.id,1);closeInfo();renderBag()}return}
   if(sel.from==='bag'){
    const k=INV.findIndex(i=>i.id===sel.id);if(k<0)return;
    if(--INV[k].n<=0)INV.splice(k,1);

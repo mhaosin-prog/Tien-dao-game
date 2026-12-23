@@ -7,10 +7,10 @@ const PROF_EXP=[100,250,500,900,1500,2400,3600,5200,7500];   // kinh nghiệm c�
 const STAR_N=['','Nhất','Nhị','Tam','Tứ','Ngũ','Lục','Thất','Bát','Cửu'],GIAI=['Sơ Giai','Trung Giai','Cao Giai'];
 const GIAI_COL=['#d6ffd6','#e6dcff','#ffe7a0'],GIAI_COL_K={khi:['#eef2f6','#bfe0ff','#ffd27a'],phu:['#ff5040','#b8ffe0','#ffd86a']};   // Luyện Phù Sư: đỏ chu sa · ngọc bích · kim hoàng   // Luyện Khí Sư: bạc · lam thép · vàng cam
 const giaiCol=(k,s)=>(GIAI_COL_K[k]||GIAI_COL)[giaiOf(s)];
-const badgeSrc=(k,s)=>'assets/title/'+(k==='khi'||k==='phu'?k+'-':'')+'badge'+s+'.png';
+const badgeSrc=(k,s)=>'assets/title/'+(k!=='dan'?k+'-':'')+'badge'+s+'.png';
 const giaiOf=s=>Math.min(2,Math.floor((s-1)/3));
 P.prof={};for(const p of PROF)P.prof[p.k]={on:p.k==='dan'?1:0,exp:0,star:0};P.title=null;
-const TITLE_IMG_K={};for(const k of ['khi','phu'])TITLE_IMG_K[k]={plaque:[1,2,3].map(i=>loadImg('title/'+k+'-plaque'+i+'.png')),badge:[1,2,3,4,5,6,7,8,9].map(i=>loadImg('title/'+k+'-badge'+i+'.png'))};
+const TITLE_IMG_K={};for(const k of ['khi','phu','tran'])TITLE_IMG_K[k]={plaque:[1,2,3].map(i=>loadImg('title/'+k+'-plaque'+i+'.png')),badge:[1,2,3,4,5,6,7,8,9].map(i=>loadImg('title/'+k+'-badge'+i+'.png'))};
 const TITLE_IMG={plaque:[1,2,3].map(i=>loadImg('title/plaque'+i+'.png')),badge:[1,2,3,4,5,6,7,8,9].map(i=>loadImg('title/badge'+i+'.png'))};
 const profName=(k,s)=>{const p=PROF.find(x=>x.k===k);return p.n+(s?' · '+STAR_N[s]+' Tinh':'')};
 // sách nhập môn
@@ -46,6 +46,6 @@ function renderTitles(){const box=document.getElementById('cpTitle');if(!box||bo
   return '<div class="dhrow'+(s.on?'':' off')+'"><div class="dhb">'+(s.star?'<img src="'+withVer(badgeSrc(p.k,s.star))+'" alt="">':'<span>Chưa</span>')+'</div>'+
    '<div class="dhm"><div class="dhn"><b>'+p.n+'</b>'+(s.star?'<em style="color:'+giaiCol(p.k,s.star)+'">'+STAR_N[s.star]+' Tinh · '+GIAI[giaiOf(s.star)]+'</em>':'<small>(Chưa)</small>')+'</div>'+
    (s.on?(s.star<9?'<div class="dhbar"><i style="width:'+(100*s.exp/need).toFixed(1)+'%"></i><span>'+s.exp+' / '+need+'</span></div>':'<div class="dhbar max"><i style="width:100%"></i><span>Viên mãn</span></div>')
-    :'<div class="dhlock">🔒 Nghề '+p.n+' sắp mở</div>')+(p.k==='dan'&&s.star<9?'<div class="dhlock">📖 Tấn thăng bằng sách Luyện Đan Sư (Đan Lão bán)</div>':p.k==='khi'&&s.on&&s.star<9?'<div class="dhlock">📖 Tấn thăng bằng sách Luyện Khí Sư (Thợ Rèn bán) · mỗi sao +3% tỉ lệ rèn</div>':'')+'</div>'+
+    :'<div class="dhlock">🔒 '+(p.k==='tran'?'Mua Trận Bàn ở Lão Thủ Thư để bắt đầu':'Nghề '+p.n+' chưa mở')+'</div>')+(p.k==='dan'&&s.star<9?'<div class="dhlock">📖 Tấn thăng bằng sách Luyện Đan Sư (Đan Lão bán)</div>':p.k==='khi'&&s.on&&s.star<9?'<div class="dhlock">📖 Tấn thăng bằng sách Luyện Khí Sư (Thợ Rèn bán) · mỗi sao +3% tỉ lệ rèn</div>':'')+'</div>'+
    (s.star?'<button class="dhwear'+(P.title===p.k?' on':'')+'" data-k="'+p.k+'">'+(P.title===p.k?'Đang đeo':'Đeo')+'</button>':'')+'</div>'}).join('')+'</div>';
  box.querySelectorAll('.dhwear').forEach(b=>b.onclick=()=>{P.title=P.title===b.dataset.k?null:b.dataset.k;renderTitles();toast(P.title?'Đeo danh hiệu '+profName(P.title,P.prof[P.title].star):'Đã gỡ danh hiệu')})}

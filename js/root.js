@@ -41,7 +41,7 @@ const PHASES=['Sơ Kỳ','Trung Kỳ','Hậu Kỳ','Đỉnh Phong'],LV_MAX=12;
 const SER=[0,1,1.5,2,3,3.5,4,7,7.5,8,16,16.5,17];
 const phaseIdx=lv=>Math.min(3,Math.floor((Math.max(1,lv)-1)/3));
 const ZONE_QI={home:2,wild:3,town:2,mine:3,dam:4};   // linh khí mỗi vùng
-const zoneQi=()=>scene==='mine'?mineQi():ZONE_QI[scene]||2;
+const zoneQi0=()=>scene==='mine'?mineQi():ZONE_QI[scene]||2,zoneQi=()=>{const m=typeof trQi==='function'?trQi():1;return m>1?Math.round(zoneQi0()*m*10)/10:zoneQi0()};   // Tụ Linh Trận nhân thêm
 const phaseOf=lv=>PHASES[Math.min(3,Math.floor((lv-1)/3))];
 const realmName=(lv=P.lv)=>lv<=0?'Phàm Nhân':'Luyện Khí Tầng '+lv+' · '+phaseOf(lv);
 const expNeed=(lv=P.lv)=>lv<=0?200:Math.round(400*SER[lv]);   // tu vi cần để lên tầng kế (Phàm Nhân → Tầng 1: 200)

@@ -52,10 +52,10 @@ lds.innerHTML='<div class="ldbox"><button class="bkx" id="ldX">✕</button><butt
  '<div class="ldpage l" id="ldL"></div><div class="ldpage r" id="ldR"></div><div class="ldfx" id="ldFx"></div></div>';
 document.body.appendChild(lds);
 const $l=id=>document.getElementById(id);let LD={pg:1,busy:0,k:'dan'};
-function openLDS(k='dan'){LD.k=k;P.prof[k].on=1;LD.pg=Math.min(9,P.prof[k].star+1);{const bx=lds.querySelector('.ldbox');bx.classList.toggle('khi',k==='khi');bx.classList.toggle('phu',k==='phu')}lds.hidden=false;ldsRender()}
+function openLDS(k='dan'){LD.k=k;P.prof[k].on=1;LD.pg=Math.min(9,P.prof[k].star+1);{const bx=lds.querySelector('.ldbox');bx.classList.toggle('khi',k==='khi');bx.classList.toggle('phu',k==='phu');bx.classList.toggle('tran',k==='tran')}lds.hidden=false;ldsRender()}
 function ldsRender(){const K=LD.k,B_=PROFB[K],t=LD.pg,s=P.prof[K].star,done=t<=s,cur=t===s+1,req=B_.req(t),all=req.every(r=>r[1]>=r[2]),g=giaiOf(t);
  const row=r=>{const ok=done||r[1]>=r[2];return '<li class="'+(ok?'ok':'no')+'"><b>'+(ok?'✓':'✗')+'</b><span>'+r[0]+'</span><i>'+(done?'':Math.min(r[1],r[2])+'/'+r[2])+'</i></li>'};
- $l('ldL').innerHTML='<div class="ldt">Tấn Thăng '+B_.n+'</div><div class="ldst" style="color:'+(K==='khi'?['#4a5662','#2a5aa8','#a8501a']:K==='phu'?['#b0201a','#1f7a5a','#7a3a10']:['#2f7a3a','#5a3aa0','#a0401a'])[g]+'">'+STAR_N[t]+' Tinh · '+GIAI[g]+'</div>'+
+ $l('ldL').innerHTML='<div class="ldt">Tấn Thăng '+B_.n+'</div><div class="ldst" style="color:'+(K==='khi'?['#4a5662','#2a5aa8','#a8501a']:K==='phu'?['#b0201a','#1f7a5a','#7a3a10']:K==='tran'?['#2f6a4a','#1f4a9a','#8a5a10']:['#2f7a3a','#5a3aa0','#a0401a'])[g]+'">'+STAR_N[t]+' Tinh · '+GIAI[g]+'</div>'+
   '<div class="lds">Điều Kiện Chính</div><ol>'+req.filter(r=>r[3]).map(row).join('')+'</ol><div class="lds">Điều Kiện Phụ</div><ol>'+req.filter(r=>!r[3]).map(row).join('')+'</ol>'+
   (done?'<div class="ldstamp">✦ Đã Đạt ✦</div>':'<button class="ldgo'+(cur&&all?' ready':'')+'" id="ldGo"'+(cur&&all?'':' disabled')+'>'+(cur?(all?'✦ Tấn Thăng '+B_.n+' ✦':'Chưa đủ điều kiện'):'Cần đạt '+STAR_N[t-1]+' Tinh trước')+'</button>');
  $l('ldR').innerHTML='<div class="ldbadge"><img src="'+withVer(badgeSrc(K,t))+'" alt=""'+(done||cur?'':' class="dim"')+'></div><div class="ldnm">'+B_.n+' · '+STAR_N[t]+' Tinh</div>'+

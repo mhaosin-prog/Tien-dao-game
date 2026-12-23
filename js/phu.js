@@ -93,11 +93,11 @@ function phuUpdate(dt){if(PH_CD.t>0)PH_CD.t-=dt;
 {const _p=usePill;usePill=function(id){return ITEMS[id]&&ITEMS[id].phu?usePhu(id):_p(id)}}
 // ===== ô dùng nhanh (2 ô): đan dược hoặc phù =====
 P.qs=[null,null];
-const qsOK=id=>{const it=ITEMS[id];return !!(it&&(it.phu||(it.cat==='dan'&&it.use&&!it.learn)))};
+const qsOK=id=>{const it=ITEMS[id];return !!(it&&(it.phu||it.trk||(it.cat==='dan'&&it.use&&!it.learn)))};
 const qsBox=document.createElement('div');qsBox.id='qsBar';
 qsBox.innerHTML=[0,1].map(i=>'<button class="qsb" data-i="'+i+'"><img alt=""><b></b><i class="qscd"></i><u>'+(i+1)+'</u></button>').join('');document.body.appendChild(qsBox);
 qsBox.querySelectorAll('.qsb').forEach(b=>b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();const i=+b.dataset.i,id=P.qs[i];
- if(!id){toast('Ô nhanh trống · mở Nhẫn Trữ Vật, chọn đan dược hoặc phù rồi bấm "Ô '+(i+1)+'"');return}
+ if(!id){toast('Ô nhanh trống · mở Nhẫn Trữ Vật, chọn đan dược, phù hoặc trận kỳ rồi bấm "Ô '+(i+1)+'"');return}
  if(!invN(id)){toast('Đã hết '+ITEMS[id].name);return}
  if(usePill(id)){invTake(id,1);if(typeof charPanel!=='undefined')charPanel.refresh();b.classList.add('pop');setTimeout(()=>b.classList.remove('pop'),160)}}));
 let qsT=0;
