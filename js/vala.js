@@ -36,27 +36,27 @@ function vlFrame(dt){if(!FIGHT())return;
 // ===== đánh thường =====
 // NA: [tầm, sát thương, lực lao, lúc trúng từ–đến, khung hình theo tiến độ, kiểu vết]
 const NA={coc:[98,.8,210,.42,.72,[[.32,0],[.5,1],[.76,2],[9,3]],'can'],dieu:[92,.75,300,.36,.66,[[.3,0],[.66,1],[9,3]],'mo'],qua:[84,.7,330,.36,.66,[[.3,0],[.66,1],[9,3]],'mo'],cao:[90,.7,320,.34,.66,[[.28,0],[.46,1],[.72,2],[9,3]],'can']};
-const NA_ST={atk:'can',bclaw:'vuot',xbite:'can',nbite:'can',vend:'vuot',vslap:0};
+// dạng Trúc Cơ có tấm hình đánh thường riêng 4×4: xuống, lên, ngang kiểu 1, ngang kiểu 2 (đánh liền thì đổi kiểu) · vết của từng hàng
+for(const k in NA)YT[k].im3=loadImg('enemies/'+k+'3.webp');
+const VDT_IM=loadImg('fx/vet.webp'),VDT_R={vuot:0,can:1,mo:2,tat:3},NA3={coc:['tat','tat','can','tat'],dieu:['vuot','vuot','vuot','mo'],qua:['mo','mo','mo','tat'],cao:['can','can','vuot','tat']};
+const na3=b=>b.tc&&YT[b.yt]&&YT[b.yt].im3&&YT[b.yt].im3.naturalWidth?(b.dir==='down'?0:b.dir==='up'?1:2+(b.naN||0)%2):-1;
+const NA_ST={atk:'can',bclaw:'vuot',xbite:'can',nbite:'can',vend:'tat',vslap:0};
 const NAF=[];
-function naFx(b,k){if(k==='vuot'&&b.yt==='vuon'&&!(b.cd>1))return;const c=b.cx||b.face||1,s=b.cy||0;NAF.push({k,b,a:Math.atan2(s,c),x:b.x+c*52*(b.sc||1),y:b.y-34*(b.sc||1)+s*36,S:58*(b.sc||1),t:-(k==='can'?.06:.04),D:.26,c:TCK[tcSp(b)]?TCK[tcSp(b)][2]:'#fff'})}
+function naFx(b,k){if(!k)return;if(k==='can'&&!b.yt)k=b.rock?'tat':b.wolf?'can':'mo';if(b.st==='vend'&&!(b.cd>1))return;const c=b.cx||b.face||1,s=b.cy||0;NAF.push({k,b,a:Math.atan2(s,c),x:b.x+c*52*(b.sc||1),y:b.y-34*(b.sc||1)+s*36,S:150*Math.min(1.5,b.sc||1),t:-(k==='can'?.05:.03),D:k==='can'?.34:.3,c:TCK[tcSp(b)]?TCK[tcSp(b)][2]:'#fff'})}
 for(const sp in NA){const f=YAI[sp],Q=NA[sp];YAI[sp]=function(b,dt,dx,dy,d,mv,step,look,q){
  if(b.naCd===undefined)b.naCd=.8+Math.random()*2.5;if(b.naCd>0)b.naCd-=dt;const fly=YFLY[sp];
  if(b.st==='nat'){const k=1-b.tt/b.tt0;if(k<.3)yLock(b,dx,dy);else if(k<.62)step(b.cx*Q[2]*dt,b.cy*Q[2]*dt);if(fly)b.h=Math.max(14,(b.h||0)-330*dt);
-  if(k>=Q[3]&&!b.naF){b.naF=1;naFx(b,Q[6]);SFX.play('swing',1.2)}if(k>Q[3]&&k<Q[4]&&yHit(b,68,Q[1])){SFX.play('hit');if(sp==='qua')plDot('lua',1.2,b.atk*.08);if(sp==='coc')P.slT=Math.max(P.slT||0,.8)}
+  if(k>=Q[3]&&!b.naF){b.naF=1;naFx(b,na3(b)>=0?NA3[sp][na3(b)]:Q[6]);SFX.play('swing',1.2)}if(k>Q[3]&&k<Q[4]&&yHit(b,68,Q[1])){SFX.play('hit');if(sp==='qua')plDot('lua',1.2,b.atk*.08);if(sp==='coc')P.slT=Math.max(P.slT||0,.8)}
   if(b.tt<=0){b.st='chase';b.naN=(b.naN||0)+1;const lien=b.tc&&b.naN<2+((b.tg||0)>1?1:0)&&d<Q[0]+45;if(lien){yLock(b,dx,dy);ySet(b,'nat',.42);b.naF=0}else{b.naN=0;b.naCd=(1.1+Math.random()*1.1)*(b.tc?tcTm(b):1);b.cd=Math.max(b.cd||0,.45)}}return}
  if(b.st==='chase'&&!(b.naCd>0)&&!(b.cd>.2)&&P.ko<=0){b.naA=(b.naA||0)+dt;if(d<Q[0]&&(!fly||b.h<46)){b.naA=0;b.naF=0;yLock(b,dx,dy);ySet(b,'nat',b.tc?.52:.64);return}
   if(d<250&&b.naA<2){look();if(fly)b.h=Math.max(24,(b.h||0)-260*dt);if(d>58){const v=sp==='coc'?(Math.floor(b.t*9)%4%3?175:60):sp==='qua'?230:sp==='dieu'?205:178;mv(dx,dy,v)}return}
   if(b.naA>=2){b.naA=0;b.naCd=1.5}else if(d>=250)b.naA=0}
  return f(b,dt,dx,dy,d,mv,step,look,q)}}
-{const _f=ytFrame;ytFrame=function(b){if(b.st!=='nat')return _f(b);const k=b.tt0?1-b.tt/b.tt0:0,Q=NA[b.yt];return [4+(b.dir==='down'?0:b.dir==='up'?1:2),Q?Q[5].find(q=>k<q[0])[1]:1]}}
+{const _f=ytFrame;ytFrame=function(b){if(b.st!=='nat')return _f(b);const k=b.tt0?1-b.tt/b.tt0:0,Q=NA[b.yt],r3=na3(b);if(r3>=0)return [r3,k<.32?0:k<.46?1:k<.76?2:3];return [4+(b.dir==='down'?0:b.dir==='up'?1:2),Q?Q[5].find(q=>k<q[0])[1]:1]}}
 // Cử Phụ: vài giây lại xông tới tát thẳng, không chỉ đứng xa ném đá
 {const f=YAI.vuon;YAI.vuon=function(b,dt,dx,dy,d,mv,step,look,q){if(b.naCd===undefined)b.naCd=1+Math.random()*2.5;if(b.naCd>0)b.naCd-=dt;
  if(b.st==='chase'&&!(b.naCd>0)&&!(b.cd>.2)&&P.ko<=0){b.naA=(b.naA||0)+dt;if(d<100){b.naA=0;b.naCd=2.6+Math.random()*2;b.hopCd=Math.max(b.hopCd||0,1);yLock(b,dx,dy);ySet(b,'vslap',.42*yLate(b));return}if(d<340&&b.naA<2.4){look();mv(dx,dy,165);return}b.naA=0;b.naCd=2}
  return f(b,dt,dx,dy,d,mv,step,look,q)}}
-// vết vuốt, vết cắn, vết mổ (vẽ bằng nét, sẽ thay bằng ảnh khi có)
-{const _d=drawKP;drawKP=function(){_d();for(const e of NAF){if(e.t<0||!inV(e.x,e.y,120))continue;const k=e.t/e.D,q=Math.min(1,k*2.6),al=k<.45?1:1-(k-.45)/.55,S=e.S;ctx.save();ctx.translate(e.x,e.y);ctx.rotate(e.a);ctx.globalAlpha=al;
- const cut=(x0,y0,x1,y1,b,w)=>{const mx=(x0+x1)/2+b,my=(y0+y1)/2,ex=x0+(x1-x0)*q,ey=y0+(y1-y0)*q;for(const [m,c] of [[1.9,e.c],[.8,'#ffffff']]){ctx.fillStyle=c;ctx.beginPath();ctx.moveTo(x0,y0);ctx.quadraticCurveTo(mx+w*m,my,ex,ey);ctx.quadraticCurveTo(mx-w*m*.5,my,x0,y0);ctx.fill()}};
- if(e.k==='vuot')for(const i of [-1,0,1])cut(i*S*.3-S*.1,-S*.72,i*S*.3+S*.12,S*.72,S*.42,S*.07);
- else if(e.k==='mo')for(const i of [-.34,.34])cut(-S*.5,i*S,S*.62,i*S*.12,0,S*.09);
- else for(const v of [-1,1])for(const i of [-.26,.1])cut(i*S-S*.1,v*S*.66,i*S+S*.22,v*S*.05,v*S*.12,S*.085);
- ctx.restore()}}}
+// vết đánh: phần nền nhuộm màu loài, lõi trắng vẽ đè lên
+const VDT_C={};function vetImg(c){if(VDT_C[c])return VDT_C[c];if(!VDT_IM.naturalWidth)return null;const o=mkC(768,1536),g=o.getContext('2d');g.drawImage(VDT_IM,0,0);g.globalCompositeOperation='source-atop';g.fillStyle=c;g.fillRect(0,0,768,768);g.globalCompositeOperation='source-over';g.globalAlpha=.9;g.drawImage(VDT_IM,0,768,768,768,0,0,768,768);return VDT_C[c]=o}
+{const _d=drawKP;drawKP=function(){_d();for(const e of NAF){if(e.t<0||!inV(e.x,e.y,140))continue;const im=vetImg(e.c);if(!im)continue;const k=e.t/e.D,f=k<.2?0:k<.5?1:k<.78?2:3,S=e.S;ctx.save();ctx.translate(e.x,e.y);ctx.rotate(e.a);if(Math.cos(e.a)<0)ctx.scale(1,-1);ctx.globalAlpha=k>.85?(1-k)/.15:1;ctx.drawImage(im,f*192,VDT_R[e.k]*192,192,192,-S/2,-S/2,S,S);ctx.restore()}}}
