@@ -74,6 +74,8 @@ function bossTint(sx,sy,col){btx.globalCompositeOperation='source-over';btx.clea
 function drawBoss(){
  const row=B.dir==='down'?0:B.dir==='up'?1:2,st=B.st;let g=0,f=0,ox=0,al=1;
  if(st==='dead'){if(B.ft>4.2)return;g=4;f=B.ft<.25?0:B.ft<.5?1:B.ft<.8?2:3;if(B.ft>3)al=Math.max(0,1-(B.ft-3)/1.2)}
+ else if(st==='tk'){g=B.tk&&B.tk.r?2:3;f=B.tk&&B.tk.r?Math.floor(B.t*16)%4:B.tk&&B.tk.t<.5?0:1;ox=Math.sin(B.t*40)*2}
+ else if(st==='tkm'){g=0;f=0;ox=Math.sin(B.t*8)*1.5}
  else if(st==='tcc'){g=3;f=B.tt>.5?0:1;ox=Math.sin(B.t*40)*1.5}
  else if(st==='roart'){g=3;f=B.tt>ROAR_T/2?0:1;ox=Math.sin(B.t*40)*1.5}
  else if(st==='roar'){g=3;f=B.at>.25?2:3}

@@ -115,6 +115,8 @@ function kingTint(sx,sy,col){ktx.globalCompositeOperation='source-over';ktx.clea
 function drawKing(){
  const row=B.dir==='down'?0:B.dir==='up'?1:2,st=B.st;let g=0,f=0,ox=0,al=1;const k=B.tt0?1-B.tt/B.tt0:0;
  if(st==='dead'){if(B.ft>4.4)return;g=4;f=B.ft<.3?0:B.ft<.65?1:B.ft<1.1?2:3;if(B.ft>3.2)al=Math.max(0,1-(B.ft-3.2)/1.2)}
+ else if(st==='tk'){g=3;f=B.tk?(B.tk.t%.92<.5?1:2):1;ox=Math.sin(B.t*40)*2}
+ else if(st==='tkm'){g=0;f=0;ox=Math.sin(B.t*8)*1.5}
  else if(st==='tcc'){g=3;f=k<.6?0:1;ox=Math.sin(B.t*40)*1.5}
  else if(st==='kslamt'){g=3;f=k<.5?0:1;ox=Math.sin(B.t*40)*1.5}
  else if(st==='kslam'){g=3;f=k<.4?2:3}

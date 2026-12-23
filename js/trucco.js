@@ -113,7 +113,7 @@ function tcWorld(dt){
 // ===== uy áp =====
 let tcAp=0,tcApOn=0,tcAura=null;const tcEl_=document.createElement('div');tcEl_.id='tcAp';cv.after(tcEl_);
 const tcSlow=()=>1-.2*tcAp;
-function tcPress(dt){let k=0,near=null;if(FIGHT())for(const b of BOARS)if(b.tc&&b.st!=='dead'){const d=Math.hypot(b.x-P.x,b.y-P.y),v=Math.max(0,Math.min(1,(660-d)/360));if(v>k){k=v;near=b}
+function tcPress(dt){let k=0,near=null;if(FIGHT())for(const b of BOARS)if(b.tc&&b.st!=='dead'){const d=b.st==='tk'?150:Math.hypot(b.x-P.x,b.y-P.y),v=Math.max(0,Math.min(1,(660-d)/360));if(v>k){k=v;near=b}
   for(const o of BOARS)if(!o.tc&&!o.ev&&o.lv<10&&!o.boss&&!o.guard&&(o.st==='idle'||o.st==='move')&&!(b.yt==='qua'&&o.g===b.g)){const dx=o.x-b.x,dy=o.y-b.y,q=Math.hypot(dx,dy);if(q<360&&q>1){o.st='move';o.tm=.6;o.wx=dx/q;o.wy=dy/q;tcMove(o,o.x+dx/q*100,o.y+dy/q*100,95,dt)}}}
  if(P.ko>0)k=0;tcAura=near;tcAp+=(k-tcAp)*Math.min(1,dt*2.5);if(tcAp<.01)tcAp=0;if(k>.12&&!tcApOn){tcApOn=1;floats.push({x:P.x,y:P.y-170,t:1.8,s:'Uy áp Trúc Cơ! Hít thở khó khăn…',c:'#ffb0a0',big:1});SFX.play('grunt')}else if(!k)tcApOn=0;
  const o=(tcAp*.9*(.92+.08*Math.sin(t0*2.2))).toFixed(2);if(tcEl_._o!==o){tcEl_._o=o;tcEl_.style.opacity=o;tcEl_.style.display=o==='0.00'?'none':'block'}}
@@ -140,7 +140,7 @@ function tcKenDraw(b){const e=b.ev,l=e.T-e.t,t=e.t,f=t<.6?0:t<1.4?1:t<2.2?2:3,sh
 // Thương Nguyệt Lang: khuôn 4×8 như yêu thú (đi xuống, lên, ngang, gục | đánh xuống, lên, ngang, tru)
 function drawSoi2(b){const r=b.dir==='down'?0:b.dir==='up'?1:2,k=b.tt0?1-b.tt/b.tt0:0,w=(n,s)=>Math.floor(b.t*s)%n,st=b.st;let R=r,f=0,al=1,oy=0,ox=0;
  if(st==='dead'){if(b.ft>3.3)return;R=3;f=b.ft<.22?0:b.ft<.5?1:2;if(b.ft>2.3){al=Math.max(0,3.3-b.ft);oy=(b.ft-2.3)*6}}
- else if(st==='tcc'){R=7;f=k<.45?0:1}else if(st==='howl'){R=7;f=b.tt>.6?0:1}else if(st==='tele'||st==='rtele'||st==='ptele'){R=4+r;ox=Math.sin(b.t*42)*1.6}else if(st==='pounce'||st==='rush'){R=4+r;f=1}
+ else if(st==='tk'){R=7;f=b.tk&&b.tk.t<.35?0:1}else if(st==='tkm'){R=7;f=3}else if(st==='tcc'){R=7;f=k<.45?0:1}else if(st==='howl'){R=7;f=b.tt>.6?0:1}else if(st==='tele'||st==='rtele'||st==='ptele'){R=4+r;ox=Math.sin(b.t*42)*1.6}else if(st==='pounce'||st==='rush'){R=4+r;f=1}
  else if(st==='atk'){const q=1-b.at/BATK_T;R=4+r;f=q<.3?1:q<.6?2:3}else if(st==='fear'||b.stun>0){R=7;f=3}else if(st==='idle'){R=4+r;f=3}else f=w(4,st==='move'?6:12);
  if(b.fin>0)al=Math.min(al,1-b.fin/.6);const S=BSH*1.54,by=.888,side=R===2||R===3||R>5,tl=/tele$|^(tcc)$/.test(st);
  boarFxBack();ctx.save();ctx.translate(b.x+ox,b.y+oy);ctx.globalAlpha=al;ctx.fillStyle='rgba(0,0,0,.35)';ctx.beginPath();ctx.ellipse(0,-2,36*b.sc,8*b.sc,0,0,7);ctx.fill();if(b.jz)ctx.translate(0,-b.jz);ctx.scale(b.sc,b.sc);
