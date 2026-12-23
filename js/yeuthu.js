@@ -23,7 +23,7 @@ const YAREA={   // [tầng thấp, tầng cao], điểm nhà (theo ô), tỉ l�
 const YFLY={qua:62,dieu:84},YRESP=28,YG=[],YP=[],YZ=[],YL=[];   // nhóm yêu thú, vật đang bay, vùng nguy hiểm dưới đất
 {const _s=setBoarLv;setBoarLv=function(b,L){_s(b,L);const q=b.yt&&YT[b.yt];if(!q)return;const k=SER[L];b.max=b.hp=Math.round(230*k*q.hp);b.atk=Math.round(23*k*q.atk);b.def=Math.round(11*k*q.def);b.sc=Math.min(1.3,.96+.035*(L-1));b.skCd=1+Math.random()*2}}
 function yHome(ar){
- for(let k=0;k<260;k++){const tx=5+Math.random()*86,ty=9+Math.random()*43,dx=tx-CX,dy=ty-CY,a=Math.abs(dx)>Math.abs(dy)?(dx>0?'dong':'tay'):(dy>0?'nam':'bac');if(a!==ar||Math.hypot(dx,dy)<8)continue;
+ for(let k=0;k<260;k++){const tx=5+Math.random()*86,ty=9+Math.random()*43,dx=tx-CX,dy=ty-CY,a=Math.abs(dx)>Math.abs(dy)?(dx>0?'dong':'tay'):(dy>0?'nam':'bac');if(a!==ar||Math.hypot(dx,dy)<8||wDeep(tx*TL,ty*TL)<18)continue;   // ven rừng chỉ có lợn rừng
   const x=tx*TL,y=ty*TL;if(inBossZone(x,y,4*TL)||Math.hypot(x-P.x,y-P.y)<720||YG.some(g=>g.x&&Math.hypot(g.x-x,g.y-y)<420)||PACKS.some(g=>Math.hypot(g.hx-x,g.hy-y)<520))continue;   // không chen vào nhà của bầy khác
   let ok=walkWild(x,y,1);for(let i=0;i<6&&ok;i++)ok=walkWild(x+Math.cos(i)*90,y+Math.sin(i)*70,1);if(ok)return [x,y]}
  return null}
@@ -33,11 +33,13 @@ function yFill(g,sp,x,y,L){   // đặt một nhóm mới tại chỗ
  for(let i=0;i<n;i++){const a=i/n*6.283,b=Object.assign(newBoar(x+Math.cos(a)*(i?46:0),y+Math.sin(a)*(i?34:0)),{yt:sp,g,hx:x,hy:y,fin:.6,face:1,h:YFLY[sp]||0,tm:.5+Math.random()*2});if(!walkOK(b.x,b.y,1)){b.x=x;b.y=y}
   setBoarLv(b,L);if(sp==='xa'){b.st='hide';b.hid=1}g.m.push(b);BOARS.push(b)}}
 function yRoll(g){const A=YAREA[g.ar],h=yHome(g.ar);if(!h)return;let s=0,sp='xa';for(const k in A.w)s+=A.w[k];let r=Math.random()*s;for(const k in A.w){if(r<A.w[k]){sp=k;break}r-=A.w[k]}
- const [a,b]=A.L,L=Math.min(b,a+Math.floor((b-a+1)*Math.pow(Math.random(),1.5)));yFill(g,sp,h[0],h[1],L)}
+ if(wDeep(h[0],h[1])<25&&!/^(vuon|coc|xa)$/.test(sp))sp=Math.random()<.5?'vuon':'coc';   // chưa vào sâu: chỉ loài hiền
+ const b=Math.min(A.L[1],wCap(h[0],h[1])),a=Math.min(A.L[0],b),L=Math.min(b,a+Math.floor((b-a+1)*Math.pow(Math.random(),1.2)));yFill(g,sp,h[0],h[1],L)}
 for(const ar of ['tay','tay','tay','dong','dong','dong','bac','bac','bac','nam','nam','nam']){const g={ar,m:[]};YG.push(g);yRoll(g)}
 function ytCall(sp){   // gọi yêu thú để thử (bảng quản trị)
  if(!yON())return '';let x=P.x+260,y=P.y;for(let i=0;i<16;i++){const a=i*.39,u=P.x+Math.cos(a)*270,v=P.y+Math.sin(a)*210;if(walkOK(u,v,1)){x=u;y=v;break}}
  const g={ar:'',m:[],one:1};YG.push(g);yFill(g,sp,x,y,Math.max(1,Math.min(12,P.lv||1)));return 'Đã gọi '+YT[sp].n+' · Tầng '+Math.max(1,P.lv||1)}
+for(const b of BOARS.filter(b=>!b.yt&&!b.wolf&&!b.boss&&!b.guard))boarSpot(b);   // xếp lại bầy lợn: đủ con yếu ở ven rừng
 // ===== trạng thái xấu trên người chơi =====
 function plDot(k,t,dps){if(P.ko>0)return;P.dots=P.dots||{};const o=P.dots[k];if(!o)floats.push({x:P.x,y:P.y-168,t:1,s:k==='doc'?'Trúng độc!':'Bén lửa!',c:k==='doc'?'#b8e83a':'#ff9a4a'});P.dots[k]={t:Math.max(t,o?o.t:0),dps:Math.max(dps,o?o.dps:0),tk:o?o.tk:0}}
 function plFree(s){if(!(P.webT>0))return;P.webT=0;floats.push({x:P.x,y:P.y-160,t:.9,s,c:'#bfeee0'});kpBurst('khoi',P.x,P.y-20,5,120,{r:24})}
@@ -209,6 +211,14 @@ function yPop(o){if(o.st==='dead')return;o.st='dead';o.ft=99;o.gone=1;kpBurst('k
 // Hộ thân sau khi tỉnh lại: 5 giây không bị đánh, ra tay là hết
 function safeTick(dt){if(!(P.safe>0))return;P.safe-=dt;P.dots=null;P.mezT=P.webT=0;if(P.atk>0||P.ks||P.skill>0)P.safe=0}
 {const _d=drawRootFront;drawRootFront=function(){_d();if(!(P.safe>0))return;ctx.save();ctx.strokeStyle='rgba(150,240,220,'+(.35+.3*Math.sin(t0*8))*Math.min(1,P.safe)+')';ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(P.x,P.y-52,40,66,0,0,7);ctx.stroke();ctx.restore()}}
+// Yêu thú mạnh không theo ra vùng yếu: vượt ranh giới vùng của mình thì bỏ đuổi, quay vào sâu và hồi máu
+{const _u=updateBoar;updateBoar=function(dt){const b=B;
+ if(scene==='wild'&&!b.boss&&!b.guard&&!b.fake&&b.yt!=='con'&&b.lv&&b.st!=='dead'){const sl=b.wolf?1:0;if(b.lv-sl>wCap(b.x,b.y))b.back=3;
+  if(b.back>0&&/^(chase|idle|move|hide)$/.test(b.st)&&!(b.stun>0)&&!(b.kb>0)){
+   b.back-=dt;b.t+=dt;if(b.fl>0)b.fl-=dt;if(b.fin>0)b.fin-=dt;b.st='move';b.tm=.6;b.hid=0;boarStatus(dt);if(b.st==='dead')return;
+   const dx=b.x-47.5*TL,dy=b.y-4.6*TL,a=Math.atan2(dy,dx)+Math.sin(b.t*.7+b.lv)*.7,ox=b.x,oy=b.y,sp=150*dt;b.wx=Math.cos(a);b.wy=Math.sin(a);b.x+=b.wx*sp;b.y+=b.wy*sp;resolve(b,ox,oy,1);b.dir=boarDir(b.wx,b.wy);b.face=b.wx<0?-1:1;b.hp=Math.min(b.max,b.hp+b.max*.12*dt);
+   if(Math.hypot(b.x-ox,b.y-oy)<sp*.3){b.stk=(b.stk||0)+dt;if(b.stk>5&&!b.yt&&!b.wolf&&Math.hypot(b.x-P.x,b.y-P.y)>900){b.stk=0;boarSpot(b);setBoarLv(b,rollBoarLv(b.x,b.y))}}else b.stk=0;return}}
+ _u(dt)}}
 {const _w=updateWolves;updateWolves=function(dt){_w(dt);safeTick(dt);plTick(dt);if(!yON())return;yWorld(dt);yLines(dt);
  for(let i=YG.length-1;i>=0;i--){const g=YG[i];g.rot+=dt*.75;if(g.ill>0)g.ill-=dt;
   if(g.fk){const dead=!g.m.some(b=>b.st!=='dead');for(const o of g.fk){if(dead)yPop(o);if(o.gone){const j=BOARS.indexOf(o);if(j>=0)BOARS.splice(j,1)}}g.fk=g.fk.filter(o=>!o.gone);if(!g.fk.length)g.fk=null}

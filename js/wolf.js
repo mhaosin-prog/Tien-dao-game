@@ -6,15 +6,15 @@ function wolfHome(side){   // điểm đi được trong vùng Tây (side<0) ho�
  for(let k=0;k<200;k++){
   const tx=side<0?6+Math.random()*24:66+Math.random()*24,ty=10+Math.random()*40,x=tx*TL,y=ty*TL;
   if(Math.abs(tx-CX)<=Math.abs(ty-CY))continue;   // phải đúng vùng Tây/Đông
-  if(inBossZone(x,y,4*TL)||Math.hypot(x-P.x,y-P.y)<700)continue;
+  if(wDeep(x,y)<24||inBossZone(x,y,4*TL)||Math.hypot(x-P.x,y-P.y)<700)continue;
   let ok=walkWild(x,y,1);for(let a=0;a<6&&ok;a++)ok=walkWild(x+Math.cos(a)*110,y+Math.sin(a)*80,1);
   if(ok)return [x,y];
  }
  return [side<0?20*TL:76*TL,30*TL];
 }
 function rollPack(pk){
- const n=3+((Math.random()*4)|0);let L=rollBoarLv(pk.hy);if(L>5)L=5+(Math.random()<.5?0:-1);   // thành viên tầng 1–5, đầu đàn tầng 2–6
- const [hx,hy]=wolfHome(pk.side);pk.hx=hx;pk.hy=hy;pk.L=L;pk.buff=0;pk.howlCd=0;pk.dead=0;pk.rot=Math.random()*6.283;
+ const n=3+((Math.random()*4)|0);const [hx,hy]=wolfHome(pk.side),L=Math.min(5,rollBoarLv(hx,hy));   // thành viên tầng 1–5, đầu đàn hơn 1 tầng; càng xa cổng càng mạnh
+ pk.hx=hx;pk.hy=hy;pk.L=L;pk.buff=0;pk.howlCd=0;pk.dead=0;pk.rot=Math.random()*6.283;
  pk.m.forEach(w=>{w.st='dead';w.ft=99});
  while(pk.m.length<n){const w=Object.assign(newBoar(hx,hy),{wolf:1,pk});pk.m.push(w);BOARS.push(w)}
  while(pk.m.length>n){const w=pk.m.pop();const i=BOARS.indexOf(w);if(i>=0)BOARS.splice(i,1)}

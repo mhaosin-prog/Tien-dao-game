@@ -34,7 +34,7 @@ function mapMarks(){
  return [['🪨','Đá Linh Căn',STONE.x,STONE.y,'Khai mở linh căn'],['🪵','Mộc Nhân',DUM.x,DUM.y,'Luyện Tấn Công'],
   ['⛩️','Cổng Nam',680*MS,735*MS,'Ra Hoang Dã'],['🏯','Lối lên Thanh Vân Trấn',724*MS,40*MS,'Đường núi phía Bắc']];
 }
-const WILD_REG=[['Bắc · Sơn Cốc',48,14],['Nam · Sông Suối',40,50],['Tây · Thâm Lâm Cổ Thụ',16,34],['Đông · Rừng Trúc',86,20],['Ngã Tư Hoang Dã',48,36]];
+const WILD_REG=[['Ven Rừng · tầng 1–2',48,9],['Bắc · Sơn Cốc',48,19],['Nam · Sông Suối',40,50],['Tây · Thâm Lâm Cổ Thụ',16,34],['Đông · Rừng Trúc',86,20],['Ngã Tư Hoang Dã',48,36]];
 function drawPlayerArrow(g,x,y,r){const a=DIRANG[P.dir]||0;
  g.save();g.translate(x,y);g.rotate(a);g.beginPath();g.moveTo(r,0);g.lineTo(-r*.7,r*.75);g.lineTo(-r*.35,0);g.lineTo(-r*.7,-r*.75);g.closePath();
  g.fillStyle='#fff';g.strokeStyle='#0b1416';g.lineWidth=2;g.stroke();g.fill();g.restore()}
@@ -91,7 +91,7 @@ function renderFullMap(){
  const rows=mapMarks().map(([ic,n,,,sub,boss])=>'<div class="fmr'+(boss?(BOSS&&BOSS.st==='dead'?' dead':' boss'):'')+'"><i>'+ic+'</i><span><b>'+n+'</b><small>'+sub+'</small></span></div>');
  if(scene==='mine')rows.push('<div class="fmr"><i>🟧</i><span><b>Mạch quặng</b><small>Vàng: sắt, đồng · xanh: linh thạch · đỏ: huyết tinh</small></span></div>','<div class="fmr"><i>🔴</i><span><b>Thạch Giáp Thú</b><small>Đỏ: hộ vệ tầng 10 · đỏ lớn: Thạch Giáp Thú Vương</small></span></div>');
  if(scene==='dam')rows.push('<div class="fmr"><i>🏖️</i><span><b>Bãi cát thủy triều</b><small>Nước rút 40 giây mỗi 100 giây: đi nhanh như đường</small></span></div>','<div class="fmr"><i>🔴</i><span><b>Yêu thú</b><small>Tầng 6 đến 11, càng về nam càng mạnh</small></span></div>');
- if(scene==='wild')rows.push('<div class="fmr"><i>🔴</i><span><b>Yêu thú</b><small>Chấm cam: tầng 4 trở lên · đỏ: hộ vệ boss</small></span></div>');
+ if(scene==='wild')rows.push('<div class="fmr"><i>🔴</i><span><b>Yêu thú</b><small>Càng xa cổng Gia Viên càng mạnh · cam: tầng 4 trở lên</small></span></div>');
  setHtml(document.getElementById('fmSide'),rows.join(''));
  requestAnimationFrame(renderFullMap);
 }

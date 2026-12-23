@@ -3,7 +3,13 @@ const TELE_T=.5,BATK_T=.55;   // báo trước (dừng, cào chân, nháy đỏ)
 const nearP=()=>Math.hypot(B.x-P.x,B.y-P.y)<520;
 // cảnh giới Lợn Rừng: Luyện Khí Tầng 1–6 (tầng 4 trở lên hiếm). Chỉ số = người cùng tầng × ~1,15 (yêu thú luôn nhỉnh hơn một chút)
 const BLV_W=[0,30,27,23,11,6,3],BLV_C=['','#e6f2ef','#e6f2ef','#e6f2ef','#c59bff','#ffb35a','#ff6a5a','#ff6a5a','#ff6a5a','#ff6a5a','#ff4a4a','#ff4a4a','#ff3030'];
-function rollBoarLv(y){let L;do{let r=Math.random()*100;L=1;while(L<6&&r>=BLV_W[L]){r-=BLV_W[L];L++}}while(y<18*TL&&L>3);return L}   // gần lối vào chỉ có tầng 1–3
+// Càng vào sâu (xa cổng Gia Viên) yêu thú càng mạnh: dưới 15 ô tầng 1–2 · dưới 25 ô tới tầng 3 · dưới 34 ô tới tầng 5 · xa hơn tới tầng 8
+const wDeep=(x,y)=>Math.hypot(x/TL-47.5,y/TL-4.6),wCap=(x,y)=>{const d=wDeep(x,y);return d<15?2:d<25?3:d<34?5:8};
+const BLV_D={2:[0,70,30],3:[0,35,40,25],5:[0,0,30,40,20,10],8:[0,0,0,35,30,20,15]};
+function rollBoarLv(x,y){const W=BLV_D[wCap(x,y)];let r=Math.random()*100,L=1;while(L<W.length-1&&r>=W[L]){r-=W[L];L++}return L}
+const BOAR_NEAR=6;   // luôn giữ chừng này lợn rừng yếu quanh ven rừng cho người mới
+function boarSpot(b){const near=BOARS.filter(o=>o!==b&&!o.yt&&!o.wolf&&!o.boss&&!o.guard&&!o.rock&&wDeep(o.x,o.y)<21).length<BOAR_NEAR;
+ for(let i=0;i<120;i++){const x=near?(30+Math.random()*35)*TL:BR.x0+60+Math.random()*(BR.x1-BR.x0-120),y=near?(7+Math.random()*17)*TL:BR.y0+40+Math.random()*(BR.y1-BR.y0-80);if((wDeep(x,y)<21)!==near||wDeep(x,y)<5||!walkOK(x,y,1)||Math.hypot(x-P.x,y-P.y)<340||inBossZone(x,y,3*TL))continue;b.x=x;b.y=y;return}}
 function setBoarLv(b,L){const k=SER[L];b.lv=L;b.max=b.hp=Math.round(230*k);b.atk=Math.round(23*k);b.def=Math.round(11*k);b.sc=Math.min(1.35,1+.06*(L-1));b.rcd=2+Math.random()*3;
  if(b.wolf){b.max=b.hp=Math.round(170*k);b.atk=Math.round(20*k);b.def=Math.round(7*k);b.sc=Math.min(1.3,.98+.05*(L-1)+(b.lead?.1:0))}}   // Thanh Lang: ít máu, ít giáp hơn lợn nhưng nhanh, đi theo bầy
 const bName=b=>b.yt?YT[b.yt].n:b.rock?(b.boss?'Thạch Giáp Thú Vương':b.guard?'Thạch Giáp Hộ Vệ':'Thạch Giáp Thú'):b.boss?BOSS_NAME:b.wolf?(b.lead?'Thanh Lang Đầu Đàn':'Thanh Lang'):'Lợn Rừng';
@@ -60,7 +66,7 @@ function slash1(){
 }
 function boarDir(dx,dy){return Math.abs(dx)>=Math.abs(dy)?(dx>0?'right':'left'):(dy>0?'down':'up')}
 function updateBoar(dt){
- if(!B.lv)setBoarLv(B,rollBoarLv(B.y));   // gán cảnh giới lần đầu (SER nạp sau map)
+ if(!B.lv)setBoarLv(B,rollBoarLv(B.x,B.y));   // gán cảnh giới lần đầu (SER nạp sau map)
  boarStatus(dt);B.t+=dt;if(B.fl>0)B.fl-=dt;if(B.cd>0)B.cd-=dt;if(B.rcd>0)B.rcd-=dt;if(B.fin>0)B.fin-=dt;
  const sm=B.slow>0?(B.slowK||.6):1,step=(dx,dy)=>{const ox=B.x,oy=B.y;B.x+=dx*sm;B.y+=dy*sm;resolve(B,ox,oy,1)};   // Băng: chậm 40%
  if(B.kb>0){B.kb-=dt;const s=B.kbv*Math.max(0,B.kb/B.kb0);step(B.kx*s*dt,B.ky*s*dt);if(Math.random()<dt*28)dust(B.x,B.y-2,1,0,0,20,.8)}   // trượt lùi, cày bụi
@@ -69,9 +75,9 @@ function updateBoar(dt){
   if(!B.fallen&&B.ft>=.5){B.fallen=1;dust(B.x,B.y-2,10,0,0,90,1.3);grass(B.x,B.y,6,0,120);if(nearP())SFX.play('fall')}   // đổ xuống đất
   if(B.boss||B.guard){if(B.boss&&B.rock)kingDeadTick();else if(B.boss&&B.ft>BOSS_RESP)bossRespawn();return}
   if(B.wolf){wolfDeadTick();return}if(B.rock){rockDeadTick();return}   // khu boss: hộ vệ hồi sinh cùng boss
-  if(B.ft>6){setBoarLv(B,rollBoarLv(B.y));B.st='idle';B.tm=1.5;B.dir='down';B.fin=.6;B.kb=0;B.stun=0;
-   for(let i=0;i<40;i++){B.x=BR.x0+60+Math.random()*(BR.x1-BR.x0-120);B.y=BR.y0+40+Math.random()*(BR.y1-BR.y0-80);if(walkOK(B.x,B.y,1)&&Math.hypot(B.x-P.x,B.y-P.y)>300&&!inBossZone(B.x,B.y,3*TL))break}
-   setBoarLv(B,rollBoarLv(B.y))}
+  if(B.ft>6){B.st='idle';B.tm=1.5;B.dir='down';B.fin=.6;B.kb=0;B.stun=0;
+   boarSpot(B);
+   setBoarLv(B,rollBoarLv(B.x,B.y))}
   return}
  if(B.stun>0){B.stun-=dt;return}   // choáng: đứng khựng
  const dx=P.x-B.x,dy=P.y-B.y,d=Math.hypot(dx,dy*1.2);
