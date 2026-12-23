@@ -12,7 +12,7 @@ function saveData(){
  const p={};for(const k of SAVE_P)if(P[k]!==undefined)p[k]=P[k];
  if(P.ko>0||p.hp<=0)p.hp=ST.hp;
  const ids=new Set(INV.map(o=>o.id).concat(EQUIP).filter(Boolean)),gear=[];
- for(const id of ids){const it=ITEMS[id];if(it&&it.inst)gear.push({id,t:it.tpl,mk:it.gear.mk,st:it.gear.st,sb:it.gear.subs})}
+ for(const id of ids){const it=ITEMS[id];if(it&&it.inst)gear.push({id,t:it.tpl,mk:it.gear.mk,st:it.gear.st,sb:it.gear.subs,e:it.gear.e||0,d:gDur(it.gear),f:it.gear.f||{},b:it.gear.b||{}})}
  const buff={};for(const k in BUFF)if(!k.startsWith('phu-'))buff[k]=Math.round(BUFF[k]*10)/10;   // phù hộ thân, phân thân… chỉ tồn tại trong trận
  const cd={};for(const k in PCD)if(PCD[k]>0)cd[k]=PCD[k];
  const dead={};for(const b of allBoars())if((b.boss||b.guard)&&b.st==='dead')dead[bossTag(b)]=Math.round(b.ft);
@@ -48,7 +48,7 @@ const saveMix=(cur,v)=>{   // giữ mục mới của bản game hiện tại, c
 function saveApply(d){
  d=JSON.parse(JSON.stringify(d));SAVE.made=d.made||Date.now();SAVE.play=d.play||0;
  // trang bị có chỉ số riêng phải dựng lại trước khi bỏ vào nhẫn
- for(const g of d.gear||[]){const T=ITEMS[g.t];if(!T||!T.gear||T.inst||ITEMS[g.id]||!(g.mk in GMV)||!(g.sb||[]).every(k=>k in GSV))continue;gearBuild(g.t,g.id,g.mk,g.st,g.sb||[])}
+ for(const g of d.gear||[]){const T=ITEMS[g.t];if(!T||!T.gear||T.inst||ITEMS[g.id]||!(g.mk in GMV)||!(g.sb||[]).every(k=>k in GSV))continue;gearBuild(g.t,g.id,g.mk,g.st,g.sb||[]);const G=ITEMS[g.id].gear;G.e=Math.max(0,Math.min(CH_MAX[G.q],g.e|0));if(typeof g.d==='number')G.d=Math.max(0,Math.min(gMax(G),g.d));G.f={};if(g.f&&typeof g.f==='object')for(const k in g.f)G.f[k]=Math.max(0,Math.min(20,g.f[k]|0));G.b={};for(const m of CH_MOC)if(g.b&&G.subs.includes(g.b[m]))G.b[m]=g.b[m];gRefresh(g.id)}
  gSeq=Math.max(gSeq,d.gs||0);
  // Tẩy Linh Đan đã bỏ (v9.36): đan và đan phương còn giữ đổi thành linh thạch
  {const V0=[14,15,20,30,21].reduce((a,i)=>a+ITEMS[hid(i)].V,0);let back=0;d.inv=d.inv.filter(o=>{if(!o||!/tay-linh/.test(o.id))return true;back+=Math.round(V0*2.4*(o.id.startsWith('dp-')?.6:1))*o.n;return false});

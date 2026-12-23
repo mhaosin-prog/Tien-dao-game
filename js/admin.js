@@ -19,6 +19,7 @@ adm.innerHTML=`<div class="admbox"><div class="admbar"><span>⚙️ Hệ Thống
  <div class="admrow"><button data-yt="qua">🐦‍⬛ Gọi bầy Hỏa Nha</button><button data-yt="cao">🦊 Gọi Huyễn Hồ</button></div>
  <div class="admrow"><button data-yt="nhen">🕷️ Gọi Quỷ Diện Chu</button><button data-yt="coc">🐸 Gọi Hàn Thiềm</button></div>
  <div class="admrow"><button data-yt="dieu">🦅 Gọi Cổ Điêu</button><button data-yt="bao">🐆 Gọi Lôi Giác Báo</button></div>
+ <div class="admrow"><button id="admCh">⭐ 500 đá, 10 phù, đồ thử</button></div>
  <div class="admrow"><button id="admDam">🌊 Tới Hắc Thủy Đàm</button><button id="admMac">🐉 Tới Mặc Lân Mãng</button></div>
  <div class="admsec">🛠️ Tuỳ chỉnh</div>
  <label class="admsw"><input type="checkbox" data-k="sp"><i></i>Vô hạn thể lực</label>
@@ -107,6 +108,7 @@ admBtn.addEventListener('click',()=>{if(started)admEls()});
  document.getElementById('admPc').addEventListener('click',()=>{if(!need())return;P.root.pc={};rootFill(P.root);done('Cảm ứng: '+P.root.el.map(k=>ELI[k].n+' '+rootPc(k)+'%').join(', '))});
  document.getElementById('admPc100').addEventListener('click',()=>{if(!need())return;for(const k of P.root.el)P.root.pc[k]=100;done('Mọi thuộc tính 100%')});
  document.getElementById('admKm').addEventListener('click',()=>{if(!need())return;for(const m of KM)P.km[m.k]=3;done('Đã thông đủ 8 mạch')});
+ document.getElementById('admCh').addEventListener('click',()=>{invAdd('ch-thach',500);invAdd('ho-khi-phu',10);invAdd('bo-sua',5);invAdd('tb-huyet-kiem-3',1);for(const id of wornGear())dbWear(EQUIP.indexOf(id),60);done('Nhận 500 Cường Hóa Thạch, 10 Hộ Khí Phù, 5 Bộ Đồ Sửa, Huyết Nha Kiếm Cực Phẩm; đồ đang mặc mòn 60 điểm')});
  document.getElementById('admDam').addEventListener('click',()=>{damG=1;goScene('dam');done('Đang tới Hắc Thủy Đàm')});document.getElementById('admMac').addEventListener('click',()=>done(macCall()));
  document.querySelectorAll('[data-yt]').forEach(e=>e.addEventListener('click',()=>{const r=ytCall(e.dataset.yt);r?done(r):toast('Ra Hoang Dã hoặc Hắc Thủy Đàm rồi gọi')}));
  document.getElementById('admKm0').addEventListener('click',()=>{P.km={};done('Đã xoá kinh mạch')});

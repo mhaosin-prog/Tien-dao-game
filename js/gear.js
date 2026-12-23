@@ -64,8 +64,8 @@ const gearOn=()=>EQUIP.map(id=>id&&ITEMS[id]&&ITEMS[id].gear).filter(Boolean);
 const gearSet=k=>gearOn().filter(g=>g.set===k&&g.p!=='kiem'&&g.p!=='thuong').length;
 const gearDashMul=()=>gearSet('lang')>=2?.85:1;
 {const _bm=buffMod;buffMod=function(s){_bm(s);
- const T={};for(const g of gearOn())for(const k in g.st)T[k]=(T[k]||0)+g.st[k];   // cộng phẳng trước, % sau
- if(T.hp)s.hp+=T.hp;if(T.mp)s.mp+=T.mp;if(T.def)s.def+=T.def;if(T.spd)s.spd+=T.spd;if(T.atk){s.atk+=T.atk;s.atkT+=T.atk}
+ const T={};for(const g of gearOn())for(const k in g.st)T[k]=(T[k]||0)+(typeof gEff==='function'?gEff(g,k):g.st[k]);   // cộng phẳng trước, % sau
+ for(const k in T)if(!gIsP(k))T[k]=Math.round(T[k]);if(T.hp)s.hp+=T.hp;if(T.mp)s.mp+=T.mp;if(T.def)s.def+=T.def;if(T.spd)s.spd+=T.spd;if(T.atk){s.atk+=T.atk;s.atkT+=T.atk}
  if(T.cr)s.crT+=T.cr;if(T.cd)s.cd+=T.cd;if(T.res)s.res=(s.res||0)+T.res;
  if(T.hpP)s.hp=Math.round(s.hp*(1+T.hpP/100));if(T.mpP)s.mp=Math.round(s.mp*(1+T.mpP/100));if(T.defP)s.def=Math.round(s.def*(1+T.defP/100));
  if(T.atkP){s.atk=Math.round(s.atk*(1+T.atkP/100));s.atkT=Math.round(s.atkT*(1+T.atkP/100))}

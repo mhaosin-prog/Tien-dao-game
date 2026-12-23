@@ -34,7 +34,7 @@ function syncWeapon(){P.weapon=null;for(const id of EQUIP){const it=id&&ITEMS[id
 (function(){
  const cp=$('cp'),cv=$('cpCv'),cx=cv.getContext('2d'),chips=$('cpChips'),grid=$('cpGrid'),info=$('cpInfo');
  let tab='char',cat='all',anim=0,sel=null,lastR=0;
- const icon=id=>'<img class="it" src="'+withVer(ITEMS[id].icon)+'" alt="'+ITEMS[id].name+'" draggable="false">';
+ const icon=id=>'<img class="it" src="'+withVer(ITEMS[id].icon)+'" alt="'+ITEMS[id].name+'" draggable="false">'+(typeof gBadge==='function'?gBadge(id):'');
  function drawFig(){
   if(cp.hidden)return;
   cx.clearRect(0,0,cv.width,cv.height);cx.imageSmoothingEnabled=false;
