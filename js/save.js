@@ -19,7 +19,7 @@ function saveData(){
  if(SAVE.boss)for(const k in SAVE.boss)if(!(k in dead))dead[k]=SAVE.boss[k];
  return {v:SV,ver:($('ver').textContent||'').replace('v',''),at:Date.now(),made:SAVE.made,play:Math.round(SAVE.play),sid:SAVE.sid,
   p,gear,gs:gSeq,inv:INV.concat(SAVE.lost),eq:EQUIP.slice(),buff,cd,dead,
-  sc:FD.to&&!FD.sw?FD.to:scene,x:FD.to&&!FD.sw?null:Math.round(P.x),y:Math.round(P.y),dir:P.dir,
+  lt:DSP.map(s=>Math.ceil(s.cd)),sc:FD.to&&!FD.sw?FD.to:scene,x:FD.to&&!FD.sw?null:Math.round(P.x),y:Math.round(P.y),dir:P.dir,
   farm:FARM.plots.map(q=>[q.st,Math.round(q.wet),q.seed,Math.round(q.g*1e4)/1e4]),furn:FURN.map(f=>({id:f.id,x:Math.round(f.x),y:Math.round(f.y)})),
   ore:ONODES.map(n=>n.st?0:Math.max(1,Math.round(n.rt)))};
 }
@@ -61,6 +61,7 @@ function saveApply(d){
  if(P.title&&!P.prof[P.title])P.title=null;
  (d.farm||[]).forEach((a,i)=>{const q=FARM.plots[i];if(!q)return;q.st=a[0];q.wet=a[1];q.seed=a[2]&&ITEMS[a[2]]?a[2]:null;q.g=q.seed?a[3]:0});
  FURN.length=0;for(const f of d.furn||[])if(ITEMS[f.id])FURN.push({id:f.id,x:f.x,y:f.y,t:9});
+ (d.lt||[]).forEach((t,i)=>{if(DSP[i]&&t>0)DSP[i].cd=Math.min(DSP_CD,t)});
  (d.ore||[]).forEach((t,i)=>{const n=ONODES[i];if(n&&t){n.st=0;n.rt=t}});
  for(const k in d.buff||{})if(ITEMS['dan-'+k])BUFF[k]=d.buff[k];Object.assign(PCD,d.cd||{});
  SAVE.boss=d.dead&&Object.keys(d.dead).length?d.dead:null;saveBosses();

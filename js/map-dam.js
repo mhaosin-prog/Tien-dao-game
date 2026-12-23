@@ -66,7 +66,7 @@ function damBuild(){
  for(const g of DGATE)arch(g.dx,g.dy+22,1);{let X=97*TL,Y=31*TL,b=1e9;for(let x=93*TL;x<101*TL;x+=8){const d=damF(D.da,x,Y);if(d<b){b=d;X=x}}arch(X,Y,1.3);BIG.push([X,Y])}
  // vật cản lớn: chừa đường đi, chừa bãi giữa đảo, chừa cổng
  for(let j=0,y=30;y<DWH-40;y+=62,j++)for(let x=20+(j&1)*52;x<DWW-20;x+=104){const X=x+(rnd()-.5)*40,Y=y+(rnd()-.5)*22,l=damF(D.land,X,Y);if(l>-46)continue;const i=D.isl[damK(X,Y)],s=DISL[i],kd=s[5];
-  if(near(X,Y)<54||i===5||BIG.some(b=>Math.hypot(b[0]-X,(b[1]-Y)*1.3)<190))continue;if(i&&Math.hypot((X/TL-s[1])/s[3],(Y/TL-s[2])/s[4])<.36)continue;if(DGATE.some(g=>Math.hypot(g.dx-X,g.dy-Y)<230))continue;
+  if(near(X,Y)<54||i===5||BIG.some(b=>Math.hypot(b[0]-X,(b[1]-Y)*(Y>b[1]?.7:1.3))<190))continue;if(i&&Math.hypot((X/TL-s[1])/s[3],(Y/TL-s[2])/s[4])<.36)continue;if(DGATE.some(g=>Math.hypot(g.dx-X,g.dy-Y)<230))continue;
   const nz=wns(X/330+5,Y/290)*.6+wns(X/120,Y/110+4)*.4;if(nz<(kd==='rung'?.46:kd==='da'?.55:.6))continue;add(pick(TRI[i]||TREE[kd]),X,Y,CR[kd],.9+rnd()*.25)}
  for(let i=0;i<1500;i++){const X=rnd()*DWW,Y=rnd()*DWH,l=damF(D.land,X,Y);if(l>-24||near(X,Y)<16)continue;const s=DISL[D.isl[damK(X,Y)]];if(D.isl[damK(X,Y)]===5&&rnd()<.8)continue;{const n=pick(LOW[s[5]]);if(BIG.some(b=>Math.hypot(b[0]-X,(b[1]-Y)*1.6)<130))continue;add(n,X,Y,null,(.85+rnd()*.35)*(LSC[n]||1))}}
  // cột đá quanh đài Huyền Đàm, đèn đá ở đầu các đường đá
@@ -130,14 +130,14 @@ function damGateTag(x,y,s){if(Math.hypot(P.x-x,P.y-y)>620)return;ctx.save();ctx.
 let damAtlas=null;function damAt(){if(damAtlas)return damAtlas;if(!atlasImg.naturalWidth)return null;const c=mkC(atlasImg.naturalWidth,atlasImg.naturalHeight),g=c.getContext('2d');g.drawImage(atlasImg,0,0);g.globalCompositeOperation='multiply';g.fillStyle='#8fb0b8';g.fillRect(0,0,c.width,c.height);g.globalCompositeOperation='destination-in';g.drawImage(atlasImg,0,0);return damAtlas=c}
 const DGL={den:[.52,.42,.5,1],nam:[.62,.75,.32,.8],tinh:[.62,.6,.34,.8],dan:[.8,.55,.42,.5]};   // vật phát sáng: [cao, bán kính, độ đậm, tỉ lệ dẹt]
 function damObjs(){const out=[],at=damAt();if(at)for(const o of DAM.obj)if(o.x+o.w/2>VIEW.x0&&o.x-o.w/2<VIEW.x1&&o.y>VIEW.y0&&o.y-o.h<VIEW.y1)out.push({y:o.y,f:()=>{const r=o.own?DA[o.n]:A[o.n];ctx.save();if(o.h>95&&P.y<o.y&&P.y-18>o.y-o.h&&Math.abs(P.x-o.x)<o.w*.46)ctx.globalAlpha=o.n==='cong'?.75:.5;   // người đứng sau: vật mờ đi
-  ctx.translate(o.x,0);if(o.flip)ctx.scale(-1,1);ctx.drawImage(o.own?damVat:at,r[0],r[1],r[2],r[3],-o.w/2,o.y-o.h,o.w,o.h);ctx.restore();const G=DGL[o.n];if(G)glow('70,240,220',o.x,o.y-o.h*G[0],o.h*G[1],o.h*G[1]*G[3],G[2]*(.8+.2*Math.sin(t0*2.2+o.x)))}});
+  ctx.translate(o.x,0);if(o.flip)ctx.scale(-1,1);ctx.drawImage(o.own?damVat:at,r[0],r[1],r[2],r[3],-o.w/2,o.y-o.h,o.w,o.h);ctx.restore();const G=DGL[o.n],dry=o.n==='dan'&&DAM.dan.some((q,i)=>q[0]===o.x&&DSP[i].cd>0);if(dry){ctx.fillStyle='rgba(40,52,56,.8)';ctx.beginPath();ctx.ellipse(o.x,o.y-o.h*.845,o.w*.17,o.h*.075,0,0,7);ctx.fill()}else if(G)glow('70,240,220',o.x,o.y-o.h*G[0],o.h*G[1],o.h*G[1]*G[3],G[2]*(.8+.2*Math.sin(t0*2.2+o.x)))}});
  const rip=(x,y,w,s)=>out.push({y:y+.6,f:()=>{ctx.save();ctx.fillStyle='rgba(30,72,82,'+.55*w+')';ctx.beginPath();ctx.ellipse(x,y+1,26*s,9*s,0,0,7);ctx.fill();ctx.strokeStyle='rgba(170,225,228,'+.6*w+')';ctx.lineWidth=2;for(const k of [0,.5]){const q=(t0*.9+k)%1;ctx.globalAlpha=1-q;ctx.beginPath();ctx.ellipse(x,y+1,(20+20*q)*s,(7+7*q)*s,0,0,7);ctx.stroke()}ctx.restore()}});
  if(P.dash<=0&&!phuHide()){const w=damWet(P.x,P.y);if(w>.1)rip(P.x,P.y,w,1)}
  for(const b of BOARS)if(b.st!=='dead'&&!(b.h>10)&&!b.hid&&b.yt!=='mac'&&b.x>VIEW.x0&&b.x<VIEW.x1&&b.y>VIEW.y0&&b.y<VIEW.y1){const w=damWet(b.x,b.y);if(w>.1)rip(b.x,b.y,w,1.3*(b.sc||1))}
  return out}
 {const _v=visObjs;visObjs=function(){return scene==='dam'?damObjs():_v()}}
 // sương mù trôi và đom đóm
-{const _t=drawFxTop;drawFxTop=function(){_t();if(scene==='wild')for(const g of DGATE)damGateTag(g.x,g.y,'Hắc Thủy Đàm');if(scene!=='dam')return;for(const g of DGATE)damGateTag(g.dx,g.dy+150,'Về Hoang Dã · '+g.n.replace('Cổng ',''));
+{const _t=drawFxTop;drawFxTop=function(){_t();if(scene==='wild')for(const g of DGATE)damGateTag(g.x,g.y,'Hắc Thủy Đàm');if(scene!=='dam')return;for(const g of DGATE)damGateTag(g.dx,g.dy+150,'Về Hoang Dã · '+g.n.replace('Cổng ',''));dspDraw();
  const f=gfxFx();if(!f)return;const W=VIEW.x1-VIEW.x0,H=VIEW.y1-VIEW.y0;for(let i=0;i<(f>1?6:3);i++){const sp=9+i*3,w=W+700,x=VIEW.x0-350+(((i*431+t0*sp-VIEW.x0*.9)%w)+w)%w,y=VIEW.y0+(((i*197-VIEW.y0*.9)%(H+200))+H+200)%(H+200)-60;glow('150,190,200',x,y,330,90,.13+.04*Math.sin(t0*.6+i))}
  ctx.save();ctx.globalCompositeOperation='lighter';for(let i=0;i<14;i++){const x=VIEW.x0+(((i*173+Math.sin(t0*.7+i)*40-VIEW.x0)%W)+W)%W,y=VIEW.y0+(((i*97+Math.cos(t0*.5+i*2)*30-VIEW.y0)%H)+H)%H,a=.5+.5*Math.sin(t0*2.4+i*1.7);ctx.fillStyle='rgba(120,255,220,'+.7*a+')';ctx.fillRect(x-2,y-2,4,4);ctx.fillStyle='rgba(80,220,200,'+.16*a+')';ctx.beginPath();ctx.arc(x,y,11,0,7);ctx.fill()}ctx.restore()}}
 // ===== yêu thú trong đầm: 16 nhóm, mỗi đảo một loại =====
@@ -151,11 +151,27 @@ function damInit(){   // vào đầm lần đầu
 function damEnter(){damBuild();const f=!DAM.init;if(f){DAM.init=1;damInit()}}
 // vùng đang đứng
 function damZone(){if(inBossZone(P.x,P.y))return 'Huyền Đàm · Khu Boss';const k=damK(P.x,P.y),T=DAM.T[k],s=DISL[DAM.isl[k]];return DAM.land[k]<0&&s[0]?s[0]:T===4?'Bãi Thủy Triều':''}
+// ===== Linh Tuyền: đứng cạnh đài nước khi không giao chiến thì hồi 8% máu, linh lực mỗi giây; mỗi đài dùng được 12 giây rồi cạn 3 phút =====
+const DSP_U=12,DSP_CD=180,DSP=[0,1,2,3].map(()=>({u:0,cd:0,on:0}));let damQuiet=0,dspTip=0;
+function dspTick(dt){
+ for(const s of DSP)if(s.cd>0){s.cd-=dt;if(s.cd<=0){s.cd=0;s.u=0}}else if(!s.on&&s.u>0)s.u=Math.max(0,s.u-dt*DSP_U/DSP_CD);   // dùng dở thì nước tự đầy dần
+ if(scene!=='dam'){damQuiet=0;return}
+ const busy=P.hurt>0||P.atk>0||P.ks||P.skill>0||P.dots||BOARS.some(b=>b.st!=='dead'&&b.st!=='idle'&&b.st!=='move'&&b.st!=='hide'&&b.st!=='home'&&Math.hypot(b.x-P.x,b.y-P.y)<420);damQuiet=busy?0:damQuiet+dt;
+ DAM.dan.forEach((q,i)=>{const s=DSP[i];s.on=0;if(!s||P.ko>0||Math.hypot(P.x-q[0],(P.y-q[1]+30)*1.4)>165)return;
+  if(s.cd>0)return;if(!dspTip){dspTip=1;toast('Linh Tuyền: đứng cạnh khi không giao chiến để hồi máu và linh lực')}
+  const need=P.hp<ST.hp||P.mp<ST.mp;if(!need||damQuiet<2.5)return;s.on=1;s.u+=dt;
+  P.hp=Math.min(ST.hp,P.hp+ST.hp*.08*dt);P.mp=Math.min(ST.mp,P.mp+ST.mp*.08*dt);
+  if(Math.random()<dt*22)Q.push({x:P.x+(Math.random()-.5)*60,y:P.y-4,vy:-34-Math.random()*30,t:1.2});
+  if(s.u>=DSP_U){s.cd=DSP_CD;s.on=0;toast('Linh Tuyền đã cạn, 3 phút sau nước lại đầy')}})}
+function dspDraw(){DAM.dan.forEach((q,i)=>{const s=DSP[i],d=Math.hypot(P.x-q[0],P.y-q[1]);if(d>560||!s)return;ctx.save();ctx.textAlign='center';ctx.font='bold 15px system-ui';ctx.lineWidth=4;ctx.strokeStyle='rgba(0,0,0,.75)';const y=q[1]-182,t=s.cd>0?'Linh Tuyền cạn · '+fmtT(s.cd):'Linh Tuyền';ctx.strokeText(t,q[0],y);ctx.fillStyle=s.cd>0?'#9fb0b4':'#9ff0f0';ctx.fillText(t,q[0],y);
+  if(s.cd<=0){const w=90;ctx.fillStyle='rgba(8,24,30,.8)';ctx.fillRect(q[0]-w/2-1,y+7,w+2,7);ctx.fillStyle='#54e0d8';ctx.fillRect(q[0]-w/2,y+8,w*(1-s.u/DSP_U),5);
+   if(d<240&&!s.on&&damQuiet<2.5&&(P.hp<ST.hp||P.mp<ST.mp)){ctx.font='12px system-ui';ctx.strokeText('Đang giao chiến, chưa hồi được',q[0],y+28);ctx.fillStyle='#ffd27a';ctx.fillText('Đang giao chiến, chưa hồi được',q[0],y+28)}}
+  if(s.on){ctx.strokeStyle='rgba(120,245,235,.8)';ctx.lineWidth=2.5;for(const k of [0,.5]){const u=(t0*.8+k)%1;ctx.globalAlpha=1-u;ctx.beginPath();ctx.ellipse(P.x,P.y-2,26+30*u,9+11*u,0,0,7);ctx.stroke()}}ctx.restore()})}
 let damR='',damTd=1;
 function damTick(){if(scene!=='dam'||FD.to)return;const r=damZone();if(r&&r!==damR){damR=r;banner.s='Hắc Thủy Đàm · '+r;banner.t=3}
  const td=damTide()<.5?0:1;if(td!==damTd){damTd=td;toast(td?'🌊 Thủy triều dâng, bãi cát ngập nông, lội chậm hơn':'🏖️ Thủy triều rút, bãi cát lộ ra, đi nhanh như đường')}
  if(P.moving&&damWet(P.x,P.y)>.4&&Math.random()<.12)spark(P.x+(Math.random()-.5)*26,P.y-4,'#a8e4ea',2,40,.35,30)}
-{const _m=updateMinimap;updateMinimap=function(dt){damTick();_m(dt)}}
+{const _m=updateMinimap;updateMinimap=function(dt){damTick();dspTick(dt);_m(dt)}}
 // ảnh thu nhỏ cho bản đồ
 let damMini=null;function damMap(){if(damMini)return damMini;damBuild();const c=mkC(DGW,DGH),g=c.getContext('2d'),I=g.createImageData(DGW,DGH);for(let y=0;y<DGH;y++)for(let x=0;x<DGW;x++)damPix(I.data,(y*DGW+x)*4,(x+.5)*DK,(y+.5)*DK,x*5,y*5);g.putImageData(I,0,0);
  for(const o of DAM.obj)if(o.h>90){g.fillStyle='rgba(20,40,32,.75)';g.fillRect(o.x/DK-1.5,o.y/DK-3.5,3,4)}return damMini=c}
