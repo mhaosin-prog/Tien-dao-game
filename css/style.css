@@ -903,3 +903,6 @@ body:not(.playing) #lcBtn,body.rootlock #lcBtn{display:none}
 #ntP.sh .ntl{opacity:1}#ntP.sh .ntr div{opacity:1;transform:none}#ntP .nts{position:absolute;left:0;right:0;bottom:7px;text-align:center;font-size:11px;color:rgba(220,235,232,.6);text-shadow:0 0 5px #000}
 .ddb{display:flex;align-items:center;gap:9px;width:100%;flex:none;padding:3px 9px 3px 4px;border-radius:10px;border:1px solid rgba(127,200,180,.35);background:rgba(11,20,30,.75);text-align:left;color:var(--ink)}#lcP .ddb canvas{position:static;width:46px;height:46px;border-radius:50%;flex:none}.ddb span{flex:1;min-width:0}.ddb b{display:block;font-size:13px}.ddb small{font-size:11px;color:var(--dim)}.ddb i{font-style:normal;font-size:11.5px;color:#9ff0d8;white-space:nowrap}
 .ddb:has(+ .lcels.many){padding:1px 9px 1px 3px}#lcP .ddb:has(+ .lcels.many) canvas{width:28px;height:28px}.ddb:has(+ .lcels.many) span{display:flex;gap:8px;align-items:baseline}
+
+/* uy áp Trúc Cơ */
+#tcAp{position:fixed;inset:0;pointer-events:none;opacity:0;display:none;background:radial-gradient(ellipse 62% 66% at 50% 52%,rgba(10,0,4,0) 45%,rgba(26,4,8,.42) 78%,rgba(16,2,6,.72))}

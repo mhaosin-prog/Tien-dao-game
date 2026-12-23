@@ -22,6 +22,7 @@ function saveData(){
   p,gear,gs:gSeq,inv:INV.concat(SAVE.lost),eq:EQUIP.slice(),buff,cd,dead,
   lt:DSP.map(s=>Math.ceil(s.cd)),sc:FD.to&&!FD.sw?FD.to:scene,x:FD.to&&!FD.sw?null:Math.round(P.x),y:Math.round(P.y),dir:P.dir,
   farm:FARM.plots.map(q=>[q.st,Math.round(q.wet),q.seed,Math.round(q.g*1e4)/1e4]),furn:FURN.map(f=>({id:f.id,x:Math.round(f.x),y:Math.round(f.y)})),
+  tcs:tcSaveOut(),
   ore:ONODES.map(n=>n.st?0:Math.max(1,Math.round(n.rt)))};
 }
 function saveRead(i){   // bản chính hỏng thì lấy bản dự phòng
@@ -67,6 +68,7 @@ function saveApply(d){
  (d.lt||[]).forEach((t,i)=>{if(DSP[i]&&t>0)DSP[i].cd=Math.min(DSP_CD,t)});
  (d.ore||[]).forEach((t,i)=>{const n=ONODES[i];if(n&&t){n.st=0;n.rt=t}});
  for(const k in d.buff||{})if(ITEMS['dan-'+k])BUFF[k]=d.buff[k];Object.assign(PCD,d.cd||{});
+ tcSaveIn(d.tcs);
  SAVE.boss=d.dead&&Object.keys(d.dead).length?d.dead:null;saveBosses();
  for(const p of PILLS)if(p.recipe)dpSeen[p.k]=dpN(p.k);   // không báo lại đan phương đã biết
  setAvatar(P.av||null);

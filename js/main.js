@@ -19,7 +19,7 @@ function loop(now){
  P.run=(runT||runK)&&!P.tired;
  if(P.moving){
   P.dir=dir8(vx,vy);
-  const n=Math.hypot(vx,vy),m=Math.min(1,n);const sp=(P.run?200:115)*ST.spd/100*(P.slT>0?.6:1)*damSlow();P.x+=vx/n*sp*m*dt;P.y+=vy/n*sp*m*dt;   // Tốc Độ 100 = tốc độ gốc
+  const n=Math.hypot(vx,vy),m=Math.min(1,n);const sp=(P.run?200:115)*ST.spd/100*(P.slT>0?.6:1)*damSlow()*tcSlow();P.x+=vx/n*sp*m*dt;P.y+=vy/n*sp*m*dt;   // Tốc Độ 100 = tốc độ gốc
   clampP();
  }
  if(P.moving&&P.run){const f=Math.floor(P.t*12)%4;   // bước chạy: tiếng chân, bụi đất, cỏ vụn
@@ -36,7 +36,7 @@ function loop(now){
  if(P.moving&&P.run){P.sp=Math.max(0,P.sp-RUN_COST*dt);P.spd=.8;if(P.sp<=0)P.tired=1}
  else if(P.dash>0)P.spd=.8;
  else if(P.spd>0)P.spd-=dt;
- else P.sp=Math.min(spMax(),P.sp+(P.med?30:P.moving?12:20)*(spMax()/100)**.5*(BUFF['thong-mach']?1.3:1)*tpSpMul()*dt);
+ else P.sp=Math.min(spMax(),P.sp+(P.med?30:P.moving?12:20)*(spMax()/100)**.5*(BUFF['thong-mach']?1.3:1)*tpSpMul()*(1-.5*tcAp)*dt);
  setCls(dashBtn,'dis',P.sp<dashCost());
  checkPortal();
  if(scene==='wild'&&!FD.to){const dx=P.x/TL-CX,dy=P.y/TL-CY;let r=Math.abs(dx)>Math.abs(dy)?(dx>0?'Đông · Rừng Trúc':'Tây · Thâm Lâm Cổ Thụ'):(dy>0?'Nam · Sông Suối':'Bắc · Sơn Cốc');if(Math.hypot(dx,dy)<6)r='Ngã Tư Hoang Dã';if(wDeep(P.x,P.y)<15)r='Bắc · Ven Rừng';if(typeof inBossZone==='function'&&inBossZone(P.x,P.y))r='Huyết Nha Lĩnh · Khu Boss';if(r!==curR){curR=r;banner.s=r;banner.t=3}}

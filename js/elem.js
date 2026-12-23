@@ -12,7 +12,7 @@ const elNum=v=>String(Math.round(v*10)/10).replace('.',',');
 // số thuộc tính bật cùng lúc theo kỳ: Sơ Kỳ 1, Trung Kỳ 2, Hậu Kỳ 3, Đỉnh Phong 4
 const elMax=()=>P.lv>=1?[1,2,3,4][phaseIdx(P.lv)]:0;
 // cảnh giới áp chế: đánh yêu thú cao tầng hơn thì tỉ lệ khống chế / phản đòn giảm một nửa mỗi tầng chênh lệch
-const elSup=b=>{const d=(b&&b.lv||1)-Math.max(1,P.lv);return d>0?Math.pow(.5,d):1};
+const elSup=b=>{const d=(b&&b.lv||1)+(b&&b.tc?3:0)-Math.max(1,P.lv);return d>0?Math.pow(.5,d):1};
 const EL_INFO={
  get kim(){return 'Kim Cương Hộ Thể: Phòng Thủ +'+Math.round(25*elPow('kim'))+'%'},get moc(){return 'Mộc Sinh: hồi '+elNum(1.5*elPow('moc'))+'% Sinh Lực mỗi giây'},get thuy(){return 'Thủy Nhu: giảm '+Math.round(15*elPow('thuy'))+'% sát thương nhận'},
  hoa:'Hỏa Viêm: đòn trúng bùng lửa, thiêu đốt 3 giây',tho:'Thổ Tường: dựng tường đất chặn yêu thú',

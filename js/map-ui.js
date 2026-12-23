@@ -51,10 +51,10 @@ function drawMapView(g,cw,ch,cx,cy,sc,full){
   if(full){g.font='bold 12px system-ui';g.textAlign='center';for(const [n,tx,ty] of WILD_REG){g.lineWidth=3;g.strokeStyle='rgba(0,0,0,.7)';g.strokeText(n,X(tx*TL),Y(ty*TL));g.fillStyle='#e6f2ef';g.fillText(n,X(tx*TL),Y(ty*TL))}}
  }
  if(scene==='dam'){g.save();g.strokeStyle='rgba(255,60,50,.85)';g.lineWidth=full?2.5:1.5;g.setLineDash([5,4]);g.beginPath();g.ellipse(X(DBZ.x),Y(DBZ.y),DBZ.r*sc,DBZ.r*DBZ.k*sc,0,0,7);g.stroke();g.restore();
-  for(const b of BOARS){if(b.st==='dead'||b.boss||b.hid||b.yt==='xac')continue;g.fillStyle='#ff9a5a';g.beginPath();g.arc(X(b.x),Y(b.y),full?2.6:2,0,7);g.fill()}
+  for(const b of BOARS){if(b.st==='dead'||b.boss||b.hid||b.yt==='xac')continue;g.fillStyle=b.tc?'#ffe14a':'#ff9a5a';g.beginPath();g.arc(X(b.x),Y(b.y),b.tc?(full?5:3.6):full?2.6:2,0,7);g.fill()}
   if(full){g.font='bold 11px system-ui';g.textAlign='center';for(const s of DISL)if(s[0]&&s[0]!=='Huyền Đàm'){g.lineWidth=3;g.strokeStyle='rgba(0,0,0,.75)';g.strokeText(s[0],X(s[1]*TL),Y(s[2]*TL)+(s[2]<6?14:0));g.fillStyle='#d8f0ee';g.fillText(s[0],X(s[1]*TL),Y(s[2]*TL)+(s[2]<6?14:0))}}}
  if(scene==='mine'){for(const n of ONODES){if(!n.st)continue;g.fillStyle=n.k==='linh'?'#8fe0ff':n.k==='huyet'?'#ff5a5a':'#e8c890';g.fillRect(X(n.x)-(full?2.5:1.8),Y(n.y)-(full?2.5:1.8),full?5:3.6,full?5:3.6)}
-  for(const b of BOARS){if(b.st==='dead'||b.hid)continue;g.fillStyle=b.boss?'#ff2020':b.guard?'#ff4040':'#ff9a5a';g.beginPath();g.arc(X(b.x),Y(b.y),b.boss?(full?5:3.6):(full?2.6:2),0,7);g.fill()}
+  for(const b of BOARS){if(b.st==='dead'||b.hid)continue;g.fillStyle=b.boss?'#ff2020':b.guard?'#ff4040':b.tc?'#ffe14a':'#ff9a5a';g.beginPath();g.arc(X(b.x),Y(b.y),b.boss?(full?5:3.6):(full?2.6:2),0,7);g.fill()}
   g.save();g.strokeStyle='rgba(255,60,50,.85)';g.lineWidth=full?2.5:1.5;g.setLineDash([5,4]);g.fillStyle='rgba(160,20,20,.2)';g.beginPath();g.ellipse(X(MBZ.x),Y(MBZ.y),MBZ.r*sc,MBZ.r*MBZ.k*sc,0,0,7);g.fill();g.stroke();g.restore()}
  if(scene==='town'&&npcInit)for(const n of NPCS)if(n.walk){g.fillStyle='#bfe6dc';g.beginPath();g.arc(X(n.x),Y(n.y),full?2.4:1.8,0,7);g.fill()}
  const fs=full?16:12;g.textAlign='center';g.textBaseline='middle';
