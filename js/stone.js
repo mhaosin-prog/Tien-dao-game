@@ -27,7 +27,8 @@ function updateStone(dt){
  if(!SA.on)return;
  if(!P.med){setStone(false);return}
  const T=stoneT();
- gainExp(SA.g/T*dt*cultMul());if(ST.mp>0)P.mp=Math.min(ST.mp,P.mp+STONE_MP/T*dt);   // hấp thụ đều trong suốt thời gian một viên
+ gainExp(SA.g/T*dt*cultMul()*(typeof trQi==='function'?1+(trQi()-1)*.6:1));   // Tụ Linh Trận: hấp thụ được nhiều hơn
+ if(ST.mp>0)P.mp=Math.min(ST.mp,P.mp+STONE_MP/T*dt);   // hấp thụ đều trong suốt thời gian một viên
  SA.t+=dt;setVar(stoneBtn,'--p',Math.min(1,SA.t/T).toFixed(3));
  if(Math.random()<dt*30){const [x,y]=DANT(),a=Math.random()*6.28,r=40+Math.random()*30;   // linh khí từ viên đá tụ vào đan điền
   PFX2.push({k:0,x:x+Math.cos(a)*r,y:y+8+Math.sin(a)*r*.5,vx:-Math.cos(a)*r*1.6,vy:-Math.sin(a)*r*.8,t:0,life:.55,r:1.6+Math.random()*1.6,c:'140,240,235'})}
