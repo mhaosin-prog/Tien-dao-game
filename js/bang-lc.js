@@ -20,7 +20,7 @@ function lcRender(){
   '<div class="lclaw'+(P.law?' on':'')+'">'+(P.law?'<img src="'+withVer('assets/elements/vo.png')+'" alt=""><div><b>Quy Tắc · Vô</b><small>Hư Vô Pháp Tắc: xuyên phòng thủ, Thôn Phệ, phản đòn, dịch chuyển, tàng hình.</small></div>':'<i>?</i><div><b>Quy Tắc</b><small>Chưa giác ngộ</small></div>')+'</div>'}
 function lcOpen(){if(!started||!lcP.hidden)return;charPanel.close();toastEl.style.opacity=0;lcOpenK=null;lcP.hidden=false;lcRender();kmRender()}
 function lcClose(){lcP.hidden=true}
-lcBtn.addEventListener('click',lcOpen);$('lcX').addEventListener('click',lcClose);
+tapBtn(lcBtn,lcOpen);$('lcX').addEventListener('click',lcClose);
 lcP.addEventListener('pointerdown',e=>{if(e.target===lcP)lcClose()});
 lcP.addEventListener('click',e=>{const go=e.target.closest('[data-go]');if(go){kmOpen(go.dataset.go);return}if(e.target.closest('[data-flip]')){kmSide=kmSide==='t'?'l':'t';const q=KM.find(x=>x.k===kmSel);if(!q.s.includes(kmSide))kmSel=kmSide==='t'?'nham':'doc';kmRender();return}
  const m=e.target.closest('[data-k]');if(!m)return;if(m.classList.contains('lce')){lcOpenK=lcOpenK===m.dataset.k?null:m.dataset.k;lcRender()}else{const q=KM.find(x=>x.k===m.dataset.k);kmSel=q.k;if(!q.s.includes(kmSide))kmSide=q.s[0];kmRender()}});

@@ -29,6 +29,6 @@ function qiTick(dt){
  for(const p of QIP){const a=Math.min(1,p.t*1.2,(p.L-p.t)*1.2)*(.62+.38*Math.sin(p.t*2.6+p.w));if(a<=.03)continue;ctx.globalAlpha=a;ctx.drawImage(qiSpr[p.k],p.x-p.s/2,p.y-p.s/2,p.s,p.s)}ctx.restore()}}
 function drawQiInfo(){if(QIB.t<=0||FD.to)return;const a=Math.min(1,QIB.t,(5-QIB.t)*2),[s,c]=qiRate(QIB.q),l1='✦ Linh khí '+String(QIB.q).replace('.',',')+' / giây'+(P.root?' · bạn hấp thu '+fmtN(cultRate()*(typeof cultMul==='function'?cultMul():1))+' tu vi / giây':'');
  ctx.save();ctx.globalAlpha=Math.max(0,a);ctx.textAlign='center';ctx.font='bold 13px system-ui';const w=Math.max(ctx.measureText(l1).width,ctx.measureText(s).width)+26;ctx.fillStyle='rgba(11,20,22,.62)';
- const r=CTX_R();let x=VW/2,y=84;if(r.width&&x+w/2>r.left-8){x=r.left-8-w/2;if(x-w/2<176){x=VW/2;y=r.bottom+8}}   // tránh các nút ngữ cảnh bên phải
+ const r=CTX_R();let x=VW/2,y=84;if(r.width&&x+w/2>r.left-8){x=r.left-8-w/2;if(x-w/2<176){y=142;x=Math.max(w/2+8,x)}}   // tránh các nút ngữ cảnh bên phải, chật quá thì xuống dưới hai nút góc trái
  ctx.fillRect(x-w/2,y,w,40);ctx.fillStyle=c;ctx.fillText(l1,x,y+16);ctx.font='12px system-ui';ctx.fillStyle='#e6f2ef';ctx.fillText(s,x,y+33);ctx.restore()}
 let ctxRt=0,ctxRc={width:0};function CTX_R(){if(t0-ctxRt>.2||t0<ctxRt){ctxRt=t0;ctxRc=document.getElementById('ctxB').getBoundingClientRect()}return ctxRc}

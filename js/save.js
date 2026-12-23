@@ -56,7 +56,7 @@ function saveApply(d){
  // Tẩy Linh Đan đã bỏ (v9.36): đan và đan phương còn giữ đổi thành linh thạch
  {const V0=[14,15,20,30,21].reduce((a,i)=>a+ITEMS[hid(i)].V,0);let back=0;d.inv=d.inv.filter(o=>{if(!o||!/tay-linh/.test(o.id))return true;back+=Math.round(V0*2.4*(o.id.startsWith('dp-')?.6:1))*o.n;return false});
   if(back>0){const e=d.inv.find(o=>o.id===STONE_ID);if(e)e.n+=back;else d.inv.push({id:STONE_ID,n:back});setTimeout(()=>toast('Tẩy Linh Đan đã bị loại bỏ, hoàn lại '+back+' Linh Thạch'),2600)}if(d.p.dpk)delete d.p.dpk['tay-linh']}
- INV.length=0;SAVE.lost=[];for(const o of d.inv)if(o&&o.id&&o.n>0)(ITEMS[o.id]?INV:SAVE.lost).push(o);   // vật phẩm bản này chưa biết: giữ lại, không xoá
+ INV.length=0;SAVE.lost=[];for(const o of d.inv)if(o&&o.id&&o.n>0){const e=INV.find(q=>q.id===o.id);if(e)e.n+=o.n;else (ITEMS[o.id]?INV:SAVE.lost).push(o)}   // vật phẩm bản này chưa biết: giữ lại, không xoá
  for(let i=0;i<EQUIP.length;i++){const id=d.eq[i];EQUIP[i]=id&&ITEMS[id]?id:null}
  for(const k of SAVE_P)if(k in d.p)P[k]=saveMix(P[k],d.p[k]);
  P.bao=(Array.isArray(d.p.bao)?d.p.bao:[]).filter(b=>b&&(b.sc==='wild'||b.sc==='dam')&&isFinite(b.x)&&isFinite(b.y)&&b.t>=0&&b.t<3&&b.st<2).slice(0,BAO_MAX);

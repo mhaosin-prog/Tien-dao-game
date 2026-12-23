@@ -24,7 +24,7 @@ function usePhu(id){const {k,q}=ITEMS[id].phu,no=s=>{toast(s);return false};
  if(PH_THROW[k]){const T=phTargets(k==='loi'?360:330);if(!T.length)return no('Không có yêu thú nào ở gần');b=TGT&&TGT.b&&T.includes(TGT.b)?TGT.b:T[0];
   const dx=b.x-P.x,dy=b.y-P.y;P.dir=Math.abs(dx)>Math.abs(dy)?(dx>0?'right':'left'):(dy>0?'down':'up')}
  if(k==='don'&&scene==='home')return no('Đang ở Gia Viên rồi');
- if((k==='dt')&&!FIGHT())return no('Độn Thổ Phù chỉ dùng ở Hoang Dã và Mỏ Linh Thạch');
+ if((k==='dt')&&!FIGHT())return no('Độn Thổ Phù chỉ dùng ở Hoang Dã, Mỏ Linh Thạch và Hắc Thủy Đàm');
  if(k==='ao'&&!FIGHT())return no('Ảo Ảnh Phù chỉ dùng khi có yêu thú');
  setMed(0);P.phc={k,q,id,b,t:0,T:b?.56:.6,rel:b?.32:.44,done:0};P.rec=P.phc.T;PH_CD.t=1.2;SFX.play('absorb');return true}
 {const _k=kpSprite;kpSprite=function(){const c=P.phc;if(!c||P.hurt>0||P.ko>0)return _k();const t=c.t;

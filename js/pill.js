@@ -131,13 +131,13 @@ const invN=id=>{const e=INV.find(i=>i.id===id);return e?e.n:0};
  }
  document.querySelectorAll('#shop .shtab').forEach(b=>b.addEventListener('click',()=>{if(mode===b.dataset.m)return;mode=b.dataset.m;sel=null;q=1;render()}));
  const open=()=>{if(!started)return;mode='buy';sel=buyList()[0];q=1;sh.hidden=false;render()},close=()=>{sh.hidden=true};
- btn.addEventListener('click',open);$('shX').addEventListener('click',close);
+ tapBtn(btn,()=>{if(sh.hidden)open()});$('shX').addEventListener('click',close);
  sh.addEventListener('pointerdown',e=>{if(e.target===sh)close()});
  $('shMinus').addEventListener('click',()=>{q--;detail()});$('shPlus').addEventListener('click',()=>{q++;detail()});
  $('shPlus10').addEventListener('click',()=>{q+=10;detail()});$('shBuy').addEventListener('click',buy);
  // ẩn nút ngữ cảnh khi đang mở bảng (thay cho CSS :has, đỡ tính lại giao diện mỗi khung hình)
  const CTXB=document.getElementById('ctxB'),PNL_ID=['cp','shop','fm','adm','alc','dpView','seedPick','herbPick','chp','bdp','lcP'];let PNL=[];   // các bảng tạo sau pill.js → tra lại khi thiếu
- function ctxPanels(){if(PNL.length<PNL_ID.length)PNL=PNL_ID.map(id=>document.getElementById(id)).filter(Boolean);setCls(CTXB,'off',PNL.some(p=>!p.hidden))}
+ function ctxPanels(){if(PNL.length<PNL_ID.length)PNL=PNL_ID.map(id=>document.getElementById(id)).filter(Boolean);setCls(CTXB,'off',PNL.some(p=>!p.hidden));let n=0;for(const b of CTXB.children)if(!b.hidden)n++;setCls(CTXB,'many',n>3)}   // từ 4 nút trở lên: thu nhỏ, tràn thì sang cột bên trái, không đè nút chiêu
  // nút "Mua Đan Dược" hiện khi đứng gần Thương Nhân
  window.updateShopBtn=()=>{ctxPanels();let v=null;
   if(scene==='town'&&npcInit&&!P.lock)for(const n of NPCS)if((n.k==='merchant'||n.k==='thuthu'||n.k==='duoclao'||n.k==='danlao'||n.k==='smith')&&n.near<170){v=n.k;break}

@@ -161,7 +161,7 @@ function drawSoi2(b){const r=b.dir==='down'?0:b.dir==='up'?1:2,k=b.tt0?1-b.tt/b.
 // ===== chiến lợi phẩm =====
 {const _s=spawnDrops;spawnDrops=function(x,y,L,boss,wolf){const b=B;if(b&&b.st==='ken'){const id=b.ev&&b.ev.id;DROPS.push({id:'yeu-dan-1',n:2,x,y:y+4,vx:50,vy:20,z:0,vz:300,t:0});if(id&&Math.random()<.4)DROPS.push({id,n:1,x,y:y+4,vx:-50,vy:20,z:0,vz:320,t:0});TCX.push({k:'vo',x,y,t:0,D:6});tcEnd(b);b.ft=3.4;return}
  _s(x,y,L,boss,wolf);if(!b||!b.tc)return;const R=(a,c)=>a+((Math.random()*(c-a+1))|0),A=(id,n)=>{const a=Math.random()*6.283,s=60+Math.random()*90;ITEMS[id]&&DROPS.push({id,n,x,y:y+6,vx:Math.cos(a)*s,vy:Math.sin(a)*s*.5+14,z:0,vz:300+Math.random()*90,t:0})};
- for(let i=0;i<2;i++)A('kdt-huyet-'+FG_P[(Math.random()*FG_P.length)|0],1);A('yeu-dan-2',Math.random()<.3?2:1);A(STONE_ID,R(140,240));A('ch-thach',R(14,24));A('huyet-tinh',R(1,2));A('yeu-dan-1',R(2,3));A('bd-manh-'+R(1,4),1);if(b.yt)for(const [id] of YLOOT[b.yt]||[])A(id,R(2,4));if(b.yt)ytBook(b,8);
+ for(let i=0;i<2;i++)A('kdt-huyet-'+FG_P[(Math.random()*FG_P.length)|0],1);A('yeu-dan-2',Math.random()<.3?2:1);A(STONE_ID,R(140,240));A('ch-thach',R(14,24));A('huyet-tinh',R(1,2));A('yeu-dan-1',R(2,3));A('bd-manh-'+R(1,4),1);if(!b.boss&&Math.random()<.5)A('pdt-'+['loi','ho','dt'][R(0,2)],1);if(b.yt)for(const [id] of YLOOT[b.yt]||[])A(id,R(2,4));if(b.yt)ytBook(b,8);
  banner.s='Hạ được '+TCN[tcSp(b)]+'!';banner.t=3.5;shake(8,.5)}}
 // ===== lưu: con đã Trúc Cơ và kén đang ngủ =====
 // [cảnh, loài, x, y, 1, % máu, 12] đã Trúc Cơ · [cảnh, loài, x, y, 0, giây còn lại, tầng, linh dược đã ăn] kén · gọi từ save.js

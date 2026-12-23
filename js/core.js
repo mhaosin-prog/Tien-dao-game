@@ -38,3 +38,5 @@ const V={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]};
 // Bảng mở bằng pointerdown: cú click khi nhấc ngón tay rơi trúng nút trong bảng vừa hiện ra → nuốt các click trong 450 ms sau khi mở
 let eatClickUntil=0;const eatClick=()=>{eatClickUntil=performance.now()+450};
 addEventListener('click',e=>{if(performance.now()<eatClickUntil){e.stopPropagation();e.preventDefault()}},true);
+// nút trên màn chơi: nhận ngay khi chạm. Trình duyệt điện thoại không tạo 'click' khi tay kia đang giữ cần điều khiển
+function tapBtn(el,f){el.addEventListener('pointerdown',e=>{if(e.button>0)return;e.preventDefault();f();eatClick()});el.addEventListener('click',f)}

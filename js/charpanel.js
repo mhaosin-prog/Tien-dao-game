@@ -135,7 +135,7 @@ function syncWeapon(){P.weapon=null;for(const id of EQUIP){const it=id&&ITEMS[id
  document.body.appendChild(stFull);
  $('stFullX').addEventListener('click',()=>{stFull.hidden=true});stFull.addEventListener('pointerdown',e=>{if(e.target===stFull)stFull.hidden=true});
  function close(){if(cp.hidden)return;closeInfo();stFull.hidden=true;cp.hidden=true;cancelAnimationFrame(anim)}
- $('charBtn').addEventListener('click',open);
+ tapBtn($('charBtn'),open);
  $('cpClose').addEventListener('click',close);
  $('iClose').addEventListener('click',closeInfo);$('iX').addEventListener('click',closeInfo);
  $('iAct').addEventListener('click',doAct);

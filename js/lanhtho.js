@@ -103,7 +103,7 @@ function ltRecruit(l,A){if(l.sub.length>=3+(l.own[0].tg||0)||l.own[0].du)return;
   for(const q of L){ltJoin(q,l,0);if(!ltIn(l,q.x,q.y,.9))ltGo(q,l.s,q.hx,q.hy,'ve')}if(l.s===scene){ltSay(b,b.lv>=10?'Quy phục, mong được chỉ điểm Trúc Cơ!':'Quy phục!','#ffe08a');if(ltNear(b,900))SFX.play('grunt')}return}}
 function ltTick(){for(let i=LT.length-1;i>=0;i--){const l=LT[i];l.own=l.own.filter(b=>ltOk(b)&&b.lt===l);l.sub=l.sub.filter(b=>ltOk(b)&&b.lt===l);if(!l.own.length)ltEnd(l)}
  for(const s of TC_SC){const A=tcArr(s),here=s===scene;if(!A.length)continue;const T=A.filter(b=>ltTc(b)&&ltOk(b)&&!b.ev);
-  for(const b of T){ltAge(b,s);if(b.thua>0)b.thua--;if(!b.du&&!(b.hT>t0)&&!(b.pT>t0-5)&&b.hp<b.max&&(!here||/^(idle|move|hide)$/.test(b.st)))b.hp=Math.min(b.max,b.hp+b.max*.006);   // yên ổn 10 giây mới hồi máu, chậm
+  for(const b of T){ltAge(b,s);if(b.thua>0)b.thua--;if(!b.du&&!(b.hT>t0)&&!(b.pT>t0-5)&&b.hp<b.max&&(!here||/^(idle|move|hide)$/.test(b.st))){b.hp=Math.min(b.max,b.hp+b.max*.006);if(b.nuo&&b.hp>=b.max*.95){b.nuo=0;if(b.atk0)b.atk=b.atk0}}   // yên ổn 10 giây mới hồi máu, chậm; hồi gần đầy thì hết Cuồng Bạo
    if(b.lt&&b.sub){const l=b.lt;if(l.own.length<3){const i=l.sub.indexOf(b);if(i>=0)l.sub.splice(i,1);l.own.push(b);b.sub=0;l.R=ltR(l);ltAnchor(b,l)}else ltOut(b)}   // thuộc hạ vừa Trúc Cơ: lên làm chủ chung
    if(b.lt||b.di||b.du||here&&!/^(idle|move|hide)$/.test(b.st))continue;if(b.ltW>0){b.ltW--;continue}
    const kin=LT.filter(l=>l.s===s&&l.sp===tcSp(b)&&l.own.length<3&&l.own[0]!==b).sort((p,q)=>Math.hypot(p.x-b.x,p.y-b.y)-Math.hypot(q.x-b.x,q.y-b.y))[0];

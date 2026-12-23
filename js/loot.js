@@ -1,14 +1,14 @@
 // Yêu liệu rơi ra khi giết yêu thú: bật ra trên đất, lại gần tự nhặt vào Nhẫn Trữ Vật; bán cho Thương Nhân lấy linh thạch
 const LOOT_DEF=[   // [id, tên, giá bán, tỉ lệ rơi (Lợn Rừng), dòng chính, mô tả]
- ['da-lon-rung','Da Lợn Rừng',3,.6,['Nguyên liệu','Thợ Rèn'],'Tấm da thô lông cứng của lợn rừng. Bán cho Thương Nhân, sau này Thợ Rèn dùng may giáp da.'],
- ['nanh-lon-rung','Nanh Lợn Rừng',5,.35,['Nguyên liệu','Thợ Rèn'],'Nanh cong sắc của lợn rừng. Bán cho Thương Nhân, sau này Thợ Rèn dùng rèn và nâng cấp vũ khí.'],
- ['da-soi','Da Sói',4,.55,['Nguyên liệu','Thợ Rèn'],'Tấm da sói xám lông dày, đầu lông còn vương chút linh khí. Bán cho Thương Nhân, sau này Thợ Rèn dùng may giáp nhẹ.'],
- ['nanh-soi','Nanh Sói',6,.3,['Nguyên liệu','Thợ Rèn'],'Nanh sói cong và sắc, có vết nứt phát ánh xanh mờ. Bán cho Thương Nhân, sau này Thợ Rèn dùng rèn vũ khí.'],
- ['yeu-dan-1','Yêu Đan Nhất Giai',25,.06,['Tu vi khi hấp thụ','+100'],'Yêu đan kết từ yêu khí của yêu thú nhất giai. Hấp thụ nhận 100 tu vi, hoặc bán, sau này Đan Lão dùng luyện đan.'],
+ ['da-lon-rung','Da Lợn Rừng',3,.6,['Nguyên liệu','Thợ Rèn'],'Tấm da thô lông cứng của lợn rừng. Dùng rèn giáp Hắc Thiết, hoặc bán cho Thương Nhân, Thợ Rèn.'],
+ ['nanh-lon-rung','Nanh Lợn Rừng',5,.35,['Nguyên liệu','Thợ Rèn'],'Nanh cong sắc của lợn rừng. Dùng rèn binh khí Hắc Thiết, hoặc bán cho Thương Nhân, Thợ Rèn.'],
+ ['da-soi','Da Sói',4,.55,['Nguyên liệu','Thợ Rèn'],'Tấm da sói xám lông dày, đầu lông còn vương chút linh khí. Dùng rèn giáp Lang Bì, hoặc bán cho Thương Nhân, Thợ Rèn.'],
+ ['nanh-soi','Nanh Sói',6,.3,['Nguyên liệu','Thợ Rèn'],'Nanh sói cong và sắc, có vết nứt phát ánh xanh mờ. Dùng rèn bộ Lang Bì, hoặc bán cho Thương Nhân, Thợ Rèn.'],
+ ['yeu-dan-1','Yêu Đan Nhất Giai',25,.06,['Tu vi khi hấp thụ','+100'],'Yêu đan kết từ yêu khí của yêu thú nhất giai. Hấp thụ nhận 100 tu vi, hoặc để dành rèn bộ Huyết Nha, hoặc bán.'],
 ];
 const LOOTS=LOOT_DEF.map(([id,name,sell,p,main,desc])=>{
  const it={id,k:id==='yeu-dan-1'?'yeu-dan':id,name,sell,p,cat:'yeu',type:'Yêu liệu · '+(id.endsWith('soi')?'Thanh Lang':id==='yeu-dan-1'?'Yêu thú':'Lợn Rừng'),grade:'Nhất Giai',icon:'assets/items/'+id+'.png',
-  main,sub:[['Nguồn',id.endsWith('soi')?'Thanh Lang (sói)':id==='yeu-dan-1'?'Lợn Rừng, Thanh Lang':'Lợn Rừng'],['Tỉ lệ rơi',id==='yeu-dan-1'?'4–40% theo tầng':Math.round(p*100)+'%'],['Giá bán','💎 '+sell]],sec2:'✦ Thông tin',desc};
+  main,sub:[['Nguồn',id.endsWith('soi')?'Thanh Lang (sói)':id==='yeu-dan-1'?'Mọi yêu thú':'Lợn Rừng'],['Tỉ lệ rơi',id==='yeu-dan-1'?'4–40% theo tầng':Math.round(p*100)+'%'],['Giá bán','💎 '+sell]],sec2:'✦ Thông tin',desc};
  if(id==='yeu-dan-1'){it.use=1;it.grp='Tu luyện';it.cd=0;it.useTxt='✨ Hấp Thụ'}
  it._img=loadImg('items/'+id+'.png');ITEMS[id]=it;return it;
 });

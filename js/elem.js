@@ -51,7 +51,7 @@ function elToggle(k){
 }
 // ===== Thổ: tường đất =====
 function castWall(){
- if(!FIGHT()){toast('Tường đất chỉ dùng khi chiến đấu ở Hoang Dã, Mỏ Linh Thạch');return}
+ if(!FIGHT()){toast('Tường đất chỉ dùng khi chiến đấu ở Hoang Dã, Mỏ Linh Thạch, Hắc Thủy Đàm');return}
  if(ES.thoCd>0){toast('Thổ Tường đang hồi, chờ '+Math.ceil(ES.thoCd)+' giây');return}
  const thoC=THO_COST*elCastTier()*tpElCost();if(P.mp<thoC){toast('Linh Khí không đủ (cần '+Math.ceil(thoC)+')');return}
  const v=V[P.dir],x=P.x+v[0]*95,y=P.y+v[1]*70;

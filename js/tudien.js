@@ -34,7 +34,7 @@ function bookRender(){const m=BK.m;book.querySelectorAll('.bktabs button').forEa
  $b('bkG').querySelectorAll('.bkc').forEach(b=>b.onclick=()=>{BK.sel=b.dataset.id;BK.fresh=null;bookRender()});
  $b('bkR').innerHTML=m==='duoc'?herbPage(BK.sel):m==='khi'?khiPage(BK.sel):m==='phu'?phuPage(BK.sel):m==='tran'?tranPage(BK.sel):danPage(BK.sel)}
 function khiPage(k){if(!k)return '<div class="bkhint">Chọn một Khí Đồ bên trái để xem.</div>';const [s,p]=k.split('-'),n=kdN(s,p),S=GSETS.find(x=>x.k===s),T=ITEMS[gid(s,p,1)],drop=s==='huyet';
- if(!n)return '<div class="bkhd"><img class="dark" src="'+withVer('assets/gear/'+s+'-'+p+'.png')+'" alt=""><div><b>???</b><small>Bộ '+S.n+'</small></div></div><div class="bkp">Chưa có mảnh Tàn Đồ nào của món này.</div><div class="bkp"><i>Gợi ý:</i> '+(drop?'Tàn Đồ Huyết Nha chỉ rơi từ Huyết Nha Lợn Vương và Thạch Giáp Thú Vương.':'Thợ Rèn bán Tàn Đồ.')+'</div>';
+ if(!n)return '<div class="bkhd"><img class="dark" src="'+withVer('assets/gear/'+s+'-'+p+'.png')+'" alt=""><div><b>???</b><small>Bộ '+S.n+'</small></div></div><div class="bkp">Chưa có mảnh Tàn Đồ nào của món này.</div><div class="bkp"><i>Gợi ý:</i> '+(drop?'Tàn Đồ Huyết Nha rơi từ yêu thú Trúc Cơ, Mặc Lân Mãng, có trong Rương Hắc Long.':'Thợ Rèn bán Tàn Đồ.')+'</div>';
  const m=fgMat(s,p);
  return '<div class="bkhd"><img src="'+withVer('assets/gear/'+s+'-'+p+'.png')+'" alt=""><div><b>'+S.pn[p]+'</b><small>'+KD_LV[n][0]+' '+KD_LV[n][1]+'% · hệ số tỉ lệ ×'+String(KD_F[n]).replace('.',',')+'</small><small>Phẩm cao nhất: <em>'+GQ_N[KD_CAP[n]]+'</em> · Linh Hồn cần '+FG_REQ[s]+'</small></div></div>'+
   '<img class="kdimg" src="'+withVer('assets/forge/kdf-'+s+'-'+n+'.png')+'" alt="">'+
@@ -42,7 +42,7 @@ function khiPage(k){if(!k)return '<div class="bkhint">Chọn một Khí Đồ b�
   '<ol class="bkl">'+Object.keys(m).map(id=>'<li><img src="'+withVer(ITEMS[id].icon)+'" alt=""><span>'+m[id]+' '+ITEMS[id].name+'</span><i>Có '+invN(id)+'</i></li>').join('')+'</ol>'+
   (n<4?'<div class="bkp">Còn '+(4-n)+' mảnh Tàn Đồ nữa để thành Hoàn Mỹ. '+(drop?'Săn Mặc Lân Mãng, yêu thú Trúc Cơ để nhặt thêm.':'Mua ở Thợ Rèn.')+'</div>':'<div class="bkp ok">✦ Khí Đồ Hoàn Mỹ · có thể rèn ra Cực Phẩm</div>')}
 function phuPage(k){if(!k)return '<div class="bkhint">Chọn một Phù Đồ bên trái để xem.</div>';const d=PHD[k],n=pdN(k),ic=ITEMS['phu-'+k+'-0'].icon;
- if(!n)return '<div class="bkhd"><img class="dark" src="'+ic+'" alt=""><div><b>???</b><small>Phù Lục Nhất Phẩm</small></div></div><div class="bkp">Chưa có mảnh Tàn Phù Đồ nào của lá phù này.</div><div class="bkp"><i>Gợi ý:</i> '+(d.shop?'Lão Thủ Thư bán Tàn Phù Đồ.':'Tàn Phù Đồ này chỉ rơi từ Huyết Nha Lợn Vương và Thạch Giáp Thú Vương.')+'</div>';
+ if(!n)return '<div class="bkhd"><img class="dark" src="'+ic+'" alt=""><div><b>???</b><small>Phù Lục Nhất Phẩm</small></div></div><div class="bkp">Chưa có mảnh Tàn Phù Đồ nào của lá phù này.</div><div class="bkp"><i>Gợi ý:</i> '+(d.shop?'Lão Thủ Thư bán Tàn Phù Đồ.':'Tàn Phù Đồ này rơi từ yêu thú Trúc Cơ và Mặc Lân Mãng.')+'</div>';
  const cap=KD_CAP[n];
  return '<div class="bkhd"><img src="'+ic+'" alt=""><div><b>'+d.n+' <span class="phc">'+d.c+'</span></b><small>'+KD_LV[n][0]+' '+KD_LV[n][1]+'% · hệ số tỉ lệ ×'+String(KD_F[n]).replace('.',',')+'</small><small>Phẩm cao nhất: <em>'+GQ_N[cap]+'</em> · Linh Hồn cần '+d.req+' · Linh Khí rót ~'+d.mp+'</small></div></div>'+
   '<img class="kdimg phstrip" src="'+phStripUrl(k)+'" alt="">'+

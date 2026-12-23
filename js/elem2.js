@@ -69,7 +69,7 @@ function elPress(k,b,e){
 }
 function cast2(k,a){
  const S=EL2[k];
- if(!FIGHT()){toast('Chiêu ngoại phóng chỉ dùng khi chiến đấu ở Hoang Dã, Mỏ Linh Thạch');return}
+ if(!FIGHT()){toast('Chiêu ngoại phóng chỉ dùng khi chiến đấu ở Hoang Dã, Mỏ Linh Thạch, Hắc Thủy Đàm');return}
  if(P.ko>0||P.lock)return;
  if(ES2.cd[k]>0){toast(S.n+' đang hồi, chờ '+Math.ceil(ES2.cd[k])+' giây');return}
  const c=S.cost*elCastTier()*tpElCost();if(P.mp<c){toast('Linh Khí không đủ (cần '+Math.ceil(c)+')');return}

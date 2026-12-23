@@ -30,7 +30,7 @@ function updateWildHerbs(dt){
 // hái cần thời gian: Nhất Phẩm 3 giây, Nhị Phẩm 20 giây. Di chuyển, đánh, Phóng hay bị tấn công đều làm ngắt.
 // Hái Nhị Phẩm trong khu boss làm lộ thân (Ám tàng hình mất tác dụng) suốt lúc hái.
 const PICK_T={0:3,1:20};
-pickBtn.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();const h=whAct;if(!h||P.ks||P.pick)return;
+pickBtn.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();const h=whAct;if(!h||P.ks||P.pick)return;if(INV.length>=INV_CAP+INV_X&&!invN(h.id)){toast('Nhẫn trữ vật đã đầy, chưa hái được');return}
  setMed(0);P.atk=0;P.dash=0;P.dir=angDir(Math.atan2(h.y-P.y,h.x-P.x));P.pick={h,t:0,T:PICK_T[h.rare]};
  if(h.rare){elReveal();toast('Linh khí dược liệu dao động… bị phát hiện rồi!')}});
 const movingInput=()=>!!(joy.x||joy.y||(typeof held!=='undefined'&&(held.left||held.right||held.up||held.down)));
@@ -43,7 +43,7 @@ function updatePick(dt){
  if(k.h.rare)elReveal();   // lộ thân suốt lúc hái
  k.t+=dt;if(Math.random()<dt*(k.h.rare?10:5))spark(k.h.x+(Math.random()-.5)*26,k.h.y-16,k.h.rare?'#ffb0ff':'#bfeec0',1,40,.5,14);
  if(k.t>=k.T){P.pick=null;const h=k.h,i=WHERB.indexOf(h),it=ITEMS[h.id],n=h.rare?1:1+(Math.random()<.35?1:0);
-  if(INV.length>=INV_CAP&&!invN(h.id)){toast('Nhẫn trữ vật đã đầy');return}
+  if(INV.length>=INV_CAP+INV_X&&!invN(h.id)){toast('Nhẫn trữ vật đã đầy');return}
   WHERB.splice(i,1);invAdd(h.id,n);floats.push({x:h.x,y:h.y-40,t:1.1,s:'+'+n+' '+it.name,c:h.rare?'#ffb0ff':'#bfeec0',big:h.rare?1:0});
   spark(h.x,h.y-20,h.rare?'#ffb0ff':'#bfeec0',h.rare?14:6,70,.6,30);SFX.play(h.rare?'perfect':'absorb');charPanel.refresh()}
 }

@@ -3,7 +3,7 @@
 const ORE_DEF={   // [id, tên, giá bán, thời gian đào (giây), hồi lại (giây), cột trong sheet, mô tả]
  sat:['quang-sat','Quặng Sắt',4,3,60,0,'Quặng sắt thô lẫn đá xám, vân kim loại lấp lánh. Thợ Rèn dùng luyện thép rèn binh khí, giáp trụ.'],
  dong:['quang-dong','Quặng Đồng',5,3.5,75,1,'Quặng đồng màu cam nâu, lốm đốm gỉ xanh. Thợ Rèn dùng đúc chuôi kiếm, khoá giáp, đinh tán.'],
- linh:['linh-khoang','Linh Thạch Khoáng',14,6,120,2,'Tinh thể linh thạch còn nguyên khí mạch, chưa qua mài giũa. Bán được giá, sau này dùng khắc trận văn lên binh khí.'],
+ linh:['linh-khoang','Linh Thạch Khoáng',14,6,120,2,'Tinh thể linh thạch còn nguyên khí mạch, chưa qua mài giũa. Dùng rèn binh khí Hắc Thiết, bộ Huyết Nha và chế trận kỳ, bán cũng được giá.'],
  huyet:['huyet-tinh','Huyết Tinh Thạch',80,14,600,3,'Tinh thạch đỏ thẫm kết từ máu yêu thú thấm xuống linh mạch qua trăm năm. Cực hiếm, nguyên liệu rèn bộ Huyết Nha.']};
 for(const k in ORE_DEF){const [id,name,sell,T,R,col,desc]=ORE_DEF[k];
  ITEMS[id]={id,k:id,name,sell,cat:'yeu',type:'Khoáng thạch · Mỏ Linh Thạch',grade:k==='huyet'?'Nhị Giai':'Nhất Giai',icon:'assets/items/'+id+'.png',
@@ -56,7 +56,7 @@ function updateMine(dt){
  updateDig(dt);mnAct=P.mine?null:best;setHid(mineBtn,!mnAct);
  if(mnAct){const t='⛏️ Đào '+ITEMS[ORE_DEF[mnAct.k][0]].name;if(mineBtn._t!==t){mineBtn._t=t;mineBtn.querySelector('b').textContent=t}}
 }
-mineBtn.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();const n=mnAct;if(!n||P.ks||P.mine)return;
+mineBtn.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();const n=mnAct;if(!n||P.ks||P.mine)return;if(INV.length>=INV_CAP&&!invN(ORE_DEF[n.k][0])){toast('Nhẫn trữ vật đã đầy, chưa đào được');return}
  if(n.k==='huyet'&&P.lv<6){toast('Huyết Tinh Thạch cứng như sắt nguội, cần tu vi Luyện Khí Tầng 6 mới đào nổi');return}
  setMed(0);P.atk=0;P.dash=0;P.dir=angDir(Math.atan2(n.y-P.y,n.x-P.x));P.mine={n,t:0,T:ORE_DEF[n.k][3],ev:-1};
  if(n.k==='huyet'){elReveal();toast('Linh mạch rung động… cả khu Linh Mạch đã nhận ra!')}});

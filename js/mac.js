@@ -24,7 +24,7 @@ function macTick(dt){
  if(b.stun>0&&!/^(coil|dive|whirl|molt|under)$/.test(b.st)){b.stun-=dt;return}b.stun=0;
  const dx=P.x-b.x,dy=P.y-b.y,d=Math.hypot(dx,dy*1.2),look=()=>{b.dir=boarDir(dx,dy);if(Math.abs(dx)>8)b.face=dx<0?-1:1},gone=P.ko>0||!mIn(P.x,P.y,170);
  if(b.tt>0)b.tt-=dt;const k=b.tt0?1-b.tt/b.tt0:0;
- if(b.st==='idle'){b.dir='down';b.hp=Math.min(b.max,b.hp+b.max*.04*dt);if(P.ko<=0&&!stealthOn()&&mIn(P.x,P.y,-20)){look();ySet(b,'wake',1.3);banner.s='Mặc Lân Mãng thức giấc!';banner.t=3;SFX.play('hurt');shake(6,.6)}return}
+ if(b.st==='idle'){b.dir='down';b.hp=Math.min(b.max,b.hp+b.max*.04*dt);if(b.p2&&b.hp>=b.max)b.p2=0;if(P.ko<=0&&!stealthOn()&&mIn(P.x,P.y,-20)){look();ySet(b,'wake',1.3);banner.s='Mặc Lân Mãng thức giấc!';banner.t=3;SFX.play('hurt');shake(6,.6)}return}
  if(b.st==='home'){mvs(b.hx-b.x,b.hy-b.y,220);b.dir=boarDir(b.hx-b.x,b.hy-b.y);b.face=b.hx<b.x?-1:1;b.hp=Math.min(b.max,b.hp+b.max*.06*dt);if(Math.hypot(b.hx-b.x,b.hy-b.y)<20)b.st='idle';else if(!gone&&mIn(P.x,P.y,-20))b.st='chase';return}
  // nửa máu: Lột Xác một lần
  if(b.st==='chase'&&!b.p2&&b.hp<b.max*.5){ySet(b,'molt',1.1);mSay(b,'Lột Xác!');SFX.play('shatter');return}
@@ -62,7 +62,7 @@ function xacTick(dt){const b=B;boarStatus(dt);if(B!==b)B=b;b.t+=dt;if(b.fl>0)b.f
  _h(d,o);if(b&&b.yt==='mac'){if(b.st!=='dead')b.kb=0;else if(!b.won){b.won=1;b.hid=0}}}}
 {const _s=spawnDrops;spawnDrops=function(x,y,L,boss,wolf){if(!(B&&(B.yt==='mac'||B.yt==='xac')))return _s(x,y,L,boss,wolf);if(B.yt==='xac')return;
  const A=(id,n)=>{const a=Math.random()*6.28,s=60+Math.random()*90;DROPS.push({id,n,x,y:y+4,vx:Math.cos(a)*s,vy:Math.sin(a)*s*.5,z:0,vz:260+Math.random()*80,t:0})};
- A('mac-lan',2+(Math.random()<.5?1:0));if(Math.random()<.4)A('giao-chau',1);for(let i=0;i<4;i++)A('yeu-dan-1',1);A('linh-khoang',3);A(STONE_ID,60+((Math.random()*41)|0));if(Math.random()<.6)A('kdt-huyet-'+FG_P[(Math.random()*6)|0],1);ytBook(B,1)}}
+ A('mac-lan',2+(Math.random()<.5?1:0));if(Math.random()<.4)A('giao-chau',1);for(let i=0;i<4;i++)A('yeu-dan-1',1);A('linh-khoang',3);A(STONE_ID,60+((Math.random()*41)|0));if(Math.random()<.6)A('kdt-huyet-'+FG_P[(Math.random()*6)|0],1);if(Math.random()<.5)A('pdt-'+['loi','ho','dt'][(Math.random()*3)|0],1);ytBook(B,1)}}
 // ===== mực, sóng =====
 function macWorld(dt){if(P.inkT>0)P.inkT-=dt;if(P.ko>0)P.inkT=0;if(scene!=='dam')return;
  for(let i=MB.length-1;i>=0;i--){const m=MB[i];m.t+=dt;if(m.t<m.D)continue;MB.splice(i,1);if(P.ko<=0&&inOv(P.x,P.y,m.x,m.y,78,.62)){const h=P.hp;mHurt(m.b,m.b.atk*.75,m.x,m.y-1);if(P.hp<h)inkOn()}MZ.push({x:m.x,y:m.y,t:0,D:9});if(Math.hypot(m.x-P.x,m.y-P.y)<700)SFX.play('hit')}
