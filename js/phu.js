@@ -12,7 +12,8 @@ const PHU_DEF=[
  {k:'loi',n:'Lôi Phù',c:'雷',req:32,mp:260,shop:0,eff:'Triệu lôi đình giáng xuống tối đa 3 yêu thú gần, gây sát thương và tê liệt',val:['×4 Tấn Công','×4,8 Tấn Công','×5,8 Tấn Công','×7,5 Tấn Công']},
  {k:'ao',n:'Ảo Ảnh Phù',c:'幻',req:30,mp:220,shop:1,eff:'Bản thân tàng hình, để lại ảo ảnh đứng đấm đá đánh lừa yêu thú',val:['5 giây','6 giây','7 giây','9 giây']},
  {k:'dt',n:'Độn Thổ Phù',c:'遁',req:34,mp:280,shop:0,eff:'Chui xuống đất 10 giây, chạy cực nhanh, đòn thường không trúng; chỉ bị ngắt khi choáng hoặc tự dừng',val:['+70 Tốc Độ','+80 Tốc Độ','+95 Tốc Độ','+120 Tốc Độ']},
- {k:'ho',n:'Kim Cang Phù',c:'護',req:34,mp:300,shop:0,eff:'Khiên vàng bao quanh thân, chịu đòn thay trong 20 giây hoặc tới khi vỡ',val:['Khiên 40% Sinh Lực','Khiên 55% Sinh Lực','Khiên 75% Sinh Lực','Khiên 100% Sinh Lực']}];
+ {k:'ho',n:'Kim Cang Phù',c:'護',req:34,mp:300,shop:0,eff:'Khiên vàng bao quanh thân, chịu đòn thay trong 20 giây hoặc tới khi vỡ',val:['Khiên 40% Sinh Lực','Khiên 55% Sinh Lực','Khiên 75% Sinh Lực','Khiên 100% Sinh Lực']},
+ {k:'khi',n:'Hộ Khí Phù',c:'令',req:30,mp:220,shop:1,gift:[1,1,2,3],eff:'Dán lên trang bị khi cường hóa từ 7 sao: thất bại không bị trừ sao',val:['Được 1 lá','Được 1 lá','Được 2 lá','Được 3 lá']}];   // gift: không có phẩm, vẽ càng đẹp càng được nhiều lá
 const PHD={};for(const d of PHU_DEF)PHD[d.k]=d;
 const PH_BUT=[null,{n:'Trúc Bút',uses:10,tol:1,rate:0,price:60},{n:'Ngọc Bút',uses:25,tol:1.15,rate:0,price:400},{n:'Kim Long Bút',uses:60,tol:1.3,rate:3,price:2400}];
 const PH_IMG={an:loadImg('phu/phu-an.png'),sheet:loadImg('phu/paper-sheet.webp'),strip:loadImg('phu/paper-strip.webp'),brush:loadImg('phu/tool-brush.png'),knife:loadImg('phu/tool-knife.png'),ink:loadImg('phu/tool-ink.png'),fx:loadImg('phu/fx.webp')};
@@ -223,8 +224,8 @@ function phResult(){if(phEl.hidden)return;PH.ph='res';pq('phHud').hidden=true;
  pq('phDo').onclick=()=>{pq('phDo').disabled=true;SFX.play('ascend');setTimeout(()=>phFinish(Math.random()*100<PH.rate),700)}}
 function phFinish(ok,why){const R=pq('phRes'),k=PH.k,d=PHD[k];PH.paid=0;let html;
  if(ok){let r=Math.random(),acc=0;PH.q=0;for(let i=0;i<4;i++){acc+=PH.dist[i];if(r<acc){PH.q=i;break}}
-  const id='phu-'+k+'-'+PH.q;invAdd(id,1);phuExp(10+[0,2,6,15][PH.q]);P.phuOk=(P.phuOk||0)+1;(P.phuKinds||(P.phuKinds={}))[k]=1;if(PH.acc.length&&PH.acc.every(a=>a>=.85))P.phuPerf=1;P.phuBest=Math.max(P.phuBest==null?-1:P.phuBest,PH.q);SFX.play('perfect');PH.fxs={row:0,t:0};
-  html='<div class="fgwin"><img src="'+ITEMS[id].icon+'" alt=""><div><b style="color:'+PQ_COL[PH.q]+'">✦ Phù thành ✦</b><span>'+ITEMS[id].name+'</span><small class="fgsub">'+d.val[PH.q]+'</small></div></div>'}
+  const id=d.gift?'ho-khi-phu':'phu-'+k+'-'+PH.q;invAdd(id,d.gift?d.gift[PH.q]:1);phuExp(10+[0,2,6,15][PH.q]);P.phuOk=(P.phuOk||0)+1;(P.phuKinds||(P.phuKinds={}))[k]=1;if(PH.acc.length&&PH.acc.every(a=>a>=.85))P.phuPerf=1;P.phuBest=Math.max(P.phuBest==null?-1:P.phuBest,PH.q);SFX.play('perfect');PH.fxs={row:0,t:0};
+  html='<div class="fgwin"><img src="'+(d.gift?withVer(ITEMS[id].icon):ITEMS[id].icon)+'" alt=""><div><b style="color:'+PQ_COL[PH.q]+'">✦ Phù thành ✦</b><span>'+ITEMS[id].name+(d.gift?' × '+d.gift[PH.q]:'')+'</span><small class="fgsub">'+d.val[PH.q]+'</small></div></div>'}
  else{phuExp(3);SFX.play('hitH');if(!PH.fxs)PH.fxs={row:1,t:0,late:1};html='<div class="fgwin bad"><div><b>Phù văn tan rã, luyện phù thất bại</b><span>'+(why||'Tỉ lệ '+PH.rate+'%')+'</span></div></div>'}
  PH.ph='done';R.hidden=false;charPanel.refresh();
  R.innerHTML='<div class="fgrt">'+(ok?'Thành công':'Thất bại')+'</div>'+html+'<div class="fgbtns"><button class="fggo" id="phAgain">🧧 Luyện tiếp</button><button class="fggo ghost" id="phEnd">Đóng</button></div>';

@@ -29,7 +29,7 @@ for(const [id,name,type,sell,price,desc,extra] of [
  ['ho-khi-phu','Hộ Khí Phù','Phù lục hộ khí',40,150,'Dán lên trang bị trước khi cường hóa từ 7 sao trở lên: thất bại sẽ không bị trừ sao. Dùng một lần, thành công hay thất bại đều tiêu hao.',{}],
  ['bo-sua','Bộ Đồ Sửa','Đồ nghề',15,60,'Búa nhỏ, kìm và ít quặng vụn. Dùng ở đâu cũng được: mọi món đang mặc hồi 40 độ bền.',{use:1,useTxt:'🛠️ Sửa Đồ Đang Mặc',fixkit:1}]])
  ITEMS[id]=Object.assign({id,k:id,name,type,cat:'yeu',grade:'Nhất Giai',icon:'assets/items/'+id+'.png',sell,price,main:id==='bo-sua'?['Hồi độ bền','+40 mỗi món']:id==='ho-khi-phu'?['Công dụng','Giữ sao']:['Dùng để','Cường hóa'],
-  sub:id==='bo-sua'?[['Nơi mua','Thợ Rèn'],['Giá','💎 '+price]]:id==='ho-khi-phu'?[['Nguồn','Lão Thủ Thư, boss'],['Giá','💎 '+price]]:[['Nguồn','Nung nguyên liệu, boss'],['Giá bán','💎 '+sell]],sec2:'✦ Thông tin',desc,_img:loadImg('items/'+id+'.png')},extra);
+  sub:id==='bo-sua'?[['Nơi mua','Thợ Rèn'],['Giá','💎 '+price]]:id==='ho-khi-phu'?[['Nguồn','Tự vẽ ở Phù Án, Lão Thủ Thư, boss'],['Giá','💎 '+price]]:[['Nguồn','Nung nguyên liệu, boss'],['Giá bán','💎 '+sell]],sec2:'✦ Thông tin',desc,_img:loadImg('items/'+id+'.png')},extra);
 SMITH_BUY.unshift(ITEMS['bo-sua']);PHU_BUY.push(ITEMS['ho-khi-phu']);
 const wornGear=()=>EQUIP.filter(id=>id&&ITEMS[id]&&ITEMS[id].inst&&ITEMS[id].gear),bagGear=()=>INV.map(i=>i.id).filter(id=>ITEMS[id].inst&&ITEMS[id].gear);
 {const _u=usePill;usePill=function(id,...a){if(!(ITEMS[id]&&ITEMS[id].fixkit))return _u(id,...a);const L=wornGear().filter(i=>gDur(ITEMS[i].gear)<gMax(ITEMS[i].gear));if(!L.length){toast('Đồ đang mặc còn nguyên vẹn');return false}

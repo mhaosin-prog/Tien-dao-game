@@ -141,4 +141,4 @@ document.getElementById('admGear').addEventListener('click',()=>{for(const it of
 
 {const $a=id=>document.getElementById(id);
  $a('admPhu').addEventListener('click',()=>{if(typeof PHU_DEF==='undefined')return;invAdd('phu-an',1);invAdd('phu-giay',20);invAdd('phu-chusa',20);for(let t=1;t<=3;t++)invAdd('phu-but-'+t,1);for(const d of PHU_DEF)invAdd('pdt-'+d.k,4);charPanel.refresh();toast('Đã thêm Phù Án, 20 giấy, 20 chu sa, 3 bút, 4 Tàn Phù Đồ mỗi loại')});
- $a('admPhu2').addEventListener('click',()=>{if(typeof PHU_DEF==='undefined')return;for(const d of PHU_DEF)for(let q=0;q<4;q++)invAdd('phu-'+d.k+'-'+q,2);charPanel.refresh();toast('Đã thêm 2 lá mỗi loại phù, mỗi phẩm')})}
+ $a('admPhu2').addEventListener('click',()=>{if(typeof PHU_DEF==='undefined')return;for(const d of PHU_DEF)if(!d.gift)for(let q=0;q<4;q++)invAdd('phu-'+d.k+'-'+q,2);charPanel.refresh();toast('Đã thêm 2 lá mỗi loại phù, mỗi phẩm')})}
