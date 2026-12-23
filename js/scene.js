@@ -28,12 +28,13 @@ function checkPortal(){
  else if(scene==='mine'&&P.y>1536*MSC)goScene('wild');
  else if(scene==='wild'||scene==='dam')for(const g of DGATE){const w=scene==='wild';if(Math.hypot(P.x-(w?g.x:g.dx),(P.y-(w?g.y:g.dy))*1.5)<52){damG=g.i;goScene(w?'dam':'wild');break}}
 }
+const CTXE=document.getElementById('ctxB');
 function drawHUD2(){
  // giữa trên màn hình, xếp chồng cho khỏi đè nhau: khung mục tiêu → thông báo / tên vùng → linh khí. Đang có thông báo thì tên vùng xuống dưới chân nhân vật, linh khí chờ thông báo tắt
- const tg=tgtOn()?tgtBox(TGT.b).y+42:0,ty=tg?tg+6:64,on=toastOn();if(toastEl._y!==ty){toastEl._y=ty;toastEl.style.top=ty+'px'}
+ const tg=tgtOn()?tgtBox(TGT.b).y+42:0,ty=tg?tg+6:64,on=toastOn();if(toastEl._y!==ty){toastEl._y=ty;toastEl.style.top=ty+'px'}setCls(CTXE,'low',tg);
  if(banner.t>0){const y=on?VH-108:tg?tg+5:52;ctx.globalAlpha=Math.max(0,Math.min(1,banner.t,3-banner.t));ctx.font='bold 16px system-ui';ctx.textAlign='center';
-  ctx.fillStyle='rgba(11,20,22,.6)';const w=ctx.measureText(banner.s).width+28;ctx.fillRect(VW/2-w/2,y,w,28);
-  ctx.fillStyle='#e6f2ef';ctx.fillText(banner.s,VW/2,y+20);ctx.globalAlpha=1}
+  ctx.fillStyle='rgba(11,20,22,.6)';const w=ctx.measureText(banner.s).width+28,r=CTX_R();let x=VW/2;if(r.width&&y<r.bottom&&x+w/2>r.left-8)x=Math.max(w/2+(y<138?172:8),r.left-8-w/2);ctx.fillRect(x-w/2,y,w,28);   // né các nút ngữ cảnh bên phải
+  ctx.fillStyle='#e6f2ef';ctx.fillText(banner.s,x,y+20);ctx.globalAlpha=1}
  if(!on&&typeof drawQiInfo==='function')drawQiInfo(tg?tg+37:84);
  if(FD.to){const a=FD.t<.35?FD.t/.35:Math.max(0,(.7-FD.t)/.35);ctx.fillStyle='rgba(0,0,0,'+a+')';ctx.fillRect(0,0,VW,VH)}
 }
