@@ -2,7 +2,8 @@
 // ===== nút toàn màn hình =====
 const fsBtn=document.getElementById('fs'),toastEl=document.getElementById('toast'),de=document.documentElement;
 const isFS=()=>document.fullscreenElement||document.webkitFullscreenElement;
-let toastT=0;function toast(s){toastEl.textContent=s;toastEl.style.opacity=1;clearTimeout(toastT);toastT=setTimeout(()=>toastEl.style.opacity=0,3500)}
+let toastT=0,toastEnd=0;const toastOn=()=>performance.now()<toastEnd&&toastEl.style.opacity!=='0';
+function toast(s){toastEl.textContent=s;toastEl.style.opacity=1;toastEnd=performance.now()+3500;clearTimeout(toastT);toastT=setTimeout(()=>toastEl.style.opacity=0,3500)}
 async function toggleFS(){
  try{
   if(isFS()){(document.exitFullscreen||document.webkitExitFullscreen).call(document)}

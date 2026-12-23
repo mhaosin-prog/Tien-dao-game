@@ -79,7 +79,7 @@ function drawBuffHUD(L,y){
   ctx.globalAlpha=t<5&&(t*4|0)%2?.45:1;   // sắp hết thì nhấp nháy
   ctx.fillStyle='rgba(11,20,22,.8)';ctx.fillRect(x,y,19,19);if(it._img.complete)ctx.drawImage(it._img,x+1,y+1,17,17);
   const s=Math.ceil(t)+'';ctx.lineWidth=2.4;ctx.strokeStyle='rgba(0,0,0,.85)';ctx.strokeText(s,x+10,y+23);ctx.fillStyle='#fff';ctx.fillText(s,x+10,y+23);
-  x+=22;if(++n%6===0){x=L;y+=28}}
+  x+=22;if(++n%3===0){x=L;y+=28}}
  ctx.globalAlpha=1;ctx.textBaseline='alphabetic';
 }
 // ===== nhẫn trữ vật: thêm / bớt =====

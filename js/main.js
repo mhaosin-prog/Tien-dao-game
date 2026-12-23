@@ -9,6 +9,7 @@ function loop(now){
  try{frame(now)}catch(e){for(let i=0;i<24;i++)ctx.restore();ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';
   const m=String(e&&e.message||e);if(!loopErrs.has(m)&&loopErrs.size<8){loopErrs.add(m);setTimeout(()=>{throw e});if(typeof toast==='function')toast('Có lỗi, game vẫn chạy tiếp: '+m.slice(0,90))}}
  requestAnimationFrame(loop)}
+let hintT=0;
 function frame(now){
  const raw=paused?0:Math.min(.05,(now-last)/1000);last=now;
  perfWatch(raw);
@@ -92,8 +93,9 @@ function frame(now){
  ctx.setTransform(DPR,0,0,DPR,0,0);t0+=dt;
  if(started){const L=Math.max(16,VW>VH?48:16),T=26;
  drawAvatar(L,T);const LB=L+AV_D+8;ctx.textAlign='left';ctx.font='bold 13px system-ui';ctx.fillStyle='#e6f2ef';ctx.fillText(realmName(),LB,T);
- drawStatusHUD(LB,T);drawBuffHUD(LB+158,T+6);drawTargetHUD(VW/2+10,T+4);   // trên cùng, lệch phải để tránh biểu tượng đan và thanh thuộc tính   // biểu tượng đan đang có hiệu lực, bên phải thanh trạng thái   // HP, Mana (từ Luyện Khí), Thể lực 4 đoạn
- if(t0<8&&!P.lock){ctx.globalAlpha=Math.min(1,(8-t0));ctx.textAlign='center';ctx.font='12px system-ui';ctx.fillStyle='#e6f2ef';ctx.fillText('Cần kéo để đi · Giữ Đánh để ra chuỗi đòn · Phóng xuyên qua đòn húc để né · Chiêu công pháp xếp quanh nút Đánh · chụm hai ngón để thu phóng',VW/2,VH-14);ctx.globalAlpha=1}}
+ drawStatusHUD(LB,T);drawBuffHUD(LB+70,T+46);drawTargetHUD();   // HP, Mana (từ Luyện Khí), Thể lực; biểu tượng đan nằm dưới thanh trạng thái, cạnh nút Linh Căn; khung mục tiêu ở giữa
+ if(hintT<14&&P.lv<=1&&!P.lock&&!(toastOn()&&banner.t>0)){hintT+=dt;ctx.globalAlpha=Math.min(1,14-hintT,hintT*2);ctx.textAlign='center';ctx.font='12px system-ui';ctx.lineWidth=3;ctx.strokeStyle='rgba(0,0,0,.65)';ctx.fillStyle='#e6f2ef';   // chỉ dẫn cho người mới, sau khi khai mở linh căn xong
+  ['Kéo cần để đi · Giữ Đánh để ra chuỗi đòn','Phóng xuyên đòn húc để né · Chụm hai ngón để thu phóng'].forEach((s,i)=>{ctx.strokeText(s,VW/2,VH-94+i*17);ctx.fillText(s,VW/2,VH-94+i*17)});ctx.globalAlpha=1}}
  drawRootScreen();drawHUD2();
 }
 // bắt đầu khi đã nạp xong toàn bộ ảnh (gọi từ assets.js)

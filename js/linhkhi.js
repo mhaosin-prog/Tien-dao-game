@@ -16,7 +16,7 @@ const QI_BON=.15;let qiBank=0;
 function qiEat(k){const g=qiBank;qiBank=0;if(Math.random()*100>=rootPc(k))return;if(g>0&&!P.peak)gainExp(g);spark(P.x,P.y-60,ELI[k].c,4,40,.5,14)}
 function qiTick(dt){
  if(P.med&&P.root&&started){const r=cultRate()*cultMul()*QI_BON;qiBank=Math.min(r*8,qiBank+r*dt)}else qiBank=0;
- if(QIB.t>0)QIB.t-=dt;if(!started)return;const q=zoneQi();if((scene!==QIB.sc||q!==QIB.q)&&!P.lock){QIB.sc=scene;QIB.q=q;QIB.t=5}
+ if(QIB.t>0&&!toastOn())QIB.t-=dt;if(!started)return;const q=zoneQi();if((scene!==QIB.sc||q!==QIB.q)&&!P.lock){QIB.sc=scene;QIB.q=q;QIB.t=5}
  const N=qiCount();while(QIP.length<N)QIP.push(qiNew({},1));if(QIP.length>N)QIP.length=N;
  const W=VIEW.x1-VIEW.x0,H=VIEW.y1-VIEW.y0;
  for(const p of QIP){p.t+=dt;p.y-=p.v*dt;p.x+=Math.sin(p.t*.9+p.w)*9*dt;
@@ -27,8 +27,8 @@ function qiTick(dt){
 {const _u=updatePills;updatePills=function(dt){_u(dt);qiTick(dt)}}
 {const _t=drawFxTop;drawFxTop=function(){_t();if(!QIP.length)return;if(!qiSpr)qiSprites();ctx.save();
  for(const p of QIP){const a=Math.min(1,p.t*1.2,(p.L-p.t)*1.2)*(.62+.38*Math.sin(p.t*2.6+p.w));if(a<=.03)continue;ctx.globalAlpha=a;ctx.drawImage(qiSpr[p.k],p.x-p.s/2,p.y-p.s/2,p.s,p.s)}ctx.restore()}}
-function drawQiInfo(){if(QIB.t<=0||FD.to)return;const a=Math.min(1,QIB.t,(5-QIB.t)*2),[s,c]=qiRate(QIB.q),l1='✦ Linh khí '+String(QIB.q).replace('.',',')+' / giây'+(P.root?' · bạn hấp thu '+fmtN(cultRate()*(typeof cultMul==='function'?cultMul():1))+' tu vi / giây':'');
+function drawQiInfo(y0=84){if(QIB.t<=0||FD.to)return;const a=Math.min(1,QIB.t,(5-QIB.t)*2),[s,c]=qiRate(QIB.q),l1='✦ Linh khí '+String(QIB.q).replace('.',',')+' / giây'+(P.root?' · bạn hấp thu '+fmtN(cultRate()*(typeof cultMul==='function'?cultMul():1))+' tu vi / giây':'');
  ctx.save();ctx.globalAlpha=Math.max(0,a);ctx.textAlign='center';ctx.font='bold 13px system-ui';const w=Math.max(ctx.measureText(l1).width,ctx.measureText(s).width)+26;ctx.fillStyle='rgba(11,20,22,.62)';
- const r=CTX_R();let x=VW/2,y=84;if(r.width&&x+w/2>r.left-8){x=r.left-8-w/2;if(x-w/2<176){y=142;x=Math.max(w/2+8,x)}}   // tránh các nút ngữ cảnh bên phải, chật quá thì xuống dưới hai nút góc trái
+ const r=CTX_R(),A=Object.keys(BUFF).length?242:172,Z=r.width?r.left-8:VW-160;let x=VW/2,y=y0;if(x+w/2>Z)x=Z-w/2;if(x-w/2<A)x=A+w/2;if(x+w/2>Z){y=Math.max(142,y0);x=Math.max(w/2+8,Math.min(VW/2,Z-w/2))}   // giữa các nút góc trái (và biểu tượng đan) với nút ngữ cảnh bên phải; chật quá thì xuống một hàng
  ctx.fillRect(x-w/2,y,w,40);ctx.fillStyle=c;ctx.fillText(l1,x,y+16);ctx.font='12px system-ui';ctx.fillStyle='#e6f2ef';ctx.fillText(s,x,y+33);ctx.restore()}
 let ctxRt=0,ctxRc={width:0};function CTX_R(){if(t0-ctxRt>.2||t0<ctxRt){ctxRt=t0;ctxRc=document.getElementById('ctxB').getBoundingClientRect()}return ctxRc}
