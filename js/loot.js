@@ -12,6 +12,28 @@ const LOOTS=LOOT_DEF.map(([id,name,sell,p,main,desc])=>{
  if(id==='yeu-dan-1'){it.use=1;it.grp='Tu luyện';it.cd=0;it.useTxt='✨ Hấp Thụ'}
  it._img=loadImg('items/'+id+'.png');ITEMS[id]=it;return it;
 });
+// Nguyên liệu của yêu thú tiên hiệp: mỗi loài một món thường, một món hiếm. YLOOT[loài]=[[id,tỉ lệ],[id,tỉ lệ]] (Hỏa Nha đi bầy nên tỉ lệ mỗi con thấp)
+const YLOOT={},YSRC={xa:['Bích Lân Xà','Rừng Tây'],vuon:['Cử Phụ','Rừng Bắc'],qua:['Hỏa Nha','Rừng Nam'],cao:['Huyễn Hồ','Rừng Đông'],nhen:['Quỷ Diện Chu','Rừng Tây, Đông'],coc:['Hàn Thiềm','Rừng Bắc'],dieu:['Cổ Điêu','Rừng Bắc, Nam'],bao:['Lôi Giác Báo','Rừng Đông, Nam']};
+for(const [sp,id,name,sell,p,rare,desc] of [
+ ['xa','vay-xa','Vảy Bích Lân',5,.7,0,'Vảy rắn xanh ngọc, mỏng mà dai, xếp lớp lên áo giáp thì đao kiếm khó xuyên.'],
+ ['xa','noc-xa','Nọc Bích Lân',12,.3,1,'Lọ nọc rắn sánh xanh. Tôi lưỡi thép vào nọc, vết chém khó lành.'],
+ ['vuon','long-vuon','Da Lông Cử Phụ',5,.7,0,'Cuộn da vượn lông dày, lót giày và găng rất êm.'],
+ ['vuon','da-trao','Đá Vuốt Vượn',11,.3,1,'Phiến đá Cử Phụ mài vuốt nhiều năm, thấm yêu khí thổ hệ, dùng mài binh khí.'],
+ ['qua','vu-hoa-nha','Lông Hỏa Nha',4,.24,0,'Lông quạ đen, chóp lông vẫn cháy âm ỉ. Bỏ vào lò rèn giữ lửa rất lâu.'],
+ ['qua','trao-hoa-nha','Vuốt Hỏa Nha',7,.13,1,'Vuốt quạ đỏ như than hồng, gắn lên găng và chuôi binh khí.'],
+ ['cao','duoi-ho','Đuôi Huyễn Hồ',10,.6,0,'Đuôi cáo mềm như mây, phủ lên giáp thì bóng người nhoè đi đôi chút.'],
+ ['cao','ho-hoa-chau','Hồ Hỏa Châu',28,.22,1,'Viên châu tím bọc hồ hỏa, kết từ yêu lực của Huyễn Hồ. Nguyên liệu quý của bộ Huyết Nha.'],
+ ['nhen','to-nhen','Tơ Quỷ Diện',6,.7,0,'Cuộn tơ nhện trắng tím, nhẹ mà bền hơn dây sắt.'],
+ ['nhen','noc-nang','Nang Độc Quỷ Diện',13,.28,1,'Túi độc tím sẫm của Quỷ Diện Chu, còn đập khe khẽ.'],
+ ['coc','da-thiem','Da Hàn Thiềm',6,.7,0,'Da cóc lạnh buốt, lót trong giáp sắt giúp phôi nguội đều, không nứt.'],
+ ['coc','han-chau','Hàn Châu',24,.24,1,'Viên châu băng trong bụng Hàn Thiềm, quanh năm không tan. Nguyên liệu quý của bộ Huyết Nha.'],
+ ['dieu','kim-vu','Linh Vũ Cổ Điêu',8,.7,0,'Lông vũ vàng óng cứng như thép mỏng, gắn vào giày thì bước nhẹ hẳn.'],
+ ['dieu','sung-dieu','Sừng Cổ Điêu',26,.24,1,'Chiếc sừng trên đầu Cổ Điêu, cứng hơn tinh thiết. Nguyên liệu quý của bộ Huyết Nha.'],
+ ['bao','da-bao','Da Lôi Báo',10,.65,0,'Da báo tím đốm vàng, chạm vào còn tê tay.'],
+ ['bao','loi-giac','Lôi Giác',28,.22,1,'Sừng sét của Lôi Giác Báo, tia lửa điện vẫn nhảy quanh. Nguyên liệu quý của bộ Huyết Nha.']]){
+ ITEMS[id]={id,k:id,name,sell,p,cat:'yeu',type:'Yêu liệu · '+YSRC[sp][0],grade:rare?'Nhị Giai':'Nhất Giai',icon:'assets/items/'+id+'.png',main:['Nguyên liệu','Thợ Rèn'],
+  sub:[['Nguồn',YSRC[sp][0]+' ('+YSRC[sp][1]+')'],['Tỉ lệ rơi',Math.round(p*100)+'%'+(sp==='qua'?' mỗi con':'')],['Giá bán','💎 '+sell]],sec2:'✦ Thông tin',desc,_img:loadImg('items/'+id+'.png')};
+ (YLOOT[sp]=YLOOT[sp]||[]).push([id,p])}
 const DROPS=[];
 const YD_P=[0,.06,.09,.13,.2,.28,.4,.5,.55,.6,.7,.75,.8];   // tỉ lệ Yêu Đan theo tầng yêu thú
 function spawnDrops(x,y,L=1,boss,wolf=0){

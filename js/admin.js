@@ -17,6 +17,8 @@ adm.innerHTML=`<div class="admbox"><div class="admbar"><span>⚙️ Hệ Thống
  <div class="admrow"><button id="admKm">🧘 Thông hết kinh mạch</button><button id="admKm0">↺ Xoá kinh mạch</button></div>
  <div class="admrow"><button data-yt="xa">🐍 Gọi Bích Lân Xà</button><button data-yt="vuon">🦍 Gọi Cử Phụ</button></div>
  <div class="admrow"><button data-yt="qua">🐦‍⬛ Gọi bầy Hỏa Nha</button><button data-yt="cao">🦊 Gọi Huyễn Hồ</button></div>
+ <div class="admrow"><button data-yt="nhen">🕷️ Gọi Quỷ Diện Chu</button><button data-yt="coc">🐸 Gọi Hàn Thiềm</button></div>
+ <div class="admrow"><button data-yt="dieu">🦅 Gọi Cổ Điêu</button><button data-yt="bao">🐆 Gọi Lôi Giác Báo</button></div>
  <div class="admsec">🛠️ Tuỳ chỉnh</div>
  <label class="admsw"><input type="checkbox" data-k="sp"><i></i>Vô hạn thể lực</label>
  <label class="admsw"><input type="checkbox" data-k="cd"><i></i>Huỷ hồi chiêu</label>
@@ -121,7 +123,7 @@ document.getElementById('admPq').addEventListener('click',()=>{for(const p of PI
 document.getElementById('admTox').addEventListener('click',()=>{P.tox=0;P.pmUsed={};toast('Đã xoá đan độc, Hoàn Mỹ dùng lại được hiệu quả lần đầu')});
 
 document.getElementById('admGfx').addEventListener('click',()=>openGfx());document.getElementById('admSave').addEventListener('click',()=>saveNow(1));
-document.getElementById('admForge').addEventListener('click',()=>{if(typeof FG_SETS==='undefined')return;invAdd('lo-ren',1);invAdd('lks-book',1);for(const s of FG_SETS)for(const p of FG_P)invAdd('kdt-'+s+'-'+p,4);for(const id of ['da-soi','nanh-soi','quang-dong','quang-sat','da-lon-rung','nanh-lon-rung','linh-khoang','huyet-tinh','yeu-dan-1'])invAdd(id,20);toast('Nhận Lò Rèn, sách Luyện Khí Sư, mỗi món 4 Tàn Đồ, mỗi nguyên liệu ×20');charPanel.refresh()});
+document.getElementById('admForge').addEventListener('click',()=>{if(typeof FG_SETS==='undefined')return;invAdd('lo-ren',1);invAdd('lks-book',1);for(const s of FG_SETS)for(const p of FG_P)invAdd('kdt-'+s+'-'+p,4);for(const id of new Set(FG_SETS.flatMap(s=>FG_P.flatMap(p=>Object.keys(FG_MAT[s][p])))))invAdd(id,30);toast('Nhận Lò Rèn, sách Luyện Khí Sư, mỗi món 4 Tàn Đồ, mỗi nguyên liệu ×20');charPanel.refresh()});
 document.getElementById('admGear').addEventListener('click',()=>{for(const it of GEARS)invAdd(it.id,1);toast('Nhận đủ 3 bộ trang bị, mỗi món 4 phẩm');charPanel.refresh()});
 
 // thử hiệu ứng Hư Vô (xem được cả khi chưa giác ngộ Vô)

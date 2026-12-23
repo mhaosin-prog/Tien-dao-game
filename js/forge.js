@@ -13,12 +13,18 @@ ITEMS['lo-ren']={id:'lo-ren',name:'Lò Rèn',cat:'trang',type:'Lò Rèn',grp:'L�
  desc:'Lò rèn đá tròn có ống khói, đe sắt đặt trên gốc cây, bễ da và thùng nước tôi. Ở Gia Viên bấm "Lấy Ra" để đặt lò, lại gần bấm ⚒️ Rèn.'};
 const FG_SETS=['lang','hac','huyet'],FG_P=['ao','quan','giay','gang','kiem','thuong'];
 const FG_REQ={lang:26,hac:34,huyet:54},FG_LKN={lang:4,hac:6,huyet:8},FG_T={lang:1.3,hac:1.1,huyet:.95};   // Linh Hồn yêu cầu, tầng tương ứng, thời gian vòng búa
-const FG_MAT={
- lang:{giap:{'da-soi':3,'nanh-soi':1,'quang-dong':2},vk:{'nanh-soi':2,'quang-sat':3}},
- hac:{giap:{'quang-sat':4,'da-lon-rung':2,'quang-dong':2},vk:{'quang-sat':6,'nanh-lon-rung':2,'linh-khoang':1}},
- huyet:{giap:{'huyet-tinh':2,'linh-khoang':3,'quang-sat':4},vk:{'huyet-tinh':3,'linh-khoang':2,'yeu-dan-1':1}}};
+const FG_MAT={   // mỗi món một công thức: áo quần tốn da và quặng, giày găng cần đồ nhẹ, binh khí cần nanh, sừng, châu
+ lang:{ao:{'da-soi':6,'vay-xa':3,'nanh-soi':2,'quang-dong':4},quan:{'da-soi':5,'vay-xa':2,'nanh-soi':1,'quang-dong':3},
+  giay:{'da-soi':4,'long-vuon':2,'nanh-soi':1,'quang-dong':2},gang:{'da-soi':3,'long-vuon':2,'nanh-soi':2,'quang-dong':3},
+  kiem:{'nanh-soi':4,'quang-sat':6,'quang-dong':2,'noc-xa':1},thuong:{'nanh-soi':4,'quang-sat':7,'long-vuon':2,'da-trao':1}},
+ hac:{ao:{'quang-sat':9,'quang-dong':4,'da-lon-rung':5,'to-nhen':3,'da-thiem':2},quan:{'quang-sat':8,'quang-dong':3,'da-lon-rung':4,'to-nhen':2,'da-thiem':2},
+  giay:{'quang-sat':6,'quang-dong':3,'da-lon-rung':3,'kim-vu':2},gang:{'quang-sat':6,'quang-dong':3,'da-lon-rung':3,'da-trao':2},
+  kiem:{'quang-sat':11,'nanh-lon-rung':4,'linh-khoang':2,'vu-hoa-nha':4,'noc-nang':1},thuong:{'quang-sat':12,'nanh-lon-rung':4,'linh-khoang':2,'kim-vu':3,'da-trao':1}},
+ huyet:{ao:{'huyet-tinh':4,'linh-khoang':6,'quang-sat':10,'da-bao':4,'han-chau':2,'yeu-dan-1':3},quan:{'huyet-tinh':3,'linh-khoang':5,'quang-sat':8,'da-bao':3,'duoi-ho':2,'yeu-dan-1':2},
+  giay:{'huyet-tinh':3,'linh-khoang':4,'quang-sat':6,'da-bao':2,'kim-vu':4,'yeu-dan-1':2},gang:{'huyet-tinh':3,'linh-khoang':4,'quang-sat':6,'da-bao':2,'trao-hoa-nha':4,'yeu-dan-1':2},
+  kiem:{'huyet-tinh':5,'linh-khoang':6,'quang-sat':10,'loi-giac':2,'ho-hoa-chau':2,'yeu-dan-1':4},thuong:{'huyet-tinh':5,'linh-khoang':6,'quang-sat':12,'loi-giac':2,'sung-dieu':2,'yeu-dan-1':4}}};
 const FG_ORE={'quang-sat':1,'quang-dong':1,'linh-khoang':1};
-const fgMat=(s,p)=>FG_MAT[s][p==='kiem'||p==='thuong'?'vk':'giap'];
+const fgMat=(s,p)=>FG_MAT[s][p];
 const matTxt=m=>Object.keys(m).map(id=>m[id]+' '+ITEMS[id].name).join(', ');
 // ===== Khí Đồ theo món, ghép từ Tàn Đồ =====
 P.kdk={};   // số mảnh đã ghép: 'lang-ao' → 0..4
@@ -71,14 +77,15 @@ function renderFgSel(){const s=FG.s,S=GSETS.find(x=>x.k===s);
  const m=fgMat(s,FG.p),it=ITEMS[gid(s,FG.p,1)],kn=kdN(s,FG.p),kd=kn,req=FG_REQ[s],L=ST.soul,okM=Object.keys(m).every(id=>invN(id)>=m[id]);
  const stTxt='Chính: '+it.gear.opts+(it.gear.watk?' · Công binh khí +'+it.gear.watk:'')+' · Phụ ngẫu nhiên: Hạ 2 · Trung 3 · Thượng 4 · Cực 5 dòng';
  fq('fgInfo').innerHTML='<div class="fgnm">'+S.pn[FG.p]+'</div><div class="fgst">Trung Phẩm: '+stTxt+'</div>'+
-  '<div class="fgmat">'+Object.keys(m).map(id=>{const h=invN(id);return '<div class="'+(h>=m[id]?'ok':'no')+'"><img src="'+withVer(ITEMS[id].icon)+'" alt=""><span>'+ITEMS[id].name+'</span><b>'+h+'/'+m[id]+'</b></div>'}).join('')+'</div>'+
-  '<div class="fgrow '+(kn>=4?'ok':kn?'':'no')+'"><span>📜 Khí Đồ</span><b>'+KD_LV[kn][0]+(kn?' '+KD_LV[kn][1]+'%':'')+' · ×'+String(KD_F[kn]).replace('.',',')+' · tối đa '+GQ_N[KD_CAP[kn]]+'</b></div>'+
+  '<div class="fgmat">'+Object.keys(m).map(id=>{const h=invN(id);return '<div data-id="'+id+'" class="'+(h>=m[id]?'ok':'no')+'"><img src="'+withVer(ITEMS[id].icon)+'" alt=""><span>'+ITEMS[id].name+'</span><b>'+h+'/'+m[id]+'</b></div>'}).join('')+'</div>'+
+  '<div class="fgrow '+(kn>=4?'ok':kn?'':'no')+'"><span>📜 Khí Đồ</span><b>'+KD_LV[kn][0]+(kn?' '+KD_LV[kn][1]+'%':'')+' · ×'+String(KD_F[kn]).replace('.',',')+' · tối đa '+GQ_N[KD_CAP[kn]].replace(' Phẩm','')+'</b></div>'+
   '<div class="fgrow '+(L>=req?'ok':'no')+'"><span>🧠 Linh Hồn</span><b>'+L+' / '+req+(L>=req?' · +'+Math.min(15,L-req)+'%':' · ×'+((L/req)**2).toFixed(2).replace('.',','))+'</b></div>'+
   (fgStar()?'<div class="fgrow ok"><span>⚒️ Luyện Khí Sư</span><b>'+STAR_N[fgStar()]+' Tinh · +'+fgStar()*3+'%</b></div>':'')+
   '<div class="fgrow tot"><span>Tỉ lệ thành tối đa (điểm 100)</span><b>'+fgRate(100,s,kn)+'%</b></div>'+
   '<button class="fggo'+(okM?'':' dis')+'" id="fgGo">⚒️ Bắt Đầu Rèn</button>';
  fq('fgSel').querySelectorAll('.fgtab').forEach(b=>b.onclick=()=>{FG.s=b.dataset.s;renderFgSel();SFX.play('step')});
  fq('fgSel').querySelectorAll('.fgpc').forEach(b=>b.onclick=()=>{FG.p=b.dataset.p;renderFgSel();SFX.play('step')});
+ fq('fgInfo').querySelectorAll('.fgmat div').forEach(e=>e.onclick=()=>{const it=ITEMS[e.dataset.id],o=(it.sub||[]).find(x=>x[0]==='Nguồn');toast(it.name+(o?' · '+o[1]:''))});   // chạm để xem kiếm ở đâu
  fq('fgGo').onclick=()=>{if(!okM){toast('Thiếu nguyên liệu: '+Object.keys(m).filter(id=>invN(id)<m[id]).map(id=>ITEMS[id].name).join(', '));return}
   for(const id in m)invTake(id,m[id]);charPanel.refresh();Object.assign(FG,{paid:1,mat:Object.assign({},m),kd,sc:[0,0,0],beats:[],perf:0,qt:undefined,dip:-1,fxT:-1,lab:null,T:.12});startHeat()}}
 // ===== ① Nung =====

@@ -667,15 +667,15 @@ body:not(.playing) #ctxB,#ctxB.off{display:none}
 #forge .fgtab{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:.5cqw;border-radius:8px;border:1px solid rgba(217,160,90,.4);background:rgba(40,24,12,.7);color:#e8d0b0;font-size:clamp(9px,1.6cqw,11.5px);font-weight:700}
 #forge .fgtab img{width:5.4cqw;height:5.4cqw;object-fit:contain}
 #forge .fgtab.on{border-color:#ffc070;background:rgba(110,52,16,.85);color:#fff0c8;box-shadow:0 0 8px rgba(255,170,80,.45)}
-#forge .fggrid{display:grid;grid-template-columns:repeat(3,1fr);gap:.6cqw}
+#forge .fggrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6cqw}
 #forge .fgpc{display:flex;flex-direction:column;align-items:center;gap:1px;padding:.5cqw .2cqw;border-radius:8px;border:1px solid rgba(217,160,90,.35);background:rgba(30,18,10,.7);color:#e8d8c0}
-#forge .fgpc img{width:6.4cqw;height:6.4cqw;object-fit:contain}#forge .fgpc small{font-size:clamp(8px,1.45cqw,10.5px);white-space:nowrap}
+#forge .fgpc img{width:6.4cqw;height:6.4cqw;object-fit:contain}#forge .fgpc small{font-size:clamp(8px,1.35cqw,10px);line-height:1.1;text-align:center}
 #forge .fgpc.on{border-color:#ffd080;background:rgba(100,58,20,.85);box-shadow:0 0 8px rgba(255,190,90,.5)}
 #forge .fgnm{color:#ffe2a0;font-weight:800;font-size:clamp(11px,2.1cqw,14px)}
 #forge .fgst{color:#cfe8e0;font-size:clamp(8.5px,1.5cqw,11px)}
-#forge .fgmat{display:flex;flex-direction:column;gap:.4cqw}
+#forge .fgmat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5cqw}
 #forge .fgmat div{display:flex;align-items:center;gap:.6cqw;font-size:clamp(9px,1.6cqw,11.5px);color:#e8e0d0}
-#forge .fgmat img{width:3.6cqw;height:3.6cqw;object-fit:contain}#forge .fgmat span{flex:1}#forge .fgmat .ok b{color:#9fffb0}#forge .fgmat .no b{color:#ff8a7a}
+#forge .fgmat img{width:3.6cqw;height:3.6cqw;object-fit:contain}#forge .fgmat div{min-width:0;flex-wrap:wrap;justify-content:center;gap:0 .4cqw;background:rgba(255,220,160,.06);border-radius:6px;padding:.3cqw .2cqw}#forge .fgmat span{order:3;flex:0 0 100%;text-align:center;line-height:1.1;font-size:clamp(8px,1.35cqw,10px)}#forge .fgrow span{white-space:nowrap}#forge #fgGo{position:sticky;bottom:0;flex-shrink:0}#forge .fgmat .ok b{color:#9fffb0}#forge .fgmat .no b{color:#ff8a7a}
 #forge .fgrow{display:flex;justify-content:space-between;gap:1cqw;font-size:clamp(9px,1.6cqw,11.5px);color:#e0d4c0;border-top:1px dashed rgba(217,160,90,.25);padding-top:.4cqw}
 #forge .fgrow b{text-align:right}#forge .fgrow.ok b{color:#9fffb0}#forge .fgrow.no b{color:#ff9a8a}#forge .fgrow.tot b{color:#ffe08a;font-size:clamp(11px,2cqw,14px)}#forge .fgrow i{font-style:normal;font-weight:800}
 #forge .fggo{margin-top:auto;padding:1cqw;border-radius:10px;border:1px solid #ffc070;background:linear-gradient(180deg,#a8541c,#6a2c0c);color:#fff0d0;font-weight:800;font-size:clamp(11px,2cqw,14px)}
