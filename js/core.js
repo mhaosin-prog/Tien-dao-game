@@ -11,9 +11,9 @@ const FT=[];let ftCool=2;
 function perfWatch(raw){
  if(!started||paused||document.hidden||raw<=0||(typeof GFX!=='undefined'&&GFX.q!=='auto'))return;   // chỉ tự hạ khi chọn Tự động
  if(ftCool>0){ftCool-=raw;return}
- FT.push(raw);if(FT.length<90)return;
- const med=FT.slice().sort((a,b)=>a-b)[45];FT.length=0;
- if(med>.024&&DPR>1){DPR_CAP=Math.max(1,DPR-.25);resize();ftCool=3}
+ FT.push(raw);if(FT.length<60)return;
+ const A=FT.slice().sort((a,b)=>a-b).slice(0,54),av=A.reduce((s,v)=>s+v,0)/54;FT.length=0;   // bỏ 6 khung khựng nhất rồi lấy trung bình
+ if(av>(GFX.fps===30?.038:.0205)&&DPR>1){DPR_CAP=Math.max(1,DPR-.25);resize();ftCool=1.5;try{localStorage.setItem('tt-dpr',DPR_CAP)}catch(_){}}
 }
 // chỉ ghi vào DOM khi giá trị thật sự đổi (ghi mỗi khung hình làm trình duyệt tính lại giao diện liên tục)
 const setCls=(el,c,on)=>{on=!!on;if(el['_'+c]!==on){el['_'+c]=on;el.classList.toggle(c,on)}};

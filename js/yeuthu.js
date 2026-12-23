@@ -242,7 +242,7 @@ function ytBook(b,k=1){const e=ytEl(b);if(!e||b.fake||b.yt==='con')return;const 
  const c=b.yt==='qua'?.35:b.yt==='cao'?1.5:1.1,add=(id,n)=>DROPS.push({id,n,x,y:y+4,vx:(Math.random()-.5)*110,vy:Math.random()*30,z:0,vz:240+Math.random()*60,t:0});if(Math.random()<YD_P[Math.min(12,L)]*c)add('yeu-dan-1',1);if(Math.random()<.5*c)add(STONE_ID,1+((Math.random()*(1+L*.6))|0));for(const [id,p] of YLOOT[b.yt]){if(Math.random()<p)add(id,1);if(L>=4&&Math.random()<p*.5)add(id,1)}ytBook(b,b.yt==='qua'?.35:b.yt==='cao'?1.4:1)}}
 // ===== vẽ =====
 const YTC=document.createElement('canvas');YTC.width=YTC.height=YC;const ytx=YTC.getContext('2d');
-function ytTint(im,sx,sy,c){ytx.globalCompositeOperation='source-over';ytx.clearRect(0,0,YC,YC);ytx.drawImage(im,sx,sy,YC,YC,0,0,YC,YC);ytx.globalCompositeOperation='source-atop';ytx.fillStyle=c;ytx.fillRect(0,0,YC,YC);return YTC}
+function ytTint(im,sx,sy,c){return tintC(im,sx,sy,YC,YC,c)}
 function ytFrame(b){   // [hàng, khung]
  const r=b.dir==='down'?0:b.dir==='up'?1:2,k=b.tt0?1-b.tt/b.tt0:0,w=(n,s)=>Math.floor(b.t*s)%n;
  if(b.yt==='con')return [7,3];if(b.st==='dead')return [3,b.ft<.2?0:b.ft<.5||b.h>4?1:b.ft<1.5?2:3];

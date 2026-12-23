@@ -89,7 +89,7 @@ function macGround(){const t=t0;
   else if(b.st==='under'){for(let i=0;i<5;i++){const q=(t*1.6+i*.2)%1;ctx.strokeStyle='rgba(160,230,235,'+(1-q)*.6+')';ctx.lineWidth=2.5;ctx.beginPath();ctx.ellipse(b.x+Math.sin(i*7)*40,b.y+Math.cos(i*5)*22,10+40*q,6+24*q,0,0,7);ctx.stroke()}}}}
 function macFrame(b){const r=b.dir==='down'?0:b.dir==='up'?1:2,k=b.tt0?1-b.tt/b.tt0:0,w=(n,s)=>Math.floor(b.t*s)%n;
  switch(b.st){case 'dead':return [3,b.ft<.3?0:b.ft<.7?1:2];case 'idle':return [4,0];case 'wake':return [7,2];case 'mtele':return [4+r,k<.5?0:1];case 'mbite':return [4+r,k<.72?2:3];case 'ink':return [7,k<.7?0:1];case 'rest':return [7,1];case 'roar':return [7,2];case 'waves':return [4+r,0];case 'dive':return [4+r,k<.5?1:2];case 'daze':return [7,3];case 'molt':return [7,k<.5?0:2];case 'coilt':return [r,w(4,14)];default:return [r,w(4,8)]}}
-const MTC=mkC(MCC,MCC),mtx=MTC.getContext('2d');function mTint(im,sx,sy,c){mtx.globalCompositeOperation='source-over';mtx.clearRect(0,0,MCC,MCC);mtx.drawImage(im,sx,sy,MCC,MCC,0,0,MCC,MCC);mtx.globalCompositeOperation='source-atop';mtx.fillStyle=c;mtx.fillRect(0,0,MCC,MCC);return MTC}
+const MTC=mkC(MCC,MCC),mtx=MTC.getContext('2d');function mTint(im,sx,sy,c){return tintC(im,sx,sy,MCC,MCC,c)}
 // nửa vòng thân: phần sau vẽ dưới người chơi, phần trước (đầu, đuôi) vẽ đè lên
 function macRing(b,front){const S=b.R*2/.72,f=Math.floor(b.t*9)%4,k=b.tt0?1-b.tt/b.tt0:0,c=k>.8?2:k>.6?1:f?0:3,cut=.5,y0=b.y-S*.48,h=MCC*cut;ctx.save();if(b.fl>0)ctx.filter='brightness(1.6)';if(front)ctx.drawImage(MIM2,c*MCC,h,MCC,MCC-h,b.x-S/2,y0+S*cut,S,S*(1-cut));else ctx.drawImage(MIM2,c*MCC,0,MCC,h,b.x-S/2,y0,S,S*cut);ctx.restore()}
 function drawMac(){const b=B,q=YT[b.yt];if(b.hid)return;let al=1,oy=0;

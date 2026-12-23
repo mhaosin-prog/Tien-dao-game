@@ -905,10 +905,10 @@ body:not(.playing) #lcBtn,body.rootlock #lcBtn{display:none}
 .ddb:has(+ .lcels.many){padding:1px 9px 1px 3px}#lcP .ddb:has(+ .lcels.many) canvas{width:28px;height:28px}.ddb:has(+ .lcels.many) span{display:flex;gap:8px;align-items:baseline}
 
 /* uy áp Trúc Cơ */
-#tcAp{position:fixed;inset:0;pointer-events:none;opacity:0;display:none;background:radial-gradient(ellipse 62% 66% at 50% 52%,rgba(10,0,4,0) 45%,rgba(26,4,8,.42) 78%,rgba(16,2,6,.72))}
+#tcAp{will-change:opacity;position:fixed;inset:0;pointer-events:none;opacity:0;display:none;background:radial-gradient(ellipse 62% 66% at 50% 52%,rgba(10,0,4,0) 45%,rgba(26,4,8,.42) 78%,rgba(16,2,6,.72))}
 
 /* tên tuyệt kỹ yêu thú */
-#tkN{position:fixed;left:0;right:0;top:15%;z-index:34;pointer-events:none;text-align:center;opacity:0;transform:scale(1.7);--c:#ffd86a}
+#tkN{will-change:transform,opacity;position:fixed;left:0;right:0;top:15%;z-index:34;pointer-events:none;text-align:center;opacity:0;transform:scale(1.7);--c:#ffd86a}
 #tkN::before{content:'';position:absolute;left:12%;right:12%;top:-14px;bottom:-16px;background:radial-gradient(ellipse 50% 50% at 50% 50%,rgba(4,4,8,.82),rgba(4,4,8,.5) 55%,rgba(4,4,8,0) 100%)}
 #tkN small{position:relative;display:block;font-size:12px;font-weight:700;color:#f0e6d8;letter-spacing:.12em}#tkN b{position:relative;display:block;font:900 34px/1.15 Georgia,'Times New Roman',serif;letter-spacing:.05em;color:#fff;text-shadow:0 0 6px var(--c),0 0 20px var(--c),0 0 40px var(--c),0 3px 0 rgba(0,0,0,.7)}
 #tkN.on{animation:tkn 2.1s cubic-bezier(.2,.9,.3,1) forwards}@keyframes tkn{0%{opacity:0;transform:scale(1.9)}12%{opacity:1;transform:scale(1)}80%{opacity:1;transform:scale(1.03)}100%{opacity:0;transform:scale(1.08)}}

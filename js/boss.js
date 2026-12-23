@@ -69,8 +69,7 @@ function drawBossTop(){   // hiệu ứng trên cùng: sóng gầm, hơi thở, 
 }
 // vẽ boss (thay drawBoar khi B.boss)
 const BT=document.createElement('canvas');BT.width=BOSS_CW;BT.height=BOSS_CH;const btx=BT.getContext('2d');
-function bossTint(sx,sy,col){btx.globalCompositeOperation='source-over';btx.clearRect(0,0,BOSS_CW,BOSS_CH);btx.drawImage(bossImg,sx,sy,BOSS_CW,BOSS_CH,0,0,BOSS_CW,BOSS_CH);
- btx.globalCompositeOperation='source-atop';btx.fillStyle=col;btx.fillRect(0,0,BOSS_CW,BOSS_CH);return BT}
+function bossTint(sx,sy,col){return tintC(bossImg,sx,sy,BOSS_CW,BOSS_CH,col)}
 function drawBoss(){
  const row=B.dir==='down'?0:B.dir==='up'?1:2,st=B.st;let g=0,f=0,ox=0,al=1;
  if(st==='dead'){if(B.ft>4.2)return;g=4;f=B.ft<.25?0:B.ft<.5?1:B.ft<.8?2:3;if(B.ft>3)al=Math.max(0,1-(B.ft-3)/1.2)}

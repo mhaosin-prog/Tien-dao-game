@@ -126,6 +126,9 @@ function walkWild(x,y,boar){
 function walkOK(x,y,boar){if(boar&&ES.wall&&inWall(x,y))return false;return scene==='home'?walkHome(x,y,boar):scene==='town'?walkTown(x,y)&&!npcBlock(x,y):scene==='mine'?walkMine(x,y,boar):scene==='dam'?walkDam(x,y,boar):walkWild(x,y,boar)}
 // ===== nền vẽ liền mạch: cỏ loang màu theo vùng, đường đất viền cỏ; dựng sẵn từng mảng rồi dùng lại =====
 const mkC=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
+// khung hình phủ màu (chớp trắng, báo đỏ…): giữ lại dùng tiếp thay vì tô mới mỗi khung
+const TINTC=new Map();function tintC(im,sx,sy,w,h,col){const key=(im.src||'')+sx+'|'+sy+col;let c=TINTC.get(key);if(c){TINTC.delete(key);TINTC.set(key,c);return c}
+ if(TINTC.size>=28){const k=TINTC.keys().next().value;TINTC.delete(k)}c=mkC(w,h);const g=c.getContext('2d');g.drawImage(im,sx,sy,w,h,0,0,w,h);g.globalCompositeOperation='source-atop';g.fillStyle=col;g.fillRect(0,0,w,h);TINTC.set(key,c);return c}
 let WT=null;
 function wildTex(){
  if(WT||!atlasImg.naturalWidth)return WT;WT={d:{}};const src=(n)=>{const r=A[n],S=r[2]-8,c=mkC(S,r[3]-8);c.getContext('2d').drawImage(atlasImg,r[0]+4,r[1]+4,S,r[3]-8,0,0,S,r[3]-8);return c};
@@ -143,39 +146,49 @@ function wildTex(){
  return WT}
 const WTINT={w:'38,92,30',e:'52,120,52',n:'150,146,70',s:'110,150,50'};
 // vẽ nền vùng [x0,y0,w,h] (toạ độ bản đồ) lên g ở tỉ lệ k
-function paintWild(g,x0,y0,w,h,k){
+function paintWild(g,x0,y0,w,h,k){const G=paintWildG(g,x0,y0,w,h,k);let r;do r=G.next();while(!r.done);return r.value}
+// bản chia nhỏ: dừng (yield) giữa các bước để rải việc ra nhiều khung hình
+function* paintWildG(g,x0,y0,w,h,k){
  const T=wildTex();if(!T)return false;const x1=x0+w,y1=y0+h;
  g.setTransform(k,0,0,k,-x0*k,-y0*k);g.imageSmoothingEnabled=true;g.fillStyle=T.g;g.fillRect(x0,y0,w,h);
  for(let y=Math.floor(y0/230)-2;y*230<y1+320;y++)for(let x=Math.floor(x0/230)-2;x*230<x1+320;x++){const cx=(x+whs(x,y))*230,cy=(y+whs(y,x+7))*230,R=270+whs(x+3,y)*150,a=.1+.16*wns(x/2.3+11,y/2.3);
-  const q=g.createRadialGradient(cx,cy,0,cx,cy,R),t=whs(x+9,y+4)<.72?WTINT[wReg(cx/TL,cy/TL)]:'186,196,86';q.addColorStop(0,'rgba('+t+','+a+')');q.addColorStop(1,'rgba('+t+',0)');g.fillStyle=q;g.fillRect(cx-R,cy-R,R*2,R*2)}
- const dec=o=>{const [n,x,y,s,f,a]=o,S=TL*s*(n==='tuftG'?1.2:1);if(x+S<x0||x-S>x1||y+S<y0||y-S>y1)return;g.globalAlpha=a;if(f){g.save();g.translate(x,0);g.scale(-1,1);g.drawImage(T.d[n],-S/2,y-S/2,S,S);g.restore()}else g.drawImage(T.d[n],x-S/2,y-S/2,S,S);g.globalAlpha=1};
- for(const o of WDEC)if(!o[6])dec(o);
+  const q=g.createRadialGradient(cx,cy,0,cx,cy,R),t=whs(x+9,y+4)<.72?WTINT[wReg(cx/TL,cy/TL)]:'186,196,86';q.addColorStop(0,'rgba('+t+','+a+')');q.addColorStop(1,'rgba('+t+',0)');g.fillStyle=q;g.fillRect(cx-R,cy-R,R*2,R*2);if(x&1)yield}
+ const dec=o=>{const [n,x,y,s,f,a]=o,S=TL*s*(n==='tuftG'?1.2:1);if(x+S<x0||x-S>x1||y+S<y0||y-S>y1)return;g.globalAlpha=a;if(f){g.save();g.translate(x,0);g.scale(-1,1);g.drawImage(T.d[n],-S/2,y-S/2,S,S);g.restore()}else g.drawImage(T.d[n],x-S/2,y-S/2,S,S);g.globalAlpha=1;return 1};
+ {let n=0;for(const o of WDEC)if(!o[6]&&dec(o)&&++n%12===0)yield}yield;
  if(riverImg.naturalWidth&&y1>RW.y0&&y0<RW.y0+RW.h)for(let i=Math.floor(x0/RW.p);i<=Math.floor(x1/RW.p);i++)g.drawImage(riverImg,i*RW.p-.5,RW.y0,RW.p+1,RW.h);
  // đường: bóng viền → mép đất sáng → lòng đường
  const pts=WRP.filter(p=>p[0]+p[2]+60>x0&&p[0]-p[2]-60<x1&&p[1]+p[2]+60>y0&&p[1]-p[2]-60<y1);
- if(pts.length){const c=mkC(Math.ceil(w*k),Math.ceil(h*k)),q=c.getContext('2d'),lay=(ex,fill,al)=>{q.setTransform(1,0,0,1,0,0);q.globalCompositeOperation='source-over';q.clearRect(0,0,c.width,c.height);q.setTransform(k,0,0,k,-x0*k,-y0*k);q.fillStyle='#000';q.beginPath();
-   for(const p of pts){const r=p[2]+ex+(wns(p[0]/26,p[1]/26+ex)-.5)*16;if(r<=0)continue;const ax=p[0]+(wns(p[1]/40,ex+3)-.5)*8;q.moveTo(ax+r,p[1]);q.arc(ax,p[1],r,0,6.2832)}q.fill();
-   q.globalCompositeOperation='source-in';if(typeof fill==='string')q.fillStyle=fill;else{const pt=q.createPattern(fill,'repeat');pt.setTransform(new DOMMatrix().scale(.72));q.fillStyle=pt}q.fillRect(x0,y0,w,h);
+ if(pts.length){const c=mkC(Math.ceil(w*k),Math.ceil(h*k)),q=c.getContext('2d'),lay=function*(ex,fill,al){q.setTransform(1,0,0,1,0,0);q.globalCompositeOperation='source-over';q.clearRect(0,0,c.width,c.height);q.setTransform(k,0,0,k,-x0*k,-y0*k);q.fillStyle='#000';q.beginPath();
+   let n=0;for(const p of pts){if(++n%60===0){q.fill();q.beginPath();yield}const r=p[2]+ex+(wns(p[0]/26,p[1]/26+ex)-.5)*16;if(r<=0)continue;const ax=p[0]+(wns(p[1]/40,ex+3)-.5)*8;q.moveTo(ax+r,p[1]);q.arc(ax,p[1],r,0,6.2832)}q.fill();yield;
+   q.globalCompositeOperation='source-in';if(typeof fill==='string')q.fillStyle=fill;else{const pt=q.createPattern(fill,'repeat');pt.setTransform(new DOMMatrix().scale(.72));q.fillStyle=pt}q.fillRect(x0,y0,w,h);yield;
    g.globalAlpha=al;g.setTransform(1,0,0,1,0,0);g.drawImage(c,0,0);g.setTransform(k,0,0,k,-x0*k,-y0*k);g.globalAlpha=1};
-  lay(9,'rgb(74,98,34)',.55);lay(3,'rgb(112,80,42)',.9);lay(-1,T.edge,1);lay(-21,T.core,.5);lay(-31,T.core,.85)}
- for(const o of WDEC)if(o[6])dec(o);
+  yield;yield* lay(9,'rgb(74,98,34)',.55);yield;yield* lay(3,'rgb(112,80,42)',.9);yield;yield* lay(-1,T.edge,1);yield;yield* lay(-21,T.core,.5);yield;yield* lay(-31,T.core,.85);yield}
+ for(const o of WDEC)if(o[6])dec(o);yield;
  const dr=(n,x,y,W2,H2)=>{const r=A[n];g.drawImage(atlasImg,r[0],r[1],r[2],r[3],x,y,W2,H2)};
  for(const o of WALL)if((o.x+1)*TL>x0&&o.x*TL<x1&&(o.y+1)*TL>y0&&o.y*TL<y1){const r=A[o.n];g.drawImage(atlasImg,r[0]+3,r[1]+3,r[2]-6,r[3]-6,o.x*TL-.5,o.y*TL-.5,TL+1,TL+1)}
  for(const t of [47,79])for(const y of [0,1,2])if((t+1)*TL>x0&&t*TL<x1&&(y+1)*TL>y0&&y*TL<y1)dr('pathV'+(y&1),t*TL,y*TL,TL,TL);
  for(const b of BRG)dr(b[0],b[1],b[2],b[3],b[4]);
  return true}
-const WCH=512,WCC=new Map();let wcT=0,wcF=0;
-function wChunk(i,j){const key=i+j*64;let c=WCC.get(key);if(c){c.t=++wcT;return c}
- const k=GFX.q==='low'?1:1.3,cv2=mkC(Math.round(WCH*k),Math.round(WCH*k));if(!riverImg.naturalWidth||!paintWild(cv2.getContext('2d'),i*WCH,j*WCH,WCH,WCH,cv2.width/WCH))return null;
- c={c:cv2,t:++wcT};WCC.set(key,c);if(WCC.size>30){let o=null;for(const [q,v] of WCC)if(!o||v.t<o[1])o=[q,v.t];WCC.delete(o[0])}return c}
-function drawWildGround(){
- ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality=GFX_SQ();
- const n=v=>Math.floor(v/WCH),mx=Math.ceil(WW/WCH)-1,my=Math.ceil(WH/WCH)-1,x0=Math.max(0,n(VIEW.x0)),x1=Math.min(mx,n(VIEW.x1)),y0=Math.max(0,n(VIEW.y0)),y1=Math.min(my,n(VIEW.y1));
- for(let j=y0;j<=y1;j++)for(let i=x0;i<=x1;i++){const c=wChunk(i,j);if(c)ctx.drawImage(c.c,i*WCH-.3,j*WCH-.3,WCH+.6,WCH+.6);else{ctx.fillStyle='#7f9a3c';ctx.fillRect(i*WCH,j*WCH,WCH,WCH)}}
- // dựng trước mảng kế bên, mỗi khung tối đa một mảng, để đi không bị khựng
- if(++wcF%6)return;
- for(let j=Math.max(0,y0-1);j<=Math.min(my,y1+1);j++)for(let i=Math.max(0,x0-1);i<=Math.min(mx,x1+1);i++)if(!WCC.has(i+j*64)&&WCC.size<30){wChunk(i,j);return}
+const WCH=512,WCC=new Map();
+// Nền theo mảng: mỗi khung chỉ làm vài mili giây, dựng trước cả vùng lộ ra khi camera lùi; mảng chưa kịp thì lót tạm bản đồ thu nhỏ.
+// o: {sz cỡ mảng, map, cap, mx,my mảng cuối, make(i,j) generator trả về canvas, mini() → {img,k}}
+let chT=0;
+function chGround(o){
+ const Z=o.sz,n=v=>Math.floor(v/Z),cl=(v,m)=>Math.max(0,Math.min(m,v)),x0=cl(n(VIEW.x0),o.mx),x1=cl(n(VIEW.x1),o.mx),y0=cl(n(VIEW.y0),o.my),y1=cl(n(VIEW.y1),o.my),J=o.jobs||(o.jobs=new Map()),t1=++chT,miss=[];let have=0;
+ const run=(key,ms)=>{let j=J.get(key);if(!j){j={g:o.make(key%64,(key/64)|0)};J.set(key,j)}const e=performance.now()+ms;for(;;){const r=j.g.next();if(r.done){J.delete(key);if(r.value)o.map.set(key,{c:r.value,t:t1});return 1}if(performance.now()>=e)return 0}};
+ for(let j=y0;j<=y1;j++)for(let i=x0;i<=x1;i++){const c=o.map.get(i+j*64);if(c){c.t=t1;have++}else miss.push([i,j])}
+ if(miss.length&&!have){for(const [i,j] of miss)run(i+j*64,1e9);miss.length=0}   // vừa vào khu: dựng hết trong lúc màn hình đang mờ
+ let mi=null;for(let j=y0;j<=y1;j++)for(let i=x0;i<=x1;i++){const c=o.map.get(i+j*64);if(c)ctx.drawImage(c.c,i*Z-.3,j*Z-.3,Z+.6,Z+.6);
+  else if(mi=mi||o.mini()){const X=i*Z/mi.k,Y=j*Z/mi.k,S=Z/mi.k,w=Math.min(S,mi.img.width-X),h=Math.min(S,mi.img.height-Y);if(w>0&&h>0)ctx.drawImage(mi.img,X,Y,w,h,i*Z-.3,j*Z-.3,w*mi.k+.6,h*mi.k+.6)}else{ctx.fillStyle='#54683a';ctx.fillRect(i*Z,j*Z,Z,Z)}}
+ const cx=(VIEW.x0+VIEW.x1)/2,cy=(VIEW.y0+VIEW.y1)/2;let bk=-1,bd=1e9;const see=(i,j,v)=>{const key=i+j*64,d=Math.hypot((i+.5)*Z-cx,(j+.5)*Z-cy)-(J.has(key)?200:0)+(v?0:1e5);if(d<bd){bd=d;bk=key}};
+ if(miss.length)for(const [i,j] of miss)see(i,j,1);
+ else for(let j=cl(n(VIEW.y0-330),o.my);j<=cl(n(VIEW.y1+330),o.my);j++)for(let i=cl(n(VIEW.x0-420),o.mx);i<=cl(n(VIEW.x1+420),o.mx);i++){const c=o.map.get(i+j*64);if(c)c.t=t1;else see(i,j)}
+ if(bk>=0&&run(bk,miss.length?5:2.2))while(o.map.size>o.cap){let q=null;for(const [k,v] of o.map)if(!q||v.t<q[1])q=[k,v.t];if(q[1]===t1)break;o.map.delete(q[0])}
+ if(J.size>6)for(const k of J.keys()){if(k!==bk){J.delete(k);break}}
 }
+const WCO={sz:WCH,map:WCC,cap:36,mx:Math.ceil(WW/WCH)-1,my:Math.ceil(WH/WCH)-1,mini:()=>typeof wildMini!=='undefined'&&wildMini?{img:wildMini,k:TL/8}:null,
+ make:function*(i,j){if(!riverImg.naturalWidth)return null;const k=GFX.q==='low'?1:1.3,c=mkC(Math.round(WCH*k),Math.round(WCH*k));return (yield* paintWildG(c.getContext('2d'),i*WCH,j*WCH,WCH,WCH,c.width/WCH))?c:null}};
+function drawWildGround(){ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality=gfxGQ();chGround(WCO)}
 function drawObj(o){
  const r=A[o.n];
  if(o.flip){ctx.save();ctx.translate(o.x,0);ctx.scale(-1,1);ctx.drawImage(atlasImg,r[0],r[1],r[2],r[3],-o.w/2,o.y-o.h,o.w,o.h);ctx.restore()}

@@ -5,9 +5,10 @@ const GFX_Q={auto:{n:'Tự động',d:'Tự hạ độ phân giải khi máy ch�
  mid:{n:'Trung bình',d:'Cân bằng: độ phân giải vừa, hiệu ứng vừa',dpr:1.5,fx:1,sq:'medium'},high:{n:'Cao',d:'Máy mạnh: nét nhất, đủ hiệu ứng',dpr:2,fx:2,sq:'high'}};
 const GFX=Object.assign({q:'auto',fps:60,show:0},(()=>{try{return JSON.parse(localStorage.getItem('tt-gfx')||'{}')}catch(_){return {}}})());
 if(!GFX_Q[GFX.q])GFX.q='auto';
-const gfxFx=()=>GFX_Q[GFX.q].fx,GFX_SQ=()=>GFX_Q[GFX.q].sq;
+const gfxFx=()=>GFX.q==='auto'&&DPR_CAP<=1.25?1:GFX_Q[GFX.q].fx,gfxGQ=()=>{const q=GFX_Q[GFX.q].sq;return q==='high'&&(GFX.q==='auto'||zoom<.9)?'medium':q},GFX_SQ=()=>GFX_Q[GFX.q].sq;
 function gfxSave(){try{localStorage.setItem('tt-gfx',JSON.stringify(GFX))}catch(_){}}
-function gfxApply(){DPR_CAP=GFX_Q[GFX.q].dpr;FT.length=0;ftCool=2;resize();fpsTag.hidden=!GFX.show}
+function gfxApply(){DPR_CAP=GFX_Q[GFX.q].dpr;if(GFX.q==='auto'){let v=0;try{v=+localStorage.getItem('tt-dpr')}catch(_){}if(v>=1)DPR_CAP=Math.min(2,v+.25)}   // nhớ mức máy chạy mượt lần trước
+ FT.length=0;ftCool=2;resize();fpsTag.hidden=!GFX.show}
 // bớt hạt hiệu ứng, bỏ quầng sáng theo mức
 {const PM=[.35,.7,1],sc=n=>{const m=PM[gfxFx()];return m>=1?n:Math.max(n>0?1:0,Math.round(n*m))};
  const _d=dust;dust=function(x,y,n,...a){return _d(x,y,sc(n),...a)};

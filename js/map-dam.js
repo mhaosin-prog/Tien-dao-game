@@ -91,7 +91,7 @@ const damT=(x,y)=>DAM?DAM.T[damK(x,y)]:2;
 function damWet(x,y){const t=damT(x,y);return t===1?1:t===4?damTide():0}   // 0 khô … 1 nước nông
 const damSlow=()=>scene==='dam'&&P.dash<=0?1-.28*damWet(P.x,P.y):1;
 // ===== nền: tính theo điểm ảnh khối 4px từ các trường khoảng cách, giữ nét điểm ảnh =====
-const DCH=480,DCC=new Map();let dcT=0,dcF=0;
+const DCH=480,DCC=new Map();
 const DLAND={rung:[[44,66,46],[54,80,52],[36,54,42]],phe:[[74,82,86],[88,97,100],[60,68,74]],cat:[[158,150,120],[172,164,134],[142,133,106]],da:[[50,52,62],[62,65,76],[40,41,50]]};
 function damPix(p,o,X,Y,px,py){
  const D=DAM,h=whs(px,py),n=(wns(X/26,Y/26)-.5)*22+(h-.5)*5,l=damF(D.land,X,Y)+n,go=damF(D.go,X,Y),da=damF(D.da,X,Y)+n*.35,ca=damF(D.cat,X,Y)+n;let c;
@@ -107,21 +107,19 @@ function damPix(p,o,X,Y,px,py){
  if(go<0&&l>-30){c=null;p[o]=p[o+1]=p[o+2]=0;p[o+3]=255;const u=((X+Y*.0)%22+22)%22;c=go>-9?[52,38,28]:u<3?[62,46,34]:h>.82?[128,100,72]:[108,82,58]}   // ván gỗ
  p[o]=c[0];p[o+1]=c[1];p[o+2]=c[2];p[o+3]=255}
 function damDeco(g,d){const [k,x,y,s,a]=d,n=k==='lau'?'say':k,r=DA[n],h=DAH[n]*(.7+s/40),w=h*r[2]/r[3];g.save();g.translate(x,y);if(a>3.14)g.scale(-1,1);if(n!=='say')g.globalAlpha=.96;g.drawImage(damVat,r[0],r[1],r[2],r[3],-w/2,-h*(n==='say'?.95:.6),w,h);g.restore()}
-function damChunk(i,j){const key=i+j*64;let c=DCC.get(key);if(c){c.t=++dcT;return c}
- const n=DCH/4,s=mkC(n,n),q=s.getContext('2d'),I=q.createImageData(n,n);for(let y=0;y<n;y++)for(let x=0;x<n;x++)damPix(I.data,(y*n+x)*4,i*DCH+x*4+2,j*DCH+y*4+2,i*n+x,j*n+y);q.putImageData(I,0,0);
- const m=mkC(DCH,DCH),g=m.getContext('2d');g.imageSmoothingEnabled=false;g.drawImage(s,0,0,DCH,DCH);g.setTransform(1,0,0,1,-i*DCH,-j*DCH);
+const DCO={sz:DCH,map:DCC,cap:40,mx:Math.ceil(DWW/DCH)-1,my:Math.ceil(DWH/DCH)-1,mini:()=>({img:damMap(),k:DK}),make:function*(i,j){
+ const n=DCH/4,s=mkC(n,n),q=s.getContext('2d'),I=q.createImageData(n,n);for(let y=0;y<n;y++){for(let x=0;x<n;x++)damPix(I.data,(y*n+x)*4,i*DCH+x*4+2,j*DCH+y*4+2,i*n+x,j*n+y);if(y%5===4)yield}q.putImageData(I,0,0);
+ const m=mkC(DCH,DCH),g=m.getContext('2d');g.imageSmoothingEnabled=false;g.drawImage(s,0,0,DCH,DCH);g.setTransform(1,0,0,1,-i*DCH,-j*DCH);yield;
  for(const d of DAM.deco)if(d[1]>i*DCH-60&&d[1]<i*DCH+DCH+60&&d[2]>j*DCH-60&&d[2]<j*DCH+DCH+70)damDeco(g,d);
- c={c:m,t:++dcT};DCC.set(key,c);if(DCC.size>32){let o=null;for(const [k,v] of DCC)if(!o||v.t<o[1])o=[k,v.t];DCC.delete(o[0])}return c}
+ return m}};
 function drawDamGround(){
- ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality=GFX_SQ();const n=v=>Math.floor(v/DCH),mx=Math.ceil(DWW/DCH)-1,my=Math.ceil(DWH/DCH)-1,x0=Math.max(0,n(VIEW.x0)),x1=Math.min(mx,n(VIEW.x1)),y0=Math.max(0,n(VIEW.y0)),y1=Math.min(my,n(VIEW.y1));
- for(let j=y0;j<=y1;j++)for(let i=x0;i<=x1;i++)ctx.drawImage(damChunk(i,j).c,i*DCH-.3,j*DCH-.3,DCH+.6,DCH+.6);
+ ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality=gfxGQ();chGround(DCO);
  const t=t0,td=damTide();
  // triều lên: phủ lớp nước mỏng lên bãi cát; gợn sáng trôi trên mặt nước
  const st=40;if(td>.02){ctx.fillStyle='rgba(30,84,96,'+.6*td+')';ctx.beginPath();for(let y=Math.floor(VIEW.y0/st)*st;y<VIEW.y1;y+=st)for(let x=Math.floor(VIEW.x0/st)*st;x<VIEW.x1;x+=st){const T=DAM.T[damK(x+20,y+20)];if(T===4){ctx.moveTo(x+48,y+20);ctx.ellipse(x+20,y+20,30,25,0,0,7)}}ctx.fill()}
  ctx.lineWidth=2.2;ctx.lineCap='round';ctx.strokeStyle='rgba(150,215,220,.26)';ctx.beginPath();
  for(let y=Math.floor(VIEW.y0/70)*70;y<VIEW.y1+70;y+=70)for(let x=Math.floor(VIEW.x0/110)*110;x<VIEW.x1+110;x+=110){const h=whs(x,y),k=(t*.16+h)%1,X=x+h*90+Math.sin(t*.5+h*6)*14,Y=y+whs(y,x)*60,T=damT(X,Y);if(T>1&&!(T===4&&td>.6))continue;const w=26*Math.sin(k*Math.PI);if(w<4)continue;ctx.moveTo(X-w,Y);ctx.quadraticCurveTo(X,Y-5,X+w,Y)}ctx.stroke();
  for(const g of DGATE)damGateFx(g.dx,g.dy);
- if(++dcF%5===0){for(let j=Math.max(0,y0-1);j<=Math.min(my,y1+1);j++)for(let i=Math.max(0,x0-1);i<=Math.min(mx,x1+1);i++)if(!DCC.has(i+j*64)&&DCC.size<32){damChunk(i,j);return}}
 }
 function damGateFx(x,y){if(x<VIEW.x0-120||x>VIEW.x1+120||y<VIEW.y0-120||y>VIEW.y1+120)return;const t=t0;ctx.save();ctx.translate(x,y);glow('60,210,220',0,0,86,46,.5+.12*Math.sin(t*3));ctx.scale(1,.5);ctx.lineWidth=5;for(let i=0;i<3;i++){ctx.strokeStyle='rgba(120,240,240,'+(.85-.22*i)+')';ctx.beginPath();ctx.arc(0,0,58-i*15,t*(1.4+i*.5)*(i%2?-1:1),t*(1.4+i*.5)*(i%2?-1:1)+4.4);ctx.stroke()}ctx.fillStyle='rgba(8,30,40,.7)';ctx.beginPath();ctx.arc(0,0,24,0,7);ctx.fill();ctx.restore()}
 function damGateTag(x,y,s){if(Math.hypot(P.x-x,P.y-y)>620)return;ctx.save();ctx.font='bold 15px system-ui';ctx.textAlign='center';ctx.lineWidth=4;ctx.strokeStyle='rgba(0,0,0,.75)';ctx.strokeText(s,x,y-46);ctx.fillStyle='#9ff0f0';ctx.fillText(s,x,y-46);ctx.restore()}

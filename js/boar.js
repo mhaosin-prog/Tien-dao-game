@@ -160,8 +160,7 @@ function drawBoarLanes(){
 }
 // vẽ một khung của sheet đã phủ một màu (nháy trắng khi trúng đòn, nháy đỏ khi báo trước)
 const TC=document.createElement('canvas');TC.width=Math.max(BC,WLC,RKC,R2C);TC.height=Math.max(BH,WLH,RKH,R2H);const tcx=TC.getContext('2d');
-function tinted(sx,sy,col,im=boarImg,cw=BC,ch=BH){tcx.globalCompositeOperation='source-over';tcx.clearRect(0,0,TC.width,TC.height);tcx.drawImage(im,sx,sy,cw,ch,0,0,cw,ch);
- tcx.globalCompositeOperation='source-atop';tcx.fillStyle=col;tcx.fillRect(0,0,cw,ch);return TC}
+function tinted(sx,sy,col,im=boarImg,cw=BC,ch=BH){return tintC(im,sx,sy,cw,ch,col)}
 function drawBoar(){
  if(B.boss){if(B.rock)drawKing();else drawBoss();return}
  boarFxBack();
