@@ -82,7 +82,7 @@ function sprite(x,y,flip,bob,sx,sy){
  ctx.restore();
 }
 function hurtPlayer(dmg,sx,sy){
- if(P.ko>0)return;
+ if(P.ko>0||P.safe>0)return;
  if(dashInv()){perfectDodge();return}   // đang Phóng: đòn đi xuyên qua
  if(P.hurt>0)return;
  const n=Math.hypot(P.x-sx,P.y-sy)||1;P.kx=(P.x-sx)/n;P.ky=(P.y-sy)/n;

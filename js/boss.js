@@ -7,8 +7,8 @@ const BOSS_CW=253,BOSS_CH=215,BOSS_K=.85;   // ô sheet boss (5 nhóm: đứng, 
 const ROAR_R=230,ROAR_T=.9;                 // Gầm Chấn: bán kính, thời gian báo trước
 const GDEC=[],BFX=[];let bossInit=0,BOSS=null;
 const newBoar=(x,y)=>({x,y,dir:'down',hp:1,max:1,st:'idle',t:Math.random()*3,tm:1.5,wx:0,wy:0,fl:0,at:0,hit:0,cd:0,ft:0,kb:0,kx:0,ky:0});
-function setBoss(b){setBoarLv(b,12);b.max=b.hp=b.max*4;b.atk=Math.round(b.atk*1.1);b.def=Math.round(b.def*1.2);b.sc=2.08;b.roarCd=3;b.steamT=2;b.lx=b.x;b.ly=b.y;b.acc=0}
-function setGuard(b){setBoarLv(b,10);b.sc=1.35}
+function setBoss(b){setBoarLv(b,12);b.max=b.hp=b.max*16;b.atk=Math.round(b.atk*1.38);b.def=Math.round(b.def*1.2);b.sc=2.08;b.roarCd=3;b.steamT=2;b.lx=b.x;b.ly=b.y;b.acc=0}
+function setGuard(b){setBoarLv(b,10);b.max=b.hp=b.max*2;b.sc=1.35}
 function initBoss(){
  bossInit=1;
  for(const b of BOARS)if(inBossZone(b.x,b.y,3*TL)){   // dời lợn thường ra khỏi khu boss

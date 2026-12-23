@@ -45,7 +45,7 @@ function loop(now){
  if(P.skill>0){if(P.aiming){updateAim();P.spd=.8}else{if(SKT-P.skill<SK_REL)trackTgt(0);else if(!P.sf){P.sf=1;fireSwords()}P.skill=Math.max(0,P.skill-dt)}}
  if(skCd>0)skCd=Math.max(0,skCd-dt);setVar(skillBtn,'--cd',(skCd/SK_CD).toFixed(3));setCls(skillBtn,'dis',P.sp<skCost()&&skCd<=0);
  updateSwords(dt);
- if(P.ko>0){P.ko-=dt;if(P.ko<=0){P.hp=ST.hp;floats.push({x:P.x,y:P.y-150,t:1.2,s:"Hồi phục",c:"#9ff0d8"})}}
+ if(P.ko>0){P.ko-=dt;if(P.ko<=0){P.hp=ST.hp;P.safe=5;P.dots=null;floats.push({x:P.x,y:P.y-150,t:1.2,s:"Hồi phục",c:"#9ff0d8"})}}
  if(P.med){
   P.hp=Math.min(ST.hp,P.hp+ST.hp*.05*dt);addExp(zoneQi()*dt);   // tu vi = linh khí vùng × hệ số linh căn; chưa có linh căn thì chỉ điều tức hồi khí huyết
   if(Math.random()<dt*16)Q.push({x:P.x+(Math.random()-.5)*64,y:P.y-4,vy:-28-Math.random()*30,t:1.3});

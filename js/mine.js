@@ -19,7 +19,7 @@ const ROCK_SP=[[1000,640,4,5],[1132,1092,4,5],[1250,900,4,5],[1850,870,5,6],[166
 // Linh Mạch: khu boss. Thạch Giáp Thú Vương tầng 12 + 4 Thạch Giáp Hộ Vệ tầng 10; chết thì sau KING_RESP giây hồi sinh cả nhóm
 const MBZ={x:2330*MSC,y:825*MSC,r:290*MSC,k:.63},KING_RESP=150;
 {const _s=setBoarLv;setBoarLv=function(b,L){_s(b,L);if(!b.rock)return;   // da đá dày: máu, giáp cao; chậm hơn lợn rừng
- const hm=b.boss?4:b.guard?1.3:1.6,dm=b.boss?1.4:b.guard?1.35:1.7;b.max=b.hp=Math.round(b.max*hm);b.def=Math.round(b.def*dm);b.atk=Math.round(b.atk*(b.boss?1.15:1.1));b.sc=b.boss?1.4:b.guard?1.35:Math.min(1.35,1.12+.04*(L-4))}}
+ const hm=b.boss?16:b.guard?2.6:1.6,dm=b.boss?1.4:b.guard?1.35:1.7;b.max=b.hp=Math.round(b.max*hm);b.def=Math.round(b.def*dm);b.atk=Math.round(b.atk*(b.boss?1.44:1.1));b.sc=b.boss?1.4:b.guard?1.35:Math.min(1.35,1.12+.04*(L-4))}}
 const newKing=()=>{const o=Object.assign(newBoar(MBZ.x,MBZ.y),{rock:1,boss:1,hx:MBZ.x,hy:MBZ.y,dir:'down'});setBoarLv(o,12);return o};
 const newRGuard=i=>{const a=i/4*6.283+.785,x=MBZ.x+Math.cos(a)*300,y=MBZ.y+Math.sin(a)*170,o=Object.assign(newBoar(x,y),{rock:1,guard:1,hx:x,hy:y,dir:'down'});setBoarLv(o,10);return o};
 let MINE_B=ROCK_SP.map(([x,y,a,b])=>{const o=Object.assign(newBoar(x*MSC,y*MSC),{rock:1,hx:x*MSC,hy:y*MSC,la:a,lb:b,dir:'left'});setBoarLv(o,a+((Math.random()*(b-a+1))|0));return o}).concat([newKing(),newRGuard(0),newRGuard(1),newRGuard(2),newRGuard(3)]),MINE_D=[],WILD_B=null,WILD_D=null,WILD_YG=[];

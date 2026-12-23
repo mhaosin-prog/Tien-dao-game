@@ -85,7 +85,7 @@ function yZig(x0,y0,x1,y1,a,w,sd){const n=Math.max(3,Math.round(Math.hypot(x1-x0
  if(P.webT>0&&P.ko<=0)yWeb(P.x,P.y-52,118,.8,0,1);
  if(P.mezT>0&&P.ko<=0){ctx.save();ctx.globalCompositeOperation='lighter';for(let i=0;i<7;i++){const z=P.t*4+i*.9;ctx.fillStyle='rgba(190,110,255,'+(.75-i*.07)+')';ctx.beginPath();ctx.arc(P.x+Math.cos(z)*28,P.y-128+Math.sin(z)*9,5-i*.45,0,7);ctx.fill()}ctx.restore()}}}
 // ===== bộ não =====
-const yAg=(b,d,r)=>!stealthOn()&&P.ko<=0&&!BUFF['an-tuc']&&d<r;
+const yAg=(b,d,r)=>!stealthOn()&&!(P.safe>0)&&P.ko<=0&&!BUFF['an-tuc']&&d<r;
 const ySay=(b,s,c='#ff6a6a')=>floats.push({x:b.x,y:b.y-b.h-YT[b.yt].S*.66*b.sc-16,t:.8,s,c});
 const yLock=(b,dx,dy)=>{const n=Math.hypot(dx,dy)||1;b.cx=dx/n;b.cy=dy/n;b.dir=boarDir(dx,dy);if(Math.abs(dx)>6)b.face=dx<0?-1:1};
 const ySet=(b,s,t,o)=>{b.st=s;b.tt=b.tt0=t;b.hitD=0;if(o)Object.assign(b,o)};
@@ -206,7 +206,10 @@ function yPop(o){if(o.st==='dead')return;o.st='dead';o.ft=99;o.gone=1;kpBurst('k
  if(b&&b.hid&&b.st!=='dead'){b.hid=0;b.st='chase';b.stun=.8;floats.push({x:b.x,y:b.y-110,t:1,s:'Lộ mặt!',c:'#ffd27a'})}
  if(b&&b.st==='lshell')d=Math.max(1,Math.round(d*.3));else if(b&&b.st==='dstuck')d=Math.round(d*1.35);_h(d,o)}}   // băng giáp chịu đòn, kẹt vuốt thì đau hơn
 {const _u=updateBoar,T=typeof pxDecoy==='function'?pxDecoy(ytTick):ytTick;updateBoar=function(dt){if(B.yt)T(dt);else _u(dt)}}
-{const _w=updateWolves;updateWolves=function(dt){_w(dt);plTick(dt);if(!yON())return;yWorld(dt);yLines(dt);
+// Hộ thân sau khi tỉnh lại: 5 giây không bị đánh, ra tay là hết
+function safeTick(dt){if(!(P.safe>0))return;P.safe-=dt;P.dots=null;P.mezT=P.webT=0;if(P.atk>0||P.ks||P.skill>0)P.safe=0}
+{const _d=drawRootFront;drawRootFront=function(){_d();if(!(P.safe>0))return;ctx.save();ctx.strokeStyle='rgba(150,240,220,'+(.35+.3*Math.sin(t0*8))*Math.min(1,P.safe)+')';ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(P.x,P.y-52,40,66,0,0,7);ctx.stroke();ctx.restore()}}
+{const _w=updateWolves;updateWolves=function(dt){_w(dt);safeTick(dt);plTick(dt);if(!yON())return;yWorld(dt);yLines(dt);
  for(let i=YG.length-1;i>=0;i--){const g=YG[i];g.rot+=dt*.75;if(g.ill>0)g.ill-=dt;
   if(g.fk){const dead=!g.m.some(b=>b.st!=='dead');for(const o of g.fk){if(dead)yPop(o);if(o.gone){const j=BOARS.indexOf(o);if(j>=0)BOARS.splice(j,1)}}g.fk=g.fk.filter(o=>!o.gone);if(!g.fk.length)g.fk=null}
   if(g.sp==='qua'){const L=g.m.filter(b=>b.st==='chase'&&!(b.stun>0)&&!(b.cd>0));if(g.m.some(b=>b.st==='chase')){g.dt-=dt;if(g.dt<=0&&L.length){g.dt=.75+Math.random()*.5;const b=L[(Math.random()*L.length)|0],d=Math.hypot(P.x-b.x,P.y-b.y);if(d<330){if(Math.random()<.3)ySet(b,'qspit',.55);else{yLock(b,P.x-b.x,P.y-b.y);ySet(b,'qtele',.56*yLate(b),{len:d+170})}}}}

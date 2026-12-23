@@ -5,7 +5,8 @@ const SAVE={slot:0,t:0,sig:'',sid:Math.random().toString(36).slice(2,8),off:0,lo
 const saveOK=(()=>{try{localStorage.setItem('tt-t','1');localStorage.removeItem('tt-t');return true}catch(_){return false}})();
 // ===== đọc / ghi =====
 const SAVE_P=['name','av','root','law','km','peak','mp','hp','exp','lv','sp','tr','trc','tp','dpk','tox','perm','pmUsed','prof','title','kp','seenH','age','ngo','kdk','pdk','qs',
- 'brewOk','brewBest','forgeOk','forgeBest','forgePerf5','phuOk','phuBest','phuKinds','phuPerf','phuBut','lifeExtra'];
+ 'brewOk','brewBest','forgeOk','forgeBest','forgePerf5','phuOk','phuBest','phuKinds','phuPerf','phuBut','lifeExtra','trv'];
+P.trv=2;   // 2: trần luyện Tấn Công, Phòng Thủ giảm dần theo kỳ (từ v9.56)
 const allBoars=()=>[...new Set([...BOARS,...MINE_B,...DAM_B,...(WILD_B||[])])];
 const bossTag=b=>(b.yt?'d':b.rock?'m':'w')+(b.boss?'b':'g')+Math.round(b.hx)+','+Math.round(b.hy);
 function saveData(){
@@ -56,6 +57,7 @@ function saveApply(d){
  INV.length=0;SAVE.lost=[];for(const o of d.inv)if(o&&o.id&&o.n>0)(ITEMS[o.id]?INV:SAVE.lost).push(o);   // vật phẩm bản này chưa biết: giữ lại, không xoá
  for(let i=0;i<EQUIP.length;i++){const id=d.eq[i];EQUIP[i]=id&&ITEMS[id]?id:null}
  for(const k of SAVE_P)if(k in d.p)P[k]=saveMix(P[k],d.p[k]);
+ if(d.p.trv!==2){for(const [k,m] of [['atk',50],['def',25]])P.tr[k]=P.tr[k].map((v,L)=>L<1?0:Math.round(Math.min(1,v/Math.round(m*SER[L]))*trCap(k,L)));P.trv=2;P.trc.hit=P.trc.hurt=0;setTimeout(()=>toast('Đã cân bằng lại: chỉ số luyện nhỏ hơn nhưng giữ nguyên phần trăm bạn đã luyện'),2600)}   // bản cũ: đổi theo phần trăm
  {const had=P.law;rootMigrate();if(P.law&&!had)setTimeout(()=>toast('Sức mạnh Hư Vô trong linh căn Ám đã hoá thành Quy Tắc Vô'),5200)}
  P.kp.eq=P.kp.eq.map(id=>id&&ITEMS[id]?id:null);for(const k in P.kp.learned)if(!ITEMS[k])delete P.kp.learned[k];
  if(P.title&&!P.prof[P.title])P.title=null;

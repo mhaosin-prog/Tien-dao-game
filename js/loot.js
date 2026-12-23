@@ -8,7 +8,7 @@ const LOOT_DEF=[   // [id, tên, giá bán, tỉ lệ rơi (Lợn Rừng), dòng
 ];
 const LOOTS=LOOT_DEF.map(([id,name,sell,p,main,desc])=>{
  const it={id,k:id==='yeu-dan-1'?'yeu-dan':id,name,sell,p,cat:'yeu',type:'Yêu liệu · '+(id.endsWith('soi')?'Thanh Lang':id==='yeu-dan-1'?'Yêu thú':'Lợn Rừng'),grade:'Nhất Giai',icon:'assets/items/'+id+'.png',
-  main,sub:[['Nguồn',id.endsWith('soi')?'Thanh Lang (sói)':id==='yeu-dan-1'?'Lợn Rừng, Thanh Lang':'Lợn Rừng'],['Tỉ lệ rơi',id==='yeu-dan-1'?'6–40% theo tầng':Math.round(p*100)+'%'],['Giá bán','💎 '+sell]],sec2:'✦ Thông tin',desc};
+  main,sub:[['Nguồn',id.endsWith('soi')?'Thanh Lang (sói)':id==='yeu-dan-1'?'Lợn Rừng, Thanh Lang':'Lợn Rừng'],['Tỉ lệ rơi',id==='yeu-dan-1'?'4–40% theo tầng':Math.round(p*100)+'%'],['Giá bán','💎 '+sell]],sec2:'✦ Thông tin',desc};
  if(id==='yeu-dan-1'){it.use=1;it.grp='Tu luyện';it.cd=0;it.useTxt='✨ Hấp Thụ'}
  it._img=loadImg('items/'+id+'.png');ITEMS[id]=it;return it;
 });
@@ -35,7 +35,7 @@ for(const [sp,id,name,sell,p,rare,desc] of [
   sub:[['Nguồn',YSRC[sp][0]+' ('+YSRC[sp][1]+')'],['Tỉ lệ rơi',Math.round(p*100)+'%'+(sp==='qua'?' mỗi con':'')],['Giá bán','💎 '+sell]],sec2:'✦ Thông tin',desc,_img:loadImg('items/'+id+'.png')};
  (YLOOT[sp]=YLOOT[sp]||[]).push([id,p])}
 const DROPS=[];
-const YD_P=[0,.06,.09,.13,.2,.28,.4,.5,.55,.6,.7,.75,.8];   // tỉ lệ Yêu Đan theo tầng yêu thú
+const YD_P=[0,.04,.06,.08,.11,.15,.2,.25,.27,.3,.35,.38,.4];   // tỉ lệ Yêu Đan theo tầng yêu thú
 function spawnDrops(x,y,L=1,boss,wolf=0){
  let i=0;
  if(wolf){   // Thanh Lang: chỉ rơi Yêu Đan (theo tầng); Đầu Đàn rơi thêm vài viên linh thạch

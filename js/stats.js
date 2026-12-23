@@ -3,8 +3,9 @@
 // mỗi tầng có trần luyện riêng, chỉ luyện được trần của tầng đang ở; lên tầng thì phần đã luyện được giữ, phần chưa luyện mất.
 const CRP=[5,7,9,12],CDP=[150,160,175,200];   // Tỷ Lệ CM, Sát Thương CM theo kỳ
 const TR_SPD=[0,3,3,3,4,4,4,4,5,5,5,5,5];       // trần luyện Tốc Độ mỗi tầng: cộng dồn tối đa +50 (Tốc Độ 150) trong Luyện Khí
-const trCap=(k,L)=>L<1?0:k==='atk'?Math.round(50*SER[L]):k==='def'?Math.round(25*SER[L]):TR_SPD[L];   // Tấn Công 50, 75, 100… Phòng Thủ bằng một nửa
-const TR_UNIT=L=>[1,2,4,8][phaseIdx(L)];     // mỗi mốc luyện cộng bao nhiêu: kỳ cao cộng nhiều hơn để thời gian luyện mỗi tầng tương đương
+const TR_K=L=>[50,25,14,8][phaseIdx(L)];   // hệ số trần luyện giảm dần theo kỳ: Sơ Kỳ như cũ, càng cao càng ít để chỉ số luyện không lấn át trang bị, công pháp
+const trCap=(k,L)=>L<1?0:k==='atk'?Math.round(TR_K(L)*SER[L]):k==='def'?Math.round(TR_K(L)*SER[L]/2):TR_SPD[L];   // Tấn Công 13, 19, 25… Phòng Thủ bằng một nửa
+const TR_UNIT=L=>1;     // mỗi mốc luyện cộng bao nhiêu: kỳ cao cộng nhiều hơn để thời gian luyện mỗi tầng tương đương
 const HIT_PER=10,HURT_PER=5,RUN_PER=8;        // 1 mốc = 10 đòn đánh trúng / 5 lần chịu đòn / 8 giây chạy liên tục
 const TR_NAME={atk:'Tấn Công',def:'Phòng Thủ',spd:'Tốc Độ'};
 const MP_IDLE=.6,MP_MED=3;                    // Linh Khí hồi mỗi giây × hệ số linh căn (ngồi thiền hồi gấp 5)

@@ -1,8 +1,9 @@
 // Boss Mặc Lân Mãng (Thủy, tầng 12) ở Huyền Đàm, Hắc Thủy Đàm. Dạng Luyện Khí; lên Trúc Cơ tiến hoá thành Mặc Giao, Kim Đan thành Mặc Giao Long.
 // Chiêu: Táp · Mặc Thủy (vũng mực, tối màn hình) · Triền Thân (vòng siết hở một khe) · Triều Dâng (sóng quét, chừa một làn trống)
 //        · Hắc Oa (xoáy nước hút, trồi lên táp; trượt thì choáng) · Lột Xác (nửa máu, một lần: để lại xác giả nổ mực, sau đó nhanh hơn)
+let MAC_HP=68,MAC_ATK=3.6,MAC_LAN=.65;   // huyết mạch long tộc: máu, công vượt xa yêu thú khác; Long Lân: chỉ nhận 65% sát thương trừ lúc choáng
 const MAC_RESP=150,MCC=384,MIMG=loadImg('enemies/mac.webp'),MIM2=loadImg('enemies/mac2.webp');
-YT.mac={n:'Mặc Lân Mãng',el:'thuy',hp:4.6,atk:1.15,def:1.25,sp:150,S:330,base:.8,rg:620,sh:84,av:[132,196,120],im:MIMG};
+YT.mac={n:'Mặc Lân Mãng',el:'thuy',hp:MAC_HP,atk:MAC_ATK,def:1.6,sp:150,S:330,base:.8,rg:620,sh:84,av:[132,196,120],im:MIMG};
 YT.xac={n:'Xác Lột',el:'thuy',hp:.5,atk:1,def:.2,sp:0,S:330,base:.8,rg:0,sh:80,av:[110,410,170],im:MIM2};
 YLOOT.mac=[];YLOOT.xac=[];
 for(const [id,name,sell,p,desc] of [['mac-lan','Mặc Lân',60,1,'Vảy đen của Mặc Lân Mãng, viền ánh lam, nước không thấm, đao kiếm khó xuyên. Vật liệu quý, để dành rèn trang bị cảnh giới Trúc Cơ.'],['giao-chau','Giao Châu',160,.4,'Viên châu kết trong đầu mãng xà sắp hoá giao, bên trong như có sóng cuộn. Vật liệu cực quý, để dành cho cảnh giới Trúc Cơ.']])
@@ -57,7 +58,7 @@ function xacTick(dt){const b=B;boarStatus(dt);if(B!==b)B=b;b.t+=dt;if(b.fl>0)b.f
  b.tt-=dt;if(b.tt<=0){b.st='dead';b.ft=0;b.bang=1;if(P.ko<=0&&inOv(P.x,P.y,b.x,b.y,165,.62))mHurt(b,MAC.atk*1.2,b.x,b.y,.4);for(let i=0;i<5;i++){const a=i*1.257;MZ.push({x:b.x+Math.cos(a)*(i?95:0),y:b.y+Math.sin(a)*(i?60:0),t:0,D:8})}kpWave(b.x,b.y-4,165,'#6a5ab0',{lw:12});shake(6,.3);SFX.play('shatter');if(TGT.b===b){TGT.b=null;TGT.lock=0}}}
 {const _u=updateBoar;updateBoar=function(dt){if(B.yt==='mac')macTick(dt);else if(B.yt==='xac')xacTick(dt);else _u(dt)}}
 {const _h=hitBoar;hitBoar=function(d,o={}){const b=B;if(b&&b.yt==='xac'){if(b.st==='xsit')ySet(b,'xcrack',.9);if(b.st!=='dead'){b.fl=.13;if(!o.dot&&!(b.sy>0)){b.sy=1;floats.push({x:b.x,y:b.y-190,t:1.1,s:'Xác giả! Tránh ra!',c:'#d8c8ff',big:1})}}return}
- if(b&&b.yt==='mac'&&b.st!=='dead'){if(b.hid)return;if(b.st==='daze')d=Math.round(d*1.4)}
+ if(b&&b.yt==='mac'&&b.st!=='dead'){if(b.hid)return;if(b.st==='daze')d=Math.round(d*1.4);else{d=Math.max(1,Math.round(d*MAC_LAN));if(!(b.lanT>t0)){b.lanT=t0+9;floats.push({x:b.x,y:b.y-250,t:1.2,s:'Long Lân hộ thể',c:'#9fe8ff'})}}}
  _h(d,o);if(b&&b.yt==='mac'){if(b.st!=='dead')b.kb=0;else if(!b.won){b.won=1;b.hid=0}}}}
 {const _s=spawnDrops;spawnDrops=function(x,y,L,boss,wolf){if(!(B&&(B.yt==='mac'||B.yt==='xac')))return _s(x,y,L,boss,wolf);if(B.yt==='xac')return;
  const A=(id,n)=>{const a=Math.random()*6.28,s=60+Math.random()*90;DROPS.push({id,n,x,y:y+4,vx:Math.cos(a)*s,vy:Math.sin(a)*s*.5,z:0,vz:260+Math.random()*80,t:0})};

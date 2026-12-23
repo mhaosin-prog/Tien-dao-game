@@ -1,5 +1,5 @@
 // Cường hóa (sao) và độ bền trang bị.
-// Độ bền: vũ khí mòn khi đánh trúng (40 đòn = 1 điểm), giáp mòn khi bị đánh (mỗi 3 lần, 1 món mất 1 điểm, lần lượt). Trên 30%: đủ chỉ số · 1–30%: còn 80% · 0: còn 40%, không bao giờ vỡ.
+// Độ bền: vũ khí mòn khi đánh trúng (20 đòn = 1 điểm), giáp mòn khi bị đánh (mỗi 3 lần, 2 món mất 1 điểm, lần lượt). Trên 30%: đủ chỉ số · 1–30%: còn 80% · 0: còn 40%, không bao giờ vỡ.
 // Cường hóa: Hạ tối đa 4 sao, Trung 6, Thượng 8, Cực 10. Từ sao thứ 7, thất bại trừ 1 sao (không xuống dưới 6). Mỗi lần hụt cộng 5% tích vận.
 // Mỗi sao: chỉ số chính dạng số và công binh khí +6%, chỉ số chính dạng % +3%. Mốc 3 · 6 · 9 sao: một dòng phụ +25% (mất sao dưới mốc thì tắt, lên lại thì bật đúng dòng cũ).
 const CH_MAX=[4,6,8,10],CH_P=[1,1,1,.8,.7,.6,.45,.35,.25,.15],CH_C=[2,3,4,6,8,10,14,18,24,30],CH_T={lang:1,hac:1.5,huyet:2},DB_MAX=[60,80,100,130],CH_V=10,CH_MOC=[3,6,9];
@@ -21,8 +21,8 @@ const gBadge=id=>{const it=ITEMS[id];if(!it||!it.inst||!it.gear)return '';const 
 // ===== mòn dần =====
 let dbW=0,dbA=0,dbSlot=0,dbLast=-1;
 function dbWear(slot,n=1){const id=EQUIP[slot],it=id&&ITEMS[id];if(!it||!it.inst||!it.gear)return false;const g=it.gear,a=gDF(g),d0=gDur(g);if(d0<=0)return true;g.d=Math.max(0,d0-n);const b=gDF(g);gRefresh(id);if(a!==b){refreshStats();toast(b<.5?'🛠️ '+it.name+' đã hỏng, chỉ số còn 40%. Hãy đi sửa!':'🛠️ '+it.name+' sắp hỏng, chỉ số còn 80%');SFX.play('crack')}return true}
-{const _h=hitBoar;hitBoar=function(d,o={}){const b=B,h0=b&&b.hp;_h(d,o);if(!b||o.dot||!(b.hp<h0)||t0===dbLast)return;dbLast=t0;if(++dbW>=40){dbW=0;dbWear(2)}}}   // một đòn trúng nhiều con chỉ tính một lần
-{const _p=hurtPlayer;hurtPlayer=function(d,x,y){const h0=P.hp;_p(d,x,y);if(P.hp<h0&&++dbA>=3){dbA=0;const S=[0,1,3,4];for(let i=0;i<4;i++){dbSlot=(dbSlot+1)%4;if(dbWear(S[dbSlot]))break}}}}
+{const _h=hitBoar;hitBoar=function(d,o={}){const b=B,h0=b&&b.hp;_h(d,o);if(!b||o.dot||!(b.hp<h0)||t0===dbLast)return;dbLast=t0;if(++dbW>=20){dbW=0;dbWear(2)}}}   // một đòn trúng nhiều con chỉ tính một lần
+{const _p=hurtPlayer;hurtPlayer=function(d,x,y){const h0=P.hp;_p(d,x,y);if(P.hp<h0&&++dbA>=3){dbA=0;const S=[0,1,3,4];for(let i=0,n=0;i<4&&n<2;i++){dbSlot=(dbSlot+1)%4;if(dbWear(S[dbSlot]))n++}}}}
 // ===== vật phẩm =====
 for(const [id,name,type,sell,price,desc,extra] of [
  ['ch-thach','Cường Hóa Thạch','Vật liệu cường hóa',5,0,'Viên đá đúc từ nguyên liệu yêu thú và khoáng thạch, dùng để thêm sao cho trang bị. Nung ở Thợ Rèn hoặc Lò Rèn, boss cũng rơi.',{}],
