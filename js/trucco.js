@@ -17,7 +17,7 @@ const tcAble=b=>!b.boss&&!b.guard&&!b.fake&&!b.canh&&!/^(con|mac|xac)$/.test(b.y
 const lvTxt=b=>b.tc||b.tcf?'Trúc Cơ '+PHASES[b.tg||0]:'Tầng '+b.lv;
 {const _n=bName;bName=b=>b.st==='ken'?'Kén · '+_n(b):b.tc||b.tcf?TCN[tcSp(b)]:_n(b)}
 // Chỉ số Trúc Cơ riêng từng loài: [máu, công, thủ, nhịp hồi chiêu (nhỏ = ra chiêu dày)]
-const TCS={da:[1.55,.9,1.8,1.25],coc:[1.5,.9,1.25,1.2],vuon:[1.3,1.02,1.1,1.25],heo:[1.25,1.1,1.2,1.05],nhen:[1.1,.95,1,1],xa:[.95,1.05,.7,1],soi:[.9,1.1,.75,.82],bao:[.85,1.2,.75,.8],cao:[.8,1.1,.65,.9],dieu:[.75,1.4,.7,.82],qua:[.65,1.15,.5,.82]};
+const TCS={da:[1.55,.9,1.8,1.25],coc:[1.5,.9,1.25,1.2],vuon:[1.3,1.02,1.1,1.25],heo:[1.25,1.1,1.2,1.05],nhen:[1.1,.95,1,1],xa:[.95,1.05,.7,1],soi:[.9,1.1,.75,.82],bao:[.85,1.2,.75,.8],cao:[.8,1.03,.65,.9],dieu:[.75,1.4,.7,.82],qua:[.65,1.02,.5,.82]};
 const tcTm=b=>(TCS[tcSp(b)]||[1,1,1,1])[3];
 // thêm chênh lệch cá thể ±6%: hai con cùng loài cùng tầng cũng không giống hệt nhau
 {const _s=setBoarLv;setBoarLv=function(b,L){_s(b,L);const v=b.iv=b.iv||[0,0,0].map(()=>.94+Math.random()*.12);if(b.tc){const k=SER[12],q=TCS[tcSp(b)];b.max=230*k*q[0]*TC_HP;b.atk=23*k*q[1]*TC_ATK;b.def=11*k*q[2]*1.5;b.sc=b.yt==='qua'?2:1.75}else if(b.boss||b.guard||b.yt==='mac')return;
