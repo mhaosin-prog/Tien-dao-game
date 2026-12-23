@@ -7,7 +7,7 @@ const TCN={xa:'Song Đầu Bích Xà',vuon:'Bàn Sơn Viên',qua:'Xích Viêm Nh
 // chiêu riêng: kiểu nứt đất [tên, kiểu, màu]
 const TCK={xa:['Địa Liệt','line','#8fd860'],heo:['Địa Liệt','line','#e0a060'],dieu:['Kim Phong Liệt Địa','line','#ffd86a'],bao:['Tử Điện Tam Liệt','fan','#c08aff'],soi:['Lang Trảo Liệt Địa','fan','#bfe0ff'],qua:['Viêm Vũ Liệt Địa','fan','#ff8a4a'],
  cao:['Lục Vĩ Hồ Hỏa','cage','#d0a0ff'],nhen:['Thiên La Địa Võng','cage','#c9a0ff'],vuon:['Bàn Sơn Chấn','ring','#e0b070'],coc:['Huyền Băng Chấn','ring','#9fe0ff'],da:['Hám Sơn Chấn','ring','#c8d0d8']};
-for(const k of ['bao','cao'])YT[k].im2=loadImg('enemies/'+k+'2.webp');
+for(const k of ['bao','cao','vuon','dieu','coc'])YT[k].im2=loadImg('enemies/'+k+'2.webp');
 ITEMS['yeu-dan-2']={id:'yeu-dan-2',k:'yeu-dan-2',name:'Yêu Đan Nhị Giai',cat:'yeu',type:'Yêu liệu · Yêu thú Trúc Cơ',grade:'Nhị Giai',icon:'assets/items/yeu-dan-2.png',sell:260,main:['Kết từ','Linh dịch Trúc Cơ'],sub:[['Nguồn','Yêu thú Trúc Cơ'],['Công dụng','Để dành cho lúc đột phá Trúc Cơ']],sec2:'✦ Thông tin',desc:'Yêu đan ngưng từ linh dịch của yêu thú đã Trúc Cơ, cầm nặng trĩu tay, bên trong như có sóng nước. Dược sư nói đây là thứ người muốn Trúc Cơ thèm khát nhất.',_img:loadImg('items/yeu-dan-2.png')};
 const tcSp=b=>b.yt||(b.rock?'da':b.wolf?'soi':'heo'),tcEl=b=>ytEl(b)||'tho';
 const tcAble=b=>!b.boss&&!b.guard&&!b.fake&&!b.canh&&!/^(con|mac|xac)$/.test(b.yt||'')&&b.st!=='dead'&&!b.gone;

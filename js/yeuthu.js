@@ -260,7 +260,7 @@ function drawYt(){const b=B,q=YT[b.yt],T2=(b.tc||b.tcf)&&q.im2,im=T2||q.im;if(b.
  ctx.save();ctx.translate(b.x+(tele?Math.sin(b.t*42)*1.4:b.hid&&Math.sin(b.t*1.7)>.93?Math.sin(b.t*40)*1.6:0),b.y+oy);ctx.globalAlpha=al;
  if(b.lv>=4&&b.st!=='dead'&&!b.hid&&!b.fake&&b.yt!=='qua'&&b.yt!=='con')glow(b.lv<6?'180,120,255':b.lv<8?'255,170,80':'255,80,60',0,-8,46*b.sc,14*b.sc,al*(.4+.15*Math.sin(b.t*3)));
  if(!b.fake&&!b.hid){const z=q.sh*b.sc*(1-Math.min(.45,up/160));ctx.fillStyle='rgba(0,0,0,'+(b.yt==='cao'?.45:.35)+')';ctx.beginPath();ctx.ellipse(0,-2,z,z*.25,0,0,7);ctx.fill()}
- ctx.translate(0,-up+(YFLY[b.yt]&&b.h>30&&b.st!=='dead'?Math.sin(b.t*5)*3:0));ctx.scale(b.sc,b.sc);if(side&&(b.face||1)<0)ctx.scale(-1,1);const by=(b.yt==='xa'&&row===7)||(b.st==='dead'&&b.yt!=='con')?.84+(b.yt==='vuon'?.075:b.yt==='qua'||b.yt==='dieu'?.05:b.yt==='xa'||b.yt==='cao'?0:.02):b.st==='dstuck'||b.st==='dtired'?.825:T2?q.base+.012:q.base;
+ ctx.translate(0,-up+(YFLY[b.yt]&&b.h>30&&b.st!=='dead'?Math.sin(b.t*5)*3:0));ctx.scale(b.sc,b.sc);if(side&&(b.face||1)<0)ctx.scale(-1,1);const by=(b.yt==='xa'&&row===7)||(b.st==='dead'&&b.yt!=='con')?.84+(b.yt==='vuon'?.075:b.yt==='qua'||b.yt==='dieu'?.05:b.yt==='xa'||b.yt==='cao'?0:.02):b.st==='dstuck'||b.st==='dtired'?T2?.862:.825:T2?q.base+.012:q.base;
  ctx.drawImage(im,sx,sy,YC,YC,-S/2,-S*by,S,S);
  if(b.fl>0){ctx.globalAlpha=al*Math.min(1,b.fl/.1)*.85;ctx.drawImage(ytTint(im,sx,sy,'#fff'),-S/2,-S*by,S,S)}else if(tele){ctx.globalAlpha=al*(.15+.3*(.5+.5*Math.sin(b.t*26)));ctx.drawImage(ytTint(im,sx,sy,'#ff3b2f'),-S/2,-S*by,S,S)}
  ctx.restore();if(b.hid)return;
