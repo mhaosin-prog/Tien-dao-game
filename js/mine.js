@@ -19,7 +19,7 @@ const ROCK_SP=[[1000,640,4,5],[1132,1092,4,5],[1250,900,4,5],[1850,870,5,6],[166
 // Linh Mạch: ổ 5 Thạch Giáp Thú tầng 8–10. Thạch Giáp Thú Vương là dạng Trúc Cơ của chúng (trucco.js), không còn là boss đứng sẵn
 const MBZ={x:2330*MSC,y:825*MSC,r:290*MSC,k:.63};
 {const _s=setBoarLv;setBoarLv=function(b,L){_s(b,L);if(!b.rock)return;   // da đá dày: máu, giáp cao; chậm hơn lợn rừng
- const hm=b.boss?16:b.guard?2.6:1.6,dm=b.boss?1.4:b.guard?1.35:1.7;b.max=b.hp=Math.round(b.max*hm);b.def=Math.round(b.def*dm);b.atk=Math.round(b.atk*(b.boss?1.44:1.1));b.sc=b.boss?1.4:b.guard?1.35:Math.min(1.35,1.12+.04*(L-4))}}
+ const hm=b.boss?16:b.guard?2.6:1.6,dm=b.boss?1.4:b.guard?1.35:1.7;b.max=b.hp=Math.round(b.max*hm);b.def=Math.round(b.def*dm);b.atk=Math.round(b.atk*(b.boss?1.44:.95));b.sc=b.boss?1.4:b.guard?1.35:Math.min(1.35,1.12+.04*(L-4))}}
 const newRNest=i=>{const a=i/5*6.283-1.57,x=MBZ.x+Math.cos(a)*250,y=MBZ.y+Math.sin(a)*145,L=i?8+(i&1):10,o=Object.assign(newBoar(x,y),{rock:1,nest:1,hx:x,hy:y,la:L,lb:L,dir:'down'});setBoarLv(o,L);return o};
 let MINE_B=ROCK_SP.map(([x,y,a,b])=>{const o=Object.assign(newBoar(x*MSC,y*MSC),{rock:1,hx:x*MSC,hy:y*MSC,la:a,lb:b,dir:'left'});setBoarLv(o,a+((Math.random()*(b-a+1))|0));return o}).concat([0,1,2,3,4].map(newRNest)),MINE_D=[],WILD_B=null,WILD_D=null,WILD_YG=[];
 function rockDeadTick(){   // hồi sinh tại chỗ canh khi người chơi đã đi xa

@@ -39,7 +39,7 @@ function ltEnd(l){const i=LT.indexOf(l);if(i>=0)LT.splice(i,1);for(const b of l.
 const LTF=[];   // vùng đỏ đang tan
 function ltJoin(b,l,own){if(b.lt===l)return;if(b.lt)ltOut(b);if(!l.own.length)return;b.lt=l;b.sub=own?0:1;(own?l.own:l.sub).push(b);l.R=ltR(l);ltAnchor(b,l)}
 // ===== giao chiến giữa yêu thú =====
-function ltHurt(b,o,d){if(!ltOk(o)||o.inv||o.st==='ken')return;const e=ytEl(b),k=ytEl(o);d=Math.max(1,Math.round(d*LT_DM*(.85+Math.random()*.3)*(o.st==='tkm'?1.35:1)*(e&&k&&(KHAC[e]||[]).includes(k)?1.2:1)));
+function ltHurt(b,o,d){if(!ltOk(o)||o.inv||o.st==='ken')return;const e=ytEl(b),k=ytEl(o);d=Math.max(1,Math.round(d*1.25*defMul(b.atk,o.def||0)*LT_DM*(.85+Math.random()*.3)*(o.st==='tkm'?1.35:1)*(e&&k&&(KHAC[e]||[]).includes(k)?1.2:1)));
  o.hp-=d;o.fl=.13;if(ltNear(o,800)){floats.push({x:o.x+(Math.random()-.5)*50,y:o.y-(o.h||0)-100*(o.sc||1),t:.8,s:'-'+d,c:'#ffcf8a'});if(Math.random()<.5)kpBurst('da',o.x,o.y-40,4,220,{r:30})}
  if(!o.du&&ltTc(o)&&!o.ev)o.du={o:b,t:0};
  if(o.hp<=0){o.hp=0;ltDie(o,b)}}

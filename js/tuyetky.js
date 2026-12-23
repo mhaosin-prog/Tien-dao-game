@@ -84,7 +84,7 @@ const TK={
 // ===== bộ não =====
 const tkSp=b=>TK[tcSp(b)];
 function tkStart(b){const T=tkSp(b);if(!T)return;b.st='tk';b.tk={t:0,ev:new Set(),nu:b.hp<b.max*.5?1:0};if(RT.zoom){zoom=RT.zoom;RT.zoom=0}b.jz=0;b.hid=0;b.stun=0;b.kb=0;b.burn=null;b.bx=b.x;b.by=b.y;tkName(b,T.n,T.c,b.tk.nu);tkG=T.z;SFX.play('voidOpen');shake(4,.9);iceTint();kpWave(b.x,b.y,320,T.c,{lw:14,L:.8});for(let i=0;i<8;i++)tcCrk(b.x+Math.cos(i/8*TAU)*120,b.y+Math.sin(i/8*TAU)*80,60)}
-function tkEnd(b){b.inv=0;b.jz=0;b.pose=null;b.tk=null;tkG=1;b.tkCd=(b.hp<b.max*.5?11:15)+Math.random()*4;b.tcCd=Math.max(b.tcCd||0,4);
+function tkEnd(b){b.inv=0;b.jz=0;b.pose=null;b.tk=null;tkG=1;b.tkCd=((b.hp<b.max*.5?11:15)+Math.random()*4)*tcTm(b);b.tcCd=Math.max(b.tcCd||0,4);
  if(!walkOK(b.x,b.y,1)){let k=0;for(;k<60;k++){const a=k*2.4,r=k*9,x=b.x+Math.cos(a)*r,y=b.y+Math.sin(a)*r*.8;if(walkOK(x,y,1)){b.x=x;b.y=y;break}}if(k>=60){b.x=b.bx;b.y=b.by}}
  b.st='tkm';b.tt=b.tt0=2.2;floats.push({x:b.x,y:b.y-130*(b.sc||1),t:1.6,s:'Kiệt sức! Đánh ngay!',c:'#ffe08a',big:1})}
 {const _u=updateBoar;updateBoar=function(dt){const b=B;if(!b.tc||b.st==='dead'){if(b.tk){b.tk=null;b.inv=0;b.jz=0;tkG=1}_u(dt);return}

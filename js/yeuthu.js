@@ -7,14 +7,14 @@
 // Diện mạo giữ nguyên suốt Luyện Khí; đột phá đại cảnh giới mới tiến hoá (thêm hình ở YT[..] sau này).
 const YC=288;   // ô ảnh: 4 cột × 8 hàng (đi xuống, lên, ngang, gục | đánh xuống, lên, ngang, chiêu riêng)
 const YT={
- xa:{n:'Bích Lân Xà',el:'moc',hp:.8,atk:.95,def:.7,sp:118,S:124,base:.845,rg:135,sh:30,av:[104,150,84]},
- vuon:{n:'Cử Phụ',el:'tho',hp:1.15,atk:1.1,def:1,sp:112,S:150,base:.915,rg:285,sh:34,av:[90,24,108]},
- qua:{n:'Hỏa Nha',el:'hoa',hp:.4,atk:.62,def:.4,sp:235,S:116,base:.79,rg:300,sh:20,av:[96,60,96]},
- cao:{n:'Huyễn Hồ',el:'quang',hp:1.05,atk:1.2,def:.8,sp:158,S:146,base:.85,rg:250,sh:34,av:[86,112,104]},
- nhen:{n:'Quỷ Diện Chu',el:'am',hp:1.1,atk:1,def:.9,sp:112,S:156,base:.86,rg:290,sh:40,av:[92,84,104]},
- coc:{n:'Hàn Thiềm',el:'bang',hp:1.35,atk:1.05,def:1.15,sp:150,S:138,base:.845,rg:285,sh:38,av:[92,104,104]},
- dieu:{n:'Cổ Điêu',el:'kim',hp:.95,atk:1.3,def:.8,sp:190,S:176,base:.75,rg:310,sh:32,av:[96,60,96]},
- bao:{n:'Lôi Giác Báo',el:'loi',hp:1,atk:1.2,def:.85,sp:188,S:144,base:.855,rg:275,sh:34,av:[90,92,100]},
+ xa:{n:'Bích Lân Xà',el:'moc',hp:0.75,atk:1.05,def:0.6,sp:118,S:124,base:.845,rg:135,sh:30,av:[104,150,84]},
+ vuon:{n:'Cử Phụ',el:'tho',hp:1.25,atk:1.1,def:1.05,sp:112,S:150,base:.915,rg:285,sh:34,av:[90,24,108]},
+ qua:{n:'Hỏa Nha',el:'hoa',hp:0.4,atk:0.65,def:0.35,sp:235,S:116,base:.79,rg:300,sh:20,av:[96,60,96]},
+ cao:{n:'Huyễn Hồ',el:'quang',hp:0.85,atk:1.2,def:0.65,sp:158,S:146,base:.85,rg:250,sh:34,av:[86,112,104]},
+ nhen:{n:'Quỷ Diện Chu',el:'am',hp:1.08,atk:0.95,def:1,sp:112,S:156,base:.86,rg:290,sh:40,av:[92,84,104]},
+ coc:{n:'Hàn Thiềm',el:'bang',hp:1.45,atk:0.92,def:1.2,sp:150,S:138,base:.845,rg:285,sh:38,av:[92,104,104]},
+ dieu:{n:'Cổ Điêu',el:'kim',hp:0.8,atk:1.4,def:0.7,sp:190,S:176,base:.75,rg:310,sh:32,av:[96,60,96]},
+ bao:{n:'Lôi Giác Báo',el:'loi',hp:0.92,atk:1.25,def:0.8,sp:188,S:144,base:.855,rg:275,sh:34,av:[90,92,100]},
  con:{n:'Nhện Con',el:'am',hp:.13,atk:.4,def:.3,sp:172,S:170,base:.835,rg:500,sh:15,av:[110,144,68],im:'nhen'}};
 for(const k in YT)YT[k].im=loadImg('enemies/'+(YT[k].im||k)+'.webp');
 const yON=()=>scene==='wild'||scene==='dam';   // cảnh có bầy yêu thú tiên hiệp

@@ -16,7 +16,12 @@ const tcSp=b=>b.yt||(b.rock?'da':b.wolf?'soi':'heo'),tcEl=b=>ytEl(b)||'tho';
 const tcAble=b=>!b.boss&&!b.guard&&!b.fake&&!b.canh&&!/^(con|mac|xac)$/.test(b.yt||'')&&b.st!=='dead'&&!b.gone;
 const lvTxt=b=>b.tc||b.tcf?'Trúc Cơ '+PHASES[b.tg||0]:'Tầng '+b.lv;
 {const _n=bName;bName=b=>b.st==='ken'?'Kén · '+_n(b):b.tc||b.tcf?TCN[tcSp(b)]:_n(b)}
-{const _s=setBoarLv;setBoarLv=function(b,L){_s(b,L);if(!b.tc)return;const k=SER[12],q=b.yt?YT[b.yt]:{hp:1,atk:1};b.max=b.hp=Math.round(230*k*Math.max(1.1,q.hp)*TC_HP);b.atk=Math.round(23*k*Math.max(1,q.atk)*TC_ATK);b.def=Math.round(b.def*1.5);b.sc=b.yt==='qua'?2:1.75}}
+// Chỉ số Trúc Cơ riêng từng loài: [máu, công, thủ, nhịp hồi chiêu (nhỏ = ra chiêu dày)]
+const TCS={da:[1.55,.9,1.8,1.25],coc:[1.5,.9,1.25,1.2],vuon:[1.3,1.02,1.1,1.25],heo:[1.25,1.1,1.2,1.05],nhen:[1.1,.95,1,1],xa:[.95,1.05,.7,1],soi:[.9,1.1,.75,.82],bao:[.85,1.2,.75,.8],cao:[.8,1.1,.65,.9],dieu:[.75,1.4,.7,.82],qua:[.65,1.15,.5,.82]};
+const tcTm=b=>(TCS[tcSp(b)]||[1,1,1,1])[3];
+// thêm chênh lệch cá thể ±6%: hai con cùng loài cùng tầng cũng không giống hệt nhau
+{const _s=setBoarLv;setBoarLv=function(b,L){_s(b,L);const v=b.iv=b.iv||[0,0,0].map(()=>.94+Math.random()*.12);if(b.tc){const k=SER[12],q=TCS[tcSp(b)];b.max=230*k*q[0]*TC_HP;b.atk=23*k*q[1]*TC_ATK;b.def=11*k*q[2]*1.5;b.sc=b.yt==='qua'?2:1.75}else if(b.boss||b.guard||b.yt==='mac')return;
+ b.max=b.hp=Math.max(1,Math.round(b.max*v[0]));b.atk=Math.max(1,Math.round(b.atk*v[1]));b.def=Math.max(0,Math.round(b.def*v[2]))}}
 const bLvUp=(b,L)=>{const r=b.hp/b.max,s=b.skCd;setBoarLv(b,Math.max(1,Math.min(12,L)));b.hp=Math.max(1,Math.round(b.max*r));b.skCd=s};
 // ===== bầy của từng cảnh, kể cả cảnh đang vắng người =====
 const tcArr=s=>s===(scene==='mine'||scene==='dam'?scene:'wild')?BOARS:s==='mine'?MINE_B:s==='dam'?DAM_B:WILD_B||[];
@@ -82,7 +87,7 @@ const TC_HIT=/^(roar|kslam|xbite|nbite|bclaw|cpounce|vslap|vhop|ddive|qdive|lton
  if(!b.tc){_u(dt);return}
  // ----- Trúc Cơ -----
  if(b.tcCd>0)b.tcCd-=dt;if(b.stun>.2)b.stun=.2;
- if(b.st==='tcc'){tcBase(b,dt);if(b.st==='dead')return;b.kb=0;b.stun=0;b.tt-=dt;const dx=P.x-b.x,dy=P.y-b.y;if(b.tt>.35){const n=Math.hypot(dx,dy)||1;b.cx=dx/n;b.cy=dy/n;b.dir=boarDir(dx,dy);if(Math.abs(dx)>8)b.face=dx<0?-1:1}if(Math.random()<dt*24)dust(b.x+(Math.random()-.5)*90,b.y,1,0,-60,20,1.2);if(b.tt<=0){tcCast(b);b.st='chase';b.cd=1;b.tcCd=8+Math.random()*4}return}
+ if(b.st==='tcc'){tcBase(b,dt);if(b.st==='dead')return;b.kb=0;b.stun=0;b.tt-=dt;const dx=P.x-b.x,dy=P.y-b.y;if(b.tt>.35){const n=Math.hypot(dx,dy)||1;b.cx=dx/n;b.cy=dy/n;b.dir=boarDir(dx,dy);if(Math.abs(dx)>8)b.face=dx<0?-1:1}if(Math.random()<dt*24)dust(b.x+(Math.random()-.5)*90,b.y,1,0,-60,20,1.2);if(b.tt<=0){tcCast(b);b.st='chase';b.cd=1;b.tcCd=(8+Math.random()*4)*tcTm(b)}return}
  const d=Math.hypot(P.x-b.x,(P.y-b.y)*1.2);
  if(b.st==='chase'&&!(b.tcCd>0)&&b.cd<=dt*1.5&&!(b.stun>0)&&P.ko<=0&&d<470&&d>16&&!stealthOn()&&!(P.safe>0)){b.st='tcc';b.tt=b.tt0=1.15;b.jz=0;const k=TCK[tcSp(b)];floats.push({x:b.x,y:b.y-(b.h||0)-125*b.sc,t:1.3,s:k[0]+'!',c:k[2],big:1});SFX.play('grunt');shake(2,.4);return}
  const s0=b.st,x0=b.x,y0=b.y;_u(dt);
