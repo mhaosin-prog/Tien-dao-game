@@ -19,7 +19,7 @@ function loop(now){
  P.run=(runT||runK)&&!P.tired;
  if(P.moving){
   P.dir=dir8(vx,vy);
-  const n=Math.hypot(vx,vy),m=Math.min(1,n);const sp=(P.run?200:115)*ST.spd/100*(P.slT>0?.6:1);P.x+=vx/n*sp*m*dt;P.y+=vy/n*sp*m*dt;   // Tốc Độ 100 = tốc độ gốc
+  const n=Math.hypot(vx,vy),m=Math.min(1,n);const sp=(P.run?200:115)*ST.spd/100*(P.slT>0?.6:1)*damSlow();P.x+=vx/n*sp*m*dt;P.y+=vy/n*sp*m*dt;   // Tốc Độ 100 = tốc độ gốc
   clampP();
  }
  if(P.moving&&P.run){const f=Math.floor(P.t*12)%4;   // bước chạy: tiếng chân, bụi đất, cỏ vụn
@@ -56,7 +56,7 @@ function loop(now){
  if(FIGHT()){for(const b of BOARS){B=b;updateBoar(dt)}updateWolves(dt)}
  updateFx(dt);
  floats.forEach(f=>{f.t-=dt;f.y-=30*dt});floats=floats.filter(f=>f.t>0);
- camUpdate(dt);if(scene==='home'){drawGround();drawFarm()}else if(scene==='town')drawTownGround();else if(scene==='mine')drawMineGround();else drawWildGround();
+ camUpdate(dt);if(scene==='home'){drawGround();drawFarm()}else if(scene==='town')drawTownGround();else if(scene==='mine')drawMineGround();else if(scene==='dam')drawDamGround();else drawWildGround();
  drawFx();
  if(P.med){const pu=.5+.5*Math.sin(P.t*3);
   ctx.strokeStyle='rgba(127,200,180,'+(.35+.35*pu)+')';ctx.lineWidth=3;
@@ -72,7 +72,7 @@ function loop(now){
  drawLockRing();   // mục tiêu đang khoá
  drawEl2Ground();drawKPGround();drawWildHerbs();   // thảm lửa, lĩnh vực băng, chỉ báo ngắm chiêu ngoại phóng
  const NV=scene==='town'?npcVisible():null,OF=NV?townOccItems([P].concat(NV)):null;
- (scene==='home'?[{y:P.y,f:drawP},{y:GATE_Y,f:drawGate},{y:DUM.y,f:drawDummy}].concat(farmItems(),furnItems()):OF?[{y:P.y,f:drawP}].concat(NV.map(n=>({y:n.y,f:()=>drawNPC(n)})),OF.items):[{y:P.y,f:drawP}].concat(BOARS.filter(b=>b.x>VIEW.x0-150&&b.x<VIEW.x1+150&&b.y>VIEW.y0&&b.y<VIEW.y1+200).map(b=>({y:b.st==='dead'?-1:b.y,f:()=>{B=b;drawBoar()}})),visObjs(),dropItems(),phuDecoyItem())).concat(elemItems()).sort((a,b)=>a.y-b.y).forEach(drawSafe);
+ (scene==='home'?[{y:P.y,f:drawP},{y:GATE_Y,f:drawGate},{y:DUM.y,f:drawDummy}].concat(farmItems(),furnItems()):OF?[{y:P.y,f:drawP}].concat(NV.map(n=>({y:n.y,f:()=>drawNPC(n)})),OF.items):[{y:P.y,f:drawP}].concat(BOARS.filter(b=>b.x>VIEW.x0-150&&b.x<VIEW.x1+150&&b.y>VIEW.y0&&b.y<VIEW.y1+200).map(b=>({y:b.st==='dead'?-1:b.zy||b.y,f:()=>{B=b;drawBoar()}})),visObjs(),dropItems(),phuDecoyItem())).concat(elemItems()).sort((a,b)=>a.y-b.y).forEach(drawSafe);
  drawElemFx();drawBossTop();drawEl2Top();   // hiệu ứng thuộc tính chạy một lần (bùng lửa, sét, phản đòn…)
  if(OF&&OF.ghost&&!phuHide()){ctx.globalAlpha=.5;sprite(P.x+v[0]*lunge,P.y+v[1]*lunge,P.dir==='left',bob-dl,sq,sq);ctx.globalAlpha=1}   // đứng sau nhà: hiện bóng mờ
  if(scene==='town'){drawShopSigns();drawNPCTags()}drawMineSigns();

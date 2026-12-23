@@ -6,7 +6,7 @@ function shake(m,s){if(TS.shk<=0||m>=TS.shm)TS.shm=m;TS.shk=Math.max(TS.shk,s)} 
 function shakeOff(){if(TS.shk<=0)return[0,0];const m=TS.shm*Math.min(1,TS.shk/.08);return[(Math.random()*2-1)*m,(Math.random()*2-1)*m]}
 
 const PFX=[];
-const dustCol=()=>scene==='wild'?'214,198,152':'200,190,168';
+const dustCol=()=>scene==='wild'?'214,198,152':scene==='dam'?'150,180,180':'200,190,168';
 // bụi: n hạt tại (x,y); vx/vy hướng bay chung, spr độ toả
 function dust(x,y,n,vx=0,vy=0,spr=40,big=1){
  for(let i=0;i<n;i++)PFX.push({k:0,x:x+(Math.random()-.5)*14,y:y+(Math.random()-.5)*5,vx:vx+(Math.random()-.5)*spr,vy:vy-Math.random()*spr*.5,t:0,life:.5+Math.random()*.35,r:(3.5+Math.random()*3)*big,c:dustCol()});

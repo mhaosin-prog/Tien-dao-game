@@ -6,8 +6,8 @@ const saveOK=(()=>{try{localStorage.setItem('tt-t','1');localStorage.removeItem(
 // ===== đọc / ghi =====
 const SAVE_P=['name','av','root','law','km','peak','mp','hp','exp','lv','sp','tr','trc','tp','dpk','tox','perm','pmUsed','prof','title','kp','seenH','age','ngo','kdk','pdk','qs',
  'brewOk','brewBest','forgeOk','forgeBest','forgePerf5','phuOk','phuBest','phuKinds','phuPerf','phuBut','lifeExtra'];
-const allBoars=()=>[...new Set([...BOARS,...MINE_B,...(WILD_B||[])])];
-const bossTag=b=>(b.rock?'m':'w')+(b.boss?'b':'g')+Math.round(b.hx)+','+Math.round(b.hy);
+const allBoars=()=>[...new Set([...BOARS,...MINE_B,...DAM_B,...(WILD_B||[])])];
+const bossTag=b=>(b.yt?'d':b.rock?'m':'w')+(b.boss?'b':'g')+Math.round(b.hx)+','+Math.round(b.hy);
 function saveData(){
  const p={};for(const k of SAVE_P)if(P[k]!==undefined)p[k]=P[k];
  if(P.ko>0||p.hp<=0)p.hp=ST.hp;

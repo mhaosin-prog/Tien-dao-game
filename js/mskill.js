@@ -10,7 +10,7 @@ function mHurt(src,dmg,x,y,stun){   // trúng chiêu: gây sát thương (né đ
  if(P.ko>0)return;const pb=B;B=src;const h=P.hp;hurtPlayer(Math.round(dmg),x,y);B=pb;
  if(stun&&P.hp<h&&P.ko<=0){const cs=stun*(typeof ccMul==='function'?ccMul():1);P.hurt=Math.max(P.hurt,cs);P.stunT=cs;floats.push({x:P.x,y:P.y-165,t:1.1,s:'Choáng!',c:'#ffd27a'})}}
 const inOv=(x,y,cx,cy,r,k)=>((x-cx)/r)**2+((y-cy)/(r*k))**2<1;
-function mWalk(x,y){return scene==='mine'?walkMine(x,y,0):walkWild(x,y,0)}
+function mWalk(x,y){return scene==='mine'?walkMine(x,y,0):scene==='dam'?walkDam(x,y,0):walkWild(x,y,0)}
 // ===== mỗi khung: bắt đầu chiêu từ trạng thái đuổi, chạy các trạng thái chiêu =====
 {const _u=updateBoar;updateBoar=function(dt){
  if(B.st!=='pounce')B.jz=0;

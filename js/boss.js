@@ -1,7 +1,7 @@
 // Boss Hoang Dã: Huyết Nha Lợn Vương (Luyện Khí Tầng 12) ở Huyết Nha Lĩnh, 5 Lợn Rừng tầng 10 hộ vệ.
 // Ai bước vào khu boss đều bị tấn công. Boss chết thì 2 phút sau hồi sinh cùng hộ vệ tại khu.
 const BZ={x:73.5*TL,y:35.5*TL,r:8.5*TL},BOSS_RESP=120,BOSS_NAME='Huyết Nha Lợn Vương';
-const inBossZone=(x,y,m=0)=>{const Z=scene==='mine'&&typeof MBZ!=='undefined'?MBZ:BZ,r=Z.r+m;return ((x-Z.x)/r)**2+((y-Z.y)/(r*(Z.k||.6)))**2<1};   // Mỏ Linh Thạch: khu boss Linh Mạch
+const inBossZone=(x,y,m=0)=>{const Z=scene==='dam'?DBZ:scene==='mine'&&typeof MBZ!=='undefined'?MBZ:BZ,r=Z.r+m;return ((x-Z.x)/r)**2+((y-Z.y)/(r*(Z.k||.6)))**2<1};   // Mỏ Linh Thạch: khu boss Linh Mạch
 const bossImg=loadImg('enemies/boss.webp'),bCrackImg=loadImg('fx/boss-crack.webp'),bSteamImg=loadImg('fx/boss-steam.webp'),bRoarImg=loadImg('fx/boss-roar.webp');
 const BOSS_CW=253,BOSS_CH=215,BOSS_K=.85;   // ô sheet boss (5 nhóm: đứng, đi, chạy, gầm, gục × 3 hướng), tỉ lệ vẽ
 const ROAR_R=230,ROAR_T=.9;                 // Gầm Chấn: bán kính, thời gian báo trước

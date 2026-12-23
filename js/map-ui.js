@@ -5,7 +5,7 @@ const fmBox=document.createElement('div');fmBox.id='fm';fmBox.hidden=true;
 fmBox.innerHTML='<div class="fmbox"><div class="fmbar"><span id="fmTitle"></span><button class="fmx" id="fmX" aria-label="Đóng">✕</button></div><div class="fmbody"><canvas id="fmCv"></canvas><div class="fmside" id="fmSide"></div></div></div>';
 document.body.appendChild(fmBox);
 const mmCv=document.getElementById('mmCv'),mmx=mmCv.getContext('2d'),fmCv=document.getElementById('fmCv'),fmx=fmCv.getContext('2d');
-const SC_NAME={home:'Gia Viên',town:'Thanh Vân Trấn',wild:'Hoang Dã',mine:'Mỏ Linh Thạch'};
+const SC_NAME={home:'Gia Viên',town:'Thanh Vân Trấn',wild:'Hoang Dã',mine:'Mỏ Linh Thạch',dam:'Hắc Thủy Đàm'};
 // ảnh nền bản đồ Hoang Dã: dựng một lần từ tileset (1 ô = 8px)
 let wildMini=null;
 function buildWildMini(){
@@ -16,6 +16,7 @@ function buildWildMini(){
 }
 function mapBg(){   // ảnh nền + số đơn vị thế giới trên mỗi điểm ảnh nền
  if(scene==='wild'){if(!wildMini)wildMini=buildWildMini();return wildMini?{img:wildMini,k:TL/8}:null}
+ if(scene==='dam')return {img:damMap(),k:DK};
  if(scene==='town')return townImg.complete?{img:townImg,k:TSC}:null;
  if(scene==='mine')return mineImg.complete?{img:mineImg,k:MSC}:null;
  return mapImg.complete?{img:mapImg,k:HW/2720}:null;
@@ -27,7 +28,8 @@ function mapMarks(){
   if(npcInit)for(const n of NPCS)if(!n.walk)m.push([n.k==='merchant'?'💰':n.k==='thuthu'?'📚':n.k==='danlao'?'🧓':'🔨',n.n,n.x,n.y-40,n.k==='thuthu'?'Bán tâm pháp':n.k==='merchant'?'Bán đan dược, mua yêu liệu':n.k==='danlao'?'Luyện đan':'Rèn binh khí']);
   m.push(['⛩️','Cổng Nam',1360*TSC,1500*TSC,'Về Gia Viên']);return m}
  if(scene==='mine')return [['🏮','Lán Thợ Mỏ',380*MSC,640*MSC,'Khu an toàn'],['⛩️','Lối ra Hoang Dã',1000*MSC,1500*MSC,'Về Bắc · Sơn Cốc'],[(()=>{const k=BOARS.find(b=>b.rock&&b.boss)||(MINE_B||[]).find(b=>b.boss);return k&&k.st==='dead'?'🪦':'💀'})(),'Linh Mạch · Khu boss',2330*MSC,760*MSC,'Thạch Giáp Thú Vương tầng 12 · 4 hộ vệ tầng 10 · linh khí ×2'],['⬇️','Lối xuống Mạch Sâu',1995*MSC,1180*MSC,'Sắp mở']];
- if(scene==='wild'){const m=[['⛩️','Lối về Gia Viên',47.5*TL,1.2*TL,'Cửa vào Hoang Dã'],['⛏️','Lối lên Mỏ Linh Thạch',79.5*TL,1.2*TL,'Bậc đá vách núi phía Bắc']];
+ if(scene==='dam'){const m=DGATE.map(g=>['🌀',g.n,g.dx,g.dy,'Về Hoang Dã']);const b=typeof MAC!=='undefined'&&MAC;m.push([b&&b.st==='dead'?'🪦':'💀','Huyền Đàm',DBZ.x,DBZ.y,!b?'Khu boss':b.st==='dead'?'Boss hồi sinh sau '+fmtT(MAC_RESP-b.ft):'Mặc Lân Mãng · Tầng 12 đang sống',1]);return m}
+ if(scene==='wild'){const m=[['⛩️','Lối về Gia Viên',47.5*TL,1.2*TL,'Cửa vào Hoang Dã'],['⛏️','Lối lên Mỏ Linh Thạch',79.5*TL,1.2*TL,'Bậc đá vách núi phía Bắc']].concat(DGATE.map(g=>['🌀','Hắc Thủy Đàm · '+g.n,g.x,g.y,'Khu tầng 6 trở lên']));
   const b=typeof BOSS!=='undefined'&&BOSS;m.push([b&&b.st==='dead'?'🪦':'💀','Huyết Nha Lĩnh',BZ.x,BZ.y,!b?'Khu boss':b.st==='dead'?'Boss hồi sinh sau '+fmtT(BOSS_RESP-b.ft):BOSS_NAME+' · Tầng 12 đang sống',1]);return m}
  return [['🪨','Đá Linh Căn',STONE.x,STONE.y,'Khai mở linh căn'],['🪵','Mộc Nhân',DUM.x,DUM.y,'Luyện Tấn Công'],
   ['⛩️','Cổng Nam',680*MS,735*MS,'Ra Hoang Dã'],['🏯','Lối lên Thanh Vân Trấn',724*MS,40*MS,'Đường núi phía Bắc']];
@@ -48,13 +50,16 @@ function drawMapView(g,cw,ch,cx,cy,sc,full){
    g.fillStyle=b.guard?'#ff4040':b.lv>=4?'#ff9a5a':'#e07060';g.beginPath();g.arc(x,y,full?2.6:2,0,7);g.fill()}
   if(full){g.font='bold 12px system-ui';g.textAlign='center';for(const [n,tx,ty] of WILD_REG){g.lineWidth=3;g.strokeStyle='rgba(0,0,0,.7)';g.strokeText(n,X(tx*TL),Y(ty*TL));g.fillStyle='#e6f2ef';g.fillText(n,X(tx*TL),Y(ty*TL))}}
  }
+ if(scene==='dam'){g.save();g.strokeStyle='rgba(255,60,50,.85)';g.lineWidth=full?2.5:1.5;g.setLineDash([5,4]);g.beginPath();g.ellipse(X(DBZ.x),Y(DBZ.y),DBZ.r*sc,DBZ.r*DBZ.k*sc,0,0,7);g.stroke();g.restore();
+  for(const b of BOARS){if(b.st==='dead'||b.boss||b.hid||b.yt==='xac')continue;g.fillStyle='#ff9a5a';g.beginPath();g.arc(X(b.x),Y(b.y),full?2.6:2,0,7);g.fill()}
+  if(full){g.font='bold 11px system-ui';g.textAlign='center';for(const s of DISL)if(s[0]&&s[0]!=='Huyền Đàm'){g.lineWidth=3;g.strokeStyle='rgba(0,0,0,.75)';g.strokeText(s[0],X(s[1]*TL),Y(s[2]*TL)+(s[2]<6?14:0));g.fillStyle='#d8f0ee';g.fillText(s[0],X(s[1]*TL),Y(s[2]*TL)+(s[2]<6?14:0))}}}
  if(scene==='mine'){for(const n of ONODES){if(!n.st)continue;g.fillStyle=n.k==='linh'?'#8fe0ff':n.k==='huyet'?'#ff5a5a':'#e8c890';g.fillRect(X(n.x)-(full?2.5:1.8),Y(n.y)-(full?2.5:1.8),full?5:3.6,full?5:3.6)}
   for(const b of BOARS){if(b.st==='dead'||b.hid)continue;g.fillStyle=b.boss?'#ff2020':b.guard?'#ff4040':'#ff9a5a';g.beginPath();g.arc(X(b.x),Y(b.y),b.boss?(full?5:3.6):(full?2.6:2),0,7);g.fill()}
   g.save();g.strokeStyle='rgba(255,60,50,.85)';g.lineWidth=full?2.5:1.5;g.setLineDash([5,4]);g.fillStyle='rgba(160,20,20,.2)';g.beginPath();g.ellipse(X(MBZ.x),Y(MBZ.y),MBZ.r*sc,MBZ.r*MBZ.k*sc,0,0,7);g.fill();g.stroke();g.restore()}
  if(scene==='town'&&npcInit)for(const n of NPCS)if(n.walk){g.fillStyle='#bfe6dc';g.beginPath();g.arc(X(n.x),Y(n.y),full?2.4:1.8,0,7);g.fill()}
  const fs=full?16:12;g.textAlign='center';g.textBaseline='middle';
  for(const [ic,n,x,y,sub,boss,up] of mapMarks().map(m=>m.length<6?m.concat([0,0]):m)){const px=X(x),py=Y(y),ly=py+(n.length&&/Thương Nhân|Đan Lão|Thợ Rèn/.test(n)?-fs*.95:fs*.95);if(px<-10||py<-10||px>cw+10||py>ch+10)continue;
-  if(boss&&BOSS&&BOSS.st!=='dead'){g.fillStyle='rgba(255,40,40,'+(.3+.25*Math.sin(t0*5))+')';g.beginPath();g.arc(px,py,fs*.9,0,7);g.fill()}
+  if(boss&&(scene==='dam'?typeof MAC!=='undefined'&&MAC&&MAC.st!=='dead':BOSS&&BOSS.st!=='dead')){g.fillStyle='rgba(255,40,40,'+(.3+.25*Math.sin(t0*5))+')';g.beginPath();g.arc(px,py,fs*.9,0,7);g.fill()}
   g.font=fs+'px system-ui';g.fillText(ic,px,py);
   if(full){g.font='bold 11px system-ui';g.lineWidth=3;g.strokeStyle='rgba(0,0,0,.75)';g.strokeText(n,px,ly);g.fillStyle='#ffe2a0';g.fillText(n,px,ly)}}
  g.textBaseline='alphabetic';
@@ -67,10 +72,10 @@ function updateMinimap(dt){
  mmT-=dt;if(mmT>0)return;mmT=.08;
  const r=mmBox.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);
  if(mmDpr!==d||mmCv.width!==Math.round(r.width*d)){mmDpr=d;mmCv.width=Math.round(r.width*d);mmCv.height=Math.round(r.height*d)}
- const cw=mmCv.width,ch=mmCv.height,span=scene==='wild'?3000:scene==='town'||scene==='mine'?2000:W;   // khung nhìn quanh bản thân (đơn vị thế giới)
+ const cw=mmCv.width,ch=mmCv.height,span=scene==='wild'||scene==='dam'?3000:scene==='town'||scene==='mine'?2000:W;   // khung nhìn quanh bản thân (đơn vị thế giới)
  const sc=cw/span;let cx=P.x,cy=P.y;if(scene==='home'){cx=W/2;cy=H/2}
  mmx.setTransform(1,0,0,1,0,0);mmx.save();mmx.scale(1,1);drawMapView(mmx,cw,ch,cx,cy,sc,false);mmx.restore();
- setTxt(document.getElementById('mmName'),scene==='wild'&&curR?curR.split(' · ')[1]||curR:SC_NAME[scene]);
+ setTxt(document.getElementById('mmName'),scene==='wild'&&curR?curR.split(' · ')[1]||curR:scene==='dam'&&damR?damR.split(' · ')[0]:SC_NAME[scene]);
 }
 // ===== bản đồ lớn =====
 function openFullMap(){
@@ -85,6 +90,7 @@ function renderFullMap(){
  fmx.setTransform(d,0,0,d,0,0);drawMapView(fmx,w,h,W/2,H/2,w/W,true);
  const rows=mapMarks().map(([ic,n,,,sub,boss])=>'<div class="fmr'+(boss?(BOSS&&BOSS.st==='dead'?' dead':' boss'):'')+'"><i>'+ic+'</i><span><b>'+n+'</b><small>'+sub+'</small></span></div>');
  if(scene==='mine')rows.push('<div class="fmr"><i>🟧</i><span><b>Mạch quặng</b><small>Vàng: sắt, đồng · xanh: linh thạch · đỏ: huyết tinh</small></span></div>','<div class="fmr"><i>🔴</i><span><b>Thạch Giáp Thú</b><small>Đỏ: hộ vệ tầng 10 · đỏ lớn: Thạch Giáp Thú Vương</small></span></div>');
+ if(scene==='dam')rows.push('<div class="fmr"><i>🏖️</i><span><b>Bãi cát thủy triều</b><small>Nước rút 40 giây mỗi 100 giây: đi nhanh như đường</small></span></div>','<div class="fmr"><i>🔴</i><span><b>Yêu thú</b><small>Tầng 6 đến 11, càng về nam càng mạnh</small></span></div>');
  if(scene==='wild')rows.push('<div class="fmr"><i>🔴</i><span><b>Yêu thú</b><small>Chấm cam: tầng 4 trở lên · đỏ: hộ vệ boss</small></span></div>');
  setHtml(document.getElementById('fmSide'),rows.join(''));
  requestAnimationFrame(renderFullMap);

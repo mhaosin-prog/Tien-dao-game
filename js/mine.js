@@ -22,7 +22,7 @@ const MBZ={x:2330*MSC,y:825*MSC,r:290*MSC,k:.63},KING_RESP=150;
  const hm=b.boss?4:b.guard?1.3:1.6,dm=b.boss?1.4:b.guard?1.35:1.7;b.max=b.hp=Math.round(b.max*hm);b.def=Math.round(b.def*dm);b.atk=Math.round(b.atk*(b.boss?1.15:1.1));b.sc=b.boss?1.4:b.guard?1.35:Math.min(1.35,1.12+.04*(L-4))}}
 const newKing=()=>{const o=Object.assign(newBoar(MBZ.x,MBZ.y),{rock:1,boss:1,hx:MBZ.x,hy:MBZ.y,dir:'down'});setBoarLv(o,12);return o};
 const newRGuard=i=>{const a=i/4*6.283+.785,x=MBZ.x+Math.cos(a)*300,y=MBZ.y+Math.sin(a)*170,o=Object.assign(newBoar(x,y),{rock:1,guard:1,hx:x,hy:y,dir:'down'});setBoarLv(o,10);return o};
-let MINE_B=ROCK_SP.map(([x,y,a,b])=>{const o=Object.assign(newBoar(x*MSC,y*MSC),{rock:1,hx:x*MSC,hy:y*MSC,la:a,lb:b,dir:'left'});setBoarLv(o,a+((Math.random()*(b-a+1))|0));return o}).concat([newKing(),newRGuard(0),newRGuard(1),newRGuard(2),newRGuard(3)]),MINE_D=[],WILD_B=null,WILD_D=null;
+let MINE_B=ROCK_SP.map(([x,y,a,b])=>{const o=Object.assign(newBoar(x*MSC,y*MSC),{rock:1,hx:x*MSC,hy:y*MSC,la:a,lb:b,dir:'left'});setBoarLv(o,a+((Math.random()*(b-a+1))|0));return o}).concat([newKing(),newRGuard(0),newRGuard(1),newRGuard(2),newRGuard(3)]),MINE_D=[],WILD_B=null,WILD_D=null,WILD_YG=[];
 function rockDeadTick(){   // hồi sinh tại chỗ canh khi người chơi đã đi xa
  if(B.ft<35||Math.hypot(B.hx-P.x,B.hy-P.y)<520)return;
  B.x=B.hx;B.y=B.hy;setBoarLv(B,B.la+((Math.random()*(B.lb-B.la+1))|0));B.st='idle';B.tm=1.5;B.dir='down';B.fin=.6;B.kb=0;B.stun=0;B.burn=null;B.slow=0;B.frz=0;B.par=0;B.skCd=2}
@@ -41,9 +41,10 @@ function kingDeadTick(){if(B.ft<KING_RESP)return;   // vua hồi sinh cùng 4 h�
  if(Math.random()<YD_P[Math.min(12,L)])add('yeu-dan-1',1);if(Math.random()<.5)add(STONE_ID,2+((Math.random()*4)|0))}}
 // đổi bầy yêu thú và đồ rơi trên đất khi ra / vào mỏ
 function mineSwap(from,to){
- if(to==='mine'&&from!=='mine'){WILD_B=BOARS.splice(0);WILD_D=DROPS.splice(0);BOARS.push(...MINE_B);DROPS.push(...MINE_D)}
- else if(from==='mine'&&to!=='mine'){MINE_B=BOARS.splice(0);MINE_D=DROPS.splice(0);if(WILD_B){BOARS.push(...WILD_B);DROPS.push(...WILD_D)}}
- else return;
+ const kd=s=>s==='mine'||s==='dam'?s:'wild',a=kd(from),b=kd(to);if(a===b)return;
+ const o=BOARS.splice(0),d=DROPS.splice(0),yg=YG.splice(0);if(a==='mine'){MINE_B=o;MINE_D=d}else if(a==='dam'){DAM_B=o;DAM_D=d;DAM_YG.push(...yg)}else{WILD_B=o;WILD_D=d;WILD_YG=yg}
+ if(b==='mine'){BOARS.push(...MINE_B);DROPS.push(...MINE_D)}else if(b==='dam'){BOARS.push(...DAM_B);DROPS.push(...DAM_D);YG.push(...DAM_YG.splice(0))}else if(WILD_B){BOARS.push(...WILD_B);DROPS.push(...WILD_D);YG.push(...WILD_YG);WILD_B=null}
+ YP.length=YZ.length=YL.length=0;if(typeof macClear==='function')macClear();
  TGT.b=null;TGT.t=0;TGT.lock=0;if(typeof E2!=='undefined')E2.length=0;if(typeof ES!=='undefined')ES.wall=null;if(typeof MSK!=='undefined')MSK.length=0;P.mine=null;
 }
 // ===== đào quặng =====

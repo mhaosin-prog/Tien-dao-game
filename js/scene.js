@@ -3,7 +3,9 @@ const FD={t:0,to:null,sw:0},banner={t:0,s:''};let gdt=0;
 function goScene(to){if(!FD.to){FD.to=to;FD.t=0;FD.sw=0}}
 function switchScene(to){
  const from=scene;if(typeof mineSwap==='function')mineSwap(from,to);scene=to;
- if(to==='wild'&&from==='mine'){W=WW;H=WH;P.x=79.5*TL;P.y=1.6*TL;P.dir='down';banner.s='Hoang Dã · Bắc · Sơn Cốc'}
+ if(to==='wild'&&from==='dam'){const g=DGATE[damG];W=WW;H=WH;P.x=g.ox;P.y=g.oy;P.dir=['right','up','left'][damG];banner.s='Hoang Dã · Nam · Sông Suối'}
+ else if(to==='dam'){damEnter();const g=DGATE[from==='wild'?damG:1];W=DWW;H=DWH;P.x=g.dx;P.y=g.dy+175;P.dir='down';banner.s='Hắc Thủy Đàm';damR=''}
+ else if(to==='wild'&&from==='mine'){W=WW;H=WH;P.x=79.5*TL;P.y=1.6*TL;P.dir='down';banner.s='Hoang Dã · Bắc · Sơn Cốc'}
  else if(to==='mine'){W=MNW;H=MNH;P.x=MINE_IN.x;P.y=MINE_IN.y;P.dir='up';banner.s='Mỏ Linh Thạch';mnZone='Mỏ Ngoài'}
  else if(to==='wild'){W=WW;H=WH;P.x=47.5*TL;P.y=1.6*TL;P.dir='down';banner.s='Hoang Dã · Yêu thú lai vãng'}
  else if(to==='town'){W=TW;H=TH;P.x=TOWN_IN.x;P.y=TOWN_IN.y;P.dir='up';banner.s='Thanh Vân Trấn'}
@@ -22,6 +24,7 @@ function checkPortal(){
  else if(scene==='town'&&P.y>TOWN_OUT_Y)goScene('home');
  else if(scene==='wild'&&P.y<.9*TL)goScene(P.x>60*TL?'mine':'home');
  else if(scene==='mine'&&P.y>1536*MSC)goScene('wild');
+ else if(scene==='wild'||scene==='dam')for(const g of DGATE){const w=scene==='wild';if(Math.hypot(P.x-(w?g.x:g.dx),(P.y-(w?g.y:g.dy))*1.5)<52){damG=g.i;goScene(w?'dam':'wild');break}}
 }
 function drawHUD2(){
  if(banner.t>0){ctx.globalAlpha=Math.min(1,banner.t,3-banner.t+.0)*1;ctx.font='bold 16px system-ui';ctx.textAlign='center';
