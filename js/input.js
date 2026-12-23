@@ -56,3 +56,5 @@ const skEnd=e=>{if(e.pointerId!==skId)return;skId=null;skillRelease();skPadHide(
 skillBtn.addEventListener('pointerup',skEnd);skillBtn.addEventListener('pointercancel',skEnd);skillBtn.addEventListener('lostpointercapture',skEnd);
 addEventListener('keyup',e=>{if(e.key==='l'||e.key==='L'||e.key==='u'||e.key==='U')skillRelease()});
 addEventListener('blur',()=>{if(P.aiming){skillRelease();skPadHide()}});
+// giữ lâu lên ảnh, nút: điện thoại không bật bảng "Tải hình ảnh xuống" chen ngang lúc đang giữ để ngắm hay đổi ô nhanh
+addEventListener('contextmenu',e=>{if(!(e.target.closest&&e.target.closest('input,textarea')))e.preventDefault()});
