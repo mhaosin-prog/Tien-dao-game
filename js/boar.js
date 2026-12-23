@@ -73,7 +73,7 @@ function updateBoar(dt){
  if(B.st==='dead'){
   B.ft+=dt;
   if(!B.fallen&&B.ft>=.5){B.fallen=1;dust(B.x,B.y-2,10,0,0,90,1.3);grass(B.x,B.y,6,0,120);if(nearP())SFX.play('fall')}   // đổ xuống đất
-  if(B.boss||B.guard){if(B.boss&&B.rock)kingDeadTick();else if(B.boss&&B.ft>BOSS_RESP)bossRespawn();return}
+  if(B.nest&&!B.rock){if(B.ft>90&&!B.tc&&Math.hypot(B.hx-P.x,B.hy-P.y)>620)nestRespawn(B);return}
   if(B.wolf){wolfDeadTick();return}if(B.rock){rockDeadTick();return}   // khu boss: hộ vệ hồi sinh cùng boss
   if(B.ft>6){B.st='idle';B.tm=1.5;B.dir='down';B.fin=.6;B.kb=0;B.stun=0;
    boarSpot(B);
@@ -93,11 +93,11 @@ function updateBoar(dt){
   }
   if(B.hp>=B.max*.6){B.st='idle';B.tm=1}
   return}
- const elite=B.boss||B.guard;
+ const elite=(B.boss||B.guard)&&!B.tc;
  const aggro=!stealthOn()&&(elite?P.ko<=0&&inBossZone(P.x,P.y):P.ko<=0&&d<(B.wolf?190:150)&&!BUFF['an-tuc']);   // khu boss: ai vào cũng bị tấn công; Ẩn Tức Đan chỉ qua mặt lợn thường
  if(B.st==='idle'){B.tm-=dt;if(aggro){B.st='chase';B.dir=boarDir(dx,dy);floats.push({x:B.x,y:B.y-BSH-12,t:.7,s:'!',c:'#ff6a6a'})}
   else if(B.tm<=0){B.st='move';B.tm=1.2+Math.random()*1.2;const a=Math.random()*6.28;B.wx=Math.cos(a);B.wy=Math.sin(a);
-   if((elite&&Math.hypot(B.hx-B.x,B.hy-B.y)>110)||(B.wolf&&B.pk&&Math.hypot(B.pk.hx-B.x,B.pk.hy-B.y)>260)){if(B.wolf){B.hx=B.pk.hx;B.hy=B.pk.hy}const n=Math.hypot(B.hx-B.x,B.hy-B.y);B.wx=(B.hx-B.x)/n;B.wy=(B.hy-B.y)/n}   // canh quanh chỗ đứng
+   if((elite&&Math.hypot(B.hx-B.x,B.hy-B.y)>110)||(B.nest&&!B.tc&&Math.hypot(B.hx-B.x,B.hy-B.y)>260)||(B.wolf&&B.pk&&Math.hypot(B.pk.hx-B.x,B.pk.hy-B.y)>260)){if(B.wolf){B.hx=B.pk.hx;B.hy=B.pk.hy}const n=Math.hypot(B.hx-B.x,B.hy-B.y);B.wx=(B.hx-B.x)/n;B.wy=(B.hy-B.y)/n}   // canh quanh chỗ đứng
    B.dir=boarDir(B.wx,B.wy)}}
  else if(B.st==='move'){B.tm-=dt;mv(B.wx,B.wy,B.wolf?50:38);
   if(aggro){B.st='chase';floats.push({x:B.x,y:B.y-BSH-12,t:.7,s:'!',c:'#ff6a6a'})}
@@ -208,7 +208,7 @@ function drawTargetHUD(cx,y){
  ctx.beginPath();ctx.roundRect?ctx.roundRect(x,y,w,h,10):ctx.rect(x,y,w,h);ctx.fill();ctx.stroke();
  const ax=x+22,ay=y+h/2;   // avatar tròn: mặt lợn rừng (khung đứng yên, hướng xuống)
  ctx.save();ctx.beginPath();ctx.arc(ax,ay,17,0,7);ctx.fillStyle='#2a3a36';ctx.fill();ctx.clip();
- if(b.yt)ytAvatar(b,ax,ay);else if(b.rock&&b.boss){if(kingImg.complete)ctx.drawImage(kingImg,78,70,100,100,ax-19,ay-17,38,38)}else if(b.boss){if(bossImg.complete)ctx.drawImage(bossImg,62,22,128,128,ax-19,ay-17,38,38)}else if(b.rock){if(rockImg.complete)ctx.drawImage(rockImg,84,46,100,100,ax-19,ay-17,38,38)}else if(b.wolf){if(wolfImg.complete)ctx.drawImage(wolfImg,72,14,92,92,ax-19,ay-17,38,38)}else if(boarImg.complete)ctx.drawImage(boarImg,52,18,106,106,ax-19,ay-17,38,38);ctx.restore();
+ if(b.yt)ytAvatar(b,ax,ay);else if(b.rock&&b.boss){if(kingImg.complete)ctx.drawImage(kingImg,78,70,100,100,ax-19,ay-17,38,38)}else if(b.boss){if(bossImg.complete)ctx.drawImage(bossImg,62,22,128,128,ax-19,ay-17,38,38)}else if(b.rock){if(rockImg.complete)ctx.drawImage(rockImg,84,46,100,100,ax-19,ay-17,38,38)}else if(b.wolf&&b.tc&&SOI2.complete)ctx.drawImage(SOI2,90,122,110,110,ax-19,ay-17,38,38);else if(b.wolf){if(wolfImg.complete)ctx.drawImage(wolfImg,72,14,92,92,ax-19,ay-17,38,38)}else if(boarImg.complete)ctx.drawImage(boarImg,52,18,106,106,ax-19,ay-17,38,38);ctx.restore();
  ctx.beginPath();ctx.arc(ax,ay,17,0,7);ctx.strokeStyle=col;ctx.lineWidth=2;ctx.stroke();
  ctx.textAlign='left';ctx.textBaseline='alphabetic';ctx.font='bold 11.5px system-ui';ctx.fillStyle='#fff';const nm=bName(b);ctx.fillText(nm,x+46,y+15);
  const nw=ctx.measureText(nm+' ').width;ctx.fillStyle=col;ctx.font='bold 10.5px system-ui';ctx.fillText(b.tc?'· Trúc Cơ':'· Luyện Khí Tầng '+b.lv,x+46+nw,y+15);

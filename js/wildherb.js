@@ -1,4 +1,4 @@
-// Dược liệu mọc hoang ở Hoang Dã: Nhất Phẩm mọc rải rác khắp nơi; Nhị Phẩm hiếm, chỉ mọc trong khu boss Huyết Nha Lĩnh.
+// Dược liệu mọc hoang ở Hoang Dã: Nhất Phẩm mọc rải rác khắp nơi; Nhị Phẩm hiếm, mọc ở ổ lợn Huyết Nha Lĩnh và vùng sâu hai map (trucco.js).
 // Lại gần bấm "🌿 Hái …" để hái. Hái xong chỗ khác sẽ mọc lại sau một lúc.
 const WHERB=[],WH_MAX=14,WH_RESP=25,WH2_TRY=45,WH2_P=.3;
 let whT=0,wh2T=WH2_TRY,whAct=null;

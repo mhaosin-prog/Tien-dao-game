@@ -8,7 +8,7 @@ const GSETS=[
   pn:{ao:'Lang Bì Giáp',quan:'Lang Bì Khố',giay:'Lang Bì Hài',gang:'Lang Bì Thủ Sáo',kiem:'Lang Nha Kiếm',thuong:'Lang Nha Thương'}},
  {k:'hac',n:'Hắc Thiết',tm:1.8,pm:3,mat:'quặng sắt, da lợn rừng',b2:'Phòng Thủ +20%, Kháng Hiệu Ứng +5%',b4:'Sinh Lực dưới 30%: hiện khiên bằng 15% Sinh Lực tối đa (mỗi 60 giây)',
   pn:{ao:'Hắc Thiết Giáp',quan:'Hắc Thiết Khố',giay:'Hắc Thiết Ngoa',gang:'Hắc Thiết Thủ Sáo',kiem:'Hắc Thiết Kiếm',thuong:'Hắc Thiết Thương'}},
- {k:'huyet',n:'Huyết Nha',tm:3,pm:8,mat:'nguyên liệu boss Huyết Nha Lĩnh',b2:'Tấn Công +15%, hút máu 3% sát thương',b4:'Hạ yêu thú: Cuồng Huyết 5 giây, Tấn Công +25%, Tốc Độ +15',
+ {k:'huyet',n:'Huyết Nha',tm:3,pm:8,mat:'nguyên liệu yêu thú Trúc Cơ, Huyết Tinh Thạch',b2:'Tấn Công +15%, hút máu 3% sát thương',b4:'Hạ yêu thú: Cuồng Huyết 5 giây, Tấn Công +25%, Tốc Độ +15',
   pn:{ao:'Huyết Nha Chiến Giáp',quan:'Huyết Nha Khố',giay:'Huyết Nha Ngoa',gang:'Huyết Nha Quyền Sáo',kiem:'Huyết Nha Kiếm',thuong:'Huyết Nha Thương'}},
 ];
 // ===== chỉ số trang bị =====

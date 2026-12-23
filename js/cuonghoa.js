@@ -25,7 +25,7 @@ function dbWear(slot,n=1){const id=EQUIP[slot],it=id&&ITEMS[id];if(!it||!it.inst
 {const _p=hurtPlayer;hurtPlayer=function(d,x,y){const h0=P.hp;_p(d,x,y);if(P.hp<h0&&++dbA>=3){dbA=0;const S=[0,1,3,4];for(let i=0,n=0;i<4&&n<2;i++){dbSlot=(dbSlot+1)%4;if(dbWear(S[dbSlot]))n++}}}}
 // ===== vật phẩm =====
 for(const [id,name,type,sell,price,desc,extra] of [
- ['ch-thach','Cường Hóa Thạch','Vật liệu cường hóa',5,0,'Viên đá đúc từ nguyên liệu yêu thú và khoáng thạch, dùng để thêm sao cho trang bị. Nung ở Thợ Rèn hoặc Lò Rèn, boss cũng rơi.',{}],
+ ['ch-thach','Cường Hóa Thạch','Vật liệu cường hóa',5,0,'Viên đá đúc từ nguyên liệu yêu thú và khoáng thạch, dùng để thêm sao cho trang bị. Nung ở Thợ Rèn hoặc Lò Rèn, yêu thú Trúc Cơ và boss cũng rơi.',{}],
  ['ho-khi-phu','Hộ Khí Phù','Phù lục hộ khí',40,150,'Dán lên trang bị trước khi cường hóa từ 7 sao trở lên: thất bại sẽ không bị trừ sao. Dùng một lần, thành công hay thất bại đều tiêu hao.',{}],
  ['bo-sua','Bộ Đồ Sửa','Đồ nghề',15,60,'Búa nhỏ, kìm và ít quặng vụn. Dùng ở đâu cũng được: mọi món đang mặc hồi 40 độ bền.',{use:1,useTxt:'🛠️ Sửa Đồ Đang Mặc',fixkit:1}]])
  ITEMS[id]=Object.assign({id,k:id,name,type,cat:'yeu',grade:'Nhất Giai',icon:'assets/items/'+id+'.png',sell,price,main:id==='bo-sua'?['Hồi độ bền','+40 mỗi món']:id==='ho-khi-phu'?['Công dụng','Giữ sao']:['Dùng để','Cường hóa'],

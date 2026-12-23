@@ -35,7 +35,7 @@ const KDT_PRICE={lang:40,hac:140,huyet:0};
 for(const s of FG_SETS){const S=GSETS.find(x=>x.k===s),drop=s==='huyet';for(const p of FG_P){const id='kdt-'+s+'-'+p;
  ITEMS[id]={id,name:'Tàn Đồ · '+S.pn[p],cat:'phuong',type:'Khí Đồ · Tàn Đồ (25%)',grade:s==='huyet'?'Tam Phẩm':s==='hac'?'Nhị Phẩm':'Nhất Phẩm',icon:'assets/forge/kdf-'+s+'-1.png',kdt:{s,p},
   price:KDT_PRICE[s],sell:drop?120:Math.round(KDT_PRICE[s]*.3),main:['Ghép vào','Khí Đồ '+S.pn[p]],
-  sub:[['Mỗi mảnh','+25% Khí Đồ'],['Linh Hồn cần',FG_REQ[s]+' (Luyện Khí Tầng '+FG_LKN[s]+')'],['Nguyên liệu',matTxt(fgMat(s,p))],['Nguồn',drop?'Huyết Nha Lợn Vương, Thạch Giáp Thú Vương':'Thợ Rèn']],sec2:'✦ Thông tin',
+  sub:[['Mỗi mảnh','+25% Khí Đồ'],['Linh Hồn cần',FG_REQ[s]+' (Luyện Khí Tầng '+FG_LKN[s]+')'],['Nguyên liệu',matTxt(fgMat(s,p))],['Nguồn',drop?'Yêu thú Trúc Cơ, Mặc Lân Mãng':'Thợ Rèn']],sec2:'✦ Thông tin',
   desc:'Một mảnh bản vẽ rèn '+S.pn[p]+'. Ghép đủ 4 mảnh thành Khí Đồ Hoàn Mỹ. Khí Đồ càng đầy, tỉ lệ rèn càng cao và càng ra được phẩm cao: 50% tới Trung Phẩm, 75% tới Thượng Phẩm, Hoàn Mỹ mới có thể ra Cực Phẩm.',use:1,useTxt:'📜 Ghép Tàn Đồ'}}}
 function kdLearn(id){const {s,p}=ITEMS[id].kdt,k=s+'-'+p,n=P.kdk[k]||0,S=GSETS.find(x=>x.k===s);
  if(n>=4){toast('Khí Đồ '+S.pn[p]+' đã Hoàn Mỹ');return false}

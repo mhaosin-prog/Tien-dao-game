@@ -39,7 +39,7 @@ function khiPage(k){if(!k)return '<div class="bkhint">Chọn một Khí Đồ b�
   '<img class="kdimg" src="'+withVer('assets/forge/kdf-'+s+'-'+n+'.png')+'" alt="">'+
   '<div class="bkp"><i>Chỉ số chính (1 trong):</i> '+T.gear.opts+'</div>'+
   '<ol class="bkl">'+Object.keys(m).map(id=>'<li><img src="'+withVer(ITEMS[id].icon)+'" alt=""><span>'+m[id]+' '+ITEMS[id].name+'</span><i>Có '+invN(id)+'</i></li>').join('')+'</ol>'+
-  (n<4?'<div class="bkp">Còn '+(4-n)+' mảnh Tàn Đồ nữa để thành Hoàn Mỹ. '+(drop?'Săn boss để nhặt thêm.':'Mua ở Thợ Rèn.')+'</div>':'<div class="bkp ok">✦ Khí Đồ Hoàn Mỹ · có thể rèn ra Cực Phẩm</div>')}
+  (n<4?'<div class="bkp">Còn '+(4-n)+' mảnh Tàn Đồ nữa để thành Hoàn Mỹ. '+(drop?'Săn Mặc Lân Mãng, yêu thú Trúc Cơ để nhặt thêm.':'Mua ở Thợ Rèn.')+'</div>':'<div class="bkp ok">✦ Khí Đồ Hoàn Mỹ · có thể rèn ra Cực Phẩm</div>')}
 function phuPage(k){if(!k)return '<div class="bkhint">Chọn một Phù Đồ bên trái để xem.</div>';const d=PHD[k],n=pdN(k),ic=ITEMS['phu-'+k+'-0'].icon;
  if(!n)return '<div class="bkhd"><img class="dark" src="'+ic+'" alt=""><div><b>???</b><small>Phù Lục Nhất Phẩm</small></div></div><div class="bkp">Chưa có mảnh Tàn Phù Đồ nào của lá phù này.</div><div class="bkp"><i>Gợi ý:</i> '+(d.shop?'Lão Thủ Thư bán Tàn Phù Đồ.':'Tàn Phù Đồ này chỉ rơi từ Huyết Nha Lợn Vương và Thạch Giáp Thú Vương.')+'</div>';
  const cap=KD_CAP[n];
@@ -48,9 +48,9 @@ function phuPage(k){if(!k)return '<div class="bkhint">Chọn một Phù Đồ b�
   '<div class="bkp"><i>Công dụng:</i> '+d.eff+'.</div>'+
   '<ol class="bkl">'+[0,1,2,3].map(q=>'<li'+(q>cap?' class="lock"':'')+'><span style="color:'+['#7a6a4a','#3a6a5a','#7a3ab0','#b07a10'][q]+'">'+GQ_N[q]+'</span><i>'+d.val[q]+(q>cap?' · 🔒':'')+'</i></li>').join('')+'</ol>'+
   '<div class="bkp">Nguyên liệu mỗi lá: 1 Giấy Phù Vàng · 1 Chu Sa · 1 lần bút lông.</div>'+
-  (n<4?'<div class="bkp">Còn '+(4-n)+' mảnh Tàn Phù Đồ nữa để thành Hoàn Mỹ. '+(d.shop?'Mua ở Lão Thủ Thư.':'Săn boss để nhặt thêm.')+'</div>':'<div class="bkp ok">✦ Phù Đồ Hoàn Mỹ · vẽ thuộc lòng có thể ra Cực Phẩm</div>')}
+  (n<4?'<div class="bkp">Còn '+(4-n)+' mảnh Tàn Phù Đồ nữa để thành Hoàn Mỹ. '+(d.shop?'Mua ở Lão Thủ Thư.':'Săn Mặc Lân Mãng, yêu thú Trúc Cơ để nhặt thêm.')+'</div>':'<div class="bkp ok">✦ Phù Đồ Hoàn Mỹ · vẽ thuộc lòng có thể ra Cực Phẩm</div>')}
 function herbPage(h){if(!h)return '<div class="bkhint">Chọn một dược liệu bên trái để xem.</div>';const it=ITEMS[h],seen=P.seenH[h],n2=h.includes('-n2-');
- const src=[];if(DL_HERBS.includes(h.slice(5)))src.push('Dược Lão bán');if(SEED_OF.includes(h.slice(5)))src.push('Trồng được ở Gia Viên');src.push(n2?'Mọc hiếm ở khu boss Huyết Nha Lĩnh':'Mọc ngoài Hoang Dã');
+ const src=[];if(DL_HERBS.includes(h.slice(5)))src.push('Dược Lão bán');if(SEED_OF.includes(h.slice(5)))src.push('Trồng được ở Gia Viên');src.push(n2?'Mọc hiếm ở Huyết Nha Lĩnh, vùng sâu Hoang Dã, Hắc Thủy Đàm':'Mọc ngoài Hoang Dã');
  if(!seen)return '<div class="bkhd"><img class="dark" src="'+withVer(it.icon)+'" alt=""><div><b>'+it.name+'</b><small>'+it.grade+'</small></div></div><div class="bkp">Chưa từng có trong Nhẫn Trữ Vật, hình dạng và công dụng còn là bí ẩn.</div><div class="bkp"><i>Gợi ý:</i> '+src.join(' · ')+'.</div>';
  const use=PILLS.filter(p=>p.recipe&&dpKnown(p.k).some(i=>p.recipe[i]===h));
  return '<div class="bkhd"><img src="'+withVer(it.icon)+'" alt=""><div><b>'+it.name+'</b><small>'+it.grade+' · Dược tính: '+it.main[1]+'</small><small>Giá: 💎 '+it.price+' · Thu mua 💎 '+it.sell+' · Đang có: '+invN(h)+'</small></div></div>'+

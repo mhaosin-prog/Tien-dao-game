@@ -16,8 +16,8 @@ function saveData(){
  for(const id of ids){const it=ITEMS[id];if(it&&it.inst)gear.push({id,t:it.tpl,mk:it.gear.mk,st:it.gear.st,sb:it.gear.subs,e:it.gear.e||0,d:gDur(it.gear),f:it.gear.f||{},b:it.gear.b||{}})}
  const buff={};for(const k in BUFF)if(!k.startsWith('phu-'))buff[k]=Math.round(BUFF[k]*10)/10;   // phù hộ thân, phân thân… chỉ tồn tại trong trận
  const cd={};for(const k in PCD)if(PCD[k]>0)cd[k]=PCD[k];
- const dead={};for(const b of allBoars())if((b.boss||b.guard)&&b.st==='dead')dead[bossTag(b)]=Math.round(b.ft);
- if(SAVE.boss)for(const k in SAVE.boss)if(!(k in dead))dead[k]=SAVE.boss[k];
+ const dead={};for(const b of allBoars())if((b.boss||b.guard)&&!b.tc&&b.st==='dead')dead[bossTag(b)]=Math.round(b.ft);
+ if(SAVE.boss)for(const k in SAVE.boss)if(k[0]==='d'&&!(k in dead))dead[k]=SAVE.boss[k];
  return {v:SV,ver:($('ver').textContent||'').replace('v',''),at:Date.now(),made:SAVE.made,play:Math.round(SAVE.play),sid:SAVE.sid,
   p,gear,gs:gSeq,inv:INV.concat(SAVE.lost),eq:EQUIP.slice(),buff,cd,dead,
   lt:DSP.map(s=>Math.ceil(s.cd)),sc:FD.to&&!FD.sw?FD.to:scene,x:FD.to&&!FD.sw?null:Math.round(P.x),y:Math.round(P.y),dir:P.dir,
@@ -74,7 +74,7 @@ function saveApply(d){
  setAvatar(P.av||null);
 }
 // boss đã hạ vẫn phải chờ đủ giờ mới hồi sinh, tải lại game không làm chúng sống lại
-function saveBosses(){if(!SAVE.boss)return;for(const b of allBoars()){if(!(b.boss||b.guard))continue;const k=bossTag(b);if(!(k in SAVE.boss))continue;
+function saveBosses(){if(!SAVE.boss)return;for(const b of allBoars()){if(!(b.boss||b.guard)||b.tc)continue;const k=bossTag(b);if(!(k in SAVE.boss))continue;
   Object.assign(b,{st:'dead',hp:0,ft:SAVE.boss[k],fallen:1,kb:0});delete SAVE.boss[k]}if(!Object.keys(SAVE.boss).length)SAVE.boss=null}
 {const _i=initBoss;initBoss=function(){_i();saveBosses()}}
 // ===== vào game =====

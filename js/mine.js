@@ -16,19 +16,15 @@ const ONODES=[['sat',1060,450],['sat',1146,1256],['sat',905,700],['dong',880,117
 function mineNodeBlock(x,y){for(const n of ONODES){const dx=(x-n.x)/44,dy=(y-n.y+4)/18;if(dx*dx+dy*dy<1)return true}return false}
 // ===== Thạch Giáp Thú =====
 const ROCK_SP=[[1000,640,4,5],[1132,1092,4,5],[1250,900,4,5],[1850,870,5,6],[1660,500,5,6],[1860,1280,6,7],[1720,1220,6,7]];
-// Linh Mạch: khu boss. Thạch Giáp Thú Vương tầng 12 + 4 Thạch Giáp Hộ Vệ tầng 10; chết thì sau KING_RESP giây hồi sinh cả nhóm
-const MBZ={x:2330*MSC,y:825*MSC,r:290*MSC,k:.63},KING_RESP=150;
+// Linh Mạch: ổ 5 Thạch Giáp Thú tầng 8–10. Thạch Giáp Thú Vương là dạng Trúc Cơ của chúng (trucco.js), không còn là boss đứng sẵn
+const MBZ={x:2330*MSC,y:825*MSC,r:290*MSC,k:.63};
 {const _s=setBoarLv;setBoarLv=function(b,L){_s(b,L);if(!b.rock)return;   // da đá dày: máu, giáp cao; chậm hơn lợn rừng
  const hm=b.boss?16:b.guard?2.6:1.6,dm=b.boss?1.4:b.guard?1.35:1.7;b.max=b.hp=Math.round(b.max*hm);b.def=Math.round(b.def*dm);b.atk=Math.round(b.atk*(b.boss?1.44:1.1));b.sc=b.boss?1.4:b.guard?1.35:Math.min(1.35,1.12+.04*(L-4))}}
-const newKing=()=>{const o=Object.assign(newBoar(MBZ.x,MBZ.y),{rock:1,boss:1,hx:MBZ.x,hy:MBZ.y,dir:'down'});setBoarLv(o,12);return o};
-const newRGuard=i=>{const a=i/4*6.283+.785,x=MBZ.x+Math.cos(a)*300,y=MBZ.y+Math.sin(a)*170,o=Object.assign(newBoar(x,y),{rock:1,guard:1,hx:x,hy:y,dir:'down'});setBoarLv(o,10);return o};
-let MINE_B=ROCK_SP.map(([x,y,a,b])=>{const o=Object.assign(newBoar(x*MSC,y*MSC),{rock:1,hx:x*MSC,hy:y*MSC,la:a,lb:b,dir:'left'});setBoarLv(o,a+((Math.random()*(b-a+1))|0));return o}).concat([newKing(),newRGuard(0),newRGuard(1),newRGuard(2),newRGuard(3)]),MINE_D=[],WILD_B=null,WILD_D=null,WILD_YG=[];
+const newRNest=i=>{const a=i/5*6.283-1.57,x=MBZ.x+Math.cos(a)*250,y=MBZ.y+Math.sin(a)*145,L=i?8+(i&1):10,o=Object.assign(newBoar(x,y),{rock:1,nest:1,hx:x,hy:y,la:L,lb:L,dir:'down'});setBoarLv(o,L);return o};
+let MINE_B=ROCK_SP.map(([x,y,a,b])=>{const o=Object.assign(newBoar(x*MSC,y*MSC),{rock:1,hx:x*MSC,hy:y*MSC,la:a,lb:b,dir:'left'});setBoarLv(o,a+((Math.random()*(b-a+1))|0));return o}).concat([0,1,2,3,4].map(newRNest)),MINE_D=[],WILD_B=null,WILD_D=null,WILD_YG=[];
 function rockDeadTick(){   // hồi sinh tại chỗ canh khi người chơi đã đi xa
- if(B.ft<35||Math.hypot(B.hx-P.x,B.hy-P.y)<520)return;
+ if(B.ft<(B.nest?90:35)||Math.hypot(B.hx-P.x,B.hy-P.y)<520)return;
  B.x=B.hx;B.y=B.hy;setBoarLv(B,B.la+((Math.random()*(B.lb-B.la+1))|0));B.st='idle';B.tm=1.5;B.dir='down';B.fin=.6;B.kb=0;B.stun=0;B.burn=null;B.slow=0;B.frz=0;B.par=0;B.skCd=2}
-function kingDeadTick(){if(B.ft<KING_RESP)return;   // vua hồi sinh cùng 4 hộ vệ
- for(const b of BOARS)if(b.rock&&(b.boss||b.guard)){const g=b.guard,hx=b.hx,hy=b.hy;for(const k in b)delete b[k];Object.assign(b,newBoar(hx,hy),{rock:1,hx,hy,fin:.6},g?{guard:1}:{boss:1});setBoarLv(b,g?10:12)}
- if(scene==='mine'&&Math.hypot(P.x-MBZ.x,P.y-MBZ.y)<1500){banner.s='Thạch Giáp Thú Vương đã tái xuất!';banner.t=3;shake(4,.3)}}
 {const _u=updateBoar;updateBoar=function(dt){
  if(B.rock&&!B.boss&&!B.guard&&B.st==='move'&&Math.hypot(B.hx-B.x,B.hy-B.y)>300){const n=Math.hypot(B.hx-B.x,B.hy-B.y);B.wx=(B.hx-B.x)/n;B.wy=(B.hy-B.y)/n;B.dir=boarDir(B.wx,B.wy)}   // không rời xa chỗ canh
  _u(dt)}}
@@ -36,7 +32,7 @@ function kingDeadTick(){if(B.ft<KING_RESP)return;   // vua hồi sinh cùng 4 h�
  let i=0;const add=(id,n)=>{const a=-1.2-Math.random()*.8+i*.9;i++;DROPS.push({id,n,x,y:y+4,vx:Math.cos(a)*70+(Math.random()-.5)*40,vy:Math.random()*30,z:0,vz:240+Math.random()*60,t:0})};
  if(B.boss){const A=(id,n)=>{const a=Math.random()*6.28,s=60+Math.random()*90;DROPS.push({id,n,x,y:y+4,vx:Math.cos(a)*s,vy:Math.sin(a)*s*.5,z:0,vz:260+Math.random()*80,t:0})};
   A('huyet-tinh',2);A('linh-khoang',4);A('quang-sat',4);A('quang-dong',3);for(let k=0;k<3;k++)A('yeu-dan-1',1);A(STONE_ID,40+((Math.random()*31)|0));return}
- if(B.guard){add('linh-khoang',1+(Math.random()<.5?1:0));add('quang-sat',2);if(Math.random()<.6)add('yeu-dan-1',1);if(Math.random()<.15)add('huyet-tinh',1);return}
+ if(B.nest){add('linh-khoang',1+(Math.random()<.5?1:0));add('quang-sat',2);if(Math.random()<.6)add('yeu-dan-1',1);if(Math.random()<.15)add('huyet-tinh',1);return}
  if(Math.random()<.65)add('quang-sat',1+(Math.random()<.4?1:0));if(Math.random()<.35)add('quang-dong',1);if(Math.random()<.22)add('linh-khoang',1);
  if(Math.random()<YD_P[Math.min(12,L)])add('yeu-dan-1',1);if(Math.random()<.5)add(STONE_ID,2+((Math.random()*4)|0))}}
 // đổi bầy yêu thú và đồ rơi trên đất khi ra / vào mỏ
@@ -54,7 +50,7 @@ function updateMine(dt){
  for(const n of ONODES){n.t+=dt;if(n.fin>0)n.fin-=dt;if(!n.st){n.rt-=dt;if(n.rt<=0){n.st=1;n.fin=.8}}}
  if(scene!=='mine'){setHid(mineBtn,true);P.mine=null;return}
  if(!FD.to){const z=mineZone(P.x,P.y);if(z!==mnZone){mnZone=z;banner.s='Mỏ Linh Thạch · '+z+(z==='Linh Mạch'?' · Linh khí ×2':z==='Lán Thợ Mỏ'?' · An toàn':'');banner.t=3}}
- if(!mnTip&&started){mnTip=1;toast('Mỏ Linh Thạch: Thạch Giáp Thú tầng 4–7 canh mỏ, Linh Mạch là khu boss Thạch Giáp Thú Vương tầng 12. Lại gần mạch quặng bấm ⛏️ để đào.')}
+ if(!mnTip&&started){mnTip=1;toast('Mỏ Linh Thạch: Thạch Giáp Thú tầng 4–7 canh mỏ, Linh Mạch là ổ của những con tầng 8–10. Lại gần mạch quặng bấm ⛏️ để đào.')}
  const ok=started&&!P.lock&&!P.ks&&P.ko<=0&&!FD.to;let best=null,bd=95;
  if(ok&&!P.mine)for(const n of ONODES){if(!n.st)continue;const d=Math.hypot(P.x-n.x,(P.y-n.y)*1.2);if(d<bd){bd=d;best=n}}
  updateDig(dt);mnAct=P.mine?null:best;setHid(mineBtn,!mnAct);

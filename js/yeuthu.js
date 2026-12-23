@@ -213,7 +213,7 @@ function safeTick(dt){if(!(P.safe>0))return;P.safe-=dt;P.dots=null;P.mezT=P.webT
 {const _d=drawRootFront;drawRootFront=function(){_d();if(!(P.safe>0))return;ctx.save();ctx.strokeStyle='rgba(150,240,220,'+(.35+.3*Math.sin(t0*8))*Math.min(1,P.safe)+')';ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(P.x,P.y-52,40,66,0,0,7);ctx.stroke();ctx.restore()}}
 // Yêu thú mạnh không theo ra vùng yếu: vượt ranh giới vùng của mình thì bỏ đuổi, quay vào sâu và hồi máu
 {const _u=updateBoar;updateBoar=function(dt){const b=B;
- if(scene==='wild'&&!b.boss&&!b.guard&&!b.fake&&b.yt!=='con'&&b.lv&&b.st!=='dead'){const sl=b.wolf?1:0;{const c=wCap(b.x,b.y);if(c<8&&b.lv-sl>c)b.back=3}
+ if(scene==='wild'&&(!b.boss||b.tc)&&!b.guard&&!b.fake&&b.yt!=='con'&&b.lv&&b.st!=='dead'){const sl=b.wolf?1:0;{const c=wCap(b.x,b.y);if(c<8&&b.lv-sl>c)b.back=3}
   if(b.back>0&&/^(chase|idle|move|hide)$/.test(b.st)&&!(b.stun>0)&&!(b.kb>0)){
    b.back-=dt;b.t+=dt;if(b.fl>0)b.fl-=dt;if(b.fin>0)b.fin-=dt;b.st='move';b.tm=.6;b.hid=0;boarStatus(dt);if(b.st==='dead')return;
    const dx=b.x-47.5*TL,dy=b.y-4.6*TL,a=Math.atan2(dy,dx)+Math.sin(b.t*.7+b.lv)*.7,ox=b.x,oy=b.y,sp=150*dt;b.wx=Math.cos(a);b.wy=Math.sin(a);b.x+=b.wx*sp;b.y+=b.wy*sp;resolve(b,ox,oy,1);b.dir=boarDir(b.wx,b.wy);b.face=b.wx<0?-1:1;b.hp=Math.min(b.max,b.hp+b.max*.12*dt);

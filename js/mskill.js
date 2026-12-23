@@ -90,8 +90,6 @@ function ring(x,y,r,k,a,fill){ctx.fillStyle='rgba(255,60,40,'+(.12+.2*a)+')';ctx
  ctx.fillStyle='rgba(255,80,50,.3)';ctx.beginPath();ctx.ellipse(x,y,r*fill,r*.6*fill,0,0,7);ctx.fill();
  ctx.strokeStyle='rgba(255,110,70,'+(.5+.4*Math.sin(t0*22))+')';ctx.lineWidth=2.5;ctx.beginPath();ctx.ellipse(x,y,r,r*.6,0,0,7);ctx.stroke()}
 {const _l=drawBoarLanes;drawBoarLanes=function(){_l();if(!FIGHT())return;
- if(scene==='mine'&&Math.abs(P.x-MBZ.x)<MBZ.r+1200&&Math.abs(P.y-MBZ.y)<MBZ.r+900){   // viền khu boss Linh Mạch
-  ctx.save();ctx.strokeStyle='rgba(120,220,255,.4)';ctx.lineWidth=5;ctx.setLineDash([22,16]);ctx.lineDashOffset=-t0*20;ctx.beginPath();ctx.ellipse(MBZ.x,MBZ.y,MBZ.r,MBZ.r*MBZ.k,0,0,7);ctx.stroke();ctx.restore()}
  for(const b of BOARS){if(b.st==='dead'||!KST[b.st])continue;const k=b.tt0?1-b.tt/b.tt0:0;
   if(b.st==='ptele'||b.st==='pounce')ring(b.tx,b.ty,64,1,k,b.st==='pounce'?1:k);
   else if(b.st==='stele')ring(b.tx,b.ty,SPIKE_R,1,k,k);
@@ -110,9 +108,6 @@ function ring(x,y,r,k,a,fill){ctx.fillStyle='rgba(255,60,40,'+(.12+.2*a)+')';ctx
    if(it<0){if(it>-.3){ctx.globalAlpha=1+it/.3;ctx.drawImage(mFallImg,0,0,320,320,e.x-s/2,e.y-s*.77-80,s,s);ctx.globalAlpha=1}}
    else ctx.drawImage(mFallImg,fr6(it,.9)*320,0,320,320,e.x-s/2,e.y-s*.77,s,s)}
   else if(e.k==='shatter'&&mDomeImg.complete){const s=460;ctx.globalAlpha=Math.max(0,1-e.t/.75);ctx.drawImage(mDomeImg,3*384,0,384,384,e.x-s/2,e.y-s*.78,s,s);ctx.globalAlpha=1}}
- const k=BOARS.find(b=>b.rock&&b.boss);
- if(k&&k.st==='dead'&&Math.hypot(P.x-MBZ.x,P.y-MBZ.y)<1100){const s=Math.max(0,Math.ceil(KING_RESP-k.ft)),tx='Thạch Giáp Thú Vương hồi sinh sau '+Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
-  ctx.font='bold 17px system-ui';ctx.textAlign='center';ctx.lineWidth=4;ctx.strokeStyle='rgba(0,0,0,.75)';ctx.fillStyle='#9fe8ff';ctx.strokeText(tx,MBZ.x,MBZ.y-200);ctx.fillText(tx,MBZ.x,MBZ.y-200)}
 }}
 // ===== vẽ Thạch Giáp Thú Vương =====
 const KT=document.createElement('canvas');KT.width=KGC;KT.height=KGH;const ktx=KT.getContext('2d');
@@ -120,6 +115,7 @@ function kingTint(sx,sy,col){ktx.globalCompositeOperation='source-over';ktx.clea
 function drawKing(){
  const row=B.dir==='down'?0:B.dir==='up'?1:2,st=B.st;let g=0,f=0,ox=0,al=1;const k=B.tt0?1-B.tt/B.tt0:0;
  if(st==='dead'){if(B.ft>4.4)return;g=4;f=B.ft<.3?0:B.ft<.65?1:B.ft<1.1?2:3;if(B.ft>3.2)al=Math.max(0,1-(B.ft-3.2)/1.2)}
+ else if(st==='tcc'){g=3;f=k<.6?0:1;ox=Math.sin(B.t*40)*1.5}
  else if(st==='kslamt'){g=3;f=k<.5?0:1;ox=Math.sin(B.t*40)*1.5}
  else if(st==='kslam'){g=3;f=k<.4?2:3}
  else if(st==='klinet'||st==='krain'){g=3;f=k<.35?0:1;ox=Math.sin(B.t*36)*1.2}
@@ -137,13 +133,13 @@ function drawKing(){
  if(B.dir==='left')ctx.scale(-1,1);
  if(kingImg.complete)ctx.drawImage(kingImg,sx,sy,KGC,KGH,-dw/2,top,dw,dh);
  if(B.fl>0){ctx.globalAlpha=al*Math.min(1,B.fl/.1)*.8;ctx.drawImage(kingTint(sx,sy,'#fff'),-dw/2,top,dw,dh)}
- else if(st==='kslamt'||st==='klinet'||st==='krain'||st==='tele'){ctx.globalAlpha=al*(.2+.35*(.5+.5*Math.sin(B.t*26)));ctx.drawImage(kingTint(sx,sy,'#ff3b2f'),-dw/2,top,dw,dh)}
+ else if(st==='kslamt'||st==='klinet'||st==='krain'||st==='tele'||st==='tcc'){ctx.globalAlpha=al*(.2+.35*(.5+.5*Math.sin(B.t*26)));ctx.drawImage(kingTint(sx,sy,'#ff3b2f'),-dw/2,top,dw,dh)}
  ctx.restore();
  if(B.armor>0&&mDomeImg.complete){const s=430,fd=Math.floor(B.t*5)%3;ctx.save();ctx.globalAlpha=al*(.5+.12*Math.sin(B.t*4));ctx.globalCompositeOperation='lighter';ctx.drawImage(mDomeImg,fd*384,0,384,384,B.x-s/2,B.y-s*.8,s,s);ctx.restore()}
  boarFxFront();
  if(st!=='dead'&&al>.5){const hy=B.y-dh-2;
   ctx.fillStyle='#0d1e2a';ctx.fillRect(B.x-52,hy,104,8);ctx.fillStyle='#e0302a';ctx.fillRect(B.x-51,hy+1,102*B.hp/B.max,6);
   if(B.armor>0){ctx.fillStyle='#8fe0ff';ctx.fillRect(B.x-51,hy-5,102*B.armor/B.armMax,4)}
-  ctx.font='bold 14px system-ui';ctx.textAlign='center';ctx.lineWidth=3.5;ctx.strokeStyle='rgba(0,0,0,.8)';const s='👑 Thạch Giáp Thú Vương · Tầng '+B.lv;
+  ctx.font='bold 14px system-ui';ctx.textAlign='center';ctx.lineWidth=3.5;ctx.strokeStyle='rgba(0,0,0,.8)';const s='👑 Thạch Giáp Thú Vương · '+lvTxt(B);
   ctx.strokeText(s,B.x,hy-9);ctx.fillStyle='#8fe8ff';ctx.fillText(s,B.x,hy-9)}
 }
