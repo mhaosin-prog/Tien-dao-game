@@ -7,7 +7,7 @@ function whSpot(boss){
  for(let k=0;k<120;k++){let x,y;
   if(boss){const a=Math.random()*6.283,r=Math.sqrt(Math.random())*BZ.r*.8;x=BZ.x+Math.cos(a)*r;y=BZ.y+Math.sin(a)*r*.7}
   else{x=BR.x0+80+Math.random()*(BR.x1-BR.x0-160);y=BR.y0+60+Math.random()*(BR.y1-BR.y0-120);if(inBossZone(x,y,2*TL))continue}
-  if(!walkWild(x,y,1))continue;if(WHERB.some(h=>Math.hypot(h.x-x,h.y-y)<160))continue;
+  if(!walkWild(x,y,1)||!wReach(x,y))continue;if(WHERB.some(h=>Math.hypot(h.x-x,h.y-y)<160))continue;
   if(Math.hypot(x-47.5*TL,y-3*TL)<500)continue;   // không mọc sát lối vào
   return [x,y]}
  return null;

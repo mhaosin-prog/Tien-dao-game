@@ -9,7 +9,7 @@ const BLV_D={2:[0,70,30],3:[0,35,40,25],5:[0,0,30,40,20,10],8:[0,0,0,35,30,20,15
 function rollBoarLv(x,y){const W=BLV_D[wCap(x,y)];let r=Math.random()*100,L=1;while(L<W.length-1&&r>=W[L]){r-=W[L];L++}return L}
 const BOAR_NEAR=6;   // luôn giữ chừng này lợn rừng yếu quanh ven rừng cho người mới
 function boarSpot(b){const near=BOARS.filter(o=>o!==b&&!o.yt&&!o.wolf&&!o.boss&&!o.guard&&!o.rock&&wDeep(o.x,o.y)<21).length<BOAR_NEAR;
- for(let i=0;i<120;i++){const x=near?(30+Math.random()*35)*TL:BR.x0+60+Math.random()*(BR.x1-BR.x0-120),y=near?(7+Math.random()*17)*TL:BR.y0+40+Math.random()*(BR.y1-BR.y0-80);if((wDeep(x,y)<21)!==near||wDeep(x,y)<5||!walkOK(x,y,1)||Math.hypot(x-P.x,y-P.y)<340||inBossZone(x,y,3*TL))continue;b.x=x;b.y=y;return}}
+ for(let i=0;i<120;i++){const x=near?(30+Math.random()*35)*TL:BR.x0+60+Math.random()*(BR.x1-BR.x0-120),y=near?(7+Math.random()*17)*TL:BR.y0+40+Math.random()*(BR.y1-BR.y0-80);if((wDeep(x,y)<21)!==near||wDeep(x,y)<5||!walkOK(x,y,1)||!wReach(x,y)||Math.hypot(x-P.x,y-P.y)<340||inBossZone(x,y,3*TL))continue;b.x=x;b.y=y;return}}
 function setBoarLv(b,L){const k=SER[L];b.lv=L;b.max=b.hp=Math.round(230*k);b.atk=Math.round(23*k);b.def=Math.round(11*k);b.sc=Math.min(1.35,1+.06*(L-1));b.rcd=2+Math.random()*3;
  if(b.wolf){b.max=b.hp=Math.round(170*k);b.atk=Math.round(20*k);b.def=Math.round(7*k);b.sc=Math.min(1.3,.98+.05*(L-1)+(b.lead?.1:0))}}   // Thanh Lang: ít máu, ít giáp hơn lợn nhưng nhanh, đi theo bầy
 function bName(b){return b.yt?YT[b.yt].n:b.rock?(b.boss?'Thạch Giáp Thú Vương':b.guard?'Thạch Giáp Hộ Vệ':'Thạch Giáp Thú'):b.boss?BOSS_NAME:b.wolf?(b.lead?'Thanh Lang Đầu Đàn':'Thanh Lang'):'Lợn Rừng'}

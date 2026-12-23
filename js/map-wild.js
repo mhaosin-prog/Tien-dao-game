@@ -195,3 +195,10 @@ function drawObj(o){
  else ctx.drawImage(atlasImg,r[0],r[1],r[2],r[3],o.x-o.w/2,o.y-o.h,o.w,o.h);
 }
 function visObjs(){if(scene==='mine')return mineObjs();const out=[];for(const o of WOBJ)if(o.x+o.w/2>VIEW.x0&&o.x-o.w/2<VIEW.x1&&o.y>VIEW.y0&&o.y-o.h<VIEW.y1)out.push({y:o.y,f:()=>drawObj(o)});return out}
+// ===== vùng Hoang Dã người chơi đi tới được =====
+// Vài khe đất bị cây, đá quây kín. Thảo dược hay yêu thú hiện ra trong đó thì không ai tới được, nên mọi chỗ mọc, chỗ hiện đều hỏi wReach trước.
+let WRCH=null;const WRG=20;
+function wReachMap(){const w=Math.ceil(WW/WRG),h=Math.ceil(WH/WRG),s=new Uint8Array(w*h),q=new Int32Array(w*h),c0=((2.6*TL/WRG)|0)*w+((47.5*TL/WRG)|0);let a=0,b=0;s[c0]=1;q[b++]=c0;
+ while(a<b){const c=q[a++],x=c%w,y=(c/w)|0;for(let k=0;k<4;k++){const u=x+(k===0?1:k===1?-1:0),v=y+(k===2?1:k===3?-1:0);if(u<0||v<0||u>=w||v>=h)continue;const n=v*w+u;if(s[n])continue;if(walkWild((u+.5)*WRG,(v+.5)*WRG,0)){s[n]=1;q[b++]=n}else s[n]=2}}
+ return WRCH={w,h,s}}
+function wReach(x,y,R=40){const M=WRCH||wReachMap();for(let j=-R;j<=R;j+=WRG)for(let i=-R;i<=R;i+=WRG){const u=((x+i)/WRG)|0,v=((y+j)/WRG)|0;if(u>=0&&v>=0&&u<M.w&&v<M.h&&M.s[v*M.w+u]===1)return true}return false}

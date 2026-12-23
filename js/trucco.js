@@ -31,7 +31,7 @@ const tcDeep=(s,x,y)=>s!=='wild'||wDeep(x,y)>=34;
 // ===== linh dược Nhị Phẩm mọc ở vùng sâu hai map =====
 function lhSpot(s,near){const b0=B;B={};try{return lhSpot0(s,near)}finally{B=b0}}   // B rỗng: walkDam có luật riêng cho Mặc Lân Mãng
 function lhSpot0(s,near){if(s==='dam')damBuild();for(let k=0;k<500;k++){let x,y;if(near){const a=Math.random()*6.283,r=700+Math.random()*(900+k*4);x=near.x+Math.cos(a)*r;y=near.y+Math.sin(a)*r}else{x=(s==='dam'?4+Math.random()*(DW-8):5+Math.random()*86)*TL;y=(s==='dam'?9+Math.random()*(DH-13):9+Math.random()*43)*TL}
-  if(!tcIn(s,()=>walkOK(x,y,1)&&!inBossZone(x,y,2*TL)))continue;if(!tcDeep(s,x,y)||WHERB.some(h=>(h.sc||'wild')===s&&Math.hypot(h.x-x,h.y-y)<300))continue;return [x,y]}return null}
+  if(!tcIn(s,()=>walkOK(x,y,1)&&!inBossZone(x,y,2*TL)))continue;if(!tcDeep(s,x,y)||s==='wild'&&!wReach(x,y)||WHERB.some(h=>(h.sc||'wild')===s&&Math.hypot(h.x-x,h.y-y)<300))continue;return [x,y]}return null}
 function lhGrow(s,near,el){const p=lhSpot(s,near);if(!p)return null;const L=HERBS.filter(h=>h.grade==='Nhị Phẩm'),M=el?L.filter(h=>lhEl(h)===el):[],A=M.length&&Math.random()<.5?M:L,it=A[(Math.random()*A.length)|0],h={id:it.id,x:p[0],y:p[1],t:Math.random()*6,rare:1,lh:1,sc:s,fin:.8};WHERB.push(h);return h}
 const LH_EL={Kim:'kim','Mộc':'moc','Thủy':'thuy','Hỏa':'hoa','Thổ':'tho','Lôi':'loi','Băng':'bang','Ám':'am'},lhEl=it=>LH_EL[(it.main[1]||'').split(' ·')[0]];
 const tcMatch=(b,id)=>{const e=ITEMS[id]&&lhEl(ITEMS[id]);return e===tcEl(b)||id==='duoc-n2-04'};   // Thất Diệp Liên hợp mọi loài: giúp đột phá bình cảnh
