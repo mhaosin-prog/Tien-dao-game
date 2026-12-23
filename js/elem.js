@@ -174,7 +174,7 @@ function syncElBar(){
   for(const k of own){const b=document.createElement('button');b.className='elb';b.dataset.k=k;b.style.setProperty('--c',ELI[k].c);
    b.innerHTML='<img src="'+withVer('assets/elements/'+k+'.png')+'" alt="'+ELI[k].n+'" draggable="false"><i></i>';
    b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();b.classList.add('tap');setTimeout(()=>b.classList.remove('tap'),120);elPress(k,b,e)});elBar.appendChild(b)}}
- setCls(elBar,'many',own.length>5);
+ setCls(elBar,'many',own.length>5||own.length>3&&innerWidth<720);
  setHid(elBar,!started||P.lock||!own.length);
  for(const b of elBar.children){const k=b.dataset.k;setCls(b,'on',!!EL[k]||(k==='tho'&&!!ES.wall));
   let cd=exOwn(k)&&ES2.cd[k]>0?ES2.cd[k]/EL2[k].cd:0;if(k==='tho')cd=Math.max(cd,Math.max(0,ES.thoCd)/THO_CD);

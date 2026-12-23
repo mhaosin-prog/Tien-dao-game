@@ -55,7 +55,7 @@ function phArrive(f){const b=f.b,q=f.q;pxPlay('bay',1,f.x,f.y,110,.4);if(b.st===
 function fireZone(f,dt){f.tk-=dt;if(f.tk>0)return;f.tk=.4;for(const e of BOARS)if(e.st!=='dead'&&Math.hypot(e.x-f.x,(e.y-f.y)*2.4)<130&&!(e.burn&&e.burn.t>1))e.burn={t:1.2,dps:Math.max(1,ST.atkT*.3*(1+f.q*.3)),tk:0}}
 // ===== mỗi khung =====
 function phuFxTick(dt){
- const c=P.phc;if(c){c.t+=dt;if(P.hurt>0||P.ko>0){if(!c.done){invAdd(c.id,1);toast('Bị đánh ngắt, thu phù lại')}P.phc=null}else{if(!c.done&&c.t>=c.rel){c.done=1;phuFire(c)}if(c.t>=c.T)P.phc=null}}
+ const c=P.phc;if(c){c.t+=dt;if(P.hurt>0||P.ko>0){if(!c.done){invPut(c.id,1);toast('Bị đánh ngắt, thu phù lại')}P.phc=null}else{if(!c.done&&c.t>=c.rel){c.done=1;phuFire(c)}if(c.t>=c.T)P.phc=null}}
  for(let i=PXF.length-1;i>=0;i--){const f=PXF[i];f.t+=dt;if(f.gr)fireZone(f,dt);if(f.t>=f.dur||f.on&&f.on.st==='dead')PXF.splice(i,1)}
  for(let i=PX_FLY.length-1;i>=0;i--){const f=PX_FLY[i];f.t+=dt;const k=Math.min(1,f.t/f.d),b=f.b,ty=b.y-BSH*(b.sc||1)*.7;f.x=f.sx+(b.x-f.sx)*k;f.y=f.sy+(ty-f.sy)*k-Math.sin(k*Math.PI)*26;if(k>=1){PX_FLY.splice(i,1);phArrive(f)}}
  for(let i=PX_TR.length-1;i>=0;i--){PX_TR[i].t+=dt;if(PX_TR[i].t>2.4)PX_TR.splice(i,1)}

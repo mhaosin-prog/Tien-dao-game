@@ -25,7 +25,7 @@ const fmtT=s=>{s=Math.max(0,Math.ceil(s));return Math.floor(s/60)+':'+String(s%6
 // địa điểm đánh dấu theo khu: [biểu tượng, tên, x, y, mô tả ngắn]
 function mapMarks(){
  if(scene==='town'){const m=SHOPS.map(s=>[{'Hồi Xuân Đan Các':'⚗️','Bách Thảo Đường':'🌿','Thiết Hoả Phường':'⚒️','Vạn Pháp Lâu':'📜','Duyệt Lai Khách Điếm':'🏮'}[s.n]||'🏠',s.n,s.x*TSC,s.y*TSC,s.s]);
-  if(npcInit)for(const n of NPCS)if(!n.walk)m.push([n.k==='merchant'?'💰':n.k==='thuthu'?'📚':n.k==='danlao'?'🧓':'🔨',n.n,n.x,n.y-40,n.k==='thuthu'?'Bán tâm pháp':n.k==='merchant'?'Bán đan dược, mua yêu liệu':n.k==='danlao'?'Luyện đan':'Rèn binh khí']);
+  if(npcInit)for(const n of NPCS)if(!n.walk)m.push(({merchant:['💰','Bán đan dược, mua yêu liệu'],thuthu:['📚','Bán tâm pháp, công pháp, đồ luyện phù, khắc trận'],danlao:['🧓','Bán đan lò, đan phương'],duoclao:['🌿','Bán dược liệu, hạt giống, thu mua dược liệu']}[n.k]||['🔨','Bán binh khí, Khí Đồ, thu mua trang bị']).flatMap((v,i)=>i?[n.n,n.x,n.y-40,v]:[v]));
   m.push(['⛩️','Cổng Nam',1360*TSC,1500*TSC,'Về Gia Viên']);return m}
  if(scene==='mine')return [['🏮','Lán Thợ Mỏ',380*MSC,640*MSC,'Khu an toàn'],['⛩️','Lối ra Hoang Dã',1000*MSC,1500*MSC,'Về Bắc · Sơn Cốc'],['🪨','Linh Mạch',2330*MSC,760*MSC,'Ổ Thạch Giáp Thú tầng 8–10 · linh khí ×2'],['⬇️','Lối xuống Mạch Sâu',1995*MSC,1180*MSC,'Sắp mở']];
  if(scene==='dam'){const m=DGATE.map(g=>['🌀',g.n,g.dx,g.dy,'Về Hoang Dã']);const b=typeof MAC!=='undefined'&&MAC;for(const [i,q] of DAM.dan.entries())m.push(['⛲','Linh Tuyền',q[0],q[1]-40,DISL[DAM.isl[damK(q[0],q[1])]][0]+' · '+(DSP[i].cd>0?'Cạn, đầy sau '+fmtT(DSP[i].cd):'Hồi máu, linh lực')]);m.push([b&&b.st==='dead'?'🪦':'💀','Huyền Đàm',DBZ.x,DBZ.y,!b?'Khu boss':b.st==='dead'?'Boss hồi sinh sau '+fmtT(MAC_RESP-b.ft):'Mặc Lân Mãng · Tầng 12 đang sống',1]);return m}
@@ -56,7 +56,7 @@ function drawMapView(g,cw,ch,cx,cy,sc,full){
 }
  if(scene==='town'&&npcInit)for(const n of NPCS)if(n.walk){g.fillStyle='#bfe6dc';g.beginPath();g.arc(X(n.x),Y(n.y),full?2.4:1.8,0,7);g.fill()}
  const fs=full?16:12;g.textAlign='center';g.textBaseline='middle';
- for(const [ic,n,x,y,sub,boss,up] of mapMarks().map(m=>m.length<6?m.concat([0,0]):m)){const px=X(x),py=Y(y),ly=py+(n.length&&/Thương Nhân|Đan Lão|Thợ Rèn/.test(n)?-fs*.95:fs*.95);if(px<-10||py<-10||px>cw+10||py>ch+10)continue;
+ for(const [ic,n,x,y,sub,boss,up] of mapMarks().map(m=>m.length<6?m.concat([0,0]):m)){const px=X(x),py=Y(y),ly=py+(n.length&&/Thương Nhân|Đan Lão|Thợ Rèn/.test(n)||full&&py+fs*.95+7>ch?-fs*.95:fs*.95);if(px<-10||py<-10||px>cw+10||py>ch+10)continue;
   if(boss&&(scene==='dam'?typeof MAC!=='undefined'&&MAC&&MAC.st!=='dead':0)){g.fillStyle='rgba(255,40,40,'+(.3+.25*Math.sin(t0*5))+')';g.beginPath();g.arc(px,py,fs*.9,0,7);g.fill()}
   g.font=fs+'px system-ui';g.fillText(ic,px,py);
   if(full){g.font='bold 11px system-ui';g.lineWidth=3;g.strokeStyle='rgba(0,0,0,.75)';g.strokeText(n,px,ly);g.fillStyle='#ffe2a0';g.fillText(n,px,ly)}}
@@ -87,7 +87,7 @@ function renderFullMap(){
  if(fmCv.width!==Math.round(w*d)){fmCv.width=Math.round(w*d);fmCv.height=Math.round(h*d)}
  fmx.setTransform(d,0,0,d,0,0);drawMapView(fmx,w,h,W/2,H/2,w/W,true);
  const rows=mapMarks().map(([ic,n,,,sub,boss])=>'<div class="fmr'+(boss?(typeof MAC!=='undefined'&&MAC&&MAC.st==='dead'?' dead':' boss'):'')+'"><i>'+ic+'</i><span><b>'+n+'</b><small>'+sub+'</small></span></div>');
- if(scene==='mine')rows.push('<div class="fmr"><i>🟧</i><span><b>Mạch quặng</b><small>Vàng: sắt, đồng · xanh: linh thạch · đỏ: huyết tinh</small></span></div>','<div class="fmr"><i>🔴</i><span><b>Thạch Giáp Thú</b><small>Đỏ: hộ vệ tầng 10 · đỏ lớn: Thạch Giáp Thú Vương</small></span></div>');
+ if(scene==='mine')rows.push('<div class="fmr"><i>🟧</i><span><b>Mạch quặng</b><small>Vàng: sắt, đồng · xanh: linh thạch · đỏ: huyết tinh</small></span></div>','<div class="fmr"><i>🔴</i><span><b>Yêu thú</b><small>Cam: Thạch Giáp Thú tầng 4–10 · vàng: yêu thú Trúc Cơ</small></span></div>');
  if(scene==='dam')rows.push('<div class="fmr"><i>🏖️</i><span><b>Bãi cát thủy triều</b><small>Nước rút 40 giây mỗi 100 giây: đi nhanh như đường</small></span></div>','<div class="fmr"><i>🔴</i><span><b>Yêu thú</b><small>Tầng 6 đến 11, càng về nam càng mạnh</small></span></div>');
  if(scene==='wild')rows.push('<div class="fmr"><i>🔴</i><span><b>Yêu thú</b><small>Càng xa cổng Gia Viên càng mạnh · cam: tầng 4 trở lên</small></span></div>');
  setHtml(document.getElementById('fmSide'),rows.join(''));

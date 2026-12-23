@@ -75,7 +75,7 @@ function updateDig(dt){
   const cnt=n.k==='sat'?1+((Math.random()*3)|0):n.k==='dong'?1+(Math.random()<.5?1:0):n.k==='linh'?1+(Math.random()<.3?1:0):1;
   if(INV.length>=INV_CAP&&!invN(id)){toast('Nhẫn trữ vật đã đầy');return}
   invAdd(id,cnt);let msg='+'+cnt+' '+name;
-  if(n.k==='linh'){const s=3+((Math.random()*4)|0);invAdd(STONE_ID,s);msg+=' · +'+s+' linh thạch'}
+  if(n.k==='linh'){const s=3+((Math.random()*4)|0);invPut(STONE_ID,s);msg+=' · +'+s+' linh thạch'}
   n.st=0;n.rt=ORE_DEF[n.k][4];floats.push({x:n.x,y:n.y-70,t:1.2,s:msg,c:n.k==='huyet'?'#ff9a9a':'#ffe2a0',big:n.k==='huyet'?1:0});
   spark(n.x,n.y-40,n.k==='linh'?'#9fe8ff':n.k==='huyet'?'#ff7a7a':'#ffe2a0',12,90,.7,30);shake(3,.15);SFX.play(n.k==='huyet'?'perfect':'absorb');charPanel.refresh()}
 }

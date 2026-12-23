@@ -25,14 +25,14 @@ const alcBtn=document.getElementById('alcBtn');
 const placeBtn=document.getElementById('placeBtn'),placeX=document.getElementById('placeX'),furnBtn=document.getElementById('furnBtn');
 // gọi từ nút "Lấy Ra" trong Nhẫn Trữ Vật; trả về true thì nhẫn trừ 1 lò
 function takeOutFurnace(id){
- if(scene!=='home'){toast('Chỉ đặt được Đan Lò ở Gia Viên');return false}
- if(FPLACE){toast('Đang đặt một lò khác');return false}
+ if(scene!=='home'){toast('Chỉ đặt được '+ITEMS[id].name+' ở Gia Viên');return false}
+ if(FPLACE){toast('Đang cầm '+ITEMS[FPLACE.id].name+', đặt xuống hoặc cất đi trước đã');return false}
  const fg=ITEMS[id].forge;if(fg&&FURN.some(f=>ITEMS[f.id].forge)){toast('Gia Viên chỉ đặt 1 Lò Rèn');return false}
  if(ITEMS[id].phuan&&FURN.some(f=>ITEMS[f.id].phuan)){toast('Gia Viên chỉ đặt 1 Phù Án');return false}
  if(ITEMS[id].tranb&&FURN.some(f=>ITEMS[f.id].tranb)){toast('Gia Viên chỉ đặt 1 Trận Bàn');return false}
  if(ITEMS[id].lo&&FURN.filter(f=>ITEMS[f.id].lo).length>=3){toast('Gia Viên đặt tối đa 3 Đan Lò');return false}
  FPLACE={id,x:P.x,y:P.y};setTimeout(()=>charPanel.close(),0);
- toast('Đi lại để chọn chỗ, rồi bấm "Đặt Lò"');return true;
+ toast('Đi lại để chọn chỗ, rồi bấm "Đặt Xuống"');return true;
 }
 const LO_R=[44,18];   // bán kính va chạm (thế giới)
 function loSpotOK(x,y){
@@ -43,7 +43,7 @@ function loSpotOK(x,y){
  return true}
 function updateFurnace(){
  const home=scene==='home'&&started&&!FD.to;
- if(FPLACE){if(!home){invAdd(FPLACE.id,1);FPLACE=null}else{const v=V[P.dir];FPLACE.x=P.x+v[0]*85;FPLACE.y=P.y+v[1]*60+(P.dir==='up'?-10:P.dir==='down'?30:0);FPLACE.ok=loSpotOK(FPLACE.x,FPLACE.y)}}
+ if(FPLACE){if(!home){invPut(FPLACE.id,1);FPLACE=null}else{const v=V[P.dir];FPLACE.x=P.x+v[0]*85;FPLACE.y=P.y+v[1]*60+(P.dir==='up'?-10:P.dir==='down'?30:0);FPLACE.ok=loSpotOK(FPLACE.x,FPLACE.y)}}
  setHid(placeBtn,!FPLACE);setHid(placeX,!FPLACE);if(FPLACE)setCls(placeBtn,'dis',!FPLACE.ok);
  let near=null;if(home&&!FPLACE&&!P.ks)for(const f of FURN)if(Math.hypot(P.x-f.x,(P.y-f.y)*1.3)<120){near=f;break}
  furnNear=near;setHid(furnBtn,!near);const fgN=!!(near&&ITEMS[near.id].forge),phN=!!(near&&ITEMS[near.id].phuan),trN_=!!(near&&ITEMS[near.id].tranb);setHid(alcBtn,!near||fgN||phN||trN_);if(typeof tranBtn!=='undefined')setHid(tranBtn,!trN_);setHid(document.getElementById('forgeBtn'),!fgN);setHid(document.getElementById('phuBtn'),!phN);
@@ -51,7 +51,7 @@ function updateFurnace(){
 let furnNear=null;
 placeBtn.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();if(!FPLACE)return;if(!FPLACE.ok){toast('Không đặt được ở đây');return}
  FURN.push({id:FPLACE.id,x:FPLACE.x,y:FPLACE.y,t:0});dust(FPLACE.x,FPLACE.y,10,0,0,80,1.2);SFX.play('fall');toast('Đã đặt '+ITEMS[FPLACE.id].name);FPLACE=null});
-placeX.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();if(!FPLACE)return;invAdd(FPLACE.id,1);FPLACE=null;toast('Đã cất lò vào Nhẫn Trữ Vật');charPanel.refresh()});
+placeX.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();if(!FPLACE)return;invPut(FPLACE.id,1);toast('Đã cất '+ITEMS[FPLACE.id].name+' vào Nhẫn Trữ Vật');FPLACE=null;charPanel.refresh()});
 furnBtn.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();const f=furnNear;if(!f)return;
  if(!invAdd(f.id,1)){toast('Nhẫn trữ vật đã đầy');return}FURN.splice(FURN.indexOf(f),1);toast('Đã thu '+ITEMS[f.id].name+' vào Nhẫn Trữ Vật');charPanel.refresh()});
 // lò chặn đường đi

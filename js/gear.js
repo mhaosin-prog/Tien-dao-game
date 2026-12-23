@@ -50,7 +50,7 @@ function gearBuild(tid,id,mk,st,subs){const T=ITEMS[tid],g=T.gear,wpn=!!T.weapon
  if(wpn)it.weapon=Object.assign({},T.weapon);
  ITEMS[id]=it;GINST.push(it);return id}
 // nhận trang bị gốc (mua, rèn, quà) → tạo món riêng có chỉ số phụ ngẫu nhiên
-{const _ia=invAdd;invAdd=function(id,n=1){const T=ITEMS[id];if(!T||!T.gear||T.inst)return _ia(id,n);let ok=true;for(let i=0;i<n;i++){if(INV.length>=INV_CAP){ok=false;break}_ia(gearMake(id),1)}return ok}}
+{const _ia=invAdd;invAdd=function(id,n=1){const T=ITEMS[id];if(!T||!T.gear||T.inst)return _ia(id,n);let ok=true;for(let i=0;i<n;i++){if(INV.length>=INV_CAP+INV_X){ok=false;break}_ia(gearMake(id),1)}return ok}}
 // biểu tượng theo phẩm: Hạ hơi xỉn · Trung nguyên bản · Thượng hào quang tím · Cực hào quang vàng
 {const imgs={};for(const it of GEARS){it._src=it.icon;if(!imgs[it._src])imgs[it._src]=loadImg(it._src.replace('assets/',''))}
  const all=Object.values(imgs).concat([PQ_AURA[2],PQ_AURA[3]]);let n=0;
@@ -80,7 +80,6 @@ const gearDashMul=()=>gearSet('lang')>=2?.85:1;
  if(h0>0&&b.st==='dead'&&gearSet('huyet')>=4){const was=P.chT>0;P.chT=5;if(!was){refreshStats();floats.push({x:P.x,y:P.y-170,t:1,s:'Cuồng Huyết!',c:'#ff5a5a'})}}}}
 // Hắc Thiết 4 món: khiên khi Sinh Lực dưới 30%
 {const _hp=hurtPlayer;hurtPlayer=function(dmg,sx,sy){const h0=P.hp;_hp(dmg,sx,sy);const lost=h0-P.hp;if(lost<=0)return;
- if(P.gShield>0){const a=Math.min(P.gShield,lost);P.gShield-=a;P.hp+=a}
  if(gearSet('hac')>=4&&P.hp>0&&P.hp<ST.hp*.3&&!(P.gShCd>0)){P.gShCd=60;P.gShield=Math.round(ST.hp*.15);floats.push({x:P.x,y:P.y-170,t:1,s:'Hắc Thiết hộ thể!',c:'#c8d0e0'})}}}
 function updateGear(dt){if(P.gShCd>0)P.gShCd-=dt;if(P.chT>0){P.chT-=dt;if(P.chT<=0)refreshStats()}}
 // Thợ Rèn bán đồ Hạ Phẩm bộ Lang Bì và Hắc Thiết

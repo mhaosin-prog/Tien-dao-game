@@ -651,7 +651,7 @@ body:not(.playing) #ctxB,#ctxB.off{display:none}
 #lds .ldflip.fwd{left:50cqw;transform-origin:0 50%;animation:ldFlipF .7s ease-in-out forwards}#lds .ldflip.fwd .a{background-position:-50cqw -5cqw}#lds .ldflip.fwd .b{background-position:-11cqw -5cqw;transform:rotateY(180deg)}
 #lds .ldflip.back{left:11cqw;transform-origin:100% 50%;animation:ldFlipB .7s ease-in-out forwards}#lds .ldflip.back .a{background-position:-11cqw -5cqw}#lds .ldflip.back .b{background-position:-50cqw -5cqw;transform:rotateY(180deg)}
 @keyframes ldFlipF{from{transform:rotateY(0)}to{transform:rotateY(-180deg)}}@keyframes ldFlipB{from{transform:rotateY(0)}to{transform:rotateY(180deg)}}
-#cp .slot:not(.full)::after{content:attr(data-lbl);font-size:10px;color:rgba(217,180,90,.55);font-weight:700}
+#cp .slot:not(.full)::after{content:attr(data-lbl);text-align:center;font-size:10px;color:rgba(217,180,90,.55);font-weight:700}
 /* ===== Lò Rèn ===== */
 #forgeBtn{height:42px;padding:0 16px;border-radius:14px;border-color:#ffb070;color:#ffe0c0;background:rgba(80,36,12,.88)}#forgeBtn b{font-size:13px}
 #forge{position:fixed;inset:0;z-index:46;display:flex;align-items:center;justify-content:center;background:rgba(5,8,10,.7);padding:6px}
@@ -965,4 +965,4 @@ body:not(.playing) #lcBtn,body.rootlock #lcBtn{display:none}
 #lds .ldbox.tran .ldpage{top:16%;height:70%}#lds .ldbox.tran .ldpage.l{left:19.5%;width:27%}#lds .ldbox.tran .ldpage.r{left:56%;width:26%}#lds .ldbox.tran .ldfx{left:53.5%;width:31%}
 #tranW .fginfo .fggo{position:sticky;bottom:0;flex:none}
 #trkBtn{min-height:42px;padding:3px 16px;border-radius:14px;border-color:#ffe08a;color:#fff6d8;background:rgba(110,74,10,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}#trkBtn[hidden]{display:none}#trkBtn b{font-size:13px}#trkBtn small{font-size:10px;opacity:.9}#trkBtn.dis{filter:brightness(.62)}
-#tranW .trps{display:grid;grid-template-columns:repeat(5,1fr);gap:.5cqw}#tranW .trps button{padding:.7cqw 0;border-radius:7px;border:1px solid rgba(143,240,224,.4);background:rgba(12,40,42,.8);color:#d8fff8;font-weight:700;font-size:clamp(8.5px,1.5cqw,11px)}#tranW .trps .on{border-color:#ffe08a;background:rgba(110,74,10,.9);color:#fff0c8}#tranW .trps .lock{opacity:.5}
+#tranW .trps{display:grid;grid-template-columns:repeat(5,1fr);gap:.5cqw}#tranW .trps button{min-height:27px;padding:.5cqw 0;border-radius:7px;border:1px solid rgba(143,240,224,.4);background:rgba(12,40,42,.8);color:#d8fff8;font-weight:700;font-size:clamp(8.5px,1.5cqw,11px)}#tranW .trps .on{border-color:#ffe08a;background:rgba(110,74,10,.9);color:#fff0c8}#tranW .trps .lock{opacity:.5}

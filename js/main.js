@@ -2,8 +2,14 @@
 // vẽ từng vật an toàn: một vật lỗi không làm đen cả màn hình (ghi lỗi một lần)
 let drawErr=0;function drawSafe(i){ctx.save();try{i.f()}catch(e){if(!drawErr++)console.warn('Lỗi vẽ:',e)}ctx.restore()}
 let last=performance.now();
+// một lỗi lẻ trong khung hình không được làm đứng cả game: dọn lại canvas, báo một lần rồi chạy tiếp
+const loopErrs=new Set();
 function loop(now){
  if(gfxSkip(now)){requestAnimationFrame(loop);return}   // giới hạn 30 hình/giây (cài đặt đồ hoạ)
+ try{frame(now)}catch(e){for(let i=0;i<24;i++)ctx.restore();ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';
+  const m=String(e&&e.message||e);if(!loopErrs.has(m)&&loopErrs.size<8){loopErrs.add(m);setTimeout(()=>{throw e});if(typeof toast==='function')toast('Có lỗi, game vẫn chạy tiếp: '+m.slice(0,90))}}
+ requestAnimationFrame(loop)}
+function frame(now){
  const raw=paused?0:Math.min(.05,(now-last)/1000);last=now;
  perfWatch(raw);
  let dt=raw;if(TS.hs>0){TS.hs-=raw;dt=0}else if(TS.slow>0)dt=raw*.35;   // khựng hình / chậm thời gian
@@ -88,7 +94,7 @@ function loop(now){
  drawAvatar(L,T);const LB=L+AV_D+8;ctx.textAlign='left';ctx.font='bold 13px system-ui';ctx.fillStyle='#e6f2ef';ctx.fillText(realmName(),LB,T);
  drawStatusHUD(LB,T);drawBuffHUD(LB+158,T+6);drawTargetHUD(VW/2+10,T+4);   // trên cùng, lệch phải để tránh biểu tượng đan và thanh thuộc tính   // biểu tượng đan đang có hiệu lực, bên phải thanh trạng thái   // HP, Mana (từ Luyện Khí), Thể lực 4 đoạn
  if(t0<8&&!P.lock){ctx.globalAlpha=Math.min(1,(8-t0));ctx.textAlign='center';ctx.font='12px system-ui';ctx.fillStyle='#e6f2ef';ctx.fillText('Cần kéo để đi · Giữ Đánh để ra chuỗi đòn · Phóng xuyên qua đòn húc để né · Chiêu công pháp xếp quanh nút Đánh · chụm hai ngón để thu phóng',VW/2,VH-14);ctx.globalAlpha=1}}
- drawRootScreen();drawHUD2();requestAnimationFrame(loop);
+ drawRootScreen();drawHUD2();
 }
 // bắt đầu khi đã nạp xong toàn bộ ảnh (gọi từ assets.js)
 function onAssetsReady(){

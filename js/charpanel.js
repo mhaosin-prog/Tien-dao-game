@@ -55,7 +55,7 @@ function syncWeapon(){P.weapon=null;for(const id of EQUIP){const it=id&&ITEMS[id
  function renderBag(){
   renderChips();grid.innerHTML='';setTxt($('cpStone'),'💎 '+stoneN());
   const list=cat==='all'?INV:INV.filter(i=>ITEMS[i.id].cat===cat);
-  for(let i=0;i<INV_CAP;i++){const d=document.createElement('div'),it=list[i];
+  for(let i=0,N=Math.max(INV_CAP,list.length);i<N;i++){const d=document.createElement('div'),it=list[i];
    d.className='slot'+(it?' full':'');
    if(it){d.innerHTML=icon(it.id)+(it.n>1?'<b>'+it.n+'</b>':'');d.onclick=()=>openInfo({from:'bag',id:it.id})}
    grid.appendChild(d)}

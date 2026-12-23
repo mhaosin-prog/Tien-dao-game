@@ -102,8 +102,10 @@ qsBox.querySelectorAll('.qsb').forEach(b=>b.addEventListener('pointerdown',e=>{e
  if(usePill(id)){invTake(id,1);if(typeof charPanel!=='undefined')charPanel.refresh();b.classList.add('pop');setTimeout(()=>b.classList.remove('pop'),160)}}));
 let qsT=0;
 function qsTick(dt){qsT-=dt;if(qsT>0)return;qsT=.2;
- const el=document.getElementById('elBar'),r=el?el.getBoundingClientRect():null;
- qsBox.style.left=r&&r.width?(r.right+10)+'px':'calc(50% - 46px)';
+ // thanh thuộc tính + 2 ô nhanh nằm gọn giữa cần điều khiển và nút Chạy: đủ chỗ thì dịch sang trái, thiếu chỗ thì xếp ô nhanh lên trên
+ const el=document.getElementById('elBar'),w=el&&!el.hidden?el.offsetWidth:0,rn=runBtn.getBoundingClientRect(),hi=rn.width?rn.left-6:innerWidth,lo=joyEl.getBoundingClientRect().right+6;let c=innerWidth*.42,up=0;
+ if(w&&c+w/2+102>hi){if(w+102<=hi-lo)c=hi-102-w/2;else up=1}
+ if(el)el.style.left=Math.round(c)+'px';qsBox.style.left=!w?'calc(50% - 46px)':Math.round(up?Math.min(c+w/2,hi)-92:c+w/2+10)+'px';qsBox.style.bottom=up?Math.round(innerHeight-el.getBoundingClientRect().top+6)+'px':'';
  qsBox.querySelectorAll('.qsb').forEach(b=>{const id=P.qs[+b.dataset.i],n=id?invN(id):0,img=b.querySelector('img'),it=id&&ITEMS[id];
   const src=it?(it.icon.startsWith('data:')?it.icon:withVer(it.icon)):'';if(img.dataset.s!==src){img.dataset.s=src;if(src)img.src=src;img.hidden=!src}
   setTxt(b.querySelector('b'),id?String(n):'+');setCls(b,'empty',!id);setCls(b,'none',!!id&&!n);
@@ -221,10 +223,10 @@ function phResult(){if(phEl.hidden)return;PH.ph='res';pq('phHud').hidden=true;
   '<div class="fgrow"><span>Khả năng phẩm khi thành</span><b>'+dist.map((v,i)=>v>0?'<i style="color:'+PQ_COL[i]+'">'+GQ_N[i].replace(' Phẩm','')+' '+pctS(v)+'</i>':'').filter(Boolean).join(' · ')+'</b></div>'+
   (score>=95&&!PH.mem?'<div class="fgrow no"><span>Cực Phẩm cần</span><b>Vẽ thuộc lòng</b></div>':'')+(M<qs?'<div class="fgrow no"><span>Phù Đồ '+KD_LV[PH.n][1]+'% chỉ cho tới</span><b>'+GQ_N[M]+'</b></div>':'')+
   '<div class="fgrow tot"><span>Tỉ lệ thành</span><b>'+PH.rate+'%</b></div><button class="fggo" id="phDo">🔔 Kết Phù</button>';
- pq('phDo').onclick=()=>{pq('phDo').disabled=true;SFX.play('ascend');setTimeout(()=>phFinish(Math.random()*100<PH.rate),700)}}
+ pq('phDo').onclick=()=>{pq('phDo').disabled=true;PH.paid=0;SFX.play('ascend');setTimeout(()=>phFinish(Math.random()*100<PH.rate),700)}}
 function phFinish(ok,why){const R=pq('phRes'),k=PH.k,d=PHD[k];PH.paid=0;let html;
  if(ok){let r=Math.random(),acc=0;PH.q=0;for(let i=0;i<4;i++){acc+=PH.dist[i];if(r<acc){PH.q=i;break}}
-  const id=d.gift?'ho-khi-phu':'phu-'+k+'-'+PH.q;invAdd(id,d.gift?d.gift[PH.q]:1);phuExp(10+[0,2,6,15][PH.q]);P.phuOk=(P.phuOk||0)+1;(P.phuKinds||(P.phuKinds={}))[k]=1;if(PH.acc.length&&PH.acc.every(a=>a>=.85))P.phuPerf=1;P.phuBest=Math.max(P.phuBest==null?-1:P.phuBest,PH.q);SFX.play('perfect');PH.fxs={row:0,t:0};
+  const id=d.gift?'ho-khi-phu':'phu-'+k+'-'+PH.q;invPut(id,d.gift?d.gift[PH.q]:1);phuExp(10+[0,2,6,15][PH.q]);P.phuOk=(P.phuOk||0)+1;(P.phuKinds||(P.phuKinds={}))[k]=1;if(PH.acc.length&&PH.acc.every(a=>a>=.85))P.phuPerf=1;P.phuBest=Math.max(P.phuBest==null?-1:P.phuBest,PH.q);SFX.play('perfect');PH.fxs={row:0,t:0};
   html='<div class="fgwin"><img src="'+(d.gift?withVer(ITEMS[id].icon):ITEMS[id].icon)+'" alt=""><div><b style="color:'+PQ_COL[PH.q]+'">✦ Phù thành ✦</b><span>'+ITEMS[id].name+(d.gift?' × '+d.gift[PH.q]:'')+'</span><small class="fgsub">'+d.val[PH.q]+'</small></div></div>'}
  else{phuExp(3);SFX.play('hitH');if(!PH.fxs)PH.fxs={row:1,t:0,late:1};html='<div class="fgwin bad"><div><b>Phù văn tan rã, luyện phù thất bại</b><span>'+(why||'Tỉ lệ '+PH.rate+'%')+'</span></div></div>'}
  PH.ph='done';R.hidden=false;charPanel.refresh();

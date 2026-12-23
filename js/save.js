@@ -18,8 +18,9 @@ function saveData(){
  const cd={};for(const k in PCD)if(PCD[k]>0)cd[k]=PCD[k];
  const dead={};for(const b of allBoars())if((b.boss||b.guard)&&!b.tc&&b.st==='dead')dead[bossTag(b)]=Math.round(b.ft);
  if(SAVE.boss)for(const k in SAVE.boss)if(k[0]==='d'&&!(k in dead))dead[k]=SAVE.boss[k];
+ const inv=INV.map(o=>({id:o.id,n:o.n}));if(FPLACE){const e=inv.find(o=>o.id===FPLACE.id);if(e)e.n++;else inv.push({id:FPLACE.id,n:1})}   // lò đang cầm trên tay chưa đặt xuống
  return {v:SV,ver:($('ver').textContent||'').replace('v',''),at:Date.now(),made:SAVE.made,play:Math.round(SAVE.play),sid:SAVE.sid,
-  p,gear,gs:gSeq,inv:INV.concat(SAVE.lost),eq:EQUIP.slice(),buff,cd,dead,
+  p,gear,gs:gSeq,inv:inv.concat(SAVE.lost),eq:EQUIP.slice(),buff,cd,dead,
   lt:DSP.map(s=>Math.ceil(s.cd)),sc:FD.to&&!FD.sw?FD.to:scene,x:FD.to&&!FD.sw?null:Math.round(P.x),y:Math.round(P.y),dir:P.dir,
   farm:FARM.plots.map(q=>[q.st,Math.round(q.wet),q.seed,Math.round(q.g*1e4)/1e4]),furn:FURN.map(f=>({id:f.id,x:Math.round(f.x),y:Math.round(f.y)})),
   tcs:tcSaveOut(),

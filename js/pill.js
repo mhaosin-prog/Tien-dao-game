@@ -83,7 +83,10 @@ function drawBuffHUD(L,y){
  ctx.globalAlpha=1;ctx.textBaseline='alphabetic';
 }
 // ===== nhẫn trữ vật: thêm / bớt =====
-function invAdd(id,n){const e=INV.find(i=>i.id===id);if(e){e.n+=n;return true}if(INV.length>=INV_CAP)return false;INV.push({id,n});return true}
+let INV_X=0;   // chỗ tràn tạm
+function invAdd(id,n){const e=INV.find(i=>i.id===id);if(e){e.n+=n;return true}if(INV.length>=INV_CAP+INV_X)return false;INV.push({id,n});return true}
+// đồ đã làm ra, đã trả tiền hoặc thu lại thì không được mất: nhẫn đầy vẫn nhận, chỉ không nhặt thêm được cho tới khi dọn bớt
+function invPut(id,n){INV_X=1e3;try{return invAdd(id,n)}finally{INV_X=0;if(INV.length>INV_CAP)setTimeout(()=>{if(INV.length>INV_CAP)toast('Nhẫn trữ vật đã quá đầy ('+INV.length+'/'+INV_CAP+'), hãy bán hoặc dùng bớt')},1600)}}
 function invTake(id,n){const k=INV.findIndex(i=>i.id===id);if(k<0||INV[k].n<n)return false;if((INV[k].n-=n)<=0)INV.splice(k,1);return true}
 const invN=id=>{const e=INV.find(i=>i.id===id);return e?e.n:0};
 // ===== cửa hàng Thương Nhân =====
@@ -116,7 +119,7 @@ const invN=id=>{const e=INV.find(i=>i.id===id);return e?e.n:0};
  }
  function buy(){
   const it=sel;if(!it)return;
-  if(mode==='sell'){if(!invTake(it.id,q))return;invAdd(STONE_ID,it.sell*q);SFX.play('absorb');
+  if(mode==='sell'){if(!invTake(it.id,q))return;invPut(STONE_ID,it.sell*q);SFX.play('absorb');
    toast('Đã bán '+q+' '+it.name+' (+'+it.sell*q+' Linh Thạch)');q=1;render();charPanel.refresh();return}
   if(owned(it)){toast('Đã có '+it.name);return}
   if(it.learn)q=1;   // sách công pháp / tâm pháp: mỗi cuốn chỉ mua một

@@ -16,7 +16,7 @@ function jmove(e){const r=joyEl.getBoundingClientRect(),R=r.width/2,L=R*.8;let d
 joyEl.addEventListener('pointerdown',e=>{jid=e.pointerId;joyEl.setPointerCapture(e.pointerId);jmove(e)});
 joyEl.addEventListener('pointermove',e=>{if(e.pointerId===jid)jmove(e)});
 const jend=e=>{if(e.pointerId===jid){jid=null;joy.x=joy.y=0;knob.style.transform=''}};
-joyEl.addEventListener('pointerup',jend);joyEl.addEventListener('pointercancel',jend);
+joyEl.addEventListener('pointerup',jend);joyEl.addEventListener('pointercancel',jend);joyEl.addEventListener('lostpointercapture',jend);
 // chụm hai ngón / con lăn chuột để thu phóng
 const ptr=new Map();let pd=0;
 cv.addEventListener('pointerdown',e=>{ptr.set(e.pointerId,[e.clientX,e.clientY]);if(ptr.size===2){const [a,b]=[...ptr.values()];pd=Math.hypot(a[0]-b[0],a[1]-b[1])}});
@@ -36,7 +36,9 @@ const atkBtn=document.getElementById('atk');
 atkBtn.addEventListener('pointerdown',e=>{try{atkBtn.setPointerCapture(e.pointerId)}catch(_){}P.atkHeld=1;attack()});
 for(const ev of ['pointerup','pointercancel','lostpointercapture'])atkBtn.addEventListener(ev,()=>{P.atkHeld=0});
 addEventListener('keyup',e=>{if(e.key===' '||e.key==='j'||e.key==='J')P.atkHeld=0});
-addEventListener('blur',()=>{P.atkHeld=0});
+// chuyển ứng dụng, tắt màn hình: thả hết phím và cần điều khiển, không để nhân vật tự chạy
+function ctlReset(){for(const k in held)held[k]=0;runK=0;P.atkHeld=0;jid=null;joy.x=joy.y=0;knob.style.transform=''}
+addEventListener('blur',ctlReset);document.addEventListener('visibilitychange',()=>{if(document.hidden)ctlReset()});
 const dashBtn=document.getElementById('dash');
 const skillBtn=document.getElementById('skill');
 // Ngự kiếm: giữ nút để ngắm, kéo ngón tay khỏi tâm nút để chỉnh hướng, thả ra để phóng

@@ -54,7 +54,7 @@ const _kpEvent=kpEvent;kpEvent=function(K,d){if(!K.k.startsWith('f-'))return _kp
   case 'f-water':for(let i=0;i<6;i++)spark(p.x+(Math.random()-.5)*60,p.y-10+(Math.random()-.5)*40,'#8fd0ff',2,60,.5,20);
    if(K.ev===2){p.wet=WET_T;floats.push({x:p.x,y:p.y-30,t:.8,s:'Đã tưới',c:'#8fd0ff'});SFX.play('absorb')}break;
   case 'f-harvest':{if(!ripe(p))return;const s=ITEMS[p.seed],h=ITEMS[s.herb],n2=s.grade==='Nhị Phẩm',n=n2?1+(Math.random()<.4?1:0):2+((Math.random()*2)|0);
-   invAdd(h.id,n);let msg='+'+n+' '+h.name;if(Math.random()<(n2?.35:.6)){invAdd(s.id,1);msg+=' · +1 hạt'}
+   invPut(h.id,n);let msg='+'+n+' '+h.name;if(Math.random()<(n2?.35:.6)){invPut(s.id,1);msg+=' · +1 hạt'}
    floats.push({x:p.x,y:p.y-50,t:1.2,s:msg,c:'#ffe08a'});spark(p.x,p.y-30,'#ffe08a',10,80,.7,30);SFX.play('perfect');p.seed=null;p.g=0;charPanel.refresh();break}
  }};
 const _kpSprite=kpSprite;kpSprite=function(){const K=P.ks;if(K&&K.k.startsWith('f-')){const t=K.t;
