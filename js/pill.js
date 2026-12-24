@@ -101,7 +101,7 @@ const invN=id=>{const e=INV.find(i=>i.id===id);return e?e.n:0};
   const list=mode==='buy'?buyList():sellList();
   document.querySelectorAll('#shop .shtab').forEach(b=>b.hidden=vendor==='thuthu'||vendor==='danlao');
   {const t=document.querySelector('#shop .shtab[data-m=sell]');setTxt(t,vendor==='duoclao'?'Bán Dược Liệu':vendor==='smith'?'Bán Yêu Liệu & Trang Bị':'Bán Yêu Liệu')}$('shop').querySelector('.sht').textContent=vendor==='thuthu'?'📚 Lão Thủ Thư · Tâm Pháp & Công Pháp Hoàng Giai':vendor==='duoclao'?'🌿 Dược Lão · Bách Thảo Đường':vendor==='danlao'?'⚗️ Đan Lão · Đan Lò':vendor==='smith'?'⚒️ Thợ Rèn · Binh Khí & Giáp Trụ':'🧓 Thương Nhân';
-  document.querySelector('#shop .shq').style.visibility=vendor==='thuthu'?'hidden':'';
+  
   if(!list.includes(sel))sel=list[0]||null;
   grid.innerHTML=list.length?'':(vendor==='duoclao'?'<div class="shempty">Chưa có dược liệu hay hạt giống để bán.<br>Hái dược liệu ở Hoang Dã hoặc trồng ở ruộng Gia Viên.</div>':'<div class="shempty">Chưa có yêu liệu để bán.<br>Giết yêu thú ở Hoang Dã để nhặt yêu liệu.</div>');
   for(const it of list){const d=document.createElement('div');d.className='slot full'+(it===sel?' on':'');
@@ -110,12 +110,13 @@ const invN=id=>{const e=INV.find(i=>i.id===id);return e?e.n:0};
  }
  function detail(){
   const det=document.querySelector('#shop .shdet');det.style.visibility=sel?'':'hidden';if(!sel)return;
+  document.querySelector('#shop .shq').style.visibility=sel.learn||sel.profBook||sel.dpOf?'hidden':'';   // sách chỉ mua một cuốn, thứ khác chọn được số lượng
   const it=sel,buy=mode==='buy',max=buy?Math.max(1,Math.min(99,Math.floor(stoneN()/it.price))):Math.max(1,invN(it.id));q=Math.max(1,Math.min(q,max));
   $('shIcon').innerHTML=icon(it);$('shName').textContent=it.name;$('shGrade').textContent=it.grade+' · '+(it.grp||it.type);
   $('shMain').innerHTML='<span>'+it.main[0]+'</span><b>'+it.main[1]+'</b>';
   $('shDesc').textContent=it.desc;$('shHave').textContent=it.learn?((it.id in P.tp.learned)?'Đã lĩnh ngộ · '+TP_SN[tpStage(it.id)]:invN(it.id)?'Đang có trong nhẫn, chưa lĩnh ngộ':'Chưa có'):'Đang có: '+invN(it.id)+(buy?'':' · giá bán 💎 '+it.sell+'/cái');if(it.learn)q=1;
   $('shQ').textContent=q;$('shTot').textContent=(buy?'💎 ':'+💎 ')+(buy?it.price:it.sell)*q;
-  const b=$('shBuy');b.textContent=buy?'Mua':'Bán';b.classList.toggle('sell',!buy);b.classList.toggle('dis',buy&&(stoneN()<it.price*q||owned(it)));
+  const b=$('shBuy');b.textContent=buy?'Mua':'Bán';b.classList.toggle('sell',!buy);b.classList.toggle('dis',!!(buy&&(stoneN()<it.price*q||owned(it))));
  }
  function buy(){
   const it=sel;if(!it)return;

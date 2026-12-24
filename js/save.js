@@ -5,7 +5,7 @@ const SAVE={slot:0,t:0,sig:'',sid:Math.random().toString(36).slice(2,8),off:0,lo
 const saveOK=(()=>{try{localStorage.setItem('tt-t','1');localStorage.removeItem('tt-t');return true}catch(_){return false}})();
 // ===== đọc / ghi =====
 const SAVE_P=['name','av','root','law','km','peak','mp','hp','exp','lv','sp','tr','trc','tp','dpk','tox','perm','pmUsed','prof','title','kp','seenH','age','ngo','kdk','pdk','qs',
- 'brewOk','brewBest','forgeOk','forgeBest','forgePerf5','phuOk','phuBest','phuKinds','phuPerf','phuBut','lifeExtra','trv','bao','baoOk','vmSeen','trdk','trw','trh','trDao','trKinds','trOk','trBest','trPerf','trPb'];
+ 'brewOk','brewBest','forgeOk','forgeBest','forgePerf5','phuOk','phuPb','phuBest','phuKinds','phuPerf','phuBut','lifeExtra','trv','bao','baoOk','vmSeen','trdk','trw','trh','trDao','trKinds','trOk','trBest','trPerf','trPb'];
 P.trv=2;   // 2: trần luyện Tấn Công, Phòng Thủ giảm dần theo kỳ (từ v9.56)
 const allBoars=()=>[...new Set([...BOARS,...MINE_B,...DAM_B,...(WILD_B||[])])];
 const bossTag=b=>(b.yt?'d':b.rock?'m':'w')+(b.boss?'b':'g')+Math.round(b.hx)+','+Math.round(b.hy);
@@ -56,12 +56,14 @@ function saveApply(d){
  // Tẩy Linh Đan đã bỏ (v9.36): đan và đan phương còn giữ đổi thành linh thạch
  {const V0=[14,15,20,30,21].reduce((a,i)=>a+ITEMS[hid(i)].V,0);let back=0;d.inv=d.inv.filter(o=>{if(!o||!/tay-linh/.test(o.id))return true;back+=Math.round(V0*2.4*(o.id.startsWith('dp-')?.6:1))*o.n;return false});
   if(back>0){const e=d.inv.find(o=>o.id===STONE_ID);if(e)e.n+=back;else d.inv.push({id:STONE_ID,n:back});setTimeout(()=>toast('Tẩy Linh Đan đã bị loại bỏ, hoàn lại '+back+' Linh Thạch'),2600)}if(d.p.dpk)delete d.p.dpk['tay-linh']}
+ {const L=d.p.lv||1;for(const o of d.inv)if(o)o.id=phMig(o.id,L);if(Array.isArray(d.p.qs))d.p.qs=d.p.qs.map(i=>phMig(i,L))}   // phù cũ chưa có phẩm (trước v9.85)
  INV.length=0;SAVE.lost=[];for(const o of d.inv)if(o&&o.id&&o.n>0){const e=INV.find(q=>q.id===o.id);if(e)e.n+=o.n;else (ITEMS[o.id]?INV:SAVE.lost).push(o)}   // vật phẩm bản này chưa biết: giữ lại, không xoá
  for(let i=0;i<EQUIP.length;i++){const id=d.eq[i];EQUIP[i]=id&&ITEMS[id]?id:null}
  for(const k of SAVE_P)if(k in d.p)P[k]=saveMix(P[k],d.p[k]);
  P.bao=(Array.isArray(d.p.bao)?d.p.bao:[]).filter(b=>b&&(b.sc==='wild'||b.sc==='dam')&&isFinite(b.x)&&isFinite(b.y)&&b.t>=0&&b.t<3&&b.st<2).slice(0,BAO_MAX);
  if(d.p.trv!==2){for(const [k,m] of [['atk',50],['def',25]])P.tr[k]=P.tr[k].map((v,L)=>L<1?0:Math.round(Math.min(1,v/Math.round(m*SER[L]))*trCap(k,L)));P.trv=2;P.trc.hit=P.trc.hurt=0;setTimeout(()=>toast('Đã cân bằng lại: chỉ số luyện nhỏ hơn nhưng giữ nguyên phần trăm bạn đã luyện'),2600)}   // bản cũ: đổi theo phần trăm
  {const had=P.law;rootMigrate();if(P.law&&!had)setTimeout(()=>toast('Sức mạnh Hư Vô trong linh căn Ám đã hoá thành Quy Tắc Vô'),5200)}
+ P.qs=[0,1].map(i=>{const id=P.qs&&P.qs[i];return id&&ITEMS[id]?id:null});
  P.kp.eq=P.kp.eq.map(id=>id&&ITEMS[id]?id:null);for(const k in P.kp.learned)if(!ITEMS[k])delete P.kp.learned[k];
  if(P.title&&!P.prof[P.title])P.title=null;
  (d.farm||[]).forEach((a,i)=>{const q=FARM.plots[i];if(!q)return;q.st=a[0];q.wet=a[1];q.seed=a[2]&&ITEMS[a[2]]?a[2]:null;q.g=q.seed?a[3]:0});

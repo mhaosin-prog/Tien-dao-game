@@ -1,10 +1,11 @@
 // Dùng phù: động tác niệm / quăng phù, lá phù bay, hiệu ứng riêng từng loại.
-// Quăng vào yêu thú: Định Thân, Hỏa, Lôi. Tự dán lên mình: Tốc Hành, Kim Cang, Truyền Tống, Ảo Ảnh, Độn Thổ.
+// Quăng vào yêu thú: Định Thân, Hỏa, Lôi, phải niệm chú xong mới quăng (thời gian theo Linh Hồn, vòng chú vẽ ở phu-niem.js). Tự dán lên mình: Tốc Hành, Kim Cang, Truyền Tống, Ảo Ảnh, Độn Thổ, dùng là có ngay.
+// Lá nào cũng tốn chút Linh Khí châm ngòi, trừ lúc phù phát động (bị ngắt thì không mất). Uy lực tính theo tu vi trong lá phù (phPow ở phu.js), không theo chỉ số người dùng.
 const PX_IMG={niem:loadImg('sprites/phu-niem.webp'),quang:loadImg('sprites/phu-quang.webp')};
 // ảnh hiệu ứng: [tệp, cỡ ô, vị trí mặt đất trong ô theo từng hàng]
 const PX_SH={bay:['fx-bay',192,[.5,.5]],dinh:['fx-dinh',256,[.85,.84]],toc:['fx-toc',192,[.5,.67]],khien:['fx-khien',256,[.82,.82,.82]],truyen:['fx-truyen',256,[.826,.826]],ao:['fx-ao',224,[.5,.88]],loi:['fx-loi',256,[.87,.77]],hoa:['fx-hoa',256,[.5,.735]],dat:['fx-dat',224,[.7,.69,.58]]};
 for(const k in PX_SH)PX_IMG[k]=loadImg('phu/'+PX_SH[k][0]+'.webp');
-const PXF=[],PX_FLY=[],PX_TR=[],AO={t:0,sw:0},KC={hp:0,max:0,fl:0,t:0},DTH={d:0,x:0,y:0},PX={hide:0,arr:0,aoe:0};
+const PXF=[],PX_FLY=[],PX_TR=[],AO={t:0,sw:0,p:1},KC={hp:0,max:0,fl:0,t:0},DTH={d:0,x:0,y:0},PX={hide:0,arr:0,aoe:0};
 // vẽ một khung: (x,y) là điểm chạm đất
 function pxDraw(k,row,f,x,y,s,a=1,clip=0){const S=PX_SH[k],im=PX_IMG[k],c=S[1];if(!im.naturalWidth||a<=0)return;const ay=S[2][row],ga=ctx.globalAlpha;ctx.globalAlpha=ga*Math.min(1,a);
  if(!clip)ctx.drawImage(im,f*c,row*c,c,c,x-s/2,y-s*ay,s,s);
@@ -15,47 +16,63 @@ const pxPlay=(k,row,x,y,s,dur,o={})=>PXF.push(Object.assign({k,row,x,y,s,dur,t:0
 const pxLoop=(t,fps=9)=>Math.floor(t*fps)%5;   // hàng lặp dùng 5 khung đầu
 const phuUnder=()=>BUFF['phu-dt']>0,phuHid=()=>phuUnder()||P.dh>0||P.tx>0||AO.t>0&&!AO.sw,phuHide=()=>phuUnder()||PX.hide>0;
 // ===== bắt đầu dùng phù =====
-const PH_THROW={dinh:1,hoa:1,loi:1};
-function usePhu(id){const {k,q}=ITEMS[id].phu,no=s=>{toast(s);return false};
+const PH_THROW={dinh:1,hoa:1,loi:1},PH_NEM=.42;   // PH_NEM: giây vung tay quăng sau khi niệm xong
+const phFace=b=>{const dx=b.x-P.x,dy=b.y-P.y;P.dir=Math.abs(dx)>Math.abs(dy)?(dx>0?'right':'left'):(dy>0?'down':'up')};
+function usePhu(id){const {k,q,p,s}=ITEMS[id].phu,no=s=>{toast(s);return false};
  if(phuUnder()){if(k==='dt'){phuEmerge();return false}return no('Đang độn thổ · bấm lại Độn Thổ Phù để trồi lên')}
+ if(P.phc&&P.phc.b&&!P.phc.done)return no('Đang niệm phù');
  if(P.phc||P.lock||P.ko>0||P.hurt>0||P.ks||P.skill>0||P.atk>0||P.dash>0||P.rec>0||FD.to)return no('Chưa rảnh tay để dùng phù');
  if(PH_CD.t>0)return no('Vừa dùng phù, chờ '+PH_CD.t.toFixed(1).replace('.',',')+' giây');
  let b=null;
- if(PH_THROW[k]){const T=phTargets(k==='loi'?360:330);if(!T.length)return no('Không có yêu thú nào ở gần');b=TGT&&TGT.b&&T.includes(TGT.b)?TGT.b:T[0];
-  const dx=b.x-P.x,dy=b.y-P.y;P.dir=Math.abs(dx)>Math.abs(dy)?(dx>0?'right':'left'):(dy>0?'down':'up')}
+ if(PH_THROW[k]){const T=phTargets(k==='loi'?360:330);if(!T.length)return no('Không có yêu thú nào ở gần');b=TGT&&TGT.b&&T.includes(TGT.b)?TGT.b:T[0];phFace(b)}
  if(k==='don'&&scene==='home')return no('Đang ở Gia Viên rồi');
  if((k==='dt')&&!FIGHT())return no('Độn Thổ Phù chỉ dùng ở Hoang Dã, Mỏ Linh Thạch và Hắc Thủy Đàm');
  if(k==='ao'&&!FIGHT())return no('Ảo Ảnh Phù chỉ dùng khi có yêu thú');
- setMed(0);P.phc={k,q,id,b,t:0,T:b?.56:.6,rel:b?.32:.44,done:0};P.rec=P.phc.T;PH_CD.t=1.2;SFX.play('absorb');return true}
+ const cost=phCost(k,p);if((P.mp||0)<cost)return no(P.lv<1?'Phàm Nhân chưa có Linh Khí để kích hoạt phù':'Cần '+cost+' Linh Khí để kích hoạt phù');
+ const C=b?phChant(k):0;setMed(0);P.phc={k,q,p,s,id,b,cost,C,t:0,T:b?C+PH_NEM:.6,rel:b?C+.18:.44,done:0};P.rec=P.phc.T;PH_CD.t=PH_CD.m=b?C+1:1.2;SFX.play(b?'fade':'absorb');return true}
+// thôi niệm giữa chừng: lá phù chưa phát động nên thu lại được, không mất Linh Khí
+function phuStop(s){const c=P.phc;if(!c||c.done)return;P.phc=null;PH_CD.t=Math.min(PH_CD.t,.5);invPut(c.id,1);if(s)toast(s);if(typeof charPanel!=='undefined')charPanel.refresh();if(c.b&&typeof pnBreak==='function')pnBreak(c)}
+// mục tiêu chết hoặc chạy quá xa: chuyển sang con gần nhất, không còn con nào thì thôi
+function phAim(c){const b=c.b;if(b.st!=='dead'&&BOARS.includes(b)&&Math.hypot(b.x-P.x,b.y-P.y)<540)return true;const n=phTargets(400)[0];if(!n)return false;c.b=n;return true}
 {const _k=kpSprite;kpSprite=function(){const c=P.phc;if(!c||P.hurt>0||P.ko>0)return _k();const t=c.t;
- if(c.b){if(t<.14)return [PX_IMG.niem,330,330,1];return [PX_IMG.quang,330,330,t<.24?0:t<.32?1:t<.46?2:3]}
+ if(c.b){const u=t-c.C;if(u<0)return [PX_IMG.niem,330,330,u<-.2?Math.floor(t*3.4)%2:u<-.1?2:3];return [PX_IMG.quang,330,330,u<.1?0:u<.18?1:u<.32?2:3]}
  return [PX_IMG.niem,330,330,t<.12?0:t<.24?1:t<.38?2:3]}}
-function phuFire(c){const {k,q}=c,fl=(s,col)=>floats.push({x:P.x,y:P.y-150,t:1.2,s,c:col});
- if(c.b){const v=V[P.dir];PX_FLY.push({k,q,b:c.b,sx:P.x+v[0]*34,sy:P.y-62+v[1]*10,x:P.x,y:P.y-62,t:0,d:Math.max(.18,Math.min(.42,Math.hypot(c.b.x-P.x,c.b.y-P.y)/820))});SFX.play('swing');return}
- if(k==='tt'){PH_TT=[25,30,38,50][q];addBuff('phu-tt',15);pxPlay('toc',0,0,-96,120,.75,{follow:1});fl('Tốc Hành +'+PH_TT+' Tốc Độ','#bfffd0');SFX.play('dash')}
- else if(k==='ho'){KC.max=KC.hp=Math.round(ST.hp*[.4,.55,.75,1][q]);KC.t=0;KC.fl=0;KC.on=1;addBuff('phu-ho',20);fl('Kim Cang Hộ Thể · '+KC.max,'#ffe08a');SFX.play('perfect')}
+function phuFire(c){const {k,q,p}=c,w=phPow(k,q,p,c.s),fl=(s,col)=>floats.push({x:P.x,y:P.y-150,t:1.2,s,c:col});
+ P.mp=Math.max(0,P.mp-c.cost);floats.push({x:P.x-44,y:P.y-108,t:.9,s:'-'+c.cost+' Linh Khí',c:'#9fd8ff'});
+ if(c.b){const v=V[P.dir];PX_FLY.push({k,q,p,s:c.s,w,b:c.b,sx:P.x+v[0]*34,sy:P.y-62+v[1]*10,x:P.x,y:P.y-62,t:0,d:Math.max(.18,Math.min(.42,Math.hypot(c.b.x-P.x,c.b.y-P.y)/820))});SFX.play('swing');return}
+ if(k==='tt'){PH_TT=w.v;addBuff('phu-tt',w.T);pxPlay('toc',0,0,-96,120,.75,{follow:1});fl('Tốc Hành +'+PH_TT+' Tốc Độ','#bfffd0');SFX.play('dash')}
+ else if(k==='ho'){KC.max=KC.hp=w.v;KC.p=p;KC.t=0;KC.fl=0;KC.on=1;addBuff('phu-ho',w.T);fl('Kim Cang Hộ Thể · '+trFm(KC.max),'#ffe08a');SFX.play('perfect')}
  else if(k==='don'){pxPlay('truyen',0,P.x,P.y,250,.9);fl('Truyền Tống!','#ffe08a');SFX.play('ascend');P.rec=1.2;setTimeout(()=>{PX.hide=.9},380);setTimeout(()=>{PX.arr=1;goScene('home')},620)}
- else if(k==='ao'){pxPlay('ao',0,P.x,P.y-62,210,.7);Object.assign(AO,{t:[5,6,7,9][q],T:0,x:P.x,y:P.y,dir:cardDir(P.dir),hit:0});addBuff('phu-ao',AO.t);fl('Ảo Ảnh Phân Thân','#cdb8ff');SFX.play('perfect')}
- else if(k==='dt'){pxPlay('dat',0,P.x,P.y,170,.6);PH_DTS=[70,80,95,120][q];addBuff('phu-dt',10);DTH.d=0;DTH.x=P.x;DTH.y=P.y;fl('Độn Thổ!','#e8c08a');SFX.play('fall');shake(3,.2);
+ else if(k==='ao'){pxPlay('ao',0,P.x,P.y-62,210,.7);Object.assign(AO,{t:w.T,T:0,p,see:0,x:P.x,y:P.y,dir:cardDir(P.dir),hit:0});addBuff('phu-ao',AO.t);fl('Ảo Ảnh Phân Thân','#cdb8ff');SFX.play('perfect')}
+ else if(k==='dt'){pxPlay('dat',0,P.x,P.y,170,.6);PH_DTS=w.v;addBuff('phu-dt',w.T);DTH.d=0;DTH.x=P.x;DTH.y=P.y;fl('Độn Thổ!','#e8c08a');SFX.play('fall');shake(3,.2);
   for(const b of BOARS)if(!b.boss&&b.st==='chase'){b.st='idle';b.tm=1+Math.random()}}}
 let PH_DTS=0;
 {const _m=buffMod;buffMod=function(s){_m(s);if(BUFF['phu-dt'])s.spd+=PH_DTS}}
 function phuEmerge(){if(!phuUnder())return;delete BUFF['phu-dt'];refreshStats();pxPlay('dat',1,P.x,P.y,170,.55);PX.hide=.14;SFX.play('shatter');shake(3,.18)}
 // ===== phù tới đích =====
-function phHit(b,mul,o={}){const pb=B;B=b;hitBoar(Math.max(1,Math.round(ST.atkT*mul*defMul(ST.atkT,voidDef(b.def||0)))),Object.assign({raw:1,el:1},o));B=pb}
-function phLoi(b,q){if(b.st==='dead')return;pxPlay('loi',0,b.x,b.y,330,.5);shake(5,.25);SFX.play('crack');phHit(b,[4,4.8,5.8,7.5][q],{kb:10,heavy:1});
- if(b.st!=='dead'){const pb=B;B=b;b.ccImm=0;paralyze(1.5);B=pb;pxPlay('loi',1,0,0,150*(b.sc||1),1.5,{on:b,loop:1})}}
-function phArrive(f){const b=f.b,q=f.q;pxPlay('bay',1,f.x,f.y,110,.4);if(b.st==='dead')return;
- if(f.k==='dinh'){const D=[3,3.8,4.6,6][q]*(b.boss?.5:1);b.stun=Math.max(b.stun||0,D);b.phuStk=D;b.phuT0=D;b.phuK='dinh';floats.push({x:b.x,y:b.y-BSH*(b.sc||1)-30,t:1.1,s:'Định Thân!',c:'#ffe08a'});SFX.play('hitH');shake(2,.1)}
+// sát thương của lá phù: tu vi người vẽ × hệ số, trừ phòng thủ yêu thú, tính ngũ hành; o.phu: không ăn theo hút máu, bùa lợi, độ bền của người dùng
+function phHit(b,w,e,o={}){const pb=B;B=b;hitBoar(Math.max(1,Math.round(w.v*defMul(w.A,b.def||0)*(typeof ytKhac==='function'?ytKhac(e,b):1)*(.94+Math.random()*.12))),Object.assign({raw:1,el:1,phu:1},o));B=pb}
+const phBig=p=>1+Math.min(1.1,.16*(p-1));   // phẩm cao thì hiệu ứng lớn hơn
+const phNut=(x,y,R,c,p)=>{if(p>1&&typeof tcSlam==='function')tcSlam(null,x,y,R,{nd:1,w:.02,c})};   // từ Nhị Phẩm (Trúc Cơ) phù nổ là nứt đất, vỡ đá
+// so tu vi lá phù với yêu thú: Luyện Khí tính theo tầng, từ Trúc Cơ tính theo tiểu cảnh giới
+const phLvN=(p,s)=>p<2?[3,6,9,12][s]:12+(p-2)*4+s+1,bLvN=b=>b.tc?13+(b.tg||0):b.lv||1;
+// giữ yêu thú D giây: ngang hoặc thấp hơn lá phù thì đủ giờ, mạnh hơn thì giãy ra sớm, hơn hẳn một đại cảnh giới thì chỉ khựng lại một nhịp
+function phHold(b,D,p,s){const rb=b.tc?2:1,g=bLvN(b)-phLvN(p,s);D*=rb>p?.14:rb<p?(b.boss?1:1.4):(g<=0?1:Math.max(.4,1-.12*g))*(b.boss&&!b.tc?.5:1);if(b.tc)b.pin=Math.max(b.pin||0,D);else b.stun=Math.max(b.stun||0,D);return D}
+function phLoi(b,f){if(b.st==='dead')return;const {p,s,w}=f,K=phBig(p);pxPlay('loi',0,b.x,b.y,330*K,.5);phNut(b.x,b.y,74*K,'#b48cff',p);shake(5*K,.25);SFX.play('crack');phHit(b,w,'loi',{kb:10,heavy:1});
+ if(b.st!=='dead'){const D=phHold(b,1.5,p,s);b.par=Math.max(b.par||0,D);if(D>.4)floats.push({x:b.x,y:b.y-BSH*(b.sc||1)-30,t:.9,s:'Tê liệt!',c:'#d8b8ff'});pxPlay('loi',1,0,0,150*(b.sc||1),Math.max(.4,D),{on:b,loop:1})}}
+function phArrive(f){const b=f.b,{q,p,s,w}=f,K=phBig(p);pxPlay('bay',1,f.x,f.y,110*K,.4);if(b.st==='dead')return;
+ if(f.k==='dinh'){const D=phHold(b,w.T,p,s),yeu=D<w.T*.3;b.phuStk=D;b.phuT0=D;b.phuK='dinh';b.phuP=p;floats.push({x:b.x,y:b.y-BSH*(b.sc||1)-30,t:1.1,s:yeu?'Tu vi quá cao, giãy khỏi phù!':'Định Thân!',c:yeu?'#ff9a8a':'#ffe08a'});SFX.play(yeu?'shatter':'hitH');phNut(b.x,b.y,90*K,'#ffe08a',p);shake(2*K,.1);if(b.st==='idle'||b.st==='move')b.st='chase'}
  else if(f.k==='loi'){floats.push({x:b.x,y:b.y-BSH*(b.sc||1)-30,t:1,s:'Lôi Phù!',c:'#e0c8ff'});
-  BOARS.filter(e=>e.st!=='dead'&&Math.hypot(e.x-b.x,(e.y-b.y)*1.3)<300).sort((x,y)=>(x===b?-1:Math.hypot(x.x-b.x,x.y-b.y))-(y===b?-1:Math.hypot(y.x-b.x,y.y-b.y))).slice(0,3).forEach((e,i)=>setTimeout(()=>phLoi(e,q),i*140))}
- else if(f.k==='hoa'){const x=b.x,y=b.y;pxPlay('hoa',0,x,y-46,330,.6);pxPlay('hoa',1,x,y,330,3,{loop:1,gr:1,tk:.6,q});shake(5,.3);SFX.play('hitH');ringFx(x,y-20,'#ff7a3a',20,130,.5,5);spark(x,y-30,'#ff9a4a',24,140,.7,30);
-  for(const e of BOARS)if(e.st!=='dead'&&Math.hypot(e.x-x,(e.y-y)*1.3)<140){phHit(e,[3.2,4,5,6.5][q],{kb:30,heavy:1});if(e.st!=='dead')e.burn={t:3,dps:Math.max(1,ST.atkT*.3*(1+q*.3)),tk:0}}}}
+  BOARS.filter(e=>e.st!=='dead'&&Math.hypot(e.x-b.x,(e.y-b.y)*1.3)<300*K).sort((x,y)=>(x===b?-1:Math.hypot(x.x-b.x,x.y-b.y))-(y===b?-1:Math.hypot(y.x-b.x,y.y-b.y))).slice(0,3).forEach((e,i)=>setTimeout(()=>phLoi(e,f),i*140))}
+ else if(f.k==='hoa'){const x=b.x,y=b.y,dps=Math.max(1,w.A*.3*(1+q*.3));pxPlay('hoa',0,x,y-46*K,330*K,.6);pxPlay('hoa',1,x,y,330*K,3,{loop:1,gr:1,tk:.6,dps,K});phNut(x,y,118*K,'#ff8a4a',p);shake(5*K,.3);SFX.play('hitH');ringFx(x,y-20,'#ff7a3a',20,130*K,.5,5);spark(x,y-30,'#ff9a4a',24,140*K,.7,30);
+  for(const e of BOARS)if(e.st!=='dead'&&Math.hypot(e.x-x,(e.y-y)*1.3)<140*K){phHit(e,w,'hoa',{kb:30,heavy:1});if(e.st!=='dead')e.burn={t:3,dps,tk:0}}}}
 // biển lửa còn cháy 3 giây: yêu thú bước vào cũng bị thiêu
-function fireZone(f,dt){f.tk-=dt;if(f.tk>0)return;f.tk=.4;for(const e of BOARS)if(e.st!=='dead'&&Math.hypot(e.x-f.x,(e.y-f.y)*2.4)<130&&!(e.burn&&e.burn.t>1))e.burn={t:1.2,dps:Math.max(1,ST.atkT*.3*(1+f.q*.3)),tk:0}}
+function fireZone(f,dt){f.tk-=dt;if(f.tk>0)return;f.tk=.4;for(const e of BOARS)if(e.st!=='dead'&&Math.hypot(e.x-f.x,(e.y-f.y)*2.4)<130*f.K&&!(e.burn&&e.burn.t>1))e.burn={t:1.2,dps:f.dps,tk:0}}
 // ===== mỗi khung =====
 function phuFxTick(dt){
- const c=P.phc;if(c){c.t+=dt;if(P.hurt>0||P.ko>0){if(!c.done){invPut(c.id,1);toast('Bị đánh ngắt, thu phù lại')}P.phc=null}else{if(!c.done&&c.t>=c.rel){c.done=1;phuFire(c)}if(c.t>=c.T)P.phc=null}}
+ const c=P.phc;if(c){c.t+=dt;if(P.hurt>0||P.ko>0){phuStop('Bị đánh ngắt, thu phù lại');P.phc=null}
+  else if(c.b&&!c.done&&!phAim(c)){phuStop('Không còn mục tiêu, thu phù lại');P.rec=0}
+  else{P.rec=Math.max(P.rec||0,c.T-c.t);if(c.b&&!c.done)phFace(c.b);if(!c.done&&c.t>=c.rel){c.done=1;phuFire(c)}if(c.t>=c.T)P.phc=null}}
  for(let i=PXF.length-1;i>=0;i--){const f=PXF[i];f.t+=dt;if(f.gr)fireZone(f,dt);if(f.t>=f.dur||f.on&&f.on.st==='dead')PXF.splice(i,1)}
  for(let i=PX_FLY.length-1;i>=0;i--){const f=PX_FLY[i];f.t+=dt;const k=Math.min(1,f.t/f.d),b=f.b,ty=b.y-BSH*(b.sc||1)*.7;f.x=f.sx+(b.x-f.sx)*k;f.y=f.sy+(ty-f.sy)*k-Math.sin(k*Math.PI)*26;if(k>=1){PX_FLY.splice(i,1);phArrive(f)}}
  for(let i=PX_TR.length-1;i>=0;i--){PX_TR[i].t+=dt;if(PX_TR[i].t>2.4)PX_TR.splice(i,1)}
@@ -77,7 +94,7 @@ updateBoar=pxDecoy(updateBoar);updateWolves=pxDecoy(updateWolves);
 {const _m=mHurt;mHurt=function(...a){PX.aoe=1;try{return _m(...a)}finally{PX.aoe=0}}}
 {const _h=hurtPlayer;hurtPlayer=function(dmg,sx,sy){
  if(P.ko>0)return;
- if(AO.sw){if(!(AO.hit>0)){AO.hit=.5;floats.push({x:AO.x,y:AO.y-140,t:.8,s:'Ảo ảnh',c:'#cdb8ff'});SFX.play('hit')}return}
+ if(AO.sw===1){if(!(AO.hit>0)){AO.hit=.5;floats.push({x:AO.x,y:AO.y-140,t:.8,s:'Ảo ảnh',c:'#cdb8ff'});SFX.play('hit')}return}
  if(phuUnder()){if(!PX.aoe)return;_h(dmg,sx,sy);if(P.hurt>0)phuEmerge();return}   // dưới đất chỉ sợ chiêu chấn địa
  if(KC.on&&KC.hp>0&&!dashInv()){const d=takeDmg(dmg,B&&B.atk);KC.hp-=d;KC.fl=.18;hitStop(.03);SFX.play('hit');floats.push({x:P.x+(Math.random()-.5)*30,y:P.y-130,t:.7,s:'🛡 -'+d,c:'#ffd84a'});return}
  _h(dmg,sx,sy)}}
@@ -88,14 +105,14 @@ updateBoar=pxDecoy(updateBoar);updateWolves=pxDecoy(updateWolves);
  for(const f of PXF)if(f.k==='dat'&&f.row===0)pxDraw('dat',0,Math.min(5,Math.floor(f.t/f.dur*6)),f.x,f.y,f.s)}}
 {const _b=elemBack;elemBack=function(){_b();if(BUFF['phu-tt']>0&&P.ko<=0)pxDraw('toc',1,pxLoop(P.t,11),P.x,P.y-6,118,Math.min(1,BUFF['phu-tt']),-1)}}
 {const _f=elemFront;elemFront=function(){_f();if(BUFF['phu-tt']>0&&P.ko<=0)pxDraw('toc',1,pxLoop(P.t,11),P.x,P.y-6,118,Math.min(1,BUFF['phu-tt']),1);
- if(KC.on){const s=230,y=P.y+6;if(KC.t<.45)pxDraw('khien',0,Math.min(5,Math.floor(KC.t/.45*6)),P.x,y,s);else{const low=KC.hp<KC.max*.25;pxDraw('khien',low?2:1,low?0:pxLoop(KC.t,7),P.x,y,s,.72+(KC.fl>0?.28:0));if(KC.fl>0){ctx.save();ctx.globalCompositeOperation='lighter';pxDraw('khien',1,2,P.x,y,s,KC.fl*4);ctx.restore()}}
+ if(KC.on){const s=230*(1+.035*((KC.p||1)-1)),y=P.y+6;if(KC.p>1)glow('255,216,110',P.x,P.y-66,s*.62,s*.6,.24+.08*Math.sin(t0*3));if(KC.t<.45)pxDraw('khien',0,Math.min(5,Math.floor(KC.t/.45*6)),P.x,y,s);else{const low=KC.hp<KC.max*.25;pxDraw('khien',low?2:1,low?0:pxLoop(KC.t,7),P.x,y,s,.72+(KC.fl>0?.28:0));if(KC.fl>0){ctx.save();ctx.globalCompositeOperation='lighter';pxDraw('khien',1,2,P.x,y,s,KC.fl*4);ctx.restore()}}
   const w=60,x=P.x-w/2,yy=P.y-176;ctx.fillStyle='rgba(20,12,0,.8)';ctx.fillRect(x-1,yy-1,w+2,6);ctx.fillStyle='#ffcf4a';ctx.fillRect(x,yy,w*Math.max(0,KC.hp/KC.max),4)}}}
 {const _t=drawFxTop;drawFxTop=function(){_t();ctx.save();
  for(const f of PXF){if(f.gr||f.k==='dat'&&f.row===0)continue;const n=f.loop?pxLoop(f.t,10):Math.min(5,Math.floor(f.t/f.dur*6)),x=f.follow?P.x+f.x:f.on?f.on.x:f.x,y=f.follow?P.y+f.y+(f.k==='khien'?6:0):f.on?f.on.y:f.y;pxDraw(f.k,f.row,n,x,y,f.s,f.loop?Math.min(1,(f.dur-f.t)*3):1)}
- for(const f of PX_FLY)pxDraw('bay',0,Math.floor(f.t*20)%6,f.x,f.y,86);
+ for(const f of PX_FLY){const K=phBig(f.p),c=pnCol(f.k);if(f.p>1)glow(c[1],f.x,f.y,70*K,60*K,.55);pxDraw('bay',0,Math.floor(f.t*20)%6,f.x,f.y,86*K)}
  ctx.restore()}}
 // xích vàng quanh yêu thú bị định thân
-{const _f=boarFxFront;boarFxFront=function(){_f();if(B.phuStk>0&&B.st!=='dead'&&B.phuK==='dinh'){const e=(B.phuT0||B.phuStk)-B.phuStk,s=175*(B.sc||1)*(B.boss?1.05:1);pxDraw('dinh',e<.5?0:1,e<.5?Math.min(5,Math.floor(e/.5*6)):pxLoop(e,6),B.x,B.y+4,s,Math.min(1,B.phuStk*3)*.92)}}}
+{const _f=boarFxFront;boarFxFront=function(){_f();if(B.phuStk>0&&B.st!=='dead'&&B.phuK==='dinh'){const e=(B.phuT0||B.phuStk)-B.phuStk,s=175*(B.sc||1)*(B.boss?1.05:1)*(1+.06*((B.phuP||1)-1));pxDraw('dinh',e<.5?0:1,e<.5?Math.min(5,Math.floor(e/.5*6)):pxLoop(e,6),B.x,B.y+4,s,Math.min(1,B.phuStk*3)*.92)}}}
 // người chơi đang ở dưới đất: chỉ thấy mô đất di chuyển
 function phuHideDraw(){if(phuUnder())pxDraw('dat',2,P.moving?(Math.floor(P.t*8)%2?0:3):0,P.x,P.y+(P.moving?Math.sin(P.t*16)*1.5:0),92)}
 // ảo ảnh đứng lại đấm đá

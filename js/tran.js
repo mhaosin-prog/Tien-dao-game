@@ -8,15 +8,15 @@ const TR_EK=.64,TRF=[
  {k:'khon',n:'Khốn Trận',v:4,c:'#ffd070',req:30,mp:220,shop:1,price:80,mat:{'quang-sat':6,'linh-khoang':3,'tran-thach':3,'yeu-dan-1':1},eff:'Xích linh quang vây kín bốn phía, yêu thú vào được mà không ra được. Yêu thú càng mạnh, càng đông thì trận vỡ càng nhanh',val:['','','','']},
  {k:'sat',n:'Ngũ Hành Sát Trận',v:5,c:'#ff8a6a',req:36,mp:320,shop:0,price:0,mat:{'quang-dong':6,'linh-khoang':5,'tran-thach':4,'yeu-dan-1':3},eff:'Kiếm khí từ dưới đất đâm lên mỗi 1,1 giây, lần lượt mang Kim, Mộc, Thủy, Hỏa, Thổ',val:['','','','']}];
 const TRD={};for(const d of TRF)TRD[d.k]=d;
-const TR_DUR=[12,18,26,40],DAO_N=20,TR_P=['','Nhất','Nhị','Tam','Tứ','Ngũ','Lục','Thất','Bát','Cửu'];
+const TR_DUR=[12,18,26,40],DAO_N=20,TR_P=PF_P;   // tên phẩm, tên cảnh giới dùng chung với phù (phu.js)
 // ===== phẩm = cảnh giới của trận. Uy lực và độ bền chỉ do trận kỳ (phẩm + chất lượng) quyết định, không dính tới chỉ số người bày.
 // Nhất Phẩm: Hạ / Trung / Thượng / Cực ngang Luyện Khí tầng 3 / 6 / 9 / 12. Từ Nhị Phẩm: ngang Sơ / Trung / Hậu Kỳ / Đỉnh Phong của Trúc Cơ, Kim Đan… Cảnh giới sau mạnh gấp TR_UP lần cảnh giới trước (từ Kim Đan là số tạm, chỉnh khi mở cảnh giới).
-const TR_RN=['','Luyện Khí','Trúc Cơ','Kim Đan','Nguyên Anh','Hóa Thần','Luyện Hư','Hợp Thể','Đại Thừa','Độ Kiếp'],TR_UP=6;
+const TR_RN=PF_RN,TR_UP=6;
 const TR_A=[[100,200,400,850],[3000,4200,5800,8000]],TR_B=[[720,1500,3000,6500],[16000,21000,27000,35000]],TR_Q=[[1.5,1.8,2.2,2.8],[3.2,3.7,4.3,5]];   // sát thương mỗi kiếm, độ bền, linh khí
 const trSc=(T,q,p,u)=>p<2?T[0][q]:T[1][q]*u**(p-2),trLvN=(q,p)=>p<2?'Luyện Khí Tầng '+[3,6,9,12][q]:TR_RN[p]+' '+PHASES[q],trAtk=(q,p)=>Math.round(trSc(TR_A,q,p,TR_UP)),trQiM=(q,p)=>trSc(TR_Q,q,p,1.5);
 const TR_MP=[0,20,500,2000,8000,32000,125000,500000,2e6,8e6],TR_ST5=[0,1,3,7,15,32,70,150,320,700],TR_MT=[0,1,1.5,2,3,4,5,6,8,10],TR_PD=[0,1,4,12,40,120,400,1200,4000,12000];
 const TR_NT=[3,4,5,7],TR_HP={tu:.35,khon:1,sat:.5},TR_ONC={tu:5,khon:10,sat:12},TR_S5={tu:1,khon:4,sat:5};
-const trNum=v=>String(Math.round(v*10)/10).replace('.',','),trFm=n=>n>=1e9?trNum(n/1e9)+' tỷ':n>=1e6?trNum(n/1e6)+' triệu':String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g,'.'),trHpM=(k,q,p)=>Math.round(TR_HP[k]*trSc(TR_B,q,p,TR_UP));
+const trHpM=(k,q,p)=>Math.round(TR_HP[k]*trSc(TR_B,q,p,TR_UP));
 const trVal=(k,q,p)=>k==='tu'?'Linh khí ×'+trNum(trQiM(q,p)):k==='sat'?trFm(trAtk(q,p))+' sát thương · '+TR_NT[q]+' mục tiêu':'Độ bền '+trFm(trHpM(k,q,p));
 const trCost=(k,p)=>({mp:TR_MP[p]*TRD[k].v,on:Math.round(TR_ONC[k]*TR_ST5[p]),s5:Math.max(1,Math.round(TR_S5[k]*TR_ST5[p]))}),trPMax=()=>Math.max(1,Math.min(9,Math.ceil((P.lv||1)/12)));   // khắc được phẩm ngang cảnh giới của mình
 const trMats=(k,p)=>{const o={};for(const id in TRD[k].mat)o[id]=Math.ceil(TRD[k].mat[id]*TR_MT[p]);if(p===2)o['huyet-tinh']=1;if(p>=3){o['huyet-tinh']=p-1;o['yeu-dan-2']=p-2}return o},trReq=(k,p)=>TRD[k].req+[0,0,8,24,40,60,80,100,130,160][p],trMpC=(k,p)=>Math.round(TRD[k].mp*[0,1,1.5,2.2,3,4,5,6,7,8][p]);
@@ -155,11 +155,25 @@ const trGr=(f,i,c,k,a,rot)=>{const im=trHinh(i,c);if(!im)return;ctx.save();ctx.t
   ctx.setLineDash([7,6]);ctx.lineDashOffset=-t0*22;for(const [x,y] of H){const g=Math.hypot(x-sx,(y-sy)/TR_EK)<34,ok=walkOK(x,y);ctx.strokeStyle=!ok?'rgba(255,110,90,.9)':g?'rgba(160,255,180,1)':c;ctx.beginPath();ctx.ellipse(x,y,g?34:28,(g?34:28)*TR_EK,0,0,7);ctx.stroke();ctx.globalAlpha=.16;ctx.fillStyle=ctx.strokeStyle;ctx.fill();ctx.globalAlpha=1}
   ctx.setLineDash([]);ctx.strokeStyle='rgba(255,255,255,.8)';ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(sx,sy,12,7,0,0,7);ctx.stroke();ctx.restore()}
  _g()}}
+// Khốn Trận: lồng xích linh quang cao hơn đầu người. Từng dây xích mọc từ đất lên quanh vòng trận, mặt sau rõ, mặt trước mờ để còn nhìn thấy bên trong, trên đỉnh có vòng xích khép miệng lồng.
+const KH_S=1.34,KH_H=158*KH_S,KH_CW=36;   // tỉ lệ vẽ, chiều cao ngoài map, bề ngang ảnh một dây (kể cả quầng sáng)
+const khTint=(g,w,h,c)=>{g.globalCompositeOperation='source-in';g.fillStyle=c;g.fillRect(0,0,w,h);g.globalCompositeOperation='source-over'};
+function trXich(c){const key='w'+c;if(TRT[key])return TRT[key];const I=TRI.fx;if(!I.naturalWidth)return null;const w=KH_CW,h=164,lay=q=>{const o=mkC(w,h),g=o.getContext('2d');g.drawImage(I,192+87,768+192+22,16,160,w/2-8,2,16,160);khTint(g,w,h,q);return o},o=mkC(w,h),g=o.getContext('2d'),D=lay('#4a2608'),M=lay(c),L=lay('#fffbe6');
+ g.save();g.shadowColor=c;g.shadowBlur=8;g.globalAlpha=.8;g.drawImage(M,0,0);g.drawImage(M,0,0);g.restore();g.globalAlpha=.7;for(const [x,y] of [[-1.3,0],[1.3,0],[0,-1.3],[0,1.5],[-1,1],[1,1]])g.drawImage(D,x,y);g.globalAlpha=1;g.drawImage(M,0,0);g.globalAlpha=.75;g.drawImage(L,0,0,w*.5,h,0,0,w*.5,h);g.globalAlpha=1;
+ g.globalCompositeOperation='destination-in';const l=g.createLinearGradient(0,0,0,h);l.addColorStop(0,'rgba(0,0,0,.6)');l.addColorStop(.4,'rgba(0,0,0,.92)');l.addColorStop(1,'#000');g.fillStyle=l;g.fillRect(0,0,w,h);return TRT[key]=o}
+function trVong(c){const key='v'+c;if(TRT[key])return TRT[key];const h=trHinh(1,c);if(!h)return null;const o=mkC(512,512),g=o.getContext('2d');g.drawImage(h,0,0);g.globalCompositeOperation='destination-out';g.beginPath();g.arc(256,256,190,0,7);g.fill();return TRT[key]=o}   // chỉ giữ vòng xích ngoài
+function trLong(f,o){const n=Math.max(18,Math.min(54,Math.round(f.R*6.283/35))),lo=f.hp/f.hm,up=1-(1-Math.min(1,f.on))**2.4,H=KH_H*up,rgb=f.c==='#ffd070'?'255,208,112':'255,255,255',ry=f.R*TR_EK,fk=lo<.3?.6+.4*Math.sin(f.t*18):1;
+ const man=(s,a)=>{ctx.save();const g=ctx.createLinearGradient(0,f.cy-H,0,f.cy+s*ry);g.addColorStop(0,'rgba('+rgb+',0)');g.addColorStop(1,'rgba('+rgb+','+a+')');ctx.fillStyle=g;ctx.beginPath();ctx.ellipse(f.cx,f.cy,f.R,ry,0,s<0?Math.PI:0,s<0?6.2832:Math.PI);ctx.ellipse(f.cx,f.cy-H,f.R,ry,0,s<0?6.2832:Math.PI,s<0?Math.PI:0,true);ctx.closePath();ctx.fill();ctx.restore()};   // màn sáng mỏng giữa các dây xích
+ o.push({y:f.cy-ry-1,f:()=>man(-1,.34*f.on*fk)},{y:f.cy+ry+1,f:()=>man(1,.12*f.on*fk)});
+ for(let i=0;i<n;i++){const a=(i+.5)/n*6.283,sn=Math.sin(a),x=f.cx+Math.cos(a)*f.R,y=f.cy+sn*ry,w=f.W.find(w=>Math.abs(Math.atan2(Math.sin(w.a-a),Math.cos(w.a-a)))<.24);if(!inV(x,y,60)&&!inV(x,y-H,60))continue;
+  o.push({y,f:()=>{const im=trXich(f.c);if(!im)return;const h=164*up,al=f.on*fk*(w?1:.95-.58*(sn+1)/2),sh=w?Math.sin(f.t*60+i)*2.4:0;ctx.save();ctx.globalAlpha*=Math.min(1,al);ctx.drawImage(im,0,164-h,KH_CW,h,x-KH_CW*KH_S/2+sh,y-h*KH_S+4,KH_CW*KH_S,h*KH_S);
+   ctx.fillStyle='rgba('+rgb+',.55)';ctx.beginPath();ctx.ellipse(x,y,11,4.5,0,0,7);ctx.fill();ctx.restore();if(w&&i%2)trFx(1,2,f.c,x,y,170,Math.max(0,1-w.t*2.4))}})}
+ if(up>.4)o.push({y:f.cy+ry+2,f:()=>{const im=trVong(f.c);if(!im)return;ctx.save();ctx.translate(f.cx,f.cy-H);ctx.scale(1,TR_EK);ctx.rotate(-f.t*.25);ctx.globalAlpha=(up-.4)/.6*f.on*fk*(.72+.1*Math.sin(f.t*2.4));const S=f.R*2.3;ctx.drawImage(im,-S/2,-S/2,S,S);ctx.restore()}})}
 function trItems(){const o=[];
  if(TRP)for(const q of TRP.pts)o.push({y:q.y,f:()=>trFlagD(q,0,0,TRP.p)});
  for(const f of FORMS){if(f.s!==scene||!inV(f.cx,f.cy,f.R+140))continue;for(const q of f.fl)o.push({y:q.y,f:()=>trFlagD(q,f.act,f.sh||(f.act&&f.hp<f.hm*.3?.1:0),f.p)});
   if(f.k==='tu'&&f.on>.05){for(let i=0;i<3;i++){const a=f.rot+Math.PI/2+i*2.094,x=f.cx+Math.cos(a)*f.R*.5,y=f.cy+Math.sin(a)*f.R*.5*TR_EK,u=(f.t*.55+i*.33)%1;o.push({y,f:()=>trFx(0,Math.min(3,Math.floor(u*4)),f.c,x,y,120,Math.sin(u*3.14)*.75*f.on)})}if(f.act&&P.med&&trIn(f,P.x,P.y))for(const s of [-1,1]){const u=(f.t*.8+(s>0?.5:0))%1;o.push({y:P.y-6+s*8,f:()=>trFx(0,Math.min(3,Math.floor(u*4)),f.c,P.x+s*34,P.y+4,150,Math.sin(u*3.14)*.9)})}}
-  if(f.k==='khon'&&f.on>.05){const n=Math.min(34,Math.ceil(f.R*5.3/50)),lo=f.hp/f.hm;for(let i=0;i<n;i++){const a=i/n*6.283,x=f.cx+Math.cos(a)*f.R,y=f.cy+Math.sin(a)*f.R*TR_EK,w=f.W.find(w=>Math.abs(Math.atan2(Math.sin(w.a-a),Math.cos(w.a-a)))<.28);if(!inV(x,y,90))continue;o.push({y,f:()=>trFx(1,f.on<.6?0:w?2:1,f.c,x,y,132,f.on*(w?.95:lo<.3?.25+.25*Math.sin(f.t*18+i):.42))})}}}
+  if(f.k==='khon'&&f.on>.05)trLong(f,o)}
  for(const e of TRX){if(e.t<0)continue;const k=e.t/e.D;if(e.k==='sat')o.push({y:e.y+3,f:()=>trFx(2,k<.18?0:k<.45?1:k<.72?2:3,e.c,e.x,e.y,e.S,k>.8?(1-k)*5:1)});else if(e.k==='vo')o.push({y:e.y+40,f:()=>trFx(3,Math.min(3,Math.floor(k*4)),e.c,e.x,e.y+e.S*.12,e.S,k>.8?(1-k)*5:1)});else if(e.k==='gay')o.push({y:e.y,f:()=>trKy(e.x,e.y,3,Math.min(3,Math.floor(e.t/.18)),112,e.t>1.1?Math.max(0,1-(e.t-1.1)/.5):1,0,e.p)})}
  return o}
 {const _v=visObjs;visObjs=function(){const o=_v();return FORMS.length||TRP||TRX.length?o.concat(trItems()):o}}

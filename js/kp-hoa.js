@@ -44,6 +44,6 @@ kpAdd({k:'cuu-duong',n:'Cửu Dương Phần Thiên',w:['Cửu','Dương','Phầ
     draw(e){if(!e.end){const s=e.go?92:78*Math.min(1,e.t*6);kfx('f2',2,e.go?1+Math.floor(e.t*12)%2:Math.floor(e.t*8+i)%2?1:2,e.x,e.y-56,s,Math.min(1,e.t*7),e.t*2+i)}else{const q=(e.t-e.end)/.4,s=(i===8?300:165)*(1+q*.2);kfx('f2',2,3,e.x,e.y-s*.2,s,(1-q)*1.5,0)}}})}}});
 }
 // ===== Phần Tâm: mọi đòn mạnh thêm 30% =====
-{const _h=hitBoar;hitBoar=function(d,o={}){_h(P.pt>0&&!o.dot?Math.round(d*1.3):d,o)}}
+{const _h=hitBoar;hitBoar=function(d,o={}){_h(P.pt>0&&!o.dot&&!o.phu?Math.round(d*1.3):d,o)}}
 {const _u=updateKP;updateKP=function(dt){_u(dt);if(P.pt>0){P.pt-=dt;P.ptA+=dt;if(P.ko>0)P.pt=0;else if(Math.random()<dt*14)kpBurst('tan',P.x,P.y-30,1,120,{r:60})}}}
 {const _b=elemBack;elemBack=function(){_b();if(P.pt>0){const S=196;kfx('f2',0,1+Math.floor(P.ptA*9)%3,P.x,P.y-S*.34+4,S,Math.min(.85,P.ptA*4,P.pt*1.5),0)}}}

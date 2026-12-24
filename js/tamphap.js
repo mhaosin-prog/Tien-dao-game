@@ -150,7 +150,7 @@ tpPick.addEventListener('pointerdown',e=>{if(e.target===tpPick)tpPick.hidden=tru
 // ===== móc vào hệ thống chiến đấu =====
 // đòn trúng yêu thú: hút máu (Phệ Huyết), bạo kích thiêu đốt (Liệt Diễm VM), kiếm khí đòn thứ 5 (Thái Ất VM), hạ yêu thú hồi máu (Phệ Huyết VM)
 {const _hb=hitBoar;hitBoar=function(dmg,o={}){const b=B,h0=b&&b.hp;_hb(dmg,o);if(!b||o.dot)return;const dealt=Math.max(0,h0-b.hp);if(!dealt)return;
- const fp=tpF('phe-huyet');if(fp&&P.ko<=0)P.hp=Math.min(ST.hp,P.hp+dealt*.08*fp);
+ const fp=o.phu?0:tpF('phe-huyet');if(fp&&P.ko<=0)P.hp=Math.min(ST.hp,P.hp+dealt*.08*fp);
  if(tpVM('liet-diem')&&o.crit&&b.st!=='dead')b.burn={t:3,dps:Math.max(1,dealt*.1),tk:0};
  if(tpVM('thai-at')&&!o.raw&&!o.el&&!o._ta&&typeof wType==='function'&&wType()==='kiem'&&b.st!=='dead'){P.taCnt=(P.taCnt||0)+1;
   if(P.taCnt>=5){P.taCnt=0;const r=rollDmg(3);floats.push({x:b.x,y:b.y-120,t:.8,s:'Kiếm khí!',c:'#bfe8ff'});spark(b.x,b.y-60,'#bfe8ff',14,110,.6,40);hitBoar(r.d,{kb:50,heavy:1,crit:r.crit,_ta:1})}}

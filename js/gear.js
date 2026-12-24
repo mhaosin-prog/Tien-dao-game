@@ -76,7 +76,7 @@ const gearDashMul=()=>gearSet('lang')>=2?.85:1;
  if(P.chT>0){s.atk=Math.round(s.atk*1.25);s.atkT=Math.round(s.atkT*1.25);s.spd+=15}}}
 // Huyết Nha: hút máu 3% (2 món), hạ yêu thú → Cuồng Huyết (4 món)
 {const _hb=hitBoar;hitBoar=function(dmg,o={}){const b=B,h0=b&&b.hp;_hb(dmg,o);if(!b||o.dot)return;const dealt=Math.max(0,h0-b.hp);if(!dealt)return;
- if(gearSet('huyet')>=2&&P.ko<=0)P.hp=Math.min(ST.hp,P.hp+dealt*.03);
+ if(gearSet('huyet')>=2&&!o.phu&&P.ko<=0)P.hp=Math.min(ST.hp,P.hp+dealt*.03);
  if(h0>0&&b.st==='dead'&&gearSet('huyet')>=4){const was=P.chT>0;P.chT=5;if(!was){refreshStats();floats.push({x:P.x,y:P.y-170,t:1,s:'Cuồng Huyết!',c:'#ff5a5a'})}}}}
 // Hắc Thiết 4 món: khiên khi Sinh Lực dưới 30%
 {const _hp=hurtPlayer;hurtPlayer=function(dmg,sx,sy){const h0=P.hp;_hp(dmg,sx,sy);const lost=h0-P.hp;if(lost<=0)return;

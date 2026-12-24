@@ -21,7 +21,7 @@ const gBadge=id=>{const it=ITEMS[id];if(!it||!it.inst||!it.gear)return '';const 
 // ===== mòn dần =====
 let dbW=0,dbA=0,dbSlot=0,dbLast=-1;
 function dbWear(slot,n=1){const id=EQUIP[slot],it=id&&ITEMS[id];if(!it||!it.inst||!it.gear)return false;const g=it.gear,a=gDF(g),d0=gDur(g);if(d0<=0)return true;g.d=Math.max(0,d0-n);const b=gDF(g);gRefresh(id);if(a!==b){refreshStats();toast(b<.5?'🛠️ '+it.name+' đã hỏng, chỉ số còn 40%. Hãy đi sửa!':'🛠️ '+it.name+' sắp hỏng, chỉ số còn 80%');SFX.play('crack')}return true}
-{const _h=hitBoar;hitBoar=function(d,o={}){const b=B,h0=b&&b.hp;_h(d,o);if(!b||o.dot||!(b.hp<h0)||t0===dbLast)return;dbLast=t0;if(++dbW>=20){dbW=0;dbWear(2)}}}   // một đòn trúng nhiều con chỉ tính một lần
+{const _h=hitBoar;hitBoar=function(d,o={}){const b=B,h0=b&&b.hp;_h(d,o);if(!b||o.dot||o.phu||!(b.hp<h0)||t0===dbLast)return;dbLast=t0;if(++dbW>=20){dbW=0;dbWear(2)}}}   // một đòn trúng nhiều con chỉ tính một lần
 {const _p=hurtPlayer;hurtPlayer=function(d,x,y){const h0=P.hp;_p(d,x,y);if(P.hp<h0&&++dbA>=3){dbA=0;const S=[0,1,3,4];for(let i=0,n=0;i<4&&n<2;i++){dbSlot=(dbSlot+1)%4;if(dbWear(S[dbSlot]))n++}}}}
 // ===== vật phẩm =====
 for(const [id,name,type,sell,price,desc,extra] of [

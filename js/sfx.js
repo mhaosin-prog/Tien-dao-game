@@ -34,6 +34,7 @@ const SFX=(()=>{
   hurt(){const t=ac.currentTime;tone(t,.16,'triangle',330,140,.35);noise(t,.08,'lowpass',1600,400,.7,.4)},
   dash(){const t=ac.currentTime;noise(t,.2,'bandpass',1100,3200,.9,.22,.02)},
   perfect(){const t=ac.currentTime;tone(t,.5,'sine',880,0,.22,.004);tone(t+.04,.6,'sine',1320,0,.14,.004)},  // né đúng lúc
+  chu(i=0){const t=ac.currentTime,f=[220,247,294,330,392][i]||392;tone(t,.34,'triangle',f,0,.2,.02,1500);tone(t,.3,'sine',f*2,0,.07,.02);noise(t,.14,'bandpass',f*5,0,3,.05,.03)},   // niệm chú: năm âm ngũ cung cao dần
   step(){const t=ac.currentTime;noise(t,.05,'lowpass',650,0,.7,.1,.004)},
   fall(){const t=ac.currentTime;tone(t,.2,'sine',90,40,.5);noise(t,.18,'lowpass',500,120,.6,.35,.01)},      // heo ngã xuống đất
   // ===== linh căn, đột phá =====

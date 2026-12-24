@@ -60,6 +60,6 @@ kpAdd({k:'van-quy',n:'Vạn Quỷ Dạ Hành',w:['Vạn','Quỷ','Dạ','Hành']
 // vật vẽ ngay sau lưng nhân vật (mặt trăng của Nguyệt Thực Trảm)
 {const _b=elemBack;elemBack=function(){for(const e of KPR)if(e.pb)e.pb(e);_b()}}
 // ===== Dạ Hành: ẩn thân, đòn đầu tiên lộ thân =====
-{let on=0;const _h=hitBoar;hitBoar=function(d,o={}){const b=B;_h(d,o);if(on||o.dot||!(P.dh>0))return;P.dh=0;if(!b||b.st==='dead')return;on=1;const k=KMUL;KMUL=P.dhM||1;kHit(b,2.2,kO('am',{kb:40,heavy:1,bst:P.dhB||2}));KMUL=k;aMark(b,2);on=0;B=b;
+{let on=0;const _h=hitBoar;hitBoar=function(d,o={}){const b=B;_h(d,o);if(on||o.dot||o.phu||!(P.dh>0))return;P.dh=0;if(!b||b.st==='dead')return;on=1;const k=KMUL;KMUL=P.dhM||1;kHit(b,2.2,kO('am',{kb:40,heavy:1,bst:P.dhB||2}));KMUL=k;aMark(b,2);on=0;B=b;
  floats.push({x:b.x,y:b.y-BSH*(b.sc||1)-40,t:1,s:'Ám kích!',c:'#c8d4f0',big:1});fxK('a2',0,2,3,b.x,b.y-50,260,.5,0);kpWave(b.x,b.y-6,130,'#8fa4d8',{lw:10});shake(6,.26);hitStop(.06)}}
 {const _u=updateKP;updateKP=function(dt){_u(dt);if(P.dh>0){P.dh-=dt;if(P.ko>0)P.dh=0;else if(Math.random()<dt*12)kpBurst('khoi',P.x,P.y-40,1,60,{r:50})}}}

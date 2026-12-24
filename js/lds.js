@@ -34,12 +34,12 @@ const phuBrush=()=>!!(P.phuBut&&P.phuBut.n>0)||[1,2,3].some(t=>invN('phu-but-'+t
 function lpsReq(t){const s=P.prof.phu,ex=t>=2?[['Kinh nghiệm Luyện Phù Sư đầy thanh',s.star===t-1?s.exp:0,PROF_EXP[t-1],1]]:[],best=P.phuBest==null?-1:P.phuBest,ok=P.phuOk||0,
  hm=typeof PHU_DEF!=='undefined'?PHU_DEF.filter(d=>pdN(d.k)>=4).length:0,kinds=Object.keys(P.phuKinds||{}).length;
  switch(t){
-  case 1:return [['Linh Hồn đạt 26',ST.soul,26,1],['Luyện thành 1 lá phù Nhất Phẩm',ok,1,1],['Sở hữu Giấy Phù',invN('phu-giay')>0?1:0,1,0],['Sở hữu bút phù',phuBrush()?1:0,1,0]];
+  case 1:return [['Linh Hồn đạt 26',ST.soul,26,1],['Luyện thành 1 lá phù Nhất Phẩm',ok,1,1],['Sở hữu Giấy Phù',PH_PAPER.some(g=>invN(g.id)>0)?1:0,1,0],['Sở hữu bút phù',phuBrush()?1:0,1,0]];
   case 2:return ex.concat([['Linh Hồn đạt 34',ST.soul,34,1],['Luyện thành 10 lá phù',ok,10,1],['Luyện được phù Thượng Phẩm',best>=2?1:0,1,1],['Sở hữu 3 Phù Đồ Hoàn Mỹ',hm,3,0],['Luyện thành 4 loại phù khác nhau',kinds,4,0]]);
   case 3:return ex.concat([['Linh Hồn đạt 54',ST.soul,54,1],['Luyện thành 30 lá phù',ok,30,1],['Luyện được phù Cực Phẩm',best>=3?1:0,1,1],['Sở hữu 6 Phù Đồ Hoàn Mỹ',hm,6,0],['Một lá phù mọi nét đều "Tuyệt bút"',P.phuPerf?1:0,1,0]]);
-  default:return ex.concat([['Phù lục Nhị Phẩm (sắp mở)',0,1,1],['Linh Hồn cảnh giới cao hơn (sắp mở)',0,1,1]]);
+  default:return ex.concat([['Luyện được phù '+PF_P[Math.min(9,Math.ceil(t/3))]+' Phẩm, tức tu vi '+PF_RN[Math.min(9,Math.ceil(t/3))]+' (sắp mở)',(P.phuPb||0)>=Math.min(9,Math.ceil(t/3))?1:0,1,1],['Linh Hồn cảnh giới cao hơn (sắp mở)',0,1,1]]);
  }}
-const LPS_PERK={1:'Được công nhận là Luyện Phù Sư, đeo danh hiệu và huy hiệu Nhất Tinh. Mỗi sao cộng 3% tỉ lệ luyện phù.',2:'Nhị Tinh: tỉ lệ luyện phù +6%. Lão Thủ Thư sẽ nể trọng đạo hữu hơn.',3:'Tam Tinh: tỉ lệ luyện phù +9%, đỉnh cao Sơ Giai.',4:'Trung Giai: vẽ được phù Nhị Phẩm (sắp mở).'};
+const LPS_PERK={1:'Được công nhận là Luyện Phù Sư, đeo danh hiệu và huy hiệu Nhất Tinh. Mỗi sao cộng 3% tỉ lệ luyện phù.',2:'Nhị Tinh: tỉ lệ luyện phù +6%. Lão Thủ Thư sẽ nể trọng đạo hữu hơn.',3:'Tam Tinh: tỉ lệ luyện phù +9%, đỉnh cao Sơ Giai.',4:'Trung Giai: tỉ lệ luyện phù +12%.'};
 const LKS_PERK={1:'Được công nhận là Luyện Khí Sư, đeo danh hiệu và huy hiệu Nhất Tinh. Mỗi sao cộng 3% tỉ lệ rèn.',2:'Nhị Tinh: tỉ lệ rèn +6%. Thợ Rèn trong trấn sẽ nể trọng đạo hữu hơn.',3:'Tam Tinh: tỉ lệ rèn +9%, đỉnh cao Sơ Giai.',4:'Trung Giai: rèn được trang bị cấp cao hơn (sắp mở).'};
 const PROFB={dan:{n:'Luyện Đan Sư',req:t=>ldsReq(t),perk:t=>LDS_PERK[t]||'Tinh hoa +'+2*t+'% khi luyện đan.'},khi:{n:'Luyện Khí Sư',req:t=>lksReq(t),perk:t=>LKS_PERK[t]||'Tỉ lệ rèn +'+3*t+'%.'},phu:{n:'Luyện Phù Sư',req:t=>lpsReq(t),perk:t=>LPS_PERK[t]||'Tỉ lệ luyện phù +'+3*t+'%.'}};
 const ldsDone=t=>PROFB[LD.k].req(t).every(r=>r[1]>=r[2]);

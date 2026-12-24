@@ -4,25 +4,56 @@
 // Phù Đồ ghép từ Tàn Phù Đồ (mỗi mảnh 25%) như Khí Đồ: hệ số ×0,3 → ×1, phẩm trần Hạ → Cực. Cực Phẩm cần "Vẽ thuộc lòng".
 // Tỉ lệ thành = Điểm × hệ số Phù Đồ × Linh Hồn (như Lò Rèn) + 3% mỗi sao Luyện Phù Sư (+3% Kim Long Bút); kẹp 5–95%.
 // Mỗi lá: 1 Giấy Phù + 1 Chu Sa + 1 lần bút; Linh Khí rót vào bị tiêu hao thật (Hoàng/Hoàn Mỹ Linh Căn nhiều Linh Khí nên lợi thế).
+// Phẩm của phù là tu vi của người vẽ: tu sĩ tu vi nào vẽ ra phù tu vi đó. Nhất Phẩm = Luyện Khí … Cửu Phẩm = Độ Kiếp, mỗi phẩm chia Sơ / Trung / Hậu Kỳ / Đỉnh Phong.
+// Uy lực nằm sẵn trong lá phù (tu vi người vẽ × chất lượng Hạ → Cực), không dính tới chỉ số người dùng. Người dùng chỉ tốn chút Linh Khí châm ngòi, nên kẻ yếu vẫn thúc được phù của kẻ mạnh.
+// Giấy phải chịu nổi lực lượng của người vẽ: Phổ Thông tới Trúc Cơ Sơ Kỳ, Cao Cấp tới Kim Đan Sơ Kỳ, Thượng Hạng tới Nguyên Anh Sơ Kỳ, Cực Phẩm tới hết Hóa Thần.
+const PF_P=['','Nhất','Nhị','Tam','Tứ','Ngũ','Lục','Thất','Bát','Cửu'],PF_RN=['','Luyện Khí','Trúc Cơ','Kim Đan','Nguyên Anh','Hóa Thần','Luyện Hư','Hợp Thể','Đại Thừa','Độ Kiếp'];
+const PF_UP=6,PF_A=[[80,160,320,680],[2400,3360,4640,6400]],PF_H=[[600,1200,2400,5200],[13000,17000,22000,28000]];   // công và máu của người vẽ theo Sơ / Trung / Hậu Kỳ / Đỉnh Phong; hàng đầu Luyện Khí, hàng sau Trúc Cơ, mỗi đại cảnh giới kế gấp PF_UP lần (từ Kim Đan là số tạm)
+const pfSc=(T,p,s)=>p<2?T[0][s]:T[1][s]*PF_UP**(p-2),pfRn=(p,s)=>PF_RN[p]+' '+PHASES[s];
+const trNum=v=>String(Math.round(v*10)/10).replace('.',','),trFm=n=>n>=1e9?trNum(n/1e9)+' tỷ':n>=1e6?trNum(n/1e6)+' triệu':String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g,'.');
+const phMaker=(L=P.lv)=>{L=Math.max(1,L||1);return L<=12?{p:1,s:phaseIdx(L)}:{p:Math.min(9,2+((L-13)>>2)),s:(L-13)&3}};   // tu vi của người vẽ
+// giấy: p, s = lực lượng cao nhất chịu được; m = rót dư bao nhiêu lần vùng xanh thì cháy
+const PH_PAPER=[{id:'phu-giay',n:'Phổ Thông',p:2,s:0,m:2.6},{id:'phu-giay-2',n:'Cao Cấp',p:3,s:0,m:3.2},{id:'phu-giay-3',n:'Thượng Hạng',p:4,s:0,m:3.9},{id:'phu-giay-4',n:'Cực Phẩm',p:5,s:3,m:4.8}];
+const phFits=(g,k)=>k.p<g.p||k.p===g.p&&k.s<=g.s,phCap=g=>g.s===3?'hết '+PF_RN[g.p]+' Kỳ':pfRn(g.p,g.s),phPp=p=>Math.min(4,p);   // phPp: phù phẩm p vẽ trên loại giấy nào
+// kh: Linh Khí kích hoạt lúc dùng · ch: giây niệm chú khi Linh Hồn 26 (chỉ phù quăng vào yêu thú)
 const PHU_DEF=[
- {k:'dinh',n:'Định Thân Phù',c:'定',req:26,mp:120,shop:1,eff:'Ném vào yêu thú gần nhất, lá phù dán lên trán, yêu thú đứng cứng',val:['3 giây','3,8 giây','4,6 giây','6 giây']},
- {k:'hoa',n:'Hỏa Phù',c:'火',req:26,mp:100,shop:1,eff:'Ném ra nổ tung thành biển lửa, gây sát thương vùng và thiêu đốt',val:['×3,2 Tấn Công','×4 Tấn Công','×5 Tấn Công','×6,5 Tấn Công']},
- {k:'tt',n:'Tốc Hành Phù',c:'疾',req:28,mp:120,shop:1,eff:'Tự bay lên trán rồi tan thành gió, Tốc Độ tăng trong 15 giây',val:['+25 Tốc Độ','+30 Tốc Độ','+38 Tốc Độ','+50 Tốc Độ']},
- {k:'don',n:'Truyền Tống Phù',c:'送',req:30,mp:200,shop:1,eff:'Hóa thành kim quang, lập tức trở về Gia Viên',val:['Về Gia Viên','Về Gia Viên','Về Gia Viên','Về Gia Viên']},
- {k:'loi',n:'Lôi Phù',c:'雷',req:32,mp:260,shop:0,eff:'Triệu lôi đình giáng xuống tối đa 3 yêu thú gần, gây sát thương và tê liệt',val:['×4 Tấn Công','×4,8 Tấn Công','×5,8 Tấn Công','×7,5 Tấn Công']},
- {k:'ao',n:'Ảo Ảnh Phù',c:'幻',req:30,mp:220,shop:1,eff:'Bản thân tàng hình, để lại ảo ảnh đứng đấm đá đánh lừa yêu thú',val:['5 giây','6 giây','7 giây','9 giây']},
- {k:'dt',n:'Độn Thổ Phù',c:'遁',req:34,mp:280,shop:0,eff:'Chui xuống đất 10 giây, chạy cực nhanh, đòn thường không trúng; chỉ bị ngắt khi choáng hoặc tự dừng',val:['+70 Tốc Độ','+80 Tốc Độ','+95 Tốc Độ','+120 Tốc Độ']},
- {k:'ho',n:'Kim Cang Phù',c:'護',req:34,mp:300,shop:0,eff:'Khiên vàng bao quanh thân, chịu đòn thay trong 20 giây hoặc tới khi vỡ',val:['Khiên 40% Sinh Lực','Khiên 55% Sinh Lực','Khiên 75% Sinh Lực','Khiên 100% Sinh Lực']},
- {k:'khi',n:'Hộ Khí Phù',c:'令',req:30,mp:220,shop:1,gift:[1,1,2,3],eff:'Dán lên trang bị khi cường hóa từ 7 sao: thất bại không bị trừ sao',val:['Được 1 lá','Được 1 lá','Được 2 lá','Được 3 lá']}];   // gift: không có phẩm, vẽ càng đẹp càng được nhiều lá
+ {k:'dinh',n:'Định Thân Phù',c:'定',req:26,mp:120,shop:1,kh:12,ch:1.1,eff:'Ném vào yêu thú gần nhất, lá phù dán lên trán, yêu thú đứng cứng',note:'Yêu thú tu vi cao hơn lá phù sẽ giãy ra sớm, hơn hẳn một đại cảnh giới thì chỉ khựng lại một nhịp'},
+ {k:'hoa',n:'Hỏa Phù',c:'火',req:26,mp:100,shop:1,kh:14,ch:1.3,eff:'Ném ra nổ tung thành biển lửa, gây sát thương vùng và thiêu đốt'},
+ {k:'tt',n:'Tốc Hành Phù',c:'疾',req:28,mp:120,shop:1,kh:10,eff:'Tự bay lên trán rồi tan thành gió, tăng Tốc Độ'},
+ {k:'don',n:'Truyền Tống Phù',c:'送',req:30,mp:200,shop:1,kh:16,eff:'Hóa thành kim quang, lập tức trở về Gia Viên'},
+ {k:'loi',n:'Lôi Phù',c:'雷',req:32,mp:260,shop:0,kh:20,ch:1.7,eff:'Triệu lôi đình giáng xuống tối đa 3 yêu thú gần, gây sát thương và tê liệt'},
+ {k:'ao',n:'Ảo Ảnh Phù',c:'幻',req:30,mp:220,shop:1,kh:14,eff:'Bản thân tàng hình, để lại ảo ảnh đứng đấm đá đánh lừa yêu thú',note:'Yêu thú hơn lá phù một đại cảnh giới sẽ nhanh chóng nhìn thấu'},
+ {k:'dt',n:'Độn Thổ Phù',c:'遁',req:34,mp:280,shop:0,kh:16,eff:'Chui xuống đất chạy cực nhanh, đòn thường không trúng; chỉ bị ngắt khi choáng hoặc tự dừng'},
+ {k:'ho',n:'Kim Cang Phù',c:'護',req:34,mp:300,shop:0,kh:20,eff:'Khiên vàng bao quanh thân, chịu đòn thay cho tới khi vỡ hoặc hết giờ'},
+ {k:'khi',n:'Hộ Khí Phù',c:'令',req:30,mp:220,shop:1,kh:0,gift:[1,1,2,3],eff:'Dán lên trang bị khi cường hóa từ 7 sao: thất bại không bị trừ sao'}];   // gift: không có phẩm, vẽ càng đẹp càng được nhiều lá
 const PHD={};for(const d of PHU_DEF)PHD[d.k]=d;
+// ===== uy lực từng lá: k loại, q chất lượng 0..3, p phẩm 1..9, s kỳ 0..3 =====
+const PF_M={hoa:[3.2,4,5,6.5],loi:[4,4.8,5.8,7.5]},PF_K=[.4,.55,.75,1],phPow=(k,q,p,s)=>{const u=p-1;switch(k){
+ case 'hoa':case 'loi':{const A=pfSc(PF_A,p,s);return {A,m:PF_M[k][q],v:Math.round(A*PF_M[k][q])}}
+ case 'dinh':return {T:[3,3.8,4.6,6][q]};
+ case 'tt':return {v:[25,30,38,50][q]+s*2+u*10,T:15+u*3};
+ case 'dt':return {v:[70,80,95,120][q]+s*3+u*10,T:10+u*2};
+ case 'ao':return {T:[5,6,7,9][q]+s*.5+u*2};
+ case 'ho':return {v:Math.round(pfSc(PF_H,p,s)*PF_K[q]),T:20+u*4}}return {}};
+const phVal=(k,q,p,s,sh)=>{const w=phPow(k,q,p,s),T=sh?'':' · '+w.T+' giây';return k==='dinh'?'Định '+trNum(w.T)+' giây':k==='hoa'?trFm(w.v)+' sát thương':k==='loi'?trFm(w.v)+' sát thương · 3 mục tiêu':k==='tt'||k==='dt'?'+'+w.v+' Tốc Độ'+T:k==='ao'?trNum(w.T)+' giây':k==='ho'?'Khiên '+trFm(w.v)+T:k==='khi'?'Được '+PHD.khi.gift[q]+' lá':'Về Gia Viên'};
+// Linh Khí châm ngòi: phẩm cao tốn hơn chút, nhưng không bao giờ quá 1/5 Linh Khí tối đa của người dùng
+const phCost=(k,p=1)=>Math.max(1,Math.min(Math.round(PHD[k].kh*(1+.5*(p-1))),Math.floor((ST.mp||0)/5)));
+// thời gian niệm chú: Linh Hồn càng mạnh niệm càng nhanh
+const phChant=k=>Math.max(.45,Math.min(2.6,PHD[k].ch*Math.pow(26/Math.max(4,ST.soul||5),.6)));
 const PH_BUT=[null,{n:'Trúc Bút',uses:10,tol:1,rate:0,price:60},{n:'Ngọc Bút',uses:25,tol:1.15,rate:0,price:400},{n:'Kim Long Bút',uses:60,tol:1.3,rate:3,price:2400}];
 const PH_IMG={an:loadImg('phu/phu-an.png'),sheet:loadImg('phu/paper-sheet.webp'),strip:loadImg('phu/paper-strip.webp'),brush:loadImg('phu/tool-brush.png'),knife:loadImg('phu/tool-knife.png'),ink:loadImg('phu/tool-ink.png'),fx:loadImg('phu/fx.webp')};
+// ảnh giấy theo loại 1..4, loại 2 trở lên chỉ tải khi dùng tới; đang tải thì trả null
+const PH_ST={1:PH_IMG.strip},PH_SH={1:PH_IMG.sheet},PH_FALL=loadImg('phu/i-phu.png');
+const phLazy=(T,f,i)=>{let I=T[i];if(!I){I=T[i]=loadImg('phu/'+f+'-'+i+'.webp');I.addEventListener('load',()=>{if(typeof charPanel!=='undefined')charPanel.refresh()})}return I.complete&&I.naturalWidth?I:null};
+const phStrip=i=>phLazy(PH_ST,'paper-strip',i),phSheet=i=>phLazy(PH_SH,'paper-sheet',i)||PH_IMG.sheet;
+const PH_INK=[0,['#c0141a','150,40,30','200,40,30','176,16,20'],['#c0141a','150,40,30','200,40,30','176,16,20'],['#ffd65a','255,214,120','255,236,170','255,220,110'],['#ffe07a','255,220,130','255,240,180','255,226,120']];   // mực theo màu giấy: [mực chính, mẫu chữ, nét đang viết, nét tay]: giấy tím, giấy đỏ dùng kim mặc
 INV_CATS.splice(2,0,['phu','Phù Lục']);
 // ===== vật phẩm =====
 ITEMS['phu-an']={id:'phu-an',name:'Phù Án',cat:'trang',type:'Phù Án',grp:'Phù Án',grade:'Nhất Phẩm',icon:'assets/phu/i-phuan.png',sprite:'assets/phu/phu-an.png',phuan:1,price:500,sell:150,
  main:['Luyện','Phù Lục'],sub:[['Đặt ở','Gia Viên'],['Yêu cầu','Luyện Khí Tầng 4']],sec2:'✦ Thông tin',use:1,useTxt:'📦 Lấy Ra',
  desc:'Án thư gỗ thấp của phù sư: xấp giấy vàng chặn ngọc, nghiên chu sa, giá bút lông, lư hương và chuông đồng. Ở Gia Viên bấm "Lấy Ra" để đặt, lại gần bấm 🧧 Luyện Phù.'};
-ITEMS['phu-giay']={id:'phu-giay',name:'Giấy Phù Vàng',cat:'phu',type:'Phù Lục · Nguyên liệu',grade:'Nhất Phẩm',icon:'assets/phu/i-giay.png',price:6,sell:2,main:['Dùng để','Cắt lá phù'],sub:[['Mỗi lá phù','1 tờ']],sec2:'✦ Thông tin',desc:'Giấy vàng thủ công dày dặn, thớ giấy còn vương sợi tre. Mỗi tờ cắt được một lá phù.'};
+[[6,2,'Thương Nhân','Giấy vàng thủ công dày dặn, thớ giấy còn vương sợi tre.'],[45,13,'Thương Nhân','Giấy ngọc trúc trắng ngà ép chung sợi bạc, sờ vào mát lạnh.'],[300,90,'Thương Nhân, Rương Bích Ngọc','Giấy tử tinh nhuộm nhựa linh mộc trăm năm, vụn vàng lấm tấm như sao đêm.'],[0,360,'Rương Hắc Long','Lụa xích kim dệt chìm vân mây, để trong tối tự tỏa hào quang.']].forEach(([price,sell,src,desc],i)=>{const g=PH_PAPER[i];
+ ITEMS[g.id]={id:g.id,name:'Giấy Phù '+g.n,cat:'phu',type:'Phù Lục · Nguyên liệu',grade:g.n,icon:'assets/phu/i-giay'+(i?'-'+(i+1):'')+'.png',price,sell,gy:i+1,main:['Chịu được tới',i===3?'Hóa Thần Kỳ':phCap(g)],sub:[['Dùng cho','Luyện Khí Sơ Kỳ → '+(i===3?'Hóa Thần Kỳ':phCap(g))],['Mỗi lá phù','1 tờ'],['Rót quá tay',i?'Khó cháy hơn':'Dễ cháy'],['Nguồn',src]],sec2:'✦ Thông tin',desc:desc+' Tu vi người vẽ vượt mức trên thì giấy không chịu nổi.'}});
 ITEMS['phu-chusa']={id:'phu-chusa',name:'Chu Sa',cat:'phu',type:'Phù Lục · Nguyên liệu',grade:'Nhất Phẩm',icon:'assets/phu/i-chusa.png',price:10,sell:3,main:['Dùng để','Mài mực vẽ phù'],sub:[['Mỗi lá phù','1 phần']],sec2:'✦ Thông tin',desc:'Bột chu sa đỏ thắm đựng trong hũ sứ, mài cùng nước suối thành mực vẽ phù văn.'};
 for(let t=1;t<=3;t++){const b=PH_BUT[t];ITEMS['phu-but-'+t]={id:'phu-but-'+t,name:b.n,cat:'phu',type:'Phù Lục · Bút lông',grade:['','Nhất','Nhị','Tam'][t]+' Phẩm',icon:'assets/phu/i-but'+t+'.png',price:b.price,sell:Math.round(b.price*.3),
  main:['Độ bền',b.uses+' lá phù'],sub:[['Dung sai nét',b.tol>1?'+'+Math.round((b.tol-1)*100)+'%':'Thường']].concat(b.rate?[['Tỉ lệ thành','+'+b.rate+'%']]:[]),sec2:'✦ Thông tin',
@@ -34,14 +65,25 @@ for(const d of PHU_DEF){ITEMS['pdt-'+d.k]={id:'pdt-'+d.k,name:'Tàn Phù Đồ �
  desc:'Mảnh phù đồ cổ chép cách vẽ '+d.n+' (chữ '+d.c+'). Ghép đủ 4 mảnh thành Phù Đồ Hoàn Mỹ: 50% tới Trung Phẩm, 75% tới Thượng Phẩm, Hoàn Mỹ mới có thể ra Cực Phẩm.',use:1,useTxt:'📜 Ghép Tàn Phù Đồ'}}
 function pdLearn(id){const k=ITEMS[id].pdt,n=pdN(k),d=PHD[k];if(n>=4){toast('Phù Đồ '+d.n+' đã Hoàn Mỹ');return false}
  P.pdk[k]=n+1;SFX.play(n+1>=4?'perfect':'absorb');toast('📜 Phù Đồ '+d.n+': '+KD_LV[n+1][0]+' '+KD_LV[n+1][1]+'%'+(n+1>=4?' ✦':''));return true}
-const PH_QV=[0,1,2,3];
-for(const d of PHU_DEF)for(const q of PH_QV){const id='phu-'+d.k+'-'+q;
- ITEMS[id]={id,name:d.n+' · '+GQ_N[q],cat:'phu',type:'Phù Lục · Dùng một lần',grade:GQ_N[q],icon:'assets/phu/i-phu.png',phu:{k:d.k,q},price:0,sell:[20,45,110,300][q]+Math.round(d.mp/4),use:1,useTxt:'🧧 Dùng Phù',
-  main:['Hiệu quả',d.val[q]],sub:[['Phù văn',d.c],['Cách dùng','Gắn vào ô nhanh để dùng trong trận']],sec2:'✦ Thông tin',desc:d.eff+'. Phẩm càng cao hiệu lực càng mạnh.'}}
+// mỗi lá phù là một vật phẩm riêng theo loại, chất lượng, phẩm, kỳ; chữ và biểu tượng chỉ dựng khi cần xem
+const phuId=(k,q,p=1,s=0)=>'phu-'+k+'-'+q+'-'+p+(s+1);
+const PHI={cat:'phu',type:'Phù Lục · Dùng một lần',use:1,useTxt:'🧧 Dùng Phù',sec2:'✦ Thông tin',
+ get name(){const {k,q,p}=this.phu;return PHD[k].n+' '+PF_P[p]+' Phẩm · '+GQ_N[q].replace(' Phẩm','')},
+ get grade(){return PF_P[this.phu.p]+' Phẩm'},
+ get main(){return ['Lực lượng ngang',pfRn(this.phu.p,this.phu.s)]},
+ get sub(){const {k,q,p,s}=this.phu,d=PHD[k];return [['Chất lượng',GQ_N[q]],['Hiệu quả',phVal(k,q,p,s,1)],['Kích hoạt',phCost(k,p)+' Linh Khí']].concat([['Niệm phù',d.ch?trNum(phChant(k))+' giây':'Không cần']],/^(tt|dt|ho)$/.test(k)?[['Kéo dài',phPow(k,q,p,s).T+' giây']]:[])},
+ get desc(){return PHD[this.phu.k].eff+'. Uy lực theo tu vi người vẽ, không theo người dùng.'},
+ get sell(){const {k,q,p,s}=this.phu;return Math.round(([20,45,110,300][q]+PHD[k].mp/4)*[.7,.85,1,1.3][s]*[0,1,4,12,40,120,400,1200,4000,12000][p])},
+ get price(){return Math.round(this.sell*.9)*10},
+ get icon(){const {k,q,p,s}=this.phu,c=phIcon(k,q,p,s);if(!c)return 'assets/phu/i-phu.png';if(!c._u)try{c._u=c.toDataURL('image/png')}catch(_){c._u='assets/phu/i-phu.png'}return c._u},
+ get _img(){const {k,q,p,s}=this.phu;return phIcon(k,q,p,s)||PH_FALL},set _img(v){}};
+for(const d of PHU_DEF)if(!d.gift)for(let p=1;p<=9;p++)for(let s=0;s<4;s++)for(let q=0;q<4;q++){const id=phuId(d.k,q,p,s);ITEMS[id]=Object.assign(Object.create(PHI),{id,phu:{k:d.k,q,p,s}})}
+// bản lưu trước v9.85: phù chưa có phẩm, coi như chính tay người chơi vẽ ở tu vi hiện tại
+const phMig=(id,L)=>{const m=typeof id==='string'&&/^phu-(dinh|hoa|tt|don|loi|ao|dt|ho)-([0-3])$/.exec(id);return m?phuId(m[1],+m[2],1,phaseIdx(L||1)):id};
 ITEMS['td-phu']={id:'td-phu',name:'Từ Điển Phù Đồ',cat:'phuong',type:'Bảo vật · Từ điển',grade:'Nhất Phẩm',icon:'assets/recipe/tudien-phu.png',main:['Phù Đồ đã biết','—'],sub:[],sec2:'✦ Thông tin',desc:'Cuốn từ điển bìa da khắc Bát Quái, kẹp đầy lá phù vàng, ghi chép phù đồ của mọi loại phù lục. Phù Đồ đã ghép hiện rõ cách vẽ và công dụng từng phẩm; chưa có mảnh nào chỉ là một bóng đen.',use:1,useTxt:'📖 Mở Từ Điển',tdphu:1,nosell:1};
 const PH_SURL={};function phStripUrl(k){if(PH_SURL[k])return PH_SURL[k];const c=document.createElement('canvas');c.width=120;c.height=Math.round(120/PH_AR);drawTalisman(c.getContext('2d'),k,0,0,120,null);try{return PH_SURL[k]=c.toDataURL('image/png')}catch(_){return ''}}
-const PHU_BUY=[ITEMS['phu-an'],ITEMS['lps-book'],ITEMS['phu-but-1'],ITEMS['phu-but-2'],ITEMS['phu-but-3']].concat(PHU_DEF.filter(d=>d.shop).map(d=>ITEMS['pdt-'+d.k]));
-const PHU_MATS=[ITEMS['phu-giay'],ITEMS['phu-chusa']];
+const PHU_BUY=[ITEMS['phu-an'],ITEMS['lps-book'],ITEMS['phu-but-1'],ITEMS['phu-but-2'],ITEMS['phu-but-3']].concat(PHU_DEF.filter(d=>d.shop).map(d=>ITEMS['pdt-'+d.k]),ITEMS[phuId('ho',0,2,0)]);   // lá Kim Cang Nhị Phẩm: tiền bối Trúc Cơ để lại, bán cho hậu bối giữ mạng
+const PHU_MATS=[ITEMS['phu-giay'],ITEMS['phu-giay-2'],ITEMS['phu-giay-3'],ITEMS['phu-chusa']];
 // boss rơi Tàn Phù Đồ Lôi / Kim Cang / Độn Thổ 50%
 {const _sd=spawnDrops;spawnDrops=function(x,y,L,boss,wolf){_sd(x,y,L,boss,wolf);if(boss&&B&&B.boss&&Math.random()<.5){const a=Math.random()*6.28;DROPS.push({id:'pdt-'+['loi','ho','dt'][(Math.random()*3)|0],n:1,x,y:y+4,vx:Math.cos(a)*80,vy:Math.sin(a)*40,z:0,vz:300,t:0})}}}
 // ===== chữ Hán: vẽ từ dữ liệu nét =====
@@ -59,33 +101,36 @@ function inkDraw(g,strokes,x,y,S,col){   // nét mực người vẽ (toạ đ�
   for(let i=1;i<p.length;i++){g.lineWidth=Math.max(1,(p[i][2]+p[i-1][2])*.5*S);g.beginPath();g.moveTo(x+p[i-1][0]*S,y+p[i-1][1]*S);g.lineTo(x+p[i][0]*S,y+p[i][1]*S);g.stroke()}}
  g.restore()}
 // vẽ một lá phù hoàn chỉnh; ink = nét người vẽ, null = vẽ chữ chuẩn
-function drawTalisman(g,k,x,y,w,ink,o={}){const L=phLayout(w),d=PHD[k],red=o.red||'#c0141a';
- if(PH_IMG.strip.complete)g.drawImage(PH_IMG.strip,x,y,w,L.h);else{g.fillStyle='#e8c060';g.fillRect(x,y,w,L.h)}
+function drawTalisman(g,k,x,y,w,ink,o={}){const L=phLayout(w),d=PHD[k],pp=o.pp||1,red=o.red||PH_INK[pp][0],st=phStrip(pp)||PH_IMG.strip;
+ if(st.complete&&st.naturalWidth)g.drawImage(st,x,y,w,L.h);else{g.fillStyle='#e8c060';g.fillRect(x,y,w,L.h)}
  g.save();g.strokeStyle=red;g.globalAlpha=.85;g.lineWidth=Math.max(1,w*.018);g.strokeRect(x+w*.06,y+w*.06,w*.88,L.h-w*.12);g.lineWidth=Math.max(.6,w*.008);g.strokeRect(x+w*.1,y+w*.1,w*.8,L.h-w*.2);g.restore();
  for(const t of L.top)hzFill(g,t.c,x+t.x,y+t.y,t.s,red);
  if(ink===null)hzFill(g,d.c,x+L.main.x,y+L.main.y,L.main.s,red);else if(ink)inkDraw(g,ink,x+L.main.x,y+L.main.y,L.main.s,red);
  for(const t of L.bot)hzFill(g,t.c,x+t.x,y+t.y,t.s,red);
- if(o.seal!==false){const s=w*.2,sx=x+w*.18,sy=y+L.h*.86;g.save();g.fillStyle=red;g.globalAlpha=.9;g.fillRect(sx,sy,s,s);g.fillStyle='#f4d68a';g.fillRect(sx+s*.18,sy+s*.18,s*.64,s*.64);g.fillStyle=red;g.fillRect(sx+s*.3,sy+s*.3,s*.4,s*.4);g.restore()}
+ if(o.seal!==false){const s=w*.2,sx=x+w*.18,sy=y+L.h*.86;g.save();g.fillStyle=red;g.globalAlpha=.9;g.fillRect(sx,sy,s,s);g.fillStyle=pp===3?'#5a3488':pp===4?'#9a1a20':'#f4d68a';g.fillRect(sx+s*.18,sy+s*.18,s*.64,s*.64);g.fillStyle=red;g.fillRect(sx+s*.3,sy+s*.3,s*.4,s*.4);g.restore()}
  return L.h}
 // biểu tượng phù và lá phù dán trên quái (vẽ khi giấy đã tải)
 const PH_STK={};
 for(const k of ['tt','ho','ao','dt'])ITEMS['dan-phu-'+k]={id:'dan-phu-'+k,name:PHD[k].n,_img:loadImg('phu/i-phu.png'),nosel:1};
-function phMakeIcons(){for(const d of PHU_DEF){
- const s=document.createElement('canvas');s.width=60;s.height=Math.round(60/PH_AR);drawTalisman(s.getContext('2d'),d.k,0,0,60,null,{seal:false});PH_STK[d.k]=s;
- for(const q of PH_QV){const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d'),w=46,h=w/PH_AR;
-  if(q>0){g.save();g.shadowColor=PQ_COL[q];g.shadowBlur=14+q*4;g.fillStyle=PQ_COL[q];g.globalAlpha=.55;g.fillRect(64-w/2,64-h/2,w,h);g.restore()}
-  g.save();g.translate(64,64);g.rotate(-.12);drawTalisman(g,d.k,-w/2,-h/2,w,null);g.restore();
-  const it=ITEMS['phu-'+d.k+'-'+q];try{it.icon=c.toDataURL('image/png')}catch(_){}it._img=c}}
- for(const k of ['tt','ho','ao','dt']){const im=new Image();im.onload=()=>{ITEMS['dan-phu-'+k]._img=im};im.src=ITEMS['phu-'+k+'-0'].icon}   // biểu tượng hiệu lực trên thanh trạng thái
+const PH_IC={};
+function phIcon(k,q=0,p=1,s=-1){const key=k+q+p+s;if(PH_IC[key])return PH_IC[key];const pp=phPp(p);if(!phStrip(pp))return null;const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d'),w=46,h=w/PH_AR;
+ if(q>0){g.save();g.shadowColor=PQ_COL[q];g.shadowBlur=14+q*4;g.fillStyle=PQ_COL[q];g.globalAlpha=.55;g.fillRect(64-w/2,64-h/2,w,h);g.restore()}
+ g.save();g.translate(64,64);g.rotate(-.12);drawTalisman(g,k,-w/2,-h/2,w,null,{pp});g.restore();
+ for(let i=0;i<=s;i++){g.fillStyle='rgba(20,12,6,.9)';g.beginPath();g.arc(16,112-i*19,8.5,0,7);g.fill();g.fillStyle='#ffd070';g.beginPath();g.arc(16,112-i*19,5.5,0,7);g.fill()}   // số chấm = Sơ / Trung / Hậu Kỳ / Đỉnh Phong
+ if(p>1){g.fillStyle='rgba(20,12,6,.88)';g.beginPath();g.arc(106,106,19,0,7);g.fill();g.strokeStyle='#ffd070';g.lineWidth=3;g.stroke();g.fillStyle='#ffe8b0';g.font='bold 26px system-ui';g.textAlign='center';g.textBaseline='middle';g.fillText(p,106,107)}
+ return PH_IC[key]=c}
+const phIcoU=k=>{const c=phIcon(k);return c?c._u||(c._u=c.toDataURL('image/png')):withVer('assets/phu/i-phu.png')};   // biểu tượng chung của một loại phù
+function phMakeIcons(){for(const d of PHU_DEF){const s=document.createElement('canvas');s.width=60;s.height=Math.round(60/PH_AR);drawTalisman(s.getContext('2d'),d.k,0,0,60,null,{seal:false});PH_STK[d.k]=s}
+ for(const k of ['tt','ho','ao','dt']){const im=new Image();im.onload=()=>{ITEMS['dan-phu-'+k]._img=im};im.src=phIcoU(k)}   // biểu tượng hiệu lực trên thanh trạng thái
  if(typeof charPanel!=='undefined')charPanel.refresh()}
 {let n=0;const ok=()=>{if(++n===1)phMakeIcons()};if(PH_IMG.strip.complete)ok();else PH_IMG.strip.addEventListener('load',ok)}
 // ===== dùng phù =====
-const PH_CD={t:0};   // động tác, đường bay và hiệu ứng từng loại phù: phu-fx.js
+const PH_CD={t:0,m:1.2};   // động tác, đường bay và hiệu ứng từng loại phù: phu-fx.js
 const phTargets=r=>FIGHT()?BOARS.filter(b=>b.st!=='dead'&&Math.hypot(b.x-P.x,(b.y-P.y)*1.3)<r).sort((a,b)=>Math.hypot(a.x-P.x,a.y-P.y)-Math.hypot(b.x-P.x,b.y-P.y)):[];
 let PH_TT=0;
 {const _m=buffMod;buffMod=function(s){_m(s);if(BUFF['phu-tt'])s.spd+=PH_TT}}
 function phuUpdate(dt){if(PH_CD.t>0)PH_CD.t-=dt;
- for(const b of BOARS)if(b.phuStk>0){b.phuStk-=dt;if(b.st==='dead'||b.stun<=0)b.phuStk=0}
+ for(const b of BOARS)if(b.phuStk>0){b.phuStk-=dt;if(b.st==='dead'||b.stun<=0&&!(b.pin>0))b.phuStk=0}
  qsTick(dt)}
 {const _u=updatePills;updatePills=function(dt){_u(dt);phuUpdate(dt)}}
 {const _f=boarFxFront;boarFxFront=function(){_f();if(B.phuStk>0&&B.st!=='dead'){const im=PH_STK[B.phuK];if(!im)return;const sc=B.sc||1,w=17*sc,h=w/PH_AR,x=B.x+(B.dir==='left'?-14:14)*sc,y=B.y-BSH*sc*.78,fl=Math.sin(t0*9)*.08;
@@ -94,14 +139,17 @@ function phuUpdate(dt){if(PH_CD.t>0)PH_CD.t-=dt;
 // ===== ô dùng nhanh (2 ô): đan dược hoặc phù =====
 P.qs=[null,null];
 const qsOK=id=>{const it=ITEMS[id];return !!(it&&(it.phu||it.trk||(it.cat==='dan'&&it.use&&!it.learn)))};
+// lá trong ô nhanh đã hết: tự thay bằng lá cùng loại, cùng phẩm còn trong nhẫn (lá yếu trước). Khác phẩm thì không, kẻo lỡ tay dùng mất lá giữ mạng
+const phAlt=id=>{const {k,p}=ITEMS[id].phu,L=INV.filter(o=>{const f=ITEMS[o.id].phu;return f&&f.k===k&&f.p===p&&!P.qs.includes(o.id)}).map(o=>[o.id,ITEMS[o.id].phu]).sort((a,b)=>a[1].s-b[1].s||a[1].q-b[1].q)[0];return L&&L[0]};
 const qsBox=document.createElement('div');qsBox.id='qsBar';
 qsBox.innerHTML=[0,1].map(i=>'<button class="qsb" data-i="'+i+'"><img alt=""><b></b><i class="qscd"></i><u>'+(i+1)+'</u></button>').join('');document.body.appendChild(qsBox);
-qsBox.querySelectorAll('.qsb').forEach(b=>b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();const i=+b.dataset.i,id=P.qs[i];
+qsBox.querySelectorAll('.qsb').forEach(b=>b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();const i=+b.dataset.i;const id=P.qs[i];
  if(!id){toast('Ô nhanh trống · mở Nhẫn Trữ Vật, chọn đan dược, phù hoặc trận kỳ rồi bấm "Ô '+(i+1)+'"');return}
  if(!invN(id)){toast('Đã hết '+ITEMS[id].name);return}
  if(usePill(id)){invTake(id,1);if(typeof charPanel!=='undefined')charPanel.refresh();b.classList.add('pop');setTimeout(()=>b.classList.remove('pop'),160)}}));
 let qsT=0;
 function qsTick(dt){qsT-=dt;if(qsT>0)return;qsT=.2;
+ for(const i of [0,1]){const id=P.qs[i];if(id&&ITEMS[id]&&ITEMS[id].phu&&!invN(id)&&!(P.phc&&P.phc.id===id)){const a=phAlt(id);if(a)P.qs[i]=a}}
  // thanh thuộc tính + 2 ô nhanh nằm gọn giữa cần điều khiển và nút Chạy: đủ chỗ thì dịch sang trái, thiếu chỗ thì xếp ô nhanh lên trên
  const el=document.getElementById('elBar'),w=el&&!el.hidden?el.offsetWidth:0,rn=runBtn.getBoundingClientRect(),hi=rn.width?rn.left-6:innerWidth,lo=joyEl.getBoundingClientRect().right+6;let c=innerWidth*.42,up=0;
  if(w&&c+w/2+102>hi){if(w+102<=hi-lo)c=hi-102-w/2;else up=1}
@@ -109,7 +157,7 @@ function qsTick(dt){qsT-=dt;if(qsT>0)return;qsT=.2;
  qsBox.querySelectorAll('.qsb').forEach(b=>{const id=P.qs[+b.dataset.i],n=id?invN(id):0,img=b.querySelector('img'),it=id&&ITEMS[id];
   const src=it?(it.icon.startsWith('data:')?it.icon:withVer(it.icon)):'';if(img.dataset.s!==src){img.dataset.s=src;if(src)img.src=src;img.hidden=!src}
   setTxt(b.querySelector('b'),id?String(n):'+');setCls(b,'empty',!id);setCls(b,'none',!!id&&!n);
-  const cd=it&&it.k&&typeof PCD!=='undefined'&&PCD[it.k]>0?PCD[it.k]/(it.cd||1):it&&it.phu&&PH_CD.t>0?PH_CD.t/1.2:0;b.querySelector('.qscd').style.height=Math.round(Math.min(1,cd)*100)+'%'})}
+  const cd=it&&it.k&&typeof PCD!=='undefined'&&PCD[it.k]>0?PCD[it.k]/(it.cd||1):it&&it.phu&&PH_CD.t>0?PH_CD.t/PH_CD.m:0;b.querySelector('.qscd').style.height=Math.round(Math.min(1,cd)*100)+'%'})}
 // nút gắn ô nhanh trong bảng chi tiết vật phẩm
 function qsInfo(id){let box=document.getElementById('iQs');const act=document.getElementById('iAct');if(!act)return;
  if(!box){box=document.createElement('div');box.id='iQs';box.innerHTML='<button data-i="0">⚡ Ô 1</button><button data-i="1">⚡ Ô 2</button>';act.parentElement.insertBefore(box,act);
@@ -131,34 +179,42 @@ phEl.innerHTML='<div class="fgbox"><div class="fgt" id="phT">🧧 Phù Án</div>
  '<div class="fghud" id="phHud" hidden></div><button class="fgact" id="phAct" hidden></button><button class="fgact seal" id="phSeal" hidden>🔏 Phong Ấn</button><div class="fgres" id="phRes" hidden></div></div>';
 document.body.appendChild(phEl);
 const pq=id=>document.getElementById(id),phCv=pq('phCv'),phG=phCv.getContext('2d');
-const PH={k:'dinh',ph:'sel',mem:0};let phRaf=0,phLast=0;
+const PH={k:'dinh',ph:'sel',mem:0,pp:1};let phRaf=0,phLast=0;
 function openPhu(){if(P.lv<4){toast('Luyện Khí Tầng 4 trở lên mới đủ linh lực điều khiển phù văn');return}
  P.prof.phu.on=1;phEl.hidden=false;phSelect();phLast=performance.now();if(!phRaf)phRaf=requestAnimationFrame(phLoop)}
 function phClose(){if(PH.ph!=='sel'&&PH.ph!=='done'&&PH.paid)toast('Bỏ dở lá phù, giấy và chu sa đã hỏng');phEl.hidden=true;cancelAnimationFrame(phRaf);phRaf=0;PH.ph='sel';PH.paid=0}
 pq('phX').addEventListener('click',phClose);
 phBtn.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();if(furnNear&&ITEMS[furnNear.id].phuan){openPhu();eatClick()}});
-function phSelect(){PH.ph='sel';PH.paid=0;['phHud','phAct','phSeal','phRes'].forEach(i=>pq(i).hidden=true);pq('phSel').hidden=false;pq('phInfo').hidden=false;renderPhSel()}
-function renderPhSel(){const k=PH.k,d=PHD[k],n=pdN(k),req=d.req,L=ST.soul,bt=phBut(),hasM=invN('phu-giay')>0&&invN('phu-chusa')>0;
- pq('phSel').innerHTML='<div class="fgnm">Chọn phù</div><div class="fggrid">'+PHU_DEF.map(x=>'<button class="fgpc'+(x.k===k?' on':'')+'" data-k="'+x.k+'"><img src="'+ITEMS['phu-'+x.k+'-0'].icon+'" alt=""><small>'+x.n.replace(' Phù','')+'</small><i class="kdb kd'+pdN(x.k)+'">'+KD_LV[pdN(x.k)][1]+'%</i></button>').join('')+'</div>'+
+function phSelect(){PH.ph='sel';PH.paid=0;['phHud','phAct','phSeal','phRes'].forEach(i=>pq(i).hidden=true);pq('phSel').hidden=false;pq('phInfo').hidden=false;phAutoGy();renderPhSel()}
+// giấy đang chọn đã hết hoặc không chịu nổi tu vi người vẽ: đổi sang loại rẻ nhất dùng được
+function phAutoGy(){const mk=phMaker(),ok=i=>phFits(PH_PAPER[i-1],mk),I=[1,2,3,4];if(!(ok(PH.pp)&&invN(PH_PAPER[PH.pp-1].id)))PH.pp=I.find(i=>ok(i)&&invN(PH_PAPER[i-1].id))||I.find(ok)||PH.pp}
+function renderPhSel(){const k=PH.k,d=PHD[k],n=pdN(k),req=d.req,L=ST.soul,bt=phBut(),mk=phMaker(),gy=PH_PAPER[PH.pp-1],fit=phFits(gy,mk),MT=[gy.id,'phu-chusa'],hasM=MT.every(id=>invN(id)>0);
+ pq('phSel').innerHTML='<div class="fgnm">Chọn phù</div><div class="fggrid">'+PHU_DEF.map(x=>'<button class="fgpc'+(x.k===k?' on':'')+'" data-k="'+x.k+'"><img src="'+phIcoU(x.k)+'" alt=""><small>'+x.n.replace(' Phù','')+'</small><i class="kdb kd'+pdN(x.k)+'">'+KD_LV[pdN(x.k)][1]+'%</i></button>').join('')+'</div>'+
+  '<div class="fgnm">Giấy phù</div><div class="phgy">'+PH_PAPER.map((g,i)=>'<button class="'+(i+1===PH.pp?'on':'')+(phFits(g,mk)?'':' lock')+(invN(g.id)?'':' none')+'" data-g="'+(i+1)+'"><img src="'+withVer(ITEMS[g.id].icon)+'" alt=""><small>'+g.n+'</small><b>'+invN(g.id)+'</b></button>').join('')+'</div>'+
+  '<div class="fgsub'+(fit?'':' bad')+'">Giấy <b>'+gy.n+'</b> chịu được lực lượng từ Luyện Khí Sơ Kỳ tới <b>'+phCap(gy)+'</b>.'+(fit?'':' Tu vi của bạn đã vượt quá, giấy sẽ tan.')+'</div>'+
   '<label class="phmem"><input type="checkbox" id="phMem"'+(PH.mem?' checked':'')+'><span>🧠 Vẽ thuộc lòng · mẫu tắt sau 2 giây (cần để ra Cực Phẩm)</span></label>';
- const bInfo=P.phuBut&&P.phuBut.n>0?PH_BUT[P.phuBut.t].n+' · còn '+P.phuBut.n+' lần':bt?ITEMS['phu-but-'+bt].name+' (mới) · '+PH_BUT[bt].uses+' lần':'Chưa có bút';
- pq('phInfo').innerHTML='<div class="fgnm">'+d.n+' <span class="phc">'+d.c+'</span></div><div class="fgst">'+d.eff+' · '+d.val.join(' / ')+'</div>'+
-  '<div class="fgmat">'+['phu-giay','phu-chusa'].map(id=>{const h=invN(id);return '<div class="'+(h>=1?'ok':'no')+'"><img src="'+withVer(ITEMS[id].icon)+'" alt=""><span>'+ITEMS[id].name+'</span><b>'+h+'/1</b></div>'}).join('')+
-  '<div class="'+(bt?'ok':'no')+'"><img src="'+withVer('assets/phu/i-but'+(bt||1)+'.png')+'" alt=""><span>Bút lông</span><b>'+bInfo+'</b></div></div>'+
-  '<div class="fgrow '+(n>=4?'ok':n?'':'no')+'"><span>📜 Phù Đồ</span><b>'+KD_LV[n][0]+(n?' '+KD_LV[n][1]+'%':'')+' · ×'+String(KD_F[n]).replace('.',',')+' · tối đa '+GQ_N[KD_CAP[n]]+'</b></div>'+
+ const bInfo=P.phuBut&&P.phuBut.n>0?'còn '+P.phuBut.n+' lần':bt?'mới · '+PH_BUT[bt].uses+' lần':'Chưa có';
+ pq('phInfo').innerHTML='<div class="fgnm">'+d.n+' <span class="phc">'+d.c+'</span></div><div class="fgst">'+d.eff+'.'+(d.note?' '+d.note+'.':'')+'</div>'+(d.gift?'':'<div class="fgsub">Tu vi của bạn vẽ ra phù <b>'+PF_P[mk.p]+' Phẩm</b>, lực lượng ngang <b>'+pfRn(mk.p,mk.s)+'</b>.</div>')+
+  '<div class="fgst">'+[0,1,2,3].map(q=>'<em style="font-style:normal;font-weight:800;color:'+PQ_COL[q]+'">'+GQ_N[q].replace(' Phẩm','')+'</em> '+phVal(k,q,mk.p,mk.s)).join('<br>')+'</div>'+
+  (d.gift?'':'<div class="fgsub">⚡ Lúc dùng: tốn '+phCost(k,mk.p)+' Linh Khí'+(d.ch?' · niệm phù '+trNum(phChant(k))+' giây':'')+'</div>')+
+  '<div class="fgmat">'+MT.map(id=>{const h=invN(id);return '<div class="'+(h>=1?'ok':'no')+'"><img src="'+withVer(ITEMS[id].icon)+'" alt=""><span>'+ITEMS[id].name+'</span><b>'+h+'/1</b></div>'}).join('')+
+  '<div class="'+(bt?'ok':'no')+'"><img src="'+withVer('assets/phu/i-but'+(bt||1)+'.png')+'" alt=""><span>'+(bt?PH_BUT[bt].n:'Bút lông')+'</span><b>'+bInfo+'</b></div></div>'+
+  '<div class="fgrow '+(n>=4?'ok':n?'':'no')+'"><span>📜 Phù Đồ</span><b>'+KD_LV[n][0]+(n?' '+KD_LV[n][1]+'%':'')+' · ×'+String(KD_F[n]).replace('.',',')+' · tới '+GQ_N[KD_CAP[n]].replace(' Phẩm','')+'</b></div>'+
   '<div class="fgrow '+(L>=req?'ok':'no')+'"><span>🧠 Linh Hồn</span><b>'+L+' / '+req+(L>=req?' · +'+Math.min(15,L-req)+'%':' · ×'+((L/req)**2).toFixed(2).replace('.',','))+'</b></div>'+
   '<div class="fgrow '+(P.mp>=d.mp*1.1?'ok':'no')+'"><span>💧 Linh Khí rót</span><b>~'+d.mp+' · đang có '+Math.floor(P.mp)+'</b></div>'+
   (phStar()?'<div class="fgrow ok"><span>🧧 Luyện Phù Sư</span><b>'+STAR_N[phStar()]+' Tinh · +'+phStar()*3+'%</b></div>':'')+
   '<div class="fgrow tot"><span>Tỉ lệ thành tối đa (điểm 100)</span><b>'+phRate(100,k,n,bt)+'%</b></div>'+
-  '<button class="fggo'+(hasM&&bt?'':' dis')+'" id="phGo">🧧 Bắt Đầu Luyện Phù</button>';
+  '<button class="fggo'+(hasM&&bt&&fit?'':' dis')+'" id="phGo">🧧 Bắt Đầu Luyện Phù</button>';
  pq('phSel').querySelectorAll('.fgpc').forEach(b=>b.onclick=()=>{PH.k=b.dataset.k;renderPhSel();SFX.play('step')});
+ pq('phSel').querySelectorAll('.phgy button').forEach(b=>b.onclick=()=>{PH.pp=+b.dataset.g;renderPhSel();SFX.play('step')});
  pq('phMem').onchange=e=>{PH.mem=e.target.checked?1:0};
- pq('phGo').onclick=()=>{if(!hasM){toast('Thiếu '+['phu-giay','phu-chusa'].filter(id=>!invN(id)).map(id=>ITEMS[id].name).join(', ')+' · Thương Nhân có bán');return}
+ pq('phGo').onclick=()=>{if(!fit){toast('Giấy '+gy.n+' không chịu nổi lực lượng '+pfRn(mk.p,mk.s)+', hãy đổi giấy tốt hơn');return}
+  if(!hasM){toast('Thiếu '+MT.filter(id=>!invN(id)).map(id=>ITEMS[id].name).join(', ')+(PH.pp<4||!invN('phu-chusa')?' · Thương Nhân có bán':' · chỉ có trong Rương Hắc Long'));return}
   if(!bt){toast('Chưa có bút lông · Lão Thủ Thư có bán');return}
   if(!(P.phuBut&&P.phuBut.n>0)){invTake('phu-but-'+bt,1);P.phuBut={t:bt,n:PH_BUT[bt].uses};toast('Lấy '+PH_BUT[bt].n+' ra dùng')}
   P.phuBut.n--;const bt2=P.phuBut.t;if(P.phuBut.n<=0)toast(PH_BUT[bt2].n+' đã mòn, lá này là lần cuối');
-  invTake('phu-giay',1);invTake('phu-chusa',1);charPanel.refresh();
-  Object.assign(PH,{paid:1,n,bt:bt2,mem:PH.mem,sc:[0,0,0],ink:[],acc:[]});startCut()}}
+  invTake(gy.id,1);invTake('phu-chusa',1);charPanel.refresh();
+  Object.assign(PH,{paid:1,n,bt:bt2,mk,gy:PH.pp,mem:PH.mem,sc:[0,0,0],ink:[],acc:[]});startCut()}}
 // ===== kích thước & toạ độ =====
 let PW=0,PHh=0;
 function phSize(){const b=phCv.parentElement,w=b.clientWidth,h=b.clientHeight,d=Math.min(2,devicePixelRatio||1);if(phCv.width!==Math.round(w*d)||phCv.height!==Math.round(h*d)){phCv.width=Math.round(w*d);phCv.height=Math.round(h*d)}PW=w;PHh=h;return [w,h,d]}
@@ -200,7 +256,7 @@ function startPour(){if(phEl.hidden)return;const d=PHD[PH.k],hw=Math.max(.04,.08
  const a=pq('phAct');a.hidden=false;a.textContent='🌀 Giữ để rót Linh Khí';a.classList.remove('dis');pq('phSeal').hidden=false}
 function pourTick(dt){const d=PHD[PH.k];PH.zc=1+(d.req>=30?Math.sin(PH.el*1.3)*.04:0);
  if(PH.hold){PH.ht+=dt;const r=(.22+Math.min(.5,PH.ht*.32))*dt,need=r*d.mp;if(P.mp<need){PH.hold=0;phFloat('Linh Khí đã cạn!','#ff8a7a')}else{P.mp-=need;PH.used+=need;PH.fill+=r}}else PH.ht=0;
- if(PH.fill>PH.zc+PH.hw*2.6){PH.ph='burn';PH.fxs={row:1,t:0};PH.hold=0;pq('phAct').hidden=true;pq('phSeal').hidden=true;SFX.play('hitH');shake(3,.3);phFloat('Linh khí quá mạnh, phù bốc cháy!','#ff8a7a');setTimeout(()=>phFinish(false,'Rót quá tay, lá phù cháy thành tro'),1500);return}
+ if(PH.fill>PH.zc+PH.hw*PH_PAPER[PH.gy-1].m){PH.ph='burn';PH.fxs={row:1,t:0};PH.hold=0;pq('phAct').hidden=true;pq('phSeal').hidden=true;SFX.play('hitH');shake(3,.3);phFloat('Linh khí quá mạnh, phù bốc cháy!','#ff8a7a');setTimeout(()=>phFinish(false,'Rót quá tay, lá phù cháy thành tro'),1500);return}
  const z=Math.abs(PH.fill-PH.zc);pq('phHud').innerHTML='<b>③ Truyền linh khí</b> · rót vào vùng xanh rồi bấm Phong Ấn · đã rót <b>'+Math.round(PH.used)+'</b> Linh Khí · còn '+Math.floor(P.mp)+(z<=PH.hw?' · <span style="color:#9fffb0">vừa đủ</span>':PH.fill>PH.zc?' · <span class="bad">quá nhiều!</span>':'')}
 function pourSeal(){if(PH.ph!=='pour')return;PH.hold=0;const z=Math.abs(PH.fill-PH.zc),hw=PH.hw,s=PH.fill<.6?0:z<=hw*.4?30:z<=hw?24:z<=hw*1.8?14:6;PH.sc[2]=s;PH.ph='wait';
  pq('phAct').hidden=true;pq('phSeal').hidden=true;SFX.play(s>=24?'perfect':'absorb');phFloat(s>=30?'Linh khí viên mãn +30':s>=24?'Linh khí vừa vặn +'+s:s>=14?'Linh khí lệch +'+s:PH.fill<.6?'Phù không linh +0':'Linh khí sai nhiều +'+s,s>=24?'#9fffb0':s>=14?'#ffe2a0':'#ff8a7a');setTimeout(phResult,1000)}
@@ -226,8 +282,8 @@ function phResult(){if(phEl.hidden)return;PH.ph='res';pq('phHud').hidden=true;
  pq('phDo').onclick=()=>{pq('phDo').disabled=true;PH.paid=0;SFX.play('ascend');setTimeout(()=>phFinish(Math.random()*100<PH.rate),700)}}
 function phFinish(ok,why){const R=pq('phRes'),k=PH.k,d=PHD[k];PH.paid=0;let html;
  if(ok){let r=Math.random(),acc=0;PH.q=0;for(let i=0;i<4;i++){acc+=PH.dist[i];if(r<acc){PH.q=i;break}}
-  const id=d.gift?'ho-khi-phu':'phu-'+k+'-'+PH.q;invPut(id,d.gift?d.gift[PH.q]:1);phuExp(10+[0,2,6,15][PH.q]);P.phuOk=(P.phuOk||0)+1;(P.phuKinds||(P.phuKinds={}))[k]=1;if(PH.acc.length&&PH.acc.every(a=>a>=.85))P.phuPerf=1;P.phuBest=Math.max(P.phuBest==null?-1:P.phuBest,PH.q);SFX.play('perfect');PH.fxs={row:0,t:0};
-  html='<div class="fgwin"><img src="'+(d.gift?withVer(ITEMS[id].icon):ITEMS[id].icon)+'" alt=""><div><b style="color:'+PQ_COL[PH.q]+'">✦ Phù thành ✦</b><span>'+ITEMS[id].name+(d.gift?' × '+d.gift[PH.q]:'')+'</span><small class="fgsub">'+d.val[PH.q]+'</small></div></div>'}
+  const mk=PH.mk,id=d.gift?'ho-khi-phu':phuId(k,PH.q,mk.p,mk.s);if(!d.gift)P.phuPb=Math.max(P.phuPb||0,mk.p);invPut(id,d.gift?d.gift[PH.q]:1);phuExp(10+[0,2,6,15][PH.q]);P.phuOk=(P.phuOk||0)+1;(P.phuKinds||(P.phuKinds={}))[k]=1;if(PH.acc.length&&PH.acc.every(a=>a>=.85))P.phuPerf=1;P.phuBest=Math.max(P.phuBest==null?-1:P.phuBest,PH.q);SFX.play('perfect');PH.fxs={row:0,t:0};
+  html='<div class="fgwin"><img src="'+(d.gift?withVer(ITEMS[id].icon):ITEMS[id].icon)+'" alt=""><div><b style="color:'+PQ_COL[PH.q]+'">✦ Phù thành ✦</b><span>'+ITEMS[id].name+(d.gift?' × '+d.gift[PH.q]:'')+'</span><small class="fgsub">'+(d.gift?'':'Ngang '+pfRn(mk.p,mk.s)+' · ')+phVal(k,PH.q,mk.p,mk.s)+'</small></div></div>'}
  else{phuExp(3);SFX.play('hitH');if(!PH.fxs)PH.fxs={row:1,t:0,late:1};html='<div class="fgwin bad"><div><b>Phù văn tan rã, luyện phù thất bại</b><span>'+(why||'Tỉ lệ '+PH.rate+'%')+'</span></div></div>'}
  PH.ph='done';R.hidden=false;charPanel.refresh();
  R.innerHTML='<div class="fgrt">'+(ok?'Thành công':'Thất bại')+'</div>'+html+'<div class="fgbtns"><button class="fggo" id="phAgain">🧧 Luyện tiếp</button><button class="fggo ghost" id="phEnd">Đóng</button></div>';
@@ -239,10 +295,10 @@ function phLoop(now){const dt=Math.min(.05,(now-phLast)/1000);phLast=now;phRaf=r
  if(ph!=='sel'){if(PH.view==='cut')drawCut(g,W,H,dt);else if(PH.view==='draw')drawDrawPh(g,W,H,dt);else drawPour(g,W,H,dt)}
  phFloats(g,W,H,dt)}
 function drawCut(g,W,H,dt){const d=PHD[PH.k];if(d.req>=30)PH.wind=Math.sin(PH.el*1.1)*H*.012;const G=cutGeo();
- if(PH_IMG.sheet.complete)g.drawImage(PH_IMG.sheet,G.sx,G.sy,G.sw,G.sh);
+ {const im=phSheet(PH.gy);if(im.complete&&im.naturalWidth)g.drawImage(im,G.sx,G.sy,G.sw,G.sh)}
  g.save();g.lineWidth=2;for(let i=0;i<4;i++){const [a,b]=G.side(i);
   if(i<PH.side){g.strokeStyle='rgba(60,30,10,.85)';g.setLineDash([]);g.beginPath();g.moveTo(...a);g.lineTo(...b);g.stroke();continue}
-  g.strokeStyle=i===PH.side?'rgba(255,250,220,.95)':'rgba(120,70,30,.6)';g.setLineDash([7,6]);g.lineDashOffset=-PH.el*20;g.beginPath();g.moveTo(...a);g.lineTo(...b);g.stroke();
+  g.strokeStyle=i===PH.side?'rgba(255,250,220,.95)':PH.gy>2?'rgba(255,232,180,.6)':'rgba(120,70,30,.6)';g.setLineDash([7,6]);g.lineDashOffset=-PH.el*20;g.beginPath();g.moveTo(...a);g.lineTo(...b);g.stroke();
   if(i===PH.side&&PH.prog>0){g.setLineDash([]);g.strokeStyle='rgba(60,30,10,.9)';g.beginPath();g.moveTo(...a);g.lineTo(a[0]+(b[0]-a[0])*PH.prog,a[1]+(b[1]-a[1])*PH.prog);g.stroke()}}
  g.setLineDash([]);
  if(PH.side<4){const [a,b]=G.side(PH.side),px=a[0]+(b[0]-a[0])*PH.prog,py=a[1]+(b[1]-a[1])*PH.prog,pu=.5+.5*Math.sin(PH.el*6);
@@ -253,32 +309,32 @@ function drawCut(g,W,H,dt){const d=PHD[PH.k];if(d.req>=30)PH.wind=Math.sin(PH.el
   g.save();g.globalAlpha=1-f.t/.8;g.fillStyle='#d9b45a';g.translate(mx+ox*(20+f.t*60),my+oy*(20+f.t*60)+f.t*f.t*120);g.rotate(f.t*(ox||1)*1.5);g.fillRect(-20,-6,40,12);g.restore()}
  if(PH_IMG.knife.complete&&PH.side<4){const [a,b]=G.side(PH.side),x=PH.down?PH.kx:a[0]+(b[0]-a[0])*PH.prog,y=PH.down?PH.ky:a[1]+(b[1]-a[1])*PH.prog,s=H*.22;g.drawImage(PH_IMG.knife,x-s*.04,y-s*.92,s,s)}
  pq('phHud').innerHTML='<b>① Cắt giấy</b> · đặt dao vào điểm sáng, kéo theo đường chấm · đường <b>'+Math.min(4,PH.side+1)+' / 4</b> · '+PH.sc[0].toFixed(1).replace('.',',')+' điểm'+(d.req>=30?' · <span class="bad">gió thổi giấy</span>':'')}
-function drawDrawPh(g,W,H,dt){const G=drawGeo(),ch=PHD[PH.k].c,M=HZ[ch].m.length,si=PH.si||0;
- drawTalisman(g,PH.k,G.stx,G.sty,G.sw,PH.ink.concat(PH.cur?[PH.cur]:[]));
- g.save();if(PH_IMG.strip.complete){g.globalAlpha=1;g.drawImage(PH_IMG.strip,0,PH_IMG.strip.height*.33,PH_IMG.strip.width,PH_IMG.strip.width,G.bx,G.by,G.S,G.S)}
- g.strokeStyle='rgba(160,30,20,.5)';g.lineWidth=1.5;g.strokeRect(G.bx,G.by,G.S,G.S);g.setLineDash([4,6]);g.beginPath();g.moveTo(G.bx+G.S/2,G.by);g.lineTo(G.bx+G.S/2,G.by+G.S);g.moveTo(G.bx,G.by+G.S/2);g.lineTo(G.bx+G.S,G.by+G.S/2);g.stroke();g.setLineDash([]);
+function drawDrawPh(g,W,H,dt){const G=drawGeo(),ch=PHD[PH.k].c,M=HZ[ch].m.length,si=PH.si||0,IK=PH_INK[PH.gy],st=phStrip(PH.gy)||PH_IMG.strip;
+ drawTalisman(g,PH.k,G.stx,G.sty,G.sw,PH.ink.concat(PH.cur?[PH.cur]:[]),{pp:PH.gy});
+ g.save();if(st.complete&&st.naturalWidth){g.globalAlpha=1;g.drawImage(st,0,st.height*.33,st.width,st.width,G.bx,G.by,G.S,G.S)}
+ g.strokeStyle='rgba('+IK[2]+',.45)';g.lineWidth=1.5;g.strokeRect(G.bx,G.by,G.S,G.S);g.setLineDash([4,6]);g.beginPath();g.moveTo(G.bx+G.S/2,G.by);g.lineTo(G.bx+G.S/2,G.by+G.S);g.moveTo(G.bx,G.by+G.S/2);g.lineTo(G.bx+G.S,G.by+G.S/2);g.stroke();g.setLineDash([]);
  const show=!PH.mem||PH.el<2,fade=PH.mem?Math.max(0,1-Math.max(0,PH.el-1.4)/.6):1;
- if(show&&fade>0){g.globalAlpha=fade;hzFill(g,ch,G.bx,G.by,G.S,'rgba(150,40,30,.18)');
-  if(PH.ph==='draw'&&si<M){hzFill(g,ch,G.bx,G.by,G.S,'rgba(200,40,30,.32)',si,si+1);const m=hzMed(ch,si),s0=m[0];g.fillStyle='rgba(255,240,160,.9)';g.beginPath();g.arc(G.bx+s0[0]*G.S,G.by+s0[1]*G.S,5,0,7);g.fill()}
+ if(show&&fade>0){g.globalAlpha=fade;hzFill(g,ch,G.bx,G.by,G.S,'rgba('+IK[1]+(PH.gy>2?',.34)':',.18)'));
+  if(PH.ph==='draw'&&si<M){hzFill(g,ch,G.bx,G.by,G.S,'rgba('+IK[2]+(PH.gy>2?',.5)':',.32)'),si,si+1);const m=hzMed(ch,si),s0=m[0];g.fillStyle='rgba(255,240,160,.9)';g.beginPath();g.arc(G.bx+s0[0]*G.S,G.by+s0[1]*G.S,5,0,7);g.fill()}
   g.font='bold '+Math.round(G.S*.045)+'px system-ui';g.textAlign='center';g.textBaseline='middle';
   for(let i=si;i<M;i++){const m=hzMed(ch,i)[0];g.fillStyle=i===si?'#fff6c0':'rgba(255,230,180,.75)';g.strokeStyle='rgba(60,20,10,.85)';g.lineWidth=3;g.strokeText(i+1,G.bx+m[0]*G.S-9,G.by+m[1]*G.S-9);g.fillText(i+1,G.bx+m[0]*G.S-9,G.by+m[1]*G.S-9)}g.textBaseline='alphabetic'}
- g.globalAlpha=1;inkDraw(g,PH.ink.concat(PH.cur?[PH.cur]:[]),G.bx,G.by,G.S,'rgba(176,16,20,.92)');g.restore();
+ g.globalAlpha=1;inkDraw(g,PH.ink.concat(PH.cur?[PH.cur]:[]),G.bx,G.by,G.S,'rgba('+IK[3]+',.92)');g.restore();
  if(PH.cur&&PH_IMG.brush.complete){const q=PH.cur.p[PH.cur.p.length-1],s=H*.26;g.drawImage(PH_IMG.brush,G.bx+q[0]*G.S-s*.06,G.by+q[1]*G.S-s*.94,s,s)}
  if(PH.lab){PH.lab.t+=dt;if(PH.lab.t<.8){g.globalAlpha=1-PH.lab.t/.8;g.font='900 '+Math.round(W*.03)+'px system-ui';g.textAlign='center';g.lineWidth=5;g.strokeStyle='rgba(0,0,0,.8)';const y=G.by-6-PH.lab.t*20;g.strokeText(PH.lab.s,G.bx+G.S/2,y);g.fillStyle=PH.lab.c;g.fillText(PH.lab.s,G.bx+G.S/2,y);g.globalAlpha=1}}
  pq('phHud').innerHTML='<b>② Vẽ phù · '+ch+'</b> · nét <b>'+Math.min(M,si+1)+' / '+M+'</b>'+(PH.acc.length?' · '+Math.round(PH.acc.reduce((s,v)=>s+v,0)/PH.acc.length*100)+'%':'')+(PH.mem?' · 🧠 thuộc lòng':'')}
 function drawPour(g,W,H,dt){const sh=H*.78,sw=sh*PH_AR,x=W*.5-sw/2,y=H*.165;
  if(PH.ph==='pour')pourTick(dt);
  const fx=PH.fxs;if(fx)fx.t+=dt;const burning=fx&&fx.row===1;
- if(!burning||fx.t<.35){drawTalisman(g,PH.k,x,y,sw,PH.ink);
-  const f=Math.min(1.3,PH.fill||0),L=phLayout(sw);if(f>0){g.save();const kk=Math.min(1,f),col=f>PH.zc+PH.hw?'rgb(255,110,50)':'rgb('+Math.round(192+63*kk)+','+Math.round(20+180*kk)+','+Math.round(26+60*kk)+')';inkDraw(g,PH.ink,x+L.main.x,y+L.main.y,L.main.s,col);g.globalCompositeOperation='lighter';
+ if(!burning||fx.t<.35){drawTalisman(g,PH.k,x,y,sw,PH.ink,{pp:PH.gy});
+  const f=Math.min(1.3,PH.fill||0),L=phLayout(sw);if(f>0){g.save();const kk=Math.min(1,f),col=f>PH.zc+PH.hw?'rgb(255,110,50)':PH.gy>2?'rgb(255,'+Math.round(210+40*kk)+','+Math.round(80+150*kk)+')':'rgb('+Math.round(192+63*kk)+','+Math.round(20+180*kk)+','+Math.round(26+60*kk)+')';inkDraw(g,PH.ink,x+L.main.x,y+L.main.y,L.main.s,col);g.globalCompositeOperation='lighter';
    const gr=g.createRadialGradient(x+sw/2,y+sh*.48,0,x+sw/2,y+sh*.48,sw*1.1);gr.addColorStop(0,'rgba(255,210,110,'+(.35*f)+')');gr.addColorStop(1,'rgba(255,200,90,0)');g.fillStyle=gr;g.fillRect(x-sw,y,sw*3,sh);g.restore()}}
  if(fx&&PH_IMG.fx.complete){const fr=Math.min(5,Math.floor(fx.t/1.2*6)),s=sh*1.15;
   g.save();g.globalCompositeOperation='lighter';g.drawImage(PH_IMG.fx,fr*256,fx.row*256,256,256,W*.5-s/2,y+sh/2-s/2,s,s);g.restore()}
- if(PH.ph==='pour'){const bx=W*.66,by0=H*.14,bh=H*.62,bw=W*.022,top=1.5,z0=(PH.zc-PH.hw)/top,z1=(PH.zc+PH.hw)/top,bad=(PH.zc+PH.hw*2.6)/top;
+ if(PH.ph==='pour'){const bx=W*.66,by0=H*.14,bh=H*.62,bw=W*.022,top=1.5,z0=(PH.zc-PH.hw)/top,z1=(PH.zc+PH.hw)/top,bad=Math.min(1,(PH.zc+PH.hw*PH_PAPER[PH.gy-1].m)/top);
   g.fillStyle='rgba(0,0,0,.6)';g.fillRect(bx-4,by0-4,bw+8,bh+8);const lg=g.createLinearGradient(0,by0+bh,0,by0);lg.addColorStop(0,'#3a2a50');lg.addColorStop(.5,'#c08a30');lg.addColorStop(.7,'#ffe08a');lg.addColorStop(1,'#ff5030');
   g.fillStyle=lg;g.fillRect(bx,by0+bh*(1-Math.min(1,PH.fill/top)),bw,bh*Math.min(1,PH.fill/top));
   g.strokeStyle='#9fffb0';g.lineWidth=2;g.strokeRect(bx-5,by0+bh*(1-z1),bw+10,bh*(z1-z0));g.fillStyle='rgba(255,90,70,.35)';g.fillRect(bx,by0,bw,bh*(1-bad));
   const my=by0+bh*(1-Math.min(1,PH.fill/top));g.fillStyle='#fff';g.fillRect(bx-8,my-2,bw+16,4);}}
 function phFloats(g,W,H,dt){for(let i=PHF.length-1;i>=0;i--){const f=PHF[i];f.t+=dt;if(f.t>1.6){PHF.splice(i,1);continue}
- g.globalAlpha=Math.min(1,(1.6-f.t)*2);g.font='900 '+Math.round(W*.026)+'px system-ui';g.textAlign='center';g.lineWidth=5;g.strokeStyle='rgba(0,0,0,.8)';const y=H*.2-f.t*20;
+ g.globalAlpha=Math.min(1,(1.6-f.t)*2);g.font='900 '+Math.round(W*.026)+'px system-ui';g.textAlign='center';g.lineWidth=5;g.strokeStyle='rgba(0,0,0,.8)';const y=H*.25-f.t*14;
  g.strokeText(f.s,W*.5,y);g.fillStyle=f.c;g.fillText(f.s,W*.5,y);g.globalAlpha=1}}
