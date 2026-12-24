@@ -1,7 +1,7 @@
 // Giao diện ngọc bích viền vàng. Mỗi mảnh là một ảnh nền trong suốt ở assets/ui/a (xuất từ tools ngoài): muốn đổi hình chỉ cần thay ảnh cùng khung, mã không phải sửa.
 // Nút, ô, bản đồ nhỏ, cần điều khiển là thẻ HTML, hình nền đặt trong css/giao-dien.css qua biến --gd-*. Thanh trạng thái và khung mục tiêu vẽ trên canvas ở đây.
 // Toạ độ khung trạng thái tính theo bản thiết kế: ảnh đại diện tâm (57,47), ống Sinh Lực bắt đầu (80,34), ống Linh Khí (84,53.4), hạt Thể Lực hàng y = 73.8.
-const GD_ART=['danh','phong','chay','thien','caidat','toan','the-nv','the-lc','ngoc','vong-cp','vong-h','o-nhanh','vong-can','khung-bd','bang','ban-h'];
+const GD_ART=['danh','phong','chay','thien','caidat','toan','the-nv','the-lc','ngoc','vong-cp','vong-h','o-nhanh','vong-can','khung-bd','bang','ban-h','khung','nut','nut2','muc','o-do','dong'];
 for(const n of GD_ART){const p='ui/a/'+n+'.webp';loadImg(p);document.documentElement.style.setProperty('--gd-'+n,'url("'+new URL(withVer('assets/'+p),document.baseURI).href+'")')}
 const GD_TT=loadImg('ui/a/khung-tt.webp'),GD_MT=loadImg('ui/a/khung-mt.webp'),GD_F='"Lora TT",Georgia,serif';
 let gdFv=0;if(document.fonts)document.fonts.load('700 12px "Lora TT"','Luyện Khí Tầng').then(()=>{gdFv++}).catch(()=>{});
