@@ -2,14 +2,15 @@
 // Nút, ô, bản đồ nhỏ, cần điều khiển là thẻ HTML, hình nền đặt trong css/giao-dien.css qua biến --gd-*. Thanh trạng thái và khung mục tiêu vẽ trên canvas ở đây.
 // Toạ độ khung trạng thái tính theo bản thiết kế: ảnh đại diện tâm (57,47), ống Sinh Lực bắt đầu (80,34), ống Linh Khí (84,53.4), hạt Thể Lực hàng y = 73.8.
 const GD_ART=['danh','phong','chay','thien','caidat','toan','the-nv','the-lc','ngoc','vong-cp','vong-h','o-nhanh','vong-can','khung-bd','bang','ban-h','khung','nut','nut2','muc','o-do','dong'];
+document.documentElement.style.setProperty('--gd-nen','url("'+new URL(withVer('assets/ui/menu-nen.webp'),document.baseURI).href+'")');
 for(const n of GD_ART){const p='ui/a/'+n+'.webp';loadImg(p);document.documentElement.style.setProperty('--gd-'+n,'url("'+new URL(withVer('assets/'+p),document.baseURI).href+'")')}
 const GD_TT=loadImg('ui/a/khung-tt.webp'),GD_MT=loadImg('ui/a/khung-mt.webp'),GD_F='"Lora TT",Georgia,serif';
 let gdFv=0;if(document.fonts)document.fonts.load('700 12px "Lora TT"','Luyện Khí Tầng').then(()=>{gdFv++}).catch(()=>{});
 // phần màn hình bị tai thỏ che bên trái: canvas không tự né như thẻ HTML nên phải hỏi
 let gdSalV=0,gdSalT=-9;const gdSal=()=>{if(t0-gdSalT>1||t0<gdSalT){gdSalT=t0;gdSalV=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--sal'))||0}return gdSalV};
-const gdNgang=()=>VW>VH,gdTL=()=>gdNgang()?Math.max(.8,Math.min(1,(VW-376)/292)):Math.max(.55,Math.min(1,(VW-172)/278)),gdOx=()=>gdNgang()?8+gdSal():-14;
+const gdNgang=()=>VW>VH,gdTL=()=>gdNgang()?Math.max(.78,Math.min(.88,(VW-376)/292)):Math.max(.55,Math.min(1,(VW-172)/278)),gdOx=()=>gdNgang()?8+gdSal():-14;
 const gdPhai=()=>gdOx()+292*gdTL();   // mép phải khung trạng thái
-const gdThap=()=>VH<=330,gdBuf=()=>[gdSal()+(gdThap()?140:156),gdNgang()?gdThap()?93:99:Math.round(100*gdTL())+4];   // chỗ đặt biểu tượng đan: bên phải hai lệnh bài
+const gdThap=()=>VH<=330,gdBuf=()=>[gdSal()+(gdThap()?134:138),gdNgang()?gdThap()?86:89:Math.round(100*gdTL())+4];   // chỗ đặt biểu tượng đan: bên phải hai lệnh bài
 const gdTrai=()=>gdBuf()[0]+(Object.keys(BUFF).length?72:0);   // mép trái của khoảng trống giữa màn hình, ngang tầm hai lệnh bài
 // ===== ống Sinh Lực / Linh Khí: dải màu có vân nước, trôi chậm =====
 const GD_MAU={hp:[['#ffb39c',0],['#f4503f',.22],['#bb1a1f',.65],['#6d0a12',1]],mp:[['#d0f7ff',0],['#53bdf8',.22],['#1f66cc',.65],['#0f2c6c',1]]},GD_DAI={};
@@ -49,7 +50,7 @@ function drawHUDTT(){const dt=Math.min(.1,Math.max(0,t0-gdTr));gdTr=t0;const k=g
 let gdC2=null,gdK2='';
 const gdNhat=h=>'#'+[1,3,5].map(i=>Math.round(parseInt(h.slice(i,i+2),16)*.64+92).toString(16).padStart(2,'0')).join('');   // màu cảnh giới pha nhạt cho dễ đọc trên nền tối
 function drawTargetHUD(){const b=TGT.b;if(!tgtOn())return;if(b.st==='dead'&&b.ft>1.4){TGT.t=0;return}
- const {w,x,y}=tgtBox(b),W=w+2,cc=b.tc||b.tcf,col=cc?'#ffd060':BLV_C[b.lv]||'#e6f2ef',dt=Math.min(.1,Math.max(0,t0-(b.gdT||t0)));b.gdT=t0;ctx.save();ctx.globalAlpha=Math.min(1,TGT.t/.4);ctx.translate(Math.round(x)-2,y-8);tgtMat(b,26,32);
+ const {w,x,y}=tgtBox(b),TK=.9,W=(w+2)/TK,cc=b.tc||b.tcf,col=cc?'#ffd060':BLV_C[b.lv]||'#e6f2ef',dt=Math.min(.1,Math.max(0,t0-(b.gdT||t0)));b.gdT=t0;ctx.save();ctx.globalAlpha=Math.min(1,TGT.t/.4);ctx.translate(Math.round(x)-2,y-8);ctx.scale(TK,TK);tgtMat(b,26,32);
  const f=Math.max(0,b.hp/b.max);gdOng(50,34,W-68,11.5,f,gdVet(b,f,dt),b.st==='fear'?'vang':'hp',0);
  const nm=bName(b),lv=cc?lvTxt(b):'Luyện Khí Tầng '+b.lv,S=Math.max(2,DPR),K=[nm,lv,W,col,GD_MT.naturalWidth,gdFv,S].join('|');
  if(K!==gdK2||!gdC2){gdK2=K;gdC2=mkC(Math.ceil(W*S),Math.ceil(60*S));const g=gdC2.getContext('2d'),I=GD_MT,q=I.naturalWidth/238,h=I.naturalHeight;g.scale(S,S);
