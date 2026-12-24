@@ -46,7 +46,7 @@ function naFx(b,k){if(!k)return;if(k==='can'&&!b.yt)k=b.rock?'tat':b.wolf?'can':
 for(const sp in NA){const f=YAI[sp],Q=NA[sp];YAI[sp]=function(b,dt,dx,dy,d,mv,step,look,q){
  if(b.naCd===undefined)b.naCd=.8+Math.random()*2.5;if(b.naCd>0)b.naCd-=dt;const fly=YFLY[sp];
  if(b.st==='nat'){const k=1-b.tt/b.tt0;if(k<.3)yLock(b,dx,dy);else if(k<.62)step(b.cx*Q[2]*dt,b.cy*Q[2]*dt);if(fly)b.h=Math.max(14,(b.h||0)-330*dt);
-  if(k>=Q[3]&&!b.naF){b.naF=1;naFx(b,na3(b)>=0?NA3[sp][na3(b)]:Q[6]);SFX.play('swing',1.2)}if(k>Q[3]&&k<Q[4]&&yHit(b,68,Q[1])){SFX.play('hit');if(sp==='qua')plDot('lua',1.2,b.atk*.08);if(sp==='coc'&&!plKin())P.slT=Math.max(P.slT||0,.8)}
+  if(k>=Q[3]&&!b.naF){b.naF=1;naFx(b,na3(b)>=0?NA3[sp][na3(b)]:Q[6]);SFX.play('swing',1.2)}if(k>Q[3]&&k<Q[4]&&yHit(b,68,Q[1])){SFX.play('hit');if(sp==='qua')plDot('lua',1.2,b.atk*.08);if(sp==='coc'&&!plKin(b))P.slT=Math.max(P.slT||0,.8)}
   if(b.tt<=0){b.st='chase';b.naN=(b.naN||0)+1;const lien=b.tc&&b.naN<2+((b.tg||0)>1?1:0)&&d<Q[0]+45;if(lien){yLock(b,dx,dy);ySet(b,'nat',.42);b.naF=0}else{b.naN=0;b.naCd=(1.1+Math.random()*1.1)*(b.tc?tcTm(b):1);b.cd=Math.max(b.cd||0,.45)}}return}
  if(sp==='qua'&&b.g&&b.st==='chase'&&!(b.naCd>0)&&!(b.naA>0)){if(b.g.naT>t0)b.naCd=.4+Math.random();else b.g.naT=t0+(b.tc?1.6:2.6)}   // cả đàn quạ thay phiên nhau mổ
  if(b.st==='chase'&&!(b.naCd>0)&&!(b.cd>.2)&&P.ko<=0){b.naA=(b.naA||0)+dt;if(d<Q[0]&&(!fly||b.h<46)){b.naA=0;b.naF=0;yLock(b,dx,dy);ySet(b,'nat',b.tc?.52:.64);return}
