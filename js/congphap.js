@@ -8,51 +8,51 @@ const KP_RING=loadImg('fx/kpring.webp');
 const KP_ICON='assets/ui/kp-icons.webp';
 const WT_N={quyen:'Quyền (tay không)',kiem:'Kiếm',thuong:'Thương'},WT_EM={quyen:'👊',kiem:'🗡️',thuong:'🔱'};
 const KP_DEF=[
- {k:'thiet-quyen',n:'Thiết Quyền Công',w:['Thiết','Quyền','Công'],wt:'quyen',ic:0,ink:'#7a3a08',mp:12,cd:5,T:.75,
+ {k:'thiet-quyen',n:'Thiết Quyền Công',w:['Thiết','Quyền','Công'],wt:'quyen',ic:0,ink:'#7a3a08',mp:12,cd:6,T:.75,
   eff:'Liên hoàn 3 quyền ×83% Tấn Công',desc:'Quyền pháp nhập môn, tôi luyện nắm đấm cứng như sắt, ra quyền liên tiếp không ngừng.'},
  {k:'khai-son',n:'Khai Sơn Chưởng',w:['Khai','Sơn','Chưởng'],wt:'quyen',ic:1,ink:'#7a5208',mp:16,cd:7,T:.8,
   eff:'Chưởng lực bay thẳng, xuyên địch ×260%, hất văng xa',desc:'Dồn khí vào lòng bàn tay, một chưởng đẩy ra như muốn xẻ núi.'},
- {k:'manh-ho',n:'Mãnh Hổ Quyền',w:['Mãnh','Hổ','Quyền'],wt:'quyen',ic:2,ink:'#7a1e08',mp:18,cd:8,T:.85,
+ {k:'manh-ho',n:'Mãnh Hổ Quyền',w:['Mãnh','Hổ','Quyền'],wt:'quyen',ic:2,ink:'#7a1e08',mp:18,cd:7,T:.85,
   eff:'Lao tới như hổ vồ ×240%, gây choáng 0,8 giây',desc:'Mô phỏng thế hổ vồ mồi, thân lao tới, quyền như vuốt hổ xé gió.'},
- {k:'co-so-kiem',n:'Cơ Sở Kiếm Pháp',w:['Cơ','Sở','Kiếm','Pháp'],wt:'kiem',ic:3,ink:'#0e4a5a',mp:12,cd:5,T:.8,
+ {k:'co-so-kiem',n:'Cơ Sở Kiếm Pháp',w:['Cơ','Sở','Kiếm','Pháp'],wt:'kiem',ic:3,ink:'#0e4a5a',mp:12,cd:6,T:.8,
   eff:'3 nhát chém hình nguyệt ×83% Tấn Công',desc:'Kiếm pháp căn bản của người tu kiếm: chém, bổ, hất, chiêu nào cũng vững.'},
  {k:'pha-phong',n:'Phá Phong Kiếm',w:['Phá','Phong','Kiếm'],wt:'kiem',ic:4,ink:'#0e3e6a',mp:16,cd:7,T:.7,
   eff:'Đột thứ xuyên qua địch ×260%, lướt tới 200',desc:'Kiếm nhanh như gió, người theo kiếm mà đi, một đường đâm xuyên qua tất cả.'},
- {k:'luu-van',n:'Lưu Vân Kiếm Pháp',w:['Lưu','Vân','Kiếm','Pháp'],wt:'kiem',ic:5,ink:'#2a4a6a',mp:20,cd:9,T:.9,
+ {k:'luu-van',n:'Lưu Vân Kiếm Pháp',w:['Lưu','Vân','Kiếm','Pháp'],wt:'kiem',ic:5,ink:'#2a4a6a',mp:20,cd:8,T:.9,
   eff:'Xoay kiếm như mây cuộn, 2 đợt ×135% xung quanh',desc:'Kiếm thế như mây trôi nước chảy, xoay thân một vòng, kiếm khí bao phủ bốn phía.'},
- {k:'thiet-thuong',n:'Thiết Thương Pháp',w:['Thiết','Thương','Pháp'],wt:'thuong',ic:6,ink:'#6a0e0e',mp:12,cd:5,T:.8,
+ {k:'thiet-thuong',n:'Thiết Thương Pháp',w:['Thiết','Thương','Pháp'],wt:'thuong',ic:6,ink:'#6a0e0e',mp:12,cd:6,T:.8,
   eff:'3 mũi đâm thẳng ×83%, tầm xa',desc:'Thương pháp nhập môn, mũi thương như rồng, đâm liên tiếp ba lần.'},
- {k:'hoanh-tao',n:'Hoành Tảo Thiên Quân',w:['Hoành','Tảo','Thiên','Quân'],wt:'thuong',ic:7,ink:'#5a0e22',mp:18,cd:8,T:.8,
+ {k:'hoanh-tao',n:'Hoành Tảo Thiên Quân',w:['Hoành','Tảo','Thiên','Quân'],wt:'thuong',ic:7,ink:'#5a0e22',mp:18,cd:7,T:.8,
   eff:'Quét ngang nửa vòng ×265%, hất lùi mạnh',desc:'Một thương quét ngang, thế như nghìn quân càn lướt, đẩy lùi mọi kẻ địch phía trước.'},
- {k:'phi-thuong',n:'Phi Thương Thuật',w:['Phi','Thương','Thuật'],wt:'thuong',ic:8,ink:'#7a1414',mp:18,cd:9,T:.75,
+ {k:'phi-thuong',n:'Phi Thương Thuật',w:['Phi','Thương','Thuật'],wt:'thuong',ic:8,ink:'#7a1414',mp:18,cd:8,T:.75,
   eff:'Ném thương bay xa 450 rồi quay về, mỗi lượt ×135%',desc:'Lấy khí dẫn thương, phóng đi như sao băng rồi gọi về tay.'},
 
  // ===== Hoàng Giai Trung Phẩm: dung hợp linh căn, phải có linh căn tương ứng mới lĩnh ngộ được; phẩm linh căn càng cao càng mạnh =====
- {k:'hau-tho',n:'Hậu Thổ Chấn Địa',w:['Hậu','Thổ','Chấn','Địa'],wt:'quyen',el:'tho',ic:9,ink:'#6a4a10',mp:24,cd:9,T:.95,grade:'Hoàng Giai Trung Phẩm',price:700,
+ {k:'hau-tho',n:'Hậu Thổ Chấn Địa',w:['Hậu','Thổ','Chấn','Địa'],wt:'quyen',el:'tho',ic:9,ink:'#6a4a10',mp:24,cd:8,T:.95,grade:'Hoàng Giai Trung Phẩm',price:700,
   eff:'Nhảy lên đấm xuống đất, sóng chấn quanh thân ×290%, choáng 1 giây',desc:'Mượn sức dày nặng của đất, một quyền giáng xuống khiến mặt đất rạn nứt, chấn động lan ra bốn phía.'},
- {k:'loi-quang',n:'Lôi Quang Thiểm Kiếm',w:['Lôi','Quang','Thiểm','Kiếm'],wt:'kiem',el:'loi',ic:10,ink:'#3a1a6a',mp:24,cd:9,T:.75,grade:'Hoàng Giai Trung Phẩm',price:750,
+ {k:'loi-quang',n:'Lôi Quang Thiểm Kiếm',w:['Lôi','Quang','Thiểm','Kiếm'],wt:'kiem',el:'loi',ic:10,ink:'#3a1a6a',mp:24,cd:8,T:.75,grade:'Hoàng Giai Trung Phẩm',price:750,
   eff:'Hoá tia chớp lướt 280, xuyên tối đa 3 địch ×290%, mỗi con bị sét đánh thêm, tê liệt',desc:'Người theo kiếm hoá thành tia chớp, chưa thấy bóng đã thấy sét, kẻ địch trên đường đều trúng lôi kích.'},
  {k:'phan-thien',n:'Phần Thiên Kiếm',w:['Phần','Thiên','Kiếm'],wt:'kiem',el:'hoa',ic:11,ink:'#7a1a08',mp:22,cd:8,T:.75,grade:'Hoàng Giai Trung Phẩm',price:700,
   eff:'Chém vòng cung lửa lớn ×300%, thiêu đốt, để lại thảm lửa 3 giây',desc:'Dồn hỏa linh vào thân kiếm, một nhát vung ra như muốn thiêu cả bầu trời.'},
- {k:'bon-loi',n:'Bôn Lôi Thương',w:['Bôn','Lôi','Thương'],wt:'thuong',el:'loi',ic:12,ink:'#2a1a6a',mp:24,cd:9,T:.8,grade:'Hoàng Giai Trung Phẩm',price:750,
+ {k:'bon-loi',n:'Bôn Lôi Thương',w:['Bôn','Lôi','Thương'],wt:'thuong',el:'loi',ic:12,ink:'#2a1a6a',mp:24,cd:8,T:.8,grade:'Hoàng Giai Trung Phẩm',price:750,
   eff:'Mang sét xung phong 320, mọi địch trên đường ×290% và choáng 0,8 giây',desc:'Thương dẫn lôi đình, người thương hợp nhất lao đi như sấm rền, càn quét cả đường thẳng.'},
  {k:'han-suong',n:'Hàn Sương Thương',w:['Hàn','Sương','Thương'],wt:'thuong',el:'bang',ic:13,ink:'#0e3a5a',mp:22,cd:8,T:.8,grade:'Hoàng Giai Trung Phẩm',price:700,
   eff:'Quét nửa vòng sương giá ×315%, làm chậm mạnh; địch dưới 40% máu bị đóng băng',desc:'Hàn khí theo mũi thương toả ra, nơi thương quét qua kết thành sương giá.'},
- {k:'quy-thuy',n:'Quy Thủy Thương Pháp',w:['Quy','Thủy','Thương','Pháp'],wt:'thuong',el:'thuy',ic:14,ink:'#0e3a6a',mp:26,cd:10,T:1.05,grade:'Hoàng Giai Trung Phẩm',price:800,
+ {k:'quy-thuy',n:'Quy Thủy Thương Pháp',w:['Quy','Thủy','Thương','Pháp'],wt:'thuong',el:'thuy',ic:14,ink:'#0e3a6a',mp:26,cd:8,T:1.05,grade:'Hoàng Giai Trung Phẩm',price:800,
   eff:'Xoáy nước hút địch quanh 230 tụ lại, rồi một mũi đâm xuyên cả cụm ×224%',desc:'Vạn thủy quy nguyên: xoáy nước cuốn kẻ địch về một chỗ, rồi một thương đâm xuyên tất cả.'},
 
  // ===== Hoàng Giai Thượng Phẩm: tuyệt kỹ, uy lực lớn, hồi chiêu dài; cần Luyện Khí tầng 7 =====
- {k:'am-anh',n:'Ám Ảnh Phân Thân Quyền',w:['Ám','Ảnh','Phân','Thân'],wt:'quyen',el:'am',ic:15,ink:'#2a0e4a',mp:45,cd:35,T:1.4,grade:'Hoàng Giai Thượng Phẩm',price:2600,minLv:7,ult:1,
+ {k:'am-anh',n:'Ám Ảnh Phân Thân Quyền',w:['Ám','Ảnh','Phân','Thân'],wt:'quyen',el:'am',ic:15,ink:'#2a0e4a',mp:45,cd:25,T:1.4,grade:'Hoàng Giai Thượng Phẩm',price:2600,minLv:7,ult:1,
   eff:'Tách 3 phân thân bóng tối, cả 4 cùng đấm liên hoàn một mục tiêu, tổng ×490%',desc:'Hoá thân vào bóng tối, một thành bốn, quyền ảnh vây kín kẻ địch không chừa đường thoát.'},
- {k:'loi-hoa',n:'Lôi Hỏa Bạo Quyền',w:['Lôi','Hỏa','Bạo','Quyền'],wt:'quyen',el:['loi','hoa'],ic:16,ink:'#6a1a08',mp:50,cd:40,T:1.1,grade:'Hoàng Giai Thượng Phẩm',price:3000,minLv:7,ult:1,
+ {k:'loi-hoa',n:'Lôi Hỏa Bạo Quyền',w:['Lôi','Hỏa','Bạo','Quyền'],wt:'quyen',el:['loi','hoa'],ic:16,ink:'#6a1a08',mp:50,cd:28,T:1.1,grade:'Hoàng Giai Thượng Phẩm',price:3000,minLv:7,ult:1,
   eff:'Dồn sét và lửa vào một quyền, nổ tung bán kính lớn ×390%, thiêu đốt và tê liệt',desc:'Lôi hỏa song tu, một quyền dung hợp hai luồng linh lực đối nghịch, nổ tung như thiên kiếp.'},
- {k:'thien-loi',n:'Thiên Lôi Kiếm Ý',w:['Thiên','Lôi','Kiếm','Ý'],wt:'kiem',el:'loi',ic:17,ink:'#2a1a6a',mp:45,cd:30,T:1.4,grade:'Hoàng Giai Thượng Phẩm',price:2600,minLv:7,ult:1,
+ {k:'thien-loi',n:'Thiên Lôi Kiếm Ý',w:['Thiên','Lôi','Kiếm','Ý'],wt:'kiem',el:'loi',ic:17,ink:'#2a1a6a',mp:45,cd:21,T:1.4,grade:'Hoàng Giai Thượng Phẩm',price:2600,minLv:7,ult:1,
   eff:'Giơ kiếm dẫn thiên lôi: 5 tia sét đánh xuống những kẻ gần nhất, mỗi tia ×230% (một địch tối đa 2 tia), choáng',desc:'Lấy kiếm làm cầu, dẫn thiên lôi giáng thế. Kiếm chỉ đến đâu, sấm sét theo tới đó.'},
- {k:'bang-phong',n:'Băng Phong Thiên Lý',w:['Băng','Phong','Thiên','Lý'],wt:'kiem',el:'bang',ic:18,ink:'#0e3a5a',mp:45,cd:35,T:.85,grade:'Hoàng Giai Thượng Phẩm',price:2600,minLv:7,ult:1,
+ {k:'bang-phong',n:'Băng Phong Thiên Lý',w:['Băng','Phong','Thiên','Lý'],wt:'kiem',el:'bang',ic:18,ink:'#0e3a5a',mp:45,cd:25,T:.85,grade:'Hoàng Giai Thượng Phẩm',price:2600,minLv:7,ult:1,
   eff:'Một nhát chém tạo con đường băng dài 600, đóng băng mọi kẻ trên đường 2 giây, ×400%',desc:'Một kiếm chém ra, hàn khí ngưng kết nghìn dặm, vạn vật trên đường đều hoá thành băng.'},
- {k:'hoa-long',n:'Hỏa Long Phá Thiên Thương',w:['Hỏa','Long','Phá','Thiên'],wt:'thuong',el:'hoa',ic:19,ink:'#7a1a08',mp:50,cd:35,T:.85,grade:'Hoàng Giai Thượng Phẩm',price:2800,minLv:7,ult:1,
+ {k:'hoa-long',n:'Hỏa Long Phá Thiên Thương',w:['Hỏa','Long','Phá','Thiên'],wt:'thuong',el:'hoa',ic:19,ink:'#7a1a08',mp:50,cd:25,T:.85,grade:'Hoàng Giai Thượng Phẩm',price:2800,minLv:7,ult:1,
   eff:'Đâm ra rồng lửa bay thẳng 700, xuyên mọi kẻ ×420%, thiêu đốt, để lại vệt lửa',desc:'Mũi thương hoá rồng, hỏa long gầm thét phá trời mà đi, thiêu rụi mọi thứ trên đường.'},
- {k:'son-ha',n:'Sơn Hà Trấn Ngục Thương',w:['Sơn','Hà','Trấn','Ngục'],wt:'thuong',el:'tho',ic:20,ink:'#5a3a10',mp:55,cd:45,T:1,grade:'Hoàng Giai Thượng Phẩm',price:3000,minLv:7,ult:1,
+ {k:'son-ha',n:'Sơn Hà Trấn Ngục Thương',w:['Sơn','Hà','Trấn','Ngục'],wt:'thuong',el:'tho',ic:20,ink:'#5a3a10',mp:55,cd:32,T:1,grade:'Hoàng Giai Thượng Phẩm',price:3000,minLv:7,ult:1,
   eff:'Cắm thương xuống đất, núi đá nhốt quái trong vòng 4 giây, gai đá trồi 3 đợt, mỗi đợt ×142%',desc:'Một thương trấn núi sông, đá núi dựng thành ngục, kẻ địch bị nhốt chỉ còn chờ chết.'},
 ];
 const EL_N={kim:'Kim',moc:'Mộc',thuy:'Thủy',hoa:'Hỏa',tho:'Thổ',loi:'Lôi',am:'Ám',bang:'Băng',quang:'Quang'},EL_EM={tho:'⛰️',loi:'⚡',hoa:'🔥',bang:'❄️',thuy:'🌊',kim:'⚜️',moc:'🌿',am:'🌑',quang:'☀️'};
@@ -178,7 +178,7 @@ function kpCast(i,man){
  if(d.el&&!hasEls(d)){toast(d.n+' cần linh căn '+kElN(d));return}
  if((KCD[d.k]||0)>0){toast(d.n+' đang hồi, chờ '+Math.ceil(KCD[d.k])+' giây');return}
  if(ST.mp<=0){toast('Chưa có Linh Khí để vận công pháp');return}
- const mpc=Math.round(d.mp*(BUFF['nguyen-linh']?.75:1));   // Nguyên Linh Đan: công pháp tốn ít Linh Khí hơn
+ const mpc=Math.round(d.mp*rootSave()*(BUFF['nguyen-linh']?.75:1));   // Nguyên Linh Đan: công pháp tốn ít Linh Khí hơn
  if(P.mp<mpc){toast('Linh Khí không đủ (cần '+mpc+')');return}
  P.mp-=mpc;KCD[d.k]=ADM&&ADM.cd?0:d.cd;setMed(0);
  P.atk=0;P.cq=0;P.cwin=0;P.rec=0;P.atkHeld=0;

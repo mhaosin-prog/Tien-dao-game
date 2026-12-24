@@ -23,12 +23,12 @@ kpAdd({k:'luu-quang',n:'Lưu Quang Thương',w:['Lưu','Quang','Thương'],wt:'t
  {ev:[.26],d8:1,rg:260,aim:['lane',270,60],sp:(t,T,S,N)=>N(2,t<.14?0:t<.26?1:t<.48?2:3),
  fn(K,ux,uy,a){each(b=>{if(inLane(b,P.x,P.y,ux,uy,260,60))kHit(b,1.9,QO({kb:34,heavy:1}))});dumHit(P.x+ux*140,P.y+uy*140,120,1.9);fxK('q1',2,1,3,P.x+ux*165,P.y+uy*165-52,300,.38,a);shake(2,.14)}});
 // ===== Trung Phẩm =====
-kpAdd({k:'dai-nhat',n:'Đại Nhật Chưởng',w:['Đại','Nhật','Chưởng'],wt:'quyen',el:'quang',ic:24,ink,mp:24,cd:9,T:.9,grade:T,price:750,
+kpAdd({k:'dai-nhat',n:'Đại Nhật Chưởng',w:['Đại','Nhật','Chưởng'],wt:'quyen',el:'quang',ic:24,ink,mp:24,cd:8,T:.9,grade:T,price:750,
  eff:'Chưởng ấn mặt trời nổ trước mặt ×285%, lóa mắt 2 giây; trúng địch hồi 4% Sinh Lực',desc:'Trong lòng bàn tay có một vầng đại nhật. Chưởng ra, tà ma tan biến, thân mình được ánh dương tẩm bổ.'},
  {ev:[.1,.36],rg:240,reach:80,aim:['at',88,125],sp:(t,T,S)=>S('khaison',t<.12?0:t<.34?1:t<.66?2:3),
  fn(K,ux,uy,a){const x=P.x+ux*88,y=P.y+uy*74;if(!K.ev){fxK('q2',0,0,1,x,y-40,230,.26,0);return}
   let n=0;each(b=>{if(qR(b,x,y,125)){n++;kHit(b,2,QO({kb:60,heavy:1}));blind(b,2)}});dumHit(x,y,125,2);if(n)qHeal(.04);fxK('q2',0,2,3,x,y-40,340,.5,0,{al:.62});shake(5,.28);SFX.play('hitH')}});
-kpAdd({k:'van-quang',n:'Vạn Quang Kiếm Vũ',w:['Vạn','Quang','Kiếm','Vũ'],wt:'kiem',el:'quang',ic:25,ink,mp:26,cd:10,T:.95,grade:T,price:800,
+kpAdd({k:'van-quang',n:'Vạn Quang Kiếm Vũ',w:['Vạn','Quang','Kiếm','Vũ'],wt:'kiem',el:'quang',ic:25,ink,mp:26,cd:8,T:.95,grade:T,price:800,
  eff:'Gọi 6 thanh kiếm ánh sáng tự tìm mục tiêu trong tầm 420, mỗi thanh ×55%',desc:'Kiếm quang hóa vạn, treo sau lưng như cánh chim, tâm niệm vừa động đã nối nhau lao đi.'},
  {ev:[.2],rg:420,aim:['self',420],sp:(t,T,S)=>S('giokiem',t<.1?0:t<.22?1:t<.8?2+(Math.floor(t*6)%2):3),
  fn(K,ux,uy,a){const bst=kBoost(),A=a;for(let i=0;i<6;i++){const q=(i-2.5)*.42;KPR.push({k:'qsword',i,t:-i*.07,x:P.x,y:P.y,fly:0,d:0,a:-Math.PI/2+q,tg:null,
@@ -42,25 +42,25 @@ kpAdd({k:'van-quang',n:'Vạn Quang Kiếm Vũ',w:['Vạn','Quang','Kiếm','Vũ
    if(scene==='home'&&!e.tg&&Math.hypot(DUM.x-e.x,DUM.y-50-e.y)<50){dumHit(DUM.x,DUM.y,60,.4);return false}
    return e.d<760},
   draw(e){if(e.t<0)return;kfx('q2',1,Math.floor(e.t*10+i)%4,e.x,e.y,e.fly?120:105,Math.min(1,e.t*7),e.a)}})}}});
-kpAdd({k:'quan-nhat',n:'Quán Nhật Thương',w:['Quán','Nhật','Thương'],wt:'thuong',el:'quang',ic:26,ink,mp:24,cd:9,T:.72,grade:T,price:750,
+kpAdd({k:'quan-nhat',n:'Quán Nhật Thương',w:['Quán','Nhật','Thương'],wt:'thuong',el:'quang',ic:26,ink,mp:24,cd:8,T:.72,grade:T,price:750,
  eff:'Hóa cầu vồng trắng lướt 300, mọi địch trên đường ×320%; địch đang lóa mắt chịu thêm 50%',desc:'Bạch hồng quán nhật: người và thương hóa thành một dải cầu vồng trắng, xuyên thẳng qua mặt trời.'},
  {ev:[],d8:1,rg:320,aim:['lane',320,86],sp:(t,T,S,N)=>N(2,t<.12?0:t<.46?2:3),fn(){},
  tick(K,dt,ux,uy){if(K.t<.12||K.t>.4)return;const m=300/.28*dt,ox=P.x,oy=P.y;P.x+=ux*m;P.y+=uy*m;resolve(P,ox,oy,0);
   each(b=>{if(!K.hit.has(b)&&Math.hypot(b.x-P.x,(b.y-P.y)*1.25)<66+boarR(b)){K.hit.add(b);kHit(b,2.1*(b.blind>0?1.5:1),QO({kb:50,heavy:1}));shake(3,.14)}});
   if(Math.random()<dt*36)spark(P.x,P.y-45,'#fff3c0',2,60,.4,20);if(!K.fx){K.fx=1;dumHit(P.x+ux*150,P.y+uy*150,150,2.1);fxK('q2',2,0,3,0,0,300,.44,K.a,{follow:1,off:60})}}});
 // ===== Thượng Phẩm =====
-kpAdd({k:'pho-chieu',n:'Phổ Chiếu Kim Thân',w:['Phổ','Chiếu','Kim','Thân'],wt:'quyen',el:'quang',ic:27,ink,mp:50,cd:40,T:.95,grade:U,price:2800,minLv:7,ult:1,
+kpAdd({k:'pho-chieu',n:'Phổ Chiếu Kim Thân',w:['Phổ','Chiếu','Kim','Thân'],wt:'quyen',el:'quang',ic:27,ink,mp:50,cd:28,T:.95,grade:U,price:2800,minLv:7,ult:1,
  eff:'Bùng sáng quanh thân ×405%, lóa mắt; rồi 6 giây hóa kim thân: giảm 35% sát thương nhận, đòn trúng hồi 2% Sinh Lực',desc:'Phật quang phổ chiếu, thân hóa vàng ròng. Đao thương khó phạm, tà ma chẳng dám lại gần.'},
  {ev:[.42],rg:200,aim:['self',190],sp:(t,T,S)=>S('hauthu',t<.2?0:t<.4?1:t<.6?2:3),
  fn(){each(b=>{if(qR(b,P.x,P.y,185)){kHit(b,2.5,QO({kb:90,heavy:1}));blind(b,1.5)}});dumHit(P.x,P.y,185,2.5);P.kt=6;P.ktH=0;fxPlay('quang',1,P.x,P.y-55,430,.5);shake(6,.35);SFX.play('grand')}});
-kpAdd({k:'thien-quang',n:'Thiên Quang Trảm',w:['Thiên','Quang','Trảm'],wt:'kiem',el:'quang',ic:28,ink,mp:50,cd:35,T:1,grade:U,price:2800,minLv:7,ult:1,
+kpAdd({k:'thien-quang',n:'Thiên Quang Trảm',w:['Thiên','Quang','Trảm'],wt:'kiem',el:'quang',ic:28,ink,mp:50,cd:25,T:1,grade:U,price:2800,minLv:7,ult:1,
  eff:'Kiếm ánh sáng khổng lồ bổ xuống, dài 420, mọi địch dưới kiếm ×445%, lóa mắt 3 giây',desc:'Dẫn thiên quang ngưng thành cự kiếm, một trảm rơi xuống, trời đất chỉ còn một màu trắng.'},
  {ev:[.12,.56],d8:1,rg:400,aim:['lane',420,150],sp:(t,T,S,N)=>N(0,t<.46?0:t<.56?1:t<.8?2:3),
  fn(K,ux,uy,a){if(!K.ev){K.lk=1;const sg=ux>=0?-1:1;KPR.push({k:'qgiant',t:0,step:e=>e.t<1.05,draw(e){const h=.44,k=e.t<.2?0:Math.min(1,(e.t-.2)/(h-.2)),w=K.a+sg*1.75*(1-k*k*k),S=470*(.55+.45*Math.min(1,e.t/.2)),f=e.t<h?1:e.t<h+.2?2:3,al=e.t<h?Math.min(1,e.t*6):e.t<h+.2?.62:.8*(1-(e.t-h-.2)/.41),img=KP_FX.q3;if(!img.complete||al<=0)return;
     ctx.save();ctx.globalAlpha=al;ctx.globalCompositeOperation='lighter';ctx.translate(P.x,P.y-50);ctx.rotate(w);ctx.drawImage(img,f*256,256,256,256,-S*.07+18,-S/2,S,S);ctx.restore()}});return}
   each(b=>{if(inLane(b,P.x,P.y,ux,uy,420,150)){kHit(b,4.2,QO({kb:50,heavy:1,stun:.5}));blind(b,3)}});dumHit(P.x+ux*200,P.y+uy*200,210,4.2);
   for(let i=1;i<5;i++)dust(P.x+ux*i*95,P.y+uy*i*95,5,0,0,90,1.2);shake(9,.45);hitStop(.08);SFX.play('hitH')}});
-kpAdd({k:'cuu-nhat',n:'Cửu Nhật Trụy Thiên',w:['Cửu','Nhật','Trụy','Thiên'],wt:'thuong',el:'quang',ic:29,ink,mp:55,cd:45,T:.95,grade:U,price:3000,minLv:7,ult:1,
+kpAdd({k:'cuu-nhat',n:'Cửu Nhật Trụy Thiên',w:['Cửu','Nhật','Trụy','Thiên'],wt:'thuong',el:'quang',ic:29,ink,mp:55,cd:32,T:.95,grade:U,price:3000,minLv:7,ult:1,
  eff:'9 ngọn thương ánh sáng rơi xuống vùng chọn, mỗi ngọn ×53% (tối đa ×475%), ngọn cuối làm lóa mắt 2 giây',desc:'Chín vầng mặt trời cùng rơi xuống nhân gian, mỗi vầng là một ngọn thương thiêu rụi bóng tối.'},
  {ev:[.34],rg:300,aim:['pos',300,190],sp:(t,T,S)=>S('camthuong',t<.16?0:t<.32?1:t<.7?2:3),
  fn(K,ux,uy){const tg=K.tg&&K.tg.st!=='dead'?K.tg:null,bx=K.pd?P.x+ux*K.pd:tg?tg.x:P.x+ux*150,by=K.pd?P.y+uy*K.pd:tg?tg.y:P.y+uy*130,bst=kBoost(),R=190;

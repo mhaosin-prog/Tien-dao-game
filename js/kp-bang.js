@@ -24,7 +24,7 @@ kpAdd({k:'bang-truy',n:'Băng Trùy Thương',w:['Băng','Trùy','Thương'],wt:
     if(g){kHit(g,1.85,kO('bang',{kb:20,heavy:1,bst}));bSlow(g,2,.55);each(b=>{if(b!==g&&inCone(b,e.x,e.y,a,150,.75)){kHit(b,1,kO('bang',{kb:16,bst}));bSlow(b,2,.55)}});shake(4,.2);hitStop(.04)}if(dm)dumHit(e.x,e.y,50,1.85);
     kpBurst('bang',e.x,e.y-46,30,560,{a,w:1.6});kpWave(e.x,e.y-6,110,'#6ac0e8',{lw:8});SFX.play('shatter')},
    draw(e){if(!e.n)kfx('b1',2,e.t<.05?0:1,e.x-ux*20,e.y-uy*20-46,185,1,a);else{const q=(e.t-e.n)/.42;kfx('b1',2,q<.5?2:3,e.x+ux*50,e.y+uy*50-46,235+q*30,q>.5?(1-q)*2:1,a)}}})}});
-kpAdd({k:'tuyet-anh',n:'Tuyết Ảnh Kiếm',w:['Tuyết','Ảnh','Kiếm'],wt:'kiem',el:'bang',ic:67,ink,mp:26,cd:13,T:.42,grade:T,price:800,
+kpAdd({k:'tuyet-anh',n:'Tuyết Ảnh Kiếm',w:['Tuyết','Ảnh','Kiếm'],wt:'kiem',el:'bang',ic:67,ink,mp:26,cd:10,T:.42,grade:T,price:800,
  eff:'Lùi lại 120, để người băng thế thân dụ yêu thú thường 1,4 giây rồi nổ ×320% và đóng băng 1,2 giây',desc:'Thứ ngươi vừa chém là tuyết. Người thật đang đứng sau lưng tuyết mà cười.'},
  {ev:[.06],rg:200,aim:['self',130],sp:(t,T,S)=>S('phaphong',t<.14?0:t<.24?1:t<.34?2:3),
  fn(K,ux,uy){const bst=kBoost(),x=P.x,y=P.y;P.tx=1.4;let left=120;
@@ -32,13 +32,13 @@ kpAdd({k:'tuyet-anh',n:'Tuyết Ảnh Kiếm',w:['Tuyết','Ảnh','Kiếm'],wt:
     if(!e.n&&e.t<1.4)each(b=>{if(b.boss||b.guard||b.stun>0||Math.hypot(b.x-x,b.y-y)>280)return;b.st='idle';b.tm=.4;b.cd=Math.max(b.cd||0,.3);const dx=x-b.x,dy=y-b.y,d=Math.hypot(dx,dy);b.dir=boarDir(dx,dy);if(d>58){const m=135*dt,ox=b.x,oy=b.y;b.x+=dx/d*m;b.y+=dy/d*m;resolve(b,ox,oy,1)}});
     if(!e.n&&e.t>=1.4){e.n=1;P.tx=0;each(b=>{if(qR(b,x,y,130)){kHit(b,2.35,kO('bang',{kb:26,heavy:1,bst}));kpFrz(b,1.2)}});dumHit(x,y,130,2.35);kpBoom('bang',x,y,140,2);shake(7,.3);hitStop(.06);SFX.play('shatter')}return e.t<1.85},
    draw(e){const k=e.t;if(k<1.4){const S=212,f=k<.1?0:k<1.05?1:2;kfx('b2',0,f,x+(k>1.05?Math.sin(k*70)*1.8:0),y-S*.46+6,S,Math.min(1,k*14),0)}else kfx('b2',0,3,x,y-58,250+(k-1.4)*170,(1.85-k)*2.6,(k-1.4)*.5)}});kpBurst('bang',x,y-20,16,240,{r:60});SFX.play('absorb')}});
-kpAdd({k:'bang-nguyen',n:'Băng Nguyên Quyền',w:['Băng','Nguyên','Quyền'],wt:'quyen',el:'bang',ic:68,ink,mp:26,cd:11,T:.72,grade:T,price:800,
+kpAdd({k:'bang-nguyen',n:'Băng Nguyên Quyền',w:['Băng','Nguyên','Quyền'],wt:'quyen',el:'bang',ic:68,ink,mp:26,cd:9,T:.72,grade:T,price:800,
  eff:'Đấm đất thành sân băng 1,5 giây ×210%: địch trượt chậm 60%, chịu thêm 20% sát thương; cuối cùng gai băng ×130%',desc:'Một quyền chạm đất, ba trượng quanh người thành mặt hồ mùa đông.'},
  {ev:[.3],rg:180,aim:['self',175],sp:(t,T,S)=>S('hauthu',t<.12?0:t<.28?1:t<.52?2:3),
  fn(){const bst=kBoost(),x=P.x,y=P.y;each(b=>{if(qR(b,x,y,175))kHit(b,1.3,kO('bang',{kb:14,heavy:1,bst}))});dumHit(x,y,175,1.3);
   KPR.push({k:'bsan',t:0,step(e){if(e.t<1.5)each(b=>{if(qR(b,x,y,175)){bSlow(b,.25,.4);b.iceT=.2}});if(!e.n&&e.t>=1.12){e.n=1;each(b=>{if(qR(b,x,y,175))kHit(b,.8,kO('bang',{kb:18,heavy:1,bst}))});dumHit(x,y,175,.8);kpBurst('bang',x,y-10,34,420,{r:250});shake(5,.24);SFX.play('shatter')}return e.t<1.8},draw(){},
    g(e){const k=e.t;kfx('b2',1,k<.09?0:k<1.12?1:k<1.5?2:3,x,y-4,k<.09?300:415,k>1.5?(1.8-k)*3.3:.9,0)}});kpBoom('bang',x,y,160,1);shake(5,.26);SFX.play('hitH')}});
-kpAdd({k:'bang-phuong',n:'Băng Phượng Toàn Thiên',w:['Băng','Phượng','Toàn','Thiên'],wt:'quyen',el:'bang',ic:69,ink,mp:52,cd:38,T:1.05,grade:U,price:3000,minLv:7,ult:1,
+kpAdd({k:'bang-phuong',n:'Băng Phượng Toàn Thiên',w:['Băng','Phượng','Toàn','Thiên'],wt:'quyen',el:'bang',ic:69,ink,mp:52,cd:27,T:1.05,grade:U,price:3000,minLv:7,ult:1,
  eff:'Hư ảnh phượng băng lượn một vòng quanh người ×113%, rồi lao thẳng 460 ×296% và đóng băng 1,5 giây',desc:'Phượng hoàng lửa thì ai cũng biết. Con này lạnh, và nó chỉ bay một vòng.'},
  {ev:[.2],rg:420,aim:['lane',460,150],sp:(t,T,S)=>S('manhho',t<.16?0:t<.7?1:t<.9?2:3),
  fn(K,ux,uy,a){const bst=kBoost(),H1=new Set(),H2=new Set(),a0=a-Math.PI*2;SFX.play('perfect');
@@ -48,7 +48,7 @@ kpAdd({k:'bang-phuong',n:'Băng Phượng Toàn Thiên',w:['Băng','Phượng','
      each(b=>{if(!H2.has(b)&&qR(b,e.x,e.y,82)){H2.add(b);kHit(b,3.4,kO('bang',{kb:24,heavy:1,bst}));kpFrz(b,1.5)}});if(e.d>=400){e.end=e.t;kpBoom('bang',e.x,e.y,150,2);shake(10,.4);hitStop(.07);SFX.play('shatter')}}
     if(!e.end&&Math.random()<dt*70)kpBurst('bang',e.x,e.y-60,1,110,{r:80});if(scene==='home'&&e.n&&!e.dm&&Math.hypot(DUM.x-e.x,DUM.y-e.y)<90){e.dm=1;dumHit(e.x,e.y,90,4.7)}return !e.end||e.t<e.end+.4},
    draw(e){if(e.end){const q=(e.t-e.end)/.4;kfx('b3',2,q<.6?2:3,e.x,e.y-50,310+q*60,(1-q)*1.8,0);return}const f=Math.floor(e.t*14)%4,S=e.n?290:235;if(e.n&&gfxFx())for(let i=1;i<3;i++)kfx('b3',0,f,e.x-ux*i*34,e.y-uy*i*34-62,S,.28-i*.08,e.r);kfx('b3',0,f,e.x,e.y-62,S,Math.min(1,e.t*7),e.r)}})}});
-kpAdd({k:'han-uyen',n:'Hàn Uyên Tuyết Bạo',w:['Hàn','Uyên','Tuyết','Bạo'],wt:'thuong',el:'bang',ic:70,ink,mp:52,cd:38,T:1.55,grade:U,price:3000,minLv:7,ult:1,
+kpAdd({k:'han-uyen',n:'Hàn Uyên Tuyết Bạo',w:['Hàn','Uyên','Tuyết','Bạo'],wt:'thuong',el:'bang',ic:70,ink,mp:52,cd:27,T:1.55,grade:U,price:3000,minLv:7,ult:1,
  eff:'Bão tuyết quanh thân 1,4 giây, 6 nhịp ×34%, cuối cùng nổ băng ×252%; kẻ đang bị đóng băng chịu thêm ×77%',desc:'Mũi thương khuấy gió, tuyết từ vực sâu tràn lên. Lúc gió lặng cũng là lúc mọi thứ vỡ.'},
  {ev:[.16,.36,.56,.76,.96,1.16,1.36],rg:200,aim:['self',200],sp:(t,T,S)=>t<1.34?S('hoanhtao',Math.floor(t*11)%4):S('camthuong',t<1.42?1:2),
  fn(K){if(!K.ev){KULT=1.5;kGround('b2',1,[[0,.06],[1,.94]],P.x,P.y,430,1.3,{dy:-2,al:.6,follow:1});KPR.push({k:'bbao',t:0,step(e,dt){if(Math.random()<dt*60)kpBurst('bang',P.x,P.y-50,1,300,{r:330});return P.ks===K&&e.t<1.24},draw(e){const f=Math.floor(e.t*15)%4,S=430*Math.min(1,.5+e.t*2.4);kfx('b3',1,f,P.x,P.y-S*.12,S,Math.min(.9,e.t*7,(1.24-e.t)*8),0)}})}

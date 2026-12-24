@@ -14,10 +14,10 @@ const elMax=()=>P.lv>=1?[1,2,3,4][phaseIdx(P.lv)]:0;
 // cảnh giới áp chế: đánh yêu thú cao tầng hơn thì tỉ lệ khống chế / phản đòn giảm một nửa mỗi tầng chênh lệch
 const elSup=b=>{const d=(b&&b.lv||1)+(b&&b.tc?3:0)-Math.max(1,P.lv);return d>0?Math.pow(.5,d):1};
 const EL_INFO={
- get kim(){return 'Kim Cương Hộ Thể: Phòng Thủ +'+Math.round(25*elPow('kim'))+'%'},get moc(){return 'Mộc Sinh: hồi '+elNum(1.5*elPow('moc'))+'% Sinh Lực mỗi giây'},get thuy(){return 'Thủy Nhu: giảm '+Math.round(15*elPow('thuy'))+'% sát thương nhận'},
+ get kim(){return 'Kim Cương Hộ Thể: Phòng Thủ +'+Math.round(15*elPow('kim'))+'%'},get moc(){return 'Mộc Sinh: hồi '+elNum(1.5*elPow('moc'))+'% Sinh Lực mỗi giây'},get thuy(){return 'Thủy Nhu: giảm '+Math.round(15*elPow('thuy'))+'% sát thương nhận'},
  hoa:'Hỏa Viêm: đòn trúng bùng lửa, thiêu đốt 3 giây',tho:'Thổ Tường: dựng tường đất chặn yêu thú',
  loi:'Lôi Đình: có tỉ lệ làm tê liệt, hiếm khi giáng sét',quang:'Quang Minh: đòn trúng có tỉ lệ làm yêu thú lóa mắt, đánh trượt',get am(){return 'Ám Thực: mỗi đòn trúng gắn 1 tầng ăn mòn (tối đa '+AM_MAX+'), mỗi tầng giảm '+elNum(AM_K*100*elPow('am'))+'% Tấn Công và Phòng Thủ của yêu thú'},
- vo:'Vô: có tỉ lệ phản đòn, nguy cấp thì dịch chuyển · Hư Vô (luôn có): bỏ qua 30% phòng thủ, đôi khi xuyên toàn bộ; hạ yêu thú hút lại linh khí',bang:'Hàn Băng: đòn trúng làm chậm, có tỉ lệ đóng băng'};
+ vo:'Vô: có tỉ lệ phản đòn, nguy cấp thì dịch chuyển · Hư Vô (luôn có): bỏ qua 15% phòng thủ, đôi khi xuyên toàn bộ; hạ yêu thú hút lại linh khí',bang:'Hàn Băng: đòn trúng làm chậm, có tỉ lệ đóng băng'};
 const THO_COST=50,THO_CD=12,THO_T=8,THO_HP=4;   // tường đất: tốn 50 Linh Khí, hồi 12 giây, đứng 8 giây, chịu 4 đòn (đòn tông tính 2)
 let ES={thoCd:0,amCd:0,heal:0,kimHit:0,thuyHit:0,thuyFlip:0,wall:null};
 let FXA=[];   // hiệu ứng chạy một lần
@@ -34,7 +34,7 @@ function fxDraw(k,row,f,x,y,s,a=1,flip=false,sx=1){
  ctx.drawImage(img,f*256,row*256,256,256,-s/2,-s/2,s,s);ctx.restore();
 }
 function fxPlay(k,row,x,y,s,dur=.45,o={}){FXA.push(Object.assign({k,row,x,y,s,dur,t:0},o))}
-function elemMod(s){if(EL.kim)s.def=Math.round(s.def*(1+.25*elPow('kim')))}   // gọi cuối calcStats
+function elemMod(s){if(EL.kim)s.pc.def+=.15*elPow('kim')}   // gọi cuối calcStats
 const elDmgMul=()=>(EL.thuy?1-.15*elPow('thuy'):1)*(P.kt>0?.65:1);   // Thủy: dòng nước nuốt bớt sát thương
 // ===== bật / tắt =====
 function elToggle(k){

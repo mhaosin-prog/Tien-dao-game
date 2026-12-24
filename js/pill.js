@@ -7,16 +7,16 @@ const PILL_DEF=[
  ['ngung-khi','Ngưng Khí Đan',0,'Tu luyện',['Tu vi','+400'],0,0,'Linh khí ngưng tụ thành đan. Uống vào nhận ngay 400 tu vi.'],
  ['linh-tuyen','Linh Tuyền Đan',0,'Tu luyện',['Tốc độ hấp thụ linh thạch','×2,5'],180,0,'Linh tuyền chảy trong kinh mạch: trong 180 giây, mỗi viên linh thạch hấp thụ nhanh gấp 2,5 lần.'],
  ['tay-tuy','Tẩy Tủy Đan',0,'Tu luyện',['Tốc độ tu luyện','+60%'],300,0,'Tẩy tủy phạt cốt, kinh mạch thông thoáng: trong 300 giây, tốc độ tu luyện tăng 60% (cộng dồn với Tụ Khí Đan).'],
- ['sinh-co','Sinh Cơ Đan',0,'Hồi phục',['Hồi Sinh Lực','50%'],5,15,'Sinh cơ dồi dào, hồi 50% Sinh Lực tối đa, chia đều trong 5 giây.'],
+ ['sinh-co','Sinh Cơ Đan',0,'Hồi phục',['Hồi Sinh Lực','35%'],5,25,'Sinh cơ dồi dào, hồi 35% Sinh Lực tối đa, chia đều trong 5 giây.'],
  ['hoi-khi','Hồi Khí Đan',0,'Hồi phục',['Hồi Linh Khí','60%'],0,15,'Hồi ngay 60% Linh Khí tối đa.'],
- ['bo-huyet','Bổ Huyết Đan',0,'Hồi phục',['Hồi Sinh Lực','30%'],0,8,'Bổ khí huyết, hồi ngay 30% Sinh Lực tối đa.'],
- ['song-nguyen','Song Nguyên Đan',0,'Hồi phục',['Hồi Sinh Lực + Linh Khí','40%'],0,20,'Âm dương song nguyên, hồi ngay 40% Sinh Lực và 40% Linh Khí tối đa.'],
- ['hoi-xuan','Hồi Xuân Đan',0,'Hồi phục',['Hồi Sinh Lực','100%'],6,45,'Diệu đan hồi xuân, hồi đầy Sinh Lực trong 6 giây.'],
- ['cuong-luc','Cuồng Lực Đan',0,'Chiến đấu',['Tấn Công','+35%'],90,0,'Huyết khí sôi trào, Tấn Công tăng 35% trong 90 giây.'],
- ['thiet-bi','Thiết Bì Đan',0,'Chiến đấu',['Phòng Thủ','+60%'],90,0,'Da thịt cứng như sắt, Phòng Thủ tăng 60% trong 90 giây.'],
+ ['bo-huyet','Bổ Huyết Đan',0,'Hồi phục',['Hồi Sinh Lực','20%'],0,20,'Bổ khí huyết, hồi ngay 20% Sinh Lực tối đa.'],
+ ['song-nguyen','Song Nguyên Đan',0,'Hồi phục',['Hồi Sinh Lực + Linh Khí','25%'],0,30,'Âm dương song nguyên, hồi ngay 25% Sinh Lực và 25% Linh Khí tối đa.'],
+ ['hoi-xuan','Hồi Xuân Đan',0,'Hồi phục',['Hồi Sinh Lực','60%'],6,60,'Diệu đan hồi xuân, hồi 60% Sinh Lực trong 6 giây.'],
+ ['cuong-luc','Cuồng Lực Đan',0,'Chiến đấu',['Tấn Công','+20%'],90,0,'Huyết khí sôi trào, Tấn Công tăng 20% trong 90 giây.'],
+ ['thiet-bi','Thiết Bì Đan',0,'Chiến đấu',['Phòng Thủ','+30%'],90,0,'Da thịt cứng như sắt, Phòng Thủ tăng 30% trong 90 giây.'],
  ['khinh-than','Khinh Thân Đan',0,'Chiến đấu',['Tốc Độ','+30'],90,0,'Thân nhẹ như yến, Tốc Độ +30 trong 90 giây, được vượt trần Tốc Độ.'],
- ['bao-huyet','Bạo Huyết Đan',0,'Chiến đấu',['Tỷ Lệ CM / Sát Thương CM','+15% / +35%'],90,0,'Sát khí bùng lên: trong 90 giây, Tỷ Lệ CM +15%, Sát Thương CM +35%.'],
- ['kim-cang','Kim Cang Đan',0,'Chiến đấu',['Sát thương phải nhận','−70%'],10,0,'Kim cang hộ thể, giảm 70% sát thương phải nhận trong 10 giây.'],
+ ['bao-huyet','Bạo Huyết Đan',0,'Chiến đấu',['Tỷ Lệ CM / Sát Thương CM','+8% / +20%'],90,0,'Sát khí bùng lên: trong 90 giây, Tỷ Lệ CM +8%, Sát Thương CM +20%.'],
+ ['kim-cang','Kim Cang Đan',0,'Chiến đấu',['Sát thương phải nhận','−30%'],10,0,'Kim cang hộ thể, giảm 30% sát thương phải nhận trong 10 giây.'],
  ['nguyen-linh','Nguyên Linh Đan',0,'Chiến đấu',['Thể Lực Phóng / Linh Khí công pháp','−50% / −25%'],90,0,'Nguyên linh sung mãn: trong 90 giây, Phóng tốn một nửa Thể Lực, công pháp tốn ít hơn 25% Linh Khí.'],
  ['thong-mach','Thông Mạch Đan',0,'Chiến đấu',['Hồi chiêu công pháp','nhanh +30%'],90,0,'Kinh mạch thông suốt: trong 90 giây, công pháp hồi chiêu nhanh hơn 30%, Thể Lực hồi nhanh hơn 30%.'],
  ['luyen-cot','Luyện Cốt Đan',0,'Luyện tập',['Tiến độ luyện tập','×3'],180,0,'Rèn gân luyện cốt: trong 180 giây, tiến độ luyện Tấn Công, Phòng Thủ, Tốc Độ nhanh gấp ba.'],
@@ -34,11 +34,11 @@ const cultMul=()=>(BUFF['tu-khi']?2:1)*(BUFF['tay-tuy']?1.6:1)*(typeof tpCultMul
 const trMul=()=>BUFF['luyen-cot']?3:1;                       // tiến độ luyện tập
 const dashCost=()=>DASH_COST*(BUFF['nguyen-linh']?.5:1)*(typeof tpDashMul==='function'?tpDashMul():1)*(typeof gearDashMul==='function'?gearDashMul():1)*(typeof kmF==='function'?1-kmF('akieu')/100:1),skCost=()=>SK_COST*(BUFF['nguyen-linh']?.5:1);
 function buffMod(s){   // chỉ số tạm thời (gọi cuối calcStats)
- if(BUFF['cuong-luc']){s.atk=Math.round(s.atk*1.35);s.atkT=Math.round(s.atkT*1.35)}
- if(BUFF['thiet-bi'])s.def=Math.round(s.def*1.6);
+ if(BUFF['cuong-luc'])s.pc.atk+=.2;
+ if(BUFF['thiet-bi'])s.pc.def+=.3;
  if(BUFF['khinh-than'])s.spd+=30;
- if(BUFF['bao-huyet']){s.crT+=15;s.cd+=35}
- if(BUFF['trang-khi']&&s.mp>0)s.mp=Math.round(s.mp*1.4);
+ if(BUFF['bao-huyet']){s.crT+=8;s.cd+=20}
+ if(BUFF['trang-khi'])s.pc.mp+=.4;
 }
 function addBuff(k,d){const neu=!BUFF[k];BUFF[k]=d;refreshStats();return neu}
 function healHP(f){P.hp=Math.min(ST.hp,P.hp+ST.hp*f)}
@@ -55,10 +55,10 @@ function usePill(id){
   case 'yeu-dan':if(P.peak)return no('Tu vi đã viên mãn');gainExp(100*PM);floats.push({x:P.x,y:P.y-150,t:1.2,s:'+100 tu vi',c:'#ff9a7a'});break;
   case 'ngung-khi':if(P.peak)return no('Tu vi đã viên mãn');gainExp(400*PM);floats.push({x:P.x,y:P.y-150,t:1.2,s:'+'+Math.round(400*PM)+' tu vi',c:'#bfeee0'});break;
   case 'tay-tuy':addBuff(k,it.dur*PM);break;
-  case 'sinh-co':case 'hoi-xuan':if(hpFull)return no('Sinh Lực đang đầy');HOT.push({hp:ST.hp*(k==='sinh-co'?.5:1)*Math.min(PM,1.5),t:it.dur,d:it.dur});break;
-  case 'bo-huyet':if(hpFull)return no('Sinh Lực đang đầy');healHP(Math.min(1,.3*PM));break;
+  case 'sinh-co':case 'hoi-xuan':if(hpFull)return no('Sinh Lực đang đầy');HOT.push({hp:ST.hp*(k==='sinh-co'?.35:.6)*Math.min(PM,1.5),t:it.dur,d:it.dur});break;
+  case 'bo-huyet':if(hpFull)return no('Sinh Lực đang đầy');healHP(Math.min(1,.2*PM));break;
   case 'hoi-khi':if(ST.mp<=0)return no('Chưa có Linh Khí');if(mpFull)return no('Linh Khí đang đầy');healMP(Math.min(1,.6*PM));break;
-  case 'song-nguyen':if(hpFull&&mpFull)return no('Sinh Lực và Linh Khí đang đầy');healHP(Math.min(1,.4*PM));if(ST.mp>0)healMP(Math.min(1,.4*PM));break;
+  case 'song-nguyen':if(hpFull&&mpFull)return no('Sinh Lực và Linh Khí đang đầy');healHP(Math.min(1,.25*PM));if(ST.mp>0)healMP(Math.min(1,.25*PM));break;
   case 'tinh-hoa':if(!(P.tox>0))return no('Trong người không có đan độc');P.tox=Math.max(0,P.tox-40*PM);floats.push({x:P.x,y:P.y-150,t:1.2,s:'Đan độc −'+Math.round(40*PM),c:'#bff7e6'});break;
   default:addBuff(k,it.dur*PM);
  }

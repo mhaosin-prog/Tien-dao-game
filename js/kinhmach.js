@@ -12,7 +12,7 @@ const kmCult=()=>ztDai()?ZT_DAI:ztTieu()?ZT_TIEU:0;
 // s: mặt vẽ (t trước, l lưng, tl cả hai) · one: một đường giữa · p: đường đi · h: huyệt [tên, dx, y] · toạ độ khung 200×224, dx từ trục giữa
 const KM=[
  {k:'nham',n:'Nhâm Mạch',c:'#ff9a8a',s:'t',one:1,f:[4,8,15],e:v=>'Linh Khí tối đa +'+v+'%',p:[[0,194],[0,170],[0,112],[0,74],[0,53]],h:[['Hội Âm',0,194],['Quan Nguyên',0,172],['Đản Trung',0,112],['Thiên Đột',0,74],['Thừa Tương',0,53]],d:'Bể của các kinh âm. Từ Hội Âm lên giữa bụng, ngực, tới dưới môi.'},
- {k:'doc',n:'Đốc Mạch',c:'#ffd76a',s:'l',one:1,f:[3,6,10],e:v=>'Tấn Công +'+v+'%',p:[[0,196],[0,158],[0,122],[0,74],[0,46],[0,21]],h:[['Trường Cường',0,196],['Mệnh Môn',0,158],['Chí Dương',0,122],['Đại Chùy',0,74],['Bách Hội',0,21]],d:'Bể của các kinh dương. Dọc sống lưng, từ xương cùng lên gáy tới đỉnh đầu.'},
+ {k:'doc',n:'Đốc Mạch',c:'#ffd76a',s:'l',one:1,f:[3,5,8],e:v=>'Tấn Công +'+v+'%',p:[[0,196],[0,158],[0,122],[0,74],[0,46],[0,21]],h:[['Trường Cường',0,196],['Mệnh Môn',0,158],['Chí Dương',0,122],['Đại Chùy',0,74],['Bách Hội',0,21]],d:'Bể của các kinh dương. Dọc sống lưng, từ xương cùng lên gáy tới đỉnh đầu.'},
  {k:'xung',n:'Xung Mạch',c:'#ff7ac0',s:'t',f:[4,8,15],e:v=>'Sinh Lực +'+v+'%',p:[[2,190],[9,178],[11,150],[12,122],[11,98],[7,76],[6,58]],h:[['Khí Xung',9,178],['U Môn',12,126]],d:'Bể của mười hai kinh. Sát hai bên đường giữa bụng, lên ngực, tới họng.'},
  {k:'doi',n:'Đới Mạch',c:'#8dffb8',s:'tl',belt:1,f:[4,8,15],e:v=>'Phòng Thủ +'+v+'%',p:[[27,151],[15,158],[0,161]],h:[['Đới Mạch',26,152]],d:'Vòng quanh eo như dây đai, bó giữ các kinh chạy dọc thân.'},
  {k:'akieu',n:'Âm Kiều Mạch',c:'#7fd0ff',s:'t',f:[5,10,20],e:v=>'Phóng đỡ tốn '+v+'% thể lực',p:[[20,206],[48,204],[74,199],[83,192],[66,184],[36,180],[19,170],[18,140],[18,106],[10,74],[7,42]],h:[['Chiếu Hải',22,206],['Tình Minh',7,42]],d:'Từ mắt cá trong, men chân lên bụng ngực, tới khoé mắt.'},
@@ -20,8 +20,7 @@ const KM=[
  {k:'aduy',n:'Âm Duy Mạch',c:'#c9a0ff',s:'t',f:[6,12,25],e:v=>'Hồi Linh Khí +'+v+'%',p:[[44,209],[74,206],[90,196],[86,187],[62,177],[34,172],[25,158],[24,132],[25,112],[16,84],[4,66]],h:[['Trúc Tân',48,209],['Kỳ Môn',24,124]],d:'Từ bắp chân trong, lên bụng, sườn, ngực, tới họng. Nối các kinh âm.'},
  {k:'dduy',n:'Dương Duy Mạch',c:'#9ff0e8',s:'l',f:[4,8,15],e:v=>'Kháng hiệu ứng +'+v+'%',p:[[16,203],[50,200],[76,194],[60,186],[26,179],[14,154],[18,116],[25,86],[7,66],[6,32]],h:[['Kim Môn',18,203],['Phong Trì',7,60]],d:'Từ mắt cá ngoài, dọc chân, lưng, vai, tới gáy. Nối các kinh dương.'}];
 // ===== nối vào chỉ số =====
-{const _t=tpMod;tpMod=function(s){_t(s);if(P.lv<1)return;const u=(k,m)=>Math.round(s[k]*(1+m/100));
- if(s.mp>0)s.mp=u('mp',kmF('nham'));const a=kmF('doc');s.atk=u('atk',a);s.atkT=u('atkT',a);s.hp=u('hp',kmF('xung'));s.def=u('def',kmF('doi'));s.spd+=kmF('dkieu');if(kmF('dduy'))s.res=Math.min(75,(s.res||0)+kmF('dduy'))}}
+{const _t=tpMod;tpMod=function(s){_t(s);if(P.lv<1)return;const q=s.pc;q.mp+=kmF('nham')/100;q.atk+=kmF('doc')/100;q.hp+=kmF('xung')/100;q.def+=kmF('doi')/100;s.spd+=kmF('dkieu');if(kmF('dduy'))s.res=Math.min(75,(s.res||0)+kmF('dduy'))}}
 // ===== đả thông =====
 let kmSel='nham',kmSide='t',kmFlash=0;
 function kmOpen(k){

@@ -6,7 +6,7 @@ const saveOK=(()=>{try{localStorage.setItem('tt-t','1');localStorage.removeItem(
 // ===== đọc / ghi =====
 const SAVE_P=['name','av','root','law','km','peak','mp','hp','exp','lv','sp','tr','trc','tp','dpk','tox','perm','pmUsed','prof','title','kp','seenH','age','ngo','kdk','pdk','qs',
  'brewOk','brewBest','forgeOk','forgeBest','forgePerf5','phuOk','phuPb','phuBest','phuKinds','phuPerf','phuBut','lifeExtra','trv','bao','baoOk','vmSeen','trdk','trw','trh','trDao','trKinds','trOk','trBest','trPerf','trPb'];
-P.trv=2;   // 2: trần luyện Tấn Công, Phòng Thủ giảm dần theo kỳ (từ v9.56)
+P.trv=3;   // 3: cân bằng v10 · 2: trần luyện Tấn Công, Phòng Thủ giảm dần theo kỳ (từ v9.56)
 const allBoars=()=>[...new Set([...BOARS,...MINE_B,...DAM_B,...(WILD_B||[])])];
 const bossTag=b=>(b.yt?'d':b.rock?'m':'w')+(b.boss?'b':'g')+Math.round(b.hx)+','+Math.round(b.hy);
 function saveData(){
@@ -48,10 +48,12 @@ const saveMix=(cur,v)=>{   // giữ mục mới của bản game hiện tại, c
  if(Array.isArray(cur)&&Array.isArray(v)){const o=cur.slice();v.forEach((x,i)=>{o[i]=x});return o}
  if(cur&&v&&typeof cur==='object'&&typeof v==='object'&&!Array.isArray(v)){const o=Object.assign({},cur);for(const k in v)o[k]=saveMix(cur[k],v[k]);return o}
  return v===undefined?cur:v};
+// đồ rèn trước v10: đổi giá trị theo tỉ lệ bảng mới / bảng cũ, giữ nguyên độ may mắn của từng dòng
+function gDoi(g){for(const k in g.st){const m=k===g.mk,a=(m?GMV0:GSV0)[k],b=(m?GMV:GSV)[k];if(!a||!b)continue;const v=g.st[k]*b/a;g.st[k]=gIsP(k)?Math.max(.1,Math.round(v*10)/10):Math.max(1,Math.round(v))}}
 function saveApply(d){
  d=JSON.parse(JSON.stringify(d));SAVE.made=d.made||Date.now();SAVE.play=d.play||0;
  // trang bị có chỉ số riêng phải dựng lại trước khi bỏ vào nhẫn
- for(const g of d.gear||[]){const T=ITEMS[g.t];if(!T||!T.gear||T.inst||ITEMS[g.id]||!(g.mk in GMV)||!(g.sb||[]).every(k=>k in GSV))continue;gearBuild(g.t,g.id,g.mk,g.st,g.sb||[]);const G=ITEMS[g.id].gear;G.e=Math.max(0,Math.min(CH_MAX[G.q],g.e|0));if(typeof g.d==='number')G.d=Math.max(0,Math.min(gMax(G),g.d));G.f={};if(g.f&&typeof g.f==='object')for(const k in g.f)G.f[k]=Math.max(0,Math.min(20,g.f[k]|0));G.b={};for(const m of CH_MOC)if(g.b&&G.subs.includes(g.b[m]))G.b[m]=g.b[m];gRefresh(g.id)}
+ for(const g of d.gear||[]){const T=ITEMS[g.t];if(!T||!T.gear||T.inst||ITEMS[g.id]||!(g.mk in GMV)||!(g.sb||[]).every(k=>k in GSV))continue;if(d.p.trv!==3)gDoi(g);gearBuild(g.t,g.id,g.mk,g.st,g.sb||[]);const G=ITEMS[g.id].gear;G.e=Math.max(0,Math.min(CH_MAX[G.q],g.e|0));if(typeof g.d==='number')G.d=Math.max(0,Math.min(gMax(G),g.d));G.f={};if(g.f&&typeof g.f==='object')for(const k in g.f)G.f[k]=Math.max(0,Math.min(20,g.f[k]|0));G.b={};for(const m of CH_MOC)if(g.b&&G.subs.includes(g.b[m]))G.b[m]=g.b[m];gRefresh(g.id)}
  gSeq=Math.max(gSeq,d.gs||0);
  // Tẩy Linh Đan đã bỏ (v9.36): đan và đan phương còn giữ đổi thành linh thạch
  {const V0=[14,15,20,30,21].reduce((a,i)=>a+ITEMS[hid(i)].V,0);let back=0;d.inv=d.inv.filter(o=>{if(!o||!/tay-linh/.test(o.id))return true;back+=Math.round(V0*2.4*(o.id.startsWith('dp-')?.6:1))*o.n;return false});
@@ -61,7 +63,9 @@ function saveApply(d){
  for(let i=0;i<EQUIP.length;i++){const id=d.eq[i];EQUIP[i]=id&&ITEMS[id]?id:null}
  for(const k of SAVE_P)if(k in d.p)P[k]=saveMix(P[k],d.p[k]);
  P.bao=(Array.isArray(d.p.bao)?d.p.bao:[]).filter(b=>b&&(b.sc==='wild'||b.sc==='dam')&&isFinite(b.x)&&isFinite(b.y)&&b.t>=0&&b.t<3&&b.st<2).slice(0,BAO_MAX);
- if(d.p.trv!==2){for(const [k,m] of [['atk',50],['def',25]])P.tr[k]=P.tr[k].map((v,L)=>L<1?0:Math.round(Math.min(1,v/Math.round(m*SER[L]))*trCap(k,L)));P.trv=2;P.trc.hit=P.trc.hurt=0;setTimeout(()=>toast('Đã cân bằng lại: chỉ số luyện nhỏ hơn nhưng giữ nguyên phần trăm bạn đã luyện'),2600)}   // bản cũ: đổi theo phần trăm
+ if(d.p.trv!==3){const cu=d.p.trv===2?[50,25,14,8]:[50,50,50,50];   // trần cũ theo kỳ: đổi theo phần trăm đã luyện
+  for(const [k,m] of [['atk',1],['def',.5]])P.tr[k]=P.tr[k].map((v,L)=>L<1||L>12?0:Math.round(Math.min(1,v/Math.max(1,Math.round(cu[phaseIdx(L)]*SER[L]*m)))*trCap(k,L)));
+  for(const k in P.perm)P.perm[k]=Math.round((P.perm[k]||0)*150)/1000;P.trv=3;P.trc.hit=P.trc.hurt=0;setTimeout(()=>toast('Đã cân bằng lại toàn bộ chỉ số. Phần trăm luyện tập, trang bị, cường hoá của bạn được giữ nguyên'),2600)}
  {const had=P.law;rootMigrate();if(P.law&&!had)setTimeout(()=>toast('Sức mạnh Hư Vô trong linh căn Ám đã hoá thành Quy Tắc Vô'),5200)}
  P.qs=[0,1].map(i=>{const id=P.qs&&P.qs[i];return id&&ITEMS[id]?id:null});
  P.kp.eq=P.kp.eq.map(id=>id&&ITEMS[id]?id:null);for(const k in P.kp.learned)if(!ITEMS[k])delete P.kp.learned[k];

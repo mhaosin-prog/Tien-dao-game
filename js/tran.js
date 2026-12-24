@@ -18,12 +18,12 @@ const TRD={};for(const d of TRF)TRD[d.k]=d;
 const TR_DUR=[12,18,26,40],DAO_N=20,TR_P=PF_P;   // tên phẩm, tên cảnh giới dùng chung với phù (phu.js)
 // ===== phẩm = cảnh giới của trận. Uy lực và độ bền chỉ do trận kỳ (phẩm + chất lượng) quyết định, không dính tới chỉ số người bày.
 // Nhất Phẩm: Hạ / Trung / Thượng / Cực ngang Luyện Khí tầng 3 / 6 / 9 / 12. Từ Nhị Phẩm: ngang Sơ / Trung / Hậu Kỳ / Đỉnh Phong của Trúc Cơ, Kim Đan… Cảnh giới sau mạnh gấp TR_UP lần cảnh giới trước (từ Kim Đan là số tạm, chỉnh khi mở cảnh giới).
-const TR_RN=PF_RN,TR_UP=6;
-const TR_A=[[100,200,400,850],[3000,4200,5800,8000]],TR_B=[[720,1500,3000,6500],[16000,21000,27000,35000]],TR_Q=[[1.5,1.8,2.2,2.8],[3.2,3.7,4.3,5]];   // sát thương mỗi kiếm, độ bền, linh khí
+const TR_RN=PF_RN,TR_UP=10;
+const TR_A=[[100,200,400,850],[4000,5400,7200,9600]],TR_B=[[720,1500,3000,6500],[30000,40000,54000,72000]],TR_Q=[[1.5,1.8,2.2,2.8],[3.2,3.7,4.3,5]];   // sát thương mỗi kiếm, độ bền, linh khí
 const trSc=(T,q,p,u)=>p<2?T[0][q]:T[1][q]*u**(p-2),trLvN=(q,p)=>p<2?'Luyện Khí Tầng '+[3,6,9,12][q]:TR_RN[p]+' '+PHASES[q],trAtk=(q,p)=>Math.round(trSc(TR_A,q,p,TR_UP)),trQiM=(q,p)=>trSc(TR_Q,q,p,1.5);
 const TR_MP=[0,20,500,2000,8000,32000,125000,500000,2e6,8e6],TR_ST5=[0,1,3,7,15,32,70,150,320,700],TR_MT=[0,1,1.5,2,3,4,5,6,8,10],TR_PD=[0,1,4,12,40,120,400,1200,4000,12000];
 const TR_NT=[3,4,5,7],TR_HP={tu:.35,khon:1,sat:.5,hoi:.6,kim:1.8,vu:.6,loi:.5,bang:.55,du:.4},TR_ONC={tu:5,khon:10,sat:12,hoi:8,kim:12,vu:10,loi:12,bang:10,du:6},TR_S5={tu:1,khon:4,sat:5,hoi:3,kim:5,vu:4,loi:5,bang:4,du:2};
-const TR_HL=[[10,20,42,90],[320,430,560,720]],TR_BG=[[3,1.4],[2.6,1.7],[2.2,2],[1.8,2.5]],TR_LR=[650,780,920,1100],TR_LK=[.9,1.7];   // Hồi Xuân: Sinh Lực mỗi giây · Huyền Băng: [giây tới lúc đóng băng, giây đóng băng] · Dụ Yêu: tầm · Dẫn Lôi: hệ số chạm dây, tia trời
+const TR_HL=[[10,20,42,90],[400,540,720,960]],TR_BG=[[3,1.4],[2.6,1.7],[2.2,2],[1.8,2.5]],TR_LR=[650,780,920,1100],TR_LK=[.9,1.7];   // Hồi Xuân: Sinh Lực mỗi giây · Huyền Băng: [giây tới lúc đóng băng, giây đóng băng] · Dụ Yêu: tầm · Dẫn Lôi: hệ số chạm dây, tia trời
 const trHpM=(k,q,p)=>Math.round(TR_HP[k]*trSc(TR_B,q,p,TR_UP));
 const trHeal=(q,p)=>trSc(TR_HL,q,p,TR_UP),trLure=(q,p)=>Math.min(2600,TR_LR[q]+250*(p-1));
 const trVal=(k,q,p)=>k==='tu'?'Linh khí ×'+trNum(trQiM(q,p)):k==='sat'?trFm(trAtk(q,p))+' sát thương · '+TR_NT[q]+' mục tiêu':k==='hoi'?'Hồi '+trFm(trHeal(q,p))+' Sinh Lực mỗi giây':k==='vu'?'Mê hoặc trọn vẹn tới '+trLvN(q,p):k==='loi'?'Dây '+trFm(trAtk(q,p)*TR_LK[0])+' · tia trời '+trFm(trAtk(q,p)*TR_LK[1]):k==='bang'?'Đóng băng sau '+trNum(TR_BG[q][0])+' giây, giữ '+trNum(TR_BG[q][1])+' giây':k==='du'?'Dụ yêu thú trong tầm '+trLure(q,p):'Độ bền '+trFm(trHpM(k,q,p));

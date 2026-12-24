@@ -9,7 +9,7 @@ const lifeMax=(lv=P.lv)=>(lv<=0?100:LIFE_LK[Math.min(12,lv)-1])+(typeof tpLifeBo
 P.age=16;
 const lifeLeft=()=>lifeMax()-P.age;
 const agePen=()=>{const r=lifeLeft();return r<1?.4:r<3?.25:r<5?.1:0};
-function ageMod(s){const k=agePen();if(!k)return;s.atk=Math.round(s.atk*(1-k));s.atkT=Math.round(s.atkT*(1-k));s.def=Math.round(s.def*(1-k));s.spd=Math.round(s.spd*(1-k))}
+function ageMod(s){s.age=agePen()}
 {const _bm=buffMod;buffMod=function(s){_bm(s);ageMod(s)}}
 let ageBand=-1,ageDead=0;
 function addAge(y){P.age+=y;if(P.tox>0&&y>=.5)P.tox=Math.max(0,P.tox-30*y);ageTick(0)}   // bế quan: đan độc tan theo năm tháng
@@ -54,9 +54,9 @@ const kpDmgMul=k=>{const id='kp-'+k;return id in P.kp.learned?kpBuf(id)[kpStage(
 // ===== Ô công pháp (bên phải): mở thêm theo cảnh giới =====
 // Luyện Khí Hậu Kỳ 1 ô · Trúc Cơ Sơ Kỳ 2 · Trúc Cơ Hậu Kỳ 3 · Kim Đan Sơ Kỳ 4 … (mỗi cảnh giới Sơ Kỳ và Hậu Kỳ +1) · Trúc Cơ Sơ Kỳ +1 · Trúc Cơ Hậu Kỳ +1 · Kim Đan Sơ Kỳ +1 …(mỗi cảnh giới Sơ Kỳ và Hậu Kỳ +1)
 const KP_CAP_BASE=0;   // chưa có ô nào trước Luyện Khí Hậu Kỳ
-const KP_CAP_STEPS=[[7,'Luyện Khí Hậu Kỳ'],[13,'Trúc Cơ Sơ Kỳ'],[19,'Trúc Cơ Hậu Kỳ'],[25,'Kim Đan Sơ Kỳ'],[31,'Kim Đan Hậu Kỳ'],[37,'Nguyên Anh Sơ Kỳ'],[43,'Nguyên Anh Hậu Kỳ'],[49,'Hóa Thần Sơ Kỳ'],[55,'Hóa Thần Hậu Kỳ']];
+const KP_CAP_STEPS=[[7,'Luyện Khí Hậu Kỳ'],[10,'Luyện Khí Đỉnh Phong'],[13,'Trúc Cơ Sơ Kỳ'],[19,'Trúc Cơ Hậu Kỳ'],[25,'Kim Đan Sơ Kỳ'],[31,'Kim Đan Hậu Kỳ'],[37,'Nguyên Anh Sơ Kỳ'],[43,'Nguyên Anh Hậu Kỳ'],[49,'Hóa Thần Sơ Kỳ'],[55,'Hóa Thần Hậu Kỳ']];
 const kpCap=()=>100;   // ô công pháp đã học (bên phải): mở hết
-const kpEqCap=()=>KP_CAP_BASE+KP_CAP_STEPS.slice(0,5).filter(s=>P.lv>=s[0]).length;   // ô trang bị công pháp: 5 ô, mở ở LK Hậu Kỳ · Trúc Cơ Sơ/Hậu · Kim Đan Sơ/Hậu
+const kpEqCap=()=>KP_CAP_BASE+KP_CAP_STEPS.slice(0,5).filter(s=>P.lv>=s[0]).length;   // ô trang bị công pháp: 5 ô, mở ở LK Hậu Kỳ · LK Đỉnh Phong · Trúc Cơ Sơ/Hậu · Kim Đan Sơ
 const kpSlotReq=i=>i<KP_CAP_BASE?'Luyện Khí Tầng 1':KP_CAP_STEPS[i-KP_CAP_BASE]?KP_CAP_STEPS[i-KP_CAP_BASE][1]:'cảnh giới cao hơn';
 
 // ===== Tu luyện công pháp: tiêu hao năm tháng =====

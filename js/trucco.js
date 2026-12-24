@@ -1,7 +1,7 @@
 // Yêu thú Trúc Cơ. Sống lâu thì lên tầng; tầng 10+ (Đỉnh Phong) đi tìm dược liệu Nhị Phẩm (trong mỏ: Linh Thạch Khoáng) → ăn → ngủ đông trong kén đá 5 phút →
 // lên Trúc Cơ / thất bại tụt một tầng / nổ tan xác. Trúc Cơ chưa có dị tượng trời đất, nhưng khí thế đè người và chiêu nào cũng nứt đất, vỡ đá, gãy cây.
 // b.tc=1 đã Trúc Cơ · b.ev đang trên đường tiến hoá {k:'san' tìm | 'an' ăn | 'ken' ngủ} · b.gr giây sống từ lần lên tầng trước
-const TC_T=300,TC_OK=.35,TC_OK2=.55,TC_NO=.15,TC_HP=38,TC_ATK=2.8;
+const TC_T=300,TC_OK=.35,TC_OK2=.55,TC_NO=.15,TC_HP=75,TC_ATK=10,TC_DEF=10;
 const TC_IM=loadImg('fx/dia-liet.webp'),KEN_IM=loadImg('fx/ken.webp');
 const TCN={xa:'Song Đầu Bích Xà',vuon:'Bàn Sơn Viên',qua:'Xích Viêm Nha Vương',cao:'Lục Vĩ Huyễn Hồ',nhen:'Quỷ Mẫu Chu',coc:'Huyền Băng Thiềm',dieu:'Kim Dực Điêu',bao:'Tử Điện Lôi Báo',heo:BOSS_NAME,soi:'Thương Nguyệt Lang',da:'Thạch Giáp Thú Vương'};
 // chiêu riêng: kiểu nứt đất [tên, kiểu, màu]
@@ -20,7 +20,7 @@ const lvTxt=b=>b.tc||b.tcf?'Trúc Cơ '+PHASES[b.tg||0]:'Tầng '+b.lv;
 const TCS={da:[1.55,.9,1.8,1.25],coc:[1.5,.9,1.25,1.2],vuon:[1.3,1.02,1.1,1.25],heo:[1.25,1.1,1.2,1.05],nhen:[1.1,.95,1,1],xa:[.95,1.05,.7,1],soi:[.9,1.1,.75,.82],bao:[.85,1.2,.75,.8],cao:[.8,1.03,.65,.9],dieu:[.75,1.4,.7,.82],qua:[.65,.9,.5,.82]};
 const tcTm=b=>(TCS[tcSp(b)]||[1,1,1,1])[3];
 // thêm chênh lệch cá thể ±6%: hai con cùng loài cùng tầng cũng không giống hệt nhau
-{const _s=setBoarLv;setBoarLv=function(b,L){_s(b,L);const v=b.iv=b.iv||[0,0,0].map(()=>.94+Math.random()*.12);if(b.tc){const k=SER[12],q=TCS[tcSp(b)];b.max=230*k*q[0]*TC_HP;b.atk=23*k*q[1]*TC_ATK;b.def=11*k*q[2]*1.5;b.sc=b.yt==='qua'?2:1.75}else if(b.boss||b.guard||b.yt==='mac')return;
+{const _s=setBoarLv;setBoarLv=function(b,L){_s(b,L);if(!b.tc&&b.yt!=='mac'&&b.yt!=='xac'){b.max*=YT_CM[L];b.atk*=YT_CA[L];b.hp=b.max=Math.round(b.max);b.atk=Math.round(b.atk)}const v=b.iv=b.iv||[0,0,0].map(()=>.94+Math.random()*.12);if(b.tc){const k=SER[12],q=TCS[tcSp(b)];b.max=230*k*q[0]*TC_HP;b.atk=23*k*q[1]*TC_ATK;b.def=11*k*q[2]*TC_DEF;b.sc=b.yt==='qua'?2:1.75}else if(b.boss||b.guard||b.yt==='mac')return;
  b.max=b.hp=Math.max(1,Math.round(b.max*v[0]));b.atk=Math.max(1,Math.round(b.atk*v[1]));b.def=Math.max(0,Math.round(b.def*v[2]))}}
 const bLvUp=(b,L)=>{const r=b.hp/b.max,s=b.skCd;setBoarLv(b,Math.max(1,Math.min(12,L)));b.hp=Math.max(1,Math.round(b.max*r));b.skCd=s};
 // ===== bầy của từng cảnh, kể cả cảnh đang vắng người =====

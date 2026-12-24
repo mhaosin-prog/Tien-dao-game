@@ -6,9 +6,9 @@ const GQ_N=['Hạ Phẩm','Trung Phẩm','Thượng Phẩm','Cực Phẩm'],GQ_M
 const GSETS=[
  {k:'lang',n:'Lang Bì',tm:1,pm:1,mat:'da sói',b2:'Tốc Độ +10, Phóng tốn ít hơn 15% Thể Lực',b4:'Sau khi Phóng, đòn kế tiếp +30% sát thương và Tỷ Lệ CM +15%',
   pn:{ao:'Lang Bì Giáp',quan:'Lang Bì Khố',giay:'Lang Bì Hài',gang:'Lang Bì Thủ Sáo',kiem:'Lang Nha Kiếm',thuong:'Lang Nha Thương'}},
- {k:'hac',n:'Hắc Thiết',tm:1.8,pm:3,mat:'quặng sắt, da lợn rừng',b2:'Phòng Thủ +20%, Kháng Hiệu Ứng +5%',b4:'Sinh Lực dưới 30%: hiện khiên bằng 15% Sinh Lực tối đa (mỗi 60 giây)',
+ {k:'hac',n:'Hắc Thiết',tm:1.8,pm:3,mat:'quặng sắt, da lợn rừng',b2:'Phòng Thủ +10%, Kháng Hiệu Ứng +5%',b4:'Sinh Lực dưới 30%: hiện khiên bằng 15% Sinh Lực tối đa (mỗi 60 giây)',
   pn:{ao:'Hắc Thiết Giáp',quan:'Hắc Thiết Khố',giay:'Hắc Thiết Ngoa',gang:'Hắc Thiết Thủ Sáo',kiem:'Hắc Thiết Kiếm',thuong:'Hắc Thiết Thương'}},
- {k:'huyet',n:'Huyết Nha',tm:3,pm:8,mat:'nguyên liệu yêu thú Trúc Cơ, Huyết Tinh Thạch',b2:'Tấn Công +15%, hút máu 3% sát thương',b4:'Hạ yêu thú: Cuồng Huyết 5 giây, Tấn Công +25%, Tốc Độ +15',
+ {k:'huyet',n:'Huyết Nha',tm:3,pm:8,mat:'nguyên liệu yêu thú Trúc Cơ, Huyết Tinh Thạch',b2:'Tấn Công +8%, hút máu 1,5% sát thương',b4:'Hạ yêu thú: Cuồng Huyết 5 giây, Tấn Công +12%, Tốc Độ +15',
   pn:{ao:'Huyết Nha Chiến Giáp',quan:'Huyết Nha Khố',giay:'Huyết Nha Ngoa',gang:'Huyết Nha Quyền Sáo',kiem:'Huyết Nha Kiếm',thuong:'Huyết Nha Thương'}},
 ];
 // ===== chỉ số trang bị =====
@@ -16,8 +16,9 @@ const GSETS=[
 // Chỉ số phụ: roll ngẫu nhiên khi mua / rèn, không trùng chỉ số chính, không trùng nhau, không có cả dạng phẳng lẫn % của cùng một chỉ số. Hạ 2 · Trung 3 · Thượng 4 · Cực 5 dòng, giá trị 70–130%.
 // Mỗi món nhận về là một món riêng (id gốc + '#số'), không chồng lên nhau.
 const GMAIN={ao:['def','defP'],quan:['hp','hpP'],giay:['spd','atkP'],gang:['atkP','cr','cd'],kiem:['cr','cd'],thuong:['cr','cd']};
-const GMV={def:12,defP:8,hp:120,hpP:8,spd:6,atkP:6,cr:6,cd:14};   // chính (Trung Phẩm, bộ cấp 1)
-const GSV={hp:50,hpP:4,mp:40,mpP:4,atk:5,atkP:3,cr:2.5,cd:6,res:3,spd:3,def:5,defP:3};   // phụ
+const GMV={def:9,defP:5,hp:240,hpP:8,spd:6,atkP:2.4,cr:3.3,cd:7};   // chính (Trung Phẩm, bộ cấp 1)
+const GSV={hp:100,hpP:4,mp:40,mpP:4,atk:5,atkP:1.2,cr:1.4,cd:3,res:3,spd:3,def:3.5,defP:2};   // phụ
+const GMV0={def:12,defP:8,hp:120,atkP:6,cr:6,cd:14},GSV0={hp:50,atkP:3,cr:2.5,cd:6,def:5,defP:3};   // giá trị trước cân bằng v10, để đổi đồ cũ
 const GPCT={hpP:1,mpP:1,atkP:1,defP:1,cr:1,cd:1,res:1,spd:1};   // tăng theo bộ kiểu % (×0,6+0,4×cấp bộ) thay vì nhân thẳng
 const GSUBN=[2,3,4,5],GWATK={kiem:10,thuong:9};
 const GSLOT={ao:0,quan:1,kiem:2,thuong:2,gang:3,giay:4},GTYPE={ao:'Áo',quan:'Quần',giay:'Giày',gang:'Găng',kiem:'Vũ khí · Kiếm',thuong:'Vũ khí · Thương'};
@@ -67,16 +68,16 @@ const gearDashMul=()=>gearSet('lang')>=2?.85:1;
  const T={};for(const g of gearOn())for(const k in g.st)T[k]=(T[k]||0)+(typeof gEff==='function'?gEff(g,k):g.st[k]);   // cộng phẳng trước, % sau
  for(const k in T)if(!gIsP(k))T[k]=Math.round(T[k]);if(T.hp)s.hp+=T.hp;if(T.mp)s.mp+=T.mp;if(T.def)s.def+=T.def;if(T.spd)s.spd+=T.spd;if(T.atk){s.atk+=T.atk;s.atkT+=T.atk}
  if(T.cr)s.crT+=T.cr;if(T.cd)s.cd+=T.cd;if(T.res)s.res=(s.res||0)+T.res;
- if(T.hpP)s.hp=Math.round(s.hp*(1+T.hpP/100));if(T.mpP)s.mp=Math.round(s.mp*(1+T.mpP/100));if(T.defP)s.def=Math.round(s.def*(1+T.defP/100));
- if(T.atkP){s.atk=Math.round(s.atk*(1+T.atkP/100));s.atkT=Math.round(s.atkT*(1+T.atkP/100))}
+ if(T.hpP)s.pc.hp+=T.hpP/100;if(T.mpP)s.pc.mp+=T.mpP/100;if(T.defP)s.pc.def+=T.defP/100;
+ if(T.atkP)s.pc.atk+=T.atkP/100;
  s.crT=Math.round(s.crT*10)/10;s.cd=Math.round(s.cd*10)/10;if(s.res)s.res=Math.round(s.res*10)/10;
  if(gearSet('lang')>=2)s.spd+=10;
- if(gearSet('hac')>=2){s.def=Math.round(s.def*1.2);s.res=(s.res||0)+5}
- if(gearSet('huyet')>=2){s.atk=Math.round(s.atk*1.15);s.atkT=Math.round(s.atkT*1.15)}
- if(P.chT>0){s.atk=Math.round(s.atk*1.25);s.atkT=Math.round(s.atkT*1.25);s.spd+=15}}}
+ if(gearSet('hac')>=2){s.pc.def+=.1;s.res=(s.res||0)+5}
+ if(gearSet('huyet')>=2)s.pc.atk+=.08;
+ if(P.chT>0){s.pc.atk+=.12;s.spd+=15}}}
 // Huyết Nha: hút máu 3% (2 món), hạ yêu thú → Cuồng Huyết (4 món)
 {const _hb=hitBoar;hitBoar=function(dmg,o={}){const b=B,h0=b&&b.hp;_hb(dmg,o);if(!b||o.dot)return;const dealt=Math.max(0,h0-b.hp);if(!dealt)return;
- if(gearSet('huyet')>=2&&!o.phu&&P.ko<=0)P.hp=Math.min(ST.hp,P.hp+dealt*.03);
+ if(gearSet('huyet')>=2&&!o.phu&&P.ko<=0)P.hp=Math.min(ST.hp,P.hp+dealt*.015);
  if(h0>0&&b.st==='dead'&&gearSet('huyet')>=4){const was=P.chT>0;P.chT=5;if(!was){refreshStats();floats.push({x:P.x,y:P.y-170,t:1,s:'Cuồng Huyết!',c:'#ff5a5a'})}}}}
 // Hắc Thiết 4 món: khiên khi Sinh Lực dưới 30%
 {const _hp=hurtPlayer;hurtPlayer=function(dmg,sx,sy){const h0=P.hp;_hp(dmg,sx,sy);const lost=h0-P.hp;if(lost<=0)return;

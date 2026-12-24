@@ -8,7 +8,7 @@
 // Uy lực nằm sẵn trong lá phù (tu vi người vẽ × chất lượng Hạ → Cực), không dính tới chỉ số người dùng. Người dùng chỉ tốn chút Linh Khí châm ngòi, nên kẻ yếu vẫn thúc được phù của kẻ mạnh.
 // Giấy phải chịu nổi lực lượng của người vẽ: Phổ Thông tới Trúc Cơ Sơ Kỳ, Cao Cấp tới Kim Đan Sơ Kỳ, Thượng Hạng tới Nguyên Anh Sơ Kỳ, Cực Phẩm tới hết Hóa Thần.
 const PF_P=['','Nhất','Nhị','Tam','Tứ','Ngũ','Lục','Thất','Bát','Cửu'],PF_RN=['','Luyện Khí','Trúc Cơ','Kim Đan','Nguyên Anh','Hóa Thần','Luyện Hư','Hợp Thể','Đại Thừa','Độ Kiếp'];
-const PF_UP=6,PF_A=[[80,160,320,680],[2400,3360,4640,6400]],PF_H=[[600,1200,2400,5200],[13000,17000,22000,28000]];   // công và máu của người vẽ theo Sơ / Trung / Hậu Kỳ / Đỉnh Phong; hàng đầu Luyện Khí, hàng sau Trúc Cơ, mỗi đại cảnh giới kế gấp PF_UP lần (từ Kim Đan là số tạm)
+const PF_UP=10,PF_A=[[80,160,320,680],[4000,5400,7200,9600]],PF_H=[[600,1200,2400,5200],[30000,40000,54000,72000]];   // công và máu của người vẽ theo Sơ / Trung / Hậu Kỳ / Đỉnh Phong; hàng đầu Luyện Khí, hàng sau Trúc Cơ, mỗi đại cảnh giới kế gấp PF_UP lần (từ Kim Đan là số tạm)
 const pfSc=(T,p,s)=>p<2?T[0][s]:T[1][s]*PF_UP**(p-2),pfRn=(p,s)=>PF_RN[p]+' '+PHASES[s];
 const trNum=v=>String(Math.round(v*10)/10).replace('.',','),trFm=n=>n>=1e9?trNum(n/1e9)+' tỷ':n>=1e6?trNum(n/1e6)+' triệu':String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g,'.');
 const phMaker=(L=P.lv)=>{L=Math.max(1,L||1);return L<=12?{p:1,s:phaseIdx(L)}:{p:Math.min(9,2+((L-13)>>2)),s:(L-13)&3}};   // tu vi của người vẽ
@@ -28,7 +28,7 @@ const PHU_DEF=[
  {k:'khi',n:'Hộ Khí Phù',c:'令',req:30,mp:220,shop:1,kh:0,gift:[1,1,2,3],eff:'Dán lên trang bị khi cường hóa từ 7 sao: thất bại không bị trừ sao'}];   // gift: không có phẩm, vẽ càng đẹp càng được nhiều lá
 const PHD={};for(const d of PHU_DEF)PHD[d.k]=d;
 // ===== uy lực từng lá: k loại, q chất lượng 0..3, p phẩm 1..9, s kỳ 0..3 =====
-const PF_M={hoa:[3.2,4,5,6.5],loi:[4,4.8,5.8,7.5]},PF_K=[.4,.55,.75,1],phPow=(k,q,p,s)=>{const u=p-1;switch(k){
+const PF_M={hoa:[1.2,1.5,1.8,2.3],loi:[1.5,1.8,2.2,3]},PF_K=[.4,.55,.75,1],phPow=(k,q,p,s)=>{const u=p-1;switch(k){
  case 'hoa':case 'loi':{const A=pfSc(PF_A,p,s);return {A,m:PF_M[k][q],v:Math.round(A*PF_M[k][q])}}
  case 'dinh':return {T:[3,3.8,4.6,6][q]};
  case 'tt':return {v:[25,30,38,50][q]+s*2+u*10,T:15+u*3};

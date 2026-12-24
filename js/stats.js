@@ -1,28 +1,31 @@
 // Chỉ số nhân vật (gốc theo cảnh giới + luyện tập + trang bị), thanh trạng thái trên màn hình, thanh thể lực dưới chân
 // Chỉ số gốc tăng khi đột phá (theo hệ số SER của tầng). Tấn Công, Phòng Thủ, Tốc Độ còn tăng nhờ luyện tập:
 // mỗi tầng có trần luyện riêng, chỉ luyện được trần của tầng đang ở; lên tầng thì phần đã luyện được giữ, phần chưa luyện mất.
-const CRP=[5,7,9,12],CDP=[150,160,175,200];   // Tỷ Lệ CM, Sát Thương CM theo kỳ
+const CRP=[5,7,9,12],CDP=[150,155,160,170];   // Tỷ Lệ CM, Sát Thương CM theo kỳ
 const TR_SPD=[0,3,3,3,4,4,4,4,5,5,5,5,5];       // trần luyện Tốc Độ mỗi tầng: cộng dồn tối đa +50 (Tốc Độ 150) trong Luyện Khí
-const TR_K=L=>[50,25,14,8][phaseIdx(L)];   // hệ số trần luyện giảm dần theo kỳ: Sơ Kỳ như cũ, càng cao càng ít để chỉ số luyện không lấn át trang bị, công pháp
-const trCap=(k,L)=>L<1?0:k==='atk'?Math.round(TR_K(L)*SER[L]):k==='def'?Math.round(TR_K(L)*SER[L]/2):TR_SPD[L];   // Tấn Công 13, 19, 25… Phòng Thủ bằng một nửa
+const TR_CAP=[0,8,6,8,12,12,14,30,32,34,56,60,68];   // trần luyện Tấn Công từng tầng: cảnh giới là gốc, luyện tập không quá một lần chỉ số gốc
+const trCap=(k,L)=>L<1?0:k==='atk'?TR_CAP[L]:k==='def'?TR_CAP[L]/2:TR_SPD[L];   // cộng dồn tới Tầng 12 đúng bằng Tấn Công gốc (340); Phòng Thủ bằng một nửa
 const TR_UNIT=L=>1;     // mỗi mốc luyện cộng bao nhiêu: kỳ cao cộng nhiều hơn để thời gian luyện mỗi tầng tương đương
-const HIT_PER=10,HURT_PER=5,RUN_PER=8;        // 1 mốc = 10 đòn đánh trúng / 5 lần chịu đòn / 8 giây chạy liên tục
+const HIT_PER=20,HURT_PER=10,RUN_PER=8;        // 1 mốc = 20 đòn đánh trúng / 10 lần chịu đòn / 8 giây chạy liên tục
 const TR_NAME={atk:'Tấn Công',def:'Phòng Thủ',spd:'Tốc Độ'};
 const MP_IDLE=.6,MP_MED=3;                    // Linh Khí hồi mỗi giây × hệ số linh căn (ngồi thiền hồi gấp 5)
 P.tr={atk:Array(13).fill(0),def:Array(13).fill(0),spd:Array(13).fill(0)};P.trc={hit:0,hurt:0,run:0};
 let BUFF={};   // đan dược đang có hiệu lực: id -> giây còn lại (pill.js)
 const sumA=a=>a.reduce((s,v)=>s+v,0);
-// Linh khí (Mana) theo linh căn: tạp linh căn hấp thu chậm nhưng chứa được nhiều linh khí hơn. Thiên ×1 · Địa ×2 · Huyền ×3 / ×4 · Hoàng ×5 (hồi linh khí vẫn theo tốc độ hấp thu: Thiên nhanh nhất)
-const rootMpMul=()=>P.root?P.root.el.length:1;   // linh khí: Thiên ×1 … Hoàng ×5–7, Hoàn Mỹ ×8
+// Linh khí (Mana) theo linh căn: tạp linh căn hấp thu chậm nhưng chứa được nhiều linh khí hơn. (hồi linh khí vẫn theo tốc độ hấp thu: Thiên nhanh nhất)
+const rootMpMul=()=>!P.root?1:P.root.tier==='hoanmy'?2:.75+.25*P.root.el.length;   // Thiên ×1 · Địa ×1,25 · Huyền ×1,5–1,75 · Hoàng ×2–2,5 · Hoàn Mỹ ×2
+const rootSave=()=>P.root&&P.root.tier==='thien'?.7:1;   // Thiên Linh Căn: linh lực tinh thuần, mọi chiêu tốn ít hơn 30% Linh Khí
 function calcStats(){
  const L=Math.max(0,P.lv),W=P.weapon,k=SER[L];
- const s=L>0?{hp:Math.round(200*k),mp:Math.round(100*k*rootMpMul()),def:Math.round(10*k),atk:Math.round(20*k),cr:CRP[phaseIdx(L)],cd:CDP[phaseIdx(L)]}
+ const s=L>0?{hp:Math.round(200*k),mp:Math.round(200*k*rootMpMul()),def:Math.round(10*k),atk:Math.round(20*k),cr:CRP[phaseIdx(L)],cd:CDP[phaseIdx(L)]}
   :{hp:100,mp:0,def:0,atk:8,cr:5,cd:150};   // Phàm Nhân
  s.tAtk=sumA(P.tr.atk);s.tDef=sumA(P.tr.def);s.tSpd=sumA(P.tr.spd);
  s.atk+=s.tAtk;s.def+=s.tDef;s.spd=100+s.tSpd;
  s.soul=L>0?SOUL_LK[Math.min(12,L)-1]:5;   // Linh Hồn tăng theo tu vi, nhảy mạnh khi qua kỳ; đạt 50 (Luyện Khí Hậu Kỳ) mới luyện đan được
- s.watk=W?W.atk:0;s.wcr=W?(W.cr||0):0;s.atkT=s.atk+s.watk;s.crT=s.cr+s.wcr;if(typeof buffMod==='function')buffMod(s);if(typeof elemMod==='function')elemMod(s);if(typeof tpMod==='function')tpMod(s);return s;
+ s.pc={hp:0,mp:0,atk:0,def:0,soul:0};s.age=0;   // mọi nguồn % gom vào đây, cộng với nhau rồi mới nhân một lần ở pcApply
+ s.watk=W?W.atk:0;s.wcr=W?(W.cr||0):0;s.atkT=s.atk+s.watk;s.crT=s.cr+s.wcr;if(typeof buffMod==='function')buffMod(s);if(typeof elemMod==='function')elemMod(s);if(typeof tpMod==='function')tpMod(s);return pcApply(s);
 }
+function pcApply(s){for(const k in s.pc)if(s.pc[k])s[k]=Math.round(s[k]*Math.max(.2,1+s.pc[k]));if(s.pc.atk)s.atkT=Math.round(s.atkT*Math.max(.2,1+s.pc.atk));if(s.age){const m=1-s.age;for(const k of ['atk','atkT','def','spd'])s[k]=Math.round(s[k]*m)}return s}
 let ST=calcStats();
 const SOUL_LK=[10,14,18,26,30,34,50,54,58,72,76,80];   // Luyện Khí tầng 1–12: Sơ · Trung · Hậu · Đỉnh Phong
 const SOUL_ALC=50;   // linh hồn tối thiểu để luyện đan
@@ -46,8 +49,8 @@ function rollDmg(mul,noWeapon){
 // Phòng Thủ giảm sát thương (chung cho người chơi và yêu thú): nhận = sát thương × A/(A + 0,5×Phòng Thủ), A = Tấn Công bên đánh.
 // Tính theo tỉ lệ nên cảnh giới nào cũng cân: cùng tầng giảm ~20–25%, chênh tầng thì chênh lệch rõ.
 const DEF_K=.5,defMul=(A,D)=>A>0?A/(A+DEF_K*D):1;
-const takeDmg=(d,A)=>Math.max(1,Math.round(d*defMul(A||ST.atk,ST.def)*(BUFF['kim-cang']?.3:1)*(typeof elDmgMul==='function'?elDmgMul():1)*(typeof tpTakeMul==='function'?tpTakeMul(d):1)));
-const defPct=D=>{const L=Math.max(1,P.lv);return Math.round((1-defMul(23*SER[L],D))*100)};   // % giảm trước yêu thú cùng tầng (hiện trong bảng)   // phòng thủ giảm sát thương nhận vào
+const takeDmg=(d,A)=>Math.max(1,Math.round(d*defMul(A||ST.atk,ST.def)*(BUFF['kim-cang']?.7:1)*(typeof elDmgMul==='function'?elDmgMul():1)*(typeof tpTakeMul==='function'?tpTakeMul(d):1)));
+const defPct=D=>{const L=Math.max(1,P.lv);return Math.round((1-defMul(23*SER[L]*YT_CA[L],D))*100)};   // % giảm trước yêu thú cùng tầng (hiện trong bảng)   // phòng thủ giảm sát thương nhận vào
 function updateStats(dt){
  if(ST.mp>0)P.mp=Math.min(ST.mp,(P.mp||0)+mpRate()*dt);
  if(P.moving&&P.run&&P.lv>=1){P.trc.run+=dt*trMul();tpOn('phong-hanh','run',dt);if(P.trc.run>=RUN_PER){P.trc.run-=RUN_PER;trainGain('spd')}}else P.trc.run=0;   // phải chạy liên tục mới luyện Tốc Độ

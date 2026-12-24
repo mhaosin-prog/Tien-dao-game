@@ -22,7 +22,7 @@ const rootPc=k=>P.root&&P.root.pc&&P.root.pc[k]||0;
 const pcAvg=r=>r.pc?r.el.reduce((s,k)=>s+(r.pc[k]||0),0)/r.el.length:33;
 const pcSpd=p=>.8+.006*p,pcPow=p=>.8+.0045*p;   // tốc độ tu hành ×0,8 → ×1,4 · sức mạnh thuộc tính ×0,8 → ×1,25
 // sức mạnh của thuộc tính k trong tay người chơi (Vô là quy tắc: luôn ×1; người có Vô dùng chiêu Ám ít nhất ×1)
-const elPow=k=>{if(!P.root||!k||k==='vo')return 1;const p=rootPc(k),v=p?pcPow(p):1;return k==='am'&&P.law==='vo'?Math.max(1,v):v};
+const elPow=k=>{if(!P.root||!k||k==='vo')return 1;const p=rootPc(k),v=(p?pcPow(p):1)*(P.root.tier==='thien'?1.1:1);return k==='am'&&P.law==='vo'?Math.max(1,v):v};
 // bản lưu trước v9.36: chưa có %, và Ám cũ chính là Vô → giữ linh căn Ám kiểu mới, nhận thêm Quy Tắc Vô
 function rootMigrate(){const r=P.root;if(!r||r.pc)return;if(r.el.includes('am'))P.law='vo';if(r.tier==='hoanmy')r.el=ELEMS.map(e=>e.k);rootFill(r)}
 // ===== 4 loại linh căn: ít thuộc tính = tinh thuần = tu luyện nhanh =====
@@ -39,6 +39,7 @@ const PHASES=['Sơ Kỳ','Trung Kỳ','Hậu Kỳ','Đỉnh Phong'],LV_MAX=12;
 // hệ số theo tầng (dùng cho chỉ số gốc, trần luyện, tu vi cần): trong kỳ tăng đều 1 → 1,5 → 2,
 // sang kỳ mới nhảy so với tầng cuối kỳ trước: Trung Kỳ ×1,5, Hậu Kỳ ×1,75, Đỉnh Phong ×2
 const SER=[0,1,1.5,2,3,3.5,4,7,7.5,8,16,16.5,17];
+const YT_CM=[1,1.5,1.6,1.8,2,2.1,2.2,2.5,2.6,2.7,3,3,3],YT_CA=[1,1,1,1.05,1.1,1.1,1.1,1.15,1.15,1.15,1.2,1.2,1.2];   // yêu thú theo tầng: hệ số máu, công (cân bằng v10)
 const phaseIdx=lv=>Math.min(3,Math.floor((Math.max(1,lv)-1)/3));
 const ZONE_QI={home:2,wild:3,town:2,mine:3,dam:4};   // linh khí mỗi vùng
 const zoneQi0=()=>scene==='mine'?mineQi():ZONE_QI[scene]||2,zoneQi=()=>{const m=typeof trQi==='function'?trQi():1;return m>1?Math.round(zoneQi0()*m*10)/10:zoneQi0()};   // Tụ Linh Trận nhân thêm

@@ -3,8 +3,8 @@
 // khi cần cập nhật hoặc vẽ bóng thì tráo bộ đó vào chỗ các biến chung, chạy xong tráo lại. Tâm ma sau này dùng lại được cách này.
 // Máy của người BỊ đánh quyết định trúng hay không (né trên màn hình mình là né được), rồi báo lại số sát thương cho người đánh.
 // Trong trận P là một bản sao, hết trận bỏ đi: luyện tập, thuần thục, độ bền, tu vi trong trận không lọt vào bản lưu.
-// Chỉ số thật: đúng 100% như khi đánh yêu thú, dùng được cả đan, phù, trận, Ngự Kiếm, Thổ Tường (đồ dùng rồi là mất thật). Ngang cấp: chỉ võ công và thuộc tính, sát thương ×0,4, hồi máu ×0,4.
-const DU_K=[1,.4],DU_HOI=[1,.4],DU_CH=[2,1],DU_T=300,DU_XA=900,NG_MAX=12,SO_CANH=['home','town','wild','mine','dam'];   // sát thương giữa người với người, hồi máu trong trận, giờ tối đa (giây), khoảng cách nhận lời, số người vẽ cùng lúc
+// Chỉ số thật: chỉ số của chính mình, sát thương ×0,35, hồi máu ×0,5, có Hộ Thể Linh Khí (ktDo) và giảm dồn đòn, dùng được cả đan, phù, trận, Ngự Kiếm, Thổ Tường (đồ dùng rồi là mất thật). Ngang cấp: chỉ võ công và thuộc tính, sát thương ×0,4, hồi máu ×0,4.
+const DU_K=[.35,.4],DU_HOI=[.5,.4],DU_CH=[2,1],DU_T=300,DU_XA=900,NG_MAX=12,SO_CANH=['home','town','wild','mine','dam'];   // sát thương giữa người với người, hồi máu trong trận, giờ tối đa (giây), khoảng cách nhận lời, số người vẽ cùng lúc
 const SO_P=['name','root','law','km','lv','peak','tr','tp','perm','kp','title','prof','lifeExtra','age','trdk'];
 // LKS: những người chơi ở gần đang được nối để đánh tự do ngoài Hoang Dã · TU: trạng thái trúng đòn của mình khi đánh tự do · AN: mình đang ẩn thân
 const LK_MAX=5,LK_XA=1000,LKS=[],TU={choang:0,mien:0,nang:0,kb:null,do:0,danh:-1e9,ke:null,ve:0};let AN=false,soFN=0;
@@ -53,7 +53,7 @@ const ngVang=f=>{if(!LKS.length||DU||SG)return f();ngTru();try{return f()}finall
 {const _=pickTarget;pickTarget=function(){const t=_();return t&&t.ng&&t.hid&&!(TGT.lock&&TGT.b===t)?ngVang(_):t}}
 {const _=switchScene;switchScene=function(to){lkDongHet();const cu=scene;_(to);if(TU.ve){TU.ve=0;P.ko=0;P.hp=ST.hp;P.hurt=0;P.dots=null;P.safe=5}else if(to==='wild'&&cu==='home')P.safe=Math.max(P.safe||0,5)}}
 // ===== so tài ngang cấp: hai bên cùng một bộ chỉ số, chỉ khác linh căn, công pháp và loại vũ khí =====
-function duBang(s){const k=SER[Math.max(1,P.lv)];s.hp=Math.round(600*k);s.mp=Math.round(400*k);s.def=Math.round(22*k*(EL.kim?1+.25*elPow('kim'):1));s.atk=s.atkT=Math.round(34*k);s.cr=s.crT=12;s.cd=175;s.spd=125;s.res=0;return s}
+function duBang(s){const k=SER[Math.max(1,P.lv)];s.hp=Math.round(600*k);s.mp=Math.round(400*k);s.def=Math.round(22*k*(EL.kim?1+.15*elPow('kim'):1));s.atk=s.atkT=Math.round(34*k);s.cr=s.crT=12;s.cd=175;s.spd=125;s.res=0;return s}
 {const _=calcStats;calcStats=function(){const s=_();return P.bang?duBang(s):s}}
 function duSan(L){   // sửa nhân vật đang ở trong P (bản sao) cho ngang cấp
  P.bang=1;P.lv=L;P.tp.main=null;P.km={};P.age=16;if(P.root){P.root.pc={};for(const k of P.root.el)P.root.pc[k]=60}
@@ -63,10 +63,10 @@ function duSan(L){   // sửa nhân vật đang ở trong P (bản sao) cho ngan
 function soHoSo(){const p={};for(const k of SO_P)if(P[k]!==undefined)p[k]=P[k];
  p.age=Math.floor(P.age);p.prof=Object.fromEntries(Object.entries(P.prof).map(([k,v])=>[k,{on:v.on,exp:0,star:v.star}]));p.kp=Object.assign({},p.kp,{learned:Object.fromEntries(Object.entries(P.kp.learned).map(([k,v])=>[k,typeof v==='number'?Math.floor((v-1)/25)*25+1:v]))});p.tp=Object.assign({},p.tp,{learned:Object.fromEntries(Object.entries(P.tp.learned).map(([k,v])=>[k,typeof v==='number'?Math.floor(v/100)*100:v]))});
  const g=[],e=EQUIP.map((id,i)=>{const it=id&&ITEMS[id];if(!it)return null;if(!it.inst)return id;g.push({i,t:it.tpl,mk:it.gear.mk,st:it.gear.st,sb:it.gear.subs,e:it.gear.e||0,d:gDur(it.gear),b:it.gear.b||{}});return null});
- return JSON.stringify({v:1,p,g,e})}
+ return JSON.stringify({v:2,p,g,e})}
 const soSo=(v,a,b,d)=>typeof v==='number'&&isFinite(v)?Math.max(a,Math.min(b,v)):d;
 function soBong(uid,txt){   // dựng bóng từ hồ sơ; dữ liệu từ máy người khác nên phải lọc trước
- let d;try{d=JSON.parse(txt)}catch(_){return null}if(!d||!d.p||typeof d.p.name!=='string'||!Array.isArray(d.g)||!Array.isArray(d.e)||!saveClean({v:1,p:d.p,inv:[],eq:d.e,g:d.g}))return null;
+ let d;try{d=JSON.parse(txt)}catch(_){return null}if(!d||d.v!==2||!d.p||typeof d.p.name!=='string'||!Array.isArray(d.g)||!Array.isArray(d.e)||!saveClean({v:1,p:d.p,inv:[],eq:d.e,g:d.g}))return null;
  const P1=soSao(SO_P0);for(const k of SO_P)if(k in d.p)P1[k]=saveMix(P1[k],d.p[k]);
  P1.lv=soSo(P1.lv,0,12,1)|0;P1.name=P1.name.slice(0,16);P1.age=soSo(P1.age,0,400,16);
  if(P1.root)if(!Array.isArray(P1.root.el)||!P1.root.el.every(k=>EL_KEYS.includes(k)))return null;
@@ -94,10 +94,10 @@ function soPhat(gap){   // đẩy trạng thái của mình lên mạng
  if(now-PH_S.t<(gap||80))return;
  const f=soCo(),el=Object.keys(EL).join('.'),sig=[scene,P.dir,f,el,DU?DU.id:'',Math.round(P.hp),PH_S.pv].join(),mv=P.moving||P.dash>0||P.ks,cho=DU||LKS.some(L=>now-L.thu<8000)?80:sig!==PH_S.sig?120:mv?125:2000;
  if(now-PH_S.t<cho)return;PH_S.t=now;PH_S.sig=sig;
- mangDat('vt/'+MANG.uid,JSON.stringify([1,++PH_S.n,SO_CANH.indexOf(scene),Math.round(P.x),Math.round(P.y),D8.indexOf(P.dir),f,Math.max(0,Math.ceil(P.hp)),ST.hp,P.lv,el,PH_S.pv,P.name,DU?1:0,soTT(),DU||LKS.length?soDan():'',0,PH_S.sid]))}
+ mangDat('vt/'+MANG.uid,JSON.stringify([1,++PH_S.n,SO_CANH.indexOf(scene),Math.round(P.x),Math.round(P.y),D8.indexOf(P.dir),f,Math.max(0,Math.ceil(P.hp)),ST.hp,P.lv,el,PH_S.pv,P.name,DU?1:0,soTT(),DU||LKS.length?soDan():'',ktPt(),PH_S.sid]))}
 function soNhanVT(uid,txt){if(uid===MANG.uid||typeof txt!=='string')return;let a;try{a=JSON.parse(txt)}catch(_){return}if(!Array.isArray(a)||a[0]!==1)return;for(let i=1;i<10;i++)if(typeof a[i]!=='number'||!isFinite(a[i]))return;
  let r=NG.get(uid);if(!r)NG.set(uid,r={uid,G:null,pv:-1,nap:0});if(r.v&&r.v.n===a[1])return;r.t=performance.now();
- r.v={n:a[1],sc:SO_CANH[a[2]]||'',x:soSo(a[3],-200,2e4,0),y:soSo(a[4],-400,2e4,0),dir:D8[a[5]]||'down',f:a[6]|0,hp:Math.max(0,a[7]),max:Math.max(1,a[8]),lv:soSo(a[9],0,12,1)|0,el:String(a[10]||'').split('.').filter(k=>EL_KEYS.includes(k)),pv:a[11],ten:String(a[12]||'').slice(0,16),dau:a[13]?1:0,tt:a[14]|0,dan:String(a[15]||'').split('.').filter(k=>DU_DAN.has(k)),sid:String(a[17]||'')}}
+ r.v={n:a[1],sc:SO_CANH[a[2]]||'',x:soSo(a[3],-200,2e4,0),y:soSo(a[4],-400,2e4,0),dir:D8[a[5]]||'down',f:a[6]|0,hp:Math.max(0,a[7]),max:Math.max(1,a[8]),lv:soSo(a[9],0,12,1)|0,el:String(a[10]||'').split('.').filter(k=>EL_KEYS.includes(k)),pv:a[11],ten:String(a[12]||'').slice(0,16),dau:a[13]?1:0,tt:a[14]|0,dan:String(a[15]||'').split('.').filter(k=>DU_DAN.has(k)),kt:soSo(a[16],-1,100,-1),sid:String(a[17]||'')}}
 function soNapHS(r,ep){if(r.nap||!r.v||!ep&&(r.pv===r.v.pv||performance.now()<(r.doi||0)))return r.cho;const pv=r.v.pv;r.nap=1;
  return r.cho=MANG.T.lay('ng/'+r.uid).then(t=>{r.nap=0;r.pv=pv;const G=t&&soBong(r.uid,t);if(!G)return;const o=r.G;const L=o&&LKS.find(L=>L.G===o);if(o&&DU&&DU.G===o||L&&gBan(o)){r.pv=-1;r.doi=performance.now()+1500;soBo(G);return}r.G=G;if(L)lkGan(L,o);const g=gP(G);g.x=r.v.x;g.y=r.v.y;g.dir=r.v.dir;soBo(o)}).catch(e=>{r.nap=0;mangHong(e)})}
 const gBan=G=>{const q=gP(G);return !!q.ks||q.atk>0||q.dash>0||!!q.phc||q.skill>0||['FORMS','KPR','E2','PX_FLY','SWD','PXF'].some(k=>G.s[SO_I[k]].length>0)};   // bóng đang dở chiêu thì chưa thay hồ sơ mới
@@ -117,7 +117,8 @@ function gLuot(dt){if(!(P.dash>0))return;const e=DASH_T-P.dash;if(e>=.08&&e<.32)
 function gVe(G){voi(G,()=>{if(phuUnder()){phuHideDraw();return}const C=curCombo(),lg=P.atk>0?Math.sin((1-P.atk/P.atkT)*Math.PI)*(C?C.lunge:8):0,v=V[P.dir],bob=P.moving?-Math.abs(Math.sin(P.t*(P.run?12:8)*Math.PI/2))*(P.run?3:2):0;
  let dl=0;if(P.dash>0){const e=DASH_T-P.dash;if(e>=.08&&e<.32)dl=Math.sin((e-.08)/.24*Math.PI)*16}
  drawRootBack();elemBack();sprite(P.x+v[0]*lg,P.y+v[1]*lg,P.dir==='left',bob-dl,1,1);ctx.globalAlpha=1;drawRootFront();elemFront()})}
-function gTen(r){const G=r.G,p=gP(G),v=r.v,y=p.y-SH-14,f=Math.max(0,Math.min(1,v.hp/v.max));ctx.save();const do_=DU||soThu_(r);ctx.textAlign='center';ctx.lineJoin='round';
+const ktVo={};
+function gTen(r){const G=r.G,p=gP(G),v=r.v;if(v.kt>=0){const c=ktVo[r.uid]||(ktVo[r.uid]={p:100,t:0,f:0});if(v.kt<c.p)c.f=t0+.18;if(!v.kt&&c.p>0)c.t=t0+.5;c.p=v.kt;ktVe(p,v.kt/100,c.f-t0,Math.min(.5,c.t-t0));ktThanh(p.x,p.y-SH-20,v.kt/100)}const y=p.y-SH-14,f=Math.max(0,Math.min(1,v.hp/v.max));ctx.save();const do_=DU||soThu_(r);ctx.textAlign='center';ctx.lineJoin='round';
  ctx.fillStyle='rgba(8,14,18,.85)';ctx.fillRect(p.x-27,y,54,7);ctx.fillStyle=do_?'#e0604a':'#7fc8b4';ctx.fillRect(p.x-26,y+1,52*f,5);
  ctx.font='700 14px '+GD_F;ctx.lineWidth=3.2;ctx.strokeStyle='rgba(6,10,12,.9)';ctx.strokeText(v.ten,p.x,y-6);ctx.fillStyle=do_?'#ffb8a0':'#ffe9b0';ctx.fillText(v.ten,p.x,y-6);
  if(!DU){ctx.font='700 10.5px '+GD_F;const s=(v.lv>0?'Luyện Khí Tầng '+v.lv:'Phàm Nhân')+(v.dau?' · đang so tài':'');ctx.strokeText(s,p.x,y-22);ctx.fillStyle='#bfe6dc';ctx.fillText(s,p.x,y-22)}ctx.restore()}
@@ -186,7 +187,8 @@ function duNhanTin(txt){const D=DU;let e;try{e=JSON.parse(txt)}catch(_){return}i
 // phần chung cho so tài và đánh tự do
 function duNhanChung(D,e){const k=e[1],N=i=>soSo(e[i],-1e5,1e5,0);
  if(k==='h'){const d=Math.max(0,N(3)),b=D.b;duGhi(D.toi,String(e[2]),d,e[4]);b.hp=Math.max(0,N(5));D.thu=performance.now();if(D.free&&d>0)TU.danh=D.thu;if(b.an)return;if(e[6])floats.push({x:b.x,y:b.y-150,t:.8,s:'Đỡ',c:'#c8d0e0'});if(d>0)floats.push({x:b.x+(Math.random()-.5)*26,y:b.y-BSH-14,t:e[4]?1:.8,s:'-'+soR(d),c:e[4]?'#ff9a3c':e[2]==='dot'?'#ff9a4a':undefined,big:e[4]?1:0});return}
- if(k==='n'){floats.push({x:D.b.x,y:D.b.y-150,t:.7,s:'Né!',c:'#bfeee0'});return}
+ if(k==='b'){if(D.m)return;const x=P.x-N(2),y=P.y-N(3),q=Math.hypot(x,y)||1;if(q<240)D.s.kb={x:x/q,y:y/q,t:.16,v:2*170/.16};return}
+ if(k==='n'){if(D.G){D.G.phan=performance.now()+2500;D.G.phanK=''}floats.push({x:D.b.x,y:D.b.y-150,t:.7,s:'Né!',c:'#bfeee0'});return}
  if(k==='r'){D.cho.push(['r',N(2)]);return}
  if(['a','k','d','e','w','s','p','tr','tb','th','te'].includes(k))D.cho.push(e.slice(1))}
 // đòn đối thủ ra trong lúc bị vách trận ngăn cách: trừ vào độ bền trận; đứng cạnh tường đất của mình thì phá tường
@@ -221,6 +223,29 @@ function duDien(G,e){   // chạy trong bóng: ra đúng chiêu đối thủ v�
 function duTrungGia(b,d,o){const D=b.lk;if(!D)return;if(D.dang){guiD(D,'r',soR(d));duGhi(D.toi,'phan',0);return}if(!b.an){TGT.b=b;TGT.t=6}if(o.dot)return;elReveal();if(P.dh>0)P.dh=0;b.fl=.13;SFX.play(o.heavy?'hitH':'hit');if(b.an)return;dust(b.x,b.y-2,o.heavy?5:3,0,0,50);
  if(!o.el){const f=floats;floats=[];const c=b.ccImm;b.ccImm=9;try{if(EL.hoa)fxPlay('hoa',0,b.x,b.y-40,170,.4);if(EL.bang)fxPlay('bang',0,b.x,b.y-40,140,.35);if(EL.am){fxPlay('am',1,b.x,b.y-40,140,.35);amAdd(b)}if(EL.quang){fxPlay('quang',1,b.x,b.y-40,125,.3);if(Math.random()<BL_P*elPow('quang'))blind(b,BL_T)}}finally{floats=f;b.ccImm=c}}}
 function duGhi(T,k,d,cm){const q=T[k]||(T[k]={d:0,n:0,cm:0});q.d+=d;q.n++;if(cm)q.cm++}
+// ===== Hộ Thể Linh Khí (đấu chỉ số thật và đánh tự do) =====
+// Khiên dày bằng Sinh Lực tối đa, đỡ 80% mỗi đòn. 4 giây không trúng đòn thì hồi lại trong 3 giây, tốn 25% Linh Khí cho một lần đầy. Vỡ: Phá Thể, khựng 0,8 giây; 6 giây sau tự tụ lại một nửa, tốn 15% Linh Khí (hết Linh Khí thì không tụ được).
+// Giảm dồn đòn: các đòn trúng liên tiếp chỉ còn 100 / 85 / 70 / 55 / 40%, nghỉ 1,5 giây thì về 100%. Một chiêu nhiều nhịp chỉ tính là một đòn.
+// Phản công: né hoàn hảo thì đòn kế trong 2,5 giây +30%, lên khiên gấp đôi. Tuyệt cảnh: lần đầu xuống dưới 30% máu thì đẩy lùi đối thủ, bất khả xâm phạm 1,5 giây.
+const KT_DO=.8,KT_CHO=4,KT_VO=6,KT_HOI=3,KT_MP=.25,KT_DON=[1,.85,.7,.55,.4],KT_TRAN=k=>k==='danh'?.12:KPD[k]&&KPD[k].ult?.3:.2;   // KT_TRAN: cả chiêu (mọi nhịp gộp lại, tính trên khiên lẫn máu) không vượt quá phần này của Sinh Lực tối đa
+const ktCo=S=>S.kt||(S.kt={v:ST.hp,max:ST.hp,br:-1e9,last:-1e9,n:0,nl:-1e9,k:'',tc:0,inv:-1e9,fl:0,ra:0,vo:0});
+function ktDo(D,G,h,d){   // d: sát thương sau Phòng Thủ; trả về phần còn lại vào Sinh Lực (-1: bất khả xâm phạm)
+ const S=D.s,K=ktCo(S),now=performance.now();if(now<K.inv)return -1;let bk=1;
+ if(!h.dot){const moi=h.k==='danh'||h.k!==K.k||now-K.nl>600;if(moi)K.tg=0;if(now-K.nl>1500)K.n=0;else if(moi)K.n++;K.nl=now;K.k=h.k;d*=KT_DON[Math.min(4,K.n)];
+  if(G.phan>now){d*=1.3;bk=1.54;if(!G.phanK||G.phanK===h.k)G.phanK=h.k;else G.phan=0}K.last=now}
+ if(h.dot)d=Math.min(d,ST.hp*.03);else{d=Math.max(0,Math.min(d,ST.hp*KT_TRAN(h.k)-K.tg));K.tg+=d}
+ if(K.v>0){const x=Math.min(K.v/bk,d*KT_DO);K.v-=x*bk;d-=x;K.fl=.18;if(K.v<=.5){K.v=0;K.br=now;K.vo=.5;K.cv=(K.cv||0)+1;S.choang=Math.max(S.choang,.8);P.atk=P.rec=P.dash=0;if(!(P.ks&&KPD[P.ks.k]&&KPD[P.ks.k].ult))P.ks=null;floats.push({x:P.x,y:P.y-175,t:1.3,s:'Phá Thể!',c:'#9fe8ff',big:1});SFX.play('shatter');shake(6,.3)}}
+ return Math.max(0,soR(d))}
+function ktCuu(D){   // Tuyệt cảnh: mỗi trận một lần
+ const K=ktCo(D.s);if(K.tc||P.hp>=ST.hp*.3)return;K.tc=1;P.hp=Math.max(P.hp,soR(ST.hp*.05));K.inv=performance.now()+1500;floats.push({x:P.x,y:P.y-190,t:1.4,s:'Tuyệt Cảnh!',c:'#ffd84a',big:1});SFX.play('voidBurst');kpWave(P.x,P.y-8,220,'#ffd84a',{lw:8});for(const q of soDich())guiD(q,'b',soR(P.x),soR(P.y))}
+function ktTick(S,dt){const K=S.kt;if(!K)return;const now=performance.now();if(K.fl>0)K.fl-=dt;if(K.vo>0)K.vo-=dt;K.max=ST.hp;if(K.v>K.max)K.v=K.max;
+ if(K.v<=0&&now-K.br>=KT_VO*1000&&P.mp>=ST.mp*.15&&P.ko<=0){P.mp-=ST.mp*.15;K.v=K.max*.5;K.br=-1e9;K.fl=.4;floats.push({x:P.x,y:P.y-175,t:1,s:'Tụ khí hộ thể',c:'#9fe8ff'});SFX.play('absorb');return}
+ if(now-K.last<KT_CHO*1000||now-K.br<KT_VO*1000||K.v>=K.max)return;const m=Math.min(K.max/KT_HOI*dt,K.max-K.v),c=ST.mp*KT_MP*m/K.max;if(P.mp<c)return;P.mp-=c;K.v+=m}
+const ktPt=()=>{const S=DU?DU:TU;if(DU&&DU.m)return -1;const K=S.kt;return K?soR(Math.max(0,K.v/K.max)*100):-1};
+function ktVe(p,f,fl,vo){if(f<=0&&!(vo>0))return;const x=p.x,y=p.y-54,q=vo>0?1+(.5-vo)*1.4:1+.02*Math.sin(t0*4),a=vo>0?vo*1.6:.16+.34*f+(fl>0?.35:0);ctx.save();ctx.globalCompositeOperation='lighter';ctx.globalAlpha=Math.min(1,a);
+ const g=ctx.createRadialGradient(x,y,24,x,y,72*q);g.addColorStop(0,'rgba(90,190,255,0)');g.addColorStop(.72,'rgba(90,190,255,.16)');g.addColorStop(1,'rgba(150,230,255,.75)');ctx.fillStyle=g;ctx.beginPath();ctx.ellipse(x,y,56*q,72*q,0,0,6.2832);ctx.fill();ctx.lineWidth=2;ctx.strokeStyle='#bff2ff';ctx.stroke();ctx.restore()}
+const ktThanh=(x,y,f)=>{ctx.fillStyle='rgba(8,14,18,.85)';ctx.fillRect(x-27,y,54,5);ctx.fillStyle='#6fd0ff';ctx.fillRect(x-26,y+1,52*Math.max(0,Math.min(1,f)),3)};
+{const _f=elemFront;elemFront=function(){_f();if(SG)return;const S=DU||TU,K=S.kt;if(!K||DU&&DU.m||P.ko>0||!DU&&performance.now()-TU.danh>20000)return;ktVe(P,K.v/K.max,K.fl,K.vo);ktThanh(P.x,P.y-SH-10,K.v/K.max)}}
 // ===== mình nhận đòn =====
 const DU_TT=['phuStk','burn','kdot','slow','slowK','slowE','par','frz','rootT','link','iceT','brkT','wkT','blind','amN','amT','ccImm'];
 function duChiu(D,G,dt){const M=G.M,L=G.don.splice(0),b=D.b,S=D.s;let ne=0;
@@ -234,8 +259,9 @@ function duChiu(D,G,dt){const M=G.M,L=G.don.splice(0),b=D.b,S=D.s;let ne=0;
   if(KC.on&&KC.hp>0){const q=h.dot?Math.max(1,soR(d)):takeDmg(d*amCut(b),1e12);KC.hp-=q;KC.fl=.18;o.do=1;SFX.play('hit');floats.push({x:P.x+(Math.random()-.5)*30,y:P.y-130,t:.7,s:'🛡 -'+q,c:'#ffd84a'});continue}
   if(!h.dot){const h0=P.hp;D.dang=1;const at=b.atk;b.atk=1e12;let ch;try{ch=elBeforeHurt(d,b.x,b.y)}finally{D.dang=0;B=b;b.atk=at}if(ch){o.do=1;o.d+=Math.max(0,h0-P.hp);continue}}
   d=h.dot?Math.max(1,soR(d)):takeDmg(d*amCut(b),1e12);
+  if(!D.m){d=ktDo(D,G,h,d);if(d<0){o.do=1;continue}}
   const sh=P.gShield>0?Math.min(soR(P.gShield),d):0;if(sh){P.gShield=Math.max(0,P.gShield-sh);floats.push({x:P.x+26,y:P.y-120,t:.8,s:'Khiên -'+sh,c:'#c8d0e0'})}
-  const dm=d-sh;P.hp=Math.max(0,P.hp-dm);o.d+=dm;o.cm|=cm;
+  const dm=d-sh;P.hp=Math.max(0,P.hp-dm);o.d+=dm;o.cm|=cm;if(!D.m)ktCuu(D);
   if(dm>0)floats.push({x:P.x+(Math.random()-.5)*20,y:P.y-140,t:cm?1:.8,s:'-'+dm,c:h.dot?'#ff9a6a':'#ff7a7a',big:cm?1:0});
   if(h.dot)continue;
   if(EL.kim)ES.kimHit=.4;if(EL.thuy){ES.thuyHit=.45;ES.thuyFlip=b.x>P.x}
@@ -272,7 +298,7 @@ function duTick(dt){const D=DU,now=performance.now();const th=Math.min(.25,(now-
  if(D.t>=0){const q=Math.max(0,DU_T-D.t);setTxt($('soGio'),Math.floor(q/60)+':'+String(Math.floor(q%60)).padStart(2,'0'))}
  for(const k of ['choang','mien','nang','do'])if(D[k]>0)D[k]-=dt;if(D.choang>0){P.hurt=Math.max(P.hurt,.12);P.kx=P.ky=0}
  if(D.kb){const k=D.kb,m=k.v*Math.max(0,k.t/.16)*dt,ox=P.x,oy=P.y;P.x+=k.x*m;P.y+=k.y*m;resolve(P,ox,oy,0);k.t-=dt;if(k.t<=0)D.kb=null}
- plTick(dt);
+ plTick(dt);if(!D.m){ktCo(D);if(D.t>=0)ktTick(D,dt)}
  if(P.hp>D.hpT)P.hp=D.hpT+(P.hp-D.hpT)*DU_HOI[D.m];   // hồi máu trong trận yếu đi như sát thương
  const b=D.b;AN=AO.t>0||stealthOn()||phuHide();duGuiDo(D);gNhip(D,dt,now);
  D.hpT=P.hp;if(b.an){TGT.b=null;TGT.t=0;TGT.lock=0}else{TGT.b=b;TGT.t=6;TGT.lock=1}
@@ -291,7 +317,10 @@ function lkDongHet(){for(const L of LKS.slice())lkDong(L)}
 function lkTin(L,txt){let e;try{e=JSON.parse(txt)}catch(_){return}if(!Array.isArray(e)||typeof e[0]!=='string'||e[0][0]!=='f')return;const [sid,n]=e[0].slice(1).split(':'),v=L.r.v;if(v.sid&&(sid!==v.sid||Math.abs(n-v.n)>40))return;   // bỏ tin cũ còn sót từ lần trước
  if(e[1]==='z'){L.thu=-1e9;L.cho=[];if(e[2]===MANG.uid){banner.s='Đánh bại '+v.ten+'!';banner.t=2.6;SFX.play('grand')}return}
  duNhanChung(L,e)}
-function lkNhip(dt){const now=performance.now(),S=TU;AN=AO.t>0||stealthOn()||phuHide();
+function lkNhip(dt){const now=performance.now(),S=TU;
+ if(S.kt){ktTick(S,dt);if(now-S.danh>20000)S.kt=null}
+ if(now-S.danh<8000&&S.hpT>0&&P.hp>S.hpT)P.hp=S.hpT+(P.hp-S.hpT)*DU_HOI[0];   // đang đánh nhau: đan, hút máu, hồi máu chỉ còn một nửa
+ AN=AO.t>0||stealthOn()||phuHide();
  for(const L of LKS.slice()){const r=L.r,d=soThay.includes(r)?Math.hypot(r.v.x-P.x,r.v.y-P.y):1e9;if(d>LK_XA*1.25||r.v.dau||!r.G)lkDong(L)}
  if(scene==='wild'&&!FD.to&&!P.lock)for(const r of soThay){if(LKS.length>=LK_MAX)break;if(r.G&&!r.v.dau&&Math.hypot(r.v.x-P.x,r.v.y-P.y)<LK_XA&&!LKS.some(L=>L.r===r))lkMo(r)}
  for(const k of ['choang','mien','nang','do'])if(S[k]>0)S[k]-=dt;if(!LKS.length){S.kb=null;return}
@@ -301,8 +330,8 @@ function lkNhip(dt){const now=performance.now(),S=TU;AN=AO.t>0||stealthOn()||phu
   if(TGT.b===b){if(!co){TGT.b=null;TGT.t=0;TGT.lock=0}else if(TGT.lock){L.thu=Math.max(L.thu,now-9000);b.hid=0}}
   const F=L.G.s[SO_I.FORMS];if(F.some(f=>now-f.moi>12000))L.G.s[SO_I.FORMS]=F.filter(f=>now-f.moi<=12000);
   if(L.gd&&now-L.don>20000){L.don=now;L.gd=0;mangXoa('dau/'+L.id+'/'+MANG.uid)}}
- ngCong();
- if(P.hp<=0&&P.ko<=0&&!TU.ve&&S.ke){const k=S.ke;P.hp=0;P.ko=KO_T;P.hurt=P.atk=P.dash=P.skill=P.rec=0;P.ks=null;S.choang=0;S.kb=null;TU.ve=1;if(phDang())phThu('');for(const L of LKS)guiD(L,'z',k.r.uid);banner.s='Bị '+k.r.v.ten+' đánh bại';banner.t=2.6;floats.push({x:P.x,y:P.y-150,t:1.5,s:'Gục ngã!',c:'#ff7a7a'});SFX.play('kill');shake(6,.35)}
+ S.hpT=P.hp;ngCong();
+ if(P.hp<=0&&P.ko<=0&&!TU.ve&&S.ke){const k=S.ke;P.hp=0;P.ko=KO_T;P.hurt=P.atk=P.dash=P.skill=P.rec=0;P.ks=null;S.choang=0;S.kb=null;S.kt=null;TU.ve=1;if(phDang())phThu('');for(const L of LKS)guiD(L,'z',k.r.uid);banner.s='Bị '+k.r.v.ten+' đánh bại';banner.t=2.6;floats.push({x:P.x,y:P.y-150,t:1.5,s:'Gục ngã!',c:'#ff7a7a'});SFX.play('kill');shake(6,.35)}
  }
 // kq: 1 thắng · 2 thua · 3 hoà
 function duXong(kq,ly){const D=DU;if(!D)return;const lan=!D.xong;D.xong=kq;D.ly=ly||'';if(lan){D.het=performance.now();D.lau=Math.max(0,D.t);

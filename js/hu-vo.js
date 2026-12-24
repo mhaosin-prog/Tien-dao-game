@@ -1,9 +1,9 @@
 // Hư Vô Pháp Tắc: người giác ngộ Quy Tắc Vô (0,1% mỗi lần khai mở thành công)
 // 1) cảnh khai mở riêng: trời tối sầm, lỗ đen nuốt linh khí rồi vỡ tung, chữ "Hư Vô Pháp Tắc · Giáng Thế"
 // 2) hào quang thường trực: hạt hư vô xoay quanh người, chạy để lại vệt bóng
-// 3) nội tại: đòn đánh bỏ qua 30% phòng thủ, thỉnh thoảng xé không gian xuyên toàn bộ; hạ yêu thú thì Thôn Phệ hút lại linh khí
+// 3) nội tại: đòn đánh bỏ qua 15% phòng thủ, thỉnh thoảng xé không gian xuyên toàn bộ; hạ yêu thú thì Thôn Phệ hút lại linh khí
 const VOID_IMG={hole:loadImg('fx/void-hole.webp'),ab:loadImg('fx/void-absorb.webp'),rift:loadImg('fx/void-rift.webp'),mote:loadImg('fx/void-mote.webp')};
-const VOID_PIERCE=.3,VOID_PROC=.12,VOID_CD=.8,VOID_DEV=.06,VOID_DEV_BOSS=.25;
+const VOID_PIERCE=.15,VOID_PROC=.12,VOID_CD=.8,VOID_DEV=.06,VOID_DEV_BOSS=.25;
 let VS={proc:0,cd:0,fx:[],motes:[],trail:[],fly:[],tr:0,cine:null};
 const hasVoid=()=>P.law==='vo';
 const voidOn=()=>hasVoid()&&P.lv>=1;
