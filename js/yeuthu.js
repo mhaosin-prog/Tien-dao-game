@@ -41,6 +41,9 @@ function ytCall(sp){   // gọi yêu thú để thử (bảng quản trị)
  const g={ar:'',m:[],one:1};YG.push(g);yFill(g,sp,x,y,Math.max(1,Math.min(12,P.lv||1)));return 'Đã gọi '+YT[sp].n+' · Tầng '+Math.max(1,P.lv||1)}
 for(const b of BOARS.filter(b=>!b.yt&&!b.wolf&&!b.boss&&!b.guard))boarSpot(b);   // xếp lại bầy lợn: đủ con yếu ở ven rừng
 // ===== trạng thái xấu trên người chơi =====
+// người chơi đang ở trong vòm kín · điểm này nằm trong vòm kín (Kim Cang Hộ Trận, tran2.js viết lại hai hàm này)
+function plKin(){return false}
+function kinAt(x,y){return false}
 function plDot(k,t,dps){if(P.ko>0)return;P.dots=P.dots||{};const o=P.dots[k];if(!o)floats.push({x:P.x,y:P.y-168,t:1,s:k==='doc'?'Trúng độc!':'Bén lửa!',c:k==='doc'?'#b8e83a':'#ff9a4a'});P.dots[k]={t:Math.max(t,o?o.t:0),dps:Math.max(dps,o?o.dps:0),tk:o?o.tk:0}}
 function plFree(s){if(!(P.webT>0))return;P.webT=0;floats.push({x:P.x,y:P.y-160,t:.9,s,c:'#bfeee0'});kpBurst('khoi',P.x,P.y-20,5,120,{r:24})}
 function plWeb(t){P.webT=t*(typeof ccMul==='function'?ccMul():1);P.moving=0;floats.push({x:P.x,y:P.y-165,t:1.2,s:'Dính lưới! Phóng để thoát',c:'#e0d0ff',big:1})}
@@ -57,7 +60,7 @@ function yLand(p){const R=yR[p.k],hit=inOv(P.x,P.y,p.x,p.y,R,.62);
  else{if(hit){mHurt(p.b,p.dmg,p.x,p.y-1);plDot('lua',2.5,p.b.atk*.14)}YZ.push({k:'lua',x:p.x,y:p.y,t:0,D:2,b:p.b,tk:0});kpBurst('tan',p.x,p.y-8,10,240,{r:30})}}
 function yWorld(dt){
  for(let i=YP.length-1;i>=0;i--){const p=YP[i];p.t+=dt;if(p.t>=p.D){YP.splice(i,1);yLand(p)}}
- for(let i=YZ.length-1;i>=0;i--){const z=YZ[i];z.t+=dt;z.tk-=dt;if(z.t>=z.D){YZ.splice(i,1);continue}if(z.k==='to'){if(z.t>.3&&P.ko<=0&&!dashInv()&&inOv(P.x,P.y,z.x,z.y,58,.62)){if(P.ks&&KPD[P.ks.k]&&(kEls(KPD[P.ks.k])||[]).includes('hoa')){YZ.splice(i,1);kpBurst('tan',z.x,z.y-8,14,240,{r:44})}else P.slT=Math.max(P.slT||0,.15)}continue}
+ for(let i=YZ.length-1;i>=0;i--){const z=YZ[i];z.t+=dt;z.tk-=dt;if(z.t>=z.D){YZ.splice(i,1);continue}if(z.k==='to'){if(z.t>.3&&P.ko<=0&&!dashInv()&&!plKin()&&inOv(P.x,P.y,z.x,z.y,58,.62)){if(P.ks&&KPD[P.ks.k]&&(kEls(KPD[P.ks.k])||[]).includes('hoa')){YZ.splice(i,1);kpBurst('tan',z.x,z.y-8,14,240,{r:44})}else P.slT=Math.max(P.slT||0,.15)}continue}
   if(z.tk<=0&&P.ko<=0&&!dashInv()&&inOv(P.x,P.y,z.x,z.y,yR[z.k],.62)){z.tk=.5;plDot(z.k,z.k==='doc'?2.5:1.6,z.b.atk*(z.k==='doc'?.1:.13))}}}
 const yMark=(x,y,r,k,c='255,70,40')=>{ctx.save();ctx.fillStyle='rgba('+c+',.16)';ctx.beginPath();ctx.ellipse(x,y,r,r*.62,0,0,7);ctx.fill();ctx.fillStyle='rgba('+c+',.3)';ctx.beginPath();ctx.ellipse(x,y,r*k,r*.62*k,0,0,7);ctx.fill();ctx.strokeStyle='rgba('+c+',.8)';ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(x,y,r,r*.62,0,0,7);ctx.stroke();ctx.restore()};
 function yWeb(x,y,S,a,rot=0,f=.62){const im=YT.nhen.im;if(!im.complete||a<=0)return;ctx.save();ctx.globalAlpha=a;ctx.translate(x,y);ctx.scale(1,f);ctx.rotate(rot);ctx.drawImage(im,2*YC,7*YC,YC,YC,-S/2,-S/2,S,S);ctx.restore()}
@@ -112,7 +115,7 @@ function yHit(b,r,m,sx,sy,o){if(b.hitD||Math.hypot(P.x-b.x,(P.y-b.y)*1.2)>r)retu
 function yBrood(b){ySay(b,'Nhện con!','#e0d0ff');kpBurst('khoi',b.x,b.y-20,8,200,{r:40});for(let i=0;i<3;i++){const a=i*2.09+Math.random(),o=Object.assign(newBoar(b.x+Math.cos(a)*34,b.y+Math.sin(a)*24),{yt:'con',g:b.g,hx:b.hx,hy:b.hy,face:1,h:0,st:'chase',cd:.5+i*.35});if(!walkOK(o.x,o.y,1)){o.x=b.x;o.y=b.y}setBoarLv(o,b.lv);b.g.m.push(o);BOARS.push(o)}}
 const LCR=205,lMouth=b=>[b.x+(b.cx||0)*30*b.sc,b.y-40*b.sc+(b.cy||0)*12];
 const yLead=(b,k)=>{b.tx=P.x+(P.moving?V[P.dir][0]*60*k:0);b.ty=P.y+(P.moving?V[P.dir][1]*46*k:0)};
-const plPull=(x,y,s)=>{if(dashInv())return;const dx=x-P.x,dy=y-P.y,n=Math.hypot(dx,dy)||1,ox=P.x,oy=P.y,m=Math.min(n,s);P.x+=dx/n*m;P.y+=dy/n*m;resolve(P,ox,oy,0)};
+const plPull=(x,y,s)=>{if(dashInv()||plKin())return;const dx=x-P.x,dy=y-P.y,n=Math.hypot(dx,dy)||1,ox=P.x,oy=P.y,m=Math.min(n,s);P.x+=dx/n*m;P.y+=dy/n*m;resolve(P,ox,oy,0)};
 const YAI={
  nhen(b,dt,dx,dy,d,mv,step,look){switch(b.st){
   case 'nweb':look();if(b.tt>.25)yLead(b,1);if(b.tt<=0){yThrow('to',b,b.tx,b.ty,.5,60,0);b.st='chase';b.skCd=5+Math.random()*2;b.cd=.5;SFX.play('swing',.6)}break;
@@ -134,9 +137,9 @@ const YAI={
    if(b.tt<=0){if(b.got){yLock(b,dx,dy);ySet(b,'lbre',.62)}else{b.st='chase';b.cd=.9}b.skCd=3.6+Math.random()*1.4;b.got=0}break}
   case 'lbre':if(b.tt>.3)yLock(b,dx,dy);if(b.tt<=0){ySet(b,'lcone',1,{ck:0});SFX.play('absorb')}break;
   case 'lcone':{b.ck-=dt;const A=Math.atan2(b.cy,b.cx),m=lMouth(b);for(let i=0;i<4;i++)if(Math.random()<dt*38)kpBurst(i<3?'bang':'khoi',m[0]+Math.cos(A+(Math.random()-.5))*(30+Math.random()*140),m[1]+30+Math.sin(A+(Math.random()-.5))*(20+Math.random()*110),1,120,{r:14});
-   if(b.ck<=0){b.ck=.3;const px=P.x-b.x,py=(P.y-b.y)*1.25,q=Math.hypot(px,py);let da=Math.atan2(py,px)-A;da=Math.atan2(Math.sin(da),Math.cos(da));if(q<LCR&&Math.abs(da)<(q<60?1.1:.58)&&P.ko<=0&&!dashInv()){mHurt(b,b.atk*.42,b.x,b.y);P.slT=Math.max(P.slT||0,1.4)}}
+   if(b.ck<=0){b.ck=.3;const px=P.x-b.x,py=(P.y-b.y)*1.25,q=Math.hypot(px,py);let da=Math.atan2(py,px)-A;da=Math.atan2(Math.sin(da),Math.cos(da));if(q<LCR&&Math.abs(da)<(q<60?1.1:.58)&&P.ko<=0&&!dashInv()){mHurt(b,b.atk*.42,b.x,b.y);if(!plKin())P.slT=Math.max(P.slT||0,1.4)}}
    if(b.tt<=0){b.st='chase';b.cd=1.3+Math.random()*.5}break}
-  case 'lshell':b.hp=Math.min(b.max,b.hp+b.max*(b.tc?.01:.05)*dt);if(b.tt<=0){kpBurst('bang',b.x,b.y-24,18,340,{r:60});kpWave(b.x,b.y-4,140,'#8fdcff',{lw:10});SFX.play('shatter');if(P.ko<=0&&inOv(P.x,P.y,b.x,b.y,140,.62)){mHurt(b,b.atk*1.1,b.x,b.y);P.slT=2}b.st='chase';b.cd=.8}break;
+  case 'lshell':b.hp=Math.min(b.max,b.hp+b.max*(b.tc?.01:.05)*dt);if(b.tt<=0){kpBurst('bang',b.x,b.y-24,18,340,{r:60});kpWave(b.x,b.y-4,140,'#8fdcff',{lw:10});SFX.play('shatter');if(P.ko<=0&&inOv(P.x,P.y,b.x,b.y,140,.62)){mHurt(b,b.atk*1.1,b.x,b.y);if(!plKin())P.slT=2}b.st='chase';b.cd=.8}break;
   default:look();if(d>95&&d<270&&!(b.skCd>0)&&b.cd<=0){yLock(b,dx,dy);ySet(b,'ltele',.66*yLate(b),{len:285});return}
    if(d<150&&b.cd<=0){yLock(b,dx,dy);ySet(b,'lbre',.8*yLate(b));return}
    if(d>88){const f=Math.floor(b.t*9)%4;mv(dx,dy,f===1||f===2?150:24)}}},
@@ -186,7 +189,7 @@ const YAI={
   default:{const i=g.m.indexOf(b),a=i/g.m.length*6.283+g.rot,R=178,tx=P.x+Math.cos(a)*R,ty=P.y+Math.sin(a)*R*.68,ex=tx-b.x,ey=ty-b.y,e=Math.hypot(ex,ey);if(e>8){mv(ex,ey,Math.min(235,60+e*2.4));if(e>70)b.dir=boarDir(ex,ey),b.face=ex<0?-1:1;else look()}else look()}}},
  cao(b,dt,dx,dy,d,mv,step,look){const g=b.g;switch(b.st){
   case 'cill':look();if(b.tt<=0){yClone(b);b.st='chase';b.cd=.7}break;
-  case 'cmez':look();if(b.tt<=0){b.st='chase';b.cd=.9;b.mzCd=9+Math.random()*3;if(P.ko<=0&&!dashInv()&&inOv(P.x,P.y,b.x,b.y,250,.62)){P.mezT=1.5;floats.push({x:P.x,y:P.y-168,t:1.3,s:'Mê hoặc! Đi ngược hướng',c:'#d0a0ff',big:1});SFX.play('hurt')}else if(P.ko<=0)floats.push({x:P.x,y:P.y-160,t:.8,s:'Thoát mê hoặc',c:'#bfeee0'});kpWave(b.x,b.y-4,250,'#b478ff',{lw:12})}break;
+  case 'cmez':look();if(b.tt<=0){b.st='chase';b.cd=.9;b.mzCd=9+Math.random()*3;if(P.ko<=0&&!dashInv()&&!plKin()&&inOv(P.x,P.y,b.x,b.y,250,.62)){P.mezT=1.5;floats.push({x:P.x,y:P.y-168,t:1.3,s:'Mê hoặc! Đi ngược hướng',c:'#d0a0ff',big:1});SFX.play('hurt')}else if(P.ko<=0)floats.push({x:P.x,y:P.y-160,t:.8,s:'Thoát mê hoặc',c:'#bfeee0'});kpWave(b.x,b.y-4,250,'#b478ff',{lw:12})}break;
   case 'ctele':if(b.tt>.18){yLock(b,dx,dy);b.len=Math.min(300,d+40)}if(b.tt<=0){ySet(b,'cpounce',.36,{sx:b.x,sy:b.y});SFX.play('snort')}break;
   case 'cpounce':{const k=1-b.tt/b.tt0;b.jz=Math.sin(Math.min(1,k)*Math.PI)*42;step(b.cx*b.len/.36*dt,b.cy*b.len/.36*dt);if(k>.35)yHit(b,60,1.2);if(b.tt<=0){b.jz=0;dust(b.x,b.y-2,5,0,0,50,1);b.st='chase';b.cd=1.9+Math.random()*.8}break}
   default:look();

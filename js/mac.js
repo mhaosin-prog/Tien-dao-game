@@ -33,15 +33,15 @@ function macTick(dt){
  case 'mtele':if(b.tt>.16)yLock(b,dx,dy);if(b.tt<=0){ySet(b,'mbite',.42);SFX.play('snort')}break;
  case 'mbite':if(k<.6)mvs(b.cx,b.cy,520*(1-k));if(k>.12&&k<.75)yHit(b,112,1.25,b.x,b.y);if(b.tt<=0){b.st='chase';b.cd=1.3*mP2(b)}break;
  case 'ink':look();if(b.tt<=0){const n=b.p2?5:3;for(let i=0;i<n;i++){const a=i*2.4+Math.random(),r=i?90+Math.random()*120:0,lead=P.moving?V[P.dir]:[0,0];MB.push({x0:b.x+b.face*70,y0:b.y-170,x:P.x+lead[0]*60*(i?0:1)+Math.cos(a)*r,y:P.y+lead[1]*46*(i?0:1)+Math.sin(a)*r*.65,t:-i*.09,D:.75,b})}SFX.play('swing');ySet(b,'rest',.6*mP2(b))}break;
- case 'coilt':{b.cxp=P.x;b.cyp=P.y;if(b.tt<=0){b.x=b.cxp;b.y=b.cyp;ySet(b,'coil',b.p2?2.3:2.8,{R:205,in:1});b.zy=b.y-120;SFX.play('snort')}break}
+ case 'coilt':{b.cxp=P.x;b.cyp=P.y;if(b.tt<=0&&plKin()){ySet(b,'daze',2.4);b.zy=0;mSay(b,'Siết hụt!');break}if(b.tt<=0){b.x=b.cxp;b.y=b.cyp;ySet(b,'coil',b.p2?2.3:2.8,{R:205,in:1});b.zy=b.y-120;SFX.play('snort')}break}
  case 'coil':{const R=b.R=205-135*Math.max(0,(k-.12)/.88);b.zy=b.y-R*.62;const px=P.x-b.x,py=P.y-b.y,q=Math.hypot(px/R,py/(R*.64)),a=Math.atan2(py/.64,px),gap=a>1.05&&a<2.25;
-   if(P.ko<=0&&!gap&&q>.74&&q<1.22){const s=q<1?.74:1.22,ox=P.x,oy=P.y;P.x=b.x+px/q*s;P.y=b.y+py/q*s;if(!walkDam(P.x,P.y)){P.x=ox;P.y=oy}}   // thân rắn chắn đường, chỉ khe giữa đầu và đuôi là hở
+   if(P.ko<=0&&!gap&&q>.74&&q<1.22&&!plKin()){const s=q<1?.74:1.22,ox=P.x,oy=P.y;P.x=b.x+px/q*s;P.y=b.y+py/q*s;if(!walkDam(P.x,P.y)){P.x=ox;P.y=oy}}   // thân rắn chắn đường, chỉ khe giữa đầu và đuôi là hở
    const inside=q<=1;if(!inside&&q>1.15&&k<.96){ySet(b,'daze',2.4);b.zy=0;mSay(b,'Siết hụt!');break}
    if(b.tt<=0){b.zy=0;if(inside&&P.ko<=0){const h=P.hp;P.dash=0;mHurt(b,b.atk*2,b.x,b.y-1,.7);if(P.hp<h)floats.push({x:P.x,y:P.y-168,t:1.1,s:'Bị siết!',c:'#ff9ab0',big:1});shake(6,.3);b.st='chase';b.cd=1.2}else ySet(b,'daze',2.4)}break}
  case 'roar':if(b.tt<=0){b.st='waves';b.tt=b.tt0=b.p2?4.4:3.1}break;
  case 'waves':look();if(b.tt<=0){b.st='chase';b.cd=.8}break;
  case 'dive':if(b.tt<=0){b.hid=1;mSplash(b.x,b.y,200);const a=Math.random()*6.283;let x=P.x+Math.cos(a)*90,y=P.y+Math.sin(a)*60;if(!mIn(x,y,-90)){x=P.x+(DBZ.x-P.x)*.3;y=P.y+(DBZ.y-P.y)*.3}b.x=x;b.y=y;ySet(b,'whirl',b.p2?2.8:3.3)}break;
- case 'whirl':{const R=250;if(P.ko<=0&&P.dash<=0&&d<R){const f=(60+95*k)*dt,n=Math.hypot(dx,dy)||1,ox=P.x,oy=P.y;if(n>12){P.x-=(dx/n+dy/n*.5)*f;P.y-=(dy/n-dx/n*.5)*f;resolve(P,ox,oy,0)}}
+ case 'whirl':{const R=250;if(P.ko<=0&&P.dash<=0&&d<R&&!plKin()){const f=(60+95*k)*dt,n=Math.hypot(dx,dy)||1,ox=P.x,oy=P.y;if(n>12){P.x-=(dx/n+dy/n*.5)*f;P.y-=(dy/n-dx/n*.5)*f;resolve(P,ox,oy,0)}}
    if(b.tt<=0){b.hid=0;look();mSplash(b.x,b.y,260);if(P.ko<=0&&d<112){mHurt(b,b.atk*1.8,b.x,b.y,.5);ySet(b,'rest',.8)}else{ySet(b,'daze',2.6);mSay(b,'Táp hụt!')}}break}
  case 'molt':if(b.tt<=0){const o=Object.assign(newBoar(b.x,b.y),{yt:'xac',g:{m:[]},face:b.face,h:0,st:'xsit',life:10,hx:b.x,hy:b.y});setBoarLv(o,12);o.sc=1;BOARS.push(o);b.p2=1;b.hid=1;mSplash(b.x,b.y,200);if(TGT.b===b){TGT.b=o;TGT.lock=0}const a=Math.atan2(P.y-b.y,P.x-b.x),c=[a,a+1,a-1,a+3].map(z=>[P.x+Math.cos(z)*230,P.y+Math.sin(z)*150]).find(z=>mIn(z[0],z[1],-60))||[DBZ.x,DBZ.y];b.x=c[0];b.y=c[1];ySet(b,'under',2.4)}break;
  case 'under':if(b.tt<=0){b.hid=0;look();mSplash(b.x,b.y,230);ySet(b,'wake',.8);mSay(b,'Cuồng Nộ!')}break;
@@ -65,8 +65,8 @@ function xacTick(dt){const b=B;boarStatus(dt);if(B!==b)B=b;b.t+=dt;if(b.fl>0)b.f
  A('mac-lan',2+(Math.random()<.5?1:0));if(Math.random()<.4)A('giao-chau',1);for(let i=0;i<4;i++)A('yeu-dan-1',1);A('linh-khoang',3);A(STONE_ID,60+((Math.random()*41)|0));if(Math.random()<.6)A('kdt-huyet-'+FG_P[(Math.random()*6)|0],1);if(Math.random()<.5)A('pdt-'+['loi','ho','dt'][(Math.random()*3)|0],1);ytBook(B,1)}}
 // ===== mực, sóng =====
 function macWorld(dt){if(P.inkT>0)P.inkT-=dt;if(P.ko>0)P.inkT=0;if(scene!=='dam')return;
- for(let i=MB.length-1;i>=0;i--){const m=MB[i];m.t+=dt;if(m.t<m.D)continue;MB.splice(i,1);if(P.ko<=0&&inOv(P.x,P.y,m.x,m.y,78,.62)){const h=P.hp;mHurt(m.b,m.b.atk*.75,m.x,m.y-1);if(P.hp<h)inkOn()}MZ.push({x:m.x,y:m.y,t:0,D:9});if(Math.hypot(m.x-P.x,m.y-P.y)<700)SFX.play('hit')}
- for(let i=MZ.length-1;i>=0;i--){const z=MZ[i];z.t+=dt;if(z.t>=z.D){MZ.splice(i,1);continue}if(P.ko<=0&&!dashInv()&&z.t>.25&&inOv(P.x,P.y,z.x,z.y,74,.62)){inkOn();P.slT=Math.max(P.slT||0,.2)}}
+ for(let i=MB.length-1;i>=0;i--){const m=MB[i];m.t+=dt;if(m.t<m.D)continue;MB.splice(i,1);if(P.ko<=0&&inOv(P.x,P.y,m.x,m.y,78,.62)){const h=P.hp;mHurt(m.b,m.b.atk*.75,m.x,m.y-1);if(P.hp<h)inkOn()}if(!kinAt(m.x,m.y))MZ.push({x:m.x,y:m.y,t:0,D:9});if(Math.hypot(m.x-P.x,m.y-P.y)<700)SFX.play('hit')}
+ for(let i=MZ.length-1;i>=0;i--){const z=MZ[i];z.t+=dt;if(z.t>=z.D){MZ.splice(i,1);continue}if(P.ko<=0&&!dashInv()&&!plKin()&&z.t>.25&&inOv(P.x,P.y,z.x,z.y,74,.62)){inkOn();P.slT=Math.max(P.slT||0,.2)}}
  for(let i=MW2.length-1;i>=0;i--){const w=MW2[i];w.t+=dt;if(w.t<=0)continue;const E=DBZ.r+90;w.x=DBZ.x-w.s*E+w.s*w.sp*w.t;if((w.x-DBZ.x)*w.s>E){MW2.splice(i,1);continue}
   if(!w.hit&&P.ko<=0&&Math.abs(P.x-w.x)<38&&Math.abs(P.y-w.gy)>w.g-14&&mIn(P.x,P.y,60)&&!dashInv()){w.hit=1;const h=P.hp;mHurt(w.b,w.b.atk*1.15,w.x-w.s*30,P.y,.35);if(P.hp<h){P.kx=w.s;P.ky=0}}}
  for(let i=E2MAC.length-1;i>=0;i--){E2MAC[i].t+=dt;if(E2MAC[i].t>.7)E2MAC.splice(i,1)}}

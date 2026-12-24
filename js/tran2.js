@@ -2,8 +2,8 @@
 // Khung chung (cắm kỳ, bật tắt, độ bền, linh thạch, khắc trận) ở tran.js; ở đây chỉ có tác dụng và hình vẽ riêng của từng trận.
 // Uy lực chỉ theo phẩm, chất lượng trận kỳ và độ cân của trận hình, không tính chỉ số người bày. Yêu thú tu vi cao hơn trận thì chịu ảnh hưởng ít hơn.
 // Mỗi mục TRK: tick mỗi khung · brain xen vào bộ não yêu thú (trả về true là đã xử lý xong khung này) · ground vẽ dưới đất · items vẽ theo chiều sâu.
-const T2={dome:{cx:.5,cy:.566,r:.408},cao:1.12,im:{}},trLv=f=>phLvN(f.p,f.q),TR_XX=/^(con|mac|xac)$/;
-// T2.dome: tâm chân vòm và bán kính trong ô ảnh; T2.cao: kéo nửa trên cao thêm
+const T2={dome:{cx:.5,cy:.566,r:.408},cao:1.12,vk:.6,im:{}},trLv=f=>phLvN(f.p,f.q),TR_XX=/^(con|mac|xac)$/;
+// T2.dome: tâm chân vòm và bán kính trong ô ảnh; T2.cao: kéo nửa trên cao thêm; T2.vk: phần sát thương mà vòm phải chịu
 const trLive=b=>b.st!=='dead'&&!b.fake&&b.st!=='ken'&&!b.inv&&!b.gone;
 // ===== ảnh xám đổi thành ảnh màu (trTo, tran.js): fx2.webp 8 hàng × 4 khung (0 sen, 1 băng, 2 sét, 3 khói dụ, 4 ma trơi, 5 mây sương, 6 vòm trúng đòn, 7 lá xoáy), mặt đất ở 0,92 chiều cao ô; lon.webp 2×2 (vòm, vòm nứt, băng dưới đất, vòng sương) =====
 const trAnh=(k,f)=>{const I=T2.im[k]||(T2.im[k]=loadImg('tran/'+f+'.webp'));return I.complete&&I.naturalWidth?I:null};
@@ -33,25 +33,66 @@ TRK.hoi={
  items(f,o){const near=trFlat(f,P.x,P.y)<70;o.push({y:near?Math.min(f.cy,P.y)-2:f.cy+1,f:()=>tr2Fx(0,f.on<.35?0:f.on<.7?1:2,f.c,f.cx,f.cy+16+Math.sin(f.t*1.7)*3,216+Math.sin(f.t*1.7)*6,f.on*.92)});   // đứng giữa trận thì đóa sen lớn nằm sau lưng, như tòa sen
   if(f.hu>.02)for(const s of [-1,1])o.push({y:P.y+s,f:()=>tr2Seq(7,TR_LA,f.t%1.1,.2,f.c,P.x,P.y+6,196,f.hu*(s<0?.95:.36),.8)})}};
 
-// ===== Kim Cang Hộ Trận: vòm đỡ đòn =====
-const trDome=()=>{for(const f of FORMS)if(f.k==='kim'&&f.act&&f.on>.3&&f.s===scene&&trIn(f,P.x,P.y,1.02))return f;return null};
-const trGoc=(f,x,y)=>Math.atan2((y-f.cy)/TR_EK,x-f.cx),trGon=(f,a)=>{if(f.W.length<9)f.W.push({a,t:0})};
+// ===== Kim Cang Hộ Trận: vòm kín =====
+// Vừa kích hoạt là hất văng mọi kẻ bên trong, trừ chủ trận nhãn (người bày trận). Từ đó thân xác, đòn đánh, chiêu thức từ ngoài đều dừng ở mặt vòm; muốn vào thì phải phá vỡ trận.
+// Mỗi khung, sau khi mọi yêu thú đã đi xong, trKin đặt con nào lấn vào trong ra lại sát mép vòm, bất kể nó đang chạy, bay, độn thổ, dịch chuyển hay tung tuyệt kỹ.
+const T2B={xa:44,vuon:46,qua:34,cao:50,nhen:50,coc:50,dieu:46,bao:50,con:30,heo:46,soi:48,da:44,mac:118,xac:96};   // nửa thân lúc đứng ngang, để đầu không thò vào vòm
+const trVom=(x,y)=>{for(const f of FORMS)if(f.k==='kim'&&f.act&&f.s===scene&&trIn(f,x,y,1.05))return f;return null},trDome=()=>trVom(P.x,P.y);
+plKin=function(){return !LTS.o&&!!trDome()};kinAt=function(x,y){return !!trVom(x,y)};
+const trGoc=(f,x,y)=>Math.atan2((y-f.cy)/TR_EK,x-f.cx),trGon=(f,a)=>{if(f.W.length<9)f.W.push({a,t:0})},trLech=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b));
+const trVe=(f,b,a)=>f.R*1.05+4+(12+(T2B[tcSp(b)]||46)*Math.abs(Math.cos(a)))*Math.min(1.8,b.sc||1);   // khoảng cách gần tâm nhất mà con b được đứng ở hướng a
+// chỗ đứng ngoài vòm gần hướng a nhất mà không vướng cây đá: quanh hướng cũ trước, rồi lùi xa dần, cuối cùng mới tìm khắp vòng; g: lùi thêm ra
+function trCho(f,b,a,g=0){const thu=(v,r)=>{const n=trVe(f,b,v)+g+r,x=f.cx+Math.cos(v)*n,y=f.cy+Math.sin(v)*n*TR_EK;return walkOK(x,y,1)?[x,y,v,n]:null};let q;
+ for(let r=0;r<11;r++)for(let i=0;i<13;i++)if(q=thu(a+(i&1?1:-1)*Math.ceil(i/2)*.17,r*32))return q;
+ for(let r=0;r<16;r+=2)for(let i=0;i<24;i++)if(q=thu(a+(i&1?1:-1)*Math.ceil(i/2)*.262,r*32))return q;
+ const n=trVe(f,b,a)+g;return [f.cx+Math.cos(a)*n,f.cy+Math.sin(a)*n*TR_EK,a,n]}
+// lúc vừa bật trận: hất văng
+function trHat(f){let n=0;for(const b of BOARS){if(b.st==='dead'||b.gone)continue;const d=trFlat(f,b.x,b.y),a=d>6?trGoc(f,b.x,b.y):Math.random()*6.283;if(d>=trVe(f,b,a))continue;const q=trCho(f,b,a,34);n++;
+  b.ki={f,t:0,d,a,v:trLech(q[2],a),n:q[3]};b.hid=0;b.di=null;b.du=null;b.kb=0;b.fl=.16;if(b.yt==='mac')b.zy=0;
+  if(b.yt!=='xac'&&b.st!=='tk'&&b.st!=='ken'){b.st='chase';b.tt=0;b.jz=0;b.inv=0;b.cd=Math.max(b.cd||0,1);b.stun=Math.max(b.stun||0,b.boss||b.tc?.5:1)}
+  if(n<7)floats.push({x:b.x,y:b.y-112*(b.sc||1)-(b.h||0),t:1.1,s:'Bật ra!',c:'#ffe9a0'})}
+ kpWave(f.cx,f.cy,f.R*1.75,'#ffe27a',{lw:28,L:.5});kpFlash(f.cx,f.cy-30,f.R*1.5,'#ffe27a',.25,.8);for(let i=0;i<12;i++)dust(f.cx+Math.cos(i*.524)*f.R,f.cy+Math.sin(i*.524)*f.R*TR_EK,2,Math.cos(i*.524)*120,Math.sin(i*.524)*70,40,1.3);if(n){shake(7,.35);SFX.play('hitH')}}
+// làn đánh e chạm vòm ở khoảng cách nào tính từ gốc làn: 0 là gốc nằm trong vòm, −1 là không chạm
+function trCat(f,x,y,a,L){const R=f.R*1.05,c=Math.cos(a),s=Math.sin(a)/TR_EK,X=x-f.cx,Y=(y-f.cy)/TR_EK,A=c*c+s*s,q=X*c+Y*s,C=X*X+Y*Y-R*R,D=q*q-A*C;if(C<0)return 0;if(D<=0||q>=0)return -1;const u=(-q-Math.sqrt(D))/A;return u<L?u:-1}
+// chiêu thức nhắm vào trong vòm: không hình thành được bên trong, sức mạnh dội vào mặt vòm (kz chờ tới đúng lúc nổ)
+function trQuet(f,dt){const R=f.R*1.05,In=(x,y)=>trFlat(f,x,y)<R,K=f.kz||(f.kz=[]),doi=(b,d,t)=>{if(b&&d>0)K.push({b,d,t})};
+ for(let i=YP.length-1;i>=0;i--){const p=YP[i],q=p.t/p.D,x=p.sx+(p.x-p.sx)*q,y=p.sy+(p.y-p.sy)*q;if(!In(x,y))continue;YP.splice(i,1);doi(p.b,p.dmg||p.b.atk*.5,0);trGon(f,trGoc(f,x,y));kpBurst('tan',x,y-40,8,200,{r:20})}
+ for(let i=UZ.length-1;i>=0;i--){const e=UZ[i];if(e.go)continue;if(e.k==='c'){if(In(e.x,e.y)){UZ.splice(i,1);if(e.m>.1)doi(e.b,e.b.atk*e.m,e.W-e.t)}}
+  else if(e.kc!==f){e.kc=f;const u=trCat(f,e.x,e.y,e.a,e.L);if(u<0)continue;if(e.m>.1)doi(e.b,e.b.atk*e.m,e.W-e.t+(e.v?u/e.v:0));if(u<50)UZ.splice(i,1);else e.L=u}}   // làn dài thì cụt lại ở mặt vòm
+ for(let i=UB.length-1;i>=0;i--){const e=UB[i];if(e.t<=0||!In(e.x,e.y))continue;UB.splice(i,1);kpBurst('tan',e.x,e.y-20,5,200,{r:20});if(e.k==='ho'){trGon(f,trGoc(f,e.x,e.y));doi(e.b,e.b.atk*e.m*.5,0)}}
+ for(let i=TCX.length-1;i>=0;i--){const e=TCX[i];if(e.k!=='nut'||e.go||e.nd||!e.b||e.b.x===undefined||e.kc===f)continue;const n=In(e.x,e.y);if(!n&&trCat(f,e.b.x,e.b.y,Math.atan2(e.y-e.b.y,e.x-e.b.x),Math.hypot(e.x-e.b.x,e.y-e.b.y))<=0){e.kc=f;continue}TCX.splice(i,1);if(n)doi(e.b,e.b.atk*e.m,e.W-e.t)}   // đất nứt lan tới vòm thì tắt, phía sau vòm được che
+ for(let i=MSK.length-1;i>=0;i--){const e=MSK[i];if(e.k!=='spike'&&e.k!=='fall'||e.g.hit&&e.k==='fall')continue;const n=In(e.x,e.y);if(!n&&!e.g.kin)continue;MSK.splice(i,1);if(e.k==='spike')e.g.kin=1;if(n)doi(e.src,e.dmg,e.k==='fall'?FALL_PRE+.3-e.t:.1-e.t)}
+ for(const L of [YZ,MZ])for(let i=L.length-1;i>=0;i--)if(In(L[i].x,L[i].y))L.splice(i,1);
+ for(let i=MB.length-1;i>=0;i--){const m=MB[i];if(m.t<m.D*.72||!In(m.x,m.y))continue;MB.splice(i,1);doi(m.b,m.b.atk*.75,0)}
+ for(let i=K.length-1;i>=0;i--){const z=K[i];if((z.t-=dt)>0)continue;K.splice(i,1);if(z.b.st==='dead')continue;trDmg(f,z.b,z.d*T2.vk);trGon(f,trGoc(f,z.b.x,z.b.y)+(Math.random()-.5)*.9);if(!(f.sT>t0)){f.sT=t0+.14;if(Math.hypot(P.x-f.cx,P.y-f.cy)<900){SFX.play('hitH');shake(2.5,.12)}}}}
+const TR_LAO=/^(rush|bdash|qdive|cpounce|pounce|ddive)$/,TR_YEN=/^(idle|move|hide|ken|home|fear)$/;
+// không cho lọt: đặt lại sát mép vòm
+function trKin(dt){for(const f of FORMS){if(f.k!=='kim'||!f.act||f.s!==scene)continue;trQuet(f,dt);const out=!trDome();
+ for(const b of BOARS){if(b.st==='dead'||b.gone){b.ki=null;continue}const k=b.ki;
+  if(k&&k.f===f){k.t+=dt;const u=Math.min(1,k.t/.46),e=1-(1-u)**2.4,a=k.a+k.v*e,n=k.d+(k.n-k.d)*e;b.x=f.cx+Math.cos(a)*n;b.y=f.cy+Math.sin(a)*n*TR_EK;if(b.st!=='tk')b.jz=u<1?Math.sin(u*Math.PI)*52:0;if(u>=1){b.ki=null;b.kiA=a;b.kiH=0;if(ltNear(b,800))dust(b.x,b.y,5,0,0,70,1.2)}b.krx=b.x;b.kry=b.y;continue}
+  const d=trFlat(f,b.x,b.y),a0=trGoc(f,b.x,b.y),rx=b.x,ry=b.y;let a=a0;
+  if(d>=trVe(f,b,a0)){const qua=b.kiH&&Math.abs(trLech(a0,b.kiA))>.7&&Math.hypot(rx-b.krx,ry-b.kry)<260;if(!qua){b.kiA=a0;b.kiH=0;b.krx=rx;b.kry=ry;if(d<f.R*1.05+260&&walkOK(rx,ry,1)){b.kgx=rx;b.kgy=ry}continue}a=b.kiA}   // chiêu lao xuyên qua bên kia thì vẫn bị giữ lại bên này
+  else if(d<f.R*.72&&b.kiA!==undefined)a=b.kiA;
+  const T=b.du?b.du.o:b.di&&b.di.path?b.di.path[Math.min(b.di.i,b.di.path.length-1)]:out?P:null;if(T&&(b.st==='chase'||b.st==='move')){const z=trLech(trGoc(f,T.x??T[0],T.y??T[1]),a);a+=Math.sign(z)*Math.min(Math.abs(z),170*dt/trVe(f,b,a))}   // đích ở phía bên kia thì men theo vòm mà đi
+  const n=trVe(f,b,a);let x=f.cx+Math.cos(a)*n,y=f.cy+Math.sin(a)*n*TR_EK;if(!(b.inv||b.st==='tk'||YFLY[b.yt])&&!walkOK(x,y,1)){const g=b.kgx===undefined?0:trGoc(f,b.kgx,b.kgy);if(b.kgx!==undefined&&Math.hypot(b.kgx-x,b.kgy-y)<260&&trFlat(f,b.kgx,b.kgy)>=trVe(f,b,g)&&walkOK(b.kgx,b.kgy,1)){x=b.kgx;y=b.kgy;a=g}else{const q=trCho(f,b,a);x=q[0];y=q[1];a=q[2];b.kgx=x;b.kgy=y}}   // vướng cây đá: đứng lại chỗ trống gần nhất vừa đứng
+  b.x=x;b.y=y;b.kiA=a;b.kiH=1;b.krx=rx;b.kry=ry;if(b.kb>0)b.kb=0;
+  if(b.inv||TR_YEN.test(b.st))continue;const lao=TR_LAO.test(b.st);if(lao||!(b.kiT>t0)){b.kiT=t0+.6;if(lao||b.st==='tk')trGon(f,a)}
+  if(lao){b.st='chase';b.cd=Math.max(b.cd||0,.9);b.jz=0;if(!b.tc)b.stun=Math.max(b.stun||0,.45);trDmg(f,b,b.atk*T2.vk);if(ltNear(b,700))SFX.play('hitH')}else if(b.st==='tk')trDmg(f,b,b.atk*T2.vk)}}}
+{const _w=updateWolves;updateWolves=function(dt){_w(dt);if(FORMS.length)trKin(dt)}}
 TRK.kim={
- tick(f,dt){if(f.pw>0){f.hp-=f.pw;f.pw=0}
-  // đòn bắn từ ngoài vỡ trên mặt vòm
-  for(let i=YP.length-1;i>=0;i--){const p=YP[i],q=p.t/p.D,x=p.sx+(p.x-p.sx)*q,y=p.sy+(p.y-p.sy)*q;if(trFlat(f,x,y)>=f.R*1.02||trFlat(f,p.sx,p.sy)<f.R)continue;YP.splice(i,1);trDmg(f,p.b,p.dmg||p.b.atk*.5);trGon(f,trGoc(f,x,y));kpBurst('tan',x,y-40,8,200,{r:20});if(ltNear({x,y},700))SFX.play('hit')}},
- brain(f,b,dt,_u){if(trFlat(f,b.x,b.y)>f.R*1.6)return false;_u(dt);if(!trLive(b)||b.st==='tk')return true;const L=f.R*1.08+10*(b.sc||1),d=trFlat(f,b.x,b.y);if(d>=L)return true;
-  let a=trGoc(f,b.x,b.y);const hard=/^(rush|bdash|qdive|cpounce|pounce|ddive)$/.test(b.st),n=Math.min(L,d+Math.max(380*dt,(L-d)*dt*10)),at=v=>[f.cx+Math.cos(v)*n,f.cy+Math.sin(v)*n*TR_EK];let q=at(a);
-  if(n>=L-2&&!walkOK(q[0],q[1],1))for(let i=1;i<9;i++){const v=a+(i%2?1:-1)*Math.ceil(i/2)*.22,z=at(v);if(walkOK(z[0],z[1],1)){q=z;a=v;break}}   // chỗ bị đẩy tới vướng cây đá thì lách sang bên
-  b.x=q[0];b.y=q[1];if(b.kb>0)b.kb=0;if(!(b.kiT>t0)){b.kiT=t0+.5;trGon(f,a)}
-  if(hard){b.st='chase';b.cd=Math.max(b.cd||0,.9);b.jz=0;if(!b.tc)b.stun=Math.max(b.stun||0,.45);trDmg(f,b,b.atk*.6);if(ltNear(b,700))SFX.play('hitH')}else if(!/^(idle|move|hide)$/.test(b.st))f.pw=(f.pw||0)+b.atk*.22*dt;return true},
+ tick(f,dt){f.on=Math.min(1,f.on+dt*2)},
+ // chủ trận ở trong vòm: yêu thú áp sát thì lấy mặt vòm trước mặt làm mục tiêu, cào cắn vào đó. Loài bay lượn, giữ khoảng cách thì vẫn nhắm người, đòn dội vào vòm
+ brain(f,b,dt,_u){if(b.ki||b.du||b.tk||b.fake||b.st==='tkm'||P.ko>0||TR_YEN.test(b.st)||/^(qua|dieu|cao|mac|xac)$/.test(b.yt||'')||!trIn(f,P.x,P.y,1.05))return false;const a=trGoc(f,b.x,b.y),d=trFlat(f,b.x,b.y),L=trVe(f,b,a);if(d>L+70)return false;
+  const o=b.kiO||(b.kiO={st:'vom'}),t=d<L+14?d-44:f.R*1.05;o.vom=f;o.x=f.cx+Math.cos(a)*t;o.y=f.cy+Math.sin(a)*t*TR_EK;ltSwap(b,o,()=>_u(dt));return true},
  ground(f,o){trNen(f,o,.16,1.1)},
  items(f,o){o.push({y:f.cy+f.R*TR_EK+4,f:()=>{const im=trLon(f.hp<f.hm*.35?1:0,f.c),D=T2.dome,e=1-(1-f.on)**3,S=f.R*1.05/D.r*(.55+.45*e);if(im){const u=im.height*D.cy,H=S*D.cy*T2.cao,rx=S*D.r,h=rx*T2.cao,G=ctx.createRadialGradient(f.cx,f.cy-h*.3,rx*.15,f.cx,f.cy-h*.2,rx*1.08);ctx.save();ctx.globalAlpha*=f.on;
     G.addColorStop(0,'rgba(255,226,122,.03)');G.addColorStop(.7,'rgba(255,214,90,.13)');G.addColorStop(1,'rgba(255,200,60,'+(f.sh>0?.46:.34)+')');ctx.fillStyle=G;ctx.beginPath();ctx.ellipse(f.cx,f.cy,rx,h,0,Math.PI,6.2832);ctx.ellipse(f.cx,f.cy,rx,rx*TR_EK,0,0,Math.PI);ctx.fill();   // thân vòm như kính vàng
     ctx.globalAlpha*=Math.min(1,.82+.06*Math.sin(f.t*2.2)+(f.sh>0?.12:0));ctx.drawImage(im,0,0,im.width,u,f.cx-S*D.cx,f.cy-H,S,H+.5);ctx.drawImage(im,0,u,im.width,im.height-u,f.cx-S*D.cx,f.cy,S,S*(1-D.cy));ctx.restore()}
    for(const w of f.W){const sn=Math.sin(w.a);tr2Fx(6,Math.min(3,Math.floor(w.t/.1)),'#fff0b4',f.cx+Math.cos(w.a)*f.R*.93,f.cy+sn*f.R*.93*TR_EK-(sn<0?f.R*.4:36),178,1-w.t*1.7,.5)}}})}};
-{const _h=hurtPlayer;hurtPlayer=function(d,x,y){if(!LTS.o&&AO.sw!==1&&P.ko<=0){const f=trDome(),b=B;if(f&&b&&b.st&&trFlat(f,b.x,b.y)>=f.R*.97){trDmg(f,b,d);trGon(f,trGoc(f,b.x,b.y));if(!(f.sT>t0)){f.sT=t0+.12;SFX.play('hit')}return}}return _h(d,x,y)}}
-{const _w=plWeb;plWeb=function(...a){if(!LTS.o&&trDome())return;_w(...a)}}{const _d=plDot;plDot=function(...a){if(!LTS.o&&trDome())return;_d(...a)}}
+{const _h=hurtPlayer;hurtPlayer=function(d,x,y){if(!LTS.o&&AO.sw!==1&&P.ko<=0){const f=trDome(),b=B;if(f){if(b&&b.st){trDmg(f,b,d*T2.vk);trGon(f,trGoc(f,b.x,b.y))}if(!(f.sT>t0)){f.sT=t0+.12;SFX.play('hit')}return}}return _h(d,x,y)}}
+{const _l=ltHurt;ltHurt=function(b,o,d){if(!o||!o.vom)return _l(b,o,d);const f=o.vom;trDmg(f,b,d*T2.vk);trGon(f,trGoc(f,o.x,o.y));if(!(f.sT>t0)&&ltNear(b,700)){f.sT=t0+.12;SFX.play('hit')}}}
+{const _l=yLand;yLand=function(p){const f=trVom(p.x,p.y);if(!f){_l(p);return}trDmg(f,p.b,(p.dmg||p.b.atk*.5)*T2.vk);trGon(f,trGoc(f,p.sx,p.sy));kpBurst('tan',p.x,p.y-40,8,200,{r:20})}}
+{const _w=plWeb;plWeb=function(...a){if(plKin())return;_w(...a)}}{const _d=plDot;plDot=function(...a){if(plKin())return;_d(...a)}}
 
 // ===== Mê Vụ Trận: yêu thú trong sương mất dấu người, gặp nhau thì cắn xé =====
 // phần thời gian bị mê: tu vi không hơn trận thì mê hẳn, hơn trận thì lúc tỉnh lúc mê; vừa bị người chơi đánh trúng thì tỉnh khoảng 2,5 giây
@@ -117,10 +158,10 @@ TRK.du={
 
 // ===== xen vào bộ não yêu thú, dọn dẹp khi trận tắt =====
 {const _u=updateBoar;updateBoar=function(dt){const b=B;if(!FORMS.length||!trLive(b)){_u(dt);return}
- for(const f of FORMS){const K=TRK[f.k];if(K&&K.brain&&f.act&&f.s===scene&&f.on>.35&&K.brain(f,b,dt,_u))return}_u(dt)}}
-function trDon(f){for(const b of BOARS){if(b.duF===f){b.duF=null;if(b.di&&b.di.k==='du')b.di=null}if(f.k==='du'&&b.duM>t0)b.duM=0;if(f.k==='vu'&&b.du&&b.du.vu)b.du=null;if(f.k==='bang')b.bgT=0}}
+ for(const f of FORMS){const K=TRK[f.k];if(K&&K.brain&&f.act&&f.s===scene&&(f.on>.35||f.k==='kim')&&K.brain(f,b,dt,_u))return}_u(dt)}}
+function trDon(f){for(const b of BOARS){if(b.ki&&b.ki.f===f)b.ki=null;if(f.k==='kim')b.kiH=0;if(b.duF===f){b.duF=null;if(b.di&&b.di.k==='du')b.di=null}if(f.k==='du'&&b.duM>t0)b.duM=0;if(f.k==='vu'&&b.du&&b.du.vu)b.du=null;if(f.k==='bang')b.bgT=0}}
 {const _e=trEnd;trEnd=function(f,w){_e(f,w);trDon(f)}}
-{const _t=trToggle;trToggle=function(f){const a=f.act;_t(f);if(a&&!f.act)trDon(f)}}
+{const _t=trToggle;trToggle=function(f){const a=f.act;_t(f);if(a&&!f.act)trDon(f);if(!a&&f.act&&f.k==='kim')trHat(f)}}
 {const _w=switchScene;switchScene=function(to){for(const f of FORMS)if(!f.home)trDon(f);_w(to)}}   // rời khu thì yêu thú ở lại hết mê, hết đấu nhau
 // nạp ảnh và đổi màu sẵn ngay lúc bắt đầu cắm kỳ, để khi bật trận không bị khựng. l: mảng lớn, f: hàng hiệu ứng, kèm màu nếu khác màu trận
 const TR_NAP={hoi:['f0','f7'],kim:['l0','f6#fff0b4','l1'],vu:['l3','f5','f4#8fbcff','f4#bf96ff'],loi:['f2'],bang:['l2','f1'],du:['f3']};

@@ -30,7 +30,7 @@ function tkWorld(dt){
   if(u>Math.max(e.hz||0,e.k==='l'?(e.v?e.L/e.v+.5:.6):1))UZ.splice(i,1)}
  for(let i=UB.length-1;i>=0;i--){const e=UB[i];e.t+=dt;if(e.t<0)continue;e.x+=e.vx*dt;e.y+=e.vy*dt;if(e.w)[e.vx,e.vy]=[e.vx*Math.cos(e.w*dt)-e.vy*Math.sin(e.w*dt),e.vx*Math.sin(e.w*dt)+e.vy*Math.cos(e.w*dt)];
   if(!e.ht&&Math.hypot(P.x-e.x,(P.y-e.y)*1.25)<e.R){e.ht=1;if(tkHit(e.b,e.m,e.x,e.y,0,e.sl)&&e.k==='ho')e.t=e.D}if(e.t>=e.D||e.b.st==='dead'&&e.k==='ho')UB.splice(i,1)}
- for(let i=UG.length-1;i>=0;i--){const e=UG[i];e.t+=dt;if(e.t>=e.D||e.b.st==='dead'&&(e.D=Math.min(e.D,e.t+.5),0)){UG.splice(i,1);continue}if(e.t>.5&&e.sl&&P.ko<=0&&!dashInv()&&inOv(P.x,P.y,e.x,e.y,e.R*.92,.62))P.slT=Math.max(P.slT||0,.15)}
+ for(let i=UG.length-1;i>=0;i--){const e=UG[i];e.t+=dt;if(e.t>=e.D||e.b.st==='dead'&&(e.D=Math.min(e.D,e.t+.5),0)){UG.splice(i,1);continue}if(e.t>.5&&e.sl&&P.ko<=0&&!dashInv()&&!plKin()&&inOv(P.x,P.y,e.x,e.y,e.R*.92,.62))P.slT=Math.max(P.slT||0,.15)}
  // camera lùi ra khi có tuyệt kỹ
  const T=tkG,o=tkF;tkF+=(T-tkF)*Math.min(1,dt*(T<tkF?3.2:1.6));if(Math.abs(tkF-T)<.004)tkF=T;if(tkF!==o)zoom=zoom/o*tkF}
 // ===== chữ tên chiêu =====
