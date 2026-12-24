@@ -56,41 +56,12 @@ function updateStats(dt){
  const want=P.spH>0&&!P.lock?1:0;P.spA+=(want-P.spA)*Math.min(1,dt*(want?10:5));
 }
 // ===== vẽ =====
-function hudTxt(s,x,y){
- ctx.font='bold 9.5px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';
- ctx.lineWidth=2.4;ctx.strokeStyle='rgba(0,0,0,.7)';ctx.strokeText(s,x,y);ctx.fillStyle='#fff';ctx.fillText(s,x,y);ctx.textBaseline='alphabetic';
-}
-function hudBar(x,y,w,h,f,col,txt){
- ctx.fillStyle='rgba(11,20,22,.82)';ctx.fillRect(x,y,w,h);
- ctx.fillStyle=col;ctx.fillRect(x+1,y+1,(w-2)*Math.max(0,Math.min(1,f)),h-2);
- hudTxt(txt,x+w/2,y+h/2+.5);
-}
 const spMax=()=>100+15*Math.max(0,Math.min(12,P.lv));   // Thể Lực: Phàm Nhân 100, mỗi tầng +15, tầng 12 là 280
 const spSeg=i=>Math.max(0,Math.min(1,(P.sp-25*i)/25));   // mức đầy của đoạn thể lực thứ i (mỗi đoạn = 25 = 1 lần Phóng)
 const spCol=f=>P.tired?'#8a7a45':f<1?'#c9a93e':'#f2cf4a';
-// góc trên trái: HP (đỏ), Mana (xanh nước, từ Luyện Khí), Thể lực (4 đoạn vàng); số nằm trong thanh
-// ảnh đại diện tròn ở góc trái, các thanh nằm bên phải ảnh
+// ảnh đại diện; khung trạng thái góc trên trái vẽ ở giao-dien.js
 const avImg=new Image();avImg.src=withVer('assets/ui/avatar-default.png');
 function setAvatar(url){avImg.src=url||withVer('assets/ui/avatar-default.png')}
-const AV_D=46;
-function drawAvatar(L,T){const r=AV_D/2,cx=L+r,cy=T-10+r;ctx.save();
- ctx.beginPath();ctx.arc(cx,cy,r,0,7);ctx.fillStyle='#16282b';ctx.fill();ctx.save();ctx.clip();
- if(avImg.complete&&avImg.naturalWidth)ctx.drawImage(avImg,cx-r,cy-r,AV_D,AV_D);ctx.restore();
- const low=typeof lifeLeft==='function'?lifeLeft():99;
- ctx.lineWidth=2.5;ctx.strokeStyle=low<1?'#8a8a8a':'#d9b45a';ctx.stroke();ctx.lineWidth=1;ctx.strokeStyle='rgba(0,0,0,.6)';ctx.beginPath();ctx.arc(cx,cy,r+1.6,0,7);ctx.stroke();
- if(typeof lifeMax==='function'){   // tuổi / thọ nguyên phía trên ảnh đại diện
-  const s=Math.floor(P.age)+'/'+lifeMax();ctx.font='bold 10px system-ui';ctx.textAlign='center';const tw=ctx.measureText(s).width+10,ty=cy-r-1;
-  ctx.fillStyle='rgba(11,20,22,.9)';ctx.beginPath();ctx.roundRect(cx-tw/2,ty-7,tw,13,6.5);ctx.fill();ctx.strokeStyle=low<5?'#ff7a5a':'rgba(217,180,90,.8)';ctx.lineWidth=1;ctx.stroke();
-  ctx.fillStyle=low<1?'#ff5a4a':low<5?'#ffb070':'#ffe2a0';ctx.textBaseline='middle';ctx.fillText(s,cx,ty);ctx.textBaseline='alphabetic'}
- ctx.restore()}
-function drawStatusHUD(L,T){
- const w=150,h=11;let y=T+6;
- hudBar(L,y,w,h,P.hp/ST.hp,'#e0453c',Math.ceil(P.hp)+'/'+ST.hp);y+=h+3;
- if(ST.mp>0){hudBar(L,y,w,h,P.mp/ST.mp,'#2f9ee8',Math.floor(P.mp)+'/'+ST.mp);y+=h+3}
- // thể lực: một thanh mỏng
- const sh=4;ctx.fillStyle='rgba(11,20,22,.82)';ctx.fillRect(L,y,w,sh);ctx.fillStyle=spCol(P.sp>=spMax()?1:.5);ctx.fillRect(L+.5,y+.5,(w-1)*Math.max(0,Math.min(1,P.sp/spMax())),sh-1);
- if(P.tox>0){y+=sh+2;ctx.fillStyle='rgba(11,20,22,.82)';ctx.fillRect(L,y,w,3);ctx.fillStyle=P.tox>=50?'#c04ad0':'#8a5ab0';ctx.fillRect(L+.5,y+.5,(w-1)*Math.min(1,P.tox/100),2)}   // đan độc: vạch tím mỏng
-}
 // dưới chân nhân vật (toạ độ bản đồ)
 function drawStaminaFeet(){
  if(!(P.spA>.02))return;

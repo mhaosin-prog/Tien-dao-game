@@ -106,9 +106,7 @@ function frame(now){
  ctx.textAlign='center';
  floats.forEach(f=>{ctx.font=f.big?'900 25px system-ui':'bold 18px system-ui';ctx.fillStyle=f.c||'#ffd27a';ctx.fillText(f.s,f.x,f.y)});
  ctx.setTransform(DPR,0,0,DPR,0,0);t0+=dt;
- if(started){const L=Math.max(16,VW>VH?48:16),T=26;
- drawAvatar(L,T);const LB=L+AV_D+8;ctx.textAlign='left';ctx.font='bold 13px system-ui';ctx.fillStyle='#e6f2ef';ctx.fillText(realmName(),LB,T);
- drawStatusHUD(LB,T);drawBuffHUD(LB+70,T+46);drawTargetHUD();   // HP, Mana (từ Luyện Khí), Thể lực; biểu tượng đan nằm dưới thanh trạng thái, cạnh nút Linh Căn; khung mục tiêu ở giữa
+ if(started){drawHUDTT();drawBuffHUD(...gdBuf());drawTargetHUD();   // khung trạng thái, biểu tượng đan (cạnh lệnh bài Linh Căn), khung mục tiêu ở giữa: giao-dien.js
  if(hintT<14&&P.lv<=1&&!P.lock&&!(toastOn()&&banner.t>0)){hintT+=dt;ctx.globalAlpha=Math.min(1,14-hintT,hintT*2);ctx.textAlign='center';ctx.font='12px system-ui';ctx.lineWidth=3;ctx.strokeStyle='rgba(0,0,0,.65)';ctx.fillStyle='#e6f2ef';   // chỉ dẫn cho người mới, sau khi khai mở linh căn xong
   ['Kéo cần để đi · Giữ Đánh để ra chuỗi đòn','Phóng xuyên đòn húc để né · Chụm hai ngón để thu phóng'].forEach((s,i)=>{ctx.strokeText(s,VW/2,VH-94+i*17);ctx.fillText(s,VW/2,VH-94+i*17)});ctx.globalAlpha=1}}
  drawRootScreen();drawHUD2();

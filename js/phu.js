@@ -152,8 +152,8 @@ function qsTick(dt){qsT-=dt;if(qsT>0)return;qsT=.2;
  for(const i of [0,1]){const id=P.qs[i];if(id&&ITEMS[id]&&ITEMS[id].phu&&!invN(id)&&!(P.phc&&P.phc.id===id)){const a=phAlt(id);if(a)P.qs[i]=a}}
  // thanh thuộc tính + 2 ô nhanh nằm gọn giữa cần điều khiển và nút Chạy: đủ chỗ thì dịch sang trái, thiếu chỗ thì xếp ô nhanh lên trên
  const el=document.getElementById('elBar'),w=el&&!el.hidden?el.offsetWidth:0,rn=runBtn.getBoundingClientRect(),hi=rn.width?rn.left-6:innerWidth,lo=joyEl.getBoundingClientRect().right+6;let c=innerWidth*.42,up=0;
- if(w&&c+w/2+102>hi){if(w+102<=hi-lo)c=hi-102-w/2;else up=1}
- if(el)el.style.left=Math.round(c)+'px';qsBox.style.left=!w?'calc(50% - 46px)':Math.round(up?Math.min(c+w/2,hi)-92:c+w/2+10)+'px';qsBox.style.bottom=up?Math.round(innerHeight-el.getBoundingClientRect().top+6)+'px':'';
+ if(w&&c+w/2+112>hi){if(w+112<=hi-lo)c=hi-112-w/2;else up=1}
+ if(el)el.style.left=Math.round(c)+'px';qsBox.style.left=!w?'calc(50% - 46px)':Math.round(up?Math.min(c+w/2,hi)-96:c+w/2+16)+'px';qsBox.style.bottom=up?Math.round(innerHeight-el.getBoundingClientRect().top+9)+'px':'';
  qsBox.querySelectorAll('.qsb').forEach(b=>{const id=P.qs[+b.dataset.i],n=id?invN(id):0,img=b.querySelector('img'),it=id&&ITEMS[id];
   const src=it?(it.icon.startsWith('data:')?it.icon:withVer(it.icon)):'';if(img.dataset.s!==src){img.dataset.s=src;if(src)img.src=src;img.hidden=!src}
   setTxt(b.querySelector('b'),id?String(n):'+');setCls(b,'empty',!id);setCls(b,'none',!!id&&!n);

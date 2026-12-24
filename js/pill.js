@@ -77,7 +77,7 @@ function drawBuffHUD(L,y){
  let x=L,n=0;ctx.font='bold 8.5px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';
  for(const k in BUFF){const it=ITEMS['dan-'+k],t=BUFF[k];
   ctx.globalAlpha=t<5&&(t*4|0)%2?.45:1;   // sắp hết thì nhấp nháy
-  ctx.fillStyle='rgba(11,20,22,.8)';ctx.fillRect(x,y,19,19);if(it._img.complete)ctx.drawImage(it._img,x+1,y+1,17,17);
+  ctx.fillStyle='rgba(8,30,35,.88)';ctx.strokeStyle='rgba(23,13,3,.7)';ctx.lineWidth=3;ctx.beginPath();ctx.roundRect(x,y,19,19,4.5);ctx.stroke();ctx.fill();ctx.strokeStyle='#d9b05a';ctx.lineWidth=1.2;ctx.stroke();if(it._img.complete)ctx.drawImage(it._img,x+1,y+1,17,17);
   const s=Math.ceil(t)+'';ctx.lineWidth=2.4;ctx.strokeStyle='rgba(0,0,0,.85)';ctx.strokeText(s,x+10,y+23);ctx.fillStyle='#fff';ctx.fillText(s,x+10,y+23);
   x+=22;if(++n%3===0){x=L;y+=28}}
  ctx.globalAlpha=1;ctx.textBaseline='alphabetic';

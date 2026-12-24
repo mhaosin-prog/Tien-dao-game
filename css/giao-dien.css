@@ -1,0 +1,75 @@
+/* Giao diện ngọc bích viền vàng. Hình từng mảnh nằm ở assets/ui/a, js/giao-dien.js đặt vào biến --gd-*; ở đây chỉ lo chỗ đặt, cỡ và trạng thái bấm.
+   Khung hình lớn hơn nút một chút nên vẽ ở ::before, không nhận chạm: vùng bấm vẫn đúng bằng nút. */
+@font-face{font-family:'Lora TT';src:url(../assets/ui/lora-700.woff) format('woff');font-weight:700;font-style:normal;font-display:swap}
+:root{--sal:env(safe-area-inset-left,0px);--gd-f:'Lora TT',Georgia,serif;--gd-v:linear-gradient(180deg,#fff0b8,#d9a84e 45%,#a66d27 75%,#f0cf82)}
+/* ===== nút tròn ===== */
+#atk,#dash,#run,#med,#fs,#admBtn,.acts .ks,#joy,#knob,#elBar .elb,#qsBar .qsb,#phGiu .qsb,#charBtn,#lcBtn{background:none;border:0;isolation:isolate}
+#atk::before,#dash::before,#run::before,#med::before,#fs::before,#admBtn::before,#joy::before,#knob::before,#charBtn::before,#lcBtn::before{content:'';position:absolute;z-index:-1;pointer-events:none;background:var(--h) center/100% 100% no-repeat}
+#atk:active,#atk.on,#dash:active,#run:active,#run.on,#med:active,#med.on,#fs:active,#fs.on,#admBtn:active,.acts .ks:active,#elBar .elb:active,#elBar .elb.on,#qsBar .qsb:active,#phGiu .qsb:active,#charBtn:active,#lcBtn:active{background:none;color:inherit}
+#atk{--h:var(--gd-danh);width:92px;height:92px;right:40px;bottom:43px}#atk::before{inset:-6px}
+#dash{--h:var(--gd-phong);width:54px;height:54px;right:136px;bottom:23px}#dash::before{inset:-4px}
+#run{--h:var(--gd-chay);width:47px;height:47px;right:202px;bottom:25px}#run::before{inset:-3.5px}
+#med{--h:var(--gd-thien);width:47px;height:47px;right:57px;bottom:194px}#med::before{inset:-3.5px}
+#fs,#admBtn{width:36px;height:36px;opacity:1;font-size:0}#fs{--h:var(--gd-toan);right:calc(170px + env(safe-area-inset-right,0px))}#admBtn{--h:var(--gd-caidat);right:calc(212px + env(safe-area-inset-right,0px))}
+#fs::before,#admBtn::before{inset:-2.7px}#fs svg{display:none}
+#atk:active::before,#dash:active::before,#run:active::before,#med:active::before,#fs:active::before,#admBtn:active::before,#charBtn:active::before,#lcBtn:active::before{filter:brightness(1.35);transform:scale(.94)}
+/* đang chạy, đang tu luyện: sáng viền ngọc */
+#run.on::after,#med.on::after{content:'';position:absolute;inset:-1px;border-radius:50%;z-index:-2;pointer-events:none;box-shadow:0 0 0 3px rgba(127,240,207,.65),0 0 16px 4px rgba(127,240,207,.75)}
+#run.on::before,#med.on::before{filter:brightness(1.35) saturate(1.15)}
+#dash.dis{opacity:1}#dash.dis::before{filter:grayscale(.75) brightness(.62)}#dash.dis .nb{color:#b9b39f}
+#dash.drag{box-shadow:0 0 0 3px #bff5e4,0 0 18px #7fe6c8;filter:brightness(1.15)}#dash.cancel{box-shadow:0 0 0 3px #ff7a6a,0 0 14px #ff5a4a;filter:none}
+/* bảng tên dưới nút */
+.nb{position:absolute;left:50%;bottom:-4px;transform:translateX(-50%);min-width:24px;height:16px;padding:0 1px;border:solid transparent;border-width:0 8px;border-image:var(--gd-bang) 0 34 fill/0 8px stretch;font:700 9.6px/15.4px var(--gd-f);color:#fff0c4;white-space:nowrap;pointer-events:none;text-align:center;box-sizing:content-box}
+#atk .nb{bottom:-2px;height:18px;min-width:32px;font-size:11.5px;line-height:17.4px}
+/* ===== công pháp ===== */
+.acts .ks{width:50px;height:50px;background:none;box-shadow:none;overflow:visible}
+#ks0{right:130px;bottom:83px}#ks1{right:88px;bottom:125px}#ks2{right:32px;bottom:136px}#ks3{right:182px;bottom:114px}#ks4{right:114px;bottom:183px}
+.acts .ks::after{content:none}
+.ks .ic{position:absolute;inset:3px;border-radius:50%;background:#08161c url(../assets/ui/kp-icons.webp) calc(var(--ix,0)*-44px) calc(var(--iy,0)*-44px)/704px 264px no-repeat}
+.ks .cd{position:absolute;inset:3px;border-radius:50%;background:conic-gradient(rgba(4,10,13,.76) calc(var(--cd,0)*360deg),transparent 0)}
+.ks .vg{position:absolute;inset:-6px;background:var(--gd-vong-cp) center/100% 100% no-repeat}
+.ks i,.ks .gi,.elb .gi{pointer-events:none}
+.ks .gi,.elb .gi{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:800 17px/1 system-ui;color:#fff;text-shadow:0 0 3px #000,0 1px 2px #000,0 0 5px #000;z-index:4}
+.elb .gi{font-size:15px}#elBar.many .gi{font-size:13px}
+.acts .ks.dis{filter:none}.ks.dis .ic{filter:grayscale(.8) brightness(.55)}.ks.dis .vg{filter:saturate(.45) brightness(.72)}
+.acts .ks.wt::before{z-index:5;font-size:19px;text-shadow:0 0 3px #000,0 0 5px #000}.ks.wt .gi{display:none}
+.acts .ks.aim .vg{filter:brightness(1.3)}.acts .ks.aim{border-radius:50%;box-shadow:0 0 0 3px rgba(255,224,138,.7),0 0 18px 3px rgba(255,200,90,.85)}
+.acts .ks.cancel{box-shadow:0 0 0 3px #ff7a6a,0 0 16px 2px #ff5a4a}
+/* ===== cần điều khiển ===== */
+#joy{--h:var(--gd-vong-can)}#joy::before{inset:-9px}
+#knob{--h:var(--gd-ngoc);left:39px;top:39px;width:54px;height:54px}#knob::before{inset:-3px}
+/* ===== lệnh bài Nhân Vật, Linh Căn ===== */
+#charBtn,#lcBtn{width:50px;height:56px;border-radius:9px;top:calc(100px + env(safe-area-inset-top,0px));justify-content:flex-end;font:700 8.8px/1 var(--gd-f);color:#ffefc2;text-shadow:0 0 2px #04090b,0 1px 2px #04090b;padding:0 0 7.5px}
+#charBtn{--h:var(--gd-the-nv);left:calc(38px + var(--sal))}#lcBtn{--h:var(--gd-the-lc);left:calc(96px + var(--sal))}
+#charBtn svg,#lcBtn svg{display:none}#charBtn::before,#lcBtn::before{inset:-9px -5px -8px}
+/* ===== thanh thuộc tính ===== */
+#elBar{background:none;border-radius:0;padding:5px 9px;gap:9px;isolation:isolate}
+#elBar::before{content:'';position:absolute;inset:-1px -9px;z-index:-1;pointer-events:none;border:solid transparent;border-width:0 17px;border-image:var(--gd-ban-h) 0 58 fill/0 17px stretch}
+#elBar .elb{width:42px;height:42px;overflow:visible;background:radial-gradient(circle,#0a1b21 62%,transparent 64%)}
+#elBar .elb::before{content:'';position:absolute;inset:-12%;z-index:3;pointer-events:none;background:var(--gd-vong-h) center/100% 100% no-repeat}
+#elBar .elb i{inset:9%;border-radius:50%}
+#elBar .elb.on{box-shadow:0 0 0 2px var(--c),0 0 14px 3px var(--c)}
+#elBar .elb.ex::after{content:none}#elBar .elb.ex{box-shadow:0 0 0 1.5px rgba(255,236,170,.55),0 0 9px 2px rgba(255,214,120,.6)}#elBar .elb.ex.on{box-shadow:0 0 0 2px var(--c),0 0 14px 3px var(--c)}
+#elBar .elb.dis{opacity:1}#elBar .elb.dis img,#elBar .elb.dis::before{filter:grayscale(.8) brightness(.55)}
+#elBar.many{padding:4px 8px;gap:6px 6px}#elBar.many .elb{width:34px;height:34px}
+/* ===== hai ô nhanh, phù đang cầm ===== */
+#qsBar{gap:9px}
+#qsBar .qsb,#phGiu .qsb{overflow:visible;border-radius:9px}
+#qsBar .qsb::before,#phGiu .qsb::before{content:'';position:absolute;inset:-5px;z-index:-1;pointer-events:none;background:var(--gd-o-nhanh) center/100% 100% no-repeat}
+#qsBar .qsb b{right:4px;bottom:2px;font:800 11px/1.1 system-ui}#qsBar .qsb u{left:5px;top:2px;font:800 9px/1.1 system-ui}
+#qsBar .qscd{left:1px;right:1px;bottom:1px;max-height:40px;border-radius:0 0 7px 7px}
+#qsBar .qsb.giu,#phGiu .qsb{border:0;box-shadow:0 0 0 2px #ffe08a,0 0 15px 2px rgba(255,190,80,.9)}#qsBar .qsb.ngam{border:0}
+#qsBar .qsb.giu::after,#phGiu .qsb::after{border-radius:0 0 7px 7px}
+/* ===== bản đồ nhỏ ===== */
+#mm{top:calc(11px + env(safe-area-inset-top,0px));right:calc(11px + env(safe-area-inset-right,0px));width:142px;height:100px;border:0;border-radius:0;overflow:visible;background:none;box-shadow:none;isolation:isolate}
+#mm canvas{clip-path:polygon(8px 0,calc(100% - 8px) 0,100% 8px,100% calc(100% - 8px),calc(100% - 8px) 100%,8px 100%,0 calc(100% - 8px),0 8px);background:#0a1d22}
+#mm::after{content:'';position:absolute;inset:-10px -10px -14px;pointer-events:none;background:var(--gd-khung-bd) center/100% 100% no-repeat}
+#mm span{left:50%;right:auto;bottom:-8.6px;transform:translateX(-50%);z-index:2;height:17px;min-width:52px;max-width:132px;padding:0 2px;border:solid transparent;border-width:0 9px;border-image:var(--gd-bang) 0 34 fill/0 9px stretch;background:none;font:700 10.4px/16.4px var(--gd-f);color:#ffeebb;overflow:visible;box-sizing:content-box}
+/* ===== nút ngữ cảnh, thông báo: bảng ngọc ===== */
+#ctxB{right:calc(172px + env(safe-area-inset-right,0px))}
+#ctxB>button,#ctxB>button:active{border:1.5px solid #dcae57;border-radius:9px;background:linear-gradient(180deg,rgba(24,82,80,.95),rgba(7,28,34,.95));color:#fff0c4;box-shadow:0 0 0 1.6px rgba(23,13,3,.7),inset 0 0 0 1px rgba(255,233,168,.22),0 2px 7px rgba(0,0,0,.45);text-shadow:0 1px 2px rgba(0,0,0,.7)}
+#ctxB>button:active{filter:brightness(1.3)}
+#toast{text-wrap:balance;background:linear-gradient(180deg,rgba(18,62,62,.96),rgba(7,28,34,.96));border:1.3px solid #d9ae58;border-radius:9px;color:#fdf6df;box-shadow:0 0 0 1.5px rgba(23,13,3,.65),0 3px 10px rgba(0,0,0,.4)}
+/* ===== màn hình thấp ===== */
+@media (max-height:330px){#charBtn,#lcBtn{width:44px;height:49px;top:calc(93px + env(safe-area-inset-top,0px));font-size:7.8px;padding-bottom:6.6px}#charBtn::before,#lcBtn::before{inset:-8px -4.5px -7px}#charBtn{left:calc(36px + var(--sal))}#lcBtn{left:calc(88px + var(--sal))}}
+@media (orientation:portrait){#fs,#admBtn{top:calc(136px + env(safe-area-inset-top,0px))}#fs{right:16px}#admBtn{right:62px}#rot{top:calc(176px + env(safe-area-inset-top,0px))}#charBtn{left:12px}#lcBtn{left:70px}#charBtn,#lcBtn{top:calc(84px + env(safe-area-inset-top,0px))}}

@@ -27,8 +27,11 @@ function qiTick(dt){
 {const _u=updatePills;updatePills=function(dt){_u(dt);qiTick(dt)}}
 {const _t=drawFxTop;drawFxTop=function(){_t();if(!QIP.length)return;if(!qiSpr)qiSprites();ctx.save();
  for(const p of QIP){const a=Math.min(1,p.t*1.2,(p.L-p.t)*1.2)*(.62+.38*Math.sin(p.t*2.6+p.w));if(a<=.03)continue;ctx.globalAlpha=a;ctx.drawImage(qiSpr[p.k],p.x-p.s/2,p.y-p.s/2,p.s,p.s)}ctx.restore()}}
-function drawQiInfo(y0=84){if(QIB.t<=0||FD.to||P.phc||P.phg)return;const a=Math.min(1,QIB.t,(5-QIB.t)*2),[s,c]=qiRate(QIB.q),l1='✦ Linh khí '+String(QIB.q).replace('.',',')+' / giây'+(P.root?' · bạn hấp thu '+fmtN(cultRate()*(typeof cultMul==='function'?cultMul():1))+' tu vi / giây':'');
- ctx.save();ctx.globalAlpha=Math.max(0,a);ctx.textAlign='center';ctx.font='bold 13px system-ui';const w=Math.max(ctx.measureText(l1).width,ctx.measureText(s).width)+26;ctx.fillStyle='rgba(11,20,22,.62)';
- const r=CTX_R(),A=Object.keys(BUFF).length?242:172,Z=r.width?r.left-8:VW-160;let x=VW/2,y=y0;if(x+w/2>Z)x=Z-w/2;if(x-w/2<A)x=A+w/2;if(x+w/2>Z){y=Math.max(142,y0);x=Math.max(w/2+8,Math.min(VW/2,Z-w/2))}   // giữa các nút góc trái (và biểu tượng đan) với nút ngữ cảnh bên phải; chật quá thì xuống một hàng
- ctx.fillRect(x-w/2,y,w,40);ctx.fillStyle=c;ctx.fillText(l1,x,y+16);ctx.font='12px system-ui';ctx.fillStyle='#e6f2ef';ctx.fillText(s,x,y+33);ctx.restore()}
+function drawQiInfo(y0=84){if(QIB.t<=0||FD.to||P.phc||P.phg)return;const a=Math.min(1,QIB.t,(5-QIB.t)*2),[s,c]=qiRate(QIB.q),l1='✦ Linh khí '+String(QIB.q).replace('.',',')+' / giây',l2=P.root?'ạn hấp thu '+fmtN(cultRate()*(typeof cultMul==='function'?cultMul():1))+' tu vi / giây':'';
+ // nằm giữa hai lệnh bài (và biểu tượng đan) với nút ngữ cảnh bên phải. Không vừa thì xếp thành ba dòng hẹp, vẫn không vừa mới xuống hàng dưới
+ const r=CTX_R(),A=gdTrai()+6,Z=r.width?r.left-12:VW-176,F=['bold 13px system-ui','12px system-ui'],rong=L=>Math.max(...L.map(([t,k])=>(ctx.font=F[k],ctx.measureText(t).width)))+30;
+ ctx.save();ctx.globalAlpha=Math.max(0,a);ctx.textAlign='center';let L=[[l1+(l2?' · b'+l2:''),0],[s,1]],w=rong(L),y=y0;
+ if(w>Z-A&&l2){L=[[l1,0],['B'+l2,0],[s,1]];w=rong(L)}
+ let x=Math.max(A+w/2,Math.min(VW/2,Z-w/2));if(w>Z-A){y=Math.max(142,y0);x=r.width&&r.bottom>y-6?Math.max(w/2+8,Math.min(VW/2,Z-w/2)):VW/2}
+ gdBang(x-w/2,y,w,L.length*17+6);L.forEach(([t,k],i)=>{ctx.font=F[k];ctx.fillStyle=k?'#e6f2ef':c;ctx.fillText(t,x,y+16+i*17)});ctx.restore()}
 let ctxRt=0,ctxRc={width:0};function CTX_R(){if(t0-ctxRt>.2||t0<ctxRt){ctxRt=t0;ctxRc=document.getElementById('ctxB').getBoundingClientRect()}return ctxRc}
