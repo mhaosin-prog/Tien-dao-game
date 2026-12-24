@@ -3,8 +3,8 @@
 // khi cần cập nhật hoặc vẽ bóng thì tráo bộ đó vào chỗ các biến chung, chạy xong tráo lại. Tâm ma sau này dùng lại được cách này.
 // Máy của người BỊ đánh quyết định trúng hay không (né trên màn hình mình là né được), rồi báo lại số sát thương cho người đánh.
 // Trong trận P là một bản sao, hết trận bỏ đi: luyện tập, thuần thục, độ bền, tu vi trong trận không lọt vào bản lưu.
-// Chỉ số thật: đúng 100% như khi đánh yêu thú, dùng được cả đan, phù, trận, Ngự Kiếm, Thổ Tường (đồ dùng rồi là mất thật). Ngang cấp: chỉ võ công và thuộc tính, sát thương ×0,2, hồi máu ×0,4.
-const DU_K=[1,.2],DU_HOI=[1,.4],DU_CH=[2,1],DU_T=300,DU_XA=900,NG_MAX=12,SO_CANH=['home','town','wild','mine','dam'];   // sát thương giữa người với người, hồi máu trong trận, giờ tối đa (giây), khoảng cách nhận lời, số người vẽ cùng lúc
+// Chỉ số thật: đúng 100% như khi đánh yêu thú, dùng được cả đan, phù, trận, Ngự Kiếm, Thổ Tường (đồ dùng rồi là mất thật). Ngang cấp: chỉ võ công và thuộc tính, sát thương ×0,4, hồi máu ×0,4.
+const DU_K=[1,.4],DU_HOI=[1,.4],DU_CH=[2,1],DU_T=300,DU_XA=900,NG_MAX=12,SO_CANH=['home','town','wild','mine','dam'];   // sát thương giữa người với người, hồi máu trong trận, giờ tối đa (giây), khoảng cách nhận lời, số người vẽ cùng lúc
 const SO_P=['name','root','law','km','lv','peak','tr','tp','perm','kp','title','prof','lifeExtra','age','trdk'];
 // LKS: những người chơi ở gần đang được nối để đánh tự do ngoài Hoang Dã · TU: trạng thái trúng đòn của mình khi đánh tự do · AN: mình đang ẩn thân
 const LK_MAX=5,LK_XA=1000,LKS=[],TU={choang:0,mien:0,nang:0,kb:null,do:0,danh:-1e9,ke:null,ve:0};let AN=false,soFN=0;

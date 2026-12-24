@@ -20,7 +20,7 @@ function rollPc(tier){let r=Math.random()*100,i=0;const w=PC_P[tier]||PC_P.huyen
 function rootFill(r){if(r){r.pc=r.pc||{};for(const k of r.el)if(!(r.pc[k]>=1))r.pc[k]=rollPc(r.tier)}return r}
 const rootPc=k=>P.root&&P.root.pc&&P.root.pc[k]||0;
 const pcAvg=r=>r.pc?r.el.reduce((s,k)=>s+(r.pc[k]||0),0)/r.el.length:33;
-const pcSpd=p=>.8+.006*p,pcPow=p=>.75+.0085*p;   // tốc độ tu hành ×0,8 → ×1,4 · sức mạnh thuộc tính ×0,75 → ×1,6
+const pcSpd=p=>.8+.006*p,pcPow=p=>.8+.0045*p;   // tốc độ tu hành ×0,8 → ×1,4 · sức mạnh thuộc tính ×0,8 → ×1,25
 // sức mạnh của thuộc tính k trong tay người chơi (Vô là quy tắc: luôn ×1; người có Vô dùng chiêu Ám ít nhất ×1)
 const elPow=k=>{if(!P.root||!k||k==='vo')return 1;const p=rootPc(k),v=p?pcPow(p):1;return k==='am'&&P.law==='vo'?Math.max(1,v):v};
 // bản lưu trước v9.36: chưa có %, và Ám cũ chính là Vô → giữ linh căn Ám kiểu mới, nhận thêm Quy Tắc Vô

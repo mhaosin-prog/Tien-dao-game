@@ -17,33 +17,33 @@ function tWave(o){const hit=new Set(),bst=kBoost();KPR.push({k:'twave',t:-(o.dl|
   else tSong(o.sh,1,3,e.x,e.y,o.s*(1+.12*q),(1-q)*1.3,o.ux,o.by)}})}
 {const T='Hoàng Giai Trung Phẩm',U='Hoàng Giai Thượng Phẩm',ink='#0e3a6a';
 kpAdd({k:'doan-thuy',n:'Đoạn Thủy Kiếm',w:['Đoạn','Thủy','Kiếm'],wt:'kiem',el:'thuy',ic:48,ink,mp:16,cd:7,T:.64,price:200,
- eff:'Tia nước mảnh cắt thẳng 330, ×180%; trúng địch thì hồi 8 Linh Khí',desc:'Nước mềm nhất thiên hạ, nén lại thành một đường thì cắt được cả sắt thép.'},
+ eff:'Tia nước mảnh cắt thẳng 330, ×260%; trúng địch thì hồi 8 Linh Khí',desc:'Nước mềm nhất thiên hạ, nén lại thành một đường thì cắt được cả sắt thép.'},
  {ev:[.22],d8:1,rg:330,aim:['lane',330,50],sp:(t,T,S,N)=>N(1,t<.12?0:t<.22?1:t<.44?2:3),
  fn(K,ux,uy,a){let n=0;each(b=>{if(inLane(b,P.x,P.y,ux,uy,330,50)){n++;kHit(b,1.8,kO('thuy',{kb:12,heavy:1}))}});dumHit(P.x+ux*150,P.y+uy*150,150,1.8);if(n)tMp(8);
   const x=P.x+ux*178,y=P.y+uy*178-48;fxK('t1',0,0,3,x,y,350,.4,a);for(let i=1;i<6;i++)kpBurst('giot',P.x+ux*i*60,P.y+uy*i*60-48,4,170,{r:14});kpWave(P.x+ux*330,P.y+uy*330-40,60,'#4a9ae0',{lw:6});shake(3,.16)}});
 kpAdd({k:'trieu-tich',n:'Triều Tịch Chưởng',w:['Triều','Tịch','Chưởng'],wt:'quyen',el:'thuy',ic:49,ink,mp:16,cd:7,T:.66,price:200,
- eff:'Đẩy ra một con sóng cuốn xa 230, ×165%, đẩy lùi mạnh và làm chậm 1,5 giây',desc:'Chưởng ra như thuỷ triều lên, không ai đứng yên được trước con nước.'},
+ eff:'Đẩy ra một con sóng cuốn xa 230, ×260%, đẩy lùi mạnh và làm chậm 1,5 giây',desc:'Chưởng ra như thuỷ triều lên, không ai đứng yên được trước con nước.'},
  {ev:[.24],rg:230,reach:60,aim:['lane',230,130],sp:(t,T,S)=>S('khaison',t<.1?0:t<.24?1:t<.48?2:3),
  fn(K,ux,uy){tWave({ux,uy,len:215,sp:460,s:230,r:66,mul:1.65,kb:95,sh:'t1',by:.75,fr:k=>k<.2?0:k<.45?1:2});shake(2,.14)}});
 kpAdd({k:'tich-thuy',n:'Tích Thủy Xuyên Thạch',w:['Tích','Thủy','Xuyên','Thạch'],wt:'thuong',el:'thuy',ic:50,ink,mp:16,cd:7,T:.64,price:200,
- eff:'Dồn lực vào một giọt nước, đâm một địch ×230%, bỏ qua 35% Phòng Thủ',desc:'Nước chảy đá mòn. Người luyện thương này dồn trăm năm nước chảy vào một giọt.'},
+ eff:'Dồn lực vào một giọt nước, đâm một địch ×285%, bỏ qua 35% Phòng Thủ',desc:'Nước chảy đá mòn. Người luyện thương này dồn trăm năm nước chảy vào một giọt.'},
  {ev:[.1,.26],d8:1,rg:250,aim:['lane',240,50],sp:(t,T,S,N)=>N(2,t<.14?0:t<.26?1:t<.46?2:3),
  fn(K,ux,uy,a){if(!K.ev){fxK('t1',2,0,1,P.x+ux*95,P.y+uy*95-48,200,.17,a);return}
   let g=null,d0=1e9;each(b=>{if(inLane(b,P.x,P.y,ux,uy,240,50)){const d=Math.hypot(b.x-P.x,b.y-P.y);if(d<d0){d0=d;g=b}}});const x=g?g.x:P.x+ux*185,y=g?g.y:P.y+uy*185;if(g)kHit(g,2.3,kO('thuy',{kb:34,heavy:1,pier:.35}));dumHit(P.x+ux*120,P.y+uy*120,110,2.3);
   fxK('t1',2,2,3,x,y-44,240,.42,a);kpWave(x,y-6,105,'#4a9ae0',{lw:8});kpBurst('giot',x,y-44,26,480,{a,w:1.7});kpFlash(x,y-44,80,'#9fdcff',.16,.6);shake(4,.2);hitStop(.04)}});
 kpAdd({k:'thuy-kinh',n:'Thủy Kính Kiếm',w:['Thủy','Kính','Kiếm'],wt:'kiem',el:'thuy',ic:51,ink,mp:26,cd:14,T:.55,grade:T,price:800,
- eff:'Gương nước đứng trước người 6 giây, chịu 3 đòn: chặn 70% sát thương và phản lại ×130%',desc:'Kiếm vẽ một vòng, nước dựng thành gương. Đánh vào gương là đánh vào chính mình.'},
+ eff:'Gương nước đứng trước người 6 giây, chịu 3 đòn: chặn 70% sát thương và phản lại ×80%',desc:'Kiếm vẽ một vòng, nước dựng thành gương. Đánh vào gương là đánh vào chính mình.'},
  {ev:[.2],rg:120,aim:['self',90],sp:(t,T,S,N)=>N(1,t<.12?0:t<.22?1:t<.4?2:3),
  fn(){P.tk={n:3,t:6,h:0,bst:kBoost(),km:curKM(),s:0};kGround('t2',2,[[0,.2],[1,.3],[2,.3],[3,.2]],P.x,P.y,230,.8,{dy:-6});kpWave(P.x,P.y-4,130,'#4a9ae0',{lw:9});kpBurst('giot',P.x,P.y-50,22,300,{r:60});SFX.play('absorb')}});
 kpAdd({k:'thuy-lao',n:'Thủy Lao Ấn',w:['Thủy','Lao','Ấn'],wt:'quyen',el:'thuy',ic:52,ink,mp:26,cd:12,T:.68,grade:T,price:800,
- eff:'Bong bóng nước úp xuống chỗ chọn ×70%, nhốt địch 1,8 giây rồi vỡ ×120%',desc:'Kết ấn thành lao, nước vây bốn phía. Càng vùng vẫy càng chìm.'},
+ eff:'Bong bóng nước úp xuống chỗ chọn ×114%, nhốt địch 1,8 giây rồi vỡ ×196%',desc:'Kết ấn thành lao, nước vây bốn phía. Càng vùng vẫy càng chìm.'},
  {ev:[.24],rg:240,aim:['pos',240,85],sp:(t,T,S)=>S('hauthu',t<.12?0:t<.24?1:t<.48?2:3),
  fn(K,ux,uy){const bst=kBoost(),g=K.tg&&K.tg.st!=='dead'?K.tg:null,x=K.pd?P.x+ux*K.pd:g?g.x:P.x+ux*130,y=K.pd?P.y+uy*K.pd:g?g.y:P.y+uy*110;
   each(b=>{if(qR(b,x,y,85)){kHit(b,.7,kO('thuy',{kb:2,bst}));kpRoot(b,1.8);b.rootT=0}});dumHit(x,y,85,.7);kGround('t2',2,[[1,.3],[2,.5],[3,.2]],x,y,290,2,{});
   KPR.push({k:'tlao',t:0,step(e,dt){if(Math.random()<dt*9)kpBurst('giot',x,y-60,1,70,{r:120});if(!e.n&&e.t>=1.8){e.n=1;each(b=>{if(qR(b,x,y,95)){kHit(b,1.2,kO('thuy',{kb:45,heavy:1,bst}));kSlow(b,2,.55)}});dumHit(x,y,90,1.2);kpWave(x,y-6,175,'#4a9ae0',{lw:12});kpBurst('giot',x,y-56,42,540,{r:90});shake(5,.24);SFX.play('shatter')}return e.t<2.15},
    draw(e){const k=e.t;if(k<.14)kfx('t2',1,0,x,y-56,250,k*8,0);else if(k<1.8){const s=236+8*Math.sin(k*7);kfx('t2',1,k>1.35&&Math.floor(k*11)%2?2:Math.floor(k*3.2)%2+1,x,y-56,s*Math.min(1,.7+(k-.14)*3),.88,0)}else kfx('t2',1,3,x,y-56,270+(k-1.8)*160,(2.15-k)*3.4,0)}});SFX.play('absorb')}});
 kpAdd({k:'thien-ha',n:'Thiên Hà Đảo Quải',w:['Thiên','Hà','Đảo','Quải'],wt:'kiem',el:'thuy',ic:53,ink,mp:50,cd:36,T:.95,grade:U,price:2900,minLv:7,ult:1,
- eff:'Thác trời đổ xuống chỗ chọn ×210%, xối tiếp 5 nhịp ×50%, làm chậm 50%',desc:'Kiếm chỉ lên trời, sông Ngân rách một đường, nước chín tầng trời đổ ngược xuống nhân gian.'},
+ eff:'Thác trời đổ xuống chỗ chọn ×203%, xối tiếp 5 nhịp ×48%, làm chậm 50%',desc:'Kiếm chỉ lên trời, sông Ngân rách một đường, nước chín tầng trời đổ ngược xuống nhân gian.'},
  {ev:[.3],rg:270,aim:['pos',270,140],sp:(t,T,S)=>S('giokiem',t<.14?0:t<.3?1:t<.75?2:3),
  fn(K,ux,uy){const bst=kBoost(),g=K.tg&&K.tg.st!=='dead'?K.tg:null,x=K.pd?P.x+ux*K.pd:g?g.x:P.x+ux*135,y=K.pd?P.y+uy*K.pd:g?g.y:P.y+uy*115;kGround('t2',2,[[1,.12],[2,.7],[3,.18]],x,y,470,1.9,{});
   KPR.push({k:'tthac',t:0,n:0,step(e,dt){
@@ -52,11 +52,11 @@ kpAdd({k:'thien-ha',n:'Thiên Hà Đảo Quải',w:['Thiên','Hà','Đảo','Qu�
     if(e.n&&e.t<1.4&&Math.random()<dt*70)kpBurst('giot',x,y-16,2,420,{r:170});return e.t<1.75},
    draw(e){const S=470,cy=y-S*.4+10,k=e.t;if(k<.24)kfx('t3',0,0,x,cy-(1-k/.24)*120,S,k*7,0);else if(k<1.38){const f=k<.32?1:2,j=Math.sin(k*34)*3;kfx('t3',0,f,x+j,cy,S*(1+.02*Math.sin(k*21)),1,0)}else kfx('t3',0,3,x,cy,S,(1.75-k)*2.7,0)}})}});
 kpAdd({k:'no-hai',n:'Nộ Hải Cuồng Đào',w:['Nộ','Hải','Cuồng','Đào'],wt:'quyen',el:'thuy',ic:54,ink,mp:50,cd:36,T:1.1,grade:U,price:2900,minLv:7,ult:1,
- eff:'3 lớp sóng dữ nối nhau, lớp sau cao hơn lớp trước: ×110%, ×140%, ×210%, đẩy lùi',desc:'Sóng trước chưa tan, sóng sau đã tới. Biển giận thì không có bờ.'},
+ eff:'3 lớp sóng dữ nối nhau, lớp sau cao hơn lớp trước: ×106%, ×135%, ×203%, đẩy lùi',desc:'Sóng trước chưa tan, sóng sau đã tới. Biển giận thì không có bờ.'},
  {ev:[.22,.52,.84],rg:320,aim:['lane',330,190],sp:(t,T,S)=>S('manhho',t<.1?0:t<.22?1:Math.floor(t*6)%2?2:3),
  fn(K,ux,uy){const i=K.ev;tWave({ux,uy,len:[270,295,325][i],sp:[470,500,540][i],s:[250,320,410][i],r:[76,90,108][i],mul:[1.1,1.4,2.1][i],kb:[26,30,95][i],sh:'t3',by:.905,big:i+1,fr:k=>i===0?k<.7?0:2:k<.12?0:k<.72?1:2});if(i===2)hitStop(.05)}});
 kpAdd({k:'giao-long',n:'Giao Long Xuất Hải',w:['Giao','Long','Xuất','Hải'],wt:'thuong',el:'thuy',ic:55,ink,mp:52,cd:40,T:.95,grade:U,price:3000,minLv:7,ult:1,
- eff:'Hư ảnh giao long trồi lên dưới chân địch ×470%, choáng 1 giây, trúng thì hồi 20 Linh Khí',desc:'Cắm thương xuống, mặt đất hoá mặt biển. Dưới đáy có thứ gì đó mở mắt.'},
+ eff:'Hư ảnh giao long trồi lên dưới chân địch ×415%, choáng 1 giây, trúng thì hồi 20 Linh Khí',desc:'Cắm thương xuống, mặt đất hoá mặt biển. Dưới đáy có thứ gì đó mở mắt.'},
  {ev:[.3],rg:270,aim:['pos',270,145],sp:(t,T,S)=>S('camthuong',t<.14?0:t<.3?1:t<.72?2:3),
  fn(K,ux,uy){const bst=kBoost(),g=K.tg&&K.tg.st!=='dead'?K.tg:null,x=K.pd?P.x+ux*K.pd:g?g.x:P.x+ux*135,y=K.pd?P.y+uy*K.pd:g?g.y:P.y+uy*115;
   each(b=>{if(qR(b,x,y,150))kSlow(b,.8,.3)});kGround('t2',2,[[1,.2],[2,.6],[3,.2]],x,y,480,1.7,{});shake(4,.3);SFX.play('grunt');

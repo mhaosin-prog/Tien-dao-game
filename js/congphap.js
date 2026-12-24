@@ -9,51 +9,51 @@ const KP_ICON='assets/ui/kp-icons.webp';
 const WT_N={quyen:'Quyền (tay không)',kiem:'Kiếm',thuong:'Thương'},WT_EM={quyen:'👊',kiem:'🗡️',thuong:'🔱'};
 const KP_DEF=[
  {k:'thiet-quyen',n:'Thiết Quyền Công',w:['Thiết','Quyền','Công'],wt:'quyen',ic:0,ink:'#7a3a08',mp:12,cd:5,T:.75,
-  eff:'Liên hoàn 3 quyền ×90% Tấn Công',desc:'Quyền pháp nhập môn, tôi luyện nắm đấm cứng như sắt, ra quyền liên tiếp không ngừng.'},
+  eff:'Liên hoàn 3 quyền ×83% Tấn Công',desc:'Quyền pháp nhập môn, tôi luyện nắm đấm cứng như sắt, ra quyền liên tiếp không ngừng.'},
  {k:'khai-son',n:'Khai Sơn Chưởng',w:['Khai','Sơn','Chưởng'],wt:'quyen',ic:1,ink:'#7a5208',mp:16,cd:7,T:.8,
-  eff:'Chưởng lực bay thẳng, xuyên địch ×220%, hất văng xa',desc:'Dồn khí vào lòng bàn tay, một chưởng đẩy ra như muốn xẻ núi.'},
+  eff:'Chưởng lực bay thẳng, xuyên địch ×260%, hất văng xa',desc:'Dồn khí vào lòng bàn tay, một chưởng đẩy ra như muốn xẻ núi.'},
  {k:'manh-ho',n:'Mãnh Hổ Quyền',w:['Mãnh','Hổ','Quyền'],wt:'quyen',ic:2,ink:'#7a1e08',mp:18,cd:8,T:.85,
-  eff:'Lao tới như hổ vồ ×180%, gây choáng 0,8 giây',desc:'Mô phỏng thế hổ vồ mồi, thân lao tới, quyền như vuốt hổ xé gió.'},
+  eff:'Lao tới như hổ vồ ×240%, gây choáng 0,8 giây',desc:'Mô phỏng thế hổ vồ mồi, thân lao tới, quyền như vuốt hổ xé gió.'},
  {k:'co-so-kiem',n:'Cơ Sở Kiếm Pháp',w:['Cơ','Sở','Kiếm','Pháp'],wt:'kiem',ic:3,ink:'#0e4a5a',mp:12,cd:5,T:.8,
-  eff:'3 nhát chém hình nguyệt ×100% Tấn Công',desc:'Kiếm pháp căn bản của người tu kiếm: chém, bổ, hất, chiêu nào cũng vững.'},
+  eff:'3 nhát chém hình nguyệt ×83% Tấn Công',desc:'Kiếm pháp căn bản của người tu kiếm: chém, bổ, hất, chiêu nào cũng vững.'},
  {k:'pha-phong',n:'Phá Phong Kiếm',w:['Phá','Phong','Kiếm'],wt:'kiem',ic:4,ink:'#0e3e6a',mp:16,cd:7,T:.7,
-  eff:'Đột thứ xuyên qua địch ×200%, lướt tới 200',desc:'Kiếm nhanh như gió, người theo kiếm mà đi, một đường đâm xuyên qua tất cả.'},
+  eff:'Đột thứ xuyên qua địch ×260%, lướt tới 200',desc:'Kiếm nhanh như gió, người theo kiếm mà đi, một đường đâm xuyên qua tất cả.'},
  {k:'luu-van',n:'Lưu Vân Kiếm Pháp',w:['Lưu','Vân','Kiếm','Pháp'],wt:'kiem',ic:5,ink:'#2a4a6a',mp:20,cd:9,T:.9,
-  eff:'Xoay kiếm như mây cuộn, 2 đợt ×110% xung quanh',desc:'Kiếm thế như mây trôi nước chảy, xoay thân một vòng, kiếm khí bao phủ bốn phía.'},
+  eff:'Xoay kiếm như mây cuộn, 2 đợt ×135% xung quanh',desc:'Kiếm thế như mây trôi nước chảy, xoay thân một vòng, kiếm khí bao phủ bốn phía.'},
  {k:'thiet-thuong',n:'Thiết Thương Pháp',w:['Thiết','Thương','Pháp'],wt:'thuong',ic:6,ink:'#6a0e0e',mp:12,cd:5,T:.8,
-  eff:'3 mũi đâm thẳng ×100%, tầm xa',desc:'Thương pháp nhập môn, mũi thương như rồng, đâm liên tiếp ba lần.'},
+  eff:'3 mũi đâm thẳng ×83%, tầm xa',desc:'Thương pháp nhập môn, mũi thương như rồng, đâm liên tiếp ba lần.'},
  {k:'hoanh-tao',n:'Hoành Tảo Thiên Quân',w:['Hoành','Tảo','Thiên','Quân'],wt:'thuong',ic:7,ink:'#5a0e22',mp:18,cd:8,T:.8,
-  eff:'Quét ngang nửa vòng ×180%, hất lùi mạnh',desc:'Một thương quét ngang, thế như nghìn quân càn lướt, đẩy lùi mọi kẻ địch phía trước.'},
+  eff:'Quét ngang nửa vòng ×265%, hất lùi mạnh',desc:'Một thương quét ngang, thế như nghìn quân càn lướt, đẩy lùi mọi kẻ địch phía trước.'},
  {k:'phi-thuong',n:'Phi Thương Thuật',w:['Phi','Thương','Thuật'],wt:'thuong',ic:8,ink:'#7a1414',mp:18,cd:9,T:.75,
-  eff:'Ném thương bay xa 450 rồi quay về, mỗi lượt ×140%',desc:'Lấy khí dẫn thương, phóng đi như sao băng rồi gọi về tay.'},
+  eff:'Ném thương bay xa 450 rồi quay về, mỗi lượt ×135%',desc:'Lấy khí dẫn thương, phóng đi như sao băng rồi gọi về tay.'},
 
  // ===== Hoàng Giai Trung Phẩm: dung hợp linh căn, phải có linh căn tương ứng mới lĩnh ngộ được; phẩm linh căn càng cao càng mạnh =====
  {k:'hau-tho',n:'Hậu Thổ Chấn Địa',w:['Hậu','Thổ','Chấn','Địa'],wt:'quyen',el:'tho',ic:9,ink:'#6a4a10',mp:24,cd:9,T:.95,grade:'Hoàng Giai Trung Phẩm',price:700,
-  eff:'Nhảy lên đấm xuống đất, sóng chấn quanh thân ×200%, choáng 1 giây',desc:'Mượn sức dày nặng của đất, một quyền giáng xuống khiến mặt đất rạn nứt, chấn động lan ra bốn phía.'},
+  eff:'Nhảy lên đấm xuống đất, sóng chấn quanh thân ×290%, choáng 1 giây',desc:'Mượn sức dày nặng của đất, một quyền giáng xuống khiến mặt đất rạn nứt, chấn động lan ra bốn phía.'},
  {k:'loi-quang',n:'Lôi Quang Thiểm Kiếm',w:['Lôi','Quang','Thiểm','Kiếm'],wt:'kiem',el:'loi',ic:10,ink:'#3a1a6a',mp:24,cd:9,T:.75,grade:'Hoàng Giai Trung Phẩm',price:750,
-  eff:'Hoá tia chớp lướt 280, xuyên tối đa 3 địch ×180%, mỗi con bị sét đánh thêm, tê liệt',desc:'Người theo kiếm hoá thành tia chớp, chưa thấy bóng đã thấy sét, kẻ địch trên đường đều trúng lôi kích.'},
+  eff:'Hoá tia chớp lướt 280, xuyên tối đa 3 địch ×290%, mỗi con bị sét đánh thêm, tê liệt',desc:'Người theo kiếm hoá thành tia chớp, chưa thấy bóng đã thấy sét, kẻ địch trên đường đều trúng lôi kích.'},
  {k:'phan-thien',n:'Phần Thiên Kiếm',w:['Phần','Thiên','Kiếm'],wt:'kiem',el:'hoa',ic:11,ink:'#7a1a08',mp:22,cd:8,T:.75,grade:'Hoàng Giai Trung Phẩm',price:700,
-  eff:'Chém vòng cung lửa lớn ×220%, thiêu đốt, để lại thảm lửa 3 giây',desc:'Dồn hỏa linh vào thân kiếm, một nhát vung ra như muốn thiêu cả bầu trời.'},
+  eff:'Chém vòng cung lửa lớn ×300%, thiêu đốt, để lại thảm lửa 3 giây',desc:'Dồn hỏa linh vào thân kiếm, một nhát vung ra như muốn thiêu cả bầu trời.'},
  {k:'bon-loi',n:'Bôn Lôi Thương',w:['Bôn','Lôi','Thương'],wt:'thuong',el:'loi',ic:12,ink:'#2a1a6a',mp:24,cd:9,T:.8,grade:'Hoàng Giai Trung Phẩm',price:750,
-  eff:'Mang sét xung phong 320, mọi địch trên đường ×240% và choáng 0,8 giây',desc:'Thương dẫn lôi đình, người thương hợp nhất lao đi như sấm rền, càn quét cả đường thẳng.'},
+  eff:'Mang sét xung phong 320, mọi địch trên đường ×290% và choáng 0,8 giây',desc:'Thương dẫn lôi đình, người thương hợp nhất lao đi như sấm rền, càn quét cả đường thẳng.'},
  {k:'han-suong',n:'Hàn Sương Thương',w:['Hàn','Sương','Thương'],wt:'thuong',el:'bang',ic:13,ink:'#0e3a5a',mp:22,cd:8,T:.8,grade:'Hoàng Giai Trung Phẩm',price:700,
-  eff:'Quét nửa vòng sương giá ×230%, làm chậm mạnh; địch dưới 40% máu bị đóng băng',desc:'Hàn khí theo mũi thương toả ra, nơi thương quét qua kết thành sương giá.'},
+  eff:'Quét nửa vòng sương giá ×315%, làm chậm mạnh; địch dưới 40% máu bị đóng băng',desc:'Hàn khí theo mũi thương toả ra, nơi thương quét qua kết thành sương giá.'},
  {k:'quy-thuy',n:'Quy Thủy Thương Pháp',w:['Quy','Thủy','Thương','Pháp'],wt:'thuong',el:'thuy',ic:14,ink:'#0e3a6a',mp:26,cd:10,T:1.05,grade:'Hoàng Giai Trung Phẩm',price:800,
-  eff:'Xoáy nước hút địch quanh 230 tụ lại, rồi một mũi đâm xuyên cả cụm ×190%',desc:'Vạn thủy quy nguyên: xoáy nước cuốn kẻ địch về một chỗ, rồi một thương đâm xuyên tất cả.'},
+  eff:'Xoáy nước hút địch quanh 230 tụ lại, rồi một mũi đâm xuyên cả cụm ×224%',desc:'Vạn thủy quy nguyên: xoáy nước cuốn kẻ địch về một chỗ, rồi một thương đâm xuyên tất cả.'},
 
  // ===== Hoàng Giai Thượng Phẩm: tuyệt kỹ, uy lực lớn, hồi chiêu dài; cần Luyện Khí tầng 7 =====
  {k:'am-anh',n:'Ám Ảnh Phân Thân Quyền',w:['Ám','Ảnh','Phân','Thân'],wt:'quyen',el:'am',ic:15,ink:'#2a0e4a',mp:45,cd:35,T:1.4,grade:'Hoàng Giai Thượng Phẩm',price:2600,minLv:7,ult:1,
-  eff:'Tách 3 phân thân bóng tối, cả 4 cùng đấm liên hoàn một mục tiêu, tổng ×600%',desc:'Hoá thân vào bóng tối, một thành bốn, quyền ảnh vây kín kẻ địch không chừa đường thoát.'},
+  eff:'Tách 3 phân thân bóng tối, cả 4 cùng đấm liên hoàn một mục tiêu, tổng ×490%',desc:'Hoá thân vào bóng tối, một thành bốn, quyền ảnh vây kín kẻ địch không chừa đường thoát.'},
  {k:'loi-hoa',n:'Lôi Hỏa Bạo Quyền',w:['Lôi','Hỏa','Bạo','Quyền'],wt:'quyen',el:['loi','hoa'],ic:16,ink:'#6a1a08',mp:50,cd:40,T:1.1,grade:'Hoàng Giai Thượng Phẩm',price:3000,minLv:7,ult:1,
-  eff:'Dồn sét và lửa vào một quyền, nổ tung bán kính lớn ×500%, thiêu đốt và tê liệt',desc:'Lôi hỏa song tu, một quyền dung hợp hai luồng linh lực đối nghịch, nổ tung như thiên kiếp.'},
+  eff:'Dồn sét và lửa vào một quyền, nổ tung bán kính lớn ×390%, thiêu đốt và tê liệt',desc:'Lôi hỏa song tu, một quyền dung hợp hai luồng linh lực đối nghịch, nổ tung như thiên kiếp.'},
  {k:'thien-loi',n:'Thiên Lôi Kiếm Ý',w:['Thiên','Lôi','Kiếm','Ý'],wt:'kiem',el:'loi',ic:17,ink:'#2a1a6a',mp:45,cd:30,T:1.4,grade:'Hoàng Giai Thượng Phẩm',price:2600,minLv:7,ult:1,
-  eff:'Giơ kiếm dẫn thiên lôi: 5 tia sét đánh xuống những kẻ gần nhất, mỗi tia ×200%, choáng',desc:'Lấy kiếm làm cầu, dẫn thiên lôi giáng thế. Kiếm chỉ đến đâu, sấm sét theo tới đó.'},
+  eff:'Giơ kiếm dẫn thiên lôi: 5 tia sét đánh xuống những kẻ gần nhất, mỗi tia ×230% (một địch tối đa 2 tia), choáng',desc:'Lấy kiếm làm cầu, dẫn thiên lôi giáng thế. Kiếm chỉ đến đâu, sấm sét theo tới đó.'},
  {k:'bang-phong',n:'Băng Phong Thiên Lý',w:['Băng','Phong','Thiên','Lý'],wt:'kiem',el:'bang',ic:18,ink:'#0e3a5a',mp:45,cd:35,T:.85,grade:'Hoàng Giai Thượng Phẩm',price:2600,minLv:7,ult:1,
-  eff:'Một nhát chém tạo con đường băng dài 600, đóng băng mọi kẻ trên đường 2 giây, ×350%',desc:'Một kiếm chém ra, hàn khí ngưng kết nghìn dặm, vạn vật trên đường đều hoá thành băng.'},
+  eff:'Một nhát chém tạo con đường băng dài 600, đóng băng mọi kẻ trên đường 2 giây, ×400%',desc:'Một kiếm chém ra, hàn khí ngưng kết nghìn dặm, vạn vật trên đường đều hoá thành băng.'},
  {k:'hoa-long',n:'Hỏa Long Phá Thiên Thương',w:['Hỏa','Long','Phá','Thiên'],wt:'thuong',el:'hoa',ic:19,ink:'#7a1a08',mp:50,cd:35,T:.85,grade:'Hoàng Giai Thượng Phẩm',price:2800,minLv:7,ult:1,
-  eff:'Đâm ra rồng lửa bay thẳng 700, xuyên mọi kẻ ×400%, thiêu đốt, để lại vệt lửa',desc:'Mũi thương hoá rồng, hỏa long gầm thét phá trời mà đi, thiêu rụi mọi thứ trên đường.'},
+  eff:'Đâm ra rồng lửa bay thẳng 700, xuyên mọi kẻ ×420%, thiêu đốt, để lại vệt lửa',desc:'Mũi thương hoá rồng, hỏa long gầm thét phá trời mà đi, thiêu rụi mọi thứ trên đường.'},
  {k:'son-ha',n:'Sơn Hà Trấn Ngục Thương',w:['Sơn','Hà','Trấn','Ngục'],wt:'thuong',el:'tho',ic:20,ink:'#5a3a10',mp:55,cd:45,T:1,grade:'Hoàng Giai Thượng Phẩm',price:3000,minLv:7,ult:1,
-  eff:'Cắm thương xuống đất, núi đá nhốt quái trong vòng 4 giây, gai đá trồi 3 đợt, mỗi đợt ×150%',desc:'Một thương trấn núi sông, đá núi dựng thành ngục, kẻ địch bị nhốt chỉ còn chờ chết.'},
+  eff:'Cắm thương xuống đất, núi đá nhốt quái trong vòng 4 giây, gai đá trồi 3 đợt, mỗi đợt ×142%',desc:'Một thương trấn núi sông, đá núi dựng thành ngục, kẻ địch bị nhốt chỉ còn chờ chết.'},
 ];
 const EL_N={kim:'Kim',moc:'Mộc',thuy:'Thủy',hoa:'Hỏa',tho:'Thổ',loi:'Lôi',am:'Ám',bang:'Băng',quang:'Quang'},EL_EM={tho:'⛰️',loi:'⚡',hoa:'🔥',bang:'❄️',thuy:'🌊',kim:'⚜️',moc:'🌿',am:'🌑',quang:'☀️'};
 const KPS=[],KPD={};
@@ -82,7 +82,7 @@ function kpBooks(){for(const it of KPS){const c=makeKBook(it.def);it._img=c;try{
 subBadgeReady(kpBooks);
 // ===== trạng thái =====
 P.kp={learned:{},eq:[null,null,null,null,null]};P.ks=null;
-let KCD={};let KPR=[];KPR.push=function(...a){for(const o of a)if(P.ks&&o&&o.k!=='fx'&&typeof kpDmgMul==='function')o.km=kpDmgMul(P.ks.k);return Array.prototype.push.apply(this,a)};let KULT=0;   // hồi chiêu; hiệu ứng / đạn đang bay
+let KCD={};let KPR=[];KPR.push=function(...a){for(const o of a)if((P.ks||KMUL)&&o&&o.k!=='fx'&&typeof kpDmgMul==='function'){o.km=curKM();o.kbs=kBoost()}return Array.prototype.push.apply(this,a)};let KULT=0;   // hồi chiêu; hiệu ứng / đạn đang bay
 const wType=()=>!P.weapon?'quyen':P.weapon.img===spearAtkImg?'thuong':'kiem';
 function learnKP(id){
  if(!P.root||P.lv<1){toast('Cần đạt Luyện Khí Tầng 1 mới lĩnh ngộ được công pháp');return false}
@@ -188,7 +188,9 @@ function kpCast(i,man){
  if(d.ult){banner.s='✦ '+d.n+' ✦';banner.t=1.8;KULT=.9;shake(3,.25)}   // tuyệt kỹ: tên chiêu lớn, màn hình tối lại thoáng chốc
 }
 // sát thương công pháp: Tấn Công × hệ số, trừ Phòng Thủ (vẫn tính luyện Tấn Công và hiệu ứng thuộc tính đang bật)
-const kBoost=()=>{const d=P.ks&&KPD[P.ks.k];return !d?2:d.ult?2.6:2+Math.max(0,d.cd-5)*.25};   // công pháp có hồi chiêu: mạnh hơn hẳn đánh thường
+// Hệ số cân bằng Hoàng Giai (v9.99): số trong kHit của từng chiêu × hệ số này = đúng % ghi trong mô tả. Tổng một lần tung ở Nhập Môn: Hạ ~260%, Trung ~305%, Thượng ~445% Tấn Công.
+const KP_CAN={'thiet-quyen':.926,'khai-son':1.182,'manh-ho':1.333,'co-so-kiem':.833,'pha-phong':1.3,'luu-van':1.227,'thiet-thuong':.833,'hoanh-tao':1.472,'phi-thuong':.964,'hau-tho':1.45,'loi-quang':1.611,'phan-thien':1.364,'bon-loi':1.208,'han-suong':1.37,'quy-thuy':1.179,'am-anh':.817,'loi-hoa':.78,'thien-loi':1.15,'bang-phong':1.143,'hoa-long':1.05,'son-ha':.944,'quang-minh':1.275,'than-hi':1.444,'luu-quang':1.368,'dai-nhat':1.425,'van-quang':1.375,'quan-nhat':1.524,'pho-chieu':1.62,'thien-quang':1.06,'cuu-nhat':.88,'kim-cuong':1.275,'due-kim':1.256,'pha-giap':1.368,'kim-chung':1.333,'kim-luan':1.571,'kim-toa':1.5,'thien-cuong':.854,'van-kiem':.824,'bao-vu':.989,'thanh-moc':1.184,'phi-diep':1.444,'dang-tien':1.529,'kho-moc':2.033,'doc-dang':1.694,'ban-can':1.405,'hoa-khai':.878,'phi-hoa':1.06,'phuoc-long':1.038,'doan-thuy':1.444,'trieu-tich':1.576,'tich-thuy':1.239,'thuy-kinh':.615,'thuy-lao':1.632,'thien-ha':.967,'no-hai':.967,'giao-long':.883,'vo-anh':1.333,'thuc-cot':1.5,'u-minh':1.27,'da-hanh':1.318,'phe-huyet':1.295,'toa-hon':1.605,'nguyet-thuc':.968,'van-quy':.981,'ngung-suong':1.3,'han-tuc':1.368,'bang-truy':1.541,'tuyet-anh':1.362,'bang-nguyen':1.619,'bang-phuong':.872,'han-uyen':.968,'liet-tho':1.27,'ban-thach':1.119,'phi-nham':1.514,'trong-nhac':1.545,'sa-bao':1.533,'thach-kiem':.872,'huyen-vu':.83,'xich-viem':1.195,'liet-diem':1.167,'hoa-vu':1.38,'phan-tam':1.556,'hoa-hoan':1.422,'cuu-duong':.981,'kinh-trap':1.394,'chuong-tam':1.183,'tinh-dien':1.172,'loi-bo':1.077,'loi-thu':.872};let KBS=0;   // KBS: hệ số của chiêu đã rời tay (chưởng, rồng, thương ném…), 0 = lấy theo chiêu đang thi triển
+const kBoost=()=>KBS||(P.ks&&KP_CAN[P.ks.k]||1);
 function kHit(b,mul,o={}){
  if(!b||b.st==='dead')return;mul*=o.bst||kBoost();const pb=B;B=b;if(o.el)mul*=elPow(o.elk||(P.ks&&KPD[P.ks.k]&&kEls(KPD[P.ks.k])[0]));   // công pháp thuộc tính: nhân theo % cảm ứng thuộc tính đó
  const crit=Math.random()*100<ST.crT;let dm=ST.atkT*mul*curKM()*tpDmgMul()*(crit?ST.cd/100:1);dm=Math.max(1,Math.round(dm*defMul(ST.atkT,voidDef(b.def||0)*(1-(o.pier||0)))));
@@ -236,7 +238,7 @@ function kpEvent(K,d){   // thời điểm ra đòn của từng chiêu
    fxK('tp3',1,0,3,px,py-30,480,.7,0);shake(9,.45);hitStop(.08);SFX.play('hitH');break}
   case 'thien-loi':if(K.ev===0){fxK('tp4',2,0,3,cx,cy-150,330,.9,0);shake(3,.2)}
    else{const L=[];each(b=>{if(Math.hypot(b.x-cx,b.y-cy)<420)L.push(b)});L.sort((p,q)=>Math.hypot(p.x-cx,p.y-cy)-Math.hypot(q.x-cx,q.y-cy));
-    const b=L.length?L[(K.ev-1)%Math.min(5,L.length)]:null;
+    const b=L.length&&K.ev<=2*L.length?L[(K.ev-1)%Math.min(5,L.length)]:null;   // một địch tối đa 2 tia
     if(b){fxPlay('loi',2,b.x,b.y-150,340,.55);kHit(b,2,{el:1,kb:20,stun:.8,heavy:1})}else{const r=Math.random()*6.28;fxPlay('loi',2,cx+Math.cos(r)*160,cy+Math.sin(r)*100-150,320,.55);dumHit(cx,cy,300,2)}shake(4,.18)}break;
   case 'bang-phong':{each(b=>{if(inLane(b,cx,cy,ux,uy,600,96))kHit(b,3.5,{el:1,kb:20,heavy:1,after:b=>{b.slow=4;b.slowK=.4;if(!b.boss){const t=2*Math.sqrt(elSup(b));b.frz=t;b.frz0=t;b.stun=Math.max(b.stun||0,t);b.ccImm=t+3}}})});
    for(let i=0;i<3;i++)fxK('tp4',0,0,3,cx+ux*(110+i*190),cy+uy*(110+i*190)-30,260,.9,a,{t:-i*.06});dumHit(cx+ux*200,cy+uy*200,200,3.5);shake(4,.25);break}
@@ -279,7 +281,7 @@ function updateKP(dt){
    if(K.t>=K.T)P.ks=null;
   }
  }
- for(let i=KPR.length-1;i>=0;i--){const e=KPR[i];e.t+=dt;KMUL=e.km||1;if(stepKP(e,dt)===false)KPR.splice(i,1)}KMUL=0;   // chưởng, rồng, thương ném, ngục đá… giữ hệ số lúc tung chiêu
+ for(let i=KPR.length-1;i>=0;i--){const e=KPR[i];e.t+=dt;KMUL=e.km||1;KBS=e.kbs||0;if(stepKP(e,dt)===false)KPR.splice(i,1)}KMUL=KBS=0;   // chưởng, rồng, thương ném, ngục đá… giữ hệ số lúc tung chiêu
 }
 function stepKP(e,dt){
  if(e.step)return e.step(e,dt);

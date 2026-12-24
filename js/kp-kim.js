@@ -23,43 +23,43 @@ function bellBreak(){P.bell=0;P.bellT=0;const pb=B;each(b=>{if(qR(b,P.x,P.y,150)
   if(n&&n.link===B.link){const im=KP_FX.k2,x=B.x,y=B.y-34*sc,dx=n.x-x,dy=n.y-34*(n.sc||1)-y,d=Math.hypot(dx,dy);if(im.complete&&d>20){ctx.save();ctx.globalAlpha=a*.95;ctx.translate(x,y);ctx.rotate(Math.atan2(dy,dx));for(let u=0;u<d;u+=70){const w=Math.min(70,d-u);ctx.drawImage(im,8,625,238*w/70,30,u,-5,w,9)}ctx.restore()}}}}}
 {const T='Hoàng Giai Trung Phẩm',U='Hoàng Giai Thượng Phẩm',ink='#6a4a08';
 kpAdd({k:'kim-cuong',n:'Kim Cương Quyền',w:['Kim','Cương','Quyền'],wt:'quyen',el:'kim',ic:30,ink,mp:16,cd:6,T:.66,price:200,
- eff:'Một quyền cứng như kim cương ×200%, bỏ qua 30% Phòng Thủ',desc:'Kim khí ngưng kết trên nắm đấm thành tinh thể kim cương, chạm vào giáp trụ thì giáp trụ vỡ.'},
+ eff:'Một quyền cứng như kim cương ×255%, bỏ qua 30% Phòng Thủ',desc:'Kim khí ngưng kết trên nắm đấm thành tinh thể kim cương, chạm vào giáp trụ thì giáp trụ vỡ.'},
  {ev:[.08,.26],rg:200,reach:62,aim:['fan',120,.85],sp:(t,T,S)=>S('khaison',t<.1?0:t<.24?1:t<.48?2:3),
  fn(K,ux,uy,a){const x=P.x+ux*72,y=P.y+uy*62;if(!K.ev){fxK('k1',0,0,1,x,y-46,170,.2,0);return}each(b=>{if(inCone(b,P.x,P.y,a,120,.85))kHit(b,2,kO('kim',{kb:44,heavy:1,pier:.3}))});dumHit(x,y,70,2);fxK('k1',0,2,3,x,y-46,225,.4,0);kpWave(x,y-8,130,'#ffd76a');kpBurst('kim',x,y-46,26,480,{r:40});shake(4,.2)}});
 kpAdd({k:'due-kim',n:'Duệ Kim Kiếm',w:['Duệ','Kim','Kiếm'],wt:'kiem',el:'kim',ic:31,ink,mp:16,cd:7,T:.72,price:200,
- eff:'3 nhát cắt mảnh như sợi tóc ×65%, sau đó vết cắt mở ra gây chảy máu 3 giây',desc:'Kiếm quá nhanh, vết cắt quá mảnh. Kẻ địch chỉ biết mình trúng kiếm khi máu đã chảy.'},
+ eff:'3 nhát cắt mảnh như sợi tóc ×82%, sau đó vết cắt mở ra gây chảy máu 3 giây',desc:'Kiếm quá nhanh, vết cắt quá mảnh. Kẻ địch chỉ biết mình trúng kiếm khi máu đã chảy.'},
  {ev:[.12,.22,.32,.46],d8:1,rg:220,reach:72,aim:['fan',135,1],sp:(t,T,S,N,rep)=>t<.36?rep(3,.36):N(0,3),
  fn(K,ux,uy,a){const x=P.x+ux*82,y=P.y+uy*72;if(K.ev<3){each(b=>{if(inCone(b,P.x,P.y,a,130,1)){kHit(b,.65,kO('kim',{kb:4}));K.hit.add(b)}});if(K.ev===0)dumHit(x,y,75,1.95);fxK('k1',1,K.ev,K.ev,x,y-46,220,.13,0,{al:1})}
   else{for(const b of K.hit)kpDot(b,'mau',3,ST.atkT*.2*elPow('kim'),'#ff5a5a');fxK('k1',1,3,3,x,y-46,260,.36,0);kpBurst('kim',x,y-46,24,430);kpFlash(x,y-46,110,'#ffe2a0',.14);shake(3,.16);SFX.play('hitH')}}});
 kpAdd({k:'pha-giap',n:'Phá Giáp Thương',w:['Phá','Giáp','Thương'],wt:'thuong',el:'kim',ic:32,ink,mp:16,cd:7,T:.66,price:200,
- eff:'Mũi thương xoáy như mũi khoan ×190%, giảm 20% Phòng Thủ địch trong 5 giây',desc:'Thương xoay như khoan thép, giáp dày đến đâu cũng thủng một lỗ.'},
+ eff:'Mũi thương xoáy như mũi khoan ×260%, giảm 20% Phòng Thủ địch trong 5 giây',desc:'Thương xoay như khoan thép, giáp dày đến đâu cũng thủng một lỗ.'},
  {ev:[.12,.26],d8:1,rg:230,aim:['lane',215,64],sp:(t,T,S,N)=>N(2,t<.14?0:t<.26?1:t<.48?2:3),
  fn(K,ux,uy,a){if(!K.ev){fxK('k1',2,0,1,P.x+ux*95,P.y+uy*95-50,170,.16,a);return}each(b=>{if(inLane(b,P.x,P.y,ux,uy,215,64)){b.brkT=5;kHit(b,1.9,kO('kim',{kb:24,heavy:1}));floats.push({x:b.x,y:b.y-BSH*(b.sc||1)-34,t:.8,s:'Phá giáp',c:'#ffd76a'})}});dumHit(P.x+ux*120,P.y+uy*120,100,1.9);fxK('k1',2,1,3,P.x+ux*135,P.y+uy*135-50,255,.38,a);kpBurst('kim',P.x+ux*215,P.y+uy*215-50,26,420,{a:a+Math.PI,w:1.7});for(let i=1;i<4;i++)KPT.push({ty:'song',x:P.x+ux*i*70,y:P.y+uy*i*70-46,r:34+i*9,c:'#e8f2ff',t:-0.0,L:.26+i*.05,lw:4});shake(4,.2)}});
 kpAdd({k:'kim-chung',n:'Kim Chung Tráo',w:['Kim','Chung','Tráo'],wt:'quyen',el:'kim',ic:33,ink,mp:26,cd:14,T:.6,grade:T,price:800,
- eff:'Chuông vàng úp quanh thân 5 giây, chặn lượng sát thương bằng 15% Sinh Lực; khi vỡ thì nổ ×150%',desc:'Chân khí hoá chuông đồng, đao thương chém vào chỉ nghe một tiếng boong.'},
+ eff:'Chuông vàng úp quanh thân 5 giây, chặn lượng sát thương bằng 15% Sinh Lực; khi vỡ thì nổ ×200%',desc:'Chân khí hoá chuông đồng, đao thương chém vào chỉ nghe một tiếng boong.'},
  {ev:[.22],rg:120,aim:['self',150],sp:(t,T,S)=>S('hauthu',t<.12?0:t<.25?1:2),
  fn(){P.bell=ST.hp*.15*elPow('kim');P.bellT=5;P.bellH=.2;P.bellB=kBoost();kpWave(P.x,P.y-4,150,'#ffd76a',{lw:11});kpWave(P.x,P.y-4,95,'#fff3c0',{L:.6,lw:6});kpBurst('kim',P.x,P.y-20,22,330,{r:60});shake(4,.24);SFX.play('grand')}});
 kpAdd({k:'kim-luan',n:'Kim Luân Trảm',w:['Kim','Luân','Trảm'],wt:'kiem',el:'kim',ic:34,ink,mp:25,cd:10,T:.55,grade:T,price:750,
- eff:'2 đĩa vàng xoay quanh người 3 giây, mỗi lần chạm địch ×35%',desc:'Kiếm khí cuộn tròn thành hai vầng kim luân, bay quanh thân như nhật nguyệt.'},
+ eff:'2 đĩa vàng xoay quanh người 3 giây, mỗi lần chạm địch ×55%',desc:'Kiếm khí cuộn tròn thành hai vầng kim luân, bay quanh thân như nhật nguyệt.'},
  {ev:[.18],rg:140,aim:['self',130],sp:(t,T,S)=>S('luuvan',Math.floor(t/T*4)%4),
  fn(){const bst=kBoost();for(let i=0;i<2;i++)KPR.push({k:'kluan',t:0,hits:new Map(),x:P.x,y:P.y,a:i*Math.PI,
   step(e,dt){e.a+=6.2*dt;const r=92*Math.min(1,e.t*5);e.x=P.x+Math.cos(e.a)*r;e.y=P.y+Math.sin(e.a)*r*.72;if(P.ko>0)return false;
    each(b=>{if((e.hits.get(b)||-9)<e.t-.4&&Math.hypot(b.x-e.x,(b.y-e.y)*1.2)<44+boarR(b)){e.hits.set(b,e.t);kHit(b,.35,kO('kim',{kb:8,bst}))}});if(Math.random()<dt*26)kpBurst('kim',e.x,e.y-44,1,120,{r:50});return e.t<3},
   draw(e){for(let i=1;i<5;i++){const r=92*Math.min(1,e.t*5),q=e.a-i*.17;kfx('k2',1,0,P.x+Math.cos(q)*r,P.y+Math.sin(q)*r*.72-44,100-i*5,(.3-i*.06)*Math.min(1,(3-e.t)*4),0)}kfx('k2',1,Math.floor(e.t*18)%4,e.x,e.y-44,104,Math.min(1,e.t*6,(3-e.t)*4),0)}})}});
 kpAdd({k:'kim-toa',n:'Kim Tỏa Thương',w:['Kim','Tỏa','Thương'],wt:'thuong',el:'kim',ic:35,ink,mp:25,cd:10,T:.8,grade:T,price:800,
- eff:'Phóng xích vàng khoá tối đa 3 địch trong tầm 300, mỗi con ×220%; 4 giây sau đó đánh một con thì các con kia chịu 40%',desc:'Mũi thương kéo theo xích vàng, một lần khoá lại thì sống chết có nhau.'},
+ eff:'Phóng xích vàng khoá tối đa 3 địch trong tầm 300, mỗi con ×330%; 4 giây sau đó đánh một con thì các con kia chịu 40%',desc:'Mũi thương kéo theo xích vàng, một lần khoá lại thì sống chết có nhau.'},
  {ev:[.3],d8:1,rg:300,aim:['self',300],sp:(t,T,S,N)=>N(2,t<.16?0:t<.3?1:t<.55?2:3),
  fn(K,ux,uy,a){const L=[];each(b=>{const d=Math.hypot(b.x-P.x,b.y-P.y);if(d<300+boarR(b))L.push([b===K.tg?-1:d,b])});L.sort((m,n)=>m[0]-n[0]);const S=L.slice(0,3).map(q=>q[1]);
   for(const b of S){b.link=null;KPR.push({k:'kxich',t:0,b,step:e=>e.t<.3,draw(e){const im=KP_FX.k2,x=P.x,y=P.y-55,dx=b.x-x,dy=b.y-34-y,D=Math.hypot(dx,dy)*Math.min(1,e.t/.1);if(!im.complete)return;ctx.save();ctx.globalAlpha=Math.min(1,(.3-e.t)*8);ctx.translate(x,y);ctx.rotate(Math.atan2(dy,dx));for(let u=0;u<D;u+=90){const w=Math.min(90,D-u);ctx.drawImage(im,8,625,238*w/90,30,u,-6,w,12)}ctx.restore()}});kHit(b,2.2,kO('kim',{kb:4,stun:.5,heavy:1}))}
   const A=S.filter(b=>b.st!=='dead');if(A.length>1)kpTether(A,4);for(const b of S)kpWave(b.x,b.y-6,85,'#ffb84a',{lw:7});dumHit(P.x+ux*120,P.y+uy*120,180,2.2);shake(5,.26);SFX.play('crack')}});
 kpAdd({k:'thien-cuong',n:'Thiên Cương Phá Quân',w:['Thiên','Cương','Phá','Quân'],wt:'quyen',el:'kim',ic:36,ink,mp:50,cd:38,T:1,grade:U,price:2900,minLv:7,ult:1,
- eff:'Hư ảnh cự quyền giáp vàng giáng xuống chỗ chọn ×480%, choáng 1,2 giây',desc:'Thiên cương chính khí hoá thành nắm đấm giáp vàng, một quyền giáng xuống, vạn quân tan vỡ.'},
+ eff:'Hư ảnh cự quyền giáp vàng giáng xuống chỗ chọn ×410%, choáng 1,2 giây',desc:'Thiên cương chính khí hoá thành nắm đấm giáp vàng, một quyền giáng xuống, vạn quân tan vỡ.'},
  {ev:[.2,.52],rg:260,aim:['pos',260,150],sp:(t,T,S)=>S('hauthu',t<.2?0:t<.48?1:t<.8?2:3),
  fn(K,ux,uy){if(!K.ev){const tg=K.tg&&K.tg.st!=='dead'?K.tg:null;K.px=K.pd?P.x+ux*K.pd:tg?tg.x:P.x+ux*130;K.py=K.pd?P.y+uy*K.pd:tg?tg.y:P.y+uy*110;
    KPR.push({k:'kfist',t:0,step:e=>e.t<1,draw(e){const S=390,f=e.t<.28?0:e.t<.44?1:e.t<.72?2:3,dr=e.t<.32?-300*(1-(e.t/.32)**2):0;ctx.fillStyle='rgba(0,0,0,'+.3*Math.min(1,e.t*3,(1-e.t)*3)+')';ctx.beginPath();ctx.ellipse(K.px,K.py,130*Math.min(1,e.t*3),46*Math.min(1,e.t*3),0,0,7);ctx.fill();kfx('k3',0,f,K.px,K.py-S*.3+dr,S,e.t>.75?(1-e.t)*4:Math.min(1,e.t*8)*.92,0)}});return}
   each(b=>{if(qR(b,K.px,K.py,150))kHit(b,4.8,kO('kim',{kb:60,stun:1.2,heavy:1}))});dumHit(K.px,K.py,150,4.8);kpWave(K.px,K.py,270,'#ffd76a',{lw:18,L:.5});kpWave(K.px,K.py,180,'#ffffff',{lw:9,L:.36});kpBurst('kim',K.px,K.py-16,70,700,{r:120});kpFlash(K.px,K.py-30,250,'#ffd27a',.24);shake(12,.5);hitStop(.09);dust(K.px,K.py,16,0,0,130,1.4);SFX.play('hitH')}});
 kpAdd({k:'van-kiem',n:'Vạn Kiếm Quy Tông',w:['Vạn','Kiếm','Quy','Tông'],wt:'kiem',el:'kim',ic:37,ink,mp:50,cd:36,T:1.05,grade:U,price:2900,minLv:7,ult:1,
- eff:'12 kiếm khí dựng quanh mục tiêu rồi cùng lao vào tâm, 4 đợt ×135%, bỏ qua 20% Phòng Thủ',desc:'Vạn kiếm cùng một gốc, một niệm vừa động, thảy đều quay về.'},
+ eff:'12 kiếm khí dựng quanh mục tiêu rồi cùng lao vào tâm, 4 đợt ×111%, bỏ qua 20% Phòng Thủ',desc:'Vạn kiếm cùng một gốc, một niệm vừa động, thảy đều quay về.'},
  {ev:[.2],d8:1,rg:330,aim:['pos',300,115],sp:(t,T,S)=>S('giokiem',t<.12?0:t<.24?1:t<.85?2+(Math.floor(t*6)%2):3),
  fn(K,ux,uy){const bst=kBoost(),tg=K.tg&&K.tg.st!=='dead'?K.tg:null;KPR.push({k:'kvan',t:0,n:0,x:K.pd?P.x+ux*K.pd:tg?tg.x:P.x+ux*150,y:K.pd?P.y+uy*K.pd:tg?tg.y:P.y+uy*130,
   step(e,dt){if(tg&&!K.pd&&tg.st!=='dead'&&e.t<.7){e.x=tg.x;e.y=tg.y}

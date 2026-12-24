@@ -24,9 +24,9 @@ function fx2(k,row,f,x,y,s,a=1,rot=0,flip=false){const img=EL2_FX[k];if(!img.com
  ctx.drawImage(img,f*256,row*256,256,256,-s/2,-s/2,s,s);ctx.restore()}
 const fx1=(k,row,x,y,s,dur=.45,rot=0)=>E2.push({k:'fx',img:k,row,x,y,s,dur,rot,t:0});
 // sát thương chiêu: Tấn Công × hệ số × sức mạnh linh căn, trừ Phòng Thủ yêu thú; khống chế bị cảnh giới áp chế
-const EX_BOOST=2.2;   // chiêu ngoại phóng có hồi chiêu và tốn Linh Khí nên phải mạnh hơn hẳn đánh thường
+// Hệ số trong exHit là % Tấn Công thật (v9.99), một lần tung khoảng 160–270%; mạnh thêm theo % cảm ứng (elPow)
 function exHit(b,mul,o={}){
- if(!b||b.st==='dead')return 0;mul*=EX_BOOST;const pb=B;B=b;
+ if(!b||b.st==='dead')return 0;const pb=B;B=b;
  const crit=Math.random()*100<ST.crT;let d=ST.atkT*mul*elPow(EPK)*tpDmgMul()*(crit?ST.cd/100:1);d=Math.max(1,Math.round(d*defMul(ST.atkT,voidDef(b.def||0))));
  const st=o.stun&&!b.boss?o.stun*Math.sqrt(elSup(b)):0;
  hitBoar(d,{el:1,raw:1,kb:o.kb||14,stun:st,crit,heavy:o.heavy});
@@ -78,7 +78,7 @@ function cast2(k,a){
  if(k!=='bang')P.dir=Math.abs(ux)>=Math.abs(uy)?(ux>0?'right':'left'):(uy>0?'down':'up');
  floats.push({x:P.x,y:P.y-165,t:1.1,s:S.n,c:ELI[k].c});SFX.play('perfect');spark(P.x,P.y-60,ELI[k].c,14,120,.8,40);
  switch(k){
-  case 'kim':for(let i=-2;i<=2;i++){const q=ang+i*.21;E2.push({k:'blade',x:P.x+Math.cos(q)*30,y:P.y+Math.sin(q)*30,ux:Math.cos(q),uy:Math.sin(q),ang:q,d:0,hit:new Set(),t:0})}break;
+  case 'kim':{const dem=new Map();for(let i=-2;i<=2;i++){const q=ang+i*.21;E2.push({k:'blade',x:P.x+Math.cos(q)*30,y:P.y+Math.sin(q)*30,ux:Math.cos(q),uy:Math.sin(q),ang:q,d:0,hit:new Set(),dem,t:0})}break}
   case 'moc':E2.push({k:'vine',x:a.px,y:a.py,t:0,done:0,list:[]});break;
   case 'thuy':E2.push({k:'wave',x:P.x+ux*40,y:P.y+uy*40,ux,uy,d:0,hit:new Set(),t:0});shake(2,.2);break;
   case 'hoa':E2.push({k:'fball',x:P.x+ux*30,y:P.y+uy*30,tx:a.px,ty:a.py,ang,t:0});break;
@@ -104,11 +104,11 @@ function stepE2(e,dt){
  switch(e.k){
   case 'fx':return e.t<e.dur;
   case 'blade':{const v=950*dt;e.x+=e.ux*v;e.y+=e.uy*v;e.d+=v;
-   for(const b of BOARS){if(b.st==='dead'||e.hit.has(b))continue;if(Math.hypot(e.x-b.x,(e.y-b.y)*1.3)<34+boarR(b)){e.hit.add(b);exHit(b,1.3,{kb:16});fx1('kim',1,b.x,b.y-30*(b.sc||1),150,.35)}}
+   for(const b of BOARS){if(b.st==='dead'||e.hit.has(b))continue;if(Math.hypot(e.x-b.x,(e.y-b.y)*1.3)<34+boarR(b)){e.hit.add(b);const n=e.dem.get(b)||0;if(n>=2)continue;e.dem.set(b,n+1);exHit(b,1.2,{kb:16});fx1('kim',1,b.x,b.y-30*(b.sc||1),150,.35)}}
    return e.d<EL2.kim.rg}
   case 'wave':{const v=700*dt;e.x+=e.ux*v;e.y+=e.uy*v;e.d+=v;
    for(const b of BOARS){if(b.st==='dead'||e.hit.has(b))continue;const rx=b.x-e.x,ry=b.y-e.y,al=rx*e.ux+ry*e.uy,sd=Math.abs(rx*e.uy-ry*e.ux);
-    if(Math.abs(al)<70&&sd<EL2.thuy.w/2+boarR(b)){e.hit.add(b);exHit(b,1,{kb:130,heavy:1});
+    if(Math.abs(al)<70&&sd<EL2.thuy.w/2+boarR(b)){e.hit.add(b);exHit(b,2,{kb:130,heavy:1});
      if(['rtele','rush','roart','tele','atk'].includes(b.st)&&b.st!=='dead'){b.st='chase';b.cd=1;b.rcd=Math.max(b.rcd||0,3)}   // cắt ngang Tông / Gầm
      fx1('thuy',1,b.x,b.y-30,200,.45)}}
    if(Math.random()<dt*20)dust(e.x,e.y,1,e.ux*40,0,20,.6);
@@ -116,14 +116,14 @@ function stepE2(e,dt){
   case 'fball':{const dx=e.tx-e.x,dy=e.ty-e.y,d=Math.hypot(dx,dy),v=800*dt;
    if(d>v){e.x+=dx/d*v;e.y+=dy/d*v;return true}
    e.x=e.tx;e.y=e.ty;fx1('hoa',1,e.x,e.y-40,300,.5);shake(5,.3);SFX.play('hitH');
-   for(const b of BOARS)if(b.st!=='dead'&&inOval(b,e.x,e.y,EL2.hoa.r))exHit(b,1.6,{kb:40,heavy:1});
+   for(const b of BOARS)if(b.st!=='dead'&&inOval(b,e.x,e.y,EL2.hoa.r))exHit(b,2,{kb:40,heavy:1});
    E2.push({k:'patch',x:e.x,y:e.y,t:0,tk:0});return false}
-  case 'patch':{e.tk+=dt;if(e.tk>=.5){e.tk-=.5;for(const b of BOARS)if(b.st!=='dead'&&inOval(b,e.x,e.y,110))dotHit(b,.2)}return e.t<3}
+  case 'patch':{e.tk+=dt;if(e.tk>=.5){e.tk-=.5;for(const b of BOARS)if(b.st!=='dead'&&inOval(b,e.x,e.y,110))dotHit(b,.1)}return e.t<3}
   case 'spike':{if(e.t>=0&&!e.hit){e.hit=1;shake(2.5,.12);dust(e.x,e.y,5,0,0,70,1);
     for(const b of BOARS)if(b.st!=='dead'&&Math.hypot(b.x-e.x,(b.y-e.y)*1.3)<60+boarR(b))exHit(b,1.2,{kb:10,stun:1.2,heavy:1})}
    return e.t<.75}
   case 'vine':{if(!e.done&&e.t>=.25){e.done=1;
-    for(const b of BOARS)if(b.st!=='dead'&&inOval(b,e.x,e.y,EL2.moc.r)){const d=exHit(b,.8,{kb:2,stun:2});e.list.push(b);
+    for(const b of BOARS)if(b.st!=='dead'&&inOval(b,e.x,e.y,EL2.moc.r)){const d=exHit(b,1.6,{kb:2,stun:2});e.list.push(b);
      E2.push({k:'orb',x:b.x,y:b.y-40,hp:Math.max(1,Math.round(d*.5)),t:0})}}
    return e.t<2.6}
   case 'orb':{const tx=P.x,ty=P.y-55,dx=tx-e.x,dy=ty-e.y,d=Math.hypot(dx,dy),v=(380+e.t*500)*dt;e.ang=Math.atan2(dy,dx);
@@ -132,12 +132,12 @@ function stepE2(e,dt){
   case 'storm':{if(e.tg&&e.tg.st!=='dead'){e.x=e.tg.x;e.y=e.tg.y}
    const due=[.6,.95,1.3];
    if(e.n<3&&e.t>=due[e.n]){e.n++;fx1('loi',0,e.x,e.y-125,300,.4);shake(4,.18);SFX.play('hitH');
-    if(e.tg&&e.tg.st!=='dead')exHit(e.tg,1,{kb:6,stun:.5});   // thiên lôi chắc chắn đánh trúng mục tiêu
-    else for(const b of BOARS)if(b.st!=='dead'&&Math.hypot(b.x-e.x,(b.y-e.y)*1.3)<EL2.loi.r+boarR(b))exHit(b,1,{kb:6,stun:.5})}
+    if(e.tg&&e.tg.st!=='dead')exHit(e.tg,.9,{kb:6,stun:.5});   // thiên lôi chắc chắn đánh trúng mục tiêu
+    else for(const b of BOARS)if(b.st!=='dead'&&Math.hypot(b.x-e.x,(b.y-e.y)*1.3)<EL2.loi.r+boarR(b))exHit(b,.9,{kb:6,stun:.5})}
    return e.t<1.75}
   case 'holy':{   // vòng sáng báo trước, cột sáng giáng xuống: sát thương, lóa mắt, hồi máu cho mình
    if(!e.done&&e.t>=.55){e.done=1;shake(5,.3);SFX.play('hitH');let n=0;
-    for(const b of BOARS)if(b.st!=='dead'&&inOval(b,e.x,e.y,EL2.quang.r)){n++;exHit(b,1.5,{kb:20,heavy:1});if(b.st!=='dead')blind(b,2.5)}
+    for(const b of BOARS)if(b.st!=='dead'&&inOval(b,e.x,e.y,EL2.quang.r)){n++;exHit(b,2.2,{kb:20,heavy:1});if(b.st!=='dead')blind(b,2.5)}
     const h=Math.round(ST.hp*(n?.1:.05)*elPow('quang'));if(P.hp<ST.hp&&P.ko<=0){P.hp=Math.min(ST.hp,P.hp+h);floats.push({x:P.x,y:P.y-150,t:1,s:'+'+h,c:'#fff3c0'})}
     fxPlay('quang',2,P.x,P.y-62,190,.6,{follow:1})}
    return e.t<1.25}
@@ -146,13 +146,13 @@ function stepE2(e,dt){
      const dx=e.x-b.x,dy=e.y-b.y,d=Math.hypot(dx,dy),v=Math.min(d,130*Math.sqrt(elSup(b))*dt);if(d>12){const nx=b.x+dx/d*v,ny=b.y+dy/d*v;if(walkOK(nx,ny,1)){b.x=nx;b.y=ny}}}
     e.tk+=dt;if(e.tk>=.5){e.tk-=.5;for(const b of BOARS)if(b.st!=='dead'&&inOval(b,e.x,e.y,r)){dotHit(b,.15);amAdd(b)}}}
    else if(!e.done){e.done=1;shake(5,.3);SFX.play('hitH');
-    for(const b of BOARS)if(b.st!=='dead'&&inOval(b,e.x,e.y,r*1.1)){const n=b.amN||0;exHit(b,1.1+.25*n,{kb:14,heavy:1,stun:.6});b.amN=0;b.amT=0}}
+    for(const b of BOARS)if(b.st!=='dead'&&inOval(b,e.x,e.y,r*1.1)){const n=b.amN||0;exHit(b,1.85+.25*n,{kb:14,heavy:1,stun:.6});b.amN=0;b.amT=0}}
    return e.t<2.5}
   case 'field':{e.tk+=dt;const r=EL2.bang.r;
    for(const b of BOARS)if(b.st!=='dead'&&inOval(b,P.x,P.y,r)){b.slow=.2;b.slowK=.4}
-   if(e.tk>=.5){e.tk-=.5;for(const b of BOARS)if(b.st!=='dead'&&inOval(b,P.x,P.y,r))dotHit(b,.15)}
+   if(e.tk>=.5){e.tk-=.5;for(const b of BOARS)if(b.st!=='dead'&&inOval(b,P.x,P.y,r))dotHit(b,.1)}
    if(e.t>=4){fx1('bang',1,P.x,P.y-40,480,.6);shake(5,.3);SFX.play('hitH');
-    for(const b of BOARS)if(b.st!=='dead'&&inOval(b,P.x,P.y,r)){exHit(b,1.2,{kb:8});if(b.st!=='dead'&&!b.boss){const t=1*Math.sqrt(elSup(b));b.frz=t;b.frz0=t;b.stun=Math.max(b.stun||0,t)}}
+    for(const b of BOARS)if(b.st!=='dead'&&inOval(b,P.x,P.y,r)){exHit(b,1.6,{kb:8});if(b.st!=='dead'&&!b.boss){const t=1*Math.sqrt(elSup(b));b.frz=t;b.frz0=t;b.stun=Math.max(b.stun||0,t)}}
     return false}
    return true}
  }
