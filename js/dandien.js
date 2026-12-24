@@ -2,7 +2,7 @@
 // Lên tầng: đan điền trong người sáng một nhịp + chỉ số tăng. Lên kỳ mới / viên mãn: nội thị chừng 4 giây. Không có dị tượng bên ngoài.
 // Các cảnh giới sau dùng lại nền này: Trúc Cơ khí ngưng thành linh dịch, Kim Đan nước kết tinh, Nguyên Anh đan nứt hiện anh.
 const DD_BG=loadImg('fx/dan-dien.webp'),DD_MACH=loadImg('fx/dan-mach.webp'),DD_KHI=loadImg('fx/dan-khi.webp'),DD_R=250;   // bán kính lòng cầu trên nền 1344×756
-const ddFill=(lv=P.lv,ex=P.exp)=>lv<1?0:Math.min(1,(lv-1+Math.min(1,ex/expNeed(lv)))/LV_MAX);   // 0..1: đầy hẳn khi viên mãn tầng 12
+const ddFill=(lv=P.lv,ex=P.exp)=>lv<1?0:lv>LV_MAX?Math.min(1,(lv-13+Math.min(1,ex/expNeed(lv)))/4):Math.min(1,(lv-1+Math.min(1,ex/expNeed(lv)))/LV_MAX);   // 0..1: đầy hẳn khi viên mãn tầng 12
 const DD_KY=[[0,.45],[1,1.4],[1.9,2.25],[2.6,3]];   // mức khí 0..3 đầu và cuối mỗi kỳ: trong kỳ dày dần, qua kỳ nhảy một nấc rõ
 const ddMuc=(f,ky=Math.min(3,Math.floor(f*4+1e-6)))=>DD_KY[ky][0]+(DD_KY[ky][1]-DD_KY[ky][0])*Math.min(1,f*4-ky)
 const ddOne=mkC(384,384),ddOx=ddOne.getContext('2d');
@@ -55,18 +55,18 @@ function ntFrame(now){const o=NT.on;if(!o)return;const dt=Math.min(.05,Math.max(
  NT.raf=requestAnimationFrame(ntFrame)}
 NTP.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();const o=NT.on;if(o&&(o.view||o.t>.4))ntClose()});
 function ddView(){if(!P.root||P.lv<1){toast('Cần đạt Luyện Khí Tầng 1 mới nội thị được');return}const f=ddFill(),i=P.peak?4:phaseIdx(P.lv);
- ntOpen({view:1,s1:ddMuc(f),pre:'Nội thị đan điền · Luyện Khí',title:(P.peak?'Viên Mãn':phaseOf(P.lv)),sub:KY_D[i]+'<br><em>Linh khí đầy '+Math.floor(f*100)+'%</em>'})}
+ ntOpen({view:1,s1:ddMuc(f),pre:'Nội thị đan điền · '+(P.lv>LV_MAX?'Trúc Cơ':'Luyện Khí'),title:(P.peak?'Viên Mãn':phaseOf(P.lv)),sub:KY_D[i]+'<br><em>Linh khí đầy '+Math.floor(f*100)+'%</em>'})}
 // ===== đột phá =====
 breakthrough=function(){   // thay bản cũ: không còn vòng sáng lan ra ngoài
- const a=ddSt(),kp=P.lv===1||(P.lv-1)%3===0;refreshStats();P.hp=ST.hp;P.mp=ST.mp;
+ const a=ddSt(),kp=P.lv<=LV_MAX&&(P.lv===1||(P.lv-1)%3===0);refreshStats();P.hp=ST.hp;P.mp=ST.mp;
  if(!NT.g)NT.g={a,t:0,n:0,kp:0};NT.g.n++;NT.g.t=0;
  if(kp){NT.g.kp=1;NT.q={from:NT.q?NT.q.from:P.lv-1,a:NT.q?NT.q.a:a,lv:P.lv}}};
-{const _g=gainExp;gainExp=function(g){const p=P.peak,r=_g(g);if(P.peak&&!p&&!P.vmSeen){P.vmSeen=1;NT.q={from:NT.q?NT.q.from:P.lv,a:NT.q?NT.q.a:ddSt(),lv:P.lv,vm:1}}return r}}
+{const _g=gainExp;gainExp=function(g){const p=P.peak,r=_g(g);if(P.peak&&!p&&!P.vmSeen&&P.lv<=LV_MAX){P.vmSeen=1;NT.q={from:NT.q?NT.q.from:P.lv,a:NT.q?NT.q.a:ddSt(),lv:P.lv,vm:1}}return r}}
 let ddGl=0;   // nhịp sáng đan điền trong người
 const ntBusy=()=>P.lock||P.ko>0||P.ks||P.hurt>0||P.atk>0||P.dash>0||FD.to||!NTP.hidden||(CTXB_=document.getElementById('ctxB'),CTXB_.classList.contains('off'))||!lcP.hidden||BOARS.some(b=>b.st!=='dead'&&b.st!=='idle'&&b.st!=='walk'&&b.st!=='rest'&&Math.hypot(b.x-P.x,b.y-P.y)<520);
 let CTXB_=null;
 function ddTick(dt){if(ddGl>0)ddGl-=dt;const G=NT.g;
- if(G){G.t+=dt;if(G.t>.12){NT.g=null;if(P.lv>0){ddGl=1.8;SFX.play(G.kp?'absorb':'ascend');floats.push({x:P.x,y:P.y-152,t:2.2,s:'Luyện Khí Tầng '+P.lv,c:'#ffe08a'});
+ if(G){G.t+=dt;if(G.t>.12){NT.g=null;if(P.lv>0){ddGl=1.8;SFX.play(G.kp?'absorb':'ascend');floats.push({x:P.x,y:P.y-152,t:2.2,s:lvN(P.lv),c:'#ffe08a'});
   if(!G.kp)ddDiff(G.a,ddSt()).slice(0,5).forEach(([k,v],i)=>floats.push({x:P.x-92,y:P.y-112+i*19,t:2.4+i*.12,s:ST_N[k]+' +'+v,c:'#9ff0d8'}))}}}
  const q=NT.q;if(NT.on&&!NT.on.view)P.safe=Math.max(P.safe||0,.4);
  if(q&&started){if(P.lv<q.lv||P.lv<1){NT.q=null;return}q.w=(q.w||0)+dt;if(q.w>.9&&!ntBusy()){NT.q=null;const i=q.vm?4:phaseIdx(P.lv),b=ddSt();

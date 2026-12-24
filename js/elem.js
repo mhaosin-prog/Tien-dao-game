@@ -12,7 +12,7 @@ const elNum=v=>String(Math.round(v*10)/10).replace('.',',');
 // số thuộc tính bật cùng lúc theo kỳ: Sơ Kỳ 1, Trung Kỳ 2, Hậu Kỳ 3, Đỉnh Phong 4
 const elMax=()=>P.lv>=1?[1,2,3,4][phaseIdx(P.lv)]:0;
 // cảnh giới áp chế: đánh yêu thú cao tầng hơn thì tỉ lệ khống chế / phản đòn giảm một nửa mỗi tầng chênh lệch
-const elSup=b=>{const d=(b&&b.lv||1)+(b&&b.tc?3:0)-Math.max(1,P.lv);return d>0?Math.pow(.5,d):1};
+const elSup=b=>{const d=(b&&b.lv||1)+(b&&b.tc?3:0)-Math.max(1,P.lv>12?P.lv+2:P.lv);return d>0?Math.pow(.5,d):1};
 const EL_INFO={
  get kim(){return 'Kim Cương Hộ Thể: Phòng Thủ +'+Math.round(15*elPow('kim'))+'%'},get moc(){return 'Mộc Sinh: hồi '+elNum(1.5*elPow('moc'))+'% Sinh Lực mỗi giây'},get thuy(){return 'Thủy Nhu: giảm '+Math.round(15*elPow('thuy'))+'% sát thương nhận'},
  hoa:'Hỏa Viêm: đòn trúng bùng lửa, thiêu đốt 3 giây',tho:'Thổ Tường: dựng tường đất chặn yêu thú',
@@ -43,7 +43,7 @@ function elToggle(k){
  if(k==='tho'){castWall();return}
  if(EL[k]){delete EL[k];if(k==='kim')refreshStats();return}
  if(P.mp<elCps(k)*2){toast('Linh Khí không đủ');return}
- const on=Object.keys(EL).length;if(on>=elMax()){toast('Luyện Khí '+phaseOf(P.lv)+' chỉ vận được '+elMax()+' thuộc tính cùng lúc');return}
+ const on=Object.keys(EL).length;if(on>=elMax()){toast((P.lv>12?'Trúc Cơ ':'Luyện Khí ')+phaseOf(P.lv)+' chỉ vận được '+elMax()+' thuộc tính cùng lúc');return}
  EL[k]=1;if(k==='kim')refreshStats();
  SFX.play('absorb');if(k==='vo'&&P.lv>=7)toast('Vô Ảnh Ẩn Thân: tàng hình, mọi yêu thú không phát hiện · tấn công sẽ lộ thân 3 giây · tốn '+elNum(elCps(k))+' Linh Khí/giây');
  else toast(EL_INFO[k]+' · tốn '+elNum(elCps(k))+' Linh Khí/giây');

@@ -43,9 +43,9 @@ adm.innerHTML=`<div class="admbox"><div class="admbar"><span>⚙️ Hệ Thống
 document.body.appendChild(adm);
 function admSetLv(L){
  if(!P.root){toast('Chưa khai mở linh căn, hãy khai mở trước');return}
- L=Math.max(1,Math.min(LV_MAX,L));if(L===P.lv)return;
+ L=Math.max(1,Math.min(16,L));if(L===P.lv)return;if(L>12&&P.lv<=12)P.dc=2;
  P.lv=L;P.exp=0;P.peak=0;refreshStats();P.hp=ST.hp;P.mp=ST.mp;SFX.play('ascend');
- floats.push({x:P.x,y:P.y-155,t:1.6,s:'Luyện Khí Tầng '+L,c:'#ffe08a'});
+ floats.push({x:P.x,y:P.y-155,t:1.6,s:lvN(L),c:'#ffe08a'});
 }
 function admRender(){
  if(adm.hidden)return;

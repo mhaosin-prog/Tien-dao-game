@@ -14,7 +14,7 @@ function setStone(on){
  if(on===!!SA.on)return;
  if(on){
   if(!P.root||!P.med)return;
-  if(P.lv>=LV_MAX&&P.exp>=expNeed()){toast('Tu vi đã viên mãn.');return}
+  if(P.lv>=lvMax()&&P.exp>=expNeed()){toast('Tu vi đã viên mãn.');return}
   if((P.tox||0)>=100){toast('Tạp chất trong người đã quá nhiều, không hấp thụ thêm linh thạch được. Dùng Tịnh Hóa Đan hoặc chờ đan độc tan');return}
   if(!takeStone()){toast('Hết linh thạch.');return}
   SA.on=1;SA.t=0;SA.g=rollStone();SFX.play('absorb');
@@ -32,7 +32,7 @@ function updateStone(dt){
  SA.t+=dt;setVar(stoneBtn,'--p',Math.min(1,SA.t/T).toFixed(3));
  if(Math.random()<dt*30){const [x,y]=DANT(),a=Math.random()*6.28,r=40+Math.random()*30;   // linh khí từ viên đá tụ vào đan điền
   PFX2.push({k:0,x:x+Math.cos(a)*r,y:y+8+Math.sin(a)*r*.5,vx:-Math.cos(a)*r*1.6,vy:-Math.sin(a)*r*.8,t:0,life:.55,r:1.6+Math.random()*1.6,c:'140,240,235'})}
- if(P.lv>=LV_MAX&&P.exp>=expNeed()){setStone(false);return}
+ if(P.lv>=lvMax()&&P.exp>=expNeed()){setStone(false);return}
  if(SA.t>=T){SA.t-=T;if(typeof addAge==='function')addAge(STONE_YEARS);   // mỗi viên linh thạch: 6 giờ tuổi
   floats.push({x:P.x+26,y:P.y-120,t:.8,s:'+'+Math.round(SA.g*cultMul())+' tu vi',c:SA.g>=29?'#ffe08a':'#bfeee0'});
   const was=P.tox||0;P.tox=Math.min(100,was+stoneTox());if(was<50&&P.tox>=50)toast('Tạp chất linh thạch tích tụ, đan độc đã tới 50: tu luyện chậm lại');

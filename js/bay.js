@@ -146,7 +146,8 @@ function bayRoi(){   // rời Hoang Dã hoặc mất mạng: giữ bầy đang c
  for(const q of [...BAY.Q.values()])bayDong(q);for(const U of BAY.U.values())if(U.chu!==bayMe())bayNhan(U);for(const b of BOARS)if(b.bu){b.bu=null;b.ma=0;b.gop=null}BAY.U.clear();BAY.the=bayTheMoi();BAY.tw=0}
 const bayTheMoi=()=>Math.random().toString(36).slice(2,10);BAY.the=bayTheMoi();
 function bayGiao(U,q){U.vs++;U.chu=q.uid;q.tin.push(['g',bayGoi(U)]);bayMat(U);U.ke={}}
-function bayTick(){const now=performance.now();if(!MANG.uid||scene!=='wild'||FD.to||!started||P.lock){if(BAY.tw)bayRoi();return}
+function bayTick(){const now=performance.now();if(!MANG.uid||scene!=='wild'||FD.to||!started||P.lock&&!DKP.st){if(BAY.tw)bayRoi();return}
+ if(DU&&DU.r.tamma){for(const q of BAY.Q.values())q.nghe=now;return}
  if(!BAY.tw){BAY.tw=Date.now()/1000|0;PH_S.t=-9e9}if(DU){for(const q of BAY.Q.values())q.nghe=now;return}
  for(const q of [...BAY.Q.values()]){const r=NG.get(q.uid);if(!r||!soTuoi(r)||!bayDay(r.v)||q.sid&&r.v.sid!==q.sid)bayDong(q);else{q.r=r;q.sid=r.v.sid}}
  for(const r of NG.values())if(soTuoi(r)&&bayDay(r.v)&&!BAY.Q.has(r.uid)&&BAY.Q.size<NG_MAX)bayMo(r);

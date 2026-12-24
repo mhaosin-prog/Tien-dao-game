@@ -35,28 +35,31 @@ const ROOTS={
 const ROOT_P=[['fail',.25],['huyen',.509],['dia',.125],['hoang',.105],['thien',.01],['hoanmy',.001]];   // tỉ lệ: Huyền phổ biến nhất › Địa › Hoàng › Thiên 1% › Hoàn Mỹ 0,1%
 const ROOT_RANK={hoang:0,huyen:1,dia:2,thien:3,hoanmy:4};
 // ===== cảnh giới =====
-const PHASES=['Sơ Kỳ','Trung Kỳ','Hậu Kỳ','Đỉnh Phong'],LV_MAX=12;
+const PHASES=['Sơ Kỳ','Trung Kỳ','Hậu Kỳ','Đỉnh Phong'],LV_MAX=12,TC_EXP=[40000,70000,110000,160000];
+const lvMax=()=>P.lv>LV_MAX?16:LV_MAX,lvN=lv=>lv<=0?'Phàm Nhân':lv>LV_MAX?'Trúc Cơ '+PHASES[Math.min(3,lv-13)]:'Luyện Khí Tầng '+lv;
 // hệ số theo tầng (dùng cho chỉ số gốc, trần luyện, tu vi cần): trong kỳ tăng đều 1 → 1,5 → 2,
 // sang kỳ mới nhảy so với tầng cuối kỳ trước: Trung Kỳ ×1,5, Hậu Kỳ ×1,75, Đỉnh Phong ×2
-const SER=[0,1,1.5,2,3,3.5,4,7,7.5,8,16,16.5,17];
-const YT_CM=[1,1.5,1.6,1.8,2,2.1,2.2,2.5,2.6,2.7,3,3,3],YT_CA=[1,1,1,1.05,1.1,1.1,1.1,1.15,1.15,1.15,1.2,1.2,1.2];   // yêu thú theo tầng: hệ số máu, công (cân bằng v10)
+// tầng 13–16 = Trúc Cơ Sơ, Trung, Hậu Kỳ, Đỉnh Phong: gốc ×10 Tầng 12, mỗi kỳ ×1 / 1,35 / 1,8 / 2,4 (nhân thêm Đạo Cơ, dotpha.js)
+const SER=[0,1,1.5,2,3,3.5,4,7,7.5,8,16,16.5,17,170,229.5,306,408];
+const YT_CM=[1,1.5,1.6,1.8,2,2.1,2.2,2.5,2.6,2.7,3,3,3,1,1,1,1],YT_CA=[1,1,1,1.05,1.1,1.1,1.1,1.15,1.15,1.15,1.2,1.2,1.2,1,1,1,1];   // yêu thú theo tầng: hệ số máu, công (cân bằng v10)
 const phaseIdx=lv=>Math.min(3,Math.floor((Math.max(1,lv)-1)/3));
 const ZONE_QI={home:2,wild:3,town:2,mine:3,dam:4};   // linh khí mỗi vùng
 const zoneQi0=()=>scene==='mine'?mineQi():ZONE_QI[scene]||2,zoneQi=()=>{const m=typeof trQi==='function'?trQi():1;return m>1?Math.round(zoneQi0()*m*10)/10:zoneQi0()};   // Tụ Linh Trận nhân thêm
-const phaseOf=lv=>PHASES[Math.min(3,Math.floor((lv-1)/3))];
-const realmName=(lv=P.lv)=>lv<=0?'Phàm Nhân':'Luyện Khí Tầng '+lv+' · '+phaseOf(lv);
-const expNeed=(lv=P.lv)=>lv<=0?200:Math.round(400*SER[lv]);   // tu vi cần để lên tầng kế (Phàm Nhân → Tầng 1: 200)
+const phaseOf=lv=>lv>LV_MAX?PHASES[Math.min(3,lv-13)]:PHASES[Math.min(3,Math.floor((lv-1)/3))];
+const realmName=(lv=P.lv)=>lv<=0?'Phàm Nhân':lv>LV_MAX?'Trúc Cơ · '+phaseOf(lv):'Luyện Khí Tầng '+lv+' · '+phaseOf(lv);
+const expNeed=(lv=P.lv)=>lv<=0?200:lv>LV_MAX?TC_EXP[Math.min(3,lv-13)]:Math.round(400*SER[lv]);   // tu vi cần để lên tầng kế (Phàm Nhân → Tầng 1: 200)
 const rootBase=r=>r.tier==='hoanmy'?5:5/r.el.length,rootSpd=r=>rootBase(r)*pcSpd(pcAvg(r));   // Hoàn Mỹ tu luyện ngang Thiên Linh Căn
 const rootMult=()=>P.root?rootSpd(P.root):0;   // linh căn càng ít thuộc tính càng nhanh: Thiên ×5 … Hoàng 7 thuộc tính ×0,71
 const fmtN=v=>String(Math.round(v*100)/100).replace('.',',');
-const cultRate=()=>zoneQi()*rootMult();   // tu vi mỗi giây khi ngồi thiền
+const tcCult=()=>P.lv>LV_MAX?3:1;   // Trúc Cơ: đan điền hoá lỏng, hấp thu nhanh gấp ba
+const cultRate=()=>zoneQi()*rootMult()*tcCult();   // tu vi mỗi giây khi ngồi thiền
 function addExp(n){   // n = linh khí hấp thu; trả về tu vi thật sự nhận (đã nhân hệ số linh căn)
- if(!P.root)return 0;return gainExp(n*rootMult()*cultMul());
+ if(!P.root)return 0;return gainExp(n*rootMult()*cultMul()*tcCult());
 }
 function gainExp(g){   // cộng thẳng tu vi (linh thạch), tự đột phá khi đầy
  if(!P.root)return 0;P.exp+=g;
- while(P.lv<LV_MAX&&P.exp>=expNeed()){P.exp-=expNeed();P.lv++;breakthrough()}
- if(P.lv>=LV_MAX&&P.exp>=expNeed()){P.exp=expNeed();if(!P.peak){P.peak=1;floats.push({x:P.x,y:P.y-170,t:2,s:'Luyện Khí viên mãn',c:'#ffe08a'})}}
+ while(P.lv<lvMax()&&P.exp>=expNeed()){P.exp-=expNeed();P.lv++;breakthrough()}
+ if(P.lv>=lvMax()&&P.exp>=expNeed()){P.exp=expNeed();if(!P.peak){P.peak=1;floats.push({x:P.x,y:P.y-170,t:2,s:(P.lv>LV_MAX?'Trúc Cơ':'Luyện Khí')+' viên mãn',c:'#ffe08a'})}}
  return g;
 }
 function breakthrough(){

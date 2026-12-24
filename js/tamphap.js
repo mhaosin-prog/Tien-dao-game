@@ -80,7 +80,8 @@ subBadgeReady(()=>{for(const it of TPS){const c=makeBook(it.def);it._img=c;try{i
 const tpNeed=(id,s)=>Math.round(TP_ST[s]*TP_XF[(ITEMS[id].def.tier)||0]);
 const tpStage=id=>{const p=P.tp.learned[id]||0;let s=0;while(s<3&&p>=tpNeed(id,s+1))s++;return s};
 const tpMain=k=>P.tp.main==='tp-'+k;
-const tpF=k=>tpMain(k)&&P.lv>=1&&P.lv<=12?TP_F[tpStage(P.tp.main)]:0;   // chỉ có hiệu lực ở Luyện Khí Kỳ
+const tpH=()=>P.lv>12?.5:1;   // cả đặc hiệu Viên Mãn
+const tpF=k=>tpMain(k)&&P.lv>=1?TP_F[tpStage(P.tp.main)]*tpH():0;   // sang Trúc Cơ chỉ còn một nửa tác dụng
 const tpVM=k=>tpMain(k)&&tpStage(P.tp.main)===3;
 function tpGain(n){
  const id=P.tp.main;if(!id||P.lv<1)return;const s0=tpStage(id);P.tp.learned[id]=Math.min(tpNeed(id,3),(P.tp.learned[id]||0)+n);const s1=tpStage(id);
@@ -112,16 +113,16 @@ function tpMod(s){   // % cộng vào s.pc (không nhân chồng)
  if(F('thai-at')&&typeof wType==='function'&&wType()==='kiem'){q.atk+=.24*F('thai-at');s.crT+=6*F('thai-at')}
  s.res=Math.min(75,(s.res||0)+s.resTp);
 }
-const tpDmgMul=()=>{let m=1;if(tpVM('liet-huyet')&&P.hp<ST.hp*.5)m*=1.1;if(P.pdNext){m*=1.25;P.pdNext=0}if(P.lbNext){m*=1.3;P.lbNext=0;P._lbCr=15}return m};   // Lang Bì 4 món: đòn sau khi Phóng
-const tpTakeMul=d=>{let m=tpVM('thiet-cot')&&d>ST.hp*.1?.8:1;
- if(tpVM('kim-cuong')&&!(P.kcCd>0)){P.kcCd=10;floats.push({x:P.x,y:P.y-160,t:.9,s:'Kim Cương hộ thể!',c:'#ffe08a'});return 0}
- if(tpVM('hau-tho-q')&&(P.stillT||0)>=2)m*=.7;return m};
+const tpDmgMul=()=>{let m=1;if(tpVM('liet-huyet')&&P.hp<ST.hp*.5)m*=1+.1*tpH();if(P.pdNext){m*=1+.25*tpH();P.pdNext=0}if(P.lbNext){m*=1.3;P.lbNext=0;P._lbCr=15}return m};   // Lang Bì 4 món: đòn sau khi Phóng
+const tpTakeMul=d=>{let m=tpVM('thiet-cot')&&d>ST.hp*.1?1-.2*tpH():1;
+ if(tpVM('kim-cuong')&&!(P.kcCd>0)){P.kcCd=10/tpH();floats.push({x:P.x,y:P.y-160,t:.9,s:'Kim Cương hộ thể!',c:'#ffe08a'});return 0}
+ if(tpVM('hau-tho-q')&&(P.stillT||0)>=2)m*=1-.3*tpH();return m};
 const tpSpMul=()=>1+.3*tpF('phong-hanh'),tpDashMul=()=>1-.2*tpF('phong-hanh');
-const tpMpMul=()=>1+.4*tpF('tu-linh')+.4*tpF('huyen-thuy'),tpCultMul=()=>(1+.25*tpF('tu-linh')+.5*tpF('am-duong'))*(tpMain('phe-huyet')&&P.lv>=1?.9:1),tpElCost=()=>(tpVM('tu-linh')?.85:1)*rootSave();
+const tpMpMul=()=>1+.4*tpF('tu-linh')+.4*tpF('huyen-thuy'),tpCultMul=()=>(1+.25*tpF('tu-linh')+.5*tpF('am-duong'))*(tpMain('phe-huyet')&&P.lv>=1?.9:1),tpElCost=()=>(tpVM('tu-linh')?1-.15*tpH():1)*rootSave();
 const tpStoneMul=()=>1/(1+.3*tpF('am-duong'));   // thời gian mỗi viên linh thạch
 const tpNgoBonus=()=>(tpF('thanh-tam')?1:0)+(tpF('thai-hu')?1:0);
 const tpEssBonus=()=>Math.round(3*tpF('thanh-tam'));
-const tpLifeBonus=()=>(tpVM('thanh-moc')?10:0)+(P.lifeExtra||0);
+const tpLifeBonus=()=>(tpVM('thanh-moc')?10*tpH():0)+(P.lifeExtra||0);
 // ===== chọn tâm pháp chủ tu (trong tab Công Pháp) =====
 const tpPick=document.createElement('div');tpPick.id='tpPick';tpPick.hidden=true;
 tpPick.innerHTML='<div class="tpbox"><div class="ibar"><span class="ibt">📖 Tâm Pháp Đã Lĩnh Ngộ</span><button class="ix" id="tpX">✕</button></div><div class="tplist" id="tpList"></div></div>';
@@ -143,11 +144,11 @@ tpPick.addEventListener('pointerdown',e=>{if(e.target===tpPick)tpPick.hidden=tru
 // đòn trúng yêu thú: hút máu (Phệ Huyết), bạo kích thiêu đốt (Liệt Diễm VM), kiếm khí đòn thứ 5 (Thái Ất VM), hạ yêu thú hồi máu (Phệ Huyết VM)
 {const _hb=hitBoar;hitBoar=function(dmg,o={}){const b=B,h0=b&&b.hp;_hb(dmg,o);if(!b||o.dot)return;const dealt=Math.max(0,h0-b.hp);if(!dealt)return;
  const fp=o.phu?0:tpF('phe-huyet');if(fp&&P.ko<=0)P.hp=Math.min(ST.hp,P.hp+dealt*.04*fp);
- if(tpVM('liet-diem')&&o.crit&&b.st!=='dead')b.burn={t:3,dps:Math.max(1,dealt*.1),tk:0};
+ if(tpVM('liet-diem')&&o.crit&&b.st!=='dead')b.burn={t:3,dps:Math.max(1,dealt*.1*tpH()),tk:0};
  if(tpVM('thai-at')&&!o.raw&&!o.el&&!o._ta&&typeof wType==='function'&&wType()==='kiem'&&b.st!=='dead'){P.taCnt=(P.taCnt||0)+1;
-  if(P.taCnt>=5){P.taCnt=0;const r=rollDmg(2);floats.push({x:b.x,y:b.y-120,t:.8,s:'Kiếm khí!',c:'#bfe8ff'});spark(b.x,b.y-60,'#bfe8ff',14,110,.6,40);hitBoar(r.d,{kb:50,heavy:1,crit:r.crit,_ta:1})}}
- if(h0>0&&b.st==='dead'){tpOn(null,'kill',25);if(tpVM('phe-huyet')&&P.ko<=0)P.hp=Math.min(ST.hp,P.hp+ST.hp*.05)}}}
+  if(P.taCnt>=5){P.taCnt=0;const r=rollDmg(2*tpH());floats.push({x:b.x,y:b.y-120,t:.8,s:'Kiếm khí!',c:'#bfe8ff'});spark(b.x,b.y-60,'#bfe8ff',14,110,.6,40);hitBoar(r.d,{kb:50,heavy:1,crit:r.crit,_ta:1})}}
+ if(h0>0&&b.st==='dead'){tpOn(null,'kill',25);if(tpVM('phe-huyet')&&P.ko<=0)P.hp=Math.min(ST.hp,P.hp+ST.hp*.05*tpH())}}}
 // bị đánh: ghi thời điểm (hồi máu ngoài chiến đấu), Huyền Thủy VM làm chậm kẻ địch, Cửu Chuyển VM hồi sinh
 {const _hp=hurtPlayer;hurtPlayer=function(dmg,sx,sy){const h0=P.hp,att=B;_hp(dmg,sx,sy);if(P.hp>=h0)return;P.lastHurt=t0;
- if(tpVM('huyen-thuy')&&att&&att.st!=='dead'&&Math.random()<.2){att.slow=2;att.slowK=.5;floats.push({x:att.x,y:att.y-90,t:.7,s:'Chậm!',c:'#8fd0ff'})}
- if(P.ko>0&&tpVM('cuu-chuyen')&&!(P.ccRev>0)){P.ccRev=300;P.ko=0;P.hp=Math.round(ST.hp*.3);banner.s='Cửu Chuyển · Hồi Sinh';banner.t=2.5;SFX.play('grand');spark(P.x,P.y-60,'#ff9a6a',20,120,1,40)}}}
+ if(tpVM('huyen-thuy')&&att&&att.st!=='dead'&&Math.random()<.2*tpH()){att.slow=2;att.slowK=.5;floats.push({x:att.x,y:att.y-90,t:.7,s:'Chậm!',c:'#8fd0ff'})}
+ if(P.ko>0&&tpVM('cuu-chuyen')&&!(P.ccRev>0)){P.ccRev=300;P.ko=0;P.hp=Math.round(ST.hp*.3*tpH());banner.s='Cửu Chuyển · Hồi Sinh';banner.t=2.5;SFX.play('grand');spark(P.x,P.y-60,'#ff9a6a',20,120,1,40)}}}

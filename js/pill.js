@@ -108,15 +108,16 @@ function invN(id){const e=INV.find(i=>i.id===id);return e?e.n:0}
    d.innerHTML=icon(it)+'<b>'+(mode==='buy'?(owned(it)?'Đã có':'💎'+it.price):'×'+invN(it.id))+'</b>';d.onclick=()=>{sel=it;q=1;render()};grid.appendChild(d)}
   detail();
  }
+ const duDoi=it=>Object.keys(it.doi).every(k=>invN(k)>=it.doi[k]);   // món phải đưa kèm nguyên liệu (Trúc Cơ Đan)
  function detail(){
   const det=document.querySelector('#shop .shdet');det.style.visibility=sel?'':'hidden';if(!sel)return;
   document.querySelector('#shop .shq').style.visibility=sel.learn||sel.profBook||sel.dpOf?'hidden':'';   // sách chỉ mua một cuốn, thứ khác chọn được số lượng
-  const it=sel,buy=mode==='buy',max=buy?Math.max(1,Math.min(99,Math.floor(stoneN()/it.price))):Math.max(1,invN(it.id));q=Math.max(1,Math.min(q,max));
+  const it=sel,buy=mode==='buy',max=buy?Math.max(1,it.doi?1:Math.min(99,Math.floor(stoneN()/it.price))):Math.max(1,invN(it.id));q=Math.max(1,Math.min(q,max));
   $('shIcon').innerHTML=icon(it);$('shName').textContent=it.name;$('shGrade').textContent=it.grade+' · '+(it.grp||it.type);
   $('shMain').innerHTML='<span>'+it.main[0]+'</span><b>'+it.main[1]+'</b>';
   $('shDesc').textContent=it.desc;$('shHave').textContent=it.learn?((it.id in P.tp.learned)?'Đã lĩnh ngộ · '+TP_SN[tpStage(it.id)]:invN(it.id)?'Đang có trong nhẫn, chưa lĩnh ngộ':'Chưa có'):'Đang có: '+invN(it.id)+(buy?'':' · giá bán 💎 '+it.sell+'/cái');if(it.learn)q=1;
   $('shQ').textContent=q;$('shTot').textContent=(buy?'💎 ':'+💎 ')+(buy?it.price:it.sell)*q;
-  const b=$('shBuy');b.textContent=buy?'Mua':'Bán';b.classList.toggle('sell',!buy);b.classList.toggle('dis',!!(buy&&(stoneN()<it.price*q||owned(it))));
+  const b=$('shBuy');b.textContent=buy?'Mua':'Bán';b.classList.toggle('sell',!buy);b.classList.toggle('dis',!!(buy&&(stoneN()<it.price*q||owned(it)||it.doi&&!duDoi(it))));
  }
  function buy(){
   const it=sel;if(!it)return;
@@ -126,7 +127,9 @@ function invN(id){const e=INV.find(i=>i.id===id);return e?e.n:0}
   if(it.learn)q=1;   // sách công pháp / tâm pháp: mỗi cuốn chỉ mua một
   const cost=it.price*q;
   if(stoneN()<cost){toast('Không đủ Linh Thạch');return}
+  if(it.doi&&!duDoi(it)){toast('Còn thiếu nguyên liệu: '+Object.keys(it.doi).filter(k=>invN(k)<it.doi[k]).map(k=>ITEMS[k].name+' '+invN(k)+'/'+it.doi[k]).join(', '));return}
   if(!INV.find(i=>i.id===it.id)&&INV.length>=INV_CAP){toast('Nhẫn trữ vật đã đầy');return}
+  if(it.doi)for(const k in it.doi)invTake(k,it.doi[k]);
   invTake(STONE_ID,cost);invAdd(it.id,q);SFX.play('absorb');
   toast('Đã mua '+q+' '+it.name+' (−'+cost+' Linh Thạch)');q=1;render();charPanel.refresh();
  }
