@@ -27,17 +27,19 @@ function usePhu(id){const {k,q,p,s}=ITEMS[id].phu,no=s=>{toast(s);return false},
  if(k==='don'&&scene==='home')return no('Đang ở Gia Viên rồi');
  if((k==='dt')&&!FIGHT())return no('Độn Thổ Phù chỉ dùng ở Hoang Dã, Mỏ Linh Thạch và Hắc Thủy Đàm');
  if(k==='ao'&&!FIGHT())return no('Ảo Ảnh Phù chỉ dùng khi có yêu thú');
- const cost=phCost(k,p);if((P.mp||0)<cost)return no(P.lv<1?'Phàm Nhân chưa có Linh Khí để kích hoạt phù':'Cần '+cost+' Linh Khí để kích hoạt phù');
+ const cost=phCost(k,p,s);if((P.mp||0)<cost)return no(P.lv<1?'Phàm Nhân chưa có Linh Khí để kích hoạt phù':'Cần '+cost+' Linh Khí để kích hoạt phù');
  setMed(0);if(nem){const C=phChant(k);P.phc={k,q,p,s,id,cost,nem:1,C,t:0,T:C,done:0};P.rec=C;SFX.play('fade');return true}   // phù quăng: niệm xong chuyển sang cầm trong tay, quăng ra rồi mới mất lá phù
  P.phc={k,q,p,s,id,cost,t:0,T:.6,rel:.44,done:0};P.rec=.6;PH_CD.t=PH_CD.m=1.2;SFX.play('absorb');return true}
-// thôi niệm giữa chừng: lá phù chưa phát động nên thu lại được, không mất Linh Khí
+// thôi niệm giữa chừng: lá phù chưa phát động nên thu lại được, chỉ mất phần Linh Khí đã rót
 function phuStop(s){const c=P.phc;if(!c||c.done)return;P.phc=null;if(c.nem){PH_CD.t=PH_CD.m=.5;pnBreak(c)}else{PH_CD.t=Math.min(PH_CD.t,.5);invPut(c.id,1)}if(s)toast(s);if(typeof charPanel!=='undefined')charPanel.refresh()}
 {const _k=kpSprite;kpSprite=function(){const c=P.phc;if(!c||P.hurt>0||P.ko>0)return _k();const t=c.t;
  if(c.quang)return [PX_IMG.quang,330,330,t<.1?0:t<.18?1:t<.32?2:3];
  if(c.nem)return [PX_IMG.niem,330,330,t<c.C-.2?Math.floor(t*3.4)%2:t<c.C-.1?2:3];
  return [PX_IMG.niem,330,330,t<.12?0:t<.24?1:t<.38?2:3]}}
+// rót Linh Khí vào lá phù từng chút theo tiến độ thi phù; bỏ dở thì phần đã rót mất luôn
+function phRut(c,xong){if(c.quang)return true;const k=xong?1:Math.min(1,c.t/(c.nem?c.C:c.rel)),v=c.cost*k-(c.da||0);if(v<=0)return true;if(P.mp<v)return false;P.mp-=v;c.da=(c.da||0)+v;const n=Math.floor(k*4);if(n>(c.dn||0)||xong&&!c.dn){const s=Math.round(c.da-(c.dh||0));c.dn=Math.max(n,1);c.dh=c.da;if(s>0)floats.push({x:P.x-48+n%2*14,y:P.y-104-n*6,t:.8,s:'-'+s+' Linh Khí',c:'#9fd8ff'})}return true}
 function phuFire(c){const {k,q,p}=c,w=phPow(k,q,p,c.s),fl=(s,col)=>floats.push({x:P.x,y:P.y-150,t:1.2,s,c:col});
- P.mp=Math.max(0,P.mp-c.cost);floats.push({x:P.x-44,y:P.y-108,t:.9,s:'-'+c.cost+' Linh Khí',c:'#9fd8ff'});
+if(!c.nem)phRut(c,1);
  if(c.nem){const v=V[cardDir(P.dir)],{b,x,y}=c.tg;invTake(c.id,1);PH_CD.t=PH_CD.m=1;PX_FLY.push({k,q,p,s:c.s,w,b,tx:x,ty:y,gx:P.x,gy:P.y,sx:P.x+v[0]*34,sy:P.y-62+v[1]*10,x:P.x,y:P.y-62,t:0,d:Math.max(.18,Math.min(.5,Math.hypot(x-P.x,y-P.y)/820))});SFX.play('swing');if(typeof charPanel!=='undefined')charPanel.refresh();return}
  if(k==='tt'){PH_TT=w.v;addBuff('phu-tt',w.T);pxPlay('toc',0,0,-96,120,.75,{follow:1});fl('Tốc Hành +'+PH_TT+' Tốc Độ','#bfffd0');SFX.play('dash')}
  else if(k==='ho'){KC.max=KC.hp=w.v;KC.p=p;KC.t=0;KC.fl=0;KC.on=1;addBuff('phu-ho',w.T);fl('Kim Cang Hộ Thể · '+trFm(KC.max),'#ffe08a');SFX.play('perfect')}
@@ -73,7 +75,7 @@ function phArrive(f){const {q,p,s,w}=f,K=phBig(p),b=f.b&&f.b.st!=='dead'?f.b:nul
 function fireZone(f,dt){f.tk-=dt;if(f.tk>0)return;f.tk=.4;for(const e of BOARS)if(e.st!=='dead'&&Math.hypot(e.x-f.x,(e.y-f.y)*2.4)<130*f.K&&!(e.burn&&e.burn.t>1))e.burn={t:1.2,dps:f.dps,tk:0}}
 // ===== mỗi khung =====
 function phuFxTick(dt){
- const c=P.phc;if(c){c.t+=dt;if(P.hurt>0||P.ko>0){if(c.quang&&!c.done)phCam(c);else{phuStop(c.nem?'Bị đánh, chú vỡ':'Bị đánh ngắt, thu phù lại');P.phc=null}}   // đang vung tay mà bị đánh: lá phù đã niệm xong nên vẫn còn trong tay
+ const c=P.phc;if(c){c.t+=dt;if(!c.done&&!phRut(c)){phuStop('Hết Linh Khí, không thi phù được');P.phc=null;P.rec=0}else if(P.hurt>0||P.ko>0){if(c.quang&&!c.done)phCam(c);else{phuStop(c.nem?'Bị đánh, chú vỡ':'Bị đánh ngắt, thu phù lại');P.phc=null}}   // đang vung tay mà bị đánh: lá phù đã niệm xong nên vẫn còn trong tay
   else{P.rec=Math.max(P.rec||0,c.T-c.t);if(c.nem&&!c.quang){if(c.t>=c.C)phCam(c)}
    else{if(c.quang&&!c.done){if(c.tg.b&&c.tg.b.st!=='dead'){c.tg.x=c.tg.b.x;c.tg.y=c.tg.b.y}phFace(c.tg)}if(!c.done&&c.t>=c.rel){c.done=1;phuFire(c)}if(c.t>=c.T)P.phc=null}}}
  for(let i=PXF.length-1;i>=0;i--){const f=PXF[i];f.t+=dt;if(f.gr)fireZone(f,dt);if(f.t>=f.dur||f.on&&f.on.st==='dead')PXF.splice(i,1)}

@@ -1,7 +1,7 @@
 // Cầm phù: niệm xong thì lá phù nằm sẵn trong tay, vẫn đi lại, đánh, phóng được; ngắm xong mới quăng, đổi ý thì thu lại.
 //  · Chạm ô phù: niệm rồi giữ trong tay. Chạm lần nữa: quăng vào mục tiêu đang ngắm (con đang khóa hoặc đang đánh, không thì con gần nhất).
 //  · Giữ hoặc kéo từ ô phù: ngắm. Kéo hướng nào phù nhắm hướng đó, gần yêu thú nào thì bám vào con đó, thả tay là quăng. Chưa niệm xong đã thả thì niệm xong tự quăng.
-//  · Bấm ✕, hoặc kéo lên mép trên màn hình rồi thả: thu phù lại. Quăng ra rồi mới mất lá phù và Linh Khí.
+//  · Bấm ✕, hoặc kéo lên mép trên màn hình rồi thả: thu phù lại. Linh Khí rót dần trong lúc niệm (phRut), quăng ra rồi mới mất lá phù.
 //  · Mọi lá phù quăng xa như nhau (PH_R), hiện bằng vòng bát quái quanh người.
 const PH_R=400,PH_DAN=50,PH_DZ=22,PH_KEO=100,PH_BAM={dinh:90,loi:62,hoa:50};   // tầm quăng · phù Định Thân chạm yêu thú cách bao xa thì dính · kéo quá bao nhiêu px mới tính là ngắm · kéo bao nhiêu px là tới mép tầm · lệch bao nhiêu thì vẫn bám
 let PNA=null,PNQ=null;   // PNA: ngón tay đang ngắm · PNQ: cú quăng đang chờ (niệm chưa xong hoặc chưa rảnh tay)
@@ -27,10 +27,10 @@ function phNhac(){if(phNhacN>=3||!P.phg)return;phNhacN++;try{localStorage.setIte
 // quăng tới t; chưa niệm xong hay chưa rảnh tay thì chờ
 function phQuang(t){const g=P.phg;if(!g||phBan()){PNQ={b:t.b||null,x:t.x,y:t.y,tay:t.tay,t:.9};return}
  PNQ=null;let {b,x,y}=t;if(b&&b.st==='dead'){b=phTu();if(!b){toast('Mục tiêu đã chết, vẫn cầm phù trong tay');return}}if(b){x=b.x;y=b.y}
- if((P.mp||0)<g.cost){toast('Cần '+g.cost+' Linh Khí để kích hoạt phù');return}if(!invN(g.id)){phThu('');return}
+ if(!invN(g.id)){phThu('');return}
  const d=phKc(x,y);if(d>PH_R){const k=PH_R/d;x=P.x+(x-P.x)*k;y=P.y+(y-P.y)*k;if(d>PH_R*1.15)b=null}   // mục tiêu vừa chạy khỏi tầm: phù bay tới mép tầm theo hướng đó
  setMed(0);P.phc=Object.assign({},g,{nem:1,quang:1,tg:{b:b||null,x,y},t:0,T:PH_NEM,rel:.18,done:0});P.phg=null;P.rec=PH_NEM;phFace({x,y})}
-// thu phù lại: không mất lá phù, không mất Linh Khí
+// thu phù lại: không mất lá phù, Linh Khí đã rót thì mất
 function phThu(s){const c=P.phc,g=phDang();if(PNA){PNA.off();PNA=null}PNQ=null;if(c&&c.nem&&!c.done){if(c.quang){P.phc=null}else phuStop('');P.rec=0}
  if(P.phg){P.phg=null;PH_CD.t=PH_CD.m=.5;const [hx,hy]=pnHand();spark(hx,hy,pnCol(g.k)[0],10,60,.5,60);SFX.play('fade')}if(s&&g)toast(s)}
 // ===== ngón tay trên ô phù =====

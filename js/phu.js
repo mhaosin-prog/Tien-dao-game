@@ -17,14 +17,14 @@ const PH_PAPER=[{id:'phu-giay',n:'Phổ Thông',p:2,s:0,m:2.6},{id:'phu-giay-2',
 const phFits=(g,k)=>k.p<g.p||k.p===g.p&&k.s<=g.s,phCap=g=>g.s===3?'hết '+PF_RN[g.p]+' Kỳ':pfRn(g.p,g.s),phPp=p=>Math.min(4,p);   // phPp: phù phẩm p vẽ trên loại giấy nào
 // kh: Linh Khí kích hoạt lúc dùng · ch: giây niệm chú khi Linh Hồn 26 (chỉ phù quăng vào yêu thú)
 const PHU_DEF=[
- {k:'dinh',n:'Định Thân Phù',c:'定',req:26,mp:120,shop:1,kh:12,ch:1.1,eff:'Quăng trúng thì lá phù dán lên trán, yêu thú đứng cứng. Quăng theo hướng thì dính con đầu tiên chạm phải',note:'Yêu thú tu vi cao hơn lá phù sẽ giãy ra sớm, hơn hẳn một đại cảnh giới thì chỉ khựng lại một nhịp'},
- {k:'hoa',n:'Hỏa Phù',c:'火',req:26,mp:100,shop:1,kh:14,ch:1.3,eff:'Quăng tới đâu nổ thành biển lửa tới đó, gây sát thương vùng và thiêu đốt'},
- {k:'tt',n:'Tốc Hành Phù',c:'疾',req:28,mp:120,shop:1,kh:10,eff:'Tự bay lên trán rồi tan thành gió, tăng Tốc Độ'},
- {k:'don',n:'Truyền Tống Phù',c:'送',req:30,mp:200,shop:1,kh:16,eff:'Hóa thành kim quang, lập tức trở về Gia Viên'},
- {k:'loi',n:'Lôi Phù',c:'雷',req:32,mp:260,shop:0,kh:20,ch:1.7,eff:'Triệu lôi đình giáng xuống tối đa 3 yêu thú gần chỗ quăng, gây sát thương và tê liệt'},
- {k:'ao',n:'Ảo Ảnh Phù',c:'幻',req:30,mp:220,shop:1,kh:14,eff:'Bản thân tàng hình, để lại ảo ảnh đứng đấm đá đánh lừa yêu thú',note:'Yêu thú hơn lá phù một đại cảnh giới sẽ nhanh chóng nhìn thấu'},
- {k:'dt',n:'Độn Thổ Phù',c:'遁',req:34,mp:280,shop:0,kh:16,eff:'Chui xuống đất chạy cực nhanh, đòn thường không trúng; chỉ bị ngắt khi choáng hoặc tự dừng'},
- {k:'ho',n:'Kim Cang Phù',c:'護',req:34,mp:300,shop:0,kh:20,eff:'Khiên vàng bao quanh thân, chịu đòn thay cho tới khi vỡ hoặc hết giờ'},
+ {k:'dinh',n:'Định Thân Phù',c:'定',req:26,mp:120,shop:1,kh:20,ch:1.8,eff:'Quăng trúng thì lá phù dán lên trán, yêu thú đứng cứng. Quăng theo hướng thì dính con đầu tiên chạm phải',note:'Yêu thú tu vi cao hơn lá phù sẽ giãy ra sớm, hơn hẳn một đại cảnh giới thì chỉ khựng lại một nhịp'},
+ {k:'hoa',n:'Hỏa Phù',c:'火',req:26,mp:100,shop:1,kh:24,ch:2.2,eff:'Quăng tới đâu nổ thành biển lửa tới đó, gây sát thương vùng và thiêu đốt'},
+ {k:'tt',n:'Tốc Hành Phù',c:'疾',req:28,mp:120,shop:1,kh:16,eff:'Tự bay lên trán rồi tan thành gió, tăng Tốc Độ'},
+ {k:'don',n:'Truyền Tống Phù',c:'送',req:30,mp:200,shop:1,kh:24,eff:'Hóa thành kim quang, lập tức trở về Gia Viên'},
+ {k:'loi',n:'Lôi Phù',c:'雷',req:32,mp:260,shop:0,kh:36,ch:2.8,eff:'Triệu lôi đình giáng xuống tối đa 3 yêu thú gần chỗ quăng, gây sát thương và tê liệt'},
+ {k:'ao',n:'Ảo Ảnh Phù',c:'幻',req:30,mp:220,shop:1,kh:24,eff:'Bản thân tàng hình, để lại ảo ảnh đứng đấm đá đánh lừa yêu thú',note:'Yêu thú hơn lá phù một đại cảnh giới sẽ nhanh chóng nhìn thấu'},
+ {k:'dt',n:'Độn Thổ Phù',c:'遁',req:34,mp:280,shop:0,kh:26,eff:'Chui xuống đất chạy cực nhanh, đòn thường không trúng; chỉ bị ngắt khi choáng hoặc tự dừng'},
+ {k:'ho',n:'Kim Cang Phù',c:'護',req:34,mp:300,shop:0,kh:32,eff:'Khiên vàng bao quanh thân, chịu đòn thay cho tới khi vỡ hoặc hết giờ'},
  {k:'khi',n:'Hộ Khí Phù',c:'令',req:30,mp:220,shop:1,kh:0,gift:[1,1,2,3],eff:'Dán lên trang bị khi cường hóa từ 7 sao: thất bại không bị trừ sao'}];   // gift: không có phẩm, vẽ càng đẹp càng được nhiều lá
 const PHD={};for(const d of PHU_DEF)PHD[d.k]=d;
 // ===== uy lực từng lá: k loại, q chất lượng 0..3, p phẩm 1..9, s kỳ 0..3 =====
@@ -36,10 +36,10 @@ const PF_M={hoa:[3.2,4,5,6.5],loi:[4,4.8,5.8,7.5]},PF_K=[.4,.55,.75,1],phPow=(k,
  case 'ao':return {T:[5,6,7,9][q]+s*.5+u*2};
  case 'ho':return {v:Math.round(pfSc(PF_H,p,s)*PF_K[q]),T:20+u*4}}return {}};
 const phVal=(k,q,p,s,sh)=>{const w=phPow(k,q,p,s),T=sh?'':' · '+w.T+' giây';return k==='dinh'?'Định '+trNum(w.T)+' giây':k==='hoa'?trFm(w.v)+' sát thương':k==='loi'?trFm(w.v)+' sát thương · 3 mục tiêu':k==='tt'||k==='dt'?'+'+w.v+' Tốc Độ'+T:k==='ao'?trNum(w.T)+' giây':k==='ho'?'Khiên '+trFm(w.v)+T:k==='khi'?'Được '+PHD.khi.gift[q]+' lá':'Về Gia Viên'};
-// Linh Khí châm ngòi: phẩm cao tốn hơn chút, nhưng không bao giờ quá 1/5 Linh Khí tối đa của người dùng
-const phCost=(k,p=1)=>Math.max(1,Math.min(Math.round(PHD[k].kh*(1+.5*(p-1))),Math.floor((ST.mp||0)/5)));
+// Linh Khí rót vào phù, rút dần trong lúc thi phù: lá càng mạnh tốn càng nhiều, nhưng không bao giờ quá 1/5 Linh Khí tối đa của người dùng
+const phCost=(k,p=1,s=0)=>Math.max(1,Math.min(Math.round(PHD[k].kh*[1,1.4,2,3][s]*(1+.5*(p-1))),Math.floor((ST.mp||0)/5)));
 // thời gian niệm chú: Linh Hồn càng mạnh niệm càng nhanh
-const phChant=k=>Math.max(.45,Math.min(2.6,PHD[k].ch*Math.pow(26/Math.max(4,ST.soul||5),.6)));
+const phChant=k=>Math.max(1.2,Math.min(4,PHD[k].ch*Math.pow(26/Math.max(4,ST.soul||5),.4)));
 const PH_BUT=[null,{n:'Trúc Bút',uses:10,tol:1,rate:0,price:60},{n:'Ngọc Bút',uses:25,tol:1.15,rate:0,price:400},{n:'Kim Long Bút',uses:60,tol:1.3,rate:3,price:2400}];
 const PH_IMG={an:loadImg('phu/phu-an.png'),sheet:loadImg('phu/paper-sheet.webp'),strip:loadImg('phu/paper-strip.webp'),brush:loadImg('phu/tool-brush.png'),knife:loadImg('phu/tool-knife.png'),ink:loadImg('phu/tool-ink.png'),fx:loadImg('phu/fx.webp')};
 // ảnh giấy theo loại 1..4, loại 2 trở lên chỉ tải khi dùng tới; đang tải thì trả null
@@ -71,7 +71,7 @@ const PHI={cat:'phu',type:'Phù Lục · Dùng một lần',use:1,useTxt:'🧧 D
  get name(){const {k,q,p}=this.phu;return PHD[k].n+' '+PF_P[p]+' Phẩm · '+GQ_N[q].replace(' Phẩm','')},
  get grade(){return PF_P[this.phu.p]+' Phẩm'},
  get main(){return ['Lực lượng ngang',pfRn(this.phu.p,this.phu.s)]},
- get sub(){const {k,q,p,s}=this.phu,d=PHD[k];return [['Chất lượng',GQ_N[q]],['Hiệu quả',phVal(k,q,p,s,1)],['Kích hoạt',phCost(k,p)+' Linh Khí']].concat([['Niệm phù',d.ch?trNum(phChant(k))+' giây, rồi cầm trong tay':'Không cần']],/^(tt|dt|ho)$/.test(k)?[['Kéo dài',phPow(k,q,p,s).T+' giây']]:[])},
+ get sub(){const {k,q,p,s}=this.phu,d=PHD[k];return [['Chất lượng',GQ_N[q]],['Hiệu quả',phVal(k,q,p,s,1)],['Thi phù',phCost(k,p,s)+' Linh Khí']].concat([['Niệm phù',d.ch?trNum(phChant(k))+' giây, rồi cầm trong tay':'Không cần']],/^(tt|dt|ho)$/.test(k)?[['Kéo dài',phPow(k,q,p,s).T+' giây']]:[])},
  get desc(){return PHD[this.phu.k].eff+'. Uy lực theo tu vi người vẽ, không theo người dùng.'},
  get sell(){const {k,q,p,s}=this.phu;return Math.round(([20,45,110,300][q]+PHD[k].mp/4)*[.7,.85,1,1.3][s]*[0,1,4,12,40,120,400,1200,4000,12000][p])},
  get price(){return Math.round(this.sell*.9)*10},
@@ -196,7 +196,7 @@ function renderPhSel(){const k=PH.k,d=PHD[k],n=pdN(k),req=d.req,L=ST.soul,bt=phB
  const bInfo=P.phuBut&&P.phuBut.n>0?'còn '+P.phuBut.n+' lần':bt?'mới · '+PH_BUT[bt].uses+' lần':'Chưa có';
  pq('phInfo').innerHTML='<div class="fgnm">'+d.n+' <span class="phc">'+d.c+'</span></div><div class="fgst">'+d.eff+'.'+(d.note?' '+d.note+'.':'')+'</div>'+(d.gift?'':'<div class="fgsub">Tu vi của bạn vẽ ra phù <b>'+PF_P[mk.p]+' Phẩm</b>, lực lượng ngang <b>'+pfRn(mk.p,mk.s)+'</b>.</div>')+
   '<div class="fgst">'+[0,1,2,3].map(q=>'<em style="font-style:normal;font-weight:800;color:'+PQ_COL[q]+'">'+GQ_N[q].replace(' Phẩm','')+'</em> '+phVal(k,q,mk.p,mk.s)).join('<br>')+'</div>'+
-  (d.gift?'':'<div class="fgsub">⚡ Lúc dùng: tốn '+phCost(k,mk.p)+' Linh Khí'+(d.ch?' · niệm '+trNum(phChant(k))+' giây rồi cầm trong tay':'')+'</div>')+
+  (d.gift?'':'<div class="fgsub">⚡ Lúc dùng: tốn '+phCost(k,mk.p,mk.s)+' Linh Khí'+(d.ch?' · niệm '+trNum(phChant(k))+' giây rồi cầm trong tay':'')+'</div>')+
   '<div class="fgmat">'+MT.map(id=>{const h=invN(id);return '<div class="'+(h>=1?'ok':'no')+'"><img src="'+withVer(ITEMS[id].icon)+'" alt=""><span>'+ITEMS[id].name+'</span><b>'+h+'/1</b></div>'}).join('')+
   '<div class="'+(bt?'ok':'no')+'"><img src="'+withVer('assets/phu/i-but'+(bt||1)+'.png')+'" alt=""><span>'+(bt?PH_BUT[bt].n:'Bút lông')+'</span><b>'+bInfo+'</b></div></div>'+
   '<div class="fgrow '+(n>=4?'ok':n?'':'no')+'"><span>📜 Phù Đồ</span><b>'+KD_LV[n][0]+(n?' '+KD_LV[n][1]+'%':'')+' · ×'+String(KD_F[n]).replace('.',',')+' · tới '+GQ_N[KD_CAP[n]].replace(' Phẩm','')+'</b></div>'+
