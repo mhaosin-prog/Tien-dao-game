@@ -33,7 +33,7 @@ adm.innerHTML=`<div class="admbox"><div class="admbar"><span>⚙️ Hệ Thống
  <div class="admrow"><button id="admPq">💊 +2 đan mỗi phẩm</button><button id="admTox">☠️ Xoá đan độc</button></div>
  <div class="admrow"><button id="admGear">⚔️ Đủ 3 bộ trang bị (mọi phẩm)</button></div>
  <div class="admrow"><button id="admForge">⚒️ Lò Rèn + Khí Đồ + nguyên liệu</button></div>
- <div class="admrow"><button id="admPhu">🧧 Phù Án + giấy, chu sa, bút, Phù Đồ</button><button id="admPhu2">🧧 +3 mỗi loại phù</button></div><div class="admrow"><button id="admPhu3">🧧 Phù Nhị → Cửu Phẩm</button></div><div class="admrow"><button id="admTran">🚩 Bộ đồ Trận Pháp Sư + 3 bộ trận kỳ</button></div>
+ <div class="admrow"><button id="admPhu">🧧 Phù Án + giấy, chu sa, bút, Phù Đồ</button><button id="admPhu2">🧧 +3 mỗi loại phù</button></div><div class="admrow"><button id="admPhu3">🧧 Phù Nhị → Cửu Phẩm</button></div><div class="admrow"><button id="admTran">🚩 Trận Pháp Sư + 9 trận Nhất, Nhị</button><button id="admTran2">🚩 Trận kỳ Tam → Cửu</button></div>
  <div class="admsec">✨ Thử hiệu ứng · Hư Vô</div>
  <div class="admrow"><button id="admVCine">🌀 Cảnh giác ngộ Vô</button><button id="admVAura">✨ Hào quang: <b id="admVAuraS">tắt</b></button></div>
  <div class="admrow"><button id="admVRift">⚡ Hư Vô Trảm</button><button id="admVDev">🌑 Thôn Phệ</button></div>
@@ -145,7 +145,7 @@ document.getElementById('admGear').addEventListener('click',()=>{for(const it of
  admBtn.addEventListener('click',syncA)}
 
 {const $a=id=>document.getElementById(id);
- $a('admTran').addEventListener('click',()=>toast(trAdm()));
+ $a('admTran').addEventListener('click',()=>toast(trAdm()));$a('admTran2').addEventListener('click',()=>toast(trAdm2()));
  $a('admPhu').addEventListener('click',()=>{if(typeof PHU_DEF==='undefined')return;invAdd('phu-an',1);for(const g of PH_PAPER)invAdd(g.id,20);invAdd('phu-chusa',40);for(let t=1;t<=3;t++)invAdd('phu-but-'+t,1);for(const d of PHU_DEF)invAdd('pdt-'+d.k,4);charPanel.refresh();toast('Đã thêm Phù Án, 20 tờ mỗi loại giấy, 40 chu sa, 3 bút, 4 Tàn Phù Đồ mỗi loại')});
  $a('admPhu2').addEventListener('click',()=>{if(typeof PHU_DEF==='undefined')return;const m=phMaker();for(const d of PHU_DEF)if(!d.gift)invAdd(phuId(d.k,2,m.p,m.s),3);charPanel.refresh();toast('Đã thêm 3 lá Thượng Phẩm mỗi loại phù, đúng tu vi hiện tại')});
  $a('admPhu3').addEventListener('click',()=>{for(const k of ['hoa','loi','dinh','ho'])for(let p=2;p<=9;p++)invPut(phuId(k,2,p,0),2);charPanel.refresh();toast('Đã thêm Hỏa, Lôi, Định Thân, Kim Cang từ Nhị tới Cửu Phẩm, mỗi loại 2 lá')})}

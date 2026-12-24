@@ -16,6 +16,8 @@ function walkHome(x,y,boar){
 }
 function resolve(o,ox,oy,boar){
  if(walkOK(o.x,o.y,boar))return;
+ if(boar&&!walkOK(ox,oy,boar)){   // yêu thú lỡ lọt vào vật cản (bị đẩy, bị dịch chỗ): trượt dần ra chỗ trống gần nhất, không kẹt mãi
+  const m=Math.max(1.2,Math.hypot(o.x-ox,o.y-oy));for(let r=14;r<=196;r+=14)for(let i=0;i<12;i++){const a=i*.5236+r,x=ox+Math.cos(a)*r,y=oy+Math.sin(a)*r;if(walkOK(x,y,boar)){const k=Math.min(1,m/r);o.x=ox+(x-ox)*k;o.y=oy+(y-oy)*k;return}}}
  const ax=Math.abs(o.x-ox)>.05,ay=Math.abs(o.y-oy)>.05;
  if(ax&&walkOK(o.x,oy,boar)){o.y=oy;return}
  if(ay&&walkOK(ox,o.y,boar)){o.x=ox;return}
