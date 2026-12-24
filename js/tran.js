@@ -67,7 +67,7 @@ function trIcon(k,q,p){const key=k+q+p;if(TR_IC[key])return TR_IC[key];const d=T
 for(const id in ITEMS){const it=ITEMS[id];if(!it.trk)continue;const {k,q,p}=it.trk;Object.defineProperty(it,'icon',{configurable:true,enumerable:true,get(){const c=trIcon(k,q,p);if(!c){trWait();return 'assets/tran/i-ky.png'}if(!c._u)try{c._u=c.toDataURL('image/png')}catch(_){c._u='assets/tran/i-ky.png'}return c._u},set(){}});Object.defineProperty(it,'_img',{configurable:true,get(){return trIcon(k,q,p)||TRI.kyi||(TRI.kyi=loadImg('tran/i-ky.png'))},set(){}})}
 let trWt=0;function trWait(){if(trWt)return;trWt=1;const ok=I=>!I||I.complete&&I.naturalWidth,t=setInterval(()=>{if(!ok(TRI.hinh)||!ok(TRI.hinh2)||!ok(TRI.ki))return;clearInterval(t);trWt=0;if(typeof charPanel!=='undefined')charPanel.refresh()},200)}   // ảnh nền chưa tải xong: vẽ lại nhẫn khi đủ
 // ===== bày trận =====
-const FORMS=[],TRX=[],TRB=[];let TRP=null;   // trận đang chạy · hiệu ứng · cờ đang bay về · đang cắm dở
+let FORMS=[],TRX=[],TRB=[];let TRP=null;   // trận đang chạy · hiệu ứng · cờ đang bay về · đang cắm dở
 const trFlat=(f,x,y)=>Math.hypot(x-f.cx,(y-f.cy)/TR_EK),trIn=(f,x,y,k=1)=>trFlat(f,x,y)<f.R*k;
 const trUsed=id=>FORMS.filter(f=>f.id===id).length+(TRP&&TRP.id===id?1:0);
 const trNo=s=>{toast(s);return false};

@@ -127,7 +127,7 @@ function p8Med(x,y,bob,sx,sy){
  else cell(0);
  ctx.restore();return true}
 // ===== Phóng: dáng chạy đổ người về trước, bóng mờ phía sau, vệt gió =====
-const DSH={tr:[],on:0,gh:0};
+let DSH={tr:[],on:0,gh:0};
 function dashTrail(){if(P.dash>0){if(!DSH.on||P.dash>DSH.last){DSH.tr.length=0;DSH.on=1;DSH.x0=P.x;DSH.y0=P.y;DSH.sd=Array.from({length:9},()=>[Math.random(),Math.random(),Math.random()])}
   DSH.last=P.dash;DSH.tr.push([P.x,P.y,P.t]);if(DSH.tr.length>40)DSH.tr.shift()}else DSH.on=0}
 function dashWind(x,y){const e=DASH_T-P.dash,k=e<.06?0:Math.min(1,(e-.06)/.12)*Math.min(1,P.dash/.12);if(k<=0||!DSH.sd)return;const u=[Math.cos(P.da),Math.sin(P.da)];

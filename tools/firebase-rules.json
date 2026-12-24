@@ -1,0 +1,35 @@
+{
+  "rules": {
+    "vt": {
+      ".read": "auth != null",
+      "$uid": {
+        ".write": "auth != null && auth.uid === $uid",
+        ".validate": "newData.isString() && newData.val().length < 500"
+      }
+    },
+    "ng": {
+      "$uid": {
+        ".read": "auth != null",
+        ".write": "auth != null && auth.uid === $uid",
+        ".validate": "newData.isString() && newData.val().length < 20000"
+      }
+    },
+    "thu": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid",
+        "$m": {
+          ".write": "auth != null && !data.exists() && newData.child('tu').val() === auth.uid"
+        }
+      }
+    },
+    "dau": {
+      "$id": {
+        ".read": "auth != null && $id.contains(auth.uid)",
+        "$uid": {
+          ".write": "auth != null && auth.uid === $uid && $id.contains(auth.uid)"
+        }
+      }
+    }
+  }
+}

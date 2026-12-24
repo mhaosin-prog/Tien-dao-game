@@ -1,5 +1,5 @@
 // Hạt và sóng chấn dùng chung cho công pháp mọi hệ. Mỗi hệ một chất riêng.
-const KPT=[],KPT_MAX=[60,130,240];
+let KPT=[],KPT_MAX=[60,130,240];
 const KPH={   // ty: kiểu hạt · w: màu sóng · f: màu loé
  kim:{ty:'kim',w:'#ffd76a',f:'#ffd27a'},moc:{ty:'la',w:'#8ff0a0',f:'#7dffa0'},hoa:{ty:'tan',w:'#f07a2a',f:'#ff7a2a',b:.5},loi:{ty:'dien',w:'#8a5ae0',f:'#9a6cff',b:.35},
  bang:{ty:'bang',w:'#6ac0e8',f:'#7cc8f0',b:.45},tho:{ty:'da',w:'#c08a3a',f:'#d09a40',b:.5},thuy:{ty:'giot',w:'#4a9ae0',f:'#5aa8f0',b:.5},am:{ty:'khoi',w:'#6f86b4',f:'#56688f'},quang:{ty:'sao',w:'#d8b860',f:'#ffe090',b:.25},thuong:{ty:'kim',w:'#e8f2ff',f:'#e8f2ff'}};

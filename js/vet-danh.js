@@ -1,6 +1,6 @@
 // Vệt đánh: lưỡi liềm sáng quét theo hướng nhân vật nhìn, đổi bên theo từng đòn; đòn cuối lớn và sáng hơn hẳn.
 // Tay không trắng ấm, kiếm xanh ngọc, thương dài (đòn 3 là vệt đâm thẳng). Bật thuộc tính nào thì vệt mang màu thuộc tính đó.
-const VET=[];let vetArm=0;
+let VET=[];let vetArm=0;
 const VET_A={right:0,down:Math.PI/2,left:Math.PI,up:-Math.PI/2};
 // r: bán kính, w: độ dày, sp: góc quét (rad), life: giây tồn tại — theo đòn 1, 2, 3
 const VET_K={quyen:{c:[255,214,176],r:[78,82,94],w:[19,20,30],sp:[1.8,1.9,2.9],life:[.26,.26,.36]},

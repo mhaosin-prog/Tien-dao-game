@@ -10,7 +10,7 @@ document.querySelectorAll('[data-k]').forEach(b=>{
  b.addEventListener('pointerup',up);b.addEventListener('pointercancel',up);b.addEventListener('lostpointercapture',up);
 });
 // cần điều khiển ảo
-const joy={x:0,y:0},joyEl=document.getElementById('joy'),knob=document.getElementById('knob');let jid=null;
+let joy={x:0,y:0},joyEl=document.getElementById('joy'),knob=document.getElementById('knob');let jid=null;
 function jmove(e){const r=joyEl.getBoundingClientRect(),R=r.width/2,L=R*.8;let dx=e.clientX-(r.left+R),dy=e.clientY-(r.top+R);const d=Math.hypot(dx,dy),m=Math.min(d,L);if(d>0){dx=dx/d*m;dy=dy/d*m}
  knob.style.transform='translate('+dx+'px,'+dy+'px)';const a=m/L;joy.x=a<.18?0:dx/L;joy.y=a<.18?0:dy/L}
 joyEl.addEventListener('pointerdown',e=>{jid=e.pointerId;joyEl.setPointerCapture(e.pointerId);jmove(e)});

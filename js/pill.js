@@ -1,6 +1,6 @@
 // Đan dược Nhất Phẩm (Luyện Khí Kỳ): 19 loại + Tịnh Hóa, mua ở Thương Nhân (Thanh Vân Trấn), dùng trong Nhẫn Trữ Vật
 // BUFF (stats.js): id -> giây còn lại. Cùng loại uống lại chỉ làm mới thời gian, khác loại dùng chung được.
-const PCD={},HOT=[];let PM=1;   // PM: hệ số hiệu quả của viên đang uống (phẩm chất × đan độc), phamcap.js đặt trước khi gọi
+let PCD={},HOT=[];let PM=1;   // PM: hệ số hiệu quả của viên đang uống (phẩm chất × đan độc), phamcap.js đặt trước khi gọi
 // [id, tên, giá, nhóm, [dòng chính], hiệu lực, hồi lại (giây), mô tả]
 const PILL_DEF=[
  ['tu-khi','Tụ Khí Đan',0,'Tu luyện',['Tu vi khi tu luyện','×2'],180,0,'Tụ linh khí quanh thân. Trong 180 giây, tu vi nhận được khi tu luyện (kể cả hấp thụ linh thạch) tăng gấp đôi.'],

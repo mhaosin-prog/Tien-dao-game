@@ -1,5 +1,5 @@
 // Hạt bụi đất và cỏ bay (toạ độ bản đồ), cùng bộ điều khiển thời gian: khựng hình, chậm, rung màn hình
-const TS={hs:0,slow:0,shk:0,shm:0};
+let TS={hs:0,slow:0,shk:0,shm:0};
 function hitStop(s){TS.hs=Math.max(TS.hs,s)}                 // dừng cả game một chút khi đòn trúng
 function slowMo(s){TS.slow=Math.max(TS.slow,s)}               // chậm thời gian (né đúng lúc)
 function shake(m,s){if(TS.shk<=0||m>=TS.shm)TS.shm=m;TS.shk=Math.max(TS.shk,s)}   // rung màn hình m điểm ảnh trong s giây

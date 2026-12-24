@@ -3,7 +3,7 @@
 // Sheet hiệu ứng: mỗi khung 256x256; nền đen vẽ chế độ cộng sáng, riêng Thổ có nền trong suốt.
 const EL_KEYS=['kim','moc','thuy','hoa','tho','loi','bang','quang','am','vo'],EL_FX={};
 for(const k of EL_KEYS)EL_FX[k]=loadImg('fx/'+k+'.webp');
-const EL={};   // thuộc tính đang bật
+let EL={};   // thuộc tính đang bật
 // Linh Khí tiêu hao là con số cố định (không theo % tối đa). Bản cơ bản (tầng 1–6) nhẹ, bản nâng cao Hậu Kỳ (tầng 7–8) tốn hơn, từ tầng 9 và Đỉnh Phong đã thuần thục nên tốn ít lại.
 const EL_COST={kim:1.5,moc:2,thuy:1.5,hoa:1.5,loi:1.5,am:1.5,bang:1.5,quang:1.5,vo:2};   // Linh Khí mỗi giây (cơ bản)
 const elTier=()=>P.lv>=9?1.25:P.lv>=7?2:1,elCastTier=()=>P.lv>=9?.9:P.lv>=7?1.3:1;
@@ -19,8 +19,8 @@ const EL_INFO={
  loi:'Lôi Đình: có tỉ lệ làm tê liệt, hiếm khi giáng sét',quang:'Quang Minh: đòn trúng có tỉ lệ làm yêu thú lóa mắt, đánh trượt',get am(){return 'Ám Thực: mỗi đòn trúng gắn 1 tầng ăn mòn (tối đa '+AM_MAX+'), mỗi tầng giảm '+elNum(AM_K*100*elPow('am'))+'% Tấn Công và Phòng Thủ của yêu thú'},
  vo:'Vô: có tỉ lệ phản đòn, nguy cấp thì dịch chuyển · Hư Vô (luôn có): bỏ qua 30% phòng thủ, đôi khi xuyên toàn bộ; hạ yêu thú hút lại linh khí',bang:'Hàn Băng: đòn trúng làm chậm, có tỉ lệ đóng băng'};
 const THO_COST=50,THO_CD=12,THO_T=8,THO_HP=4;   // tường đất: tốn 50 Linh Khí, hồi 12 giây, đứng 8 giây, chịu 4 đòn (đòn tông tính 2)
-const ES={thoCd:0,amCd:0,heal:0,kimHit:0,thuyHit:0,thuyFlip:0,wall:null};
-const FXA=[];   // hiệu ứng chạy một lần
+let ES={thoCd:0,amCd:0,heal:0,kimHit:0,thuyHit:0,thuyFlip:0,wall:null};
+let FXA=[];   // hiệu ứng chạy một lần
 const elOwn=k=>k==='vo'?!!(P.law==='vo'&&P.root&&P.lv>=1):!!(P.root&&P.lv>=1&&P.root.el.includes(k));
 // Quang: lóa mắt (đánh trượt một nửa số đòn), sau đó miễn 4 giây. Ám: tầng ăn mòn giữ 5 giây
 const BL_P=.08,BL_T=2,BL_MISS=.5,AM_MAX=3,AM_K=.06,AM_T=5;

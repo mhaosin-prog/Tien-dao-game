@@ -10,7 +10,7 @@ const HIT_PER=10,HURT_PER=5,RUN_PER=8;        // 1 mốc = 10 đòn đánh trún
 const TR_NAME={atk:'Tấn Công',def:'Phòng Thủ',spd:'Tốc Độ'};
 const MP_IDLE=.6,MP_MED=3;                    // Linh Khí hồi mỗi giây × hệ số linh căn (ngồi thiền hồi gấp 5)
 P.tr={atk:Array(13).fill(0),def:Array(13).fill(0),spd:Array(13).fill(0)};P.trc={hit:0,hurt:0,run:0};
-const BUFF={};   // đan dược đang có hiệu lực: id -> giây còn lại (pill.js)
+let BUFF={};   // đan dược đang có hiệu lực: id -> giây còn lại (pill.js)
 const sumA=a=>a.reduce((s,v)=>s+v,0);
 // Linh khí (Mana) theo linh căn: tạp linh căn hấp thu chậm nhưng chứa được nhiều linh khí hơn. Thiên ×1 · Địa ×2 · Huyền ×3 / ×4 · Hoàng ×5 (hồi linh khí vẫn theo tốc độ hấp thu: Thiên nhanh nhất)
 const rootMpMul=()=>P.root?P.root.el.length:1;   // linh khí: Thiên ×1 … Hoàng ×5–7, Hoàn Mỹ ×8

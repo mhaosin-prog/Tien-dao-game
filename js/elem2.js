@@ -13,7 +13,7 @@ const EL2={
  quang:{n:'Thánh Quang Trụ',t:'point',rg:430,r:115,cost:80,cd:13},
  am:{n:'Ám Uyên',t:'point',rg:400,r:135,cost:80,cd:14},
 };
-const ES2={cd:{},prevS:false,told:0},E2=[];let AIM=null;
+let ES2={cd:{},prevS:false,told:0},E2=[];let AIM=null;
 const exOwn=k=>P.lv>=7&&k!=='vo'&&elOwn(k);
 let EPK=null;   // thuộc tính của chiêu đang gây sát thương (để nhân theo % cảm ứng)
 const E2_EL={blade:'kim',wave:'thuy',fball:'hoa',patch:'hoa',spike:'tho',vine:'moc',storm:'loi',field:'bang',holy:'quang',abyss:'am'};

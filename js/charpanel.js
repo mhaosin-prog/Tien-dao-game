@@ -29,7 +29,7 @@ const ITEMS={
   desc:'Đá chứa linh khí, cũng là tiền tệ. Khi tu luyện bấm "Dùng Linh Thạch": tu vi tăng nhanh hơn, mỗi viên hồi 20 Linh Khí.'}
 };
 const INV=[{id:'linh-thach-ha',n:250},{id:'thanh-van-kiem',n:1},{id:'thanh-van-thuong',n:1}];   // vật phẩm trong nhẫn
-const EQUIP=[null,null,null,null,null,null];   // 6 ô trang bị quanh nhân vật (lưu id vật phẩm)
+let EQUIP=[null,null,null,null,null,null];   // 6 ô trang bị quanh nhân vật (lưu id vật phẩm)
 function syncWeapon(){P.weapon=null;for(const id of EQUIP){const it=id&&ITEMS[id];if(it&&it.weapon)P.weapon=it.weapon}if(typeof refreshStats==='function')refreshStats()}
 (function(){
  const cp=$('cp'),cv=$('cpCv'),cx=cv.getContext('2d'),chips=$('cpChips'),grid=$('cpGrid'),info=$('cpInfo');

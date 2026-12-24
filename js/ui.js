@@ -20,14 +20,15 @@ document.addEventListener('fullscreenchange',fsSync);document.addEventListener('
 // ===== menu chính & đặt tên =====
 (function(){
  const menu=$('menu'),mainv=$('mainv'),namev=$('namev'),inp=$('pname'),err=$('nerr');
- const avav=$('avav');const view=v=>{mainv.hidden=v!=='main';namev.hidden=v!=='name';avav.hidden=v!=='ava'};
+ const avav=$('avav');const view=window.uiView=v=>{$('tkv').hidden=v!=='tk';mainv.hidden=v!=='main';namev.hidden=v!=='name';avav.hidden=v!=='ava'};
  const newName=window.uiNewName=()=>{view('name');inp.value='';err.textContent='';inp.focus()};
- const SOON={login:'Đăng nhập',settings:'Cài đặt',quit:'Thoát'};
+ const SOON={settings:'Cài đặt',quit:'Thoát'};
  document.querySelectorAll('#mainv [data-act]').forEach(b=>b.addEventListener('click',()=>{
   const a=b.dataset.act;
   if(a==='new'){if(!saveNewSlot())return;newName()}
   else if(a==='cont')saveOpen('load');
   else if(a==='settings')openGfx();
+  else if(a==='login')mangMo();
   else toast(SOON[a]+': tính năng này sẽ có trong bản sau.');
  }));
  $('nback').addEventListener('click',()=>{inp.blur();view('main')});

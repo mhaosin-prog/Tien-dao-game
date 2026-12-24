@@ -82,7 +82,7 @@ function kpBooks(){for(const it of KPS){const c=makeKBook(it.def);it._img=c;try{
 subBadgeReady(kpBooks);
 // ===== trạng thái =====
 P.kp={learned:{},eq:[null,null,null,null,null]};P.ks=null;
-const KCD={};const KPR=[];KPR.push=function(...a){for(const o of a)if(P.ks&&o&&o.k!=='fx'&&typeof kpDmgMul==='function')o.km=kpDmgMul(P.ks.k);return Array.prototype.push.apply(this,a)};let KULT=0;   // hồi chiêu; hiệu ứng / đạn đang bay
+let KCD={};let KPR=[];KPR.push=function(...a){for(const o of a)if(P.ks&&o&&o.k!=='fx'&&typeof kpDmgMul==='function')o.km=kpDmgMul(P.ks.k);return Array.prototype.push.apply(this,a)};let KULT=0;   // hồi chiêu; hiệu ứng / đạn đang bay
 const wType=()=>!P.weapon?'quyen':P.weapon.img===spearAtkImg?'thuong':'kiem';
 function learnKP(id){
  if(!P.root||P.lv<1){toast('Cần đạt Luyện Khí Tầng 1 mới lĩnh ngộ được công pháp');return false}
