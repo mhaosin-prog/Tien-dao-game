@@ -125,7 +125,7 @@ function phMakeIcons(){for(const d of PHU_DEF){const s=document.createElement('c
  if(typeof charPanel!=='undefined')charPanel.refresh()}
 {let n=0;const ok=()=>{if(++n===1)phMakeIcons()};if(PH_IMG.strip.complete)ok();else PH_IMG.strip.addEventListener('load',ok)}
 // ===== dùng phù =====
-const PH_CD={t:0,m:1.2};   // động tác, đường bay và hiệu ứng từng loại phù: phu-fx.js
+let PH_CD={t:0,m:1.2};   // động tác, đường bay và hiệu ứng từng loại phù: phu-fx.js
 let PH_TT=0;
 {const _m=buffMod;buffMod=function(s){_m(s);if(BUFF['phu-tt'])s.spd+=PH_TT}}
 function phuUpdate(dt){if(PH_CD.t>0)PH_CD.t-=dt;

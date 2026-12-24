@@ -5,7 +5,7 @@ const PX_IMG={niem:loadImg('sprites/phu-niem.webp'),quang:loadImg('sprites/phu-q
 // ảnh hiệu ứng: [tệp, cỡ ô, vị trí mặt đất trong ô theo từng hàng]
 const PX_SH={bay:['fx-bay',192,[.5,.5]],dinh:['fx-dinh',256,[.85,.84]],toc:['fx-toc',192,[.5,.67]],khien:['fx-khien',256,[.82,.82,.82]],truyen:['fx-truyen',256,[.826,.826]],ao:['fx-ao',224,[.5,.88]],loi:['fx-loi',256,[.87,.77]],hoa:['fx-hoa',256,[.5,.735]],dat:['fx-dat',224,[.7,.69,.58]]};
 for(const k in PX_SH)PX_IMG[k]=loadImg('phu/'+PX_SH[k][0]+'.webp');
-const PXF=[],PX_FLY=[],PX_TR=[],AO={t:0,sw:0,p:1},KC={hp:0,max:0,fl:0,t:0},DTH={d:0,x:0,y:0},PX={hide:0,arr:0,aoe:0};
+let PXF=[],PX_FLY=[],PX_TR=[],AO={t:0,sw:0,p:1},KC={hp:0,max:0,fl:0,t:0},DTH={d:0,x:0,y:0},PX={hide:0,arr:0,aoe:0};
 // vẽ một khung: (x,y) là điểm chạm đất
 function pxDraw(k,row,f,x,y,s,a=1,clip=0){const S=PX_SH[k],im=PX_IMG[k],c=S[1];if(!im.naturalWidth||a<=0)return;const ay=S[2][row],ga=ctx.globalAlpha;ctx.globalAlpha=ga*Math.min(1,a);
  if(!clip)ctx.drawImage(im,f*c,row*c,c,c,x-s/2,y-s*ay,s,s);
@@ -106,18 +106,20 @@ updateBoar=pxDecoy(updateBoar);updateWolves=pxDecoy(updateWolves);
  if(KC.on&&KC.hp>0&&!dashInv()){const d=takeDmg(dmg,B&&B.atk);KC.hp-=d;KC.fl=.18;hitStop(.03);SFX.play('hit');floats.push({x:P.x+(Math.random()-.5)*30,y:P.y-130,t:.7,s:'🛡 -'+d,c:'#ffd84a'});return}
  _h(dmg,sx,sy)}}
 // ===== vẽ =====
-{const _d=drawFx;drawFx=function(){_d();
+function pxVeDat(){
  for(const q of PX_TR){ctx.save();ctx.translate(q.x,q.y);if(q.fl)ctx.scale(-1,1);pxDraw('dat',2,q.v,0,0,78,Math.min(1,(2.4-q.t)*1.2));ctx.restore()}
  for(const f of PXF)if(f.gr)pxDraw(f.k,f.row,pxLoop(f.t,9),f.x,f.y,f.s,Math.min(1,(f.t-.12)*5,(f.dur-f.t)*2));
- for(const f of PXF)if(f.k==='dat'&&f.row===0)pxDraw('dat',0,Math.min(5,Math.floor(f.t/f.dur*6)),f.x,f.y,f.s)}}
+ for(const f of PXF)if(f.k==='dat'&&f.row===0)pxDraw('dat',0,Math.min(5,Math.floor(f.t/f.dur*6)),f.x,f.y,f.s)}
+{const _d=drawFx;drawFx=function(){_d();pxVeDat()}}
 {const _b=elemBack;elemBack=function(){_b();if(BUFF['phu-tt']>0&&P.ko<=0)pxDraw('toc',1,pxLoop(P.t,11),P.x,P.y-6,118,Math.min(1,BUFF['phu-tt']),-1)}}
 {const _f=elemFront;elemFront=function(){_f();if(BUFF['phu-tt']>0&&P.ko<=0)pxDraw('toc',1,pxLoop(P.t,11),P.x,P.y-6,118,Math.min(1,BUFF['phu-tt']),1);
  if(KC.on){const s=230*(1+.035*((KC.p||1)-1)),y=P.y+6;if(KC.p>1)glow('255,216,110',P.x,P.y-66,s*.62,s*.6,.24+.08*Math.sin(t0*3));if(KC.t<.45)pxDraw('khien',0,Math.min(5,Math.floor(KC.t/.45*6)),P.x,y,s);else{const low=KC.hp<KC.max*.25;pxDraw('khien',low?2:1,low?0:pxLoop(KC.t,7),P.x,y,s,.72+(KC.fl>0?.28:0));if(KC.fl>0){ctx.save();ctx.globalCompositeOperation='lighter';pxDraw('khien',1,2,P.x,y,s,KC.fl*4);ctx.restore()}}
   const w=60,x=P.x-w/2,yy=P.y-176;ctx.fillStyle='rgba(20,12,0,.8)';ctx.fillRect(x-1,yy-1,w+2,6);ctx.fillStyle='#ffcf4a';ctx.fillRect(x,yy,w*Math.max(0,KC.hp/KC.max),4)}}}
-{const _t=drawFxTop;drawFxTop=function(){_t();ctx.save();
+function pxVeTop(){ctx.save();
  for(const f of PXF){if(f.gr||f.k==='dat'&&f.row===0)continue;const n=f.loop?pxLoop(f.t,10):Math.min(5,Math.floor(f.t/f.dur*6)),x=f.follow?P.x+f.x:f.on?f.on.x:f.x,y=f.follow?P.y+f.y+(f.k==='khien'?6:0):f.on?f.on.y:f.y;pxDraw(f.k,f.row,n,x,y,f.s,f.loop?Math.min(1,(f.dur-f.t)*3):1)}
  for(const f of PX_FLY){const K=phBig(f.p),c=pnCol(f.k);if(f.p>1)glow(c[1],f.x,f.y,70*K,60*K,.55);pxDraw('bay',0,Math.floor(f.t*20)%6,f.x,f.y,86*K)}
- ctx.restore()}}
+ ctx.restore()}
+{const _t=drawFxTop;drawFxTop=function(){_t();pxVeTop()}}
 // xích vàng quanh yêu thú bị định thân
 {const _f=boarFxFront;boarFxFront=function(){_f();if(B.phuStk>0&&B.st!=='dead'&&B.phuK==='dinh'){const e=(B.phuT0||B.phuStk)-B.phuStk,s=175*(B.sc||1)*(B.boss?1.05:1)*(1+.06*((B.phuP||1)-1));pxDraw('dinh',e<.5?0:1,e<.5?Math.min(5,Math.floor(e/.5*6)):pxLoop(e,6),B.x,B.y+4,s,Math.min(1,B.phuStk*3)*.92)}}}
 // người chơi đang ở dưới đất: chỉ thấy mô đất di chuyển

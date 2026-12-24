@@ -162,15 +162,15 @@ const trKi=p=>{if(p<2)return TRI.ky;const I=TRI.kp[p]||(TRI.kp[p]=loadImg('tran/
 function trKy(x,y,row,f,H=112,a=1,sh=0,p=1){const I=trKi(p);if(!I.naturalWidth)return;const k=H/KYH;ctx.save();ctx.globalAlpha*=a;ctx.fillStyle='rgba(0,0,0,.28)';ctx.beginPath();ctx.ellipse(x,y,13,5,0,0,7);ctx.fill();ctx.drawImage(I,f*KYW,row*KYH,KYW,KYH,x-48*k+(sh>0?Math.sin(sh*70)*3:0),y-(KYH-8)*k,KYW*k,H);ctx.restore()}
 function trFlagD(q,on,sh,p){if(q.t<.3)trKy(q.x,q.y,2,2,112,1,0,p);else trKy(q.x,q.y,on?1:0,Math.floor(q.t*(on?8:5)+q.x)%4,112,1,sh||0,p)}
 const trGr=(f,i,c,k,a,rot)=>{const im=trHinh(i,c);if(!im)return;ctx.save();ctx.translate(f.cx,f.cy);ctx.scale(1,TR_EK);ctx.rotate(rot);ctx.globalAlpha=a;const S=f.R*k*2;ctx.drawImage(im,-S/2,-S/2,S,S);ctx.restore()};
-{const _g=drawKPGround;drawKPGround=function(){
+function trVeDat(){
  for(const f of FORMS){if(f.s!==scene||!inV(f.cx,f.cy,f.R+80))continue;const o=1-(1-f.on)**3,o2=.16+.84*o,D=TRD[f.k],c=f.k==='sat'&&f.sc_||f.c,pu=.86+.14*Math.sin(f.t*3);ctx.save();ctx.fillStyle='rgba(8,18,26,'+(.12+.18*o)+')';ctx.beginPath();ctx.ellipse(f.cx,f.cy,f.R*1.24,f.R*1.24*TR_EK,0,0,7);ctx.fill();ctx.restore();
   if(o>.02&&TRK[f.k]&&TRK[f.k].ground)TRK[f.k].ground(f,o);if(o>.02)trGr(f,3,c,1.62*o,.34*o,f.t*.22);trGr(f,D.h,c,D.gs,(f.act?.92*o2*pu:.2+.72*o)*(1-(1-(D.ga||1))*o),f.rot);
   ctx.save();ctx.lineJoin='round';const A=f.fl.map(q=>[q,Math.atan2((q.y-f.cy)/TR_EK,q.x-f.cx)]).sort((a,b)=>a[1]-b[1]);if(A.length>1){for(const [w,al] of [[9,.22],[3,.85]]){ctx.strokeStyle=c;ctx.globalAlpha=al*o2*pu;ctx.lineWidth=w;ctx.beginPath();A.forEach(([q],j)=>ctx[j?'lineTo':'moveTo'](q.x,q.y-3));ctx.closePath();ctx.stroke()}}ctx.restore()}
  if(TRP){const p=TRP,c=TRD[p.k].c,[sx,sy]=trSpot(),H=trHints();ctx.save();ctx.lineWidth=3;
   if(p.pts.length===1){const a=p.pts[0],R=trR2(p.n,a,[sx,sy]),ok=R>=TR_R[0]&&R<=TR_R[1];ctx.strokeStyle=ok?'rgba(150,255,190,.85)':'rgba(255,110,90,.85)';ctx.setLineDash([9,7]);ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(sx,sy);ctx.stroke()}
   ctx.setLineDash([7,6]);ctx.lineDashOffset=-t0*22;for(const [x,y] of H){const g=Math.hypot(x-sx,(y-sy)/TR_EK)<34,ok=walkOK(x,y);ctx.strokeStyle=!ok?'rgba(255,110,90,.9)':g?'rgba(160,255,180,1)':c;ctx.beginPath();ctx.ellipse(x,y,g?34:28,(g?34:28)*TR_EK,0,0,7);ctx.stroke();ctx.globalAlpha=.16;ctx.fillStyle=ctx.strokeStyle;ctx.fill();ctx.globalAlpha=1}
-  ctx.setLineDash([]);ctx.strokeStyle='rgba(255,255,255,.8)';ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(sx,sy,12,7,0,0,7);ctx.stroke();ctx.restore()}
- _g()}}
+  ctx.setLineDash([]);ctx.strokeStyle='rgba(255,255,255,.8)';ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(sx,sy,12,7,0,0,7);ctx.stroke();ctx.restore()}}
+{const _g=drawKPGround;drawKPGround=function(){trVeDat();_g()}}
 // Khốn Trận: lồng xích linh quang cao hơn đầu người. Từng dây xích mọc từ đất lên quanh vòng trận, mặt sau rõ, mặt trước mờ để còn nhìn thấy bên trong, trên đỉnh có vòng xích khép miệng lồng.
 const KH_S=1.34,KH_H=158*KH_S,KH_CW=36;   // tỉ lệ vẽ, chiều cao ngoài map, bề ngang ảnh một dây (kể cả quầng sáng)
 const khTint=(g,w,h,c)=>{g.globalCompositeOperation='source-in';g.fillStyle=c;g.fillRect(0,0,w,h);g.globalCompositeOperation='source-over'};

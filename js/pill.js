@@ -88,7 +88,7 @@ function invAdd(id,n){const e=INV.find(i=>i.id===id);if(e){e.n+=n;return true}if
 // đồ đã làm ra, đã trả tiền hoặc thu lại thì không được mất: nhẫn đầy vẫn nhận, chỉ không nhặt thêm được cho tới khi dọn bớt
 function invPut(id,n){INV_X=1e3;try{return invAdd(id,n)}finally{INV_X=0;if(INV.length>INV_CAP)setTimeout(()=>{if(INV.length>INV_CAP)toast('Nhẫn trữ vật đã quá đầy ('+INV.length+'/'+INV_CAP+'), hãy bán hoặc dùng bớt')},1600)}}
 function invTake(id,n){const k=INV.findIndex(i=>i.id===id);if(k<0||INV[k].n<n)return false;if((INV[k].n-=n)<=0)INV.splice(k,1);return true}
-const invN=id=>{const e=INV.find(i=>i.id===id);return e?e.n:0};
+function invN(id){const e=INV.find(i=>i.id===id);return e?e.n:0}
 // ===== cửa hàng Thương Nhân =====
 (function(){
  const sh=$('shop'),grid=$('shGrid'),btn=$('shopBtn');let mode='buy',sel=PILLS[0],q=1,vendor='merchant';
