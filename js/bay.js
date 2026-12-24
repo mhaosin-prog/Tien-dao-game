@@ -1,6 +1,6 @@
 // Bầy yêu thú dùng chung ở Hoang Dã: mọi người chơi đang ở đó thấy cùng một bầy, cùng chỗ, cùng máu, cùng chết.
 // Cách chạy: yêu thú chia thành nhóm (một con lợn, một bầy sói, một nhóm yêu thú). Mỗi nhóm có đúng một máy điều khiển (chu), chạy nguyên bộ não cũ và nhắm vào người chơi của máy đó;
-// máy khác chỉ vẽ lại (b.ma = 1), đánh trúng thì gửi sát thương và hiệu ứng về máy điều khiển. Ai ở gần hoặc đánh đau hơn thì nhận quyền điều khiển. vs: số lần đổi chủ, số lớn hơn thắng.
+// máy khác vẽ lại (b.ma = 1) kể cả chiêu lớn, ai đứng trong vùng chiêu cũng dính, đánh trúng thì gửi sát thương và hiệu ứng về máy điều khiển. Ai ở gần hoặc đánh đau hơn thì nhận quyền điều khiển. vs: số lần đổi chủ, số lớn hơn thắng.
 // Người vào Hoang Dã sớm nhất là chủ bầy: người vào sau bỏ bầy riêng, nhận bầy của chủ. Chủ rời đi thì người sớm kế tiếp nhận hết các nhóm bỏ trống.
 // Đường truyền: dau/bay_{uidA}_{uidB}/{uid}: k/s nhóm đang đánh (7 lần/giây) · k/m nhóm ở gần · k/f toàn bộ (5 giây) · e/… sát thương, đổi chủ, đất nứt, vật ném.
 const BAY={the:'',tw:0,U:new Map(),Q:new Map(),n:0,sn:Math.random().toString(36).slice(2,6),t:0,ts:0,tc:null},BAY_XA=1150,BAY_D4=['down','up','left','right'],BAY_NGU=/^(idle|move|hide|dead|ken)$/;
@@ -12,9 +12,9 @@ function bayChu(){let u=bayMe(),t=BAY.tw;for(const q of BAY.Q.values())if(bayTru
 const bayConDay=u=>{if(u===bayMe())return true;const q=BAY.Q.get(u);return !!q&&performance.now()-q.nghe<8000};
 // ===== đóng gói =====
 const bayCoCo=b=>(b.lead?1:0)|(b.tc?2:0)|(b.boss?4:0)|(b.nest?8:0)|(b.hid?16:0)|(b.ev?b.ev.k==='ken'?32:64:0);
-function bayCon(b){if(!b.cid)b.cid=(++BAY.n).toString(36)+BAY.sn;let st=b.st,tt=b.tt||0,t0_=b.tt0||0;if(st==='tk'||st==='tkm'){st='tcc';tt=.7;t0_=1.15}
- const x={};if(st==='dead'){x.ft=bayRd((b.ft||0)*10);if(b.gop)x.g=b.gop}if(b.lt)x.l=[bayRd(b.lt.x),bayRd(b.lt.y),bayRd(b.lt.R),bayRd(b.lt.seed*100)/100];if(b.ev&&b.ev.k==='ken')x.e=[bayRd(b.ev.t),bayRd(b.ev.T)];if(b.tg)x.tg=b.tg;
+function bayCon(b){if(!b.cid)b.cid=(++BAY.n).toString(36)+BAY.sn;let st=b.st,tt=b.tt||0,t0_=b.tt0||0;const x={};if(st==='dead'){x.ft=bayRd((b.ft||0)*10);if(b.gop)x.g=b.gop}if(b.lt)x.l=[bayRd(b.lt.x),bayRd(b.lt.y),bayRd(b.lt.R),bayRd(b.lt.seed*100)/100];if(b.ev&&b.ev.k==='ken')x.e=[bayRd(b.ev.t),bayRd(b.ev.T)];if(b.tg)x.tg=b.tg;
  if(!BAY_NGU.test(st)){x.c=[bayRd((b.cx||0)*100),bayRd((b.cy||0)*100),bayRd(b.len||b.rlen||0)];if(tt>0||t0_>0)x.t=[bayRd(tt*100),bayRd(t0_*100)];if(b.at>0)x.a=bayRd(b.at*100);if(st==='bend'&&b.tri)x.r=b.tri.map(p=>p.map(bayRd));if(st==='ltong')x.o=[bayRd(b.tx||0),bayRd(b.ty||0),bayRd(b.tl||0)]}
+ if(st==='tk'&&b.tk){const e=b.tk;x.k=[bayRd(e.t*100),e.nu?1:0,b.inv?1:0,b.pose&&b.pose.length===2?b.pose:0,bayRd((e.a||0)*1000),bayRd(e.beam||0),e.n||0,e.s||0,bayRd((e.sh||0)*100),e.mk&&e.mk.x!==undefined?[bayRd(e.mk.x),bayRd(e.mk.y)]:0,e.r?1:0]}
  if(b.h>0)x.h=bayRd(b.h);if(b.jz)x.j=bayRd(b.jz);
  return [b.cid,b.wolf?'soi':b.yt||'heo',bayRd(b.x),bayRd(b.y),Math.max(0,BAY_D4.indexOf(b.dir))+(b.face<0?4:0),st,bayRd(b.hp),bayRd(b.max),b.lv||1,bayCoCo(b),bayRd((b.sc||1)*100),x]}
 function bayGoi(U){const m=bayMem(U),b=m[0]||{},r=U.ref,h=[bayRd(b.hx===undefined?b.x||0:b.hx),bayRd(b.hy===undefined?b.y||0:b.hy)];
@@ -23,7 +23,7 @@ function bayGoi(U){const m=bayMem(U),b=m[0]||{},r=U.ref,h=[bayRd(b.hx===undefine
 function bayXep(){   // gom yêu thú mình đang giữ vào nhóm, bỏ nhóm đã hết con
  const con=new Set(BOARS);for(const b of BOARS){if(b.ma||!bayCo(b)||!b.lv)continue;const r=bayR(b);if(!r)continue;if(b.bu&&b.bu.ref===r&&BAY.U.has(b.bu.id))continue;
   let U=[...BAY.U.values()].find(u=>u.ref===r);if(!U){U={id:bayTen(),k:b.wolf?'w':b.yt?'y':'h',vs:1,chu:bayMe(),ref:r,ke:{}};BAY.U.set(U.id,U)}b.bu=U}
- for(const U of [...BAY.U.values()])if(U.chu===bayMe()&&!bayMem(U).some(b=>con.has(b)))BAY.U.delete(U.id)}
+ for(const U of [...BAY.U.values()])if(U.chu===bayMe()&&!bayMem(U).some(b=>con.has(b))){BAY.U.delete(U.id);for(const q of BAY.Q.values())q.tin.push(['r',U.id])}}
 function bayLt(b,L,ma){if(!L){if(b.lt){const l=b.lt;b.lt=null;b.sub=0;for(const A of [l.own,l.sub]){const i=A.indexOf(b);if(i>=0)A.splice(i,1)}if(l.ma&&!l.own.length){const i=LT.indexOf(l);if(i>=0)LT.splice(i,1)}}return}
  let l=LT.find(l=>l.s==='wild'&&Math.hypot(l.x-L[0],l.y-L[1])<6);if(b.lt&&b.lt!==l)bayLt(b,null);if(!l){l={s:'wild',x:L[0],y:L[1],sp:tcSp(b),own:[],sub:[],R:L[2],t:0,on:0,hot:0,seed:L[3]};LT.push(l)}
  if(!l.own.includes(b)&&!l.sub.includes(b)){if(b.tc)l.own.push(b);else{b.sub=1;l.sub.push(b)}}b.lt=l;l.R=L[2];if(b.tc)l.ma=ma}
@@ -35,7 +35,7 @@ function bayMat(U){   // thôi điều khiển: các con thành hình vẽ lại
  if(U.ref.fk){for(const o of U.ref.fk){const i=BOARS.indexOf(o);if(i>=0)BOARS.splice(i,1)}U.ref.fk=null}}
 function bayNhan(U){   // nhận điều khiển
  U.chu=bayMe();U.ke={};if(U.k==='w'){if(!PACKS.includes(U.ref))PACKS.push(U.ref)}else if(U.k==='y'&&!YG.includes(U.ref))YG.push(U.ref);
- for(const b of bayMem(U)){b.ma=0;b.du=b.di=b.run=b.tk=null;b.tk=undefined;b.stun=b.stun||0;b.jz=0;b.cd=Math.max(b.cd||0,.5);b.rcd=Math.max(b.rcd||0,1.5);b.skCd=Math.max(b.skCd||0,1);if(b.tc){b.tcCd=Math.max(b.tcCd||0,2);b.tkCd=Math.max(b.tkCd||0,4)}
+ for(const b of bayMem(U)){b.ma=0;b.du=b.di=b.run=null;b.tk=null;b.pose=null;b.inv=0;b.stun=b.stun||0;b.jz=0;b.cd=Math.max(b.cd||0,.5);b.rcd=Math.max(b.rcd||0,1.5);b.skCd=Math.max(b.skCd||0,1);if(b.tc){b.tcCd=Math.max(b.tcCd||0,2);b.tkCd=Math.max(b.tkCd||0,4)}
   if(!BAY_NGU.test(b.st))b.st='chase';if(b.ev&&b.ev.k!=='ken')b.ev=null;if(b.ev){b.ev.s='wild';b.ev.m=b.nest?'lon':'wild';TCM[b.ev.m].b=b}if(b.lt)b.lt.ma=0;b.tm=b.tm>0?b.tm:1;b.wx=b.wx||0;b.wy=b.wy||0;
   if(b.boss){b.lx=undefined;b.armUsed=0;b.armor=0;b.cdSlam=2;b.cdLine=4;b.cdRain=6}}}
 const bayMoi=(U,sp,x,y)=>sp==='soi'?Object.assign(newBoar(x,y),{wolf:1,pk:U.ref}):sp==='heo'?newBoar(x,y):Object.assign(newBoar(x,y),{yt:sp,g:U.ref,face:1,h:YFLY[sp]||0});
@@ -55,8 +55,30 @@ function bayVao(b,c){const [,,x,y,d,st,hp,max,lv,co,sc,e]=c,X=e||{},moi=b.moi,cu
  if(st==='dead'){if(cu!=='dead'||moi){if(moi){b.st='dead';b.hp=0;b.ft=(X.ft||0)/10;b.fallen=1;b.spn=1}else bayChet(b,X.g)}return}
  if(cu==='dead'){b.ft=0;b.fallen=0;b.spn=0;b.kb=b.stun=0;b.burn=null}
  if(hp<b.hp-1&&!moi)b.fl=.13;b.hp=performance.now()-(b.dmT||0)<700?Math.min(b.hp,hp):hp;if(!(b.hp>=1))b.hp=1;
- if(st!==cu){b.st=st;b.at=0}b.h2=X.h||0;b.jz=X.j||0;if(X.c){b.cx=X.c[0]/100;b.cy=X.c[1]/100;b.len=b.rlen=X.c[2]}if(X.t){b.tt=X.t[0]/100;b.tt0=Math.max(.05,X.t[1]/100)}else b.tt=0;if(X.a)b.at=X.a/100;if(X.r)b.tri=X.r;if(X.o){b.tx=X.o[0];b.ty=X.o[1];b.tl=X.o[2]}
- if(st==='bend'&&!b.tri)b.st='chase';if(st==='rtele'&&!(b.rlen>0))b.rlen=300}
+ if(st!==cu){if(!moi)bayDoi(b,cu,st);b.st=st;b.at=0}b.h2=X.h||0;b.jz2=X.j||0;if(moi||st!=='tk')b.jz=b.jz2;
+ if(st==='tk'&&Array.isArray(X.k)){const k=X.k,e=b.tk&&b.tk.ma?b.tk:b.tk={ma:1,ev:new Set()};e.t=k[0]/100;e.nu=k[1];b.inv=k[2];b.pose=Array.isArray(k[3])?k[3]:0;e.a=k[4]/1000;e.beam=k[5];e.n=Math.min(4,k[6]|0);e.s=k[7];e.sh=k[8]/100;e.mk=Array.isArray(k[9])?{x:k[9][0],y:k[9][1]}:null;e.r=k[10]?{}:null;if(cu!=='tk'||moi)bayMoTk(b)}else if(b.tk){b.tk=null;b.pose=null;b.inv=0}
+ if(X.c){b.cx=X.c[0]/100;b.cy=X.c[1]/100;b.len=b.rlen=X.c[2]}if(X.t){b.tt=X.t[0]/100;b.tt0=Math.max(.05,X.t[1]/100)}else b.tt=0;if(X.a)b.at=X.a/100;if(X.r)b.tri=X.r;if(X.o){b.tx=X.o[0];b.ty=X.o[1];b.tl=X.o[2]}
+ if(st==='bend'&&!b.tri||st==='tk'&&!b.tk)b.st='chase';if(st==='rtele'&&!(b.rlen>0))b.rlen=300}
+// tuyệt kỹ bắt đầu trên máy khác: hiện tên chiêu, lùi camera như máy bị nhắm
+function bayMoTk(b){const T=tkSp(b);if(!T)return;tkPrep(b);if(Math.hypot(b.x-P.x,b.y-P.y)>900)return;tkName(b,T.n,T.c,b.tk.nu);if(RT.zoom){zoom=RT.zoom;RT.zoom=0}tkG=T.z;SFX.play('voidOpen');shake(4,.9);kpWave(b.x,b.y,320,T.c,{lw:14,L:.8});for(let i=0;i<8;i++)tcCrk(b.x+Math.cos(i/8*TAU)*120,b.y+Math.sin(i/8*TAU)*80,60)}
+// Dính chiêu của con đang đánh người khác: vẫn bị thương như thường, né và khiên vẫn dùng được. Đòn quanh thân, cú lao, đòn cận chiến: 80% (cùng luật vạ lây của vala.js); vùng nổ, đất nứt, vật ném: đủ 100%
+const bayDuoc=()=>P.ko<=0&&!(P.safe>0)&&!DU&&!SG,BAY_GAN=/^(atk|bclaw|xbite|nbite|vslap|nat|kbite)$/;
+function bayDanh(b,m,st){if(!bayDuoc()||dashInv())return;const s=B;B=b;try{mHurt(b,b.atk*m*.8,b.x,b.y,st||0)}finally{B=s}}
+function bayDoi(b,cu,st){const v=VLA[cu];if(v&&!(b.stun>.1)&&b.tt<.35){const R=v[0]*(b.tc&&v[0]<130?1.35:1);if(inOv(P.x,P.y,b.nx,b.ny,R,.62))bayDanh(b,v[1]);if(R>150){kpWave(b.nx,b.ny-4,R,'#ffb080',{lw:9});if(bayR2(b)<700)shake(5,.3)}}
+ b.gd=BAY_GAN.test(st)?.16:0;b.rhP=0;if(NA_ST[st])naFx(b,NA_ST[st])}
+const bayR2=b=>Math.hypot(b.x-P.x,b.y-P.y);
+function bayVaLay(b,dt){
+ if(b.gd>0&&(b.gd-=dt)<=0&&Math.hypot(P.x-b.x-(b.cx||0)*46,(P.y-b.y-(b.cy||0)*40)*1.2)<(b.tc?82:60))bayDanh(b,1);
+ if(VLR.test(b.st)&&!b.rhP&&Math.hypot(P.x-b.x,(P.y-b.y)*1.2)<(b.boss||b.tc?60:40)){b.rhP=1;bayDanh(b,1)}
+ if(b.st==='lcone'&&!(b.vlT>t0)){const A=Math.atan2(b.cy,b.cx),px=P.x-b.x,py=(P.y-b.y)*1.25,l=Math.hypot(px,py);let d=Math.atan2(py,px)-A;d=Math.atan2(Math.sin(d),Math.cos(d));if(l<LCR&&Math.abs(d)<(l<60?1.1:.58)){b.vlT=t0+.3;bayDanh(b,.5)}}
+ const e=b.st==='tk'&&b.tk;if(!e)return;e.t+=dt;if(e.beam>0){e.a+=dt*(e.nu?.82:.72)*(e.s||1);const px=P.x-b.x,py=(P.y-b.y)*1.15;for(let i=0;i<e.n;i++){const a=e.a+i/e.n*TAU,al=px*Math.cos(a)+py*Math.sin(a);if(al>30&&al<tkBm(e,i)&&Math.abs(-px*Math.sin(a)+py*Math.cos(a))<36&&bayDuoc()&&!dashInv()&&tkHit(b,.75,b.x,b.y))plDot('doc',5,b.atk*.1)}}}
+// chép các vùng đánh, vật bay, nền băng/lưới, đường sét vừa sinh ra sang máy khác
+const BAY_VUNG=[['z',()=>UZ],['u',()=>UB],['g',()=>UG],['l',()=>YL]],BAY_SO=['x','y','R','W','m','t','L','a','w','v','gv','hz','st','sl','S','D','vx','vy','x0','y0','x1','y1','tk','doc','ncr','nb','crk','ht','seed'];
+function bayChep(){for(const [n,f] of BAY_VUNG){const G=new Map();for(const e of f()){if(e.bs||!e.b||!e.b.bu||e.b.ma||n==='l'&&e.b.ln===e&&/^bd/.test(e.b.st))continue;e.bs=1;const o={};for(const k of BAY_SO)if(e[k])o[k]=Math.abs(e[k])>20?bayRd(e[k]):bayRd(e[k]*1000)/1000;if(e.crk===0)o.crk=0;if(e.k)o.k=e.k;if(e.fx)o.fx=e.fx;let L=G.get(e.b);if(!L)G.set(e.b,L=[]);L.push(o)}
+  for(const [b,L] of G)for(let i=0;i<L.length;i+=60)bayXa(b,'z',b.bu.id,b.cid,n,L.slice(i,i+60))}}
+function bayDan(b,n,L){const V=BAY_VUNG.find(v=>v[0]===n);if(!V||!Array.isArray(L))return;const A=V[1]();for(const o of L.slice(0,60)){if(!o||typeof o!=='object'||A.length>260)continue;const e={b,bs:1};for(const k of BAY_SO)if(typeof o[k]==='number'&&isFinite(o[k]))e[k]=o[k];if(n==='z'){if(!/^[cl]$/.test(o.k)||!(e.W>0))continue;e.k=o.k;e.t=e.t||0;e.m=Math.min(3,e.m||0);e.seed=e.seed||0;if(o.k==='c'?!(e.R>0):!(e.L>0&&e.w>0))continue}
+   else if(n==='u'){if(!/^(ho|heo|soi)$/.test(o.k)||!(e.D>0))continue;e.k=o.k;e.t=e.t||0;e.R=e.R||0;e.vx=e.vx||0;e.vy=e.vy||0;e.m=Math.min(3,e.m||0)}else if(n==='g'){if(!/^(luoi|bang)$/.test(o.k)||!(e.D>0&&e.R>0))continue;e.k=o.k;e.t=e.t||0}else{if(!(e.D>0)||e.x1===undefined||e.x0===undefined)continue;e.t=e.t||0;e.tk=e.tk||0}
+   if(typeof o.fx==='string'&&/^[a-z]{2,6}$/.test(o.fx))e.fx=o.fx;A.push(e)}}
 // chết: ai góp từ 5% máu trở lên đều nhặt được đồ rơi của riêng mình
 const bayPhan=(b,g)=>g&&(g[bayMe()]||0)>=b.max*.05;
 function bayChet(b,g){const s=B;B=b;try{if(bayPhan(b,g)){b.hp=0;boarDie(18);tpOn(null,'kill',25)}else{b.khongRoi=1;bayLang(()=>boarDie(18));b.khongRoi=0}}finally{B=s}b.st='dead';b.hp=0}
@@ -73,7 +95,7 @@ function bayHinh(b,dt){b.t+=dt;for(const k of ['fl','fin','blImm'])if(b[k]>0)b[k
  if(b.tt>0)b.tt=Math.max(0,b.tt-dt);if(b.at>0)b.at=Math.max(0,b.at-dt);if(b.ev)b.ev.t+=dt;
  if(b.kb>0){b.kb-=dt;const s=b.kbv*Math.max(0,b.kb/b.kb0)*dt;b.x+=b.kx*s;b.y+=b.ky*s;b.nx+=b.kx*s;b.ny+=b.ky*s}
  if(b.h!==undefined&&b.h2!==undefined)b.h+=(b.h2-b.h)*Math.min(1,dt*8);
- const k=Math.min(1,dt*(BAY_NGU.test(b.st)?2.6:9));b.x+=(b.nx-b.x)*k;b.y+=(b.ny-b.y)*k}
+ const k=Math.min(1,dt*(BAY_NGU.test(b.st)?2.6:9));b.x+=(b.nx-b.x)*k;b.y+=(b.ny-b.y)*k;if(b.st==='tk')b.jz+=((b.jz2||0)-b.jz)*Math.min(1,dt*14);bayVaLay(b,dt)}
 {const _=updateBoar;updateBoar=function(dt){const b=B;if(b.ma){if(!SG&&!DU)bayHinh(b,dt);return}_(dt)}}
 // ===== mình đánh trúng =====
 {const _=hitBoar;hitBoar=function(d,o={}){const b=B;if(SG||!b||b.ng||!b.bu||b._dem||b.st==='dead')return _(d,o);
@@ -92,9 +114,8 @@ function bayDon(U,uid,e){   // máy giữ nhóm nhận đòn của người khá
 // ===== gửi =====
 function bayTin(U,k,...a){if(!U)return;for(const q of BAY.Q.values())if(q.uid===U.chu){q.tin.push([k,U.id,...a]);return}}
 function bayXa(b,...a){if(!b||b.ma||!b.bu)return;for(const q of BAY.Q.values())if(q.the===BAY.the&&Math.hypot(q.r.v.x-b.x,q.r.v.y-b.y)<BAY_XA+300)q.tin.push(a)}
-{const _=tcSlam;tcSlam=function(b,x,y,R,o={}){_(b,x,y,R,o);if(BAY.Q.size&&b&&b.bu&&!b.ma&&!SG&&!DU&&Number.isFinite(x))bayXa(b,'x',b.bu.id,b.cid,bayRd(x),bayRd(y),bayRd(R),bayRd((o.t||0)*100),o.c||0,o.ln===undefined?null:bayRd(o.ln*100),o.nd?1:0,bayRd((o.w||.42)*100))}}
-{const _=yThrow;yThrow=function(k,b,x,y,D,H,dmg){_(k,b,x,y,D,H,dmg);if(BAY.Q.size&&b&&b.bu&&!b.ma)bayXa(b,'p',b.bu.id,b.cid,k,bayRd(x),bayRd(y),bayRd(D*100),bayRd(H))}}
-{const _=yLand;yLand=function(p){if(!p.ma)return _(p);kpBurst(p.k==='da'?'da':p.k==='doc'?'la':'tan',p.x,p.y-8,10,240,{r:34})}}
+{const _=tcSlam;tcSlam=function(b,x,y,R,o={}){_(b,x,y,R,o);if(BAY.Q.size&&b&&b.bu&&!b.ma&&!SG&&!DU&&Number.isFinite(x))bayXa(b,'x',b.bu.id,b.cid,bayRd(x),bayRd(y),bayRd(R),bayRd((o.t||0)*100),o.c||0,o.ln===undefined?null:bayRd(o.ln*100),o.nd?1:0,bayRd((o.w||.42)*100),bayRd((o.m===undefined?.6:o.m)*100))}}
+{const _=yThrow;yThrow=function(k,b,x,y,D,H,dmg){_(k,b,x,y,D,H,dmg);if(BAY.Q.size&&b&&b.bu&&!b.ma)bayXa(b,'p',b.bu.id,b.cid,k,bayRd(x),bayRd(y),bayRd(D*100),bayRd(H),bayRd(dmg||0))}}
 function bayGuiE(q){if(!q.tin.length)return;const L=q.tin.splice(0,40),k=(++q.se).toString().padStart(7,'0');mangDat(q.ra+'/e/'+k,JSON.stringify([PH_S.sid,L]));setTimeout(()=>{if(BAY.Q.get(q.uid)===q)mangXoa(q.ra+'/e/'+k)},9000)}
 const bayGuiK=(q,k,L)=>mangDat(q.ra+'/k/'+k,JSON.stringify([PH_S.sid,BAY.the,++q.sk,L]));
 // ===== nối với từng người =====
@@ -114,10 +135,12 @@ function bayNhanE(q,t){const a=bayDoc(q,t);if(!a||!Array.isArray(a[1]))return;q.
  for(const e of a[1]){if(!Array.isArray(e))continue;const k=e[0];
   if(k==='g'){if(q.the===BAY.the||!q.the){const U=bayNhap(q,e[1]||[]);if(U)bayNhan(U)}continue}
   const U=BAY.U.get(e[1]);if(!U)continue;
+  if(k==='r'){if(U.chu===q.uid)bayBo(U);continue}
   if(k==='d'||k==='t'){if(U.chu===bayMe())bayDon(U,q.uid,e);else if(U.chu!==q.uid)bayTin(U,k,...e.slice(2));continue}
   const b=bayMem(U).find(b=>b.cid===e[2]);if(!b)continue;
-  if(k==='x'&&[3,4,5,6,10].every(i=>isFinite(e[i]))){if(TCX.length<60)TCX.push({k:'nut',b,x:e[3],y:e[4],R:Math.min(260,e[5]),t:-e[6]/100,go:0,ln:e[8]===null?undefined:e[8]/100,m:0,nd:e[9]||undefined,c:typeof e[7]==='string'&&/^#[0-9a-f]{6}$/i.test(e[7])?e[7]:undefined,D:14,W:e[10]/100||.42,f:1,ma:1,ltd:1,vl:1,tr:1})}
-  else if(k==='p'&&Object.hasOwn(yR,e[3])&&[4,5,6,7].every(i=>isFinite(e[i]))&&YP.length<40)YP.push({k:e[3],b,sx:b.x,sy:b.y-60,x:e[4],y:e[5],t:0,D:Math.max(.1,e[6]/100),H:e[7],dmg:0,ma:1})}}
+  if(k==='x'&&[3,4,5,6,10].every(i=>isFinite(e[i]))){if(TCX.length<60)TCX.push({k:'nut',b,x:e[3],y:e[4],R:Math.min(260,e[5]),t:-e[6]/100,go:0,ln:e[8]===null?undefined:e[8]/100,m:Math.max(0,Math.min(2,(+e[11]||0)/100)),nd:e[9]||undefined,c:typeof e[7]==='string'&&/^#[0-9a-f]{6}$/i.test(e[7])?e[7]:undefined,D:14,W:e[10]/100||.42,f:1})}
+  else if(k==='z')bayDan(b,e[3],e[4])
+  else if(k==='p'&&Object.hasOwn(yR,e[3])&&[4,5,6,7].every(i=>isFinite(e[i]))&&YP.length<40)YP.push({k:e[3],b,sx:b.x,sy:b.y-60,x:e[4],y:e[5],t:0,D:Math.max(.1,e[6]/100),H:e[7],dmg:Math.max(0,Math.min(b.atk*2,+e[8]||0))})}}
 // ===== nhịp chung =====
 function bayRoi(){   // rời Hoang Dã hoặc mất mạng: giữ bầy đang có làm bầy riêng
  for(const q of [...BAY.Q.values()])bayDong(q);for(const U of BAY.U.values())if(U.chu!==bayMe())bayNhan(U);for(const b of BOARS)if(b.bu){b.bu=null;b.ma=0;b.gop=null}BAY.U.clear();BAY.the=bayTheMoi();BAY.tw=0}
@@ -135,6 +158,7 @@ function bayTick(){const now=performance.now();if(!MANG.uid||scene!=='wild'||FD.
    const D=(x,y)=>Math.min(...S.map(b=>Math.hypot(b.x-x,b.y-y))),d0=an?1e9:D(P.x,P.y),ban=S.some(b=>!BAY_NGU.test(b.st))&&d0<650,giua=S.some(b=>!BAY_NGU.test(b.st)&&b.st!=='chase');let best=null,bd=1e9;
    for(const q of BAY.Q.values()){if(q.the!==BAY.the||now-q.nghe>3000||q.r.v.f&(8|64))continue;const d=D(q.r.v.x,q.r.v.y);if(d>850)continue;const hon=(U.ke[q.uid]||0)>1.5*(U.ke[bayMe()]||0)+1&&!giua;if((ban?hon:d<d0-120||hon)&&d<bd){best=q;bd=d}}
    if(best)bayGiao(U,best)}}
+ if(tkG<1&&!BOARS.some(b=>b.st==='tk'))tkG=1;bayChep();
  if(BAY.the)for(const q of BAY.Q.values()){const theo=q.the===BAY.the,v=q.r.v,cua=[...BAY.U.values()].filter(U=>U.chu===bayMe());
   if(now-q.tf>(theo?5000:1500)){q.tf=now;bayGuiK(q,'f',cua.map(bayGoi))}
   if(!theo)continue;const gan=U=>bayMem(U).some(b=>Math.hypot(b.x-v.x,b.y-v.y)<BAY_XA),nong=U=>bayMem(U).some(b=>!BAY_NGU.test(b.st)||b.st==='dead'&&b.ft<1.2);

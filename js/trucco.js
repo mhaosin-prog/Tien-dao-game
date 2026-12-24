@@ -115,7 +115,7 @@ function tcBreak(x,y,R){if(scene!=='wild'&&scene!=='dam')return;let n=0;const L=
 function tcWorld(dt){
  for(let i=TCX.length-1;i>=0;i--){const e=TCX[i];e.t+=dt;if(e.t>=e.D){TCX.splice(i,1);continue}if(e.k!=='nut'||e.go||e.t<e.W)continue;e.go=1;const d=Math.hypot(P.x-e.x,P.y-e.y);
   if(d<800){shake(Math.min(5,e.R/26),.16);if(d<520)SFX.play('hitH')}kpBurst('da',e.x,e.y-8,e.R>80?9:5,290,{r:e.R*.4});dust(e.x,e.y,6,0,0,90,1.4);if(e.c)kpWave(e.x,e.y-3,e.R,e.c,{lw:5});tcBreak(e.x,e.y,e.R);
-  if(!e.nd&&!e.ma&&P.ko<=0&&inOv(P.x,P.y,e.x,e.y,e.R*.86,.64))mHurt(e.b,e.b.atk*e.m,e.x,e.y-1,e.c?.3:0)}
+  if(!e.nd&&P.ko<=0&&inOv(P.x,P.y,e.x,e.y,e.R*.86,.64))mHurt(e.b,e.b.atk*e.m,e.x,e.y-1,e.c?.3:0)}
  for(let i=TCB.length-1;i>=0;i--){const q=TCB[i];q.t+=dt;if(q.t<q.D)continue;const o=q.o;if(q.s===scene&&(Math.hypot(P.x-o.x,P.y-o.y)<120||BOARS.some(b=>Math.hypot(b.x-o.x,b.y-o.y)<80)))continue;if(q.c){q.c[2]=q.c[4][0];q.c[3]=q.c[4][1];q.c.length=4}o.brk=0;TCB.splice(i,1)}}
 // ===== uy áp =====
 let tcAp=0,tcApOn=0,tcAura=null;const tcEl_=document.createElement('div');tcEl_.id='tcAp';cv.after(tcEl_);
