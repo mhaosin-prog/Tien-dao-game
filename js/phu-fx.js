@@ -1,5 +1,5 @@
 // Dùng phù: động tác niệm / quăng phù, lá phù bay, hiệu ứng riêng từng loại.
-// Quăng vào yêu thú: Định Thân, Hỏa, Lôi, phải niệm chú xong mới quăng (thời gian theo Linh Hồn, vòng chú vẽ ở phu-niem.js). Tự dán lên mình: Tốc Hành, Kim Cang, Truyền Tống, Ảo Ảnh, Độn Thổ, dùng là có ngay.
+// Quăng ra: Định Thân, Hỏa, Lôi, phải niệm chú trước (thời gian theo Linh Hồn, vòng chú vẽ ở phu-niem.js), niệm xong cầm sẵn trong tay, ngắm rồi mới quăng (phu-cam.js). Tự dán lên mình: Tốc Hành, Kim Cang, Truyền Tống, Ảo Ảnh, Độn Thổ, dùng là có ngay.
 // Lá nào cũng tốn chút Linh Khí châm ngòi, trừ lúc phù phát động (bị ngắt thì không mất). Uy lực tính theo tu vi trong lá phù (phPow ở phu.js), không theo chỉ số người dùng.
 const PX_IMG={niem:loadImg('sprites/phu-niem.webp'),quang:loadImg('sprites/phu-quang.webp')};
 // ảnh hiệu ứng: [tệp, cỡ ô, vị trí mặt đất trong ô theo từng hàng]
@@ -16,30 +16,29 @@ const pxPlay=(k,row,x,y,s,dur,o={})=>PXF.push(Object.assign({k,row,x,y,s,dur,t:0
 const pxLoop=(t,fps=9)=>Math.floor(t*fps)%5;   // hàng lặp dùng 5 khung đầu
 const phuUnder=()=>BUFF['phu-dt']>0,phuHid=()=>phuUnder()||P.dh>0||P.tx>0||AO.t>0&&!AO.sw,phuHide=()=>phuUnder()||PX.hide>0;
 // ===== bắt đầu dùng phù =====
-const PH_THROW={dinh:1,hoa:1,loi:1},PH_NEM=.42;   // PH_NEM: giây vung tay quăng sau khi niệm xong
+const PH_THROW={dinh:1,hoa:1,loi:1},PH_NEM=.42;   // PH_NEM: giây vung tay quăng
 const phFace=b=>{const dx=b.x-P.x,dy=b.y-P.y;P.dir=Math.abs(dx)>Math.abs(dy)?(dx>0?'right':'left'):(dy>0?'down':'up')};
-function usePhu(id){const {k,q,p,s}=ITEMS[id].phu,no=s=>{toast(s);return false};
+function usePhu(id){const {k,q,p,s}=ITEMS[id].phu,no=s=>{toast(s);return false},nem=PH_THROW[k];
  if(phuUnder()){if(k==='dt'){phuEmerge();return false}return no('Đang độn thổ · bấm lại Độn Thổ Phù để trồi lên')}
- if(P.phc&&P.phc.b&&!P.phc.done)return no('Đang niệm phù');
+ if(P.phc&&P.phc.nem&&!P.phc.quang)return no('Đang niệm phù');
  if(P.phc||P.lock||P.ko>0||P.hurt>0||P.ks||P.skill>0||P.atk>0||P.dash>0||P.rec>0||FD.to)return no('Chưa rảnh tay để dùng phù');
  if(PH_CD.t>0)return no('Vừa dùng phù, chờ '+PH_CD.t.toFixed(1).replace('.',',')+' giây');
- let b=null;
- if(PH_THROW[k]){const T=phTargets(k==='loi'?360:330);if(!T.length)return no('Không có yêu thú nào ở gần');b=TGT&&TGT.b&&T.includes(TGT.b)?TGT.b:T[0];phFace(b)}
+ if(nem&&!FIGHT())return no(PHD[k].n+' chỉ quăng được ở nơi có yêu thú');
  if(k==='don'&&scene==='home')return no('Đang ở Gia Viên rồi');
  if((k==='dt')&&!FIGHT())return no('Độn Thổ Phù chỉ dùng ở Hoang Dã, Mỏ Linh Thạch và Hắc Thủy Đàm');
  if(k==='ao'&&!FIGHT())return no('Ảo Ảnh Phù chỉ dùng khi có yêu thú');
  const cost=phCost(k,p);if((P.mp||0)<cost)return no(P.lv<1?'Phàm Nhân chưa có Linh Khí để kích hoạt phù':'Cần '+cost+' Linh Khí để kích hoạt phù');
- const C=b?phChant(k):0;setMed(0);P.phc={k,q,p,s,id,b,cost,C,t:0,T:b?C+PH_NEM:.6,rel:b?C+.18:.44,done:0};P.rec=P.phc.T;PH_CD.t=PH_CD.m=b?C+1:1.2;SFX.play(b?'fade':'absorb');return true}
+ setMed(0);if(nem){const C=phChant(k);P.phc={k,q,p,s,id,cost,nem:1,C,t:0,T:C,done:0};P.rec=C;SFX.play('fade');return true}   // phù quăng: niệm xong chuyển sang cầm trong tay, quăng ra rồi mới mất lá phù
+ P.phc={k,q,p,s,id,cost,t:0,T:.6,rel:.44,done:0};P.rec=.6;PH_CD.t=PH_CD.m=1.2;SFX.play('absorb');return true}
 // thôi niệm giữa chừng: lá phù chưa phát động nên thu lại được, không mất Linh Khí
-function phuStop(s){const c=P.phc;if(!c||c.done)return;P.phc=null;PH_CD.t=Math.min(PH_CD.t,.5);invPut(c.id,1);if(s)toast(s);if(typeof charPanel!=='undefined')charPanel.refresh();if(c.b&&typeof pnBreak==='function')pnBreak(c)}
-// mục tiêu chết hoặc chạy quá xa: chuyển sang con gần nhất, không còn con nào thì thôi
-function phAim(c){const b=c.b;if(b.st!=='dead'&&BOARS.includes(b)&&Math.hypot(b.x-P.x,b.y-P.y)<540)return true;const n=phTargets(400)[0];if(!n)return false;c.b=n;return true}
+function phuStop(s){const c=P.phc;if(!c||c.done)return;P.phc=null;if(c.nem){PH_CD.t=PH_CD.m=.5;pnBreak(c)}else{PH_CD.t=Math.min(PH_CD.t,.5);invPut(c.id,1)}if(s)toast(s);if(typeof charPanel!=='undefined')charPanel.refresh()}
 {const _k=kpSprite;kpSprite=function(){const c=P.phc;if(!c||P.hurt>0||P.ko>0)return _k();const t=c.t;
- if(c.b){const u=t-c.C;if(u<0)return [PX_IMG.niem,330,330,u<-.2?Math.floor(t*3.4)%2:u<-.1?2:3];return [PX_IMG.quang,330,330,u<.1?0:u<.18?1:u<.32?2:3]}
+ if(c.quang)return [PX_IMG.quang,330,330,t<.1?0:t<.18?1:t<.32?2:3];
+ if(c.nem)return [PX_IMG.niem,330,330,t<c.C-.2?Math.floor(t*3.4)%2:t<c.C-.1?2:3];
  return [PX_IMG.niem,330,330,t<.12?0:t<.24?1:t<.38?2:3]}}
 function phuFire(c){const {k,q,p}=c,w=phPow(k,q,p,c.s),fl=(s,col)=>floats.push({x:P.x,y:P.y-150,t:1.2,s,c:col});
  P.mp=Math.max(0,P.mp-c.cost);floats.push({x:P.x-44,y:P.y-108,t:.9,s:'-'+c.cost+' Linh Khí',c:'#9fd8ff'});
- if(c.b){const v=V[P.dir];PX_FLY.push({k,q,p,s:c.s,w,b:c.b,sx:P.x+v[0]*34,sy:P.y-62+v[1]*10,x:P.x,y:P.y-62,t:0,d:Math.max(.18,Math.min(.42,Math.hypot(c.b.x-P.x,c.b.y-P.y)/820))});SFX.play('swing');return}
+ if(c.nem){const v=V[cardDir(P.dir)],{b,x,y}=c.tg;invTake(c.id,1);PH_CD.t=PH_CD.m=1;PX_FLY.push({k,q,p,s:c.s,w,b,tx:x,ty:y,gx:P.x,gy:P.y,sx:P.x+v[0]*34,sy:P.y-62+v[1]*10,x:P.x,y:P.y-62,t:0,d:Math.max(.18,Math.min(.5,Math.hypot(x-P.x,y-P.y)/820))});SFX.play('swing');if(typeof charPanel!=='undefined')charPanel.refresh();return}
  if(k==='tt'){PH_TT=w.v;addBuff('phu-tt',w.T);pxPlay('toc',0,0,-96,120,.75,{follow:1});fl('Tốc Hành +'+PH_TT+' Tốc Độ','#bfffd0');SFX.play('dash')}
  else if(k==='ho'){KC.max=KC.hp=w.v;KC.p=p;KC.t=0;KC.fl=0;KC.on=1;addBuff('phu-ho',w.T);fl('Kim Cang Hộ Thể · '+trFm(KC.max),'#ffe08a');SFX.play('perfect')}
  else if(k==='don'){pxPlay('truyen',0,P.x,P.y,250,.9);fl('Truyền Tống!','#ffe08a');SFX.play('ascend');P.rec=1.2;setTimeout(()=>{PX.hide=.9},380);setTimeout(()=>{PX.arr=1;goScene('home')},620)}
@@ -58,23 +57,29 @@ const phNut=(x,y,R,c,p)=>{if(p>1&&typeof tcSlam==='function')tcSlam(null,x,y,R,{
 const phLvN=(p,s)=>p<2?[3,6,9,12][s]:12+(p-2)*4+s+1,bLvN=b=>b.tc?13+(b.tg||0):b.lv||1;
 // giữ yêu thú D giây: ngang hoặc thấp hơn lá phù thì đủ giờ, mạnh hơn thì giãy ra sớm, hơn hẳn một đại cảnh giới thì chỉ khựng lại một nhịp
 function phHold(b,D,p,s){const rb=b.tc?2:1,g=bLvN(b)-phLvN(p,s);D*=rb>p?.14:rb<p?(b.boss?1:1.4):(g<=0?1:Math.max(.4,1-.12*g))*(b.boss&&!b.tc?.5:1);if(b.tc)b.pin=Math.max(b.pin||0,D);else b.stun=Math.max(b.stun||0,D);return D}
+// Lôi Phù giáng xuống những con nào: con trúng phù trước, rồi tới các con gần nhất, tối đa 3
+const PH_NO={hoa:140,loi:300},phLoiCon=(x,y,p,b)=>BOARS.filter(e=>e.st!=='dead'&&Math.hypot(e.x-x,(e.y-y)*1.3)<PH_NO.loi*phBig(p)).sort((u,v)=>(u===b?-1:Math.hypot(u.x-x,u.y-y))-(v===b?-1:Math.hypot(v.x-x,v.y-y))).slice(0,3);
 function phLoi(b,f){if(b.st==='dead')return;const {p,s,w}=f,K=phBig(p);pxPlay('loi',0,b.x,b.y,330*K,.5);phNut(b.x,b.y,74*K,'#b48cff',p);shake(5*K,.25);SFX.play('crack');phHit(b,w,'loi',{kb:10,heavy:1});
  if(b.st!=='dead'){const D=phHold(b,1.5,p,s);b.par=Math.max(b.par||0,D);if(D>.4)floats.push({x:b.x,y:b.y-BSH*(b.sc||1)-30,t:.9,s:'Tê liệt!',c:'#d8b8ff'});pxPlay('loi',1,0,0,150*(b.sc||1),Math.max(.4,D),{on:b,loop:1})}}
-function phArrive(f){const b=f.b,{q,p,s,w}=f,K=phBig(p);pxPlay('bay',1,f.x,f.y,110*K,.4);if(b.st==='dead')return;
- if(f.k==='dinh'){const D=phHold(b,w.T,p,s),yeu=D<w.T*.3;b.phuStk=D;b.phuT0=D;b.phuK='dinh';b.phuP=p;floats.push({x:b.x,y:b.y-BSH*(b.sc||1)-30,t:1.1,s:yeu?'Tu vi quá cao, giãy khỏi phù!':'Định Thân!',c:yeu?'#ff9a8a':'#ffe08a'});SFX.play(yeu?'shatter':'hitH');phNut(b.x,b.y,90*K,'#ffe08a',p);shake(2*K,.1);if(b.st==='idle'||b.st==='move')b.st='chase'}
- else if(f.k==='loi'){floats.push({x:b.x,y:b.y-BSH*(b.sc||1)-30,t:1,s:'Lôi Phù!',c:'#e0c8ff'});
-  BOARS.filter(e=>e.st!=='dead'&&Math.hypot(e.x-b.x,(e.y-b.y)*1.3)<300*K).sort((x,y)=>(x===b?-1:Math.hypot(x.x-b.x,x.y-b.y))-(y===b?-1:Math.hypot(y.x-b.x,y.y-b.y))).slice(0,3).forEach((e,i)=>setTimeout(()=>phLoi(e,f),i*140))}
- else if(f.k==='hoa'){const x=b.x,y=b.y,dps=Math.max(1,w.A*.3*(1+q*.3));pxPlay('hoa',0,x,y-46*K,330*K,.6);pxPlay('hoa',1,x,y,330*K,3,{loop:1,gr:1,tk:.6,dps,K});phNut(x,y,118*K,'#ff8a4a',p);shake(5*K,.3);SFX.play('hitH');ringFx(x,y-20,'#ff7a3a',20,130*K,.5,5);spark(x,y-30,'#ff9a4a',24,140*K,.7,30);
-  for(const e of BOARS)if(e.st!=='dead'&&Math.hypot(e.x-x,(e.y-y)*1.3)<140*K){phHit(e,w,'hoa',{kb:30,heavy:1});if(e.st!=='dead')e.burn={t:3,dps,tk:0}}}}
+// f.b: con bị trúng; quăng xuống đất hoặc mục tiêu đã chết giữa đường thì nổ ở (tx, ty)
+function phArrive(f){const {q,p,s,w}=f,K=phBig(p),b=f.b&&f.b.st!=='dead'?f.b:null,x=f.tx,y=f.ty,ty=b?b.y-BSH*(b.sc||1)-30:y-70;pxPlay('bay',1,f.x,f.y,110*K,.4);
+ if(f.k==='dinh'){if(!b){floats.push({x,y:ty,t:.9,s:'Trượt!',c:'#ffd27a'});phNut(x,y,60*K,'#ffe08a',p);SFX.play('hit');return}
+  const D=phHold(b,w.T,p,s),yeu=D<w.T*.3;b.phuStk=D;b.phuT0=D;b.phuK='dinh';b.phuP=p;floats.push({x:b.x,y:b.y-BSH*(b.sc||1)-30,t:1.1,s:yeu?'Tu vi quá cao, giãy khỏi phù!':'Định Thân!',c:yeu?'#ff9a8a':'#ffe08a'});SFX.play(yeu?'shatter':'hitH');phNut(b.x,b.y,90*K,'#ffe08a',p);shake(2*K,.1);if(b.st==='idle'||b.st==='move')b.st='chase'}
+ else if(f.k==='loi'){floats.push({x,y:ty,t:1,s:'Lôi Phù!',c:'#e0c8ff'});const L=phLoiCon(x,y,p,b);
+  if(L.length)L.forEach((e,i)=>setTimeout(()=>phLoi(e,f),i*140));else{pxPlay('loi',0,x,y,330*K,.5);phNut(x,y,74*K,'#b48cff',p);shake(4*K,.2);SFX.play('crack')}}
+ else if(f.k==='hoa'){const dps=Math.max(1,w.A*.3*(1+q*.3));pxPlay('hoa',0,x,y-46*K,330*K,.6);pxPlay('hoa',1,x,y,330*K,3,{loop:1,gr:1,tk:.6,dps,K});phNut(x,y,118*K,'#ff8a4a',p);shake(5*K,.3);SFX.play('hitH');ringFx(x,y-20,'#ff7a3a',20,130*K,.5,5);spark(x,y-30,'#ff9a4a',24,140*K,.7,30);
+  for(const e of BOARS)if(e.st!=='dead'&&Math.hypot(e.x-x,(e.y-y)*1.3)<PH_NO.hoa*K){phHit(e,w,'hoa',{kb:30,heavy:1});if(e.st!=='dead')e.burn={t:3,dps,tk:0}}}}
 // biển lửa còn cháy 3 giây: yêu thú bước vào cũng bị thiêu
 function fireZone(f,dt){f.tk-=dt;if(f.tk>0)return;f.tk=.4;for(const e of BOARS)if(e.st!=='dead'&&Math.hypot(e.x-f.x,(e.y-f.y)*2.4)<130*f.K&&!(e.burn&&e.burn.t>1))e.burn={t:1.2,dps:f.dps,tk:0}}
 // ===== mỗi khung =====
 function phuFxTick(dt){
- const c=P.phc;if(c){c.t+=dt;if(P.hurt>0||P.ko>0){phuStop('Bị đánh ngắt, thu phù lại');P.phc=null}
-  else if(c.b&&!c.done&&!phAim(c)){phuStop('Không còn mục tiêu, thu phù lại');P.rec=0}
-  else{P.rec=Math.max(P.rec||0,c.T-c.t);if(c.b&&!c.done)phFace(c.b);if(!c.done&&c.t>=c.rel){c.done=1;phuFire(c)}if(c.t>=c.T)P.phc=null}}
+ const c=P.phc;if(c){c.t+=dt;if(P.hurt>0||P.ko>0){if(c.quang&&!c.done)phCam(c);else{phuStop(c.nem?'Bị đánh, chú vỡ':'Bị đánh ngắt, thu phù lại');P.phc=null}}   // đang vung tay mà bị đánh: lá phù đã niệm xong nên vẫn còn trong tay
+  else{P.rec=Math.max(P.rec||0,c.T-c.t);if(c.nem&&!c.quang){if(c.t>=c.C)phCam(c)}
+   else{if(c.quang&&!c.done){if(c.tg.b&&c.tg.b.st!=='dead'){c.tg.x=c.tg.b.x;c.tg.y=c.tg.b.y}phFace(c.tg)}if(!c.done&&c.t>=c.rel){c.done=1;phuFire(c)}if(c.t>=c.T)P.phc=null}}}
  for(let i=PXF.length-1;i>=0;i--){const f=PXF[i];f.t+=dt;if(f.gr)fireZone(f,dt);if(f.t>=f.dur||f.on&&f.on.st==='dead')PXF.splice(i,1)}
- for(let i=PX_FLY.length-1;i>=0;i--){const f=PX_FLY[i];f.t+=dt;const k=Math.min(1,f.t/f.d),b=f.b,ty=b.y-BSH*(b.sc||1)*.7;f.x=f.sx+(b.x-f.sx)*k;f.y=f.sy+(ty-f.sy)*k-Math.sin(k*Math.PI)*26;if(k>=1){PX_FLY.splice(i,1);phArrive(f)}}
+ for(let i=PX_FLY.length-1;i>=0;i--){const f=PX_FLY[i];f.t+=dt;let k=Math.min(1,f.t/f.d);if(f.b&&f.b.st!=='dead'){f.tx=f.b.x;f.ty=f.b.y;f.h=BSH*(f.b.sc||1)*.7}
+  if(!f.b&&f.k==='dinh'){const x=f.gx+(f.tx-f.gx)*k,y=f.gy+(f.ty-f.gy)*k,b=BOARS.find(b=>b.st!=='dead'&&!b.hid&&Math.hypot(b.x-x,(b.y-y)*1.3)<PH_DAN*(b.sc||1));if(b){f.b=b;f.tx=b.x;f.ty=b.y;k=1}}   // quăng theo hướng: trên đường bay chạm con nào thì dán vào con đó
+  f.x=f.sx+(f.tx-f.sx)*k;f.y=f.sy+(f.ty-(f.h||6)-f.sy)*k-Math.sin(k*Math.PI)*(f.b?26:44);if(k>=1){PX_FLY.splice(i,1);phArrive(f)}}
  for(let i=PX_TR.length-1;i>=0;i--){PX_TR[i].t+=dt;if(PX_TR[i].t>2.4)PX_TR.splice(i,1)}
  if(PX.hide>0)PX.hide-=dt;
  if(PX.arr&&scene==='home'&&FD.sw){PX.arr=0;PX.hide=.55;setTimeout(()=>{pxPlay('truyen',1,P.x,P.y,250,.95);SFX.play('perfect')},120)}

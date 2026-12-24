@@ -86,6 +86,7 @@ function syncWeapon(){P.weapon=null;for(const id of EQUIP){const it=id&&ITEMS[id
   if(it.trk){if(trDeploy(sel.id))closeInfo();return}
   if(it.tdkhi){bookOpen('khi');return}
   if(it.dpv){openFragment(sel.id);closeInfo();return}
+  if(it.phu&&PH_THROW[it.phu.k]){const id=sel.id;closeInfo();close();if(!phDang()||phDang().id!==id){if(phDang()){phThu('');PH_CD.t=0}if(usePhu(id))P.phc.slot=-1}return}   // phù quăng: đóng nhẫn, niệm rồi cầm trong tay
   if(it.use){if(it.lo||it.forge||it.phuan||it.tranb?takeOutFurnace(sel.id):it.kdt?kdLearn(sel.id):it.pdt?pdLearn(sel.id):it.trdo?trLearn(sel.id):it.profBook?learnProf(sel.id):it.learn?(it.kp?learnKP(sel.id):learnTP(sel.id)):usePill(sel.id)){invTake(sel.id,1);closeInfo();renderBag()}return}
   if(sel.from==='bag'){
    const k=INV.findIndex(i=>i.id===sel.id);if(k<0)return;

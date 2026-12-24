@@ -17,11 +17,11 @@ const PH_PAPER=[{id:'phu-giay',n:'Phổ Thông',p:2,s:0,m:2.6},{id:'phu-giay-2',
 const phFits=(g,k)=>k.p<g.p||k.p===g.p&&k.s<=g.s,phCap=g=>g.s===3?'hết '+PF_RN[g.p]+' Kỳ':pfRn(g.p,g.s),phPp=p=>Math.min(4,p);   // phPp: phù phẩm p vẽ trên loại giấy nào
 // kh: Linh Khí kích hoạt lúc dùng · ch: giây niệm chú khi Linh Hồn 26 (chỉ phù quăng vào yêu thú)
 const PHU_DEF=[
- {k:'dinh',n:'Định Thân Phù',c:'定',req:26,mp:120,shop:1,kh:12,ch:1.1,eff:'Ném vào yêu thú gần nhất, lá phù dán lên trán, yêu thú đứng cứng',note:'Yêu thú tu vi cao hơn lá phù sẽ giãy ra sớm, hơn hẳn một đại cảnh giới thì chỉ khựng lại một nhịp'},
- {k:'hoa',n:'Hỏa Phù',c:'火',req:26,mp:100,shop:1,kh:14,ch:1.3,eff:'Ném ra nổ tung thành biển lửa, gây sát thương vùng và thiêu đốt'},
+ {k:'dinh',n:'Định Thân Phù',c:'定',req:26,mp:120,shop:1,kh:12,ch:1.1,eff:'Quăng trúng thì lá phù dán lên trán, yêu thú đứng cứng. Quăng theo hướng thì dính con đầu tiên chạm phải',note:'Yêu thú tu vi cao hơn lá phù sẽ giãy ra sớm, hơn hẳn một đại cảnh giới thì chỉ khựng lại một nhịp'},
+ {k:'hoa',n:'Hỏa Phù',c:'火',req:26,mp:100,shop:1,kh:14,ch:1.3,eff:'Quăng tới đâu nổ thành biển lửa tới đó, gây sát thương vùng và thiêu đốt'},
  {k:'tt',n:'Tốc Hành Phù',c:'疾',req:28,mp:120,shop:1,kh:10,eff:'Tự bay lên trán rồi tan thành gió, tăng Tốc Độ'},
  {k:'don',n:'Truyền Tống Phù',c:'送',req:30,mp:200,shop:1,kh:16,eff:'Hóa thành kim quang, lập tức trở về Gia Viên'},
- {k:'loi',n:'Lôi Phù',c:'雷',req:32,mp:260,shop:0,kh:20,ch:1.7,eff:'Triệu lôi đình giáng xuống tối đa 3 yêu thú gần, gây sát thương và tê liệt'},
+ {k:'loi',n:'Lôi Phù',c:'雷',req:32,mp:260,shop:0,kh:20,ch:1.7,eff:'Triệu lôi đình giáng xuống tối đa 3 yêu thú gần chỗ quăng, gây sát thương và tê liệt'},
  {k:'ao',n:'Ảo Ảnh Phù',c:'幻',req:30,mp:220,shop:1,kh:14,eff:'Bản thân tàng hình, để lại ảo ảnh đứng đấm đá đánh lừa yêu thú',note:'Yêu thú hơn lá phù một đại cảnh giới sẽ nhanh chóng nhìn thấu'},
  {k:'dt',n:'Độn Thổ Phù',c:'遁',req:34,mp:280,shop:0,kh:16,eff:'Chui xuống đất chạy cực nhanh, đòn thường không trúng; chỉ bị ngắt khi choáng hoặc tự dừng'},
  {k:'ho',n:'Kim Cang Phù',c:'護',req:34,mp:300,shop:0,kh:20,eff:'Khiên vàng bao quanh thân, chịu đòn thay cho tới khi vỡ hoặc hết giờ'},
@@ -71,7 +71,7 @@ const PHI={cat:'phu',type:'Phù Lục · Dùng một lần',use:1,useTxt:'🧧 D
  get name(){const {k,q,p}=this.phu;return PHD[k].n+' '+PF_P[p]+' Phẩm · '+GQ_N[q].replace(' Phẩm','')},
  get grade(){return PF_P[this.phu.p]+' Phẩm'},
  get main(){return ['Lực lượng ngang',pfRn(this.phu.p,this.phu.s)]},
- get sub(){const {k,q,p,s}=this.phu,d=PHD[k];return [['Chất lượng',GQ_N[q]],['Hiệu quả',phVal(k,q,p,s,1)],['Kích hoạt',phCost(k,p)+' Linh Khí']].concat([['Niệm phù',d.ch?trNum(phChant(k))+' giây':'Không cần']],/^(tt|dt|ho)$/.test(k)?[['Kéo dài',phPow(k,q,p,s).T+' giây']]:[])},
+ get sub(){const {k,q,p,s}=this.phu,d=PHD[k];return [['Chất lượng',GQ_N[q]],['Hiệu quả',phVal(k,q,p,s,1)],['Kích hoạt',phCost(k,p)+' Linh Khí']].concat([['Niệm phù',d.ch?trNum(phChant(k))+' giây, rồi cầm trong tay':'Không cần']],/^(tt|dt|ho)$/.test(k)?[['Kéo dài',phPow(k,q,p,s).T+' giây']]:[])},
  get desc(){return PHD[this.phu.k].eff+'. Uy lực theo tu vi người vẽ, không theo người dùng.'},
  get sell(){const {k,q,p,s}=this.phu;return Math.round(([20,45,110,300][q]+PHD[k].mp/4)*[.7,.85,1,1.3][s]*[0,1,4,12,40,120,400,1200,4000,12000][p])},
  get price(){return Math.round(this.sell*.9)*10},
@@ -126,7 +126,6 @@ function phMakeIcons(){for(const d of PHU_DEF){const s=document.createElement('c
 {let n=0;const ok=()=>{if(++n===1)phMakeIcons()};if(PH_IMG.strip.complete)ok();else PH_IMG.strip.addEventListener('load',ok)}
 // ===== dùng phù =====
 const PH_CD={t:0,m:1.2};   // động tác, đường bay và hiệu ứng từng loại phù: phu-fx.js
-const phTargets=r=>FIGHT()?BOARS.filter(b=>b.st!=='dead'&&Math.hypot(b.x-P.x,(b.y-P.y)*1.3)<r).sort((a,b)=>Math.hypot(a.x-P.x,a.y-P.y)-Math.hypot(b.x-P.x,b.y-P.y)):[];
 let PH_TT=0;
 {const _m=buffMod;buffMod=function(s){_m(s);if(BUFF['phu-tt'])s.spd+=PH_TT}}
 function phuUpdate(dt){if(PH_CD.t>0)PH_CD.t-=dt;
@@ -135,7 +134,7 @@ function phuUpdate(dt){if(PH_CD.t>0)PH_CD.t-=dt;
 {const _u=updatePills;updatePills=function(dt){_u(dt);phuUpdate(dt)}}
 {const _f=boarFxFront;boarFxFront=function(){_f();if(B.phuStk>0&&B.st!=='dead'){const im=PH_STK[B.phuK];if(!im)return;const sc=B.sc||1,w=17*sc,h=w/PH_AR,x=B.x+(B.dir==='left'?-14:14)*sc,y=B.y-BSH*sc*.78,fl=Math.sin(t0*9)*.08;
  ctx.save();ctx.translate(x,y);ctx.rotate(fl);ctx.globalAlpha=Math.min(1,B.phuStk*2);ctx.drawImage(im,-w/2,0,w,h);ctx.restore()}}}
-{const _p=usePill;usePill=function(id){return ITEMS[id]&&ITEMS[id].phu?usePhu(id):_p(id)}}
+{const _p=usePill;usePill=function(id){const f=ITEMS[id]&&ITEMS[id].phu;return f?usePhu(id)&&!PH_THROW[f.k]:_p(id)}}   // phù quăng: quăng ra rồi mới trừ (phuFire), ở đây chưa trừ
 // ===== ô dùng nhanh (2 ô): đan dược hoặc phù =====
 P.qs=[null,null];
 const qsOK=id=>{const it=ITEMS[id];return !!(it&&(it.phu||it.trk||(it.cat==='dan'&&it.use&&!it.learn)))};
@@ -146,6 +145,7 @@ qsBox.innerHTML=[0,1].map(i=>'<button class="qsb" data-i="'+i+'"><img alt=""><b>
 qsBox.querySelectorAll('.qsb').forEach(b=>b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();const i=+b.dataset.i;const id=P.qs[i];
  if(!id){toast('Ô nhanh trống · mở Nhẫn Trữ Vật, chọn đan dược, phù hoặc trận kỳ rồi bấm "Ô '+(i+1)+'"');return}
  if(!invN(id)){toast('Đã hết '+ITEMS[id].name);return}
+ if(ITEMS[id].phu&&PH_THROW[ITEMS[id].phu.k]){phPress(id,i,b,e);return}   // phù quăng: niệm, cầm, ngắm (phu-cam.js)
  if(usePill(id)){invTake(id,1);if(typeof charPanel!=='undefined')charPanel.refresh();b.classList.add('pop');setTimeout(()=>b.classList.remove('pop'),160)}}));
 let qsT=0;
 function qsTick(dt){qsT-=dt;if(qsT>0)return;qsT=.2;
@@ -196,7 +196,7 @@ function renderPhSel(){const k=PH.k,d=PHD[k],n=pdN(k),req=d.req,L=ST.soul,bt=phB
  const bInfo=P.phuBut&&P.phuBut.n>0?'còn '+P.phuBut.n+' lần':bt?'mới · '+PH_BUT[bt].uses+' lần':'Chưa có';
  pq('phInfo').innerHTML='<div class="fgnm">'+d.n+' <span class="phc">'+d.c+'</span></div><div class="fgst">'+d.eff+'.'+(d.note?' '+d.note+'.':'')+'</div>'+(d.gift?'':'<div class="fgsub">Tu vi của bạn vẽ ra phù <b>'+PF_P[mk.p]+' Phẩm</b>, lực lượng ngang <b>'+pfRn(mk.p,mk.s)+'</b>.</div>')+
   '<div class="fgst">'+[0,1,2,3].map(q=>'<em style="font-style:normal;font-weight:800;color:'+PQ_COL[q]+'">'+GQ_N[q].replace(' Phẩm','')+'</em> '+phVal(k,q,mk.p,mk.s)).join('<br>')+'</div>'+
-  (d.gift?'':'<div class="fgsub">⚡ Lúc dùng: tốn '+phCost(k,mk.p)+' Linh Khí'+(d.ch?' · niệm phù '+trNum(phChant(k))+' giây':'')+'</div>')+
+  (d.gift?'':'<div class="fgsub">⚡ Lúc dùng: tốn '+phCost(k,mk.p)+' Linh Khí'+(d.ch?' · niệm '+trNum(phChant(k))+' giây rồi cầm trong tay':'')+'</div>')+
   '<div class="fgmat">'+MT.map(id=>{const h=invN(id);return '<div class="'+(h>=1?'ok':'no')+'"><img src="'+withVer(ITEMS[id].icon)+'" alt=""><span>'+ITEMS[id].name+'</span><b>'+h+'/1</b></div>'}).join('')+
   '<div class="'+(bt?'ok':'no')+'"><img src="'+withVer('assets/phu/i-but'+(bt||1)+'.png')+'" alt=""><span>'+(bt?PH_BUT[bt].n:'Bút lông')+'</span><b>'+bInfo+'</b></div></div>'+
   '<div class="fgrow '+(n>=4?'ok':n?'':'no')+'"><span>📜 Phù Đồ</span><b>'+KD_LV[n][0]+(n?' '+KD_LV[n][1]+'%':'')+' · ×'+String(KD_F[n]).replace('.',',')+' · tới '+GQ_N[KD_CAP[n]].replace(' Phẩm','')+'</b></div>'+
