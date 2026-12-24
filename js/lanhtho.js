@@ -6,7 +6,7 @@ const TG_HP=[1,1.35,1.8,2.4],TG_ATK=[1,1.35,1.8,2.4],TG_T=[1200,2100,3600],TG_P=
 const LT=[],LTS={o:null,b:null},LTW={wild:150,dam:150,mine:200};
 const ltR=l=>360+45*Math.max(0,...l.own.map(b=>b.tg||0))+70*(l.own.length-1);
 const ltIn=(l,x,y,k=1)=>inOv(x,y,l.x,l.y,l.R*k,LT_K);
-const ltOk=b=>b&&b.st!=='dead'&&!b.gone;
+const ltOk=b=>b&&b.st!=='dead'&&!b.gone&&!b.ma;
 const ltHere=l=>l.s===scene;
 const ltTc=b=>b.tc&&!b.fake;
 const ltName=l=>TCN[l.sp];
@@ -49,7 +49,7 @@ function ltOut(b){const l=b.lt;b.lt=null;b.sub=0;if(!l)return;for(const L of [l.
 function ltEnd(l){const i=LT.indexOf(l);if(i>=0)LT.splice(i,1);for(const b of l.sub.splice(0)){b.lt=null;b.sub=0;b.du=null;if(b.di&&b.di.l===l)b.di=null}for(const b of l.own.splice(0))b.lt=null;if(ltRob(l))return;if(ltHere(l)){LTF.push({x:l.x,y:l.y,R:l.R,t:0});if(Math.hypot(P.x-l.x,P.y-l.y)<1300)floats.push({x:l.x,y:l.y-40,t:2.4,s:'Lãnh thổ '+ltName(l)+' tan rã',c:'#ffd27a',big:1})}}
 // cướp lãnh thổ: chủ cũ chết hoặc bỏ chạy thì kẻ đang cướp chiếm luôn đất đó
 function ltRob(l){const b=tcArr(l.s).find(q=>q.cuop===l&&ltOk(q)&&ltTc(q)&&!(q.thua>0));if(!b)return 0;const L=b.lt;if(L&&L!==l)return 0;b.cuop=null;b.di=null;const n=ltMake(l.s,b,l.x,l.y);n.on=l.on;ltAnchor(b,n);const s=bName(b)+' cướp được lãnh thổ '+ltName(l)+'!';if(l.s===scene&&Math.hypot(P.x-l.x,P.y-l.y)<1500){banner.s=s;banner.t=4;LTF.push({x:l.x,y:l.y,R:l.R,t:0});SFX.play('voidBurst')}else if(P.lv>0&&started)toast(TC_VN[l.s]+': '+s);return 1}
-function ltSteal(b,s){const C=LT.filter(l=>l.s===s&&l.sp!==tcSp(b)&&l.own[0]&&!l.own[0].du&&!l.own[0].ev);if(!C.length||b.thua>0||b.hp<b.max*.7)return 0;
+function ltSteal(b,s){const C=LT.filter(l=>l.s===s&&!l.ma&&l.sp!==tcSp(b)&&l.own[0]&&!l.own[0].du&&!l.own[0].ev);if(!C.length||b.thua>0||b.hp<b.max*.7)return 0;
  const pw=l=>l.own.reduce((n,q)=>n+TG_HP[q.tg||0]*q.hp/q.max,0)+l.sub.length*.05,l=C.sort((p,q)=>pw(p)+Math.hypot(p.x-b.x,p.y-b.y)/6000-pw(q)-Math.hypot(q.x-b.x,q.y-b.y)/6000)[0];
  if(!ltGo(b,s,l.x,l.y,'danh',{l,cuop:1}))return 0;b.cuop=l;ltSay(b,'Hết đất trống, đi cướp!');return 1}
 const LTF=[];   // vùng đỏ đang tan
@@ -101,21 +101,21 @@ const ltCan=(b,s)=>tcAble(b)&&!b.ev&&!b.tc&&!b.lt&&!b.di&&!b.du&&b.lv&&!/^(chase
 function ltRecruit(l,A){if(l.sub.length>=3+(l.own[0].tg||0)||l.own[0].du)return;const C=A.filter(b=>tcSp(b)===l.sp&&ltCan(b,l.s)&&!(b.pk&&b.pk.m[0]!==b&&ltOk(b.pk.m[0]))).map(b=>[b,Math.hypot(b.x-l.x,b.y-l.y)]).filter(q=>q[1]<2800).sort((a,b)=>a[1]-b[1]);
  for(const [b,d] of C.slice(0,2)){if(Math.random()>(b.lv>=10?.1:.4)*(d<900?1.5:1))continue;const L=b.pk?b.pk.m.filter(q=>ltOk(q)&&!q.lt&&!q.ev):b.yt==='qua'?b.g.m.filter(q=>ltOk(q)&&!q.tc&&!q.lt):[b];
   for(const q of L){ltJoin(q,l,0);if(!ltIn(l,q.x,q.y,.9))ltGo(q,l.s,q.hx,q.hy,'ve')}if(l.s===scene){ltSay(b,b.lv>=10?'Quy phục, mong được chỉ điểm Trúc Cơ!':'Quy phục!','#ffe08a');if(ltNear(b,900))SFX.play('grunt')}return}}
-function ltTick(){for(let i=LT.length-1;i>=0;i--){const l=LT[i];l.own=l.own.filter(b=>ltOk(b)&&b.lt===l);l.sub=l.sub.filter(b=>ltOk(b)&&b.lt===l);if(!l.own.length)ltEnd(l)}
+function ltTick(){for(let i=LT.length-1;i>=0;i--){const l=LT[i];if(l.ma)continue;l.own=l.own.filter(b=>ltOk(b)&&b.lt===l);l.sub=l.sub.filter(b=>ltOk(b)&&b.lt===l);if(!l.own.length)ltEnd(l)}
  for(const s of TC_SC){const A=tcArr(s),here=s===scene;if(!A.length)continue;const T=A.filter(b=>ltTc(b)&&ltOk(b)&&!b.ev);
   for(const b of T){ltAge(b,s);if(b.thua>0)b.thua--;if(!b.du&&!(b.hT>t0)&&!(b.pT>t0-5)&&b.hp<b.max&&(!here||/^(idle|move|hide)$/.test(b.st))){b.hp=Math.min(b.max,b.hp+b.max*.006);if(b.nuo&&b.hp>=b.max*.95){b.nuo=0;if(b.atk0)b.atk=b.atk0}}   // yên ổn 10 giây mới hồi máu, chậm; hồi gần đầy thì hết Cuồng Bạo
    if(b.lt&&b.sub){const l=b.lt;if(l.own.length<3){const i=l.sub.indexOf(b);if(i>=0)l.sub.splice(i,1);l.own.push(b);b.sub=0;l.R=ltR(l);ltAnchor(b,l)}else ltOut(b)}   // thuộc hạ vừa Trúc Cơ: lên làm chủ chung
    if(b.lt||b.di||b.du||here&&!/^(idle|move|hide)$/.test(b.st))continue;if(b.ltW>0){b.ltW--;continue}
-   const kin=LT.filter(l=>l.s===s&&l.sp===tcSp(b)&&l.own.length<3&&l.own[0]!==b).sort((p,q)=>Math.hypot(p.x-b.x,p.y-b.y)-Math.hypot(q.x-b.x,q.y-b.y))[0];
+   const kin=LT.filter(l=>l.s===s&&!l.ma&&l.sp===tcSp(b)&&l.own.length<3&&l.own[0]!==b).sort((p,q)=>Math.hypot(p.x-b.x,p.y-b.y)-Math.hypot(q.x-b.x,q.y-b.y))[0];
    if(kin&&!b.kin1){b.kin1=1;if(ltGo(b,s,kin.x,kin.y,'danh',{l:kin}))continue}
-   const inl=LT.find(l=>l.s===s&&ltIn(l,b.x,b.y)&&l.sp!==tcSp(b));if(inl&&!(b.thua>0)&&Math.random()<.5){ltFight(b,inl);continue}
-   if(!ltLap(b,s)){const k=LT.filter(l=>l.s===s&&l.sp===tcSp(b)&&l.own.length<3)[0];if(k&&ltGo(b,s,k.x,k.y,'danh',{l:k,p:.8}))continue;if(!(Math.random()<.55&&ltSteal(b,s)))b.ltW=25}}   // hết đất trống: xin ở chung với đồng tộc
+   const inl=LT.find(l=>l.s===s&&!l.ma&&ltIn(l,b.x,b.y)&&l.sp!==tcSp(b));if(inl&&!(b.thua>0)&&Math.random()<.5){ltFight(b,inl);continue}
+   if(!ltLap(b,s)){const k=LT.filter(l=>l.s===s&&!l.ma&&l.sp===tcSp(b)&&l.own.length<3)[0];if(k&&ltGo(b,s,k.x,k.y,'danh',{l:k,p:.8}))continue;if(!(Math.random()<.55&&ltSteal(b,s)))b.ltW=25}}   // hết đất trống: xin ở chung với đồng tộc
   for(const b of A){if(!ltOk(b))continue;if(b.cuop&&!LT.includes(b.cuop))b.cuop=null;if(!b.tc&&!b.ev&&!b.fake&&b.lv&&b.hp<b.max&&!(b.hT>t0)&&!(b.pT>t0-5)&&(!here||LT_FREE.test(b.st)))b.hp=Math.min(b.max,b.hp+b.max*.01);
    if(b.sub&&!b.ev&&!b.tc&&b.gT)b.gr+=.6;   // ở trong lãnh thổ lớn nhanh hơn
    if(!here&&b.di){b.di.t++;if(b.di.t>=b.di.n){const q=b.di.path[b.di.path.length-1];b.x=q[0];b.y=q[1];ltArrive(b)}}
    if(!here&&b.du&&b.du.atk){const o=b.du.o;if(!ltOk(o)){b.du=null;continue}if(++b.du.t<45)continue;const pw=q=>TG_HP[q.tg||0]*(q.hp/q.max+.3)*(.65+Math.random()*.7),w=pw(b)>pw(o)*(1+.08*(o.lt?o.lt.sub.length:0))?b:o,L=w===b?o:b;w.hp=Math.max(1,Math.round(w.hp*(.35+Math.random()*.3)));for(const q of A)if(q.du&&q!==b&&q!==o)q.du=null;b.du=o.du=null;
     if(Math.random()<.5){L.hp=0;L.st='dead';L.ft=0;L.fallen=1;L.spn=1;if(L.lt)ltOut(L);w.tga=(w.tga||0)+(w.tgT||0)*.25;if(P.lv>0)toast(TC_VN[s]+': '+bName(w)+' cắn chết '+bName(L)+' tranh lãnh thổ')}else{L.hp=Math.round(L.max*.2);ltFlee(L,null)}ltBack(w)}}
-  const Z=LT.filter(l=>l.s===s);for(const l of Z){l.t++;if(l.t%20===0)ltRecruit(l,A)}if((ltDt[s]=(ltDt[s]||0)+1)%10===0&&Z.length>1)ltDoi(s,Z);
+  const Z=LT.filter(l=>l.s===s&&!l.ma);for(const l of Z){l.t++;if(l.t%20===0)ltRecruit(l,A)}if((ltDt[s]=(ltDt[s]||0)+1)%10===0&&Z.length>1)ltDoi(s,Z);
   if(LTW[s]>0)LTW[s]--;else{LTW[s]=60;if(Z.length>1&&!T.some(b=>b.du)&&Math.random()<.5){const C=Z.filter(l=>!l.hot&&l.own[0]&&!l.own[0].di&&!l.own[0].ev&&l.own[0].hp>l.own[0].max*.7&&(!here||/^(idle|move|hide)$/.test(l.own[0].st))),a=C[(Math.random()*C.length)|0];if(a){const t=Z.filter(l=>l!==a).sort((p,q)=>Math.hypot(p.x-a.x,p.y-a.y)-Math.hypot(q.x-a.x,q.y-a.y))[0],b=a.own[0];if(ltGo(b,s,t.x,t.y,'danh',{l:t})){LTW[s]=260+Math.random()*200;ltSay(b,'Rời hang đi tranh đất!')}}}}}}
 // ===== từng khung: người chơi bước vào vùng đỏ =====
 const ltDt={};let ltT=0,ltCur=null,ltWn=0;

@@ -24,7 +24,8 @@ const tcTm=b=>(TCS[tcSp(b)]||[1,1,1,1])[3];
  b.max=b.hp=Math.max(1,Math.round(b.max*v[0]));b.atk=Math.max(1,Math.round(b.atk*v[1]));b.def=Math.max(0,Math.round(b.def*v[2]))}}
 const bLvUp=(b,L)=>{const r=b.hp/b.max,s=b.skCd;setBoarLv(b,Math.max(1,Math.min(12,L)));b.hp=Math.max(1,Math.round(b.max*r));b.skCd=s};
 // ===== bầy của từng cảnh, kể cả cảnh đang vắng người =====
-const tcArr=s=>s===(scene==='mine'||scene==='dam'?scene:'wild')?BOARS:s==='mine'?MINE_B:s==='dam'?DAM_B:WILD_B||[];
+const tcArrAll=s=>s===(scene==='mine'||scene==='dam'?scene:'wild')?BOARS:s==='mine'?MINE_B:s==='dam'?DAM_B:WILD_B||[];
+const tcArr=s=>{const L=tcArrAll(s);return L===BOARS&&L.some(b=>b.ma)?L.filter(b=>!b.ma):L};   // bỏ những con đang do máy khác điều khiển (bay.js)
 const TC_SC=['wild','dam','mine'],TC_LO=[['wild','wild',b=>!b.nest],['lon','wild',b=>b.nest],['dam','dam',()=>1],['mine','mine',()=>1]],TC_VN={wild:'Hoang Dã',dam:'Hắc Thủy Đàm',mine:'Mỏ Linh Thạch'};
 const tcIn=(s,f)=>{const o=scene;if(s===o)return f();scene=s;try{return f()}finally{scene=o}};   // chạy tạm trong cảnh khác (kiểm tra đường đi)
 const tcDeep=(s,x,y)=>s!=='wild'||wDeep(x,y)>=34;
@@ -114,13 +115,13 @@ function tcBreak(x,y,R){if(scene!=='wild'&&scene!=='dam')return;let n=0;const L=
 function tcWorld(dt){
  for(let i=TCX.length-1;i>=0;i--){const e=TCX[i];e.t+=dt;if(e.t>=e.D){TCX.splice(i,1);continue}if(e.k!=='nut'||e.go||e.t<e.W)continue;e.go=1;const d=Math.hypot(P.x-e.x,P.y-e.y);
   if(d<800){shake(Math.min(5,e.R/26),.16);if(d<520)SFX.play('hitH')}kpBurst('da',e.x,e.y-8,e.R>80?9:5,290,{r:e.R*.4});dust(e.x,e.y,6,0,0,90,1.4);if(e.c)kpWave(e.x,e.y-3,e.R,e.c,{lw:5});tcBreak(e.x,e.y,e.R);
-  if(!e.nd&&P.ko<=0&&inOv(P.x,P.y,e.x,e.y,e.R*.86,.64))mHurt(e.b,e.b.atk*e.m,e.x,e.y-1,e.c?.3:0)}
+  if(!e.nd&&!e.ma&&P.ko<=0&&inOv(P.x,P.y,e.x,e.y,e.R*.86,.64))mHurt(e.b,e.b.atk*e.m,e.x,e.y-1,e.c?.3:0)}
  for(let i=TCB.length-1;i>=0;i--){const q=TCB[i];q.t+=dt;if(q.t<q.D)continue;const o=q.o;if(q.s===scene&&(Math.hypot(P.x-o.x,P.y-o.y)<120||BOARS.some(b=>Math.hypot(b.x-o.x,b.y-o.y)<80)))continue;if(q.c){q.c[2]=q.c[4][0];q.c[3]=q.c[4][1];q.c.length=4}o.brk=0;TCB.splice(i,1)}}
 // ===== uy áp =====
 let tcAp=0,tcApOn=0,tcAura=null;const tcEl_=document.createElement('div');tcEl_.id='tcAp';cv.after(tcEl_);
 const tcSlow=()=>1-.2*tcAp;
 function tcPress(dt){let k=0,near=null;if(FIGHT())for(const b of BOARS)if(b.tc&&b.st!=='dead'){const d=b.st==='tk'?150:Math.hypot(b.x-P.x,b.y-P.y),v=plKin(b)?0:Math.max(0,Math.min(1,(660+70*(b.tg||0)-d)/360));if(v>k){k=v;near=b}
-  for(const o of BOARS)if(!o.tc&&!o.ev&&!o.di&&!o.boss&&tcSp(o)!==tcSp(b)&&!o.guard&&(o.st==='idle'||o.st==='move')&&!(b.yt==='qua'&&o.g===b.g)){const dx=o.x-b.x,dy=o.y-b.y,q=Math.hypot(dx,dy);if(q<360+45*(b.tg||0)&&q>1){o.st='move';o.tm=.6;o.wx=dx/q;o.wy=dy/q;tcMove(o,o.x+dx/q*100,o.y+dy/q*100,95,dt)}}}
+  for(const o of BOARS)if(!o.tc&&!o.ma&&!o.ev&&!o.di&&!o.boss&&tcSp(o)!==tcSp(b)&&!o.guard&&(o.st==='idle'||o.st==='move')&&!(b.yt==='qua'&&o.g===b.g)){const dx=o.x-b.x,dy=o.y-b.y,q=Math.hypot(dx,dy);if(q<360+45*(b.tg||0)&&q>1){o.st='move';o.tm=.6;o.wx=dx/q;o.wy=dy/q;tcMove(o,o.x+dx/q*100,o.y+dy/q*100,95,dt)}}}
  if(P.ko>0)k=0;tcAura=near;tcAp+=(k-tcAp)*Math.min(1,dt*2.5);if(tcAp<.01)tcAp=0;if(k>.12&&!tcApOn){tcApOn=1;floats.push({x:P.x,y:P.y-170,t:1.8,s:'Uy áp Trúc Cơ! Hít thở khó khăn…',c:'#ffb0a0',big:1});SFX.play('grunt')}else if(!k)tcApOn=0;
  const o=(tcAp*.9*(.92+.08*Math.sin(t0*2.2))).toFixed(2);if(tcEl_._o!==o){tcEl_._o=o;tcEl_.style.opacity=o;tcEl_.style.display=o==='0.00'?'none':'block'}}
 {const _m=updateMinimap;updateMinimap=function(dt){if(started){tcSec+=dt;if(tcSec>=1){tcSec=0;tcTick1();tcRestore()}tcPress(dt)}tcWorld(dt);_m(dt)}}
@@ -165,7 +166,7 @@ function drawSoi2(b){const r=b.dir==='down'?0:b.dir==='up'?1:2,k=b.tt0?1-b.tt/b.
  banner.s='Hạ được '+TCN[tcSp(b)]+'!';banner.t=3.5;shake(8,.5)}}
 // ===== lưu: con đã Trúc Cơ và kén đang ngủ =====
 // [cảnh, loài, x, y, 1, % máu, 12] đã Trúc Cơ · [cảnh, loài, x, y, 0, giây còn lại, tầng, linh dược đã ăn] kén · gọi từ save.js
-function tcSaveOut(){const L=tcPend.slice();for(const s of TC_SC)for(const b of tcArr(s)){if(b.st==='dead')continue;if(b.tc)L.push([s,tcSp(b),Math.round(b.x),Math.round(b.y),1,Math.round(b.hp/b.max*100),12,...ltSaveX(b)]);else if(b.ev&&b.ev.k==='ken')L.push([s,tcSp(b),Math.round(b.x),Math.round(b.y),0,Math.max(1,Math.round(b.ev.T-b.ev.t)),b.lv,b.ev.id||''])}return L.slice(0,14)}
+function tcSaveOut(){const L=tcPend.slice();for(const s of TC_SC)for(const b of tcArrAll(s)){if(b.st==='dead')continue;if(b.tc)L.push([s,tcSp(b),Math.round(b.x),Math.round(b.y),1,Math.round(b.hp/b.max*100),12,...ltSaveX(b)]);else if(b.ev&&b.ev.k==='ken')L.push([s,tcSp(b),Math.round(b.x),Math.round(b.y),0,Math.max(1,Math.round(b.ev.T-b.ev.t)),b.lv,b.ev.id||''])}return L.slice(0,14)}
 function tcSaveIn(L){tcPend=(Array.isArray(L)?L:[]).filter(a=>Array.isArray(a)&&TC_SC.includes(a[0])&&Object.keys(TCN).includes(a[1])&&isFinite(a[2])&&isFinite(a[3])).slice(0,14)}
 function tcMake(sp,x,y,s){let b;if(sp==='heo'||sp==='soi'||sp==='da'){b=Object.assign(newBoar(x,y),{hx:x,hy:y,solo:1});if(sp==='da')Object.assign(b,{rock:1,la:5,lb:6});if(sp==='soi'){b.wolf=1;b.lead=1;b.pk={side:0,m:[b],buff:0,howlCd:0,rot:0,hx:x,hy:y}}setBoarLv(b,12);BOARS.push(b)}
  else{const g={ar:'',m:[],one:1};YG.push(g);yFill(g,sp,x,y,12);b=g.m[0];if(sp==='qua')b.x=x,b.y=y}return b}
