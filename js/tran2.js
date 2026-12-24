@@ -40,7 +40,7 @@ TRK.kim={
   b.x=q[0];b.y=q[1];if(b.kb>0)b.kb=0;if(!(b.kiT>t0)){b.kiT=t0+.5;trGon(f,a)}
   if(hard){b.st='chase';b.cd=Math.max(b.cd||0,.9);b.jz=0;if(!b.tc)b.stun=Math.max(b.stun||0,.45);trDmg(f,b,b.atk*.6);if(ltNear(b,700))SFX.play('hitH')}else if(!/^(idle|move|hide)$/.test(b.st))f.pw=(f.pw||0)+b.atk*.22*dt;return true},
  ground(f,o){trNen(f,o,.16,1.1)},
- items(f,o){o.push({y:f.cy+f.R*TR_EK+4,f:()=>{const im=trLon(f.hp<f.hm*.35?1:0,f.c),D=T2.dome,e=1-(1-f.on)**3,S=f.R*1.05/D.r*(.55+.45*e);if(im){ctx.save();ctx.globalAlpha*=f.on*Math.min(1,.5+.07*Math.sin(f.t*2.2)+(f.sh>0?.34:0));const u=im.height*D.cy,H=S*D.cy*T2.cao;ctx.drawImage(im,0,0,im.width,u,f.cx-S*D.cx,f.cy-H,S,H);ctx.drawImage(im,0,u,im.width,im.height-u,f.cx-S*D.cx,f.cy,S,S*(1-D.cy));ctx.restore()}
+ items(f,o){o.push({y:f.cy+f.R*TR_EK+4,f:()=>{const im=trLon(f.hp<f.hm*.35?1:0,f.c),D=T2.dome,e=1-(1-f.on)**3,S=f.R*1.05/D.r*(.55+.45*e);if(im){ctx.save();ctx.globalAlpha*=f.on*Math.min(1,.62+.07*Math.sin(f.t*2.2)+(f.sh>0?.3:0));const u=im.height*D.cy,H=S*D.cy*T2.cao;ctx.drawImage(im,0,0,im.width,u,f.cx-S*D.cx,f.cy-H,S,H);ctx.drawImage(im,0,u,im.width,im.height-u,f.cx-S*D.cx,f.cy,S,S*(1-D.cy));ctx.restore()}
    for(const w of f.W){const sn=Math.sin(w.a);tr2Fx(6,Math.min(3,Math.floor(w.t/.1)),'#fff0b4',f.cx+Math.cos(w.a)*f.R*.93,f.cy+sn*f.R*.93*TR_EK-(sn<0?f.R*.4:36),150,1-w.t*1.7,.5)}}})}};
 {const _h=hurtPlayer;hurtPlayer=function(d,x,y){if(!LTS.o&&AO.sw!==1&&P.ko<=0){const f=trDome(),b=B;if(f&&b&&b.st&&trFlat(f,b.x,b.y)>=f.R*.97){trDmg(f,b,d);trGon(f,trGoc(f,b.x,b.y));if(!(f.sT>t0)){f.sT=t0+.12;SFX.play('hit')}return}}return _h(d,x,y)}}
 {const _w=plWeb;plWeb=function(...a){if(!LTS.o&&trDome())return;_w(...a)}}{const _d=plDot;plDot=function(...a){if(!LTS.o&&trDome())return;_d(...a)}}
