@@ -61,7 +61,7 @@ function yWorld(dt){
   if(z.tk<=0&&P.ko<=0&&!dashInv()&&inOv(P.x,P.y,z.x,z.y,yR[z.k],.62)){z.tk=.5;plDot(z.k,z.k==='doc'?2.5:1.6,z.b.atk*(z.k==='doc'?.1:.13))}}}
 const yMark=(x,y,r,k,c='255,70,40')=>{ctx.save();ctx.fillStyle='rgba('+c+',.16)';ctx.beginPath();ctx.ellipse(x,y,r,r*.62,0,0,7);ctx.fill();ctx.fillStyle='rgba('+c+',.3)';ctx.beginPath();ctx.ellipse(x,y,r*k,r*.62*k,0,0,7);ctx.fill();ctx.strokeStyle='rgba('+c+',.8)';ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(x,y,r,r*.62,0,0,7);ctx.stroke();ctx.restore()};
 function yWeb(x,y,S,a,rot=0,f=.62){const im=YT.nhen.im;if(!im.complete||a<=0)return;ctx.save();ctx.globalAlpha=a;ctx.translate(x,y);ctx.scale(1,f);ctx.rotate(rot);ctx.drawImage(im,2*YC,7*YC,YC,YC,-S/2,-S/2,S,S);ctx.restore()}
-function yZig(x0,y0,x1,y1,a,w,sd){const n=Math.max(3,Math.round(Math.hypot(x1-x0,y1-y0)/26)),L=Math.hypot(x1-x0,y1-y0)||1,nx=-(y1-y0)/L,ny=(x1-x0)/L;ctx.save();ctx.globalCompositeOperation='lighter';ctx.lineJoin='round';
+function yZig(x0,y0,x1,y1,a,w,sd){const n=Math.max(3,Math.round(Math.hypot(x1-x0,y1-y0)/26)),L=Math.hypot(x1-x0,y1-y0)||1,nx=-(y1-y0)/L,ny=(x1-x0)/L;ctx.save();ctx.globalCompositeOperation='lighter';ctx.lineJoin=ctx.lineCap='round';
  ctx.beginPath();ctx.moveTo(x0,y0);for(let i=1;i<n;i++){const o=((Math.sin(i*12.9+sd*7.3)*43758.5)%1)*19;ctx.lineTo(x0+(x1-x0)*i/n+nx*o,y0+(y1-y0)*i/n+ny*o)}ctx.lineTo(x1,y1);
  for(const [c,l] of [['rgba(140,70,255,'+a*.35+')',w*4],['rgba(180,110,255,'+a*.75+')',w*2],['rgba(250,235,255,'+a+')',w]]){ctx.strokeStyle=c;ctx.lineWidth=l;ctx.stroke()}ctx.restore()}
 {const _g=drawKPGround;drawKPGround=function(){
