@@ -362,7 +362,8 @@ async function soTraLoi(ok){const c=soTH.cho;soTH.cho=null;$('soMoi').hidden=tru
  if(!ok){soThu(c.r.uid,{k:'tuchoi',n:c.n});return}
  if(!c.r.G)await soNapHS(c.r,1);
  if(!soRanh()||!soTuoi(c.r)||!c.r.G||Math.hypot(c.r.v.x-P.x,c.r.v.y-P.y)>DU_XA*1.4){toast('Lúc này chưa so tài được');soThu(c.r.uid,{k:'ban',n:c.n});return}
- PH_S.hsT=-9e9;soPhat();soThu(c.r.uid,{k:'nhan',n:c.n});duBatDau(c.r,c.m,c.n)}
+ PH_S.hsT=-9e9;soPhat();soThu(c.r.uid,{k:'nhan',n:c.n});duBatDau(c.r,c.m,c.n);
+ for(const t of [1500,3200])setTimeout(()=>{if(DU&&DU.n===c.n&&!DU.xong&&!(c.r.v&&c.r.v.dau))soThu(c.r.uid,{k:'nhan',n:c.n})},t)}   // thư nhận đấu bị lạc: gửi lại, bên kia đã vào trận thì bỏ qua
 // ===== giao diện =====
 {const d=document.createElement('div');d.innerHTML=`<div id="soThe" class="sohop" hidden><button class="sox" aria-label="Đóng">✕</button><b id="soTen"></b><small id="soTa"></small><div class="sohg"><button data-m="0">⚔️ Chỉ số thật</button><button data-m="1">⚖️ Ngang cấp</button></div></div>
 <div id="soMoi" class="sohop" hidden><b id="soMTen"></b><small id="soMTa"></small><div class="sohg"><button data-r="0" class="phu">Từ chối</button><button data-r="1">Nhận đấu</button></div></div>
