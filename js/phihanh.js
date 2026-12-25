@@ -18,7 +18,7 @@ const pkHao=()=>{const k=pkCo();return (k?k.mp:PK_MP)*(P.run?2:1)};
 const pkCho=()=>started&&P.lv>12&&(scene==='wild'||scene==='dam')&&!FD.to&&!DU&&!DKP.st,pkBay=()=>P.fly?1:0;
 const pkB=document.createElement('button');pkB.id='bay';pkB.hidden=true;pkB.setAttribute('aria-label','Ngự kiếm phi hành');pkB.innerHTML='<i></i><b class="nb">Ngự kiếm</b>';document.getElementById('run').after(pkB);
 function pkLen(){if(!pkCho())return;if(!pkCo()){toast('Cần một thanh kiếm: trang bị kiếm trên tay, hoặc đặt vào ô Phi Hành');return}if(P.flk>0){toast('Vừa rơi kiếm, chờ '+Math.ceil(P.flk)+' giây');return}if(P.lock||P.ko>0||P.hurt>0||P.ks||P.atk>0||P.skill>0||P.webT>0||typeof phuUnder==='function'&&phuUnder())return;if(P.mp<PK_MP*3){toast('Không đủ Linh Khí để ngự kiếm');return}
- setMed(0);P.fly=1;P.flh=P.flh||0;P.flA=0;P.moving=false;SFX.play('dash');dust(P.x,P.y-2,12,0,0,95,1.2)}
+ setMed(0);P.fly=1;P.flh=P.flh||0;P.flA=0;P.moving=false;SFX.play('dash');dkpFx('ngu-kiem',2,P.x,P.y+6,210,.78,[.13,.17,.17,.3]);dust(P.x,P.y-2,8,0,0,95,1.2)}
 // chỗ đáp gần nhất đứng được
 function pkCho2(x,y){if(walkOK(x,y))return [x,y];for(let r=16;r<1200;r+=16)for(let i=0;i<20;i++){const a=i/20*6.2832+r,u=x+Math.cos(a)*r,v=y+Math.sin(a)*r;if(u>20&&v>20&&u<W-20&&v<H-20&&walkOK(u,v))return [u,v]}return null}
 function pkXuong(roi){if(!P.fly)return;const q=pkCho2(P.x,P.y);P.fly=0;P.flg=q&&(q[0]!==P.x||q[1]!==P.y)?q:null;if(roi){P.flk=PK_ROI;floats.push({x:P.x,y:P.y-170,t:1.3,s:'Rơi kiếm!',c:'#ff9a7a',big:1});shake(4,.25)}}
@@ -26,9 +26,9 @@ const pkTren=()=>(P.flh||0)>.45;
 tapBtn(pkB,()=>{P.fly?pkXuong():pkLen()});
 const pkRL=document.querySelector('#run .nb');
 function pkTick(dt){
- const cho=pkCho();setHid(pkB,!cho);pkB.classList.toggle('on',!!P.fly);if(pkRL)setTxt(pkRL,P.fly?'Nhanh':'Chạy');if(P.flk>0)P.flk-=dt;
+ const cho=pkCho();setHid(pkB,!cho);if(cho)tcI('ngu-kiem');pkB.classList.toggle('on',!!P.fly);if(pkRL)setTxt(pkRL,P.fly?'Nhanh':'Chạy');if(P.flk>0)P.flk-=dt;
  if(P.fly){if(!cho||!pkCo()||P.lock||P.ko>0)pkXuong(P.ko>0);else{P.mp=Math.max(0,P.mp-pkHao()*dt);P.khT=Math.max(P.khT||0,0);if(P.mp<=0){toast('Cạn Linh Khí, phải đáp xuống');pkXuong()}}}
- if(P.fly){const a=P.flA||0;P.flA=a+dt;if(a<.12&&P.flA>=.12)SFX.play('swing',1.3);if(a<PK_DEN&&P.flA>=PK_DEN){const c=pkCo(),y=P.y-PK_CAO;kpWave(P.x,y+4,74,c.mau,{lw:7});kpBurst('tan',P.x,y+2,10,190,{r:30});SFX.play('perfect')}P.flh=Math.min(1,(P.flh||0)+dt*2.6)}
+ if(P.fly){const a=P.flA||0;P.flA=a+dt;if(a<.12&&P.flA>=.12)SFX.play('swing',1.3);if(a<PK_DEN&&P.flA>=PK_DEN){const c=pkCo(),y=P.y-PK_CAO;dkpFx('ngu-kiem',0,P.x,y+10,190,.57,[.08,.13,.18,.24]);kpWave(P.x,y+4,64,c.mau,{lw:4});SFX.play('perfect')}P.flh=Math.min(1,(P.flh||0)+dt*2.6)}
  else if(P.flh>0){if(P.flg){const [x,y]=P.flg,d=Math.hypot(x-P.x,y-P.y),m=700*dt;P.moving=false;if(d<=m){P.x=x;P.y=y;P.flg=null}else{P.x+=(x-P.x)/d*m;P.y+=(y-P.y)/d*m}P.flh=Math.max(.3,P.flh-dt)}else P.flh=Math.max(0,P.flh-dt*(P.flk>0?5:3));if(!P.flh){dust(P.x,P.y-2,9,0,0,80,1.1);SFX.play('step')}}
  if(P.fly&&P.moving&&Math.random()<dt*26){const u=V[P.dir]||[0,1];spark(P.x-u[0]*34+(Math.random()-.5)*10,P.y-PK_CAO*P.flh+8-u[1]*16,pkCo().mau,P.run?2:1,26,.7,0)}}
 {const _=updateFx;updateFx=function(dt){_(dt);if(!SG)pkTick(dt)}}
@@ -44,6 +44,18 @@ const pkChan=()=>{if(!(P.fly||P.flh>0)||SG)return false;if(P.fly){pkXuong()}retu
 {const _=yHit;yHit=function(b,...a){if(!SG&&pkTren()&&!YFLY[b.yt]&&!LTS.o)return 0;return _(b,...a)}}
 {const _=hurtPlayer;hurtPlayer=function(d,x,y){if(SG||!pkTren()||LTS.o)return _(d,x,y);if(!PX.aoe&&B&&FIGHT()&&!YFLY[B.yt]&&!B.ng)return;const h=P.hp;_(d,x,y);if(P.hp<h)pkXuong(1)}}
 // ===== vẽ =====
+// dáng ngự kiếm, 5 góc nhìn × 3 hàng (nhảy lên, gió 1, gió 2): p8-bay5 chắp tay sau lưng, p8-bayk5 một tay cầm vũ khí (ảnh để nắm tay trống, vũ khí ghép vào)
+P8IMG.bay5=loadImg('sprites/p8-bay5.webp');P8IMG.bayk5=loadImg('sprites/p8-bayk5.webp');
+const PK_TAY=[[-55,-82],[-37,-82],[2,-77],[54,-81],[57,-82]],PK_GK=[2.05,2.35,2.75,.75,.95],PK_GT=[-1.95,-2.05,-2.15,-1.2,-1.1];   // chỗ nắm tay; góc kiếm (mũi chúc ra sau), góc thương (mũi hướng lên)
+function pkNguoi(x,y,sx,sy){
+ if(P.atk>0||P.ks||P.rec>0||P.skill>0||P.hurt>0||P.ko>0||P.dash>0||P.blood>0||P.phc||P.phg)return false;
+ const cam=P.weapon&&P8K,im=P8IMG[cam?'bayk5':'bay5'];if(!im.naturalWidth)return false;const c=P8C5[P.dir],s=SH/CH,w=320,bay=P.fly||P.flT,r=!bay||P.flA<PK_DEN?0:1+(Math.floor(t0*(P.moving?P.run?9:6:2.6))%2);
+ ctx.save();ctx.translate(x,y);if(D8_LEFT[P.dir])ctx.scale(-1,1);ctx.scale(sx*s,sy*s);
+ if(P.moving&&c>0&&c<4){ctx.rotate(P.run?.1:.05)}   // hơi đổ người theo hướng bay
+ const ve=()=>ctx.drawImage(im,c*w,r*P8H,w,P8H,-w/2,-P8B,w,P8H);
+ if(!cam)ve();else{const [hx,hy]=PK_TAY[c],th=wType()==='thuong',vk=()=>{if(th){const a=PK_GT[c];p8Line(P8K,hx-Math.cos(a)*120,hy-Math.sin(a)*120,a,310)}else{const a=PK_GK[c];p8Line(P8K,hx-Math.cos(a)*15,hy-Math.sin(a)*15,a,172)}};
+  ve();vk();ctx.save();ctx.beginPath();ctx.ellipse(hx,hy,13,12,0,0,7);ctx.clip();ve();ctx.restore()}
+ ctx.restore();return true}
 function pkZ(){const h=P.flh||0;if(!(h>0))return 0;const e=h*h*(3-2*h),a=P.flA||0;let z=PK_CAO*e;if(P.fly||a>0&&P.flT){if(a<PK_DEN)z+=30*Math.sin(Math.min(1,a/PK_DEN)*Math.PI);else if(a<PK_DEN+.28)z-=9*Math.sin((a-PK_DEN)/.28*Math.PI);else z+=Math.sin((a-PK_DEN-.28)*2.6)*3}return z}   // độ cao đang bay
 const pkNang=f=>{const z=pkZ();if(!z)return f();ctx.save();ctx.translate(0,-z);f();ctx.restore()};
 {const _=sprite;sprite=function(x,y,f,bob,sx,sy){const h=P.flh||0;if(!(h>0)||P.ko>0)return _(x,y,f,bob,sx,sy);
@@ -58,7 +70,7 @@ const pkNang=f=>{const z=pkZ();if(!z)return f();ctx.save();ctx.translate(0,-z);f
   const w=a/PK_DEN,p=at(w),o=at(w-.05),n=Math.max(0,(w-.82)/.18),g=Math.atan2(p[1]-o[1],p[0]-o[0]);let d=A-g;d=Math.atan2(Math.sin(d),Math.cos(d));
   const ve=()=>{for(let i=0;i<9;i++)vet(at(w-.05*(i+1)),at(w-.05*i),13-i*1.3,['cc','b4','9c','84','6c','54','3c','28','14'][i],1);kiem(p[0],p[1],g+d*n,.75+.25*w,Math.min(1,a*9))};
   if(p[1]>y-z-6)ve();else sau=ve}
- else{const lx=x,ly=len?y-zk-(z-zk)*.85+2:y-z+2;if(mv){const L=P.run?120:64;vet([lx-u[0]*L,ly-u[1]*L*.6],[lx,ly],11,'aa')}
+ else{const lx=x,ly=len?y-zk-(z-zk)*.85+2:y-z+2;if(mv){const L=P.run?120:64,q=t0*(P.run?12:8),c0=[0,1,2,1][(q|0)%4],Z=P.run?230:165;vet([lx-u[0]*L,ly-u[1]*L*.6],[lx,ly],9,'88');ctx.save();ctx.translate(lx,ly);ctx.scale(1,.72);ctx.rotate(A);tcO('ngu-kiem',P.run?0:c0,1,0,0,Z,.8,.5,P.run?.6+.2*Math.sin(t0*30):.62);ctx.restore()}
   if(!len&&k.tay)kiem(x+(1-e)*u[0]*12,ly-(1-e)*46,A-(1-e)*2.4,.5+.5*e,Math.min(1,e*3));else kiem(lx,ly,A,len?1:.6+.4*e,len?1:Math.min(1,e*2.5))}
-  const wp=P.weapon,wk=P8K;if(k.tay&&h>.12){P.weapon=null;P8K=null}P.moving=false;P.bongTat=1;try{_(x,y-z,f,0,sx,sy)}finally{P.weapon=wp;P8K=wk;P.moving=mv;P.bongTat=0}if(sau)sau()}}
+  const wp=P.weapon,wk=P8K;if(k.tay&&h>.12){P.weapon=null;P8K=null}P.moving=false;P.bongTat=1;try{if(!pkNguoi(x,y-z,sx,sy))_(x,y-z,f,0,sx,sy)}finally{P.weapon=wp;P8K=wk;P.moving=mv;P.bongTat=0}if(sau)sau()}}
 pkB.style.setProperty('--bay','url('+ITEMS['phi-kiem-1'].icon+')');

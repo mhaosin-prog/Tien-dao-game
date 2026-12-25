@@ -108,7 +108,7 @@ let soThay=[];
 function gDi(v,dt,dau){   // chạy trong bóng: bước theo vị trí mạng, đang lao bằng chiêu thì chỉ nắn nhẹ
  const dx=v.x-P.x,dy=v.y-P.y,d=Math.hypot(dx,dy),lao=P.dash>0||P.ks;
  if(d>260){P.x=v.x;P.y=v.y}else if(d>.5){const k=Math.min(1,dt*(lao?2.5:11));P.x+=dx*k;P.y+=dy*k}
- P.moving=!!(v.f&1)&&!lao&&P.atk<=0;P.run=!!(v.f&2);if(!lao&&P.atk<=0)P.dir=v.dir;P.med=v.f&4?1:0;P.ko=v.f&8?1.5:0;P.an=v.f&64;P.flT=v.f&256?1:0;P.flA=P.flT?(P.flA||0)+dt:0;P.flh=Math.max(0,Math.min(1,(P.flh||0)+(v.f&256?2.6:-3)*dt));
+ P.moving=!!(v.f&1)&&!lao&&P.atk<=0;P.run=!!(v.f&2);if(!lao&&P.atk<=0)P.dir=v.dir;P.med=v.f&4?1:0;P.ko=v.f&8?1.5:0;P.an=v.f&64;{const cu=P.flT;P.flT=v.f&256?1:0;if(P.flT&&!cu)dkpFx('ngu-kiem',2,P.x,P.y+6,210,.78,[.13,.17,.17,.3])}P.flA=P.flT?(P.flA||0)+dt:0;P.flh=Math.max(0,Math.min(1,(P.flh||0)+(v.f&256?2.6:-3)*dt));
  let dk=0;for(const k of v.el)if(!EL[k]){EL[k]=1;dk|=k==='kim'}for(const k in EL)if(!v.el.includes(k)){delete EL[k];dk|=k==='kim'}if(dk)refreshStats();
  if(dau&&!P.bang){let q=0;for(const k of v.dan)if(!BUFF[k]){q=1}for(const k in BUFF)if(DU_DAN.has(k)&&!v.dan.includes(k)){delete BUFF[k];q=1}for(const k of v.dan)BUFF[k]=9;if(q)refreshStats()}
  if(!dau){P.hp=v.hp;ST.hp=Math.max(1,v.max)}}
