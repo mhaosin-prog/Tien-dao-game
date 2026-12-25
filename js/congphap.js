@@ -252,7 +252,7 @@ function kpEvent(K,d){   // thời điểm ra đòn của từng chiêu
 const KP_REACH={'am-anh':55,'loi-hoa':80,'son-ha':120,'thiet-quyen':60,'co-so-kiem':70,'luu-van':80,'thiet-thuong':120,'hoanh-tao':110,'hau-tho':70,'phan-thien':110,'han-suong':110,'quy-thuy':140};
 const KP_EV={'thiet-quyen':[.14,.36,.58],'khai-son':[.3],'manh-ho':[.4],'co-so-kiem':[.16,.4,.62],'pha-phong':[],'luu-van':[.25,.55],'thiet-thuong':[.16,.4,.62],'hoanh-tao':[.32],'phi-thuong':[.3],'hau-tho':[.45],'loi-quang':[],'phan-thien':[.3],'bon-loi':[],'han-suong':[.32],'quy-thuy':[.25,.78],'am-anh':[.15,.25,.35,.45,.55,.65,.75,.85,.95,1.05,1.15,1.25],'loi-hoa':[.55],'thien-loi':[.35,.6,.75,.9,1.05,1.2],'bang-phong':[.3],'hoa-long':[.3],'son-ha':[.4]};
 function updateKP(dt){
- for(const k in KCD)if(KCD[k]>0)KCD[k]=Math.max(0,KCD[k]-dt*(BUFF['thong-mach']?1.3:1));   // Thông Mạch Đan: hồi chiêu nhanh 30%
+ for(const k in KCD)if(KCD[k]>0)KCD[k]=Math.max(0,KCD[k]-dt*(BUFF['van-phap']?1.45:BUFF['thong-mach']?1.3:1));   // Thông Mạch Đan: hồi chiêu nhanh 30%
  if(KULT>0)KULT=Math.max(0,KULT-dt);
  const K=P.ks;
  if(K){

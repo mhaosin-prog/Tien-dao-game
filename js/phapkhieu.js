@@ -35,7 +35,8 @@ const khTim=d=>{const L=khNut();if(!L.length)return -1;const k=L.indexOf(KHW.sel
 // phát tán linh khí. Thiên tài đã đủ điều kiện thì khiếu ẩn cộng hưởng trước
 const khAnCho=()=>[99,100].find(i=>khAn(i)&&!khMo(i));
 function khPhat(){if(KHW.fx)return;const o=khS(),an=khAnCho();if(khSo()>=KH_CAP[P.lv-13]&&an===undefined)return;if(P.mp<khPhi()){toast('Cần '+khVN(khPhi())+' Linh Khí để phát tán. Ngồi tu luyện để hồi');return}
- let i=an;if(i===undefined||o.h===i){const L=[];if(khSo()<KH_CAP[P.lv-13])for(let k=0;k<99;k++)if(!khThay(k))L.push(k);if(L.length)i=L[(Math.random()*L.length)|0];else if(i===undefined){toast('Mọi khiếu còn lại đều đã hiện');return}}
+ let i=an;if(i===undefined||o.h===i){const L=[];if(khSo()<KH_CAP[P.lv-13])for(let k=0;k<99;k++)if(!khThay(k))L.push(k);if(L.length)i=L[(Math.random()*L.length)|0];else if(i===undefined){toast('Mọi khiếu còn lại đều đã hiện');return}
+  if(i<99&&BUFF['cam-khieu']){const C=L.filter(k=>khLoai()[k][0]>=2);if(C.length)i=C[(Math.random()*C.length)|0];delete BUFF['cam-khieu']}}   // Cảm Khiếu Đan
  P.mp-=khPhi();o.h=-1;KHW.sel=-1;KHW.fx={k:'do',i,t:0};KHW.hat.length=KHW.khi.length=0;khR.classList.add('ban');toastEl.style.opacity=0;SFX.play('voidOpen')}
 const khKeo=f=>{const T=Math.floor(P.exp);KHW.amt=Math.max(Math.min(KH_IT,T),Math.min(T,Math.round(T*f/10)*10))};
 function khVe(){const o=khS(),n=khSo(),cap=KH_CAP[P.lv-13],K=khTong(),D=ST.kd||0,c=khTiLe(),chua=1-c[0]-c[1]-c[2];
@@ -52,7 +53,7 @@ function khVe(){const o=khS(),n=khSo(),cap=KH_CAP[P.lv-13],K=khTong(),D=ST.kd||0
 khR.addEventListener('input',e=>{if(e.target.type==='range'){KHW.amt=Math.min(Math.floor(P.exp),+e.target.value+(e.target.max-e.target.value<10?10:0));$('khAm').textContent=khVN(KHW.amt)+' / '+khVN(P.exp)+' tu vi'}});
 khP.addEventListener('pointerdown',e=>e.stopPropagation());khP.querySelector('.khx').addEventListener('click',khDong);
 khR.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||KHW.fx)return;const d=b.dataset;
- if(d.p){if(d.p==='du')KHW.amt=Math.max(Math.min(KH_IT,Math.floor(P.exp)),Math.min(Math.floor(P.exp),Math.ceil(khCan(KHW.sel)-(khS().n[KHW.sel]||0))));else khKeo(+d.p);khVe();return}
+ if(d.p){if(d.p==='du')KHW.amt=Math.max(Math.min(KH_IT,Math.floor(P.exp)),Math.min(Math.floor(P.exp),Math.ceil((khCan(KHW.sel)-(khS().n[KHW.sel]||0))/khHe())));else khKeo(+d.p);khVe();return}
  if(d.c!==undefined){const t=KHW.tam,i=+d.c,v=Math.round((t[i]+.05*d.d)*100)/100,s=t[0]+t[1]+t[2]-t[i];if(v<0)return;if(v>KH_MAX+.001){toast('Mỗi chỉ số tối đa 50% số điểm');return}if(s+v>1.001){toast('Đã chia hết 100%');return}t[i]=v;khVe();return}
  switch(d.a){case 'truoc':KHW.sel=khTim(-1);khVe();break;case 'sau':KHW.sel=khTim(1);khVe();break;case 'do':khPhat();break;case 'danh':khDanh();break;case 'chia':if(!ST.kd){toast('Mở được pháp khiếu rồi mới có điểm');break}KHW.tam=khTiLe();KHW.che='chia';khVe();break;case 'thoi':KHW.che='';khVe();break;
   case 'chot':{const o=khS(),t=KHW.tam,c=khTiLe();if(t.every((v,i)=>Math.abs(v-c[i])<.001)){KHW.che='';khVe();break}const them=t.every((v,i)=>v>=c[i]-.001);   // chỉ chia thêm phần còn trống thì không mất phí
@@ -60,15 +61,16 @@ khR.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||KHW.f
 khCv.addEventListener('pointerdown',e=>{if(KHW.fx||KHW.che)return;const r=khCv.getBoundingClientRect(),x=(e.clientX-r.left-KHW.ox)/KHW.k-100,y=(e.clientY-r.top-KHW.oy)/KHW.k;let b=-1,m=13;for(let i=0;i<101;i++){if(!khThay(i))continue;const d=Math.hypot(KH_D[i][0]-x,KH_D[i][1]-y);if(d<m){m=d;b=i}}if(b>=0){KHW.sel=b;SFX.play('step');khVe()}});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!khP.hidden)khDong()});
 // ===== xung kích =====
+const khHe=()=>BUFF['khai-khieu']?1.3:1;
 function khDanh(){const i=KHW.sel,o=khS(),T=Math.floor(P.exp),a=Math.min(T,KHW.amt);if(khMo(i)||KHW.fx)return;if(a<KH_IT){toast('Cần ít nhất '+KH_IT+' tu vi');return}if(i<99&&khSo()>=KH_CAP[P.lv-13])return;
- const can=khCan(i),da=i>98?0:o.n[i]||0,e0=P.exp,biet=o.m[i]==='1';P.exp-=a;P.peak=0;let kq;
- if(da+a>=can){let hoan=da+a-can;const mot=da===0;if(mot&&i<99)hoan+=can*KH_HOAN;P.exp=Math.min(expNeed(),P.exp+Math.round(hoan));khDat(i,'2');delete o.n[i];kq={vo:1,mot,hoan:Math.round(hoan)}}
- else{khDat(i,'1');if(i<99)o.n[i]=Math.round(da+a*(1-KH_LANH));kq={vo:0,da:i<99?o.n[i]/can:0}}
- if(o.h===i&&(kq.vo||i<99))o.h=-1;refreshStats();saveNow();KHW.fx={k:'danh',i,t:0,a,kq,e0,biet,nu0:da/can,luc:Math.min(1,.4+a/can*.6)};KHW.hat.length=KHW.giot.length=0;khR.classList.add('ban');toastEl.style.opacity=0;SFX.play('absorb')}
+ const can=khCan(i),da=i>98?0:o.n[i]||0,e0=P.exp,biet=o.m[i]==='1',he=khHe(),sp=a*he;delete BUFF['khai-khieu'];P.exp-=a;P.peak=0;let kq;   // sp: sức phá, bằng tu vi đổ ra trừ khi có Khai Khiếu Đan
+ if(da+sp>=can){let hoan=(da+sp-can)/he;const mot=da===0;if(mot&&i<99)hoan+=can*KH_HOAN;P.exp=Math.min(expNeed(),P.exp+Math.round(hoan));khDat(i,'2');delete o.n[i];kq={vo:1,mot,hoan:Math.round(hoan)}}
+ else{khDat(i,'1');if(i<99)o.n[i]=Math.round(da+sp*(1-(BUFF['co-khieu']?0:KH_LANH)));kq={vo:0,da:i<99?o.n[i]/can:0}}
+ if(o.h===i&&(kq.vo||i<99))o.h=-1;refreshStats();saveNow();KHW.fx={k:'danh',i,t:0,a:sp,chi:a,kq,e0,biet,nu0:da/can,luc:Math.min(1,.4+sp/can*.6)};KHW.hat.length=KHW.giot.length=0;khR.classList.add('ban');toastEl.style.opacity=0;SFX.play('absorb')}
 function khXong(){const f=KHW.fx;KHW.fx=null;khR.classList.remove('ban');
  if(f.k==='do'){khS().h=f.i;KHW.sel=f.i;khKeo(.25);khVe();saveNow();if(f.i>98)toast(f.i===99?'Giữa mi tâm hiện ra một giới bích vô hình…':'Giữa ngực, linh hồn và thân thể cùng rung động…');return}
  const n=khSo();if(f.kq.vo){const an=f.i>98;toast(an?KH_AN[f.i].n+' khai mở! '+KH_AN[f.i].d:(f.kq.mot?'Nhất kích phá khiếu! ':'Khai khiếu thành công. ')+(f.kq.hoan?'Hoàn lại '+khVN(f.kq.hoan)+' tu vi':''));if(n===99&&!an){banner.s='Cửu Thập Cửu Khiếu viên mãn';banner.t=4;SFX.play('grand')}KHW.sel=-1}
- else toast(f.i>98?'Giới bích không hề suy suyển, tu vi tan hết':'Giới bích nứt '+Math.round(f.kq.da*100)+'%, đã tự lành một phần');khKeo(.25);khVe();charPanel.refresh()}
+ else toast(f.i>98?'Giới bích không hề suy suyển, tu vi tan hết':'Giới bích nứt '+Math.round(f.kq.da*100)+'%'+(BUFF['co-khieu']?', vết nứt giữ nguyên':', đã tự lành một phần'));khKeo(.25);khVe();charPanel.refresh()}
 // đường linh lực từ đan điền tới khiếu, đi trong thân
 function khDuong(i){const [x,y]=KH_D[i],a=Math.abs(x),s=x<0?-1:1,p=[[0,172]];if(y<168&&a<30)p.push([x*.25,Math.max(y+14,(172+y)/2)]);else if(y<150)p.push([0,130],[s*12,92],[s*34,90]);else if(y>=168)p.push([s*14,184],[s*Math.min(a*.7,60),y>195?200:190]);else p.push([s*8,150]);p.push([x,y]);return p}
 function khCat(p,u){const L=[];let T=0;for(let i=1;i<p.length;i++){const d=Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]);L.push(d);T+=d}let q=u*T;for(let i=0;i<L.length;i++){if(q<=L[i]||i===L.length-1){const k=Math.min(1,q/(L[i]||1));return [p[i][0]+(p[i+1][0]-p[i][0])*k,p[i][1]+(p[i+1][1]-p[i][1])*k]}q-=L[i]}}

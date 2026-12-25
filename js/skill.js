@@ -36,7 +36,7 @@ function skillRelease(){
  if(!P.aiming)return;
  P.aiming=0;SKA.m=0;
  if(P.skill<=0)return;
- P.skill=SKT-.6;skCd=SK_CD*(BUFF['thong-mach']?.7:1);   // nhảy sang động tác vung kiếm, phóng sau .2 giây
+ P.skill=SKT-.6;skCd=SK_CD*(BUFF['van-phap']?.55:BUFF['thong-mach']?.7:1);   // nhảy sang động tác vung kiếm, phóng sau .2 giây
 }
 function fireSwords(){
  const a=P.aim,c=Math.cos(a),sn=Math.sin(a),px=-sn,py=c;

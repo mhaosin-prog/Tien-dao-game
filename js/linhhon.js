@@ -1,7 +1,7 @@
 // Linh Hồn Cảm Ứng: từ Trúc Cơ, linh hồn tự nhận ra linh dược Nhị Phẩm và Tam Phẩm quanh mình.
 // Tầm cảm ứng = Linh Hồn × 10 (Nhị Phẩm) hoặc × 20 (Tam Phẩm), đơn vị thế giới. Nê Hoàn Khiếu tăng Linh Hồn nên cũng nghe xa hơn.
 // Lần đầu nhận ra một gốc: báo hướng. Còn trong tầm mà ngoài màn hình: mũi tên quanh người. Có yêu thú tới ăn: báo và mũi tên chuyển đỏ.
-const LHC_K=[0,10,20],lhcTam=r=>ST.soul*LHC_K[r],lhcOn=()=>started&&P.lv>12&&!DU&&!DKP.st&&!P.lock&&(scene==='wild'||scene==='dam');
+const LHC_K=[0,10,20],lhcTam=r=>ST.soul*LHC_K[r]*(BUFF['thien-nhan']?2:1),lhcOn=()=>started&&P.lv>12&&!DU&&!DKP.st&&!P.lock&&(scene==='wild'||scene==='dam');
 const LHC_H=['Đông','Đông Nam','Nam','Tây Nam','Tây','Tây Bắc','Bắc','Đông Bắc'],lhcHuong=h=>LHC_H[(Math.round(Math.atan2(h.y-P.y,h.x-P.x)/(Math.PI/4))+8)%8];
 const lhcTen=h=>P.seenH[h.id]?ITEMS[h.id].name:'linh dược '+(h.rare>1?'Tam':'Nhị')+' Phẩm lạ';   // chưa từng có trong nhẫn thì chưa gọi được tên
 const LHC={L:[],s:0,cho:0,w:null,sc:''};

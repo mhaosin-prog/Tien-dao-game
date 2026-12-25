@@ -31,7 +31,7 @@ let ST=calcStats();
 const SOUL_LK=[10,14,18,26,30,34,50,54,58,72,76,80,110,130,150,180];   // Luyện Khí tầng 1–12: Sơ · Trung · Hậu · Đỉnh Phong
 const SOUL_ALC=50;   // linh hồn tối thiểu để luyện đan
 function refreshStats(){ST=calcStats();P.hp=Math.min(P.hp,ST.hp);P.mp=Math.min(P.mp||0,ST.mp)}
-const mpRate=()=>ST.mp>0?(P.med?MP_MED:MP_IDLE)*rootMult()*(typeof tpMpMul==='function'?tpMpMul():1)*(typeof kmF==='function'?1+kmF('aduy')/100:1):0;
+const mpRate=()=>ST.mp>0?(BUFF['quy-nguyen']?4:1)*(P.med?MP_MED:MP_IDLE)*rootMult()*(typeof tpMpMul==='function'?tpMpMul():1)*(typeof kmF==='function'?1+kmF('aduy')/100:1):0;
 // ===== luyện tập =====
 function trainGain(k){
  if(!P.root||P.lv<1)return;

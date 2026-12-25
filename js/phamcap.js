@@ -11,11 +11,11 @@ const pqId=(id,q)=>id+PQ_SUF[q];
 P.tox=0;P.perm={hp:0,mp:0,atk:0,def:0,spd:0,res:0,soul:0};P.pmUsed={};
 const toxCult=()=>{const t=P.tox||0;return t<20?1:Math.max(.5,1-(t-20)/160)};
 const toxEff=()=>Math.max(.5,1-(P.tox||0)/200);
-const pillTox=(it)=>it.k==='tinh-hoa'?0:PQ_TOX[it.pq==null?1:it.pq];
+const pillTox=(it)=>it.k==='tinh-hoa'||it.k==='thanh-doc'?0:PQ_TOX[it.pq==null?1:it.pq]*(it.q2?2:1);   // Nhị Phẩm dược lực mạnh, đan độc gấp đôi
 for(const base of PILLS){base.pq=1;base.sub=base.sub.concat([['Phẩm chất','Trung Phẩm'],['Đan độc','+'+pillTox(base)]]);
  for(const q of [0,2,3]){const v=Object.assign({},base,{id:pqId(base.id,q),pq:q,base:base.id,name:base.name+' · '+PQ_N[q],
    price:Math.round(base.price*PQ_SELL[q]),sell:Math.round(base.sell*PQ_SELL[q]),
-   sub:base.sub.filter(r=>r[0]!=='Phẩm chất'&&r[0]!=='Đan độc'&&r[0]!=='Giá').concat([['Phẩm chất',PQ_N[q]],['Hiệu quả','×'+String(PQ_EFF[q]).replace('.',',')],['Đan độc',q===3?'Không':'+'+(base.k==='tinh-hoa'?0:PQ_TOX[q])]]),
+   sub:base.sub.filter(r=>r[0]!=='Phẩm chất'&&r[0]!=='Đan độc'&&r[0]!=='Giá').concat([['Phẩm chất',PQ_N[q]],['Hiệu quả','×'+String(PQ_EFF[q]).replace('.',',')],['Đan độc',q===3?'Không':'+'+pillTox({k:base.k,pq:q,q2:base.q2})]]),
    desc:base.desc+(q===0?' Đan Hạ Phẩm nhiều tạp chất, hiệu quả kém hơn.':q===2?' Đan Thượng Phẩm hiếm có, ít tạp chất, hiệu quả mạnh hơn.':' Đan Hoàn Mỹ cực hiếm, không chút tạp chất. Lần đầu dùng Hoàn Mỹ của loại đan này: tăng vĩnh viễn 1,5% một chỉ số ngẫu nhiên.')});
   ITEMS[v.id]=v}}
 // biểu tượng theo phẩm: Hạ hơi xỉn màu · Thượng hào quang tím · Hoàn Mỹ hào quang vàng tỏa sáng
@@ -24,13 +24,13 @@ function pqIcon(img,q){const c=document.createElement('canvas');c.width=c.height
  if(q===0){g.filter='saturate(.45) brightness(.82) contrast(.9)';g.drawImage(img,16,16,160,160);g.filter='none'}
  else{g.drawImage(PQ_AURA[q],0,0,192,192);g.drawImage(img,18,18,156,156)}
  return c.toDataURL('image/png')}
-{const imgs=PILLS.map(p=>p._img).concat(Object.values(PQ_AURA));let n=0;const go=()=>{if(++n<imgs.length)return;for(const p of PILLS)for(const q of [0,2,3])try{ITEMS[pqId(p.id,q)].icon=pqIcon(p._img,q)}catch(_){}charPanel.refresh()};
+{const imgs=PILLS.map(p=>p._img).concat(Object.values(PQ_AURA));let n=0;const go=()=>{if(++n<imgs.length)return;for(const p of PILLS)for(const q of [0,2,3])try{const v=ITEMS[pqId(p.id,q)];if(p.q2){const cu=v.icon;let u=null;Object.defineProperty(v,'icon',{configurable:true,enumerable:true,get(){if(!u)try{u=pqIcon(p._img,q)}catch(_){u=cu}return u}})}else v.icon=pqIcon(p._img,q)}catch(_){}charPanel.refresh()};
  imgs.forEach(i=>i.complete&&i.naturalWidth?go():i.addEventListener('load',go,{once:true}))}
 // uống đan: hệ số = phẩm chất × đan độc; cộng đan độc; Hoàn Mỹ lần đầu: +1,5% vĩnh viễn
 const PERM_K=[['hp','Sinh Lực'],['mp','Linh Khí'],['atk','Tấn Công'],['def','Phòng Thủ'],['spd','Tốc Độ'],['res','Kháng Hiệu Ứng'],['soul','Linh Hồn']];
 {const _up=usePill;usePill=function(id){const it=ITEMS[id],q=it.pq==null?1:it.pq,tx=pillTox(it);
  if(tx>0&&(P.tox||0)>=100){toast('Đan độc tích tụ quá nặng (100), không thể hấp thu thêm. Dùng Tịnh Hóa Đan hoặc chờ đan độc tan bớt');return false}
- PM=PQ_EFF[q]*(q===3||it.k==='tinh-hoa'?1:toxEff());const ok=_up(it.base||id);PM=1;if(!ok)return false;
+ PM=PQ_EFF[q]*(q===3||it.k==='tinh-hoa'||it.k==='thanh-doc'?1:toxEff());const ok=_up(it.base||id);PM=1;if(!ok)return false;
  if(tx){P.tox=Math.min(100,(P.tox||0)+tx);if(P.tox>=50&&P.tox-tx<50)toast('Đan độc đã tới 50: tu luyện chậm lại, đan dược kém hiệu quả')}
  if(q===3&&!P.pmUsed[it.k]){P.pmUsed[it.k]=1;const s=PERM_K[Math.floor(Math.random()*PERM_K.length)];P.perm[s[0]]+=.015;refreshStats();
   banner.s='Hoàn Mỹ · '+s[1]+' +1,5% vĩnh viễn';banner.t=3;SFX.play('grand');spark(P.x,P.y-70,'#ffd84a',22,120,1,40);toast(it.name+': '+s[1]+' tăng vĩnh viễn 1,5%')}

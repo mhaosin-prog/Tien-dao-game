@@ -30,7 +30,7 @@ adm.innerHTML=`<div class="admbox"><div class="admbar"><span>⚙️ Hệ Thống
  <label class="admsw"><input type="checkbox" data-k="stone"><i></i>+9999 Linh Thạch</label>
  <div class="admrow"><button id="admHerb">🌿 +5 dược liệu</button><button id="admSeed">🌱 +5 hạt giống</button></div>
  <div class="admrow"><button id="admDp">📜 Đủ đan phương Hoàn Mỹ</button></div>
- <div class="admrow"><button id="admPq">💊 +2 đan mỗi phẩm</button><button id="admTox">☠️ Xoá đan độc</button></div>
+ <div class="admrow"><button id="admPq">💊 +2 đan mỗi phẩm</button><button id="admPq2">💊 Đan Nhị Phẩm</button><button id="admDp2">📜 Phương + vị Nhị Phẩm</button><button id="admTox">☠️ Xoá đan độc</button></div>
  <div class="admrow"><button id="admGear">⚔️ Đủ 3 bộ trang bị (mọi phẩm)</button></div>
  <div class="admrow"><button id="admForge">⚒️ Lò Rèn + Khí Đồ + nguyên liệu</button></div>
  <div class="admrow"><button id="admPhu">🧧 Phù Án + giấy, chu sa, bút, Phù Đồ</button><button id="admPhu2">🧧 +3 mỗi loại phù</button></div><div class="admrow"><button id="admPhu3">🧧 Phù Nhị → Cửu Phẩm</button></div><div class="admrow"><button id="admTran">🚩 Trận Pháp Sư + 9 trận Nhất, Nhị</button><button id="admTran2">🚩 Trận kỳ Tam → Cửu</button></div>
@@ -119,7 +119,7 @@ admBtn.addEventListener('click',()=>{if(started)admEls()});
  document.getElementById('admKm0').addEventListener('click',()=>{P.km={};done('Đã xoá kinh mạch')});
  document.getElementById('admLaw').addEventListener('click',()=>{if(!need())return;P.law=P.law?null:'vo';if(!P.law)delete EL.vo;done(P.law?'Đã giác ngộ Quy Tắc Vô':'Đã bỏ Quy Tắc Vô')})}
 document.getElementById('admHerb').addEventListener('click',()=>{for(const it of HERBS)invAdd(it.id,5);toast('+5 mỗi loại dược liệu');charPanel.refresh()});
-document.getElementById('admDp').addEventListener('click',()=>{for(const it of DPS)P.dpk[it.dpOf]=[0,1,2,3,4];toast('Từ Điển Đan Phương: đủ mọi Hoàn Mỹ Đan Phương');charPanel.refresh()});
+document.getElementById('admDp').addEventListener('click',()=>{for(const it of DL_DPS)P.dpk[it.dpOf]=[0,1,2,3,4];toast('Từ Điển Đan Phương: đủ mọi Hoàn Mỹ Đan Phương');charPanel.refresh()});
 document.getElementById('admSeed').addEventListener('click',()=>{for(const it of SEEDS)invAdd(it.id,5);toast('+5 mỗi loại hạt giống');charPanel.refresh()});
 
 // thử danh hiệu: đặt thẳng Luyện Đan Sư Nhất → Cửu Tinh (Chưa = bỏ nghề)
@@ -128,7 +128,7 @@ document.getElementById('admLds').addEventListener('click',e=>{const b=e.target.
  document.querySelectorAll('#admLds button').forEach(x=>x.classList.toggle('on',x===b));
  toast(s?'Luyện Đan Sư · '+STAR_N[s]+' Tinh ('+GIAI[giaiOf(s)]+')':'Đã bỏ nghề Luyện Đan Sư')});
 
-document.getElementById('admPq').addEventListener('click',()=>{for(const p of PILLS)for(const q of [0,1,2,3])invAdd(pqId(p.id,q),2);toast('+2 viên mỗi phẩm (Hạ / Trung / Thượng / Hoàn Mỹ) cho mọi đan');charPanel.refresh()});
+document.getElementById('admPq').addEventListener('click',()=>{for(const p of PILLS)if(!p.q2)for(const q of [0,1,2,3])invAdd(pqId(p.id,q),2);toast('+2 viên mỗi phẩm (Hạ / Trung / Thượng / Hoàn Mỹ) cho mọi đan');charPanel.refresh()});
 document.getElementById('admTox').addEventListener('click',()=>{P.tox=0;P.pmUsed={};toast('Đã xoá đan độc, Hoàn Mỹ dùng lại được hiệu quả lần đầu')});
 
 document.getElementById('admGfx').addEventListener('click',()=>openGfx());document.getElementById('admSave').addEventListener('click',()=>saveNow(1));

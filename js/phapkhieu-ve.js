@@ -45,7 +45,7 @@ function khKhung(now){
  g.globalCompositeOperation='source-over';
  // ===== đan điền: hồ linh dịch =====
  let muc=P.exp/expNeed();
- if(Dh){const u=Math.max(0,Math.min(1,(f.t-.25)/1.75)),x=f.e0-f.a*u;muc=(f.t<2.4?x:x+(P.exp-x)*Math.min(1,(f.t-2.4)/.5))/expNeed()}
+ if(Dh){const u=Math.max(0,Math.min(1,(f.t-.25)/1.75)),x=f.e0-f.chi*u;muc=(f.t<2.4?x:x+(P.exp-x)*Math.min(1,(f.t-2.4)/.5))/expNeed()}
  muc=Math.max(0,Math.min(1,muc));KHW.muc+=(muc-KHW.muc)*Math.min(1,dt*(Dh?14:5));
  {const cx=100,cy=173,r=14.5,mu=KHW.muc,sg=Dh&&f.t<2.3?1.9:Do?1.3:.7,yy=cy+r-2*r*(.06+.88*mu);quang(cx,cy,r*2.1,'rgba(90,190,255,.55)',.55+.3*mu);
   g.save();g.beginPath();g.arc(cx,cy,r,0,TAU);g.fillStyle='rgba(4,16,30,.92)';g.fill();g.clip();

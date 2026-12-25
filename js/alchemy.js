@@ -29,12 +29,12 @@ function renderAlc(){
 }
 alc.querySelectorAll('.alcs').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.i;if(!mini.hidden)return;
  if(ALC.slots[i]){ALC.slots[i]=null;renderAlc();SFX.play('step');return}   // bấm ô đã có: lấy dược liệu ra
- const need=dpNeed(),own=INV.filter(e=>ITEMS[e.id]&&ITEMS[e.id].cat==='lieu'&&e.n-used(e.id)>0).map(e=>ITEMS[e.id]),G=document.getElementById('hpGrid');
+ const need=dpNeed(1),own=INV.filter(e=>ITEMS[e.id]&&ITEMS[e.id].cat==='lieu'&&e.n-used(e.id)>0).map(e=>ITEMS[e.id]),G=document.getElementById('hpGrid');
  own.sort((a,b)=>(need[b.id]?1:0)-(need[a.id]?1:0));   // vị trong đan phương lên đầu
- const miss=Object.keys(need).filter(id=>!own.some(it=>it.id===id));   // vị đan phương cần nhưng nhẫn không có
+ const miss=Object.keys(need).filter(id=>{const p=ITEMS['dan-'+ALC.sel],A=p.alt&&p.alt.includes(id)?p.alt:[id];return !own.some(it=>A.includes(it.id))});   // vị đan phương cần nhưng nhẫn không có
  G.innerHTML=(ALC.sel?'<div class="hpsel">📜 '+ITEMS['dan-'+ALC.sel].name+': vị phát sáng là vị cần bỏ vào'+(dpN(ALC.sel)<5?' · còn '+(5-dpN(ALC.sel))+' vị "???" phải tự dò':'')+'</div>':'')+
   (own.length||miss.length?own.map(it=>'<button class="spit'+(need[it.id]?' glow':'')+'" data-id="'+it.id+'"><img src="'+withVer(it.icon)+'" alt=""><i>'+(invN(it.id)-used(it.id))+'</i><b>'+it.name+'</b><small>'+(need[it.id]?'✦ Đan phương':it.grade)+'</small></button>').join('')+
-   miss.map(id=>'<div class="spit miss"><img src="'+withVer(ITEMS[id].icon)+'" alt=""><b>'+ITEMS[id].name+'</b><small>Thiếu · Dược Lão</small></div>').join('')
+   miss.map(id=>'<div class="spit miss"><img src="'+withVer(ITEMS[id].icon)+'" alt=""><b>'+ITEMS[id].name+'</b><small>Thiếu · '+(ITEMS[id].grade==='Nhất Phẩm'?'Dược Lão':'Hoang Dã')+'</small></div>').join('')
   :'<div class="tpempty">Không còn dược liệu nào trong Nhẫn Trữ Vật.<br>Hái ở Hoang Dã, trồng ở ruộng Gia Viên hoặc mua ở Dược Lão.</div>');
  herbPick.dataset.i=i;herbPick.hidden=false}));
 herbPick.addEventListener('click',e=>{const b=e.target.closest('.spit');if(!b)return;ALC.slots[+herbPick.dataset.i]=b.dataset.id;herbPick.hidden=true;SFX.play('absorb');renderAlc();toast('Bỏ vào lò: '+ITEMS[b.dataset.id].name)});
@@ -46,8 +46,8 @@ alc.addEventListener('pointerdown',e=>{if(e.target===alc&&mini.hidden)alc.hidden
  toast((id==='alcFire'?'Chân Hỏa':'Đá Tỷ Lệ')+' chưa mở');SFX.play('step')}));
 // ===== chọn đan phương trong lò =====
 // vị đan phương (đã biết) còn thiếu trong lò: {id: số lượng}
-function dpNeed(){const o={};if(!ALC.sel)return o;const p=ITEMS['dan-'+ALC.sel];
- dpKnown(ALC.sel).forEach(i=>{const h=p.recipe[i];o[h]=(o[h]||0)+1});for(const s of ALC.slots)if(s&&o[s]){o[s]--;if(!o[s])delete o[s]}return o}
+function dpNeed(thay){const o={};if(!ALC.sel)return o;const p=ITEMS['dan-'+ALC.sel];
+ dpKnown(ALC.sel).forEach(i=>{const h=p.recipe[i];o[h]=(o[h]||0)+1});for(let s of ALC.slots){if(s&&p.alt&&p.alt[1]===s)s=p.alt[0];if(s&&o[s]){o[s]--;if(!o[s])delete o[s]}}if(thay&&p.alt&&o[p.alt[0]])o[p.alt[1]]=o[p.alt[0]];return o}   // thay: kể cả vị thay thế được
 function renderDpSel(){const s=document.getElementById('alcDpS'),b=document.getElementById('alcDp');
  if(!ALC.sel){s.textContent='Chưa chọn';b.classList.remove('on');return}
  const n=dpN(ALC.sel),put=ALC.sel&&5-Object.values(dpNeed()).reduce((a,v)=>a+v,0)-(5-n);
@@ -65,7 +65,7 @@ function dpPickList(){const ks=PILLS.filter(p=>p.recipe&&dpN(p.k)>=2);dpp('dppT'
  dpPick.hidden=false}
 function dpPickOne(k){const p=ITEMS['dan-'+k],kn=dpKnown(k),n=kn.length;dpp('dppT').textContent='📜 '+p.name+' · '+DP_LV[n][0]+' '+DP_LV[n][1]+'%';dpp('dppBk').hidden=false;
  dpp('dppB').innerHTML='<div class="dptop"><img src="'+withVer(p.icon)+'" alt=""><div><b>'+p.name+'</b><small>'+p.main[0]+': '+p.main[1]+'</small><small>Hỏa hầu: <b class="dph">'+heatName(heatBand(p)[0])+'</b></small></div></div><ol class="dplist">'+
-  p.recipe.map((h,i)=>kn.includes(i)?'<li><img src="'+withVer(ITEMS[h].icon)+'" alt=""><span>'+ITEMS[h].name+'</span><i>'+(invN(h)?'Có '+invN(h):'Chưa có')+'</i></li>':'<li class="unk"><span>???</span></li>').join('')+'</ol>'+
+  p.recipe.map((h,i)=>kn.includes(i)?'<li><img src="'+withVer(ITEMS[h].icon)+'" alt=""><span>'+hTen(p,h)+'</span><i>'+(hCo(p,h)?'Có '+hCo(p,h):'Chưa có')+'</i></li>':'<li class="unk"><span>???</span></li>').join('')+'</ol>'+
   (n<5?'<div class="dpnote">Đan phương chưa đủ: '+(5-n)+' vị "???" phải tự chọn. Đoán đúng và luyện thành sẽ ngộ ra Hoàn Mỹ.</div>':'')+
   '<button class="dpgo" id="dppOk">✔ Dùng đan phương này</button>';
  dpp('dppOk').onclick=()=>{ALC.sel=k;dpPick.hidden=true;SFX.play('perfect');renderAlc();toast('Theo đan phương '+p.name+': bấm dấu + để bỏ dược liệu')}}
@@ -79,7 +79,7 @@ dpPick.addEventListener('pointerdown',e=>{if(e.target===dpPick)dpPick.hidden=tru
 // 2. Tinh luyện: vòng tròn co lại rồi phóng to, bấm để chốt độ tinh hoa 1–99% (tâm là 100). Linh hồn càng mạnh vòng càng chậm.
 // 3. Đan thành: tỉ lệ = tinh hoa × hệ số đan phương (Tàn ,6 · Bán ,75 · Đại ,9 · Hoàn Mỹ 1) × hệ số nhiệt. Tinh hoa ≥ 90% thêm 1 viên.
 const HEAT_LB=['Lửa Yếu','Lửa Vừa','Lửa Mạnh','Lửa Cao','Cực Cao'];
-const HEAT_G={'Hồi phục':[.3,.16],'Tu luyện':[.5,.14],'Chiến đấu':[.68,.14],'Luyện tập':[.42,.15]};
+const HEAT_G={'Pháp khiếu':[.6,.13],'Linh hồn':[.36,.13],'Tịnh hóa':[.5,.14],'Trân phẩm':[.76,.11],'Hồi phục':[.3,.16],'Tu luyện':[.5,.14],'Chiến đấu':[.68,.14],'Luyện tập':[.42,.15]};
 const hash=str=>{let h=7;for(const c of str)h=(h*31+c.charCodeAt(0))>>>0;return h};
 function heatBand(p,key){if(!p){const h=hash(key);return [.2+(h%60)/100,.14]}   // tổ hợp lạ: khung giả, không lộ đúng sai
  if(p.k==='tay-tuy'||p.k==='tay-linh')return [.86,.09];const g=HEAT_G[p.grp]||[.5,.14];return [g[0]+((hash(p.k)%11)-5)/100,g[1]]}
@@ -93,6 +93,7 @@ function mgStop(){cancelAnimationFrame(mgRaf);mgRaf=0}
 function mgClose(){if(MG.busy)return;mgStop();if(MG.paid&&!MG.done)toast('Bỏ dở lò đan, dược liệu đã hỏng');Object.keys(MG).forEach(k=>delete MG[k]);mini.hidden=true;ALC.slots=Array(ALC_N).fill(null);renderAlc()}
 document.getElementById('alcLo').addEventListener('click',()=>{if(!mini.hidden)return;const n=ALC.slots.filter(Boolean).length;
  if(n<ALC_N){toast('Cần đủ '+ALC_N+' vị dược liệu');return}
+ {const c=d2Cam(ALC.slots);if(c){toast(c);return}}
  const need={};for(const s of ALC.slots)need[s]=(need[s]||0)+1;for(const id in need)if(invN(id)<need[id]){toast('Không đủ '+ITEMS[id].name+' trong nhẫn');return}
  Object.assign(MG,{need,brew:[...ALC.slots],p:dpMatch(ALC.slots)});MG.band=(!MG.p&&ALC.sel)?heatBand(ITEMS['dan-'+ALC.sel]):heatBand(MG.p,[...ALC.slots].sort().join());stageFire()});
 function stageFire(){const L=fireLinh(),D=fireDiem();
@@ -150,9 +151,9 @@ function stageResult(){const p=MG.p,n=p?dpN(p.k):0,rf=n>=2?DP_F[Math.min(5,n)]:D
   setTimeout(()=>{document.getElementById('alcLo').classList.remove('busy');MG.busy=0;MG.done=1;
    const lo=ITEMS[ALC.f.id].lo||1;let msg,ok=false;
    if(!p)msg='Dược tính xung khắc, tổ hợp này không thành đan. Dược liệu hoá tro.';
-   else if(Math.random()*100<rate){ok=true;const k=1+(MG.ess>=90?1:0)+(lo>=2&&Math.random()<.3?1:0),q=pqOfBrew(MG.ess,MG.heat,n);MG.q=q;invPut(pqId(p.id,q),k);P.brewOk=(P.brewOk||0)+1;P.brewBest=Math.max(P.brewBest==null?-1:P.brewBest,q);msg='Thành đan! Nhận '+k+' '+p.name+' · '+PQ_N[q]+'.';if(dpEnlighten(p))msg+=' ✦ Ngộ đạo: '+p.name+' thành Hoàn Mỹ Đan Phương!'}
+   else if(Math.random()*100<rate){ok=true;const k=p.grp==='Trân phẩm'?1:1+(MG.ess>=90?1:0)+(lo>=2&&Math.random()<.3?1:0),q=pqOfBrew(MG.ess,MG.heat,n);MG.q=q;invPut(pqId(p.id,q),k);P.brewOk=(P.brewOk||0)+1;P.brewBest=Math.max(P.brewBest==null?-1:P.brewBest,q);msg='Thành đan! Nhận '+k+' '+p.name+' · '+PQ_N[q]+'.';if(dpEnlighten(p))msg+=' ✦ Ngộ đạo: '+p.name+' thành Hoàn Mỹ Đan Phương!'}
    else msg=p.name+' luyện thất bại (tỉ lệ '+rate+'%).';
-   tpOn(null,'brew',40);profExp('dan',ok?12+(MG.ess>=90?6:0)+[0,0,6,15][MG.q||0]:4);SFX.play(ok?'perfect':'hitH');spark(ALC.f.x,ALC.f.y-60,ok?'#ffe08a':'#888',ok?16:8,90,.8,40);charPanel.refresh();
+   tpOn(null,'brew',40);profExp('dan',(ok?12+(MG.ess>=90?6:0)+[0,0,6,15][MG.q||0]:4)*(p&&p.q2?2:1));SFX.play(ok?'perfect':'hitH');spark(ALC.f.x,ALC.f.y-60,ok?'#ffe08a':'#888',ok?16:8,90,.8,40);charPanel.refresh();
    mini.innerHTML='<div class="mgres big '+(ok?'ok':'bad')+'">'+(ok?'✦ Đan thành ✦<br><b style="color:'+PQ_COL[MG.q]+'">'+PQ_N[MG.q]+'</b>':'Luyện đan thất bại')+'<br><small>'+msg+'</small></div><button class="mggo">Đóng</button>';mini.querySelector('.mggo').onclick=mgClose},1300)}}
 function updateAlchemy(){}
 const _alcX=document.getElementById('alcX');_alcX.addEventListener('click',()=>{if(!mini.hidden)mgClose()},true);

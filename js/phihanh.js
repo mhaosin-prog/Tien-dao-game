@@ -14,7 +14,7 @@ const pkLaKiem=it=>!!it&&(it.pk!==undefined||!!it.weapon&&it.weapon.img!==spearA
 const PK_MAU={lang:'#bfe0ff',hac:'#a8b4c8',huyet:'#ff6a5a'};
 function pkCo(){for(const o of [6,2]){const id=EQUIP[o],it=id&&ITEMS[id];if(!pkLaKiem(it))continue;if(it.pk!==undefined){const k=PK[it.pk];return {im:k.im,c:[2,10,61,10],mau:k.c[1],mp:k.mp,tay:0}}
  let q=it.gear?'gear/'+it.gear.set+'-'+it.gear.p:'items/'+id;if(!P8I[q])q='items/thanh-van-kiem';return {im:P8IC[q],c:P8I[q],mau:it.gear&&PK_MAU[it.gear.set]||'#7fe6d0',mp:PK_MP,tay:o===2?1:0}}return null}
-const pkHao=()=>{const k=pkCo();return (k?k.mp:PK_MP)*(P.run?2:1)};
+const pkHao=()=>{const k=pkCo();return BUFF['ngu-phong']?0:(k?k.mp:PK_MP)*(P.run?2:1)};
 const pkCho=()=>started&&P.lv>12&&(scene==='wild'||scene==='dam')&&!FD.to&&!DU&&!DKP.st,pkBay=()=>P.fly?1:0;
 const pkB=document.createElement('button');pkB.id='bay';pkB.hidden=true;pkB.setAttribute('aria-label','Ngự kiếm phi hành');pkB.innerHTML='<i></i><b class="nb">Ngự kiếm</b>';document.getElementById('run').after(pkB);
 function pkLen(){if(!pkCho())return;if(!pkCo()){toast('Cần một thanh kiếm: trang bị kiếm trên tay, hoặc đặt vào ô Phi Hành');return}if(P.flk>0){toast('Vừa rơi kiếm, chờ '+Math.ceil(P.flk)+' giây');return}if(P.lock||P.ko>0||P.hurt>0||P.ks||P.atk>0||P.skill>0||P.webT>0||typeof phuUnder==='function'&&phuUnder())return;if(P.mp<PK_MP*3){toast('Không đủ Linh Khí để ngự kiếm');return}

@@ -1,7 +1,7 @@
 // ===== Sách Luyện Đan Sư: điều kiện tấn thăng Nhất Tinh → Cửu Tinh =====
 // Đan Lão bán. Mỗi sao một trang; đủ mọi điều kiện → nút Tấn Thăng phát sáng; tấn thăng: hào quang + lật sang trang sao kế tiếp.
 // Nhất Tinh: (chính) Linh Hồn 50, luyện thành 1 viên đan Nhất Phẩm · (phụ) mở khóa 8 dược liệu Nhất Phẩm, 1 đan phương Nhất Phẩm Hoàn Mỹ.
-// Từ Nhị Tinh: thêm kinh nghiệm Luyện Đan Sư đầy thanh; Tứ Tinh trở lên cần đan dược Nhị Phẩm (chưa mở).
+// Từ Nhị Tinh: thêm kinh nghiệm Luyện Đan Sư đầy thanh; Đan Nhị Phẩm không cần sao: chỉ cần Linh Hồn 110 và Hắc Thiết Lò (dan2.js).
 ITEMS['lds-book']={id:'lds-book',name:'Luyện Đan Sư',cat:'phuong',type:'Bảo vật · Sách tấn thăng',grade:'Nhất Phẩm',icon:'assets/recipe/lds-book.png',price:150,sell:0,
  main:['Tấn thăng','Luyện Đan Sư'],sub:[['Bán tại','Đan Lão']],sec2:'✦ Thông tin',desc:'Điển tịch của Đan Minh, ghi điều kiện khảo hạch từng bậc Luyện Đan Sư. Đủ điều kiện thì tấn thăng ngay trong sách.',use:1,useTxt:'📖 Mở Sách',ldsb:1,nosell:1};
 DL_BOOKS.push(ITEMS['lds-book']);
@@ -45,7 +45,7 @@ const PROFB={dan:{n:'Luyện Đan Sư',req:t=>ldsReq(t),perk:t=>LDS_PERK[t]||'Ti
 const ldsDone=t=>PROFB[LD.k].req(t).every(r=>r[1]>=r[2]);
 const LDS_PERK={1:'Được công nhận là Luyện Đan Sư, đeo danh hiệu và huy hiệu Nhất Tinh. Mỗi sao cộng 2% tinh hoa khi luyện đan, dễ ra đan Thượng Phẩm và Hoàn Mỹ hơn.',
  2:'Nhị Tinh: tinh hoa +4%. Đan Lão và các luyện đan sư sẽ coi trọng đạo hữu hơn.',3:'Tam Tinh: tinh hoa +6%, đỉnh cao Sơ Giai, chuẩn bị bước vào Trung Giai.',
- 4:'Trung Giai: luyện được đan Nhị Phẩm (sắp mở).'};
+ 4:'Trung Giai: tinh hoa +8%. Đan Nhị Phẩm thì không cần sao, chỉ cần Linh Hồn 110 và Hắc Thiết Lò.'};
 // ===== giao diện =====
 const lds=document.createElement('div');lds.id='lds';lds.hidden=true;
 lds.innerHTML='<div class="ldbox"><button class="bkx" id="ldX">✕</button><button class="ldnav prev" id="ldPrev">◀</button><button class="ldnav next" id="ldNext">▶</button>'+

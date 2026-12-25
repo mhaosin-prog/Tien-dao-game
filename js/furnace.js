@@ -14,7 +14,7 @@ const LO_DEF=[
 const LO_GRADE=['Nhất','Nhị','Tam','Tứ','Ngũ','Lục','Thất','Bát','Cửu'];
 const LOS=LO_DEF.map(([n,d,price],i)=>{const id='dan-lo-'+(i+1),g=LO_GRADE[i]+' Phẩm';
  const it={id,name:n,cat:'trang',type:'Đan Lò',grp:'Đan Lò',grade:g,icon:'assets/furnace/l'+(i+1)+'.png',lo:i+1,price,
-  main:['Luyện tối đa',g+' đan'],sub:[['Phẩm cấp',g],['Đặt ở','Gia Viên'],['Luyện đan','Sắp có']],sec2:'✦ Thông tin',
+  main:['Luyện tối đa',g+' đan'],sub:[['Phẩm cấp',g],['Đặt ở','Gia Viên'],['Luyện đan',i?'Dùng được dược liệu Nhị Phẩm trở lên':'Chỉ dược liệu Nhất Phẩm']],sec2:'✦ Thông tin',
   desc:d+' Ở Gia Viên bấm "Lấy Ra" để đặt lò ở chỗ mình muốn.',use:1,useTxt:'📦 Lấy Ra'};
  ITEMS[id]=it;return it});
 const DL_LOS=[LOS[0],LOS[1]];   // Đan Lão chỉ bán Nhất Phẩm và Nhị Phẩm Đan Lò
