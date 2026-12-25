@@ -5,7 +5,7 @@
 // Trong trận P là một bản sao, hết trận bỏ đi: luyện tập, thuần thục, độ bền, tu vi trong trận không lọt vào bản lưu.
 // Chỉ số thật: đúng 100% sát thương, Sinh Lực, hồi máu của chính mình, không luật giảm nào; dùng được cả đan, phù, trận, Ngự Kiếm, Thổ Tường (đồ dùng rồi là mất thật). Ngang cấp: chỉ võ công và thuộc tính, sát thương ×0,4, hồi máu ×0,4.
 const DU_K=[1,.4],DU_HOI=[1,.4],DU_CH=[2,1],DU_T=300,DU_XA=900,NG_MAX=12,SO_CANH=['home','town','wild','mine','dam'];   // sát thương giữa người với người, hồi máu trong trận, giờ tối đa (giây), khoảng cách nhận lời, số người vẽ cùng lúc
-const SO_P=['name','root','law','km','lv','peak','tr','tp','perm','kp','title','prof','lifeExtra','age','trdk','dc','weak'];
+const SO_P=['name','root','law','km','lv','peak','tr','tp','perm','kp','title','prof','lifeExtra','age','trdk','dc','weak','khieu'];
 // LKS: những người chơi ở gần đang được nối để đánh tự do ngoài Hoang Dã · TU: trạng thái trúng đòn của mình khi đánh tự do · AN: mình đang ẩn thân
 const LK_MAX=5,LK_XA=1000,LKS=[],TU={choang:0,mien:0,nang:0,kb:null,do:0,danh:-1e9,ke:null,ve:0};let AN=false,soFN=0;
 let DU=null,SG=null;   // trận đang đánh · bóng đang được tráo vào
@@ -72,10 +72,10 @@ function soBong(uid,txt){   // dựng bóng từ hồ sơ; dữ liệu từ máy
  if(P1.root)if(!Array.isArray(P1.root.el)||!P1.root.el.every(k=>EL_KEYS.includes(k)))return null;
  for(const k in P1.kp.learned)if(!ITEMS[k]||!ITEMS[k].def||!KPD[ITEMS[k].def.k])delete P1.kp.learned[k];P1.kp.eq=[null,null,null,null,null];
  if(P1.tp.main&&!ITEMS[P1.tp.main])P1.tp.main=null;if(P1.title&&!P1.prof[P1.title])P1.title=null;
- const eq=d.e.slice(0,6).map(id=>id&&ITEMS[id]&&!ITEMS[id].inst?id:null);while(eq.length<6)eq.push(null);const ids=[];
- for(const g of d.g.slice(0,6)){const T=ITEMS[g.t];if(!T||!T.gear||T.inst||!(g.mk in GMV)||!Array.isArray(g.sb)||!g.sb.every(k=>k in GSV)||!g.st)continue;
+ const eq=d.e.slice(0,8).map(id=>id&&ITEMS[id]&&!ITEMS[id].inst?id:null);while(eq.length<8)eq.push(null);const ids=[];
+ for(const g of d.g.slice(0,8)){const T=ITEMS[g.t];if(!T||!T.gear||T.inst||!(g.mk in GMV)||!Array.isArray(g.sb)||!g.sb.every(k=>k in GSV)||!g.st)continue;
   const id='nguoi-'+(++soN);gearBuild(g.t,id,g.mk,Object.fromEntries([g.mk,...g.sb].map(k=>[k,soSo(g.st[k],0,1e4,0)])),g.sb);const G=ITEMS[id].gear;G.e=soSo(g.e,0,CH_MAX[G.q],0)|0;G.d=soSo(g.d,0,gMax(G),gMax(G));G.b={};for(const m of CH_MOC)if(g.b&&G.subs.includes(g.b[m]))G.b[m]=g.b[m];
-  gRefresh(id);eq[T.slot]=id;ids.push(id)}
+  gRefresh(id);eq[g.i===6?6:T.slot]=id;ids.push(id)}
  const G={uid,s:soTrang(P1),ids,don:[],hu:0,M:null};
  voi(G,()=>{EQUIP=eq;syncWeapon();P.hp=ST.hp;P.mp=ST.mp;P.sp=999});return G}
 let soN=0;

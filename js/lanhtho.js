@@ -2,7 +2,7 @@
 // Mỗi con Trúc Cơ lập một vùng đỏ làm hang ổ (LT). Ai bước vào (người chơi, yêu thú khác) đều bị đánh. Yêu thú yếu khác loài không dám tới gần.
 // Khác tộc xâm phạm nhau: có tỷ lệ đánh nhau thật (dùng đúng bộ chiêu của chúng). Cùng tộc: có tỷ lệ kết minh, chung một lãnh thổ. Con nhỏ cùng tộc được nhận về làm thuộc hạ.
 // b.tg tiểu cảnh giới 0..3 · b.tga giây tích lũy · b.lt lãnh thổ · b.di đang đi theo đường {path,i,k} · b.du đang đấu {o,t} · b.sub là thuộc hạ
-const TG_HP=[1,1.35,1.8,2.4],TG_ATK=[1,1.35,1.8,2.4],TG_T=[1200,2100,3600],TG_P=[.6,.45,.3],LT_K=.64,LT_DM=.65;
+const TG_HP=[1.1,1.755,2.79,4.2],TG_ATK=TG_HP,TG_T=[1200,2100,3600],TG_P=[.6,.45,.3],LT_K=.64,LT_DM=.65;
 const LT=[],LTS={o:null,b:null},LTW={wild:150,dam:150,mine:200};
 const ltR=l=>360+45*Math.max(0,...l.own.map(b=>b.tg||0))+70*(l.own.length-1);
 const ltIn=(l,x,y,k=1)=>inOv(x,y,l.x,l.y,l.R*k,LT_K);
@@ -13,7 +13,7 @@ const ltName=l=>TCN[l.sp];
 const ltNear=(b,d=1000)=>BOARS.includes(b)&&Math.hypot(b.x-P.x,b.y-P.y)<d;
 const ltSay=(b,s,c='#ffb09a',big=1)=>{if(ltNear(b,900))floats.push({x:b.x,y:b.y-(b.h||0)-135*(b.sc||1),t:1.7,s,c,big})};
 // ===== tiểu cảnh giới =====
-{const _s=setBoarLv;setBoarLv=function(b,L){_s(b,L);const g=b.tc?b.tg||0:0;if(!g)return;b.max=b.hp=Math.round(b.max*TG_HP[g]);b.atk=Math.round(b.atk*TG_ATK[g]);b.def=Math.round(b.def*TG_ATK[g]);b.sc*=1+.06*g}}
+{const _s=setBoarLv;setBoarLv=function(b,L){_s(b,L);const g=b.tc?b.tg||0:0;if(!b.tc)return;b.max=b.hp=Math.round(b.max*TG_HP[g]);b.atk=Math.round(b.atk*TG_ATK[g]);b.def=Math.round(b.def*TG_ATK[g]);b.sc*=1+.06*g}}
 function ltSet(b,g){const r=b.hp/b.max,tk=b.tcCd;b.tg=Math.max(0,Math.min(3,g|0));setBoarLv(b,12);if(b.boss)b.sc=(b.rock?1.4:2.08)*(1+.06*b.tg);b.hp=Math.max(1,Math.round(b.max*r));b.nuo=0;b.tcCd=tk;b.tga=0;b.tgT=0}
 function ltAge(b,s){if(b.tg>=3||b.du)return;if(!b.tgT){b.tgT=TG_T[b.tg||0]*(.8+Math.random()*.5);b.tga=b.tga||0}
  if(++b.tga<b.tgT||s===scene&&(b.st==='tk'||b.st==='chase'))return;const near=s===scene&&ltNear(b,1100);
