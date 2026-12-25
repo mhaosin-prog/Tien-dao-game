@@ -2,7 +2,7 @@
 // Mỗi con Trúc Cơ lập một vùng đỏ làm hang ổ (LT). Ai bước vào (người chơi, yêu thú khác) đều bị đánh. Yêu thú yếu khác loài không dám tới gần.
 // Khác tộc xâm phạm nhau: có tỷ lệ đánh nhau thật (dùng đúng bộ chiêu của chúng). Cùng tộc: có tỷ lệ kết minh, chung một lãnh thổ. Con nhỏ cùng tộc được nhận về làm thuộc hạ.
 // b.tg tiểu cảnh giới 0..3 · b.tga giây tích lũy · b.lt lãnh thổ · b.di đang đi theo đường {path,i,k} · b.du đang đấu {o,t} · b.sub là thuộc hạ
-const TG_HP=[1,1.35,1.8,2.4],TG_ATK=[1,1.35,1.8,2.4],TG_T=[1200,2100,3600],TG_P=[.6,.45,.3],LT_K=.64,LT_DM=.8;
+const TG_HP=[1,1.35,1.8,2.4],TG_ATK=[1,1.35,1.8,2.4],TG_T=[1200,2100,3600],TG_P=[.6,.45,.3],LT_K=.64,LT_DM=.65;
 const LT=[],LTS={o:null,b:null},LTW={wild:150,dam:150,mine:200};
 const ltR=l=>360+45*Math.max(0,...l.own.map(b=>b.tg||0))+70*(l.own.length-1);
 const ltIn=(l,x,y,k=1)=>inOv(x,y,l.x,l.y,l.R*k,LT_K);
@@ -55,7 +55,7 @@ function ltSteal(b,s){const C=LT.filter(l=>l.s===s&&!l.ma&&l.sp!==tcSp(b)&&l.own
 const LTF=[];   // vùng đỏ đang tan
 function ltJoin(b,l,own){if(b.lt===l)return;if(b.lt)ltOut(b);if(!l.own.length)return;b.lt=l;b.sub=own?0:1;(own?l.own:l.sub).push(b);l.R=ltR(l);ltAnchor(b,l)}
 // ===== giao chiến giữa yêu thú =====
-function ltHurt(b,o,d){if(!ltOk(o)||o.inv||o.st==='ken')return;const e=ytEl(b),k=ytEl(o);d=Math.max(1,Math.round(d*1.25*defMul(b.atk,o.def||0)*(ltTc(b)?LT_DM:1.7)*(.85+Math.random()*.3)*(o.st==='tkm'?1.35:o.st==='lshell'?.45:1)*(e&&k&&(KHAC[e]||[]).includes(k)?1.2:1)));
+function ltHurt(b,o,d){if(!ltOk(o)||o.inv||o.st==='ken')return;const e=ytEl(b),k=ytEl(o);d=Math.max(1,Math.round(d*1.25*defMul(b.atk,o.def||0)*(ltTc(b)?LT_DM:1.15)*(.85+Math.random()*.3)*(o.st==='tkm'?1.35:o.st==='lshell'?.45:1)*(e&&k&&(KHAC[e]||[]).includes(k)?1.2:1)));
  o.hp-=d;o.fl=.13;o.hT=t0+10;if(ltNear(o,800)){floats.push({x:o.x+(Math.random()-.5)*50,y:o.y-(o.h||0)-100*(o.sc||1),t:.8,s:'-'+d,c:'#ffcf8a'});if(Math.random()<.5)kpBurst('da',o.x,o.y-40,4,220,{r:30})}
  ltMad(o,b);
  if(o.hp<=0){o.hp=0;ltDie(o,b)}}
