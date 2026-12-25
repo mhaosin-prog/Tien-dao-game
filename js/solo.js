@@ -58,7 +58,7 @@ function duBang(s){const k=SER[Math.max(1,P.lv)];s.hp=Math.round(600*k);s.mp=Mat
 function duSan(L){   // sửa nhân vật đang ở trong P (bản sao) cho ngang cấp
  P.bang=1;P.lv=L;P.tp.main=null;P.km={};P.age=16;if(P.root){P.root.pc={};for(const k of P.root.el)P.root.pc[k]=60}
  for(const id in P.kp.learned)if(ITEMS[id])P.kp.learned[id]=kpNeed(id,2)+1;
- const w=EQUIP.find(i=>i&&ITEMS[i]&&ITEMS[i].weapon)||null;EQUIP=[null,null,w,null,null,null,null,null];syncWeapon()}
+ const w=EQUIP[2]||null;EQUIP=[null,null,w,null,null,null,null,null];syncWeapon()}
 // ===== hồ sơ chiến đấu gửi cho người khác =====
 function soHoSo(){const p={};for(const k of SO_P)if(P[k]!==undefined)p[k]=P[k];
  p.age=Math.floor(P.age);p.prof=Object.fromEntries(Object.entries(P.prof).map(([k,v])=>[k,{on:v.on,exp:0,star:v.star}]));p.kp=Object.assign({},p.kp,{learned:Object.fromEntries(Object.entries(P.kp.learned).map(([k,v])=>[k,typeof v==='number'?Math.floor((v-1)/25)*25+1:v]))});p.tp=Object.assign({},p.tp,{learned:Object.fromEntries(Object.entries(P.tp.learned).map(([k,v])=>[k,typeof v==='number'?Math.floor(v/100)*100:v]))});

@@ -42,7 +42,7 @@ function frame(now){
  P.run=(runT||runK)&&!P.tired;
  if(P.moving){
   P.dir=dir8(vx,vy);
-  const n=Math.hypot(vx,vy),m=Math.min(1,n);const sp=(P.fly&&pkCo()?pkCo().sp:P.run?200:115)*ST.spd/100*(P.slT>0?.6:1)*(P.fly?1:damSlow())*tcSlow();P.x+=vx/n*sp*m*dt;P.y+=vy/n*sp*m*dt;   // Tốc Độ 100 = tốc độ gốc
+  const n=Math.hypot(vx,vy),m=Math.min(1,n);const sp=(P.fly?P.run?PK_SP[1]:PK_SP[0]:P.run?200:115)*ST.spd/100*(P.slT>0?.6:1)*(P.fly?1:damSlow())*tcSlow();P.x+=vx/n*sp*m*dt;P.y+=vy/n*sp*m*dt;   // Tốc Độ 100 = tốc độ gốc
   clampP();
  }
  if(P.moving&&P.run&&!P.fly){const f=Math.floor(P.t*12)%4;   // bước chạy: tiếng chân, bụi đất, cỏ vụn

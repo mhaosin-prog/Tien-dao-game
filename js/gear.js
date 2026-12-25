@@ -61,7 +61,7 @@ function gearBuild(tid,id,mk,st,subs){const T=ITEMS[tid],g=T.gear,wpn=!!T.weapon
    try{it.icon=c.toDataURL('image/png')}catch(_){}}for(const it of GINST)it.icon=ITEMS[it.tpl].icon;charPanel.refresh()};
  all.forEach(i=>i.complete&&i.naturalWidth?go():i.addEventListener('load',go,{once:true}))}
 // ===== cộng chỉ số + hiệu ứng bộ =====
-const gearOn=()=>EQUIP.map(id=>id&&ITEMS[id]&&ITEMS[id].gear).filter(Boolean);
+const gearOn=()=>EQUIP.map((id,i)=>i!==6&&id&&ITEMS[id]&&ITEMS[id].gear).filter(Boolean);
 const gearSet=k=>gearOn().filter(g=>g.set===k&&g.p!=='kiem'&&g.p!=='thuong').length;
 const gearDashMul=()=>gearSet('lang')>=2?.85:1;
 {const _bm=buffMod;buffMod=function(s){_bm(s);

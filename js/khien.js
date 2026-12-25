@@ -1,8 +1,9 @@
 // Khiên Phòng Thủ (Trúc Cơ trở lên): Phòng Thủ không còn giảm phần trăm sát thương nữa mà hoá thành một lớp khiên linh khí.
-// Dày = Phòng Thủ × KH_K. Mọi đòn (yêu thú, người, độc, lửa) trừ vào khiên trước, hết khiên mới tới Sinh Lực. Còn khiên thì không bị choáng, dính độc theo đòn.
+// Dày = Linh Khí tối đa × tỉ lệ hộ thể; tỉ lệ = Phòng Thủ / (Phòng Thủ + Phòng Thủ gốc của kỳ). Linh Khí là chất liệu, giáp càng cao thì ngưng được càng nhiều phần Linh Khí thành khiên.
+// Tăng cái nào khiên cũng dày thêm, không có hệ số tự đặt. Khiên không tiêu Linh Khí, chỉ tính theo Linh Khí tối đa. Mọi đòn (yêu thú, người, độc, lửa) trừ vào khiên trước, hết khiên mới tới Sinh Lực. Còn khiên thì không bị choáng, dính độc theo đòn.
 // Hết giao tranh KH_CHO giây (không trúng đòn, không đánh trúng ai) thì hồi dần, từ cạn tới đầy mất KH_HOI giây.
-const KH_K=10,KH_CHO=5,KH_HOI=12;
-const khCo=()=>P.lv>12,khMax=()=>khCo()?ST.def*KH_K:0,khDef=()=>khCo()?0:ST.def,khDay=()=>{P.kh=khMax();P.khT=99};
+const KH_CHO=5,KH_HOI=12;
+const khCo=()=>P.lv>12,khTl=()=>khCo()?ST.def/(ST.def+10*SER[P.lv]):0,khMax=()=>khCo()?Math.round(ST.mp*khTl()):0,khDef=()=>khCo()?0:ST.def,khDay=()=>{P.kh=khMax();P.khT=99};
 function khDo(d){   // trả về phần sát thương lọt vào Sinh Lực
  if(SG||!khCo()||!(d>0))return d;P.khT=0;if(!(P.kh>0))return d;
  const x=Math.min(P.kh,d);P.kh-=x;P.khF=.2;floats.push({x:P.x+26,y:P.y-122,t:.8,s:'🛡 -'+Math.round(x),c:'#ffd98a'});

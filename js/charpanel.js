@@ -30,7 +30,7 @@ const ITEMS={
 };
 const INV=[{id:'linh-thach-ha',n:250},{id:'thanh-van-kiem',n:1},{id:'thanh-van-thuong',n:1}];   // vật phẩm trong nhẫn
 let EQUIP=[null,null,null,null,null,null,null,null];   // 8 ô: 0 áo, 1 quần, 2 vũ khí, 3 găng, 4 giày, 5 pháp khí, 6 phi hành, 7 bảo mệnh
-function syncWeapon(){P.weapon=null;for(const id of EQUIP){const it=id&&ITEMS[id];if(it&&it.weapon)P.weapon=it.weapon}if(typeof refreshStats==='function')refreshStats()}
+function syncWeapon(){P.weapon=null;{const it=EQUIP[2]&&ITEMS[EQUIP[2]];if(it&&it.weapon)P.weapon=it.weapon}if(typeof refreshStats==='function')refreshStats()}
 (function(){
  const cp=$('cp'),cv=$('cpCv'),cx=cv.getContext('2d'),chips=$('cpChips'),grid=$('cpGrid'),info=$('cpInfo');
  let tab='char',cat='all',anim=0,sel=null,lastR=0;
@@ -70,9 +70,12 @@ function syncWeapon(){P.weapon=null;for(const id of EQUIP){const it=id&&ITEMS[id
   // nút luôn nằm cột bên phải: Trang Bị (ô trống), Thay Thế (ô đã có vũ khí), Tháo Xuống (đang mặc)
   const act=$('iAct'),k=it.use?'use':s.from==='equip'?'un':EQUIP[it.slot]?'sw':'eq';act.hidden=it.slot==null&&!it.use;
   act.className='ib '+k;act.innerHTML={eq:'🛡️ Trang Bị',sw:'🔄 Thay Thế',un:'⬇️ Tháo Xuống',use:it.useTxt||'💊 Sử Dụng'}[k];
+  $('iBay').hidden=!(s.from==='bag'&&P.lv>12&&pkLaKiem(it)&&it.pk===undefined);
   info.hidden=false;if(typeof qsInfo==='function')qsInfo(s.id);
  }
  const closeInfo=()=>{info.hidden=true;sel=null};
+ $('iBay').addEventListener('click',()=>{   // đặt một thanh kiếm thường vào ô Phi Hành
+  if(!sel||sel.from!=='bag')return;const k=INV.findIndex(i=>i.id===sel.id);if(k<0)return;if(--INV[k].n<=0)INV.splice(k,1);const old=EQUIP[6];EQUIP[6]=sel.id;if(old)addItem(old,k);syncWeapon();closeInfo();renderEquip();renderStats();if(tab==='bag')renderBag()});
  function doAct(){
   if(!sel)return;const it=ITEMS[sel.id];
   if(it.dpky){openKy();return}
@@ -122,7 +125,7 @@ function syncWeapon(){P.weapon=null;for(const id of EQUIP){const it=id&&ITEMS[id
  function renderStats(){
   const S=ST,n=v=>String(Math.round(v*10)/10).replace('.',','),plus=(v,u='')=>v?'<em>(+'+n(v)+u+')</em>':'';
   const tr=k=>P.lv>=1&&P.lv<=LV_MAX?' <small>luyện '+P.tr[k][P.lv]+'/'+trCap(k,P.lv)+'</small>':'';   // tiến độ luyện tầng hiện tại
-  const rows=[['❤️','Sinh Lực',Math.ceil(P.hp)+'/'+S.hp],['💧','Linh Khí',S.mp>0?Math.floor(P.mp)+'/'+S.mp:'—'],['🛡️','Phòng Thủ'+tr('def'),S.def+(khCo()?' <em class="dp">(khiên '+khMax().toLocaleString('vi-VN')+')</em>':P.lv>=1?' <em class="dp">(−'+defPct(S.def)+'%)</em>':'')],
+  const rows=[['❤️','Sinh Lực',Math.ceil(P.hp)+'/'+S.hp],['💧','Linh Khí',S.mp>0?Math.floor(P.mp)+'/'+S.mp:'—'],['🛡️','Phòng Thủ'+tr('def'),S.def+(khCo()?' <em class="dp">(khiên '+Math.round(khTl()*100)+'% Linh Khí = '+khMax().toLocaleString('vi-VN')+')</em>':P.lv>=1?' <em class="dp">(−'+defPct(S.def)+'%)</em>':'')],
    ['⚔️','Tấn Công'+tr('atk'),S.atkT+plus(S.watk)],['💨','Tốc Độ'+tr('spd'),S.spd],['🎯','Tỷ Lệ CM',n(S.crT)+'%'+plus(S.wcr,'%')],['💥','Sát Thương CM',S.cd+'%'],['👁️','Linh Hồn',S.soul],['🧠','Ngộ Tính',P.ngo==null?'—':NGO[P.ngo]],['⏳','Tuổi / Thọ Nguyên',Math.floor(P.age)+' / '+lifeMax()],['🛡️','Kháng Hiệu Ứng',(S.res||0)+'%'],['☠️','Đan Độc',Math.round(P.tox||0)+' / 100'+(P.tox>=20?' <em class="dp">(tu luyện ×'+toxCult().toFixed(2).replace('.',',')+')</em>':'')]];
   const h=rows.map(r=>r.join('|')).join('#');if(h===lastStats)return;lastStats=h;
   const row=r=>'<div class="srow"><span class="sn"><i>'+r[0]+'</i>'+r[1]+'</span><span class="sv">'+r[2]+'</span></div>';

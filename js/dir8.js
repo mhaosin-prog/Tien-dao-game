@@ -35,7 +35,7 @@ const P8ROW={dr:0,dl:0,ur:1,ul:1,down:0,right:1,left:1,up:2};
 let P8K=null;   // biểu tượng của vũ khí đang trang bị
 function p8Wpn(){
  P8K=null;
- for(const id of EQUIP){const it=id&&ITEMS[id];if(!it||!it.weapon)continue;
+ for(const id of [EQUIP[2]]){const it=id&&ITEMS[id];if(!it||!it.weapon)continue;
   P8K=it.gear?'gear/'+it.gear.set+'-'+it.gear.p:'items/'+id;
   if(!P8I[P8K])P8K=it.weapon.img===spearAtkImg?'items/thanh-van-thuong':'items/thanh-van-kiem'}
 }
