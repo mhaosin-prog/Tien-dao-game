@@ -13,7 +13,7 @@ function ldsReq(t){const s=P.prof.dan,ok=(v,n)=>({v,n});const ex=t>=2?[['Kinh ng
  switch(t){
   case 1:return [['Linh Hồn đạt 50',ST.soul,50,1],['Luyện thành 1 viên đan dược Nhất Phẩm',P.brewOk||0,1,1],['Mở khóa 8 loại dược liệu Nhất Phẩm',n1Seen(),8,0],['Sở hữu 1 đan phương Nhất Phẩm Hoàn Mỹ',hmCount(),1,0]];
   case 2:return ex.concat([['Linh Hồn đạt 54',ST.soul,54,1],['Luyện thành 10 lò đan',P.brewOk||0,10,1],['Mở khóa 15 loại dược liệu Nhất Phẩm',n1Seen(),15,0],['Sở hữu 3 đan phương Hoàn Mỹ',hmCount(),3,0],['Luyện ra đan Thượng Phẩm',(P.brewBest||0)>=2?1:0,1,0]]);
-  case 3:return ex.concat([['Linh Hồn đạt 58',ST.soul,58,1],['Luyện thành 30 lò đan',P.brewOk||0,30,1],['Mở khóa 25 loại dược liệu Nhất Phẩm',n1Seen(),25,0],['Sở hữu 8 đan phương Hoàn Mỹ',hmCount(),8,0],['Luyện ra đan Hoàn Mỹ',(P.brewBest||0)>=3?1:0,1,0]]);
+  case 3:return ex.concat([['Linh Hồn đạt 58',ST.soul,58,1],['Luyện thành 30 lò đan',P.brewOk||0,30,1],['Mở khóa 25 loại dược liệu Nhất Phẩm',n1Seen(),25,0],['Sở hữu 8 đan phương Hoàn Mỹ',hmCount(),8,0],['Luyện thành 5 lò đan Thượng Phẩm trở lên',(P.brewBest||0)>=3?5:P.brewTh||0,5,0]]);
   default:return ex.concat([['Luyện thành đan dược '+['','','','','Nhị','Nhị','Tam','Tứ','Ngũ','Lục'][t]+' Phẩm (sắp mở)',0,1,1],['Linh Hồn cảnh giới cao hơn (sắp mở)',0,1,1]]);
  }}
 // Sách Luyện Khí Sư (Thợ Rèn bán): cùng giao diện, nền riêng
@@ -41,11 +41,11 @@ function lpsReq(t){const s=P.prof.phu,ex=t>=2?[['Kinh nghiệm Luyện Phù Sư 
  }}
 const LPS_PERK={1:'Được công nhận là Luyện Phù Sư, đeo danh hiệu và huy hiệu Nhất Tinh. Mỗi sao cộng 3% tỉ lệ luyện phù.',2:'Nhị Tinh: tỉ lệ luyện phù +6%. Lão Thủ Thư sẽ nể trọng đạo hữu hơn.',3:'Tam Tinh: tỉ lệ luyện phù +9%, đỉnh cao Sơ Giai.',4:'Trung Giai: tỉ lệ luyện phù +12%.'};
 const LKS_PERK={1:'Được công nhận là Luyện Khí Sư, đeo danh hiệu và huy hiệu Nhất Tinh. Mỗi sao cộng 3% tỉ lệ rèn.',2:'Nhị Tinh: tỉ lệ rèn +6%. Thợ Rèn trong trấn sẽ nể trọng đạo hữu hơn.',3:'Tam Tinh: tỉ lệ rèn +9%, đỉnh cao Sơ Giai.',4:'Trung Giai: rèn được trang bị cấp cao hơn (sắp mở).'};
-const PROFB={dan:{n:'Luyện Đan Sư',req:t=>ldsReq(t),perk:t=>LDS_PERK[t]||'Tinh hoa +'+2*t+'% khi luyện đan.'},khi:{n:'Luyện Khí Sư',req:t=>lksReq(t),perk:t=>LKS_PERK[t]||'Tỉ lệ rèn +'+3*t+'%.'},phu:{n:'Luyện Phù Sư',req:t=>lpsReq(t),perk:t=>LPS_PERK[t]||'Tỉ lệ luyện phù +'+3*t+'%.'}};
+const PROFB={dan:{n:'Luyện Đan Sư',req:t=>ldsReq(t),perk:t=>LDS_PERK[t]||'Cơ hội ra đan Thượng Phẩm +'+2*t+'%, Hoàn Mỹ +'+t+'%.'},khi:{n:'Luyện Khí Sư',req:t=>lksReq(t),perk:t=>LKS_PERK[t]||'Tỉ lệ rèn +'+3*t+'%.'},phu:{n:'Luyện Phù Sư',req:t=>lpsReq(t),perk:t=>LPS_PERK[t]||'Tỉ lệ luyện phù +'+3*t+'%.'}};
 const ldsDone=t=>PROFB[LD.k].req(t).every(r=>r[1]>=r[2]);
-const LDS_PERK={1:'Được công nhận là Luyện Đan Sư, đeo danh hiệu và huy hiệu Nhất Tinh. Mỗi sao cộng 2% tinh hoa khi luyện đan, dễ ra đan Thượng Phẩm và Hoàn Mỹ hơn.',
- 2:'Nhị Tinh: tinh hoa +4%. Đan Lão và các luyện đan sư sẽ coi trọng đạo hữu hơn.',3:'Tam Tinh: tinh hoa +6%, đỉnh cao Sơ Giai, chuẩn bị bước vào Trung Giai.',
- 4:'Trung Giai: tinh hoa +8%. Đan Nhị Phẩm thì không cần sao, chỉ cần Linh Hồn 110 và Hắc Thiết Lò.'};
+const LDS_PERK={1:'Được công nhận là Luyện Đan Sư, đeo danh hiệu và huy hiệu Nhất Tinh. Mỗi sao cộng 2% cơ hội ra đan Thượng Phẩm và 1% cơ hội ra đan Hoàn Mỹ.',
+ 2:'Nhị Tinh: cơ hội Thượng Phẩm +4%, Hoàn Mỹ +2%. Đan Lão và các luyện đan sư sẽ coi trọng đạo hữu hơn.',3:'Tam Tinh: cơ hội Thượng Phẩm +6%, Hoàn Mỹ +3%, đỉnh cao Sơ Giai, chuẩn bị bước vào Trung Giai.',
+ 4:'Trung Giai: cơ hội Thượng Phẩm +8%, Hoàn Mỹ +4%. Đan Nhị Phẩm thì không cần sao, chỉ cần Linh Hồn 110 và Hắc Thiết Lò.'};
 // ===== giao diện =====
 const lds=document.createElement('div');lds.id='lds';lds.hidden=true;
 lds.innerHTML='<div class="ldbox"><button class="bkx" id="ldX">✕</button><button class="ldnav prev" id="ldPrev">◀</button><button class="ldnav next" id="ldNext">▶</button>'+

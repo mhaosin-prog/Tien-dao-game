@@ -4,7 +4,7 @@
 // Đan độc (tạp chất) mỗi viên +12 · +6 · +3 · 0. Hoàn Mỹ không có tạp chất, lần đầu dùng mỗi loại Hoàn Mỹ: +1,5% vĩnh viễn một chỉ số ngẫu nhiên.
 // Đan độc ≥ 20: tu luyện chậm dần (100 điểm còn ×0,5); đan dược kém hiệu quả (100 điểm còn ×0,5); đủ 100 thì không uống thêm đan có tạp chất.
 // Đan độc tự tan 1,5 điểm mỗi phút chơi; bế quan (tu luyện công pháp) mỗi năm tan 30 điểm; Tịnh Hóa Đan −40.
-// Luyện đan: tinh hoa (+2% mỗi sao Luyện Đan Sư) < 50 Hạ · 50–79 Trung · 80–94 Thượng · ≥ 95 + đan phương Hoàn Mỹ + trúng nhiệt → Hoàn Mỹ.
+// Luyện đan: thành đan và phẩm chất là hai lần xét riêng. Tinh hoa chỉ mở cơ hội (từ 80 Thượng, từ 95 Hoàn Mỹ), còn ra hay không là may rủi: dlPham trong alchemy.js.
 const PQ_N=['Hạ Phẩm','Trung Phẩm','Thượng Phẩm','Hoàn Mỹ'],PQ_SUF=['-h','','-t','-m'],PQ_EFF=[.8,1,1.3,1.5],PQ_TOX=[12,6,3,0],PQ_SELL=[.5,1,2,5];
 const PQ_COL=['#a89c80','#e6f2ef','#c890ff','#ffd84a'];
 const pqId=(id,q)=>id+PQ_SUF[q];
@@ -41,6 +41,3 @@ const PERM_K=[['hp','Sinh Lực'],['mp','Linh Khí'],['atk','Tấn Công'],['def
  s.res=Math.min(75,(P.lv>0?2+P.lv:0)+Math.round((m.res||0)*100))}}
 const ccMul=()=>1-Math.min(75,ST.res||0)/100;
 function toxTick(dt){if(!started||paused||!(P.tox>0))return;P.tox=Math.max(0,P.tox-dt*1.5/60*(typeof tpVM==='function'&&tpVM('thanh-tam')?2:1))}
-// phẩm chất khi luyện thành
-function pqOfBrew(ess,heat,dpLv){const e=ess+2*((P.prof&&P.prof.dan&&P.prof.dan.star)||0);
- if(e>=95&&heat===1&&dpLv>=5)return 3;if(e>=80)return 2;if(e>=50)return 1;return 0}
