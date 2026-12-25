@@ -71,9 +71,21 @@ function syncWeapon(){P.weapon=null;{const it=EQUIP[2]&&ITEMS[EQUIP[2]];if(it&&i
   const act=$('iAct'),k=it.use?'use':s.from==='equip'?'un':EQUIP[it.slot]?'sw':'eq';act.hidden=it.slot==null&&!it.use;
   act.className='ib '+k;act.innerHTML={eq:'🛡️ Trang Bị',sw:'🔄 Thay Thế',un:'⬇️ Tháo Xuống',use:it.useTxt||'💊 Sử Dụng'}[k];
   $('iBay').hidden=!(s.from==='bag'&&P.lv>12&&pkLaKiem(it)&&it.pk===undefined);
+  $('iVut').hidden=!(s.from==='bag'&&vutDuoc(s.id));$('iVutP').hidden=true;
   info.hidden=false;if(typeof qsInfo==='function')qsInfo(s.id);
  }
- const closeInfo=()=>{info.hidden=true;sel=null};
+ const closeInfo=()=>{info.hidden=true;$('iVutP').hidden=true;sel=null};
+ // ===== vứt bỏ: món đồ mất hẳn, luôn hỏi lại. Giữ lại Linh Thạch và 5 cuốn từ điển vì từ điển không mua lại được =====
+ const vutDuoc=id=>id!==STONE_ID&&id!=='dp-ky'&&!/^td-/.test(id),vutP=$('iVutP');let vutN=1;
+ function vutMo(){if(!sel||sel.from!=='bag'||!vutDuoc(sel.id))return;const it=ITEMS[sel.id],n=invN(sel.id);if(n<1)return;vutN=1;toastEl.style.opacity=0;
+  vutP.innerHTML='<h3>Vứt bỏ '+(n>1?'bao nhiêu?':'món này?')+'</h3><div class="vh">'+icon(sel.id)+'<b></b></div>'+(n>1?'<div class="vn"><button data-v="-1" aria-label="Bớt một">−</button><input type="range" min="1" max="'+n+'" value="1" aria-label="Số lượng"><button data-v="1" aria-label="Thêm một">+</button><button data-v="all">Hết</button></div>':'')+
+   '<p>'+(sel.id==='bao-do'?'Bỏ tấm bản đồ nhận sau cùng. ':'')+'Vứt rồi sẽ mất hẳn, không lấy lại được.'+(it.sell>0&&!it.nosell?' Đem bán được <em></em>.':'')+'</p><div class="vb"><button class="ib cl" data-v="thoi">Giữ lại</button><button class="ib un" data-v="ok">Vứt bỏ</button></div>';
+  vutP.querySelector('.vh b').textContent=it.name;const r=vutP.querySelector('input');if(r)r.addEventListener('input',()=>{vutN=+r.value;vutVe()});vutP.hidden=false;vutVe()}
+ function vutVe(){const it=ITEMS[sel.id],n=invN(sel.id),r=vutP.querySelector('input'),e=vutP.querySelector('em');vutN=Math.max(1,Math.min(n,vutN));if(r)r.value=vutN;if(e)e.textContent=(it.sell*vutN).toLocaleString('vi-VN')+' Linh Thạch';vutP.querySelector('[data-v=ok]').textContent=n>1?'Vứt '+vutN+' / '+n:'Vứt bỏ'}
+ function vutLam(){const id=sel.id,n=Math.min(vutN,invN(id));if(n<1||!vutDuoc(id)||!invTake(id,n))return;if(id==='bao-do')for(let k=0;k<n;k++){let i=P.bao.length-1;while(i>0&&P.bao[i].st)i--;P.bao.splice(i,1)}
+  const con=invN(id);toast('Đã vứt '+(n>1?n+' ':'')+ITEMS[id].name);SFX.play('step');saveNow();if(con)openInfo({from:'bag',id});else closeInfo();renderBag()}
+ $('iVut').addEventListener('click',vutMo);
+ vutP.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!sel)return;const v=b.dataset.v;if(v==='thoi')vutP.hidden=true;else if(v==='ok')vutLam();else{vutN=v==='all'?invN(sel.id):vutN+ +v;vutVe()}});
  $('iBay').addEventListener('click',()=>{   // đặt một thanh kiếm thường vào ô Phi Hành
   if(!sel||sel.from!=='bag')return;const k=INV.findIndex(i=>i.id===sel.id);if(k<0)return;if(--INV[k].n<=0)INV.splice(k,1);const old=EQUIP[6];EQUIP[6]=sel.id;if(old)addItem(old,k);syncWeapon();closeInfo();renderEquip();renderStats();if(tab==='bag')renderBag()});
  function doAct(){
