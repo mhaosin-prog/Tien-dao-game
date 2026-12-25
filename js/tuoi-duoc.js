@@ -9,8 +9,13 @@ const hGoc=id=>ITEMS[id]&&ITEMS[id].goc||id,tdTuoi=id=>ITEMS[id]&&ITEMS[id].tuoi
 const TD_BT=it=>[it.id,...[1,2,3].slice(0,TD_TRAN[it.grade]).map(t=>it.id+'-a'+t)];
 const hDem=id=>TD_BT(ITEMS[hGoc(id)]).reduce((s,k)=>s+invN(k),0);   // đang có, tính mọi tuổi
 function tdHoang(it){const T=TD_HOANG[it.grade];let r=Math.random()*100;for(let t=T.length-1;t>0;t--){if(r<T[t])return it.id+'-a'+t;r-=T[t]}return it.id}
-function tdAnh(img,t){const c=mkC(160,160),g=c.getContext('2d');g.save();g.shadowColor=TD_C[t];g.shadowBlur=14+5*t;for(let i=0;i<2;i++)g.drawImage(img,12,8,136,136);g.restore();
- const s=['','100','1000','Vạn'][t];g.font='900 34px system-ui';g.textAlign='left';g.lineWidth=8;g.lineJoin='round';g.strokeStyle='rgba(6,14,18,.95)';g.strokeText(s,6,152);g.fillStyle=TD_C[t];g.fillText(s,6,152);return c.toDataURL('image/png')}
+// nhận dạng bằng vòng tuổi như vân gỗ sau lưng cây: trăm năm 1 vòng, nghìn năm 2 vòng có hạt sáng, vạn năm 3 vòng và tia nắng. Không ghi chữ số, dễ lẫn với số lượng
+function tdAnh(img,t){const c=mkC(160,160),g=c.getContext('2d'),X=80,Y=80,C=TD_C[t],rgb=hexRgb(C).toString();
+ {const q=g.createRadialGradient(X,Y,10,X,Y,78);q.addColorStop(0,'rgba('+rgb+',.5)');q.addColorStop(.7,'rgba('+rgb+',.24)');q.addColorStop(1,'rgba('+rgb+',0)');g.fillStyle=q;g.fillRect(0,0,160,160)}
+ if(t>2){g.fillStyle='rgba('+rgb+',.6)';for(let i=0;i<16;i++){const a=i*Math.PI/8,L=i%2?70:79;g.beginPath();g.moveTo(X+Math.cos(a-.07)*50,Y+Math.sin(a-.07)*50);g.lineTo(X+Math.cos(a)*L,Y+Math.sin(a)*L);g.lineTo(X+Math.cos(a+.07)*50,Y+Math.sin(a+.07)*50);g.fill()}}
+ for(let k=0;k<t;k++){const r=(t>2?66:73)-k*11;for(const [w,m] of [[9,'rgba(6,14,18,.55)'],[k?3.5:5,C]]){g.strokeStyle=m;g.lineWidth=w;g.beginPath();g.arc(X,Y,r,0,7);g.stroke()}}
+ if(t===2)for(let i=0;i<8;i++){const a=i*Math.PI/4+.39;g.fillStyle='#fff';g.strokeStyle=C;g.lineWidth=3;g.beginPath();g.arc(X+Math.cos(a)*73,Y+Math.sin(a)*73,5,0,7);g.fill();g.stroke()}
+ g.shadowColor='rgba(4,10,14,.9)';g.shadowBlur=7;const z=t>2?120:130;g.drawImage(img,X-z/2,Y-z/2,z,z);return c.toDataURL('image/png')}
 for(const it of HERBS)for(let t=1;t<=TD_TRAN[it.grade];t++){const id=it.id+'-a'+t,sell=it.sell*TD_BAN[t];
  const v=Object.assign({},it,{id,goc:it.id,tuoi:t,name:it.name+' · '+TD_N[t],type:'Dược liệu · '+TD_N[t],sell,price:0,_img:null,
   sub:[['Phẩm cấp',it.grade],['Tuổi',TD_N[t]],['Giá thu mua','💎 '+sell],['Khi luyện đan','Thượng +'+String(TD_TH[t]).replace('.',',')+'% · Hoàn Mỹ +'+String(TD_HM[t]).replace('.',',')+'%']],
