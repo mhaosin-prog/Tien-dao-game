@@ -24,7 +24,7 @@ const lvTxt=b=>b.tc||b.tcf?'Trúc Cơ '+PHASES[b.tg||0]:'Tầng '+b.lv;
 const TCS={da:[1.55,.9,1.8,1.25],coc:[1.5,.9,1.25,1.2],vuon:[1.3,1.02,1.1,1.25],heo:[1.25,1.1,1.2,1.05],nhen:[1.1,.95,1,1],xa:[.95,1.05,.7,1],soi:[.9,1.1,.75,.82],bao:[.85,1.2,.75,.8],cao:[.8,1.03,.65,.9],dieu:[.75,1.4,.7,.82],qua:[.65,.9,.5,.82]};
 const tcTm=b=>(TCS[tcSp(b)]||[1,1,1,1])[3];
 // thêm chênh lệch cá thể ±6%: hai con cùng loài cùng tầng cũng không giống hệt nhau
-{const _s=setBoarLv;setBoarLv=function(b,L){_s(b,L);if(!b.tc&&b.yt!=='mac'&&b.yt!=='xac'){if(!b.boss&&!b.guard&&b.yt!=='con'&&L>0&&L<13)b.max=lkMau(b,L);else b.max*=YT_CM[L];b.atk*=YT_CA[L];b.hp=b.max=Math.round(b.max);b.atk=Math.round(b.atk)}const v=b.iv=b.iv||[0,0,0].map(()=>.94+Math.random()*.12);if(b.tc){const k=SER[12],q=TCS[tcSp(b)];b.max=tcMau(q[0]);b.atk=23*k*q[1]*TC_ATK;b.def=11*k*q[2]*TC_DEF;b.sc=b.yt==='qua'?2:1.75}else if(b.boss||b.guard||b.yt==='mac')return;
+{const _s=setBoarLv;setBoarLv=function(b,L){_s(b,L);if(!b.tc&&b.yt!=='mac'&&b.yt!=='xac'){if(!b.boss&&!b.guard&&b.yt!=='con'&&L>0&&L<13)b.max=lkMau(b,L);else b.max*=YT_CM[L];b.atk*=b.wolf?1+(YT_CA[L]-1)*.45:YT_CA[L];b.hp=b.max=Math.round(b.max);b.atk=Math.round(b.atk)}const v=b.iv=b.iv||[0,0,0].map(()=>.94+Math.random()*.12);if(b.tc){const k=SER[12],q=TCS[tcSp(b)];b.max=tcMau(q[0]);b.atk=23*k*q[1]*TC_ATK;b.def=11*k*q[2]*TC_DEF;b.sc=b.yt==='qua'?2:1.75}else if(b.boss||b.guard||b.yt==='mac')return;
  {const n=b.tc?TC_NG:b.yt==='con'||b.yt==='xac'?0:LK_NG[L]||0;b.max=b.hp=Math.max(1,Math.round(n?Math.max(n,Math.min(n*TC_TL,b.max*v[0])):b.max*v[0]))}b.atk=Math.max(1,Math.round(b.atk*v[1]));b.def=Math.max(0,Math.round(b.def*v[2]))}}
 const bLvUp=(b,L)=>{const r=b.hp/b.max,s=b.skCd;setBoarLv(b,Math.max(1,Math.min(12,L)));b.hp=Math.max(1,Math.round(b.max*r));b.skCd=s};
 // ===== bầy của từng cảnh, kể cả cảnh đang vắng người =====
@@ -89,7 +89,7 @@ const TC_HIT=/^(roar|kslam|xbite|nbite|bclaw|cpounce|vslap|vhop|ddive|qdive|lton
   else{e.t+=dt;b.st='idle';if(b.h>0)b.h=Math.max(0,b.h-120*dt);if(Math.random()<dt*10)spark(b.x+(b.face||1)*26,b.y-14,'#ffb0ff',1,50,.6,16);if(e.t>=4){const id=tcEat(b);if(id){SFX.play('absorb');kpBurst('da',b.x,b.y-10,12,180,{r:40});tcKen(b,b.x,b.y,id)}else tcEnd(b)}}
   return}
  if(e&&e.k==='an')e.t=0;
- if(!b.tc){_u(dt);return}
+ if(!b.tc){if(b.lv>3&&!b.boss&&(b.rock||b.yt==='coc'||!b.yt&&!b.wolf))for(const k of ['cd','rcd','skCd'])if(b[k]>0)b[k]-=dt*.8;_u(dt);return}   // lợn, thiềm, thạch thú chậm chạp: hồi chiêu nhanh hơn để theo kịp loài khác
  // ----- Trúc Cơ -----
  for(const k of ['cd','rcd','skCd','naCd','hopCd','cdSlam','cdLine','cdRain'])if(b[k]>0)b[k]-=dt*(TC_NHIP-1);   // Trúc Cơ ra đòn dày gấp đôi Luyện Khí
  if(b.tcCd>0)b.tcCd-=dt*TC_NHIP;if(b.stun>.2)b.stun=.2;
