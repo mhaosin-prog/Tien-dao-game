@@ -73,4 +73,3 @@ const pkNang=f=>{const z=pkZ();if(!z)return f();ctx.save();ctx.translate(0,-z);f
  else{const lx=x,ly=len?y-zk-(z-zk)*.85+2:y-z+2;if(mv){const L=P.run?120:64,q=t0*(P.run?12:8),c0=[0,1,2,1][(q|0)%4],Z=P.run?230:165;vet([lx-u[0]*L,ly-u[1]*L*.6],[lx,ly],9,'88');ctx.save();ctx.translate(lx,ly);ctx.scale(1,.72);ctx.rotate(A);tcO('ngu-kiem',P.run?0:c0,1,0,0,Z,.8,.5,P.run?.6+.2*Math.sin(t0*30):.62);ctx.restore()}
   if(!len&&k.tay)kiem(x+(1-e)*u[0]*12,ly-(1-e)*46,A-(1-e)*2.4,.5+.5*e,Math.min(1,e*3));else kiem(lx,ly,A,len?1:.6+.4*e,len?1:Math.min(1,e*2.5))}
   const wp=P.weapon,wk=P8K;if(k.tay&&h>.12){P.weapon=null;P8K=null}P.moving=false;P.bongTat=1;try{if(!pkNguoi(x,y-z,sx,sy))_(x,y-z,f,0,sx,sy)}finally{P.weapon=wp;P8K=wk;P.moving=mv;P.bongTat=0}if(sau)sau()}}
-pkB.style.setProperty('--bay','url('+ITEMS['phi-kiem-1'].icon+')');

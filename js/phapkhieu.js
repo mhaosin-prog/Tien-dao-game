@@ -27,6 +27,8 @@ const khP=document.createElement('div');khP.id='khP';khP.hidden=true;khP.innerHT
 const khCv=khP.querySelector('canvas'),khR=khP.querySelector('.khr'),KHW={sel:-1,khi:[],giot:[],muc:0,dc0:0,amt:0,che:'',tam:null,run:0,fx:null,hat:[],nut:[],t:0,l:0,cao:0,k:1,ox:0,oy:0};
 const khVN=v=>Math.round(v).toLocaleString('vi-VN'),khP1=v=>String(Math.round(v*1000)/10).replace('.',',')+'%';
 function khOpen(){if(!started||P.lv<13)return;if(!khS().s){khS().s=1+(Math.random()*2e9|0);khS().m='0'.repeat(101);saveNow()}lcClose();khP.hidden=false;KHW.che='';KHW.fx=null;KHW.hat.length=0;KHW.khi.length=KHW.giot.length=0;KHW.muc=Math.min(1,P.exp/expNeed());{const L=khNut();KHW.sel=L.length?L[0]:-1}KHW.amt=0;khKeo(.25);khVe();if(!KHW.run){KHW.run=1;KHW.l=performance.now();requestAnimationFrame(khKhung)}}
+// nền: vòng đạo trong ảnh (tâm 448,380 trên 1344×756) luôn nằm đúng sau thân người
+function khNen(){const vw=khP.clientWidth,vh=khP.clientHeight,r=khCv.getBoundingClientRect(),cx=r.left+KHW.ox+100*KHW.k,cy=r.top+KHW.oy+104*KHW.k;if(!(r.width>0))return;const s=Math.max(cx/448,(vw-cx)/896,cy/380,(vh-cy)/376,100*KHW.k/290);khP.style.backgroundImage='url('+withVer('assets/truc-co/nen-khieu.webp')+')';khP.style.backgroundSize=1344*s+'px '+756*s+'px';khP.style.backgroundPosition=(cx-448*s)+'px '+(cy-380*s)+'px'}
 function khDong(){if(KHW.fx)return;khP.hidden=true;KHW.run=0;KHW.che=''}
 const khThay=i=>{const o=khS();return khMo(i)||o.h===i||i<99&&(o.n[i]||0)>0},khNut=()=>{const L=[];for(let i=0;i<101;i++)if(!khMo(i)&&khThay(i))L.push(i);return L};
 const khTim=d=>{const L=khNut();if(!L.length)return -1;const k=L.indexOf(KHW.sel);return L[((k<0?0:k+d)%L.length+L.length)%L.length]},khPhi=()=>Math.round(ST.mp*KH_PT);
