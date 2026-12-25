@@ -23,7 +23,7 @@ function saveData(){
  return {v:SV,ver:($('ver').textContent||'').replace('v',''),at:Date.now(),made:SAVE.made,play:Math.round(SAVE.play),sid:SAVE.sid,
   p,gear,gs:gSeq,inv:inv.concat(SAVE.lost),eq:EQUIP.slice(),buff,cd,dead,
   lt:DSP.map(s=>Math.ceil(s.cd)),sc:FD.to&&!FD.sw?FD.to:scene,x:FD.to&&!FD.sw?null:Math.round(P.x),y:Math.round(P.y),dir:P.dir,
-  farm:FARM.plots.map(q=>[q.st,Math.round(q.wet),q.seed,Math.round(q.g*1e4)/1e4]),furn:FURN.map(f=>({id:f.id,x:Math.round(f.x),y:Math.round(f.y)})),
+  farm:FARM.plots.map(q=>[q.st,Math.round(q.wet),q.seed,Math.round(q.g*1e4)/1e4,Math.round(q.gia||0)]),furn:FURN.map(f=>({id:f.id,x:Math.round(f.x),y:Math.round(f.y)})),
   tcs:tcSaveOut(),
   ore:ONODES.map(n=>n.st?0:Math.max(1,Math.round(n.rt)))};
 }
@@ -71,7 +71,7 @@ function saveApply(d){
  P.qs=[0,1].map(i=>{const id=P.qs&&P.qs[i];return id&&ITEMS[id]?id:null});
  P.kp.eq=P.kp.eq.map(id=>id&&ITEMS[id]?id:null);for(const k in P.kp.learned)if(!ITEMS[k])delete P.kp.learned[k];
  if(P.title&&!P.prof[P.title])P.title=null;
- (d.farm||[]).forEach((a,i)=>{const q=FARM.plots[i];if(!q)return;q.st=a[0];q.wet=a[1];q.seed=a[2]&&ITEMS[a[2]]?a[2]:null;q.g=q.seed?a[3]:0});
+ (d.farm||[]).forEach((a,i)=>{const q=FARM.plots[i];if(!q)return;q.st=a[0];q.wet=a[1];q.seed=a[2]&&ITEMS[a[2]]?a[2]:null;q.g=q.seed?a[3]:0;q.gia=q.seed&&a[4]>0?a[4]:0});
  FURN.length=0;for(const f of d.furn||[])if(ITEMS[f.id])FURN.push({id:f.id,x:f.x,y:f.y,t:9});
  (d.lt||[]).forEach((t,i)=>{if(DSP[i]&&t>0)DSP[i].cd=Math.min(DSP_CD,t)});
  (d.ore||[]).forEach((t,i)=>{const n=ONODES[i];if(n&&t){n.st=0;n.rt=t}});

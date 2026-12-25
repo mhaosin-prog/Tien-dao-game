@@ -30,7 +30,7 @@ adm.innerHTML=`<div class="admbox"><div class="admbar"><span>⚙️ Hệ Thống
  <label class="admsw"><input type="checkbox" data-k="stone"><i></i>+9999 Linh Thạch</label>
  <div class="admrow"><button id="admHerb">🌿 +5 dược liệu</button><button id="admSeed">🌱 +5 hạt giống</button></div>
  <div class="admrow"><button id="admDp">📜 Đủ đan phương Hoàn Mỹ</button></div>
- <div class="admrow"><button id="admPq">💊 +2 đan mỗi phẩm</button><button id="admPq2">💊 Đan Nhị Phẩm</button><button id="admDp2">📜 Phương + vị Nhị Phẩm</button><button id="admTox">☠️ Xoá đan độc</button></div>
+ <div class="admrow"><button id="admPq">💊 +2 đan mỗi phẩm</button><button id="admPq2">💊 Đan Nhị Phẩm</button><button id="admTuoi">🌿 Dược liệu già</button><button id="admDp2">📜 Phương + vị Nhị Phẩm</button><button id="admTox">☠️ Xoá đan độc</button></div>
  <div class="admrow"><button id="admGear">⚔️ Đủ 3 bộ trang bị (mọi phẩm)</button></div>
  <div class="admrow"><button id="admForge">⚒️ Lò Rèn + Khí Đồ + nguyên liệu</button></div>
  <div class="admrow"><button id="admPhu">🧧 Phù Án + giấy, chu sa, bút, Phù Đồ</button><button id="admPhu2">🧧 +3 mỗi loại phù</button></div><div class="admrow"><button id="admPhu3">🧧 Phù Nhị → Cửu Phẩm</button></div><div class="admrow"><button id="admTran">🚩 Trận Pháp Sư + 9 trận Nhất, Nhị</button><button id="admTran2">🚩 Trận kỳ Tam → Cửu</button></div>
@@ -128,6 +128,7 @@ document.getElementById('admLds').addEventListener('click',e=>{const b=e.target.
  document.querySelectorAll('#admLds button').forEach(x=>x.classList.toggle('on',x===b));
  toast(s?'Luyện Đan Sư · '+STAR_N[s]+' Tinh ('+GIAI[giaiOf(s)]+')':'Đã bỏ nghề Luyện Đan Sư')});
 
+document.getElementById('admTuoi').addEventListener('click',()=>{const k=ALC.sel&&ITEMS['dan-'+ALC.sel].recipe||ITEMS['dan-dai-hoan'].recipe;for(const h of k)invPut(tdId(h,TD_TRAN[ITEMS[h].grade]),3);toast('+3 vị già nhất cho '+(ALC.sel?ITEMS['dan-'+ALC.sel].name:'Đại Hoàn Đan'));charPanel.refresh()});
 document.getElementById('admPq').addEventListener('click',()=>{for(const p of PILLS)if(!p.q2)for(const q of [0,1,2,3])invAdd(pqId(p.id,q),2);toast('+2 viên mỗi phẩm (Hạ / Trung / Thượng / Hoàn Mỹ) cho mọi đan');charPanel.refresh()});
 document.getElementById('admTox').addEventListener('click',()=>{P.tox=0;P.pmUsed={};toast('Đã xoá đan độc, Hoàn Mỹ dùng lại được hiệu quả lần đầu')});
 

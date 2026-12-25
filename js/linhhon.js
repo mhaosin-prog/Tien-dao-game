@@ -3,7 +3,7 @@
 // Lần đầu nhận ra một gốc: báo hướng. Còn trong tầm mà ngoài màn hình: mũi tên quanh người. Có yêu thú tới ăn: báo và mũi tên chuyển đỏ.
 const LHC_K=[0,10,20],lhcTam=r=>ST.soul*LHC_K[r]*(BUFF['thien-nhan']?2:1),lhcOn=()=>started&&P.lv>12&&!DU&&!DKP.st&&!P.lock&&(scene==='wild'||scene==='dam');
 const LHC_H=['Đông','Đông Nam','Nam','Tây Nam','Tây','Tây Bắc','Bắc','Đông Bắc'],lhcHuong=h=>LHC_H[(Math.round(Math.atan2(h.y-P.y,h.x-P.x)/(Math.PI/4))+8)%8];
-const lhcTen=h=>P.seenH[h.id]?ITEMS[h.id].name:'linh dược '+(h.rare>1?'Tam':'Nhị')+' Phẩm lạ';   // chưa từng có trong nhẫn thì chưa gọi được tên
+const lhcTen=h=>P.seenH[hGoc(h.id)]?ITEMS[h.id].name:'linh dược '+(h.rare>1?'Tam':'Nhị')+' Phẩm '+(tdTuoi(h.id)?TD_N[tdTuoi(h.id)].toLowerCase()+' ':'')+'lạ';   // chưa từng có trong nhẫn thì chưa gọi được tên
 const LHC={L:[],s:0,cho:0,w:null,sc:''};
 function lhcSan(h){for(const m in TCM){const b=TCM[m].b;if(b&&b.st!=='dead'&&b.ev&&b.ev.k==='san'&&b.ev.h===h)return b}return null}
 function lhcBao(s,r){toast(s);LHC.cho=3.2;LHC.w={t:0,r};SFX.play(r>1?'perfect':'absorb')}
@@ -27,7 +27,7 @@ function lhcVe(){if(!lhcOn())return;const x0=P.x,y0=P.y-46;ctx.save();
   if(Math.abs(h.x-cam.x)<hw-24&&Math.abs(hy-cam.y)<hh-24){ctx.strokeStyle='rgba('+c+','+(.35+.35*p)+')';ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(h.x,h.y,30+6*p,11+2*p,0,0,7);ctx.stroke();continue}
   const dx=h.x-x0,dy=hy-y0,k=1/Math.max(1,Math.hypot(dx/RX,dy/(dy>0?RY*.72:RY))),x=x0+dx*k,y=y0+dy*k,a=Math.atan2(dy,dx),d=Math.hypot(dx,dy),al=1-.25*Math.min(1,d/lhcTam(h.rare));
   ctx.save();ctx.translate(x,y);ctx.scale(1.45,1.45);ctx.translate(-x,-y);ctx.globalAlpha=al;glow(c,x,y,34,34,.6+.3*p);ctx.save();ctx.translate(x,y);ctx.rotate(a);ctx.fillStyle='rgb('+c+')';ctx.strokeStyle='rgba(10,16,20,.85)';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(29+3*p,0);ctx.lineTo(13,-12);ctx.lineTo(17,0);ctx.lineTo(13,12);ctx.closePath();ctx.stroke();ctx.fill();ctx.restore();
-  ctx.fillStyle='rgba(8,18,22,.8)';ctx.beginPath();ctx.arc(x,y,14,0,7);ctx.fill();ctx.strokeStyle='rgba('+c+',.9)';ctx.lineWidth=1.6;ctx.stroke();const im=herbImg(ITEMS[h.id]);if(P.seenH[h.id]&&im.complete&&im.naturalWidth)ctx.drawImage(im,x-12,y-12,24,24);else{ctx.fillStyle='rgb('+c+')';ctx.font='bold 15px system-ui';ctx.textAlign='center';ctx.fillText('?',x,y+5)}ctx.restore()}
+  ctx.fillStyle='rgba(8,18,22,.8)';ctx.beginPath();ctx.arc(x,y,14,0,7);ctx.fill();ctx.strokeStyle='rgba('+c+',.9)';ctx.lineWidth=1.6;ctx.stroke();const im=herbImg(ITEMS[h.id]);if(P.seenH[hGoc(h.id)]&&im.complete&&im.naturalWidth)ctx.drawImage(im,x-12,y-12,24,24);else{ctx.fillStyle='rgb('+c+')';ctx.font='bold 15px system-ui';ctx.textAlign='center';ctx.fillText('?',x,y+5)}ctx.restore()}
  ctx.restore()}
 {const _=drawPickBar;drawPickBar=function(){_();if(!SG)lhcVe()}}
 // chấm trên bản đồ: gốc nào linh hồn đang cảm được thì hiện

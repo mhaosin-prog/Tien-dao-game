@@ -12,7 +12,7 @@ const DP_RECIPE={   // số thứ tự dược liệu Nhất Phẩm (n1-xx)
 Object.assign(DP_RECIPE,DP_RECIPE2);
 const hid=i=>typeof i==='string'?'duoc-'+i:'duoc-n1-'+String(i).padStart(2,'0');
 // vị thay thế: hAlt(đan, vị chính) → vị thay được, hTen → tên hiện ra, hCo → số đang có
-const hAlt=(p,h)=>p&&p.alt&&p.alt[0]===h?p.alt[1]:null,hTen=(p,h)=>ITEMS[h].name+(hAlt(p,h)?' / '+ITEMS[hAlt(p,h)].name:''),hCo=(p,h)=>invN(h)+(hAlt(p,h)?invN(hAlt(p,h)):0);
+const hAlt=(p,h)=>p&&p.alt&&p.alt[0]===h?p.alt[1]:null,hTen=(p,h)=>ITEMS[h].name+(hAlt(p,h)?' / '+ITEMS[hAlt(p,h)].name:''),hCo=(p,h)=>hDem(h)+(hAlt(p,h)?hDem(hAlt(p,h)):0);
 const DP_LV={2:['Tàn Phương',25,'p25'],3:['Bán Phương',50,'p50'],4:['Đại Phương',75,'p50'],5:['Hoàn Mỹ',100,'p100']};
 const paperImg={p25:loadImg('recipe/p25.png'),p50:loadImg('recipe/p50.png'),p100:loadImg('recipe/p100.png')};
 P.dpk={};   // Từ Điển Đan Phương: pill.k → mảng chỉ số (0–4) các vị đã biết
@@ -82,7 +82,7 @@ function openFragment(id){const it=ITEMS[id],k=it.dpOf,kn=dpKnown(k),p=ITEMS[it.
   setTimeout(()=>{P.dpk[k]=[...kn,...nw].sort();SFX.play('perfect');toast(p.name+' → '+DP_LV[after][0]+' '+DP_LV[after][1]+'%');viewRecipe(k,nw,openKy)},1100)}}
 // tỉ lệ thành đan theo bậc Từ Điển Đan Phương
 const dpBest=pid=>dpRate(ITEMS[pid].k);
-function dpMatch(slots){if(slots.some(s=>!s))return null;
+function dpMatch(slots){if(slots.some(s=>!s))return null;slots=slots.map(hGoc);
  for(const p of PILLS)if(p.recipe&&[...p.recipe].sort().join('|')===slots.map(s=>p.alt&&p.alt[1]===s?p.alt[0]:s).sort().join('|'))return p;return null}
 // ngộ đạo: luyện thành khi chưa hoàn mỹ
 function dpEnlighten(p){if(dpN(p.k)>=5)return false;P.dpk[p.k]=[0,1,2,3,4];return true}

@@ -16,15 +16,16 @@ function nearPlot(){let best=null,bd=95;for(const p of FARM.plots){const k=plotA
 function updateFarm(dt){
  const sp=(typeof ADM!=='undefined'&&ADM.cd)?30:1;   // Admin "hủy hồi chiêu": cây lớn nhanh ×30 để thử
  for(const p of FARM.plots){if(p.wet>0)p.wet=Math.max(0,p.wet-dt*sp);
-  if(p.seed&&p.g<1){p.g=Math.min(1,p.g+dt*sp*(p.wet>0?WET_MUL:1)/GROW_T[ITEMS[p.seed].grade]);if(p.g>=1&&scene==='home')floats.push({x:p.x,y:p.y-40,t:1.2,s:'Đã chín!',c:'#ffe08a'})}}
+  if(p.seed&&p.g<1){p.g=Math.min(1,p.g+dt*sp*(p.wet>0?WET_MUL:1)/GROW_T[ITEMS[p.seed].grade]);if(p.g>=1)p.gia=0;if(p.g>=1&&scene==='home')floats.push({x:p.x,y:p.y-40,t:1.2,s:'Đã chín!',c:'#ffe08a'})}
+  else if(p.seed)p.gia=(p.gia||0)+dt*sp}   // chín rồi không thu: cây già thêm (tuoi-duoc.js)
  const ok=scene==='home'&&started&&!P.lock&&!P.ks&&P.ko<=0&&!FD.to&&seedPick.hidden;
  farmAct=ok?nearPlot():null;setHid(tillBtn,!farmAct);
- if(farmAct){const t=ACT_TXT[farmAct.k]+(farmAct.k==='harvest'?' '+ITEMS[ITEMS[farmAct.p.seed].herb].name:'');if(tillBtn._t!==t){tillBtn._t=t;tillBtn.querySelector('b').textContent=t}}
+ if(farmAct){const t=ACT_TXT[farmAct.k]+(farmAct.k==='harvest'?' '+ITEMS[tdId(ITEMS[farmAct.p.seed].herb,tdRuong(farmAct.p))].name:'');if(tillBtn._t!==t){tillBtn._t=t;tillBtn.querySelector('b').textContent=t}}
 }
 function farmStart(k,p,extra){setMed(0);P.atk=0;P.dash=0;const a=Math.atan2(p.y-P.y,p.x-P.x);P.dir=angDir(a);
  P.ks=Object.assign({k:'f-'+k,t:0,T:k==='till'?.85:k==='water'?.9:.7,a,tg:null,ev:0,hit:new Set(),plot:p},extra||{})}
 tillBtn.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();const A=farmAct;if(!A||P.ks)return;
- if(A.k==='plant'){openSeedPick(A.p);return}farmStart(A.k,A.p)});
+ if(A.k==='plant'){openSeedPick(A.p);return}if(A.k==='harvest'&&!tdThu(A.p))return;farmStart(A.k,A.p)});
 // ===== chọn hạt giống để gieo =====
 const seedPick=document.createElement('div');seedPick.id='seedPick';seedPick.hidden=true;
 seedPick.innerHTML='<div class="spbox"><div class="ibar"><span class="ibt">🌱 Chọn hạt giống</span><button class="ix" id="spX">✕</button></div><div class="spgrid" id="spGrid"></div></div>';
@@ -49,13 +50,13 @@ KP_EV['f-till']=[.5];KP_EV['f-plant']=[.4];KP_EV['f-water']=[.2,.4,.6];KP_EV['f-
 const _kpEvent=kpEvent;kpEvent=function(K,d){if(!K.k.startsWith('f-'))return _kpEvent(K,d);const p=K.plot;if(!p)return;
  switch(K.k){
   case 'f-till':if(p.st)return;p.st=1;dust(p.x,p.y,12,0,0,90,1.2);grass(p.x,p.y,6,0,90);shake(2,.12);SFX.play('fall');floats.push({x:p.x,y:p.y-30,t:.8,s:'Đã sới đất',c:'#e8c890'});break;
-  case 'f-plant':if(p.seed||!invTake(K.seed,1))return;p.seed=K.seed;p.g=0;dust(p.x,p.y,5,0,0,40,.8);SFX.play('step');
+  case 'f-plant':if(p.seed||!invTake(K.seed,1))return;p.seed=K.seed;p.g=0;p.gia=0;dust(p.x,p.y,5,0,0,40,.8);SFX.play('step');
    floats.push({x:p.x,y:p.y-30,t:.9,s:'Đã gieo '+ITEMS[ITEMS[K.seed].herb].name,c:'#bfeec0'});if(p.wet<=0)toast('Tưới nước để cây lớn nhanh gấp đôi');charPanel.refresh();break;
   case 'f-water':for(let i=0;i<6;i++)spark(p.x+(Math.random()-.5)*60,p.y-10+(Math.random()-.5)*40,'#8fd0ff',2,60,.5,20);
    if(K.ev===2){p.wet=WET_T;floats.push({x:p.x,y:p.y-30,t:.8,s:'Đã tưới',c:'#8fd0ff'});SFX.play('absorb')}break;
-  case 'f-harvest':{if(!ripe(p))return;const s=ITEMS[p.seed],h=ITEMS[s.herb],n2=s.grade==='Nhị Phẩm',n=n2?1+(Math.random()<.4?1:0):2+((Math.random()*2)|0);
+  case 'f-harvest':{if(!ripe(p))return;const s=ITEMS[p.seed],h=ITEMS[tdId(s.herb,tdRuong(p))],n2=s.grade==='Nhị Phẩm',n=n2?1+(Math.random()<.4?1:0):2+((Math.random()*2)|0);
    invPut(h.id,n);let msg='+'+n+' '+h.name;if(Math.random()<(n2?.35:.6)){invPut(s.id,1);msg+=' · +1 hạt'}
-   floats.push({x:p.x,y:p.y-50,t:1.2,s:msg,c:'#ffe08a'});spark(p.x,p.y-30,'#ffe08a',10,80,.7,30);SFX.play('perfect');p.seed=null;p.g=0;charPanel.refresh();break}
+   floats.push({x:p.x,y:p.y-50,t:1.2,s:msg,c:'#ffe08a'});spark(p.x,p.y-30,'#ffe08a',10,80,.7,30);SFX.play('perfect');p.seed=null;p.g=0;p.gia=0;charPanel.refresh();break}
  }};
 const _kpSprite=kpSprite;kpSprite=function(){const K=P.ks;if(K&&K.k.startsWith('f-')){const t=K.t;
  if(K.k==='f-till')return [hoeImg,HOE[0],HOE[1],t<.15?0:t<.4?1:t<.68?2:3];
@@ -83,8 +84,8 @@ function farmItems(){
  if(scene!=='home')return [];const out=[],T=FARM.tile;
  for(const p of FARM.plots){if(!p.seed)continue;const s=p.g>=1?3:p.g>=.55?2:p.g>=.2?1:0;
   out.push({y:p.y+T*.4,f:()=>{if(growImg.complete){const w=T+6,h=w*160/256;ctx.drawImage(growImg,s*256,0,256,160,p.x-w/2,p.y+T*.42-h,w,h)}
-   if(s===3){const h=ITEMS[ITEMS[p.seed].herb],img=herbImg(h);const b=Math.sin(t0*3+p.x)*3;
-    if(img.complete){ctx.save();ctx.globalAlpha=.95;ctx.drawImage(img,p.x-17,p.y-T*.55-34+b,34,34);ctx.restore()}}
+   if(s===3){const h=ITEMS[ITEMS[p.seed].herb],img=herbImg(h),tg=tdRuong(p);if(tg)glow(hexRgb(TD_C[tg]).toString(),p.x,p.y-T*.55-17,34,34,.5);const b=Math.sin(t0*3+p.x)*3;
+    if(img.complete){ctx.save();ctx.globalAlpha=.95;ctx.drawImage(img,p.x-17,p.y-T*.55-34+b,34,34);ctx.restore()}if(Math.hypot(P.x-p.x,P.y-p.y)<170)tdNhan(p)}
    else drawGrowTag(p)}})}
  return out;
 }

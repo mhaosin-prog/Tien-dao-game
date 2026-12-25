@@ -37,9 +37,9 @@ const tcDeep=(s,x,y)=>s!=='wild'||wDeep(x,y)>=34;
 function lhSpot(s,near){const b0=B;B={};try{return lhSpot0(s,near)}finally{B=b0}}   // B rỗng: walkDam có luật riêng cho Mặc Lân Mãng
 function lhSpot0(s,near){if(s==='dam')damBuild();for(let k=0;k<500;k++){let x,y;if(near){const a=Math.random()*6.283,r=700+Math.random()*(900+k*4);x=near.x+Math.cos(a)*r;y=near.y+Math.sin(a)*r}else{x=(s==='dam'?4+Math.random()*(DW-8):5+Math.random()*86)*TL;y=(s==='dam'?9+Math.random()*(DH-13):9+Math.random()*43)*TL}
   if(!tcIn(s,()=>walkOK(x,y,1)&&!inBossZone(x,y,2*TL)))continue;if(!tcDeep(s,x,y)||s==='wild'&&!wReach(x,y)||WHERB.some(h=>(h.sc||'wild')===s&&Math.hypot(h.x-x,h.y-y)<300))continue;return [x,y]}return null}
-function lhGrow(s,near,el,ph='Nhị Phẩm'){const p=lhSpot(s,near);if(!p)return null;const L=HERBS.filter(h=>h.grade===ph),M=el?L.filter(h=>lhEl(h)===el):[],A=M.length&&Math.random()<.5?M:L,it=A[(Math.random()*A.length)|0],h={id:it.id,x:p[0],y:p[1],t:Math.random()*6,rare:ph==='Tam Phẩm'?2:1,lh:1,sc:s,fin:.8};WHERB.push(h);return h}
+function lhGrow(s,near,el,ph='Nhị Phẩm'){const p=lhSpot(s,near);if(!p)return null;const L=HERBS.filter(h=>h.grade===ph),M=el?L.filter(h=>lhEl(h)===el):[],A=M.length&&Math.random()<.5?M:L,it=A[(Math.random()*A.length)|0],h={id:tdHoang(it),x:p[0],y:p[1],t:Math.random()*6,rare:ph==='Tam Phẩm'?2:1,lh:1,sc:s,fin:.8};WHERB.push(h);return h}
 const LH_EL={Kim:'kim','Mộc':'moc','Thủy':'thuy','Hỏa':'hoa','Thổ':'tho','Lôi':'loi','Băng':'bang','Ám':'am','Quang':'quang'},lhEl=it=>LH_EL[(it.main[1]||'').split(' ·')[0]];
-const tcMatch=(b,id)=>{const e=ITEMS[id]&&lhEl(ITEMS[id]);return e===tcEl(b)||id==='duoc-n2-04'||/^duoc-n3-/.test(id)};   // Thất Diệp Liên và mọi linh dược Tam Phẩm hợp mọi loài
+const tcMatch=(b,id)=>{const e=ITEMS[id]&&lhEl(ITEMS[id]);return e===tcEl(b)||hGoc(id)==='duoc-n2-04'||/^duoc-n3-/.test(id)||tdTuoi(id)>1};   // Thất Diệp Liên và mọi linh dược Tam Phẩm, cây nghìn năm hợp mọi loài
 // ===== tìm đường tới linh dược: loang trên ô 40 =====
 const TCG={};function tcGrid(s){if(TCG[s])return TCG[s];if(s==='dam')damBuild();const G=40,w=Math.ceil((s==='dam'?DWW:s==='mine'?MNW:WW)/G),h=Math.ceil((s==='dam'?DWH:s==='mine'?MNH:WH)/G),a=new Uint8Array(w*h),b0=B;B={};tcIn(s,()=>{for(let y=0;y<h;y++)for(let x=0;x<w;x++)a[y*w+x]=walkOK((x+.5)*G,(y+.5)*G,1)?1:0});B=b0;return TCG[s]={w,h,a}}   // lưới đi được, dựng một lần
 function tcPath(s,x0,y0,x1,y1){const M=tcGrid(s);const G=40,w=Math.ceil((s==='dam'?DWW:s==='mine'?MNW:WW)/G),h=Math.ceil((s==='dam'?DWH:s==='mine'?MNH:WH)/G),K=(x,y)=>((y/G)|0)*w+((x/G)|0),S=K(x1,y1),T=K(x0,y0),D=new Int32Array(w*h).fill(-1),Q=[S];D[S]=S;const b0=B;B={};
@@ -49,7 +49,7 @@ function tcPath(s,x0,y0,x1,y1){const M=tcGrid(s);const G=40,w=Math.ceil((s==='da
 const TC_MX={wild:4,lon:1,dam:3,mine:2},TU_MAX={wild:3,lon:2,dam:3,mine:1},TCM={wild:{h:20},lon:{h:15},dam:{h:12},mine:{h:40}},growT=L=>(140+28*L)*(.75+Math.random()*.5);let tcSec=0,tcPend=[];
 function tcHunt(b,s,force,m=b.nest&&s==='wild'?'lon':s){   // bắt đầu đi tìm thuốc
  let h=null,o=null;if(s==='mine'){const A=ONODES.filter(n=>n.st&&n.k==='linh');o=A.sort((p,q)=>Math.hypot(p.x-b.x,p.y-b.y)-Math.hypot(q.x-b.x,q.y-b.y))[0];if(!o)return 0}
- else{const A=WHERB.filter(x=>(x.sc||'wild')===s&&x.rare);h=A.sort((p,q)=>Math.hypot(p.x-b.x,p.y-b.y)-Math.hypot(q.x-b.x,q.y-b.y))[0]||lhGrow(s,b,tcEl(b));if(!h)return 0}
+ else{const A=WHERB.filter(x=>(x.sc||'wild')===s&&x.rare);h=A.sort((p,q)=>Math.hypot(p.x-b.x,p.y-b.y)/(1+tdTuoi(p.id))-Math.hypot(q.x-b.x,q.y-b.y)/(1+tdTuoi(q.id)))[0]||lhGrow(s,b,tcEl(b));if(!h)return 0}
  const tx=o?o.x:h.x,ty=o?o.y+46:h.y,path=tcPath(s,b.x,b.y,tx,ty);if(!path){if(h&&h.lh&&!force){const i=WHERB.indexOf(h);if(i>=0)WHERB.splice(i,1)}return 0}
  b.ev={k:'san',h,o,path,i:0,t:0,s,m};b.hid=0;if(b.st==='hide')b.st='idle';TCM[m].b=b;return 1}
 function tcEnd(b,cd=240){if(b.ev&&TCM[b.ev.m||b.ev.s].b===b)TCM[b.ev.m||b.ev.s].b=null;b.ev=null;b.evCd=cd}

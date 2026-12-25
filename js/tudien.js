@@ -8,7 +8,7 @@ ITEMS['td-duoc']={id:'td-duoc',name:'Từ Điển Dược Liệu',cat:'phuong',t
 // thông báo gộp: nhiều vị cùng lúc (ví dụ nút quản trị) chỉ báo một lần
 let tdQ=[],tdT=0;
 function tdNote(s){tdQ.push(s);clearTimeout(tdT);tdT=setTimeout(()=>{const q=tdQ;tdQ=[];toast(q.length===1?q[0]:q[0].split(':')[0]+': mở khóa '+q.length+' mục mới');SFX.play('perfect')},60)}
-{const _ia=invAdd;invAdd=function(id,n){const r=_ia(id,n);if(r&&ITEMS[id]&&ITEMS[id].cat==='lieu'&&!P.seenH[id]){P.seenH[id]=1;if(started)tdNote('📗 Từ Điển Dược Liệu: mở khóa '+ITEMS[id].name)}return r}}
+{const _ia=invAdd;invAdd=function(id,n){const r=_ia(id,n);if(r&&ITEMS[id]&&ITEMS[id].cat==='lieu'&&!P.seenH[hGoc(id)]){P.seenH[hGoc(id)]=1;if(started)tdNote('📗 Từ Điển Dược Liệu: mở khóa '+ITEMS[hGoc(id)].name)}return r}}
 {const _g=dpGiveKy;dpGiveKy=function(){_g();if(!invN('td-duoc'))invAdd('td-duoc',1);if(ITEMS['td-khi']&&!invN('td-khi'))invAdd('td-khi',1);if(!invN('td-phu'))invAdd('td-phu',1)}}   // khởi đầu: Từ Điển Dược Liệu + Từ Điển Khí Đồ
 // theo dõi Từ Điển Đan Phương: ghi chép mới / lên bậc
 let dpSeen={};
@@ -55,8 +55,9 @@ function herbPage(h){if(!h)return '<div class="bkhint">Chọn một dược li�
  const src=[];if(DL_HERBS.includes(h.slice(5)))src.push('Dược Lão bán');if(SEED_OF.includes(h.slice(5)))src.push('Trồng được ở Gia Viên');src.push(h.includes('-n3-')?'Cực hiếm, mọc ở vùng sâu Hoang Dã hoặc Hắc Thủy Đàm. Trúc Cơ mới cảm ứng được':n2?'Mọc hiếm ở Huyết Nha Lĩnh, vùng sâu Hoang Dã, Hắc Thủy Đàm':'Mọc ngoài Hoang Dã');
  if(!seen)return '<div class="bkhd"><img class="dark" src="'+withVer(it.icon)+'" alt=""><div><b>'+it.name+'</b><small>'+it.grade+'</small></div></div><div class="bkp">Chưa từng có trong Nhẫn Trữ Vật, hình dạng và công dụng còn là bí ẩn.</div><div class="bkp"><i>Gợi ý:</i> '+src.join(' · ')+'.</div>';
  const use=PILLS.filter(p=>p.recipe&&dpKnown(p.k).some(i=>p.recipe[i]===h||hAlt(p,p.recipe[i])===h));
- return '<div class="bkhd"><img src="'+withVer(it.icon)+'" alt=""><div><b>'+it.name+'</b><small>'+it.grade+' · Dược tính: '+it.main[1]+'</small><small>Giá: 💎 '+it.price+' · Thu mua 💎 '+it.sell+' · Đang có: '+invN(h)+'</small></div></div>'+
+ return '<div class="bkhd"><img src="'+withVer(it.icon)+'" alt=""><div><b>'+it.name+'</b><small>'+it.grade+' · Dược tính: '+it.main[1]+'</small><small>Giá: 💎 '+it.price+' · Thu mua 💎 '+it.sell+' · Đang có: '+hDem(h)+'</small></div></div>'+
   '<div class="bkp">'+it.desc+'</div><div class="bkp"><i>Nguồn:</i> '+src.join(' · ')+'.</div>'+
+  '<div class="bkp"><i>Tuổi cao nhất:</i> '+TD_N[TD_TRAN[it.grade]]+(TD_BT(it).slice(1).some(k=>invN(k))?' · đang có '+TD_BT(it).slice(1).filter(k=>invN(k)).map(k=>invN(k)+' '+TD_N[tdTuoi(k)].toLowerCase()).join(', '):'')+'.</div>'+
   '<div class="bkp"><i>Dùng trong:</i> '+(use.length?use.map(p=>'<a data-k="'+p.k+'">'+p.name+'</a>').join(', '):'chưa biết đan phương nào dùng vị này')+'</div>'}
 function danPage(k){if(!k)return '<div class="bkhint">Chọn một đan phương bên trái để xem.</div>';const p=ITEMS['dan-'+k],kn=dpKnown(k),n=kn.length;
  if(!n)return '<div class="bkhd"><img class="dark" src="'+withVer(p.icon)+'" alt=""><div><b>???</b><small>'+p.grade+'</small></div></div><div class="bkp">Chưa từng thấy đan phương này. '+(k==='co-co'?'Cổ phương cực hiếm, chỉ Mặc Lân Mãng và Rương Hắc Long mới có':p.q2?'Tàn Phương rơi từ yêu thú Trúc Cơ, Mặc Lân Mãng và kho báu':'Mua Tàn Phương ở Đan Lão')+'. Cũng có thể tự mò mẫm luyện thành để ngộ ra.</div>';

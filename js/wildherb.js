@@ -13,7 +13,7 @@ function whSpot(boss){
  return null;
 }
 function whSpawn(boss){const pos=whSpot(boss);if(!pos)return;const L=boss?HERBS.filter(h=>h.grade==='Nhị Phẩm'):HERBS.filter(h=>h.grade==='Nhất Phẩm');
- const it=L[(Math.random()*L.length)|0];WHERB.push({id:it.id,x:pos[0],y:pos[1],t:Math.random()*6,rare:boss?1:0,fin:.8})}
+ const it=L[(Math.random()*L.length)|0];WHERB.push({id:tdHoang(it),x:pos[0],y:pos[1],t:Math.random()*6,rare:boss?1:0,fin:.8})}
 (function(){for(let i=0;i<WH_MAX;i++)whSpawn(false)})();
 function updateWildHerbs(dt){
  for(const h of WHERB){h.t+=dt;if(h.fin>0)h.fin-=dt}
@@ -31,7 +31,7 @@ function updateWildHerbs(dt){
 // Hái Nhị Phẩm trong khu boss làm lộ thân (Ám tàng hình mất tác dụng) suốt lúc hái.
 const PICK_T={0:3,1:20,2:40},WH_C=['#bfeec0','#ffb0ff','#ffe08a'];
 pickBtn.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();const h=whAct;if(!h||P.ks||P.pick)return;if(INV.length>=INV_CAP+INV_X&&!invN(h.id)){toast('Nhẫn trữ vật đã đầy, chưa hái được');return}
- setMed(0);P.atk=0;P.dash=0;P.dir=angDir(Math.atan2(h.y-P.y,h.x-P.x));P.pick={h,t:0,T:PICK_T[h.rare]};
+ setMed(0);P.atk=0;P.dash=0;P.dir=angDir(Math.atan2(h.y-P.y,h.x-P.x));P.pick={h,t:0,T:PICK_T[h.rare]*TD_HAI[tdTuoi(h.id)]};
  if(h.rare){elReveal();toast('Linh khí dược liệu dao động… bị phát hiện rồi!')}});
 const movingInput=()=>!!(joy.x||joy.y||(typeof held!=='undefined'&&(held.left||held.right||held.up||held.down)));
 function pickCancel(why){const k=P.pick;P.pick=null;floats.push({x:P.x,y:P.y-150,t:.9,s:why||'Bị ngắt',c:'#ff9a8a'})}
@@ -60,6 +60,7 @@ function drawWildHerbs(){
   ctx.save();ctx.globalAlpha=al;
   ctx.fillStyle='rgba(0,0,0,.25)';ctx.beginPath();ctx.ellipse(h.x,h.y,s*.42,s*.14,0,0,7);ctx.fill();
   glow(['180,255,190','255,140,255','255,205,90'][h.rare],h.x,h.y-s*.4,s*(h.rare?.95:.7),s*(h.rare?.95:.7),(h.rare?.45:.22)+pul*.15);
+  {const tg=tdTuoi(h.id);if(tg)glow(hexRgb(TD_C[tg]).toString(),h.x,h.y-s*.5,s*(.8+.2*tg),s*(.8+.2*tg),.45+.25*pul)}
   if(img.complete)ctx.drawImage(img,h.x-s/2,h.y-s+b,s,s);
   if(h.rare&&Math.random()<.08)spark(h.x+(Math.random()-.5)*30,h.y-s*.6,h.rare>1?'#ffe9a0':'#ffd0ff',1,30,.6,10);
   ctx.restore()}
