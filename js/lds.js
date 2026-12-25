@@ -5,7 +5,7 @@
 ITEMS['lds-book']={id:'lds-book',name:'Luyện Đan Sư',cat:'phuong',type:'Bảo vật · Sách tấn thăng',grade:'Nhất Phẩm',icon:'assets/recipe/lds-book.png',price:150,sell:0,
  main:['Tấn thăng','Luyện Đan Sư'],sub:[['Bán tại','Đan Lão']],sec2:'✦ Thông tin',desc:'Điển tịch của Đan Minh, ghi điều kiện khảo hạch từng bậc Luyện Đan Sư. Đủ điều kiện thì tấn thăng ngay trong sách.',use:1,useTxt:'📖 Mở Sách',ldsb:1,nosell:1};
 DL_BOOKS.push(ITEMS['lds-book']);
-const n1Seen=()=>HERB_ALL.slice(0,30).filter(h=>P.seenH[h]).length;
+const n1Seen=()=>HERB_ALL.filter(h=>h.includes('-n1-')&&P.seenH[h]).length;
 const hmCount=()=>PILLS.filter(p=>p.recipe&&dpN(p.k)>=5).length;
 const QN=['Hạ Phẩm','Trung Phẩm','Thượng Phẩm','Hoàn Mỹ'];
 // điều kiện: [nhãn, giá trị hiện tại, cần, chính?]
