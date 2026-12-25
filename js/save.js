@@ -42,7 +42,7 @@ function saveNow(manual){
 }
 // ===== kiểm tra dữ liệu đọc vào (bản lưu có thể đến từ mã người khác gửi) =====
 function saveClean(d){
- const ok=(v,k)=>{if(typeof v==='string')return k==='av'?/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(v):v.length<80&&/^[\p{L}\p{M}\p{N} _\-#.,:·]*$/u.test(v);
+ const ok=(v,k)=>{if(typeof v==='string')return k==='av'?/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(v):k==='m'&&/^[012]{0,120}$/.test(v)||v.length<80&&/^[\p{L}\p{M}\p{N} _\-#.,:·]*$/u.test(v);
   if(typeof v==='number')return Number.isFinite(v);if(v&&typeof v==='object')return Object.entries(v).every(([a,b])=>ok(a,'')&&ok(b,a));return v===null||typeof v==='boolean'||v===undefined};
  return !!(d&&d.v>=1&&d.v<=SV&&d.p&&typeof d.p.name==='string'&&Array.isArray(d.inv)&&Array.isArray(d.eq)&&ok(d,''))}
 const saveMix=(cur,v)=>{   // giữ mục mới của bản game hiện tại, chép đè phần đã lưu
