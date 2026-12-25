@@ -15,3 +15,6 @@ body.dotpha .acts,body.dotpha #joy,body.dotpha #atk,body.dotpha #dash,body.dotph
 @media(prefers-reduced-motion:reduce){#dkpK .dkpb{animation:none}}
 
 .dkpp .dkps{float:left;width:46px;height:46px;margin:-4px 8px 0 0}#dkpK .dkps{width:104px;height:104px;margin:-6px auto -8px;display:block}#dkpK.ok .dkpb{padding-top:8px;max-height:100%}#dkpK.ok td{padding:1px 0}#dkpK.no td b{color:#ffb09a}
+
+.dkpb .kmc8{margin:9px 0 0;padding:5px 10px;border-radius:8px;background:rgba(120,92,20,.3);color:#ffe6a8;font-size:12.5px}
+#lcP .lcr.tc .kmside{display:none}

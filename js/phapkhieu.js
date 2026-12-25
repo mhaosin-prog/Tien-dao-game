@@ -74,6 +74,4 @@ function khDuong(i){const [x,y]=KH_D[i],a=Math.abs(x),s=x<0?-1:1,p=[[0,172]];if(
 function khCat(p,u){const L=[];let T=0;for(let i=1;i<p.length;i++){const d=Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]);L.push(d);T+=d}let q=u*T;for(let i=0;i<L.length;i++){if(q<=L[i]||i===L.length-1){const k=Math.min(1,q/(L[i]||1));return [p[i][0]+(p[i+1][0]-p[i][0])*k,p[i][1]+(p[i+1][1]-p[i][1])*k]}q-=L[i]}}
 const khTron=p=>{const o=[p[0]];for(let i=1;i<p.length-1;i++)for(let k=1;k<=4;k++){const t=k/4,a=[(p[i-1][0]+p[i][0])/2,(p[i-1][1]+p[i][1])/2],b=p[i],c=[(p[i][0]+p[i+1][0])/2,(p[i][1]+p[i+1][1])/2];o.push([(1-t)**2*a[0]+2*t*(1-t)*b[0]+t*t*c[0],(1-t)**2*a[1]+2*t*(1-t)*b[1]+t*t*c[1]])}o.push(p[p.length-1]);return o};
 const khThan=(()=>{const g=q=>kmPath(KM_GAP.concat([KM_GAP[0]]),q)+'Z';return new Path2D(kmPath(KM_BODY,1)+' '+kmPath(KM_BODY.slice().reverse(),-1).replace('M','L')+'Z '+g(1)+' '+g(-1))})(),khDau=new Path2D('M100 20C110.5 20 116 28.5 115.6 39.5C115.2 50.5 108 62 100 62C92 62 84.8 50.5 84.4 39.5C84 28.5 89.5 20 100 20Z M100 5C105.6 5 108.4 9 108 13.5C107.6 17.5 104.5 22 100 22C95.5 22 92.4 17.5 92 13.5C91.6 9 94.4 5 100 5Z');
-// nút mở trong bảng Linh Căn · Kinh Mạch
-const khN=document.createElement('button');khN.id='khN';khN.innerHTML='✦ Pháp Khiếu';$('lcX').before(khN);khN.addEventListener('click',khOpen);
-{const _=lcOpen;lcOpen=function(){_();khN.hidden=P.lv<13}}
+// nút mở: khung bên phải bảng Linh Căn (khTom trong linhdich.js)

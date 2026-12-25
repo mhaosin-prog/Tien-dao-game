@@ -1,6 +1,6 @@
 // Đan điền: linh khí dạng khí đầy dần theo tu vi thật, nhuộm màu theo thuộc tính linh căn.
 // Lên tầng: đan điền trong người sáng một nhịp + chỉ số tăng. Lên kỳ mới / viên mãn: nội thị chừng 4 giây. Không có dị tượng bên ngoài.
-// Các cảnh giới sau dùng lại nền này: Trúc Cơ khí ngưng thành linh dịch, Kim Đan nước kết tinh, Nguyên Anh đan nứt hiện anh.
+// Các cảnh giới sau dùng lại nền này: Trúc Cơ khí ngưng thành linh dịch (linhdich.js), Kim Đan nước kết tinh, Nguyên Anh đan nứt hiện anh.
 const DD_BG=loadImg('fx/dan-dien.webp'),DD_MACH=loadImg('fx/dan-mach.webp'),DD_KHI=loadImg('fx/dan-khi.webp'),DD_R=250;   // bán kính lòng cầu trên nền 1344×756
 const ddFill=(lv=P.lv,ex=P.exp)=>lv<1?0:lv>LV_MAX?Math.min(1,(lv-13+Math.min(1,ex/expNeed(lv)))/4):Math.min(1,(lv-1+Math.min(1,ex/expNeed(lv)))/LV_MAX);   // 0..1: đầy hẳn khi viên mãn tầng 12
 const DD_KY=[[0,.45],[1,1.4],[1.9,2.25],[2.6,3]];   // mức khí 0..3 đầu và cuối mỗi kỳ: trong kỳ dày dần, qua kỳ nhảy một nấc rõ
@@ -38,13 +38,15 @@ function ntOpen(o){NT.on=o;o.t=0;o.l=performance.now();o.ev=0;NTP.hidden=false;N
  NTP.querySelector('.ntl').innerHTML='<small>'+o.pre+'</small><b>'+o.title+'</b><p>'+o.sub+'</p>';
  NTP.querySelector('.ntr').innerHTML=(o.st||[]).map(([k,v],i)=>'<div style="transition-delay:'+i*.09+'s"><span>'+ST_N[k]+'</span><b>'+v+'</b></div>').join('');
  NTP.querySelector('.nts').textContent=o.view?'Chạm để đóng':'Chạm để bỏ qua';if(o.view)NTP.classList.add('sh');else SFX.play('absorb');cancelAnimationFrame(NT.raf);NT.raf=requestAnimationFrame(ntFrame)}
-function ntClose(){NTP.hidden=true;NT.on=null;cancelAnimationFrame(NT.raf)}
+function ntClose(){const o=NT.on;NTP.hidden=true;NT.on=null;cancelAnimationFrame(NT.raf);if(o&&o.done)o.done()}
 function ntFrame(now){const o=NT.on;if(!o)return;const dt=Math.min(.05,Math.max(0,(now-o.l)/1000));o.l=now;o.t+=dt;const t=o.t;ntSize();
- const g=ntCv.getContext('2d'),W=ntCv.width,H=ntCv.height,Z=Math.max(W/1344,H/756)*(o.view?1:1.06-.06*smo(t/3)),X=W/2,Y=H/2,R=DD_R*Z;
+ const g=ntCv.getContext('2d'),W=ntCv.width,H=ntCv.height,Z=Math.max(W/1344,H/756)*(o.view?1:1.06-.06*smo(t/3)),TT=o.T||NT_T,X=W/2,Y=H/2,R=DD_R*Z;
  g.globalCompositeOperation='source-over';g.globalAlpha=1;g.fillStyle='#05080d';g.fillRect(0,0,W,H);
  if(DD_BG.complete)g.drawImage(DD_BG,X-672*Z,Y-378*Z,1344*Z,756*Z);
+ if(o.hoa){ldCanh(g,X,Y,Z,R,o,dt);const fo=Math.max(1-smo(t/.45),smo((t-TT+.5)/.5));if(fo>0){g.globalAlpha=fo;g.fillStyle='#000';g.fillRect(0,0,W,H);g.globalAlpha=1}if(t>TT-.5)NTP.classList.remove('sh');if(t>=TT){ntClose();return}NT.raf=requestAnimationFrame(ntFrame);return}
  g.save();g.beginPath();g.arc(X,Y,R*1.01,0,7);g.clip();
- if(o.view){ddGas(g,X,Y,R,o.s1,t);g.restore();ddPulse(g,X,Y,Z,[(t*.28)%1,(t*.28+.5)%1],.5,t*.13)}
+ if(o.view&&P.lv>LV_MAX){ldNgam(g,X,Y,R,t);g.restore();ddPulse(g,X,Y,Z,[(t*.2)%1],.28,t*.13)}
+ else if(o.view){ddGas(g,X,Y,R,o.s1,t);g.restore();ddPulse(g,X,Y,Z,[(t*.28)%1,(t*.28+.5)%1],.5,t*.13)}
  else{ // 0,3–1,9 khí cuộn nhanh và co lại · 1,9 nở ra dày hơn
   const c=smo((t-.3)/1.6),e=smo((t-1.9)/1.1),k=(t<1.9?1-.52*c:.48+.52*e)*(o.k0===0?(t<1.9?0:e)||.001:1),s=o.s0+(o.s1-o.s0)*e,w=t<1.9?c*.7:.7*(1-e);o.rt=(o.rt||0)+dt*(1+7*(t<1.9?c:1-e));ddGas(g,X,Y,R,s,o.rt,k,w);
   if(t>1.85&&t<2.8){const q=(t-1.85)/.95;g.save();g.globalCompositeOperation='lighter';ddTint(g,X,Y,o.rt*.13);g.strokeStyle=g.fillStyle;for(const [lw,al] of [[34,.12],[20,.16],[9,.3],[3,.5]]){g.globalAlpha=(1-q)*al;g.lineWidth=Math.max(1,lw*Z);g.beginPath();g.arc(X,Y,R*(.42+.58*smo(q)),0,7);g.stroke()}g.restore()}
@@ -55,7 +57,7 @@ function ntFrame(now){const o=NT.on;if(!o)return;const dt=Math.min(.05,Math.max(
  NT.raf=requestAnimationFrame(ntFrame)}
 NTP.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();const o=NT.on;if(o&&(o.view||o.t>.4))ntClose()});
 function ddView(){if(!P.root||P.lv<1){toast('Cần đạt Luyện Khí Tầng 1 mới nội thị được');return}const f=ddFill(),i=P.peak?4:phaseIdx(P.lv);
- ntOpen({view:1,s1:ddMuc(f),pre:'Nội thị đan điền · '+(P.lv>LV_MAX?'Trúc Cơ':'Luyện Khí'),title:(P.peak?'Viên Mãn':phaseOf(P.lv)),sub:KY_D[i]+'<br><em>Linh khí đầy '+Math.floor(f*100)+'%</em>'})}
+ ntOpen({view:1,s1:ddMuc(f),pre:'Nội thị đan điền · '+(P.lv>LV_MAX?'Trúc Cơ':'Luyện Khí'),title:(P.peak?'Viên Mãn':phaseOf(P.lv)),sub:P.lv>LV_MAX?LD_D[P.peak?4:Math.min(3,P.lv-13)]+'<br><em>Linh dịch '+Math.round(ldCao()*100)+'% đan điền</em>':KY_D[i]+'<br><em>Linh khí đầy '+Math.floor(f*100)+'%</em>'})}
 // ===== đột phá =====
 breakthrough=function(){   // thay bản cũ: không còn vòng sáng lan ra ngoài
  const a=ddSt(),kp=P.lv<=LV_MAX&&(P.lv===1||(P.lv-1)%3===0);refreshStats();P.hp=ST.hp;P.mp=ST.mp;
@@ -77,5 +79,5 @@ function ddTick(dt){if(ddGl>0)ddGl-=dt;const G=NT.g;
  el.forEach((k,i)=>{const w=t0*2+i/el.length*6.283;glow(hexRgb(ELI[k].c).toString(),x+Math.cos(w)*5,y+Math.sin(w)*3,24,24,a*.8/Math.sqrt(el.length))});glow('255,255,255',x,y,11,11,a*.7);
  ctx.save();ctx.globalCompositeOperation='lighter';for(let i=0;i<14;i++){const q=(u*2.2+i/14)%1,v=i*2.4,r=46*(1-q);ctx.globalAlpha=a*q*.9;ctx.fillStyle=ELI[el[i%el.length]].c;ctx.fillRect(x+Math.cos(v)*r-1.5,y+Math.sin(v)*r*1.15-1.5,3,3)}ctx.restore()}}
 // ===== ô nhỏ trong bảng Linh Căn =====
-{const _r=lcRender;lcRender=function(){_r();if(!P.root)return;const h=document.querySelector('#lcL .lcst');if(!h)return;const b=document.createElement('button');b.className='ddb';b.id='ddB';b.innerHTML='<canvas width="112" height="112"></canvas><span><b>Đan Điền</b><small>'+(P.lv<1?'Chưa có linh khí':'Khí đầy '+Math.floor(ddFill()*100)+'% · '+(P.peak?'Viên Mãn':phaseOf(P.lv)))+'</small></span><i>Nội thị ›</i>';b.onclick=ddView;h.after(b);ddMini(1)}}
-let ddMt=0;function ddMini(f){if(lcP.hidden&&!f)return;const n=performance.now();if(!f&&n-ddMt<60)return;ddMt=n;const c=document.querySelector('#ddB canvas');if(!c)return;const g=c.getContext('2d');g.globalCompositeOperation='source-over';g.globalAlpha=1;g.clearRect(0,0,112,112);if(DD_BG.complete)g.drawImage(DD_BG,672-272,378-272,544,544,0,0,112,112);if(P.lv>0)ddGas(g,56,56,51,ddMuc(ddFill()),n/1000)}
+{const _r=lcRender;lcRender=function(){_r();if(!P.root)return;const h=document.querySelector('#lcL .lcst');if(!h)return;const b=document.createElement('button');b.className='ddb';b.id='ddB';b.innerHTML='<canvas width="112" height="112"></canvas><span><b>Đan Điền</b><small>'+(P.lv<1?'Chưa có linh khí':(P.lv>LV_MAX?'Linh dịch '+Math.round(ldCao()*100):'Khí đầy '+Math.floor(ddFill()*100))+'% · '+(P.peak?'Viên Mãn':phaseOf(P.lv)))+'</small></span><i>Nội thị ›</i>';b.onclick=ddView;h.after(b);ddMini(1)}}
+let ddMt=0;function ddMini(f){if(lcP.hidden&&!f)return;const n=performance.now();if(!f&&n-ddMt<60)return;ddMt=n;const c=document.querySelector('#ddB canvas');if(!c)return;const g=c.getContext('2d');g.globalCompositeOperation='source-over';g.globalAlpha=1;g.clearRect(0,0,112,112);if(DD_BG.complete)g.drawImage(DD_BG,672-272,378-272,544,544,0,0,112,112);if(P.lv>LV_MAX)ldNgam(g,56,56,51,n/1000);else if(P.lv>0)ddGas(g,56,56,51,ddMuc(ddFill()),n/1000)}

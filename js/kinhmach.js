@@ -25,6 +25,7 @@ const KM=[
 let kmSel='nham',kmSide='t',kmFlash=0;
 function kmOpen(k){
  const m=KM.find(x=>x.k===k),n=kmLv(k);if(!m||n>=3)return;
+ if(P.lv>12){toast('Đã Trúc Cơ, kinh mạch khép lại, không đả thông được nữa');return}
  if(!P.root||P.lv<1){toast('Cần đạt Luyện Khí Tầng 1 mới dẫn khí vào kinh mạch được');return}
  if(P.lv<KM_LV[n]){toast('Nấc '+(n+1)+' cần Luyện Khí Tầng '+KM_LV[n]);return}
  if(P.exp<KM_COST[n]){toast('Tu vi chưa đủ: cần '+KM_COST[n]+', đang có '+Math.floor(P.exp));return}
@@ -38,13 +39,14 @@ const KM_BODY=[[0,58],[7.5,59],[8.5,67],[14,73],[28,78],[41,84],[48,97],[53,118]
 const KM_GAP=[[32,106],[38,124],[45,143],[53,158],[60,168],[46,171],[33,171],[28,160],[27,146],[30,126]];   // khoảng trống giữa tay và thân
 const kmPath=(pts,sg)=>{const P_=pts.map(([x,y])=>[100+x*sg,y]);let s='M'+P_[0].join(' ');for(let i=0;i<P_.length-1;i++){const a=P_[Math.max(0,i-1)],b=P_[i],c=P_[i+1],d=P_[Math.min(P_.length-1,i+2)],q=v=>v.toFixed(1);
  s+='C'+q(b[0]+(c[0]-a[0])/6)+' '+q(b[1]+(c[1]-a[1])/6)+' '+q(c[0]-(d[0]-b[0])/6)+' '+q(c[1]-(d[1]-b[1])/6)+' '+q(c[0])+' '+q(c[1])}return s};
-function kmFigure(side){
+function kmFigure(side,khieu){
  const back=side==='l',gap=q=>kmPath(KM_GAP.concat([KM_GAP[0]]),q)+'Z',all=kmN()/24;
  const body=kmPath(KM_BODY,1)+' '+kmPath(KM_BODY.slice().reverse(),-1).replace('M','L')+'Z '+gap(1)+' '+gap(-1);
  let g='<defs><radialGradient id="kmh"><stop offset="0" stop-color="#b8ffe9" stop-opacity="'+(.5+.3*all)+'"/><stop offset=".45" stop-color="#5fc4ac" stop-opacity="'+(.27+.2*all)+'"/><stop offset="1" stop-color="#2f6f68" stop-opacity="0"/></radialGradient></defs>'+
   '<ellipse cx="100" cy="122" rx="128" ry="118" fill="url(#kmh)"/><circle class="kmr" cx="100" cy="104" r="88"/><circle class="kmr" cx="100" cy="104" r="80" stroke-dasharray="1.5 6"/><ellipse cx="100" cy="211" rx="104" ry="9" fill="rgba(0,0,0,.45)"/>'+
   '<g class="kmb"><path fill-rule="evenodd" d="'+body+'"/><path d="M100 20C110.5 20 116 28.5 115.6 39.5C115.2 50.5 108 62 100 62C92 62 84.8 50.5 84.4 39.5C84 28.5 89.5 20 100 20Z"/><path d="M100 5C105.6 5 108.4 9 108 13.5C107.6 17.5 104.5 22 100 22C95.5 22 92.4 17.5 92 13.5C91.6 9 94.4 5 100 5Z"/></g>'+
   '<g class="kmc">'+(back?'<path d="M22 197C50 205 72 206 100 206C128 206 150 205 178 197"/>':'<path d="M14 190C44 188 84 196 128 208"/><path d="M186 190C164 189 140 192 118 198"/>')+'</g>';
+ if(khieu!==undefined)return '<svg viewBox="-14 0 228 222" aria-label="Pháp khiếu">'+g+khieu+'</svg>';
  for(const m of KM){if(!m.s.includes(side))continue;const on=m.k===kmSel,n=kmLv(m.k);
   const ds=m.one?[kmPath(m.p,1)]:m.belt?[kmPath(m.p.concat(m.p.slice(0,-1).reverse().map(([x,y])=>[-x,y])),1)]:[kmPath(m.p,1),kmPath(m.p,-1)];
   g+='<g class="kml n'+n+(on?' on':'')+(on&&kmFlash?' fsh':'')+'" style="--c:'+m.c+'" data-k="'+m.k+'">'+ds.map(d=>'<path class="hit" d="'+d+'"/><path class="ln" d="'+d+'"/>'+(n?'<path class="fl" d="'+d+'"/>':'')).join('')+
@@ -52,6 +54,7 @@ function kmFigure(side){
  if(!back)g+=[172,112,37].map(y=>'<circle class="dt" cx="100" cy="'+y+'" r="6.5"/>').join('');
  return '<svg viewBox="-14 0 228 222" aria-label="'+(back?'Mặt lưng':'Mặt trước')+'">'+g+'</svg>'}
 function kmRender(){
+ const tc=P.lv>12;document.querySelector('#lcP .lcr').classList.toggle('tc',tc);$('kmTd').textContent=tc?'✦ Pháp Khiếu ':'🧘 Kinh Mạch ';if(tc){$('kmN').textContent='';khTom();return}
  const m=KM.find(x=>x.k===kmSel),n=kmLv(m.k),open=KM.filter(x=>kmLv(x.k)>=3).length;if(!m.s.includes(kmSide))kmSide=m.s[0];
  $('kmN').textContent='Kỳ Kinh Bát Mạch · thông '+open+'/8';
  $('kmF').innerHTML=kmFigure(kmSide)+'<button class="kmflip" data-flip="1">⟲ '+(kmSide==='t'?'Mặt trước':'Mặt lưng')+'</button>';

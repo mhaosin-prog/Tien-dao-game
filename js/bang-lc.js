@@ -5,7 +5,7 @@ const lcBtn=document.createElement('button');lcBtn.id='lcBtn';lcBtn.setAttribute
 lcBtn.innerHTML='<svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.6"/><path d="M12 7.6V15M12 11c-3 0-5 1-6 4M12 11c3 0 5 1 6 4M12 15l-3 6M12 15l3 6"/></svg><span>Linh căn</span>';
 document.body.appendChild(lcBtn);
 const lcP=document.createElement('div');lcP.id='lcP';lcP.hidden=true;
-lcP.innerHTML='<div class="lcbox" role="dialog" aria-label="Linh căn và kinh mạch"><div class="lcbar"><span class="lct">🌱 Linh Căn</span><span class="lct r">🧘 Kinh Mạch <small id="kmN"></small></span><button class="lcx" id="lcX" aria-label="Đóng">✕</button></div><div class="lcbody"><div class="lcl" id="lcL"></div><div class="lcr"><div class="kmmain"><div class="kmfig" id="kmF"></div><div class="kminfo" id="kmI"></div></div><div class="kmside" id="kmL"></div></div></div></div>';
+lcP.innerHTML='<div class="lcbox" role="dialog" aria-label="Linh căn và kinh mạch"><div class="lcbar"><span class="lct">🌱 Linh Căn</span><span class="lct r"><span id="kmTd">🧘 Kinh Mạch </span><small id="kmN"></small></span><button class="lcx" id="lcX" aria-label="Đóng">✕</button></div><div class="lcbody"><div class="lcl" id="lcL"></div><div class="lcr"><div class="kmmain"><div class="kmfig" id="kmF"></div><div class="kminfo" id="kmI"></div></div><div class="kmside" id="kmL"></div></div></div></div>';
 document.body.appendChild(lcP);
 // ===== linh căn =====
 let lcOpenK=null;
