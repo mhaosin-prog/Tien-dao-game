@@ -29,7 +29,7 @@ const ITEMS={
   desc:'Đá chứa linh khí, cũng là tiền tệ. Khi tu luyện bấm "Dùng Linh Thạch": tu vi tăng nhanh hơn, mỗi viên hồi 20 Linh Khí.'}
 };
 const INV=[{id:'linh-thach-ha',n:250},{id:'thanh-van-kiem',n:1},{id:'thanh-van-thuong',n:1}];   // vật phẩm trong nhẫn
-let EQUIP=[null,null,null,null,null,null];   // 6 ô trang bị quanh nhân vật (lưu id vật phẩm)
+let EQUIP=[null,null,null,null,null,null,null,null];   // 8 ô: 0 áo, 1 quần, 2 vũ khí, 3 găng, 4 giày, 5 pháp khí, 6 phi hành, 7 bảo mệnh
 function syncWeapon(){P.weapon=null;for(const id of EQUIP){const it=id&&ITEMS[id];if(it&&it.weapon)P.weapon=it.weapon}if(typeof refreshStats==='function')refreshStats()}
 (function(){
  const cp=$('cp'),cv=$('cpCv'),cx=cv.getContext('2d'),chips=$('cpChips'),grid=$('cpGrid'),info=$('cpInfo');
@@ -122,7 +122,7 @@ function syncWeapon(){P.weapon=null;for(const id of EQUIP){const it=id&&ITEMS[id
  function renderStats(){
   const S=ST,n=v=>String(Math.round(v*10)/10).replace('.',','),plus=(v,u='')=>v?'<em>(+'+n(v)+u+')</em>':'';
   const tr=k=>P.lv>=1&&P.lv<=LV_MAX?' <small>luyện '+P.tr[k][P.lv]+'/'+trCap(k,P.lv)+'</small>':'';   // tiến độ luyện tầng hiện tại
-  const rows=[['❤️','Sinh Lực',Math.ceil(P.hp)+'/'+S.hp],['💧','Linh Khí',S.mp>0?Math.floor(P.mp)+'/'+S.mp:'—'],['🛡️','Phòng Thủ'+tr('def'),S.def+(P.lv>=1?' <em class="dp">(−'+defPct(S.def)+'%)</em>':'')],
+  const rows=[['❤️','Sinh Lực',Math.ceil(P.hp)+'/'+S.hp],['💧','Linh Khí',S.mp>0?Math.floor(P.mp)+'/'+S.mp:'—'],['🛡️','Phòng Thủ'+tr('def'),S.def+(khCo()?' <em class="dp">(khiên '+khMax().toLocaleString('vi-VN')+')</em>':P.lv>=1?' <em class="dp">(−'+defPct(S.def)+'%)</em>':'')],
    ['⚔️','Tấn Công'+tr('atk'),S.atkT+plus(S.watk)],['💨','Tốc Độ'+tr('spd'),S.spd],['🎯','Tỷ Lệ CM',n(S.crT)+'%'+plus(S.wcr,'%')],['💥','Sát Thương CM',S.cd+'%'],['👁️','Linh Hồn',S.soul],['🧠','Ngộ Tính',P.ngo==null?'—':NGO[P.ngo]],['⏳','Tuổi / Thọ Nguyên',Math.floor(P.age)+' / '+lifeMax()],['🛡️','Kháng Hiệu Ứng',(S.res||0)+'%'],['☠️','Đan Độc',Math.round(P.tox||0)+' / 100'+(P.tox>=20?' <em class="dp">(tu luyện ×'+toxCult().toFixed(2).replace('.',',')+')</em>':'')]];
   const h=rows.map(r=>r.join('|')).join('#');if(h===lastStats)return;lastStats=h;
   const row=r=>'<div class="srow"><span class="sn"><i>'+r[0]+'</i>'+r[1]+'</span><span class="sv">'+r[2]+'</span></div>';

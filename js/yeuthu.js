@@ -49,7 +49,7 @@ function plFree(s){if(!(P.webT>0))return;P.webT=0;floats.push({x:P.x,y:P.y-160,t
 function plWeb(t){P.webT=t*(typeof ccMul==='function'?ccMul():1);P.moving=0;floats.push({x:P.x,y:P.y-165,t:1.2,s:'Dính lưới! Phóng để thoát',c:'#e0d0ff',big:1})}
 {const _d=dash;dash=function(a){const o=P.dash;_d(a);if(P.dash>0&&!(o>0))plFree('Cắt lưới!')}}
 function plTick(dt){if(P.ko>0){P.dots=null;P.mezT=P.webT=P.slT=0;return}if(P.slT>0)P.slT-=dt;if(P.webT>0){P.webT-=dt;if(P.ks&&KPD[P.ks.k]&&(kEls(KPD[P.ks.k])||[]).includes('hoa'))plFree('Đốt lưới!')}if(P.mezT>0)P.mezT-=dt;if(!P.dots)return;
- for(const k in P.dots){const o=P.dots[k];o.t-=dt;o.tk+=dt;if(o.tk>=.6){o.tk-=.6;const d=Math.max(1,Math.round(o.dps*.6));if(P.hp>1){P.hp=Math.max(1,P.hp-d);floats.push({x:P.x+(Math.random()-.5)*26,y:P.y-138,t:.6,s:'-'+d,c:k==='doc'?'#b8e83a':'#ff9a4a'})}spark(P.x,P.y-50,k==='doc'?'#b8e83a':'#ff9a4a',4,40,.5,-10)}if(o.t<=0)delete P.dots[k]}}
+ for(const k in P.dots){const o=P.dots[k];o.t-=dt;o.tk+=dt;if(o.tk>=.6){o.tk-=.6;const d=khDo(Math.max(1,Math.round(o.dps*.6)));if(P.hp>1&&d>0){P.hp=Math.max(1,P.hp-d);floats.push({x:P.x+(Math.random()-.5)*26,y:P.y-138,t:.6,s:'-'+d,c:k==='doc'?'#b8e83a':'#ff9a4a'})}spark(P.x,P.y-50,k==='doc'?'#b8e83a':'#ff9a4a',4,40,.5,-10)}if(o.t<=0)delete P.dots[k]}}
 // ===== vật bay và vùng nguy hiểm =====
 function yThrow(k,b,x,y,D,H,dmg){YP.push({k,b,sx:b.x+(b.face||1)*20,sy:b.y-(k==='da'?118:k==='doc'?66:k==='to'?60:b.h+44)*b.sc,x,y,t:0,D,H,dmg})}
 const yR={doc:50,da:58,lua:46,to:62};

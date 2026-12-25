@@ -86,4 +86,4 @@ function updateGear(dt){if(P.gShCd>0)P.gShCd-=dt;if(P.chT>0){P.chT-=dt;if(P.chT<
 // Thợ Rèn bán đồ Hạ Phẩm bộ Lang Bì và Hắc Thiết
 const SMITH_BUY=GEARS.filter(it=>it.gear.q===0&&it.gear.set!=='huyet');
 // nhãn ô trang bị
-{const L=['Áo','Quần','Vũ khí','Găng','Giày','Trang sức'];document.querySelectorAll('#cpChar .slot').forEach(d=>d.dataset.lbl=L[+d.dataset.slot])}
+{const L=['Áo','Quần','Vũ khí','Găng','Giày','Pháp khí','Phi hành','Bảo mệnh'];document.querySelectorAll('#cpChar .slot').forEach(d=>d.dataset.lbl=L[+d.dataset.slot])}

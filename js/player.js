@@ -44,16 +44,17 @@ const dashBusy=()=>P.ks||P.skill>0||P.atk>0||P.rec>0||P.hurt>0||P.ko>0||P.dash>0
 // a: góc phóng tự do (radian); bỏ trống = theo cần điều khiển, không thì hướng đang nhìn
 function dash(a){
  if(paused||P.lock||FD.to||dashBusy())return;
+ if(P.lv>12&&P.dcd>0)return;
  if(P.sp<dashCost()){floats.push({x:P.x,y:P.y-150,t:.8,s:'Hết thể lực',c:'#ffd27a'});return}
  if(a===undefined){const vx=held.right-held.left+joy.x,vy=held.down-held.up+joy.y;a=vx||vy?Math.atan2(vy,vx):DIRANG[P.dir]}
- dashTurn(a);setMed(0);P.sp-=dashCost();if(typeof tpOn==='function'){tpOn('phong-hanh','dash',4);P.pdNext=tpVM('phong-hanh')?1:0}if(typeof gearSet==='function')P.lbNext=gearSet('lang')>=4?1:0;P.spd=.8;P.dash=DASH_T;P.pdg=0;
+ dashTurn(a);setMed(0);P.sp-=dashCost();P.dcd=.9*dashHeSo();if(typeof tpOn==='function'){tpOn('phong-hanh','dash',4);P.pdNext=tpVM('phong-hanh')?1:0}if(typeof gearSet==='function')P.lbNext=gearSet('lang')>=4?1:0;P.spd=.8;P.dash=DASH_T;P.pdg=0;
  dust(P.x,P.y-2,6,-Math.cos(a)*70,-Math.sin(a)*20,60);SFX.play('dash');
 }
 function dashTurn(a){P.da=a;P.dir=D8[(Math.round(a/(Math.PI/4))+8)%8]}   // thân quay về hướng gần nhất trong 8 hướng, còn đường phóng theo đúng góc
 // Phóng có khoảnh khắc bất tử: từ 0,03 tới 0,36 giây đầu không bị trúng đòn
 function dashInv(){if(P.dash<=0)return false;const e=DASH_T-P.dash;return e>=.03&&e<.36}
 function perfectDodge(){   // né đúng lúc đòn đánh tới: hoàn thể lực và chậm thời gian một chút
- if(P.pdg)return;P.pdg=1;P.sp=Math.min(spMax(),P.sp+DASH_COST);slowMo(.4);SFX.play('perfect');
+ if(P.pdg)return;P.pdg=1;P.dcd=0;P.sp=Math.min(spMax(),P.sp+DASH_COST);slowMo(.4);SFX.play('perfect');
  floats.push({x:P.x,y:P.y-150,t:.7,s:'Né!',c:'#bfeee0'});
 }
 const ATKT=.5;
@@ -75,7 +76,7 @@ function sprite(x,y,flip,bob,sx,sy){
  else{f=Math.floor(P.t*(P.moving?8:3.5))%4;const S=P.weapon&&(P.moving?P.weapon.walk:P.weapon.idle);src=S?S[0]:P.moving?walk:img;cw=S?S[1]:CW}
  w=cw*SH/CH;
  ctx.save();ctx.translate(x,y);
- ctx.fillStyle='rgba(0,0,0,.35)';ctx.beginPath();ctx.ellipse(0,-2,28,7,0,0,7);ctx.fill();
+ if(!P.bongTat){ctx.fillStyle='rgba(0,0,0,.35)';ctx.beginPath();ctx.ellipse(0,-2,28,7,0,0,7);ctx.fill()}
  if(flip)ctx.scale(-1,1);
  ctx.translate(0,bob);ctx.scale(sx,sy);
  const dh=SH*chh/CH;ctx.drawImage(src,f*cw,row*chh,cw,chh,-w/2,-dh,w,dh);
@@ -89,7 +90,7 @@ function hurtPlayer(dmg,sx,sy){
  if(elBeforeHurt(dmg,sx,sy))return;   // Ám: phản đòn / dịch chuyển
  dmg=takeDmg(dmg*(FIGHT()?amCut(B):1),B&&B.atk);if(FIGHT()&&B){TGT.b=B;TGT.t=6}trainHurt();P.hurt=.55*(typeof ccMul==='function'?ccMul():1);P.atk=0;P.cq=0;P.cwin=0;P.rec=0;P.dash=0;P.skill=0;if(!(P.ks&&KPD[P.ks.k].ult))P.ks=null;setMed(0);/* tuyệt kỹ: bá thể, bị đánh không bị ngắt chiêu */
  const sh=P.gShield>0?Math.min(Math.round(P.gShield),dmg):0;if(sh){P.gShield=Math.max(0,P.gShield-sh);dmg-=sh;floats.push({x:P.x+26,y:P.y-120,t:.8,s:'Khiên -'+sh,c:'#c8d0e0'})}   // khiên Hắc Thiết đỡ trước, kể cả đòn chí tử
- P.hp=Math.max(0,P.hp-dmg);
+ dmg=khDo(dmg);P.hp=Math.max(0,P.hp-dmg);
  hitStop(.07);shake(3,.18);SFX.play('hurt');dust(P.x,P.y-2,4,P.kx*60,0,50);
  if(dmg>0)floats.push({x:P.x,y:P.y-140,t:.8,s:'-'+dmg,c:'#ff7a7a'});elAfterHurt(sx);
  if(P.hp<=0){P.ko=KO_T;P.hurt=0;P.atk=0;P.dash=0;P.skill=0;floats.push({x:P.x,y:P.y-150,t:1.5,s:'Gục ngã!',c:'#ff7a7a'})}

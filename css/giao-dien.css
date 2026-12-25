@@ -134,3 +134,7 @@ body.rootlock #admBtn,body.rootlock #fs{z-index:20}
 #trsBtn b{font-size:13px}
 #trsBtn small{font-size:10px;opacity:.9}
 #trsBtn.dis{filter:brightness(.62)}
+
+#bay{position:absolute;width:47px;height:47px;right:202px;bottom:82px;background:none;border:0;isolation:isolate;padding:0;touch-action:none}#bay[hidden]{display:none}#bay::before{content:'';position:absolute;inset:-3.5px;z-index:-1;background:var(--gd-vong-h) center/100% 100% no-repeat,radial-gradient(circle,#2a7a6c 0,#0d3a36 62%,transparent 66%)}#bay i{position:absolute;inset:5px;background:var(--bay) center/contain no-repeat}#bay.on::after{content:'';position:absolute;inset:-1px;border-radius:50%;z-index:-2;box-shadow:0 0 0 3px rgba(127,240,207,.65),0 0 16px 4px rgba(127,240,207,.75)}#bay:active::before{filter:brightness(1.35)}
+#cp .cpcol{gap:5px}#cp .cpcol .slot{width:clamp(36px,11.6vh,52px);height:clamp(36px,11.6vh,52px)}
+body.dotpha #bay,body.dau #bay{display:none!important}

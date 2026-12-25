@@ -50,7 +50,7 @@ function rollDmg(mul,noWeapon){
 // Phòng Thủ giảm sát thương (chung cho người chơi và yêu thú): nhận = sát thương × A/(A + 0,5×Phòng Thủ), A = Tấn Công bên đánh.
 // Tính theo tỉ lệ nên cảnh giới nào cũng cân: cùng tầng giảm ~20–25%, chênh tầng thì chênh lệch rõ.
 const DEF_K=.5,defMul=(A,D)=>A>0?A/(A+DEF_K*D):1;
-const takeDmg=(d,A)=>Math.max(1,Math.round(d*defMul(A||ST.atk,ST.def)*(BUFF['kim-cang']?.7:1)*(typeof elDmgMul==='function'?elDmgMul():1)*(typeof tpTakeMul==='function'?tpTakeMul(d):1)));
+const takeDmg=(d,A)=>Math.max(1,Math.round(d*defMul(A||ST.atk,khDef())*(BUFF['kim-cang']?.7:1)*(typeof elDmgMul==='function'?elDmgMul():1)*(typeof tpTakeMul==='function'?tpTakeMul(d):1)));
 const defPct=D=>{const L=Math.max(1,P.lv);return Math.round((1-defMul(23*SER[L]*YT_CA[L],D))*100)};   // % giảm trước yêu thú cùng tầng (hiện trong bảng)   // phòng thủ giảm sát thương nhận vào
 function updateStats(dt){
  if(ST.mp>0)P.mp=Math.min(ST.mp,(P.mp||0)+mpRate()*dt);
@@ -68,7 +68,7 @@ const avImg=new Image();avImg.src=withVer('assets/ui/avatar-default.png');
 function setAvatar(url){avImg.src=url||withVer('assets/ui/avatar-default.png')}
 // dưới chân nhân vật (toạ độ bản đồ)
 function drawStaminaFeet(){
- if(!(P.spA>.02))return;
+ if(!(P.spA>.02)||P.lv>12)return;   // Trúc Cơ không còn Thể Lực
  const N=Math.ceil(spMax()/25),g=N>6?1.5:2,h=5,w=Math.min(84,48+(N-4)*6),sw=(w-(N-1)*g)/N,x0=P.x-w/2,y=P.y+8;
  ctx.globalAlpha=P.spA;
  for(let i=0;i<N;i++){const x=x0+i*(sw+g),f=spSeg(i);

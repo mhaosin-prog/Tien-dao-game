@@ -32,7 +32,7 @@ const PILLS=PILL_DEF.map(([id,n,price,grp,main,dur,cd,desc])=>{
 // ===== hệ số do đan dược (gọi từ các hệ thống khác) =====
 const cultMul=()=>(BUFF['tu-khi']?2:1)*(BUFF['tay-tuy']?1.6:1)*(typeof tpCultMul==='function'?tpCultMul():1)*(typeof toxCult==='function'?toxCult():1)*(typeof kmCult==='function'?1+kmCult():1);   // đan độc làm chậm tu luyện    // tu vi khi tu luyện
 const trMul=()=>BUFF['luyen-cot']?3:1;                       // tiến độ luyện tập
-const dashCost=()=>DASH_COST*(BUFF['nguyen-linh']?.5:1)*(typeof tpDashMul==='function'?tpDashMul():1)*(typeof gearDashMul==='function'?gearDashMul():1)*(typeof kmF==='function'?1-kmF('akieu')/100:1),skCost=()=>SK_COST*(BUFF['nguyen-linh']?.5:1);
+const dashCost=()=>P.lv>12?0:DASH_COST*dashHeSo(),dashHeSo=()=>(BUFF['nguyen-linh']?.5:1)*(typeof tpDashMul==='function'?tpDashMul():1)*(typeof gearDashMul==='function'?gearDashMul():1)*(typeof kmF==='function'?1-kmF('akieu')/100:1),skCost=()=>P.lv>12?0:SK_COST*(BUFF['nguyen-linh']?.5:1);
 function buffMod(s){   // chỉ số tạm thời (gọi cuối calcStats)
  if(BUFF['cuong-luc'])s.pc.atk+=.2;
  if(BUFF['thiet-bi'])s.pc.def+=.3;
