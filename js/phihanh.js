@@ -1,7 +1,7 @@
 // Ngự Kiếm Phi Hành (Trúc Cơ trở lên). Có kiếm là bay được: ô Phi Hành có kiếm thì đạp thanh đó, vũ khí vẫn cầm trên tay; ô trống thì đạp chính thanh kiếm đang trang bị, đáp xuống kiếm về lại tay.
 // Hai mức bay, người chơi tự chọn bằng nút Chạy: Thường và Nhanh (hao Linh Khí gấp đôi). Tốc độ không phụ thuộc thanh kiếm nào; phi kiếm chuyên dụng chỉ đỡ hao Linh Khí. Bay được ở Hoang Dã và Hắc Thủy Đàm.
 // Trên không: đòn cận chiến của thú chạy đất không với tới; chim, đạn, chiêu lớn và người khác vẫn đánh trúng. Trúng đòn lọt qua khiên thì rơi kiếm. Ra tay hay dùng phù là tự đáp xuống.
-const PK_T=['Hạ Phẩm','Trung Phẩm','Thượng Phẩm'],PK_MP=60,PK_SP=[330,480],PK_CAO=50,PK_ROI=3;
+const PK_T=['Hạ Phẩm','Trung Phẩm','Thượng Phẩm'],PK_MP=60,PK_SP=[330,480],PK_CAO=50,PK_ROI=3,PK_DEN=.5;   // PK_DEN: giây để kiếm bay tới dưới chân
 const PK=[{n:'Thanh Phong Phi Kiếm',mp:50,c:['#eafff6','#7fd8c0','#1f6a5c'],g:500,doi:{'yeu-dan-2':1}},{n:'Lưu Vân Phi Kiếm',mp:40,c:['#f2fbff','#86c4ff','#2a5aa8'],g:1500,doi:{'yeu-dan-2':3}},{n:'Kinh Hồng Phi Kiếm',mp:30,c:['#fff8dc','#ffc860','#a85a1a'],g:4000,doi:{'yeu-dan-2':6}}];
 // thân kiếm nằm ngang, mũi chỉ sang phải (vẽ tạm bằng mã, có ảnh thật thì thay)
 function pkVe(i){const [a,b,c]=PK[i].c,o=mkC(64,20),g=o.getContext('2d'),R=(x,y,w,h,f)=>{g.fillStyle=f;g.fillRect(x,y,w,h)};
@@ -18,7 +18,7 @@ const pkHao=()=>{const k=pkCo();return (k?k.mp:PK_MP)*(P.run?2:1)};
 const pkCho=()=>started&&P.lv>12&&(scene==='wild'||scene==='dam')&&!FD.to&&!DU&&!DKP.st,pkBay=()=>P.fly?1:0;
 const pkB=document.createElement('button');pkB.id='bay';pkB.hidden=true;pkB.setAttribute('aria-label','Ngự kiếm phi hành');pkB.innerHTML='<i></i><b class="nb">Ngự kiếm</b>';document.getElementById('run').after(pkB);
 function pkLen(){if(!pkCho())return;if(!pkCo()){toast('Cần một thanh kiếm: trang bị kiếm trên tay, hoặc đặt vào ô Phi Hành');return}if(P.flk>0){toast('Vừa rơi kiếm, chờ '+Math.ceil(P.flk)+' giây');return}if(P.lock||P.ko>0||P.hurt>0||P.ks||P.atk>0||P.skill>0||P.webT>0||typeof phuUnder==='function'&&phuUnder())return;if(P.mp<PK_MP*3){toast('Không đủ Linh Khí để ngự kiếm');return}
- setMed(0);P.fly=1;P.flh=P.flh||0;P.moving=false;SFX.play('swing',1.3);kpWave(P.x,P.y-4,80,pkCo().mau,{lw:7});dust(P.x,P.y-2,10,0,0,90,1.2)}
+ setMed(0);P.fly=1;P.flh=P.flh||0;P.flA=0;P.moving=false;SFX.play('dash');dust(P.x,P.y-2,12,0,0,95,1.2)}
 // chỗ đáp gần nhất đứng được
 function pkCho2(x,y){if(walkOK(x,y))return [x,y];for(let r=16;r<1200;r+=16)for(let i=0;i<20;i++){const a=i/20*6.2832+r,u=x+Math.cos(a)*r,v=y+Math.sin(a)*r;if(u>20&&v>20&&u<W-20&&v<H-20&&walkOK(u,v))return [u,v]}return null}
 function pkXuong(roi){if(!P.fly)return;const q=pkCho2(P.x,P.y);P.fly=0;P.flg=q&&(q[0]!==P.x||q[1]!==P.y)?q:null;if(roi){P.flk=PK_ROI;floats.push({x:P.x,y:P.y-170,t:1.3,s:'Rơi kiếm!',c:'#ff9a7a',big:1});shake(4,.25)}}
@@ -28,7 +28,7 @@ const pkRL=document.querySelector('#run .nb');
 function pkTick(dt){
  const cho=pkCho();setHid(pkB,!cho);pkB.classList.toggle('on',!!P.fly);if(pkRL)setTxt(pkRL,P.fly?'Nhanh':'Chạy');if(P.flk>0)P.flk-=dt;
  if(P.fly){if(!cho||!pkCo()||P.lock||P.ko>0)pkXuong(P.ko>0);else{P.mp=Math.max(0,P.mp-pkHao()*dt);P.khT=Math.max(P.khT||0,0);if(P.mp<=0){toast('Cạn Linh Khí, phải đáp xuống');pkXuong()}}}
- if(P.fly)P.flh=Math.min(1,(P.flh||0)+dt*2.6);
+ if(P.fly){const a=P.flA||0;P.flA=a+dt;if(a<.12&&P.flA>=.12)SFX.play('swing',1.3);if(a<PK_DEN&&P.flA>=PK_DEN){const c=pkCo(),y=P.y-PK_CAO;kpWave(P.x,y+4,74,c.mau,{lw:7});kpBurst('tan',P.x,y+2,10,190,{r:30});SFX.play('perfect')}P.flh=Math.min(1,(P.flh||0)+dt*2.6)}
  else if(P.flh>0){if(P.flg){const [x,y]=P.flg,d=Math.hypot(x-P.x,y-P.y),m=700*dt;P.moving=false;if(d<=m){P.x=x;P.y=y;P.flg=null}else{P.x+=(x-P.x)/d*m;P.y+=(y-P.y)/d*m}P.flh=Math.max(.3,P.flh-dt)}else P.flh=Math.max(0,P.flh-dt*(P.flk>0?5:3));if(!P.flh){dust(P.x,P.y-2,9,0,0,80,1.1);SFX.play('step')}}
  if(P.fly&&P.moving&&Math.random()<dt*26){const u=V[P.dir]||[0,1];spark(P.x-u[0]*34+(Math.random()-.5)*10,P.y-PK_CAO*P.flh+8-u[1]*16,pkCo().mau,P.run?2:1,26,.7,0)}}
 {const _=updateFx;updateFx=function(dt){_(dt);if(!SG)pkTick(dt)}}
@@ -44,12 +44,21 @@ const pkChan=()=>{if(!(P.fly||P.flh>0)||SG)return false;if(P.fly){pkXuong()}retu
 {const _=yHit;yHit=function(b,...a){if(!SG&&pkTren()&&!YFLY[b.yt]&&!LTS.o)return 0;return _(b,...a)}}
 {const _=hurtPlayer;hurtPlayer=function(d,x,y){if(SG||!pkTren()||LTS.o)return _(d,x,y);if(!PX.aoe&&B&&FIGHT()&&!YFLY[B.yt]&&!B.ng)return;const h=P.hp;_(d,x,y);if(P.hp<h)pkXuong(1)}}
 // ===== vẽ =====
-function pkZ(){const h=P.flh||0;if(!(h>0))return 0;const e=h*h*(3-2*h);return PK_CAO*e+(e>.9?Math.sin(t0*2.6)*3:0)}   // độ cao đang bay
+function pkZ(){const h=P.flh||0;if(!(h>0))return 0;const e=h*h*(3-2*h),a=P.flA||0;let z=PK_CAO*e;if(P.fly||a>0&&P.flT){if(a<PK_DEN)z+=30*Math.sin(Math.min(1,a/PK_DEN)*Math.PI);else if(a<PK_DEN+.28)z-=9*Math.sin((a-PK_DEN)/.28*Math.PI);else z+=Math.sin((a-PK_DEN-.28)*2.6)*3}return z}   // độ cao đang bay
 const pkNang=f=>{const z=pkZ();if(!z)return f();ctx.save();ctx.translate(0,-z);f();ctx.restore()};
 {const _=sprite;sprite=function(x,y,f,bob,sx,sy){const h=P.flh||0;if(!(h>0)||P.ko>0)return _(x,y,f,bob,sx,sy);
  const k=pkCo()||{im:PK[0].im,c:[2,10,61,10],mau:PK[0].c[1],tay:0},e=h*h*(3-2*h),z=pkZ(),u=V[P.dir]||[0,1],A=DIRANG[P.dir]||0,mv=P.moving;
  ctx.fillStyle='rgba(0,0,0,'+(.34-.14*e)+')';ctx.beginPath();ctx.ellipse(x,y-2,28-7*e,7-2*e,0,0,7);ctx.fill();
- ctx.save();ctx.translate(x,y-z+2);if(mv){ctx.globalCompositeOperation='lighter';const L=P.run?120:64,G=ctx.createLinearGradient(0,0,-u[0]*L,-u[1]*L*.6);G.addColorStop(0,k.mau+'aa');G.addColorStop(1,k.mau+'00');ctx.strokeStyle=G;ctx.lineCap='round';ctx.lineWidth=11;ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(-u[0]*L,-u[1]*L*.6);ctx.stroke();ctx.globalCompositeOperation='source-over'}
- ctx.scale(1,.62);ctx.rotate(A);ctx.shadowColor=k.mau;ctx.shadowBlur=gfxFx()?10:0;const vx=k.c[2]-k.c[0],vy=k.c[3]-k.c[1],q=122*Math.min(1,.4+e*.7)/Math.hypot(vx,vy);ctx.rotate(-Math.atan2(vy,vx));ctx.scale(q,q);ctx.imageSmoothingEnabled=k.c[1]!==k.c[3];if(k.im.width)ctx.drawImage(k.im,-(k.c[0]+vx*.5),-(k.c[1]+vy*.5));ctx.restore();
- const wp=P.weapon,wk=P8K;if(k.tay&&h>.12){P.weapon=null;P8K=null}P.moving=false;P.bongTat=1;try{_(x,y-z,f,0,sx,sy)}finally{P.weapon=wp;P8K=wk;P.moving=mv;P.bongTat=0}}}
+ const a=P.flA||0,len=P.fly||P.flT,den=len&&a<PK_DEN,zk=PK_CAO*(len?1:e),vx=k.c[2]-k.c[0],vy=k.c[3]-k.c[1];
+ const kiem=(kx,ky,goc,ty,al)=>{ctx.save();ctx.globalAlpha*=al;ctx.translate(kx,ky);ctx.scale(1,.62+.38*(1-ty));ctx.rotate(goc);ctx.shadowColor=k.mau;ctx.shadowBlur=gfxFx()?10:0;const q=122*ty/Math.hypot(vx,vy);ctx.rotate(-Math.atan2(vy,vx));ctx.scale(q,q);ctx.imageSmoothingEnabled=k.c[1]!==k.c[3];if(k.im.width)ctx.drawImage(k.im,-(k.c[0]+vx*.5),-(k.c[1]+vy*.5));ctx.restore()};
+ const vet=(P0,P1,w,al,dac)=>{let G=k.mau+al;if(!dac){G=ctx.createLinearGradient(P1[0],P1[1],P0[0],P0[1]);G.addColorStop(0,k.mau+al);G.addColorStop(1,k.mau+'00')}ctx.save();ctx.globalCompositeOperation='lighter';ctx.strokeStyle=G;ctx.lineCap=dac?'butt':'round';ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(P0[0],P0[1]);ctx.lineTo(P1[0],P1[1]);ctx.stroke();ctx.restore()};
+ let sau=null;
+ if(den){   // kiếm rời tay (hoặc từ xa) lượn một vòng ra sau lưng rồi lao tới dưới chân
+  const at=w=>{w=Math.max(0,Math.min(1,w));const q=1-Math.pow(1-w,2.2),sd=u[0]<-.1?1:-1,S=k.tay?[u[0]*14,-62-z]:[-u[0]*70+sd*250,-230],M=[(Math.abs(u[0])>.1?-u[0]*210:sd*190),-120+u[1]*-30],E=[0,-zk+2];return [x+(1-q)**2*S[0]+2*q*(1-q)*M[0]+q*q*E[0],y+(1-q)**2*S[1]+2*q*(1-q)*M[1]+q*q*E[1]]};
+  const w=a/PK_DEN,p=at(w),o=at(w-.05),n=Math.max(0,(w-.82)/.18),g=Math.atan2(p[1]-o[1],p[0]-o[0]);let d=A-g;d=Math.atan2(Math.sin(d),Math.cos(d));
+  const ve=()=>{for(let i=0;i<9;i++)vet(at(w-.05*(i+1)),at(w-.05*i),13-i*1.3,['cc','b4','9c','84','6c','54','3c','28','14'][i],1);kiem(p[0],p[1],g+d*n,.75+.25*w,Math.min(1,a*9))};
+  if(p[1]>y-z-6)ve();else sau=ve}
+ else{const lx=x,ly=len?y-zk-(z-zk)*.85+2:y-z+2;if(mv){const L=P.run?120:64;vet([lx-u[0]*L,ly-u[1]*L*.6],[lx,ly],11,'aa')}
+  if(!len&&k.tay)kiem(x+(1-e)*u[0]*12,ly-(1-e)*46,A-(1-e)*2.4,.5+.5*e,Math.min(1,e*3));else kiem(lx,ly,A,len?1:.6+.4*e,len?1:Math.min(1,e*2.5))}
+  const wp=P.weapon,wk=P8K;if(k.tay&&h>.12){P.weapon=null;P8K=null}P.moving=false;P.bongTat=1;try{_(x,y-z,f,0,sx,sy)}finally{P.weapon=wp;P8K=wk;P.moving=mv;P.bongTat=0}if(sau)sau()}}
 pkB.style.setProperty('--bay','url('+ITEMS['phi-kiem-1'].icon+')');
