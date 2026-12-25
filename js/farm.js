@@ -84,7 +84,7 @@ function farmItems(){
  if(scene!=='home')return [];const out=[],T=FARM.tile;
  for(const p of FARM.plots){if(!p.seed)continue;const s=p.g>=1?3:p.g>=.55?2:p.g>=.2?1:0;
   out.push({y:p.y+T*.4,f:()=>{if(growImg.complete){const w=T+6,h=w*160/256;ctx.drawImage(growImg,s*256,0,256,160,p.x-w/2,p.y+T*.42-h,w,h)}
-   if(s===3){const h=ITEMS[ITEMS[p.seed].herb],img=herbImg(h),tg=tdRuong(p);if(tg)glow(hexRgb(TD_C[tg]).toString(),p.x,p.y-T*.55-17,34,34,.5);const b=Math.sin(t0*3+p.x)*3;
+   if(s===3){const h=ITEMS[ITEMS[p.seed].herb],img=herbImg(h),tg=tdRuong(p);if(tg)tdHao(ctx,tg,p.x,p.y-T*.55-17,54,t0*.35);const b=Math.sin(t0*3+p.x)*3;
     if(img.complete){ctx.save();ctx.globalAlpha=.95;ctx.drawImage(img,p.x-17,p.y-T*.55-34+b,34,34);ctx.restore()}if(Math.hypot(P.x-p.x,P.y-p.y)<170)tdNhan(p)}
    else drawGrowTag(p)}})}
  return out;

@@ -1,6 +1,6 @@
 // Tuổi thọ dược liệu. Mỗi phẩm có một mức trần: Nhất Phẩm trăm năm, Nhị Phẩm nghìn năm, Tam Phẩm vạn năm.
 // Cây già là vật phẩm riêng: id gốc + '-a1' trăm năm, '-a2' nghìn năm, '-a3' vạn năm. Dùng trong đan phương như vị gốc, tăng cơ hội ra đan Thượng Phẩm và Hoàn Mỹ.
-const TD_N=['Thường','Trăm Năm','Nghìn Năm','Vạn Năm'],TD_C=['','#8fe8ff','#c890ff','#ffd84a'],TD_TRAN={'Nhất Phẩm':1,'Nhị Phẩm':2,'Tam Phẩm':3};
+const TD_N=['Thường','Trăm Năm','Nghìn Năm','Vạn Năm'],TD_C=['','#7fe8cc','#c890ff','#ffd84a'],TD_TRAN={'Nhất Phẩm':1,'Nhị Phẩm':2,'Tam Phẩm':3};
 const TD_BAN=[1,3,15,60],TD_HAI=[1,1.3,1.7,2.5];          // giá thu mua, thời gian hái
 const TD_TH=[0,.8,2.4,4],TD_HM=[0,.2,.6,1];                // mỗi vị cộng vào cơ hội Thượng, Hoàn Mỹ (%)
 const TD_HOANG={'Nhất Phẩm':[0,8],'Nhị Phẩm':[0,8,.8],'Tam Phẩm':[0,30,8,1]};   // % mọc hoang. Tam Phẩm quá hiếm nên tỉ lệ già cao hơn, không thì chẳng ai gặp
@@ -9,13 +9,11 @@ const hGoc=id=>ITEMS[id]&&ITEMS[id].goc||id,tdTuoi=id=>ITEMS[id]&&ITEMS[id].tuoi
 const TD_BT=it=>[it.id,...[1,2,3].slice(0,TD_TRAN[it.grade]).map(t=>it.id+'-a'+t)];
 const hDem=id=>TD_BT(ITEMS[hGoc(id)]).reduce((s,k)=>s+invN(k),0);   // đang có, tính mọi tuổi
 function tdHoang(it){const T=TD_HOANG[it.grade];let r=Math.random()*100;for(let t=T.length-1;t>0;t--){if(r<T[t])return it.id+'-a'+t;r-=T[t]}return it.id}
-// nhận dạng bằng vòng tuổi như vân gỗ sau lưng cây: trăm năm 1 vòng, nghìn năm 2 vòng có hạt sáng, vạn năm 3 vòng và tia nắng. Không ghi chữ số, dễ lẫn với số lượng
-function tdAnh(img,t){const c=mkC(160,160),g=c.getContext('2d'),X=80,Y=80,C=TD_C[t],rgb=hexRgb(C).toString();
- {const q=g.createRadialGradient(X,Y,10,X,Y,78);q.addColorStop(0,'rgba('+rgb+',.5)');q.addColorStop(.7,'rgba('+rgb+',.24)');q.addColorStop(1,'rgba('+rgb+',0)');g.fillStyle=q;g.fillRect(0,0,160,160)}
- if(t>2){g.fillStyle='rgba('+rgb+',.6)';for(let i=0;i<16;i++){const a=i*Math.PI/8,L=i%2?70:79;g.beginPath();g.moveTo(X+Math.cos(a-.07)*50,Y+Math.sin(a-.07)*50);g.lineTo(X+Math.cos(a)*L,Y+Math.sin(a)*L);g.lineTo(X+Math.cos(a+.07)*50,Y+Math.sin(a+.07)*50);g.fill()}}
- for(let k=0;k<t;k++){const r=(t>2?66:73)-k*11;for(const [w,m] of [[9,'rgba(6,14,18,.55)'],[k?3.5:5,C]]){g.strokeStyle=m;g.lineWidth=w;g.beginPath();g.arc(X,Y,r,0,7);g.stroke()}}
- if(t===2)for(let i=0;i<8;i++){const a=i*Math.PI/4+.39;g.fillStyle='#fff';g.strokeStyle=C;g.lineWidth=3;g.beginPath();g.arc(X+Math.cos(a)*73,Y+Math.sin(a)*73,5,0,7);g.fill();g.stroke()}
- g.shadowColor='rgba(4,10,14,.9)';g.shadowBlur=7;const z=t>2?120:130;g.drawImage(img,X-z/2,Y-z/2,z,z);return c.toDataURL('image/png')}
+// nhận dạng bằng hào quang sau lưng cây (fx/hao-quang.webp, 3 ô: trăm, nghìn, vạn năm). Không ghi chữ số, dễ lẫn với số lượng
+const haoImg=loadImg('fx/hao-quang.webp');
+function tdHao(g,t,x,y,S,a=0){if(!t||!haoImg.complete||!haoImg.naturalWidth)return;g.save();g.translate(x,y);g.rotate(a);g.drawImage(haoImg,(t-1)*256,0,256,256,-S/2,-S/2,S,S);g.restore()}
+function tdAnh(img,t){const c=mkC(160,160),g=c.getContext('2d');{const q=g.createRadialGradient(80,80,8,80,80,66),r=hexRgb(TD_C[t]).toString();q.addColorStop(0,'rgba('+r+',.38)');q.addColorStop(1,'rgba('+r+',0)');g.fillStyle=q;g.fillRect(0,0,160,160)}
+ tdHao(g,t,80,80,160);tdHao(g,t,80,80,160);g.shadowColor='rgba(4,10,14,.9)';g.shadowBlur=7;const z=[0,122,116,104][t];g.drawImage(img,80-z/2,80-z/2,z,z);return c.toDataURL('image/png')}
 for(const it of HERBS)for(let t=1;t<=TD_TRAN[it.grade];t++){const id=it.id+'-a'+t,sell=it.sell*TD_BAN[t];
  const v=Object.assign({},it,{id,goc:it.id,tuoi:t,name:it.name+' · '+TD_N[t],type:'Dược liệu · '+TD_N[t],sell,price:0,_img:null,
   sub:[['Phẩm cấp',it.grade],['Tuổi',TD_N[t]],['Giá thu mua','💎 '+sell],['Khi luyện đan','Thượng +'+String(TD_TH[t]).replace('.',',')+'% · Hoàn Mỹ +'+String(TD_HM[t]).replace('.',',')+'%']],

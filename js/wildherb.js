@@ -56,11 +56,11 @@ function drawPickBar(){const k=P.pick;if(!k||!yON())return;const w=76,h=8,x=P.x-
 function drawWildHerbs(){
  if(!yON())return;
  for(const h of WHERB){if((h.sc||'wild')!==scene||h.x<VIEW.x0-60||h.x>VIEW.x1+60||h.y<VIEW.y0-60||h.y>VIEW.y1+60)continue;
-  const it=ITEMS[h.id],img=herbImg(it),s=[38,46,58][h.rare],b=Math.sin(h.t*2.2)*2,al=h.fin>0?1-h.fin/.8:1,pul=.5+.5*Math.sin(h.t*3);
+  const it=ITEMS[h.id],img=herbImg(ITEMS[hGoc(it.id)]),s=[38,46,58][h.rare],b=Math.sin(h.t*2.2)*2,al=h.fin>0?1-h.fin/.8:1,pul=.5+.5*Math.sin(h.t*3);
   ctx.save();ctx.globalAlpha=al;
   ctx.fillStyle='rgba(0,0,0,.25)';ctx.beginPath();ctx.ellipse(h.x,h.y,s*.42,s*.14,0,0,7);ctx.fill();
   glow(['180,255,190','255,140,255','255,205,90'][h.rare],h.x,h.y-s*.4,s*(h.rare?.95:.7),s*(h.rare?.95:.7),(h.rare?.45:.22)+pul*.15);
-  {const tg=tdTuoi(h.id);if(tg)glow(hexRgb(TD_C[tg]).toString(),h.x,h.y-s*.5,s*(.8+.2*tg),s*(.8+.2*tg),.45+.25*pul)}
+  {const tg=tdTuoi(h.id);if(tg)tdHao(ctx,tg,h.x,h.y-s*.5,s*(1.45+.2*tg),h.t*.35)}
   if(img.complete)ctx.drawImage(img,h.x-s/2,h.y-s+b,s,s);
   if(h.rare&&Math.random()<.08)spark(h.x+(Math.random()-.5)*30,h.y-s*.6,h.rare>1?'#ffe9a0':'#ffd0ff',1,30,.6,10);
   ctx.restore()}
