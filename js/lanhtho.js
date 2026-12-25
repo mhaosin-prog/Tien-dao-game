@@ -2,7 +2,7 @@
 // Mỗi con Trúc Cơ lập một vùng đỏ làm hang ổ (LT). Ai bước vào (người chơi, yêu thú khác) đều bị đánh. Yêu thú yếu khác loài không dám tới gần.
 // Khác tộc xâm phạm nhau: có tỷ lệ đánh nhau thật (dùng đúng bộ chiêu của chúng). Cùng tộc: có tỷ lệ kết minh, chung một lãnh thổ. Con nhỏ cùng tộc được nhận về làm thuộc hạ.
 // b.tg tiểu cảnh giới 0..3 · b.tga giây tích lũy · b.lt lãnh thổ · b.di đang đi theo đường {path,i,k} · b.du đang đấu {o,t} · b.sub là thuộc hạ
-const TG_HP=[1,1.35,1.8,2.4],TG_ATK=[1,1.35,1.8,2.4],TG_T=[1200,2100,3600],TG_P=[.6,.45,.3],LT_K=.64,LT_DM=4.5;
+const TG_HP=[1,1.35,1.8,2.4],TG_ATK=[1,1.35,1.8,2.4],TG_T=[1200,2100,3600],TG_P=[.6,.45,.3],LT_K=.64,LT_DM=.8;
 const LT=[],LTS={o:null,b:null},LTW={wild:150,dam:150,mine:200};
 const ltR=l=>360+45*Math.max(0,...l.own.map(b=>b.tg||0))+70*(l.own.length-1);
 const ltIn=(l,x,y,k=1)=>inOv(x,y,l.x,l.y,l.R*k,LT_K);
