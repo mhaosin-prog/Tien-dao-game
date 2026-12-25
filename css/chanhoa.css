@@ -1,0 +1,29 @@
+/* Chân Hỏa: ngọn lửa động, luyện hóa, bảng nuôi lửa */
+.hoai{display:block;width:44px;height:56px;background-size:400% 500%;background-repeat:no-repeat;image-rendering:auto;animation:hoac .5s steps(4,jump-none) infinite}
+.hoai.to{width:88px;height:112px}
+@keyframes hoac{from{background-position-x:0}to{background-position-x:100%}}
+#hoaBtn b{font-size:13px}
+#alc .alcx.fire.co .hoai{position:absolute;left:50%;top:44%;width:62%;height:auto;aspect-ratio:176/224;transform:translate(-50%,-56%);pointer-events:none}
+#hoaLH{position:fixed;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;gap:22px;background:radial-gradient(circle at 40% 50%,rgba(12,16,26,.82),rgba(4,6,12,.96));touch-action:none;user-select:none;-webkit-user-select:none}
+#hoaLH[hidden],#hoaP[hidden]{display:none}
+#hoaLH canvas{width:min(96vh,58vw);height:min(96vh,58vw);flex:none}
+body.luyenhoa #toast{display:none!important}
+#hoaLH .lhc{width:230px;display:flex;flex-direction:column;align-items:center;gap:8px;color:#ffe9bd;text-align:center}
+#hoaLH h3{margin:0;font-size:15px}#hoaLH .lhs{margin:0;min-height:36px;font-size:13.5px;line-height:18px;color:#fff6dc}#hoaLH .lhl{font-size:12.5px;color:#ffc9a8}
+#hoaLH .lhb,#hoaP .hpx{position:relative;width:100%;height:18px;border-radius:9px;background:rgba(0,0,0,.6);border:1px solid #c89a4a;overflow:hidden}
+#hoaLH .lhb i,#hoaP .hpx i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(180deg,#ffd27a,#e06a22)}
+#hoaLH .lhb b,#hoaP .hpx b{position:relative;display:block;font-size:12px;line-height:17px;color:#fff;text-align:center;text-shadow:0 1px 2px #000}
+#hoaLH .lhg{width:118px;height:118px;border-radius:50%;border:2px solid #e8bb62;background:radial-gradient(circle,#8a3a12,#2a0e08);color:#ffe9bd;font-size:22px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}
+#hoaLH .lhg small{font-size:11.5px;font-weight:500}#hoaLH .lhg.on{background:radial-gradient(circle,#ff9a3a,#8a2a0c);transform:scale(.94)}
+#hoaP{position:fixed;inset:0;z-index:72;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.55)}
+#hoaP .hpb{width:min(560px,94vw);max-height:94vh;display:flex;flex-direction:column;background:linear-gradient(180deg,#123236,#08181c);border:1.5px solid #c89a4a;border-radius:12px;color:#f2e6c8;overflow:hidden}
+#hoaP .hpn{padding:10px 14px 12px;overflow:auto}#hoaP p{margin:0 0 7px;font-size:13px;line-height:1.4}#hoaP .hpt{text-align:center}
+#hoaP .hpl{display:flex;justify-content:space-between;gap:6px;margin:6px 0 10px}#hoaP .hpl div{flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;gap:3px}#hoaP .hpl b{font-size:12px;color:#ffe08a}#hoaP .hpl small{font-size:11px;line-height:1.25}
+#hoaP .hpc{display:flex;gap:16px}#hoaP .hpq{flex:none;width:104px;display:flex;flex-direction:column;align-items:center;gap:6px;color:#ffe08a}#hoaP .hpr{flex:1;min-width:0}#hoaP .hpr p b{color:#ffe08a}
+#hoaP .hpf{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}#hoaP .hpf button{position:relative;width:54px;height:58px;padding:2px;border-radius:9px;border:1px solid #b98d45;background:rgba(0,0,0,.4);color:#ffe9bd}#hoaP .hpf img{width:36px;height:36px;object-fit:contain;display:block;margin:0 auto}#hoaP .hpf em{position:absolute;right:4px;top:2px;font:700 11px system-ui;text-shadow:0 1px 2px #000}#hoaP .hpf small{font-size:11.5px;color:#ffb36a}
+#hoaP .hpd{display:flex;align-items:center;justify-content:center;gap:26px;margin-bottom:8px}#hoaP .hpd div{display:flex;flex-direction:column;align-items:center;gap:3px}#hoaP .hpd b{color:#ffe08a;font-size:13px}#hoaP .hpd small{font-size:12px}#hoaP .hpd u{text-decoration:none;font-size:26px;color:#e8bb62}
+#hoaP .hpk{display:flex;gap:14px;justify-content:center}#hoaP .hpk button{min-width:120px;height:40px;border-radius:10px;border:1.5px solid #c89a4a;background:#0c2a2e;color:#ffe9bd;font-weight:700;font-size:14px}#hoaP .hpk [data-go]{background:linear-gradient(180deg,#b4521a,#5a1c0a)}
+@media (orientation:portrait){#hoaLH{flex-direction:column}#hoaLH canvas{width:min(92vw,56vh);height:min(92vw,56vh)}#hoaP .hpl{flex-wrap:wrap}#hoaP .hpl div{flex:0 0 30%}}
+@media (max-height:340px){#hoaLH .lhg{width:96px;height:96px}#hoaLH .lhs{min-height:18px}}
+#alc .alcx.fire.co{background-image:url(../assets/alchemy/fire.webp)}
+#hoaP .ibar{display:flex;align-items:center;justify-content:space-between;padding:7px 10px 6px 14px;border-bottom:1px solid rgba(200,154,74,.45)}#hoaP .ibt{font-weight:700;font-size:15px;color:#ffe08a}
