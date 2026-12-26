@@ -92,7 +92,7 @@ function tmNhip(dt){const D=DU,G=D.G,g=gP(G),v=D.r.v,A=DKP.ai;D.r.t=performance.
  const S=soR,X=[S(g.x),S(g.y)],ang=Math.atan2(dy,dx),wt=voi(G,wType);
  if(A.sw<=0){A.sw=10+Math.random()*4;const T=Object.keys(A.VK).filter(t=>t!==wt&&(A.kp[t]||[]).length);if(T.length){const t=T[(Math.random()*T.length)|0];voi(G,()=>{EQUIP=EQUIP.slice();EQUIP[2]=A.VK[t];syncWeapon();refreshStats()});D.b.atk=G.s[SO_I.ST].atkT;return}}
  if(A.dsh<=0&&(P.atk>0||P.ks)&&d<260&&Math.random()<.45){A.dsh=1.9+Math.random()*1.6;D.cho.push(['d',ang+(Math.random()<.5?1.7:-1.7),...X]);return}
- const K=(A.kp[wt]||[]).filter(q=>!(A.cd[q.k]>0)&&d<((KPX[q.k]&&KPX[q.k].rg)||240)*.95);if(K.length&&Math.random()<.6){const q=K[(Math.random()*K.length)|0];A.cd[q.k]=q.cd;D.cho.push(['k',q.k,ang,S(d),0,1,...X]);return}
+ const K=(A.kp[wt]||[]).filter(q=>!(KPD[q.k]&&KPD[q.k].hg)&&!(A.cd[q.k]>0)&&d<((KPX[q.k]&&KPX[q.k].rg)||240)*.95);if(K.length&&Math.random()<.6){const q=K[(Math.random()*K.length)|0];A.cd[q.k]=q.cd;D.cho.push(['k',q.k,ang,S(d),0,1,...X]);return}
  const E=A.el.filter(k=>!(A.cd['e'+k]>0)&&d<(EL2[k].rg||EL2[k].r||300)*.9);if(E.length&&Math.random()<.4){const k=E[(Math.random()*E.length)|0];A.cd['e'+k]=EL2[k].cd;D.cho.push(['e',k,ang,S(d),S(P.x),S(P.y),1,...X]);return}
  if(d<112){D.cho.push(['a',A.c,D8.indexOf(dir8(dx,dy)),...X]);A.c=(A.c+1)%3;if(!A.c&&Math.random()<.45)A.lui=.5+Math.random()*.6}}
 // người khác vẫn thấy mình ngồi trong màn chắn ở chỗ cũ
