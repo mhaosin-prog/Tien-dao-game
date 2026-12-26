@@ -39,10 +39,10 @@ const ngoF=()=>NGO_F[ngoI()];
 // Nhập Môn → Tiểu Thành → Trung Thành → Đại Thành → Viên Mãn. Kinh nghiệm cần (Hạ Phẩm) 150 · 400 · 800 · 1500; Trung Phẩm ×1,6; Thượng Phẩm ×2,5.
 // Sát thương cộng thêm tuỳ phẩm (Hoàng Giai): Hạ tới +40%, Trung tới +70%, Thượng (tuyệt kỹ) tới +100%; Viên Mãn hồi chiêu −15%. (áp cho cả chưởng/rồng/thương ném/ngục đá bay ra sau khi tung chiêu và cọc gỗ)
 // Kinh nghiệm: tu luyện tiêu hao năm tháng (75/năm × ngộ tính × linh hồn) và mỗi lần thi triển +2 × ngộ tính.
-const KPM_N=['Nhập Môn','Tiểu Thành','Trung Thành','Đại Thành','Viên Mãn'],KPM_ST=[0,150,400,800,1500],KPM_DMG={h:[1,1.1,1.2,1.3,1.4],t:[1,1.15,1.3,1.5,1.7],g:[1,1.2,1.4,1.7,2]},kpBuf=id=>{const d=ITEMS[id].def;return KPM_DMG[d.ult?'g':d.el&&d.grade?'t':'h']};
+const KPM_N=['Nhập Môn','Tiểu Thành','Trung Thành','Đại Thành','Viên Mãn'],KPM_ST=[0,150,400,800,1500],KPM_DMG={h:[1,1.1,1.2,1.3,1.4],t:[1,1.15,1.3,1.5,1.7],g:[1,1.2,1.4,1.7,2]},kpBuf=id=>{const d=ITEMS[id].def;return KPM_DMG[d.ult?'g':(d.el||d.hg)&&d.grade?'t':'h']};
 const KPM_COL=['#c8c8c8','#8ff0b0','#6ab8ff','#c07aff','#ffd84a'];
 const KP_YEAR_EXP=75;
-const kpGradeF=d=>d.ult?2.5:d.el&&d.grade?1.6:1;
+const kpGradeF=d=>d.hg?3.5:d.ult?2.5:d.el&&d.grade?1.6:1;
 const kpExpOf=id=>{const v=P.kp.learned[id];return typeof v==='number'?Math.max(0,v-1):0};   // lưu exp+1 (1 = vừa lĩnh ngộ)
 const kpNeed=(id,s)=>Math.round(KPM_ST[s]*kpGradeF(ITEMS[id].def));
 function kpStage(id){const e=kpExpOf(id);let s=0;while(s<4&&e>=kpNeed(id,s+1))s++;return s}

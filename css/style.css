@@ -986,3 +986,7 @@ body:not(.playing) #lcBtn,body.rootlock #lcBtn{display:none}
 .elb.nh{box-shadow:0 0 0 3px #fff,0 0 16px 5px var(--c)!important}
 /* uy áp tổ tiên yêu thú */
 #ptAp{position:fixed;inset:0;pointer-events:none;z-index:3;opacity:0;display:none;--c:#ff5a4a;box-shadow:inset 0 0 90px 30px rgba(0,0,0,.75),inset 0 0 46px 6px var(--c)}
+
+#hgNut[hidden]{display:none}#hgNut button{position:fixed;z-index:40;width:104px;height:42px;bottom:calc(122px + env(safe-area-inset-bottom));border-radius:21px;border:1.5px solid #cfa85a;background:rgba(20,12,34,.88);color:#e8dcff;font-weight:700;font-size:13px;touch-action:none}#hgNut #hgThu{left:calc(166px + env(safe-area-inset-left))}#hgNut #hgTung{right:calc(172px + env(safe-area-inset-right));background:linear-gradient(#7a3ad0,#3a1470);color:#ffeeb8;box-shadow:0 0 14px rgba(180,110,255,.7)}
+.acts .ks.treo{animation:hgTreo .7s ease-in-out infinite alternate}@keyframes hgTreo{from{box-shadow:0 0 4px 1px #b46eff}to{box-shadow:0 0 18px 6px #ffe08a}}
+#tkN.hg{top:max(24px,env(safe-area-inset-top))!important}#tkN.hg b{font-size:23px!important}#tkN.hg small{font-size:11px!important}

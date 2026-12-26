@@ -159,7 +159,7 @@ function bayTick(){const now=performance.now();if(!MANG.uid||scene!=='wild'||FD.
    const D=(x,y)=>Math.min(...S.map(b=>Math.hypot(b.x-x,b.y-y))),d0=an?1e9:D(P.x,P.y),ban=S.some(b=>!BAY_NGU.test(b.st))&&d0<650,giua=S.some(b=>!BAY_NGU.test(b.st)&&b.st!=='chase');let best=null,bd=1e9;
    for(const q of BAY.Q.values()){if(q.the!==BAY.the||now-q.nghe>3000||q.r.v.f&(8|64))continue;const d=D(q.r.v.x,q.r.v.y);if(d>850)continue;const hon=(U.ke[q.uid]||0)>1.5*(U.ke[bayMe()]||0)+1&&!giua;if((ban?hon:d<d0-120||hon)&&d<bd){best=q;bd=d}}
    if(best)bayGiao(U,best)}}
- if(tkG<1&&!BOARS.some(b=>b.st==='tk'))tkG=1;bayChep();
+ if(tkG<1&&!BOARS.some(b=>b.st==='tk')&&!hgXa())tkG=1;bayChep();
  if(BAY.the)for(const q of BAY.Q.values()){const theo=q.the===BAY.the,v=q.r.v,cua=[...BAY.U.values()].filter(U=>U.chu===bayMe());
   if(now-q.tf>(theo?5000:1500)){q.tf=now;bayGuiK(q,'f',cua.map(bayGoi))}
   if(!theo)continue;const gan=U=>bayMem(U).some(b=>Math.hypot(b.x-v.x,b.y-v.y)<BAY_XA),nong=U=>bayMem(U).some(b=>!BAY_NGU.test(b.st)||b.st==='dead'&&b.ft<1.2);
