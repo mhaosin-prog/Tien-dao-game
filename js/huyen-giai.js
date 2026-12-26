@@ -9,7 +9,7 @@ const hgHat=el=>!el?'quang':el==='loi'?'dien':NV[el]&&NV[el].h||'quang';
 let HGS=null,HGA=0,HGX=false;P.hgL=0;   // HGS: chiêu đang treo {k,i,t,tu,x,y,h,ph}; P.hgL: đang ở trên không, khóa đi lại và ra đòn
 const hgE=()=>{if(HGS&&HGS.E0)return HGS.E0;const n=NH&&NH.t>=NT_LE?NH:null;return [n?n.k:'',n&&n.k2||'']},hgMp=()=>Math.round(nhMp()*3),hgGiu=()=>Math.round(nhMp()*.8);
 {const HB=loadImg('items/book-huyen.webp');const D=[
- {k:'bang-son',n:'Băng Sơn Liệt Địa',w:['Băng','Sơn','Liệt','Địa'],wt:'quyen',ic:89,cd:36,rg:HG_TAM,ink:'#e8dcff',eff:'Nhảy lên không, nắm đấm khổng lồ treo dưới chân, kéo cần để chọn chỗ. Tung: giáng xuống ×360%, tám khe nứt phun trào ×160%, dư chấn ×80%, đất cháy 5 giây ×100%',desc:'Người đứng trên quyền, quyền đứng trên núi. Quyền chưa hạ, núi đã cúi đầu.'},
+ {k:'bang-son',n:'Băng Sơn Liệt Địa',w:['Băng','Sơn','Liệt','Địa'],wt:'quyen',ic:89,cd:36,rg:HG_TAM,ink:'#e8dcff',eff:'Nhảy lên không, dồn lực vào cánh tay, kéo cần để chọn chỗ. Tung: nắm đấm khổng lồ giáng xuống ×360%, đất sụp ba tầng, tám khe nứt phun trào ×160%, dư chấn ×80%, đất cháy 5 giây ×100%',desc:'Quyền chưa ra, khí thế đã đè cong cây cỏ. Quyền vừa hạ, núi đã cúi đầu.'},
  {k:'truong-ha',n:'Kiếm Khí Trường Hà',w:['Kiếm','Khí','Trường','Hà'],wt:'kiem',ic:90,cd:38,rg:HG_TAM,ink:'#dce8ff',eff:'Nghìn kiếm khí nối thành sông trên đầu, vẫn đi lại và đánh thường được. Tung: sông kiếm đổ xuống cuốn trôi ×360%, mưa kiếm ×220%, kiếm trận cắm đất 6 giây ×120%',desc:'Kiếm khí ba vạn dặm, gom lại thành một dòng sông treo ngược giữa trời.'},
  {k:'xa-nhat',n:'Xạ Nhật Thần Thương',w:['Xạ','Nhật','Thần','Thương'],wt:'thuong',ic:91,cd:40,rg:HG_TAM,ink:'#ffe8c8',eff:'Ném thương xuyên mặt trời, vầng dương treo trên đầu, vẫn đi lại và đánh thường được. Tung: thần thương giáng xuống ×420% và làm choáng, sóng xung kích ×120%, thương cắm đất 8 giây ×160%',desc:'Xưa có người giương cung bắn rụng chín mặt trời. Nay chỉ cần một thương.'}];
  for(const d of D){d.hg=1;d.grade='Huyền Giai Hạ Phẩm';d.minLv=HG_LV;d.price=60000;d.T=.5;Object.defineProperty(d,'mp',{get:hgMp,enumerable:true});const it=kpItem(d);
@@ -33,8 +33,8 @@ function hgVan(i,d,id){
  if(d.wt!==wType()){toast(d.n+' cần '+WT_N[d.wt]+(d.wt==='quyen'?' · tháo vũ khí ra':' · trang bị '+WT_N[d.wt]));return}if(P.fly||P.flh>0){toast('Đang ngự kiếm, hạ xuống mới vận được Huyền Giai');return}
  if((KCD[d.k]||0)>0){toast(d.n+' đang hồi, chờ '+Math.ceil(KCD[d.k])+' giây');return}const m=d.mp;if(P.mp<m){toast('Linh Khí không đủ (cần '+m.toLocaleString('vi')+')');return}
  P.mp-=m;setMed(0);P.atk=0;P.cq=0;P.rec=0;const E=hgE();for(const e of ['',...E])hgI(d.k,e);const b=hgGan(P.x,P.y);
- HGS={k:d.k,d,i,id,m,t:0,tu:0,h:0,ph:'treo',x:b?b.x:P.x+Math.cos(DIRANG[P.dir])*220,y:b?b.y:P.y+Math.sin(DIRANG[P.dir])*170,ox:P.x,oy:P.y,b,ps:.55};if(d.k==='bang-son'){HGS.x=P.x;HGS.y=P.y;P.hgL=1;dust(P.x,P.y,14,0,0,170,2);kpWave(P.x,P.y-4,190,HG_C[E[0]||'trang'],{lw:14});for(let j=0;j<6;j++)tcCrk(P.x+Math.cos(j)*70,P.y+Math.sin(j)*46,70)}
- hgTen(d.n,'Huyền Giai · '+hgHe(E),HG_C[E[0]||'trang']);SFX.play('voidOpen');shake(5,.6);if(coDich())duGui('hv',d.k,E[0],E[1],soR(HGS.x),soR(HGS.y));for(let j=0;j<8;j++)tcCrk(P.x+Math.cos(j*.785)*150,P.y+Math.sin(j*.785)*95,60);hgNut.hidden=false}
+ HGS={k:d.k,d,i,id,m,t:0,tu:0,h:0,ph:'treo',x:b?b.x:P.x+Math.cos(DIRANG[P.dir])*220,y:b?b.y:P.y+Math.sin(DIRANG[P.dir])*170,ox:P.x,oy:P.y,b,ps:.55};if(d.k==='bang-son'){HGS.x=P.x;HGS.y=P.y;P.hgL=1;dust(P.x,P.y,14,0,0,170,2);kpWave(P.x,P.y-4,190,HG_C[E[0]||'trang'],{lw:14});}
+ hgTen(d.n,'Huyền Giai · '+hgHe(E),HG_C[E[0]||'trang']);SFX.play('voidOpen');shake(5,.6);if(coDich())duGui('hv',d.k,E[0],E[1],soR(HGS.x),soR(HGS.y));if(d.k!=='bang-son')for(let j=0;j<8;j++)tcCrk(P.x+Math.cos(j*.785)*150,P.y+Math.sin(j*.785)*95,60);hgNut.hidden=false}
 const hgGan=(x,y)=>{if(TGT.lock&&TGT.b&&TGT.b.st!=='dead'&&Math.hypot(TGT.b.x-P.x,TGT.b.y-P.y)<HG_TAM*1.1)return TGT.b;let r=null,m=HG_TAM;for(const b of BOARS){if(b.st==='dead'||b.hid)continue;const d=Math.hypot(b.x-x,b.y-y);if(d<m){m=d;r=b}}return r};
 function hgDat(){if(walkOK(P.x,P.y,0))return;for(let k=0;k<120;k++){const a=k*2.4,r=k*8,x=P.x+Math.cos(a)*r,y=P.y+Math.sin(a)*r*.8;if(walkOK(x,y,0)){P.x=x;P.y=y;return}}P.x=HGS?HGS.ox:P.x;P.y=HGS?HGS.oy:P.y}
 function hgXoa(){if(!HGS)return;hgDat();HGS=null;P.hgL=0;if(!SG)hgNut.hidden=true}
@@ -73,14 +73,14 @@ function hgTick(dt){
  if(P.ko>0||!FIGHT()||FD.to||P.lock||P.hvS||P.hvb||wType()!==S.d.wt){hgXoa();return}
  S.t+=dt;const E=hgE();if(S.ps>0)S.ps-=dt;
  if(S.k==='bang-son'){P.hgL=1;P.dash=0;P.atk=0;P.moving=false;
-  if(S.ph==='treo'){S.h=300*nvE(S.t/.5)+Math.sin(S.t*2.6)*6*Math.min(1,S.t);P.safe=Math.max(P.safe||0,.2);
+  if(S.ph==='treo'){S.h=175*nvE(S.t/.5)+Math.sin(S.t*2.6)*6*Math.min(1,S.t);if(S.tu>.3&&Math.random()<dt*7*S.tu)shake(1+2*S.tu,.12);P.safe=Math.max(P.safe||0,.2);
    let vx=joy.x+held.right-held.left,vy=joy.y+held.down-held.up;const n=Math.hypot(vx,vy);if(n>.12){S.tay=1;const q=Math.min(1,n)/n;vx*=q*430;vy*=q*430}else{vx=vy=0;const b=!S.tay&&S.t<.7&&hgGan(P.x,P.y);if(b){const dx=b.x-P.x,dy=b.y-P.y,d=Math.hypot(dx,dy);if(d>10){const v=Math.min(330,d*5);vx=dx/d*v;vy=dy/d*v}}}
    let x=P.x+vx*dt,y=P.y+vy*dt;const dx=x-S.ox,dy=y-S.oy,D=Math.hypot(dx,dy);if(D>HG_TAM){x=S.ox+dx/D*HG_TAM;y=S.oy+dy/D*HG_TAM}P.x=S.x=Math.max(60,Math.min(W-60,x));P.y=S.y=Math.max(90,Math.min(H-60,y));if(vx||vy)P.dir=dir8(vx,vy)}
-  else{S.th+=dt;P.safe=Math.max(P.safe||0,.25);const u=Math.min(1,S.th/(S.ph==='giang'?.3:.4));S.h=(S.h0||300)*(1-u*u);
+  else{S.th+=dt;P.safe=Math.max(P.safe||0,.25);const u=Math.min(1,S.th/(S.ph==='giang'?.44:.4));S.h=(S.h0||175)*(1-u**2.4)+(S.ph==='giang'?46*Math.sin(Math.min(1,u*2)*3.14):0);
    if(S.ph==='giang'){P.x+=(S.x-P.x)*u;P.y+=(S.y-P.y)*u}if(u>=1){const e=S.e;S.h=0;if(e){e.x=P.x;e.y=P.y;e.no=Math.max(.001,e.t)}else dust(P.x,P.y,8,0,0,90,1.2);hgXoa();P.safe=Math.max(P.safe||0,.45)}return}}
  else{const b=S.b=S.b&&S.b.st!=='dead'&&!S.b.hid&&BOARS.includes(S.b)&&Math.hypot(S.b.x-P.x,S.b.y-P.y)<HG_TAM*1.15?(TGT.lock&&TGT.b&&TGT.b.st!=='dead'?TGT.b:S.b):hgGan(P.x,P.y);const X=b?b.x:P.x+Math.cos(DIRANG[P.dir])*240,Y=b?b.y:P.y+Math.sin(DIRANG[P.dir])*190,q=Math.min(1,dt*7);S.x+=(X-S.x)*q;S.y+=(Y-S.y)*q}
  const tu=S.tu;S.tu=Math.min(1,S.t/HG_TU);if(tu<1&&S.tu>=1){floats.push({x:P.x,y:P.y-S.h-190,t:1.5,s:'Tụ đủ thế! +30%',c:'#ffe08a',big:1});kpWave(P.x,P.y-S.h-60,230,HG_C[E[0]||'trang'],{lw:12});SFX.play('perfect');shake(4,.3)}
- if(!ACP.length&&Math.random()<dt*9)tcCrk(P.x+RA(-280,280),P.y+RA(-190,190),RA(45,80));if(Math.random()<dt*26){const a=RA(0,TAU),r=RA(120,300);spark(P.x+Math.cos(a)*r,P.y+Math.sin(a)*r*.6,HG_C[E[0]||'trang'],1,30,.8,-90)}if(S.tu>=1&&Math.random()<dt*5)shake(2,.12);
+ if(S.k!=='bang-son'&&!ACP.length&&Math.random()<dt*9)tcCrk(P.x+RA(-280,280),P.y+RA(-190,190),RA(45,80));if(Math.random()<dt*26){const a=RA(0,TAU),r=RA(120,300);spark(P.x+Math.cos(a)*r,P.y+Math.sin(a)*r*.6,HG_C[E[0]||'trang'],1,30,.8,-90)}if(S.tu>=1&&Math.random()<dt*5)shake(2,.12);
  P.mp-=hgGiu()*dt;if(P.mp<=0){P.mp=0;hgThu('Cạn Linh Khí, chiêu tan!');return}if(S.hen&&S.t>=.35){hgTung();return}
  if(S.t>=HG_TREO[S.k]){if(hgGan(P.x,P.y))hgTung();else hgThu('Hết sức giữ chiêu, đã thu hồi')}}
 {const _=kpCast;kpCast=function(i,man){const id=P.kp.eq[i],d=id&&ITEMS[id]&&ITEMS[id].def;if(HGS){if(d&&d.k===HGS.k){hgTung(man);return}if(P.hgL||d&&d.hg)return}if(d&&d.hg){if(started&&!SG)hgVan(i,d,id);return}return _(i,man)}}
@@ -90,8 +90,8 @@ function hgNhan(e){const k=e[0],N=(i,a=-1e5,b=1e5)=>soSo(e[i],a,b,0),H=v=>EL_KEY
  const S=HGS;if(!S||S.ph!=='treo')return;if(k==='hu'){hgThu();return}if(k==='hx'){S.nx=N(1);S.ny=N(2);S.E0=[H(e[3]),H(e[4])];for(const q of S.E0)hgI(S.k,q);return}
  if(k==='ht'){S.x=S.nx=N(1);S.y=S.ny=N(2);S.tu=N(3,0,1);S.a0=N(4,-7,7);S.E0=[H(e[5]),H(e[6])];S.t=Math.max(S.t,.4);hgTung()}}
 function hgBong(dt){if(HGP.t>0)HGP.t-=dt;const S=HGS;if(!S)return;S.t+=dt;if(S.ps>0)S.ps-=dt;if(P.ko>0||S.t>HG_TREO[S.k]+3){hgXoa();return}
- if(S.ph==='treo'){S.tu=Math.min(1,S.t/HG_TU);if(S.k==='bang-son'){P.hgL=1;P.moving=false;S.h=300*nvE(S.t/.5)+Math.sin(S.t*2.6)*6;S.x=P.x;S.y=P.y}else{const q=Math.min(1,dt*7);S.x+=(S.nx-S.x)*q;S.y+=(S.ny-S.y)*q}}
- else{S.th+=dt;const u=Math.min(1,S.th/(S.ph==='giang'?.3:.4));S.h=(S.h0||300)*(1-u*u);if(u>=1){const e=S.e,x=S.x,y=S.y;if(e){e.x=x;e.y=y;e.no=Math.max(.001,e.t)}hgXoa()}}}
+ if(S.ph==='treo'){S.tu=Math.min(1,S.t/HG_TU);if(S.k==='bang-son'){P.hgL=1;P.moving=false;S.h=175*nvE(S.t/.5)+Math.sin(S.t*2.6)*6;S.x=P.x;S.y=P.y}else{const q=Math.min(1,dt*7);S.x+=(S.nx-S.x)*q;S.y+=(S.ny-S.y)*q}}
+ else{S.th+=dt;const u=Math.min(1,S.th/(S.ph==='giang'?.44:.4));S.h=(S.h0||175)*(1-u**2.4)+(S.ph==='giang'?46*Math.sin(Math.min(1,u*2)*3.14):0);if(u>=1){const e=S.e,x=S.x,y=S.y;if(e){e.x=x;e.y=y;e.no=Math.max(.001,e.t)}hgXoa()}}}
 let hgGui=0;function hgBao(dt){const S=HGS;if(!S||S.ph!=='treo'||!coDich()||(hgGui-=dt)>0)return;hgGui=.25;const E=hgE(),k=[soR(S.x/8),soR(S.y/8),E].join();if(k!==S.gui){S.gui=k;duGui('hx',soR(S.x),soR(S.y),E[0],E[1])}}
 {const _=updateKP;updateKP=function(dt){hgTick(dt);if(!SG)hgBao(dt);return _(dt)}}
 {const _=switchScene;switchScene=function(to){if(HGS)hgXoa();HGA=0;return _(to)}}
@@ -108,10 +108,43 @@ function hgO(k,el,c,x,y,S,a,o={}){const im=hgI(k,el);if(a<=0||!im.complete||!im.
 const hgHai=(E,f)=>{f(E[0],1,0);if(E[1])f(E[1],.62,1)};
 {const _=sprite;sprite=function(x,y,f,bob,sx,sy){if((!HGS&&!(HGP.t>0))||P.bongTat||P.ko>0)return _(x,y,f,bob,sx,sy);const S=HGS,ks=P.ks,k=S?S.k:HGP.k,t=S?S.t:0;let q=null;
  if(k==='bang-son')q=S?{k:'hau-tho',t:S.ph==='giang'?.5:S.ph==='ha'?.8:.25,T:.95}:{k:'hau-tho',t:.55+(.5-HGP.t)*.7,T:.95};else if(!ks&&P.atk<=0&&P.dash<=0&&(S?S.ps>0:HGP.t>0)){const u=S?(.55-S.ps)/.55:(.5-HGP.t)/.5;q=k==='truong-ha'?{k:'thien-loi',t:u*1.35,T:1.4}:{k:'phi-thuong',t:u*.7,T:.75}}
- if(q){P.ks=Object.assign({a:DIRANG[P.dir],ev:0,hit:new Set()},q)}const h=S?S.h:0;try{if(h>2){ctx.save();ctx.fillStyle='rgba(0,0,0,.35)';ctx.beginPath();ctx.ellipse(x,y,44,15,0,0,7);ctx.fill();ctx.restore()}return _(x,y-h,f,bob,sx,sy)}finally{P.ks=ks}}}
+ if(k==='bang-son'&&S&&S.ph!=='giang'&&!S.lai)S.va=[x,y,f,bob,sx,sy];const mat=k==='bang-son'&&S&&S.ph!=='giang',d0=P.dir;if(mat)P.dir='down';
+ if(q){P.ks=Object.assign({a:DIRANG[P.dir],ev:0,hit:new Set()},q)}const h=S?S.h:0;try{if(h>2){ctx.save();ctx.fillStyle='rgba(0,0,0,.35)';ctx.beginPath();ctx.ellipse(x,y,44,15,0,0,7);ctx.fill();ctx.restore()}return _(x,y-h,f,bob,sx,sy)}finally{P.ks=ks;P.dir=d0}}}
 // nắm đấm nằm sau lưng người, vẽ theo thứ tự chiều sâu
-{const _=visObjs;visObjs=function(){const o=_();if(SG)return o;const them=ve=>{const S=HGS;if(S&&S.k==='bang-son')o.push({y:P.y-1,f:()=>ve(()=>hgDam(S))})};them(f=>f());for(const D of soVeDS())if(D.G&&D.G.M)voi(D.G,()=>them(f=>voi(D.G,f)));return o}}
-function hgDam(S){const E=S.E||hgE(),u=nvE(S.t/.6),K=S.ph==='giang'?1+.35*Math.min(1,S.th/.3):1,Z=(430+150*S.tu)*u*K,y=P.y-Math.max(0,S.h-300*u*.5)+10,a=S.ph==='ha'?Math.max(0,1-S.th*3):1;glow(hexRgb(HG_C[E[0]||'trang']),P.x,y-Z*.4,Z*.62,Z*.7,(.3+.2*S.tu)*a);hgHai(E,(el,q,i)=>hgO(S.k,el,0,P.x+(i?4*Math.sin(t0*9):0),y,Z*(i?1.07:1),a*q*Math.min(1,S.t*3),{ay:.91,fx:i,sang:.16+.16*Math.sin(t0*10)*S.tu}))}
+{const _=visObjs;visObjs=function(){const o=_();if(SG)return o;const them=ve=>{const S=HGS;if(S&&S.k==='bang-son'){if(S.ph==='giang')o.push({y:P.y+1,f:()=>ve(()=>hgDam(S))});else o.push({y:P.y-1,f:()=>ve(()=>hgKhiThe(S))},{y:P.y+1,f:()=>ve(()=>hgTay(S))})}};them(f=>f());for(const D of soVeDS())if(D.G&&D.G.M)voi(D.G,()=>them(f=>voi(D.G,f)));return o}}
+// nắm đấm khổng lồ chỉ hiện khi đã tung: bung ra từ tay rồi giáng xuống
+function hgDam(S){if(S.ph!=='giang')return;const E=S.E||hgE(),k=nvE(S.th/.2),Z=(560+120*S.tu)*(.1+.9*k),y=P.y-Math.max(0,S.h-150*nvE(S.th/.28))+10;glow(hexRgb(HG_C[E[0]||'trang']),P.x,y-Z*.4,Z*.62,Z*.7,.45);hgHai(E,(el,q,i)=>hgO(S.k,el,0,P.x,y,Z*(i?1.07:1),q*Math.min(1,S.th*14),{ay:.91,fx:i,sang:.3}))}
+// ===== tụ lực vào cánh tay đang giơ =====
+const HG_TAY=()=>[-33,109,-14,72];   // lúc tụ lực luôn quay mặt ra: [nắm tay x, cao, vai x, cao]
+function hgKhiThe(S){const u=S.tu,A=(S.ph==='ha'?Math.max(0,1-S.th*3):1)*Math.min(1,S.t*2.5),E=hgE(),c=HG_C[E[0]||'trang'],c2=E[1]?HG_C[E[1]]:c,X=P.x,Y=P.y-S.h,G=gfxFx();if(A<=0)return;
+ glow(hexRgb(c),X,Y-62,95+70*u,130+90*u,(E[0]?.3+.3*u:.18+.14*u)*A);ctx.save();ctx.globalCompositeOperation='lighter';ctx.lineCap='round';
+ for(let i=0,n=[12,18,26][G];i<n;i++){const v=(t0*(1.1+.9*u)+i*.618)%1,o=((i*37)%100/50-1),x=X+o*(46+26*u)*(1-.35*v),y=Y+6-v*(170+110*u),l=(26+50*u)*Math.sin(v*3.14);ctx.strokeStyle='rgba('+hexRgb(i%3?(i%2?c:c2):'#ffffff')+','+(.28+.4*u)*A*Math.sin(v*3.14)+')';ctx.lineWidth=2+u*2.4;ctx.beginPath();ctx.moveTo(x,y);ctx.quadraticCurveTo(x+Math.sin(t0*7+i)*7,y-l*.5,x+o*4,y-l);ctx.stroke()}
+ for(let i=0;i<3;i++){const v=(t0*.85+i/3)%1,r=60+v*(200+150*u);ctx.strokeStyle='rgba('+hexRgb(c)+','+(.5+.3*u)*(1-v)*A+')';ctx.lineWidth=(5+5*u)*(1-v)+1;ctx.beginPath();ctx.ellipse(X,P.y,r,r*AC_E,0,t0*2+i,t0*2+i+4.6);ctx.stroke()}ctx.restore();
+ {const [a,b]=HG_TAY(),fx=X+a,fy=Y-b;glow(hexRgb(c),fx,fy,60+(E[0]?75:35)*u,60+(E[0]?75:35)*u,(E[0]?.6+.3*u:.45+.2*u)*A);ctx.save();ctx.globalCompositeOperation='lighter';for(let i=0;i<14;i++){const z=t0*.5+i*.449,l=(55+85*u)*(1+.25*Math.sin(t0*9+i*2.7));ctx.fillStyle='rgba('+hexRgb(i%3===0?'#ffffff':i%2?c:c2)+','+(.16+.26*u)*A+')';ctx.beginPath();ctx.moveTo(fx+Math.cos(z-.09)*14,fy+Math.sin(z-.09)*14);ctx.lineTo(fx+Math.cos(z)*l,fy+Math.sin(z)*l);ctx.lineTo(fx+Math.cos(z+.09)*14,fy+Math.sin(z+.09)*14);ctx.fill()}ctx.restore();if(E[0])hgHai(E,(el,z,i)=>hgCau(el,fx,fy,(86+80*u)*(i?.8:1),.85*A*z,i))}
+ // đá vụn bị khí thế nhấc khỏi mặt đất (đất chưa nứt)
+ for(let i=0;i<[7,11,16][G];i++){const a=i*2.399,r=90+(i*53)%170,v=(t0*(.35+.25*u)+i*.381)%1,x=X+Math.cos(a)*r,y=P.y+Math.sin(a)*r*AC_E-v*(60+150*u),z=(3+(i*7)%6)*(1+.4*u);ctx.save();ctx.globalAlpha=A*Math.sin(v*3.14);ctx.translate(x,y);ctx.rotate(t0*1.5+i);ctx.fillStyle='#4a3826';ctx.beginPath();ctx.moveTo(-z,-z*.5);ctx.lineTo(-z*.2,-z);ctx.lineTo(z,-z*.4);ctx.lineTo(z*.7,z*.8);ctx.lineTo(-z*.6,z*.7);ctx.closePath();ctx.fill();ctx.fillStyle='#8a7050';ctx.beginPath();ctx.moveTo(-z,-z*.5);ctx.lineTo(-z*.2,-z);ctx.lineTo(z,-z*.4);ctx.lineTo(0,0);ctx.closePath();ctx.fill();ctx.restore()}}
+// linh lực quấn quanh nắm tay: vòng nguyên tố xoay (lôi vẽ tia chớp vì ảnh lôi có nền đen)
+// tụ lực: linh lực khắp người dồn hết vào tay, vỏ nguyên tố quanh thân mờ dần
+function hgDon(){const S=HGS;return S&&S.k==='bang-son'&&S.ph==='treo'?1-.85*Math.min(1,S.t/.6):1}
+function hgCau(el,x,y,s,a,i){if(el==='loi'){ctx.save();ctx.globalCompositeOperation='lighter';ctx.lineJoin='round';const g=t0*18|0;for(let n=0;n<6;n++){const z=n*1.047+(hashJ(g*7+n*31+i*5)-.5)*1.4;ctx.beginPath();ctx.moveTo(x,y);for(let k=1;k<=5;k++){const r=s*.62*k/5,o=(hashJ(g*13+n*17+k*41+i)-.5)*s*.2;ctx.lineTo(x+Math.cos(z)*r-Math.sin(z)*o,y+Math.sin(z)*r+Math.cos(z)*o)}ctx.strokeStyle='rgba(168,110,255,'+a*.55+')';ctx.lineWidth=5;ctx.stroke();ctx.strokeStyle='rgba(255,255,255,'+a+')';ctx.lineWidth=1.6;ctx.stroke()}ctx.restore();return}
+ if(el==='bang')return nvO(el,1,0,x,y,s*1.1,a,t0*1.3);nvO(el,(t0*9|0)%(el==='tho'||el==='moc'||el==='hoa'?3:4),2,x,y,s*1.35,a,t0*(i?-3.2:2.6))}
+const hashJ=n=>{const v=Math.sin(n*127.1+3.7)*43758.5453;return v-Math.floor(v)};
+function hgTay(S){const u=S.tu,A=(S.ph==='ha'?Math.max(0,1-S.th*3):1)*Math.min(1,S.t*2.5),E=hgE(),c=HG_C[E[0]||'trang'],c2=E[1]?HG_C[E[1]]:'#ffffff',[a,b,p,q]=HG_TAY(),X=P.x+a,Y=P.y-S.h-b,VX=P.x+p,VY=P.y-S.h-q,G=gfxFx(),n1=Math.sin(t0*13);if(A<=0)return;
+ ctx.save();ctx.globalCompositeOperation='lighter';ctx.lineCap='round';
+ // linh khí bốn phía xoáy vào nắm tay
+ for(let i=0,n=[16,26,38][G];i<n;i++){const v=(t0*(.9+.8*u)+i*.618)%1,z=Math.min(1,v+.13),f=w=>{const r=(210+80*u)*Math.pow(1-w,1.25),g=(i*i*1.7+i*.9)+w*3.2;return [X+Math.cos(g)*r,Y+Math.sin(g)*r*.82]},m=f(v),k=f(z);ctx.strokeStyle='rgba('+hexRgb(i%4===0?'#ffffff':i%2?c:c2)+','+(.35+.45*u)*A*Math.min(1,v*4)+')';ctx.lineWidth=1.6+2.6*v*(1+u);ctx.beginPath();ctx.moveTo(m[0],m[1]);ctx.lineTo(k[0],k[1]);ctx.stroke()}
+ // dòng lực chạy dọc cánh tay, từ vai lên nắm tay
+ const dx=X-VX,dy=Y-VY,L=Math.hypot(dx,dy)||1,nx=-dy/L,ny=dx/L;for(let k=0;k<3;k++){ctx.strokeStyle='rgba('+hexRgb(k===2?'#ffffff':k?c2:c)+','+(.55+.4*u)*A+')';ctx.lineWidth=(k===2?1.6:4)*(1+.6*u);ctx.beginPath();for(let i=0;i<=10;i++){const v=i/10,w=Math.sin(v*9-t0*16+k*2.1)*(5+4*u)*(1-v*.5);ctx[i?'lineTo':'moveTo'](VX+dx*v+nx*w,VY+dy*v+ny*w)}ctx.stroke()}ctx.restore();
+ for(let i=0;i<3;i++)glow(hexRgb(c),VX+dx*i/2,VY+dy*i/2,13+7*u,13+7*u,(.35+.25*u)*A);
+ // quả cầu lực trên nắm tay
+ const R=11+11*u+1.5*n1;glow(hexRgb(c),X,Y,R*1.9,R*1.9,(.5+.2*u)*A);if(E[0])hgHai(E,(el,z,i)=>hgCau(el,X,Y,(50+34*u)*(i?.8:1),A*z,i));
+ ctx.save();ctx.globalCompositeOperation='lighter';const g=ctx.createRadialGradient(X,Y,1,X,Y,R);g.addColorStop(0,'rgba(255,255,255,'+(.7+.3*u)*A+')');g.addColorStop(.4,'rgba('+hexRgb(c)+','+.65*A+')');g.addColorStop(1,'rgba('+hexRgb(c)+',0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(X,Y,R,0,7);ctx.fill();
+ ctx.restore();
+ // vẽ lại cánh tay và nắm đấm đè lên quầng sáng để thấy rõ tay đang giơ
+ if(S.va&&!S.lai){S.lai=1;ctx.save();ctx.beginPath();ctx.rect(X-13,Y-14,25,50);ctx.clip();try{sprite(...S.va)}finally{ctx.restore();S.lai=0}}
+ ctx.save();ctx.globalCompositeOperation='lighter';ctx.lineCap='round';glow(hexRgb(c),X,Y,16+5*n1,16+5*n1,(.22+.2*u)*A);
+ for(let i=0;i<8;i++){const z=t0*.7+i*.785,l=R*(1.6+1.1*u+.35*Math.sin(t0*11+i*2));ctx.strokeStyle='rgba('+hexRgb(i%2?c:c2)+','+(.25+.45*u)*A+')';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(X+Math.cos(z)*R*1.1,Y+Math.sin(z)*R*1.1);ctx.lineTo(X+Math.cos(z)*l,Y+Math.sin(z)*l);ctx.stroke()}
+ if(u>.33)for(let i=0;i<(u>.8?3:u>.6?2:1);i++){const z=R*(1.7+.55*i);ctx.save();ctx.translate(X,Y);ctx.rotate(.5-i*.55);ctx.strokeStyle='rgba('+hexRgb(i%2?c2:c)+','+(.5+.4*u)*A+')';ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(0,0,z*1.25,z*.42,0,t0*(5+i),t0*(5+i)+4.7);ctx.stroke();ctx.restore()}ctx.restore()}
 {const _=drawKPGround;drawKPGround=function(){
  if(HGA>0&&!SG){const w=VIEW.x1-VIEW.x0,g=ctx.createRadialGradient(P.x,P.y-60,120,P.x,P.y-60,w*.56);g.addColorStop(0,'rgba(4,2,12,'+HGA*.18+')');g.addColorStop(1,'rgba(3,1,10,'+HGA*.8+')');ctx.save();ctx.fillStyle=g;ctx.fillRect(VIEW.x0-40,VIEW.y0-40,w+80,VIEW.y1-VIEW.y0+80);ctx.restore()}
  _();if(SG)return;hgVong();for(const D of soVeDS())if(D.G&&D.G.M&&D.G.s[SO_I.HGS])voi(D.G,hgVong)}}
@@ -127,11 +160,11 @@ function hgSong(k,E,X,Y,n,S,a,A,pha){   // dòng sông kiếm: ghép nhiều đo
  _()}}
 const hgTan=(t,a,b)=>t<a?1:Math.max(0,1-(t-a)/(b-a));
 const HG_DAT={
- 'bang-son'(e){if(!e.no)return;const u=e.t-e.no;hgHai(e.E,(el,q,i)=>hgO(e.hk,el,3,e.x,e.y,640*nvE(u/.25),q*hgTan(u,5.4,6.7),{ay:.64,fx:i,sang:.16+.12*Math.sin(t0*5)}))},
- 'truong-ha'(e){if(e.t<.7)return;const u=e.t-.7;hgHai(e.E,(el,q,i)=>hgO(e.hk,el,3,e.x,e.y,560*nvE(u/.25),q*hgTan(u,5.8,6.8),{ay:.64,fx:i,sang:.16+.12*Math.sin(t0*5)}))},
+ 'bang-son'(e){if(!e.no)return;const u=e.t-e.no;hgHai(e.E,(el,q,i)=>hgO(e.hk,el,3,e.x,e.y+acSau(e.x,e.y),640*nvE(u/.25),q*hgTan(u,5.4,6.7),{ay:.64,fx:i,sang:.16+.12*Math.sin(t0*5)}))},
+ 'truong-ha'(e){if(e.t<.7)return;const u=e.t-.7;hgHai(e.E,(el,q,i)=>hgO(e.hk,el,3,e.x,e.y+acSau(e.x,e.y),560*nvE(u/.25),q*hgTan(u,5.8,6.8),{ay:.64,fx:i,sang:.16+.12*Math.sin(t0*5)}))},
  'xa-nhat'(e){if(e.t<.34)return;const u=e.t-.34;glow(hexRgb(hgMau(e)),e.x,e.y,320,200,.4*hgTan(u,8,9.2))}};
 const HG_VE={
- 'bang-son'(e){if(!e.no)return;const u=e.t-e.no;for(const [x,y,T,j] of e.phun||[]){const v=u-T;if(v>.75)continue;const el=e.E[j&&e.E[1]?1:0];hgO(e.hk,el,2,x,y,300,hgTan(v,.4,.75),{ay:.88,sy:.35+.75*nvE(v/.16),sang:.3})}
+ 'bang-son'(e){if(!e.no)return;const u=e.t-e.no;for(const [x,y,T,j] of e.phun||[]){const v=u-T;if(v>.75)continue;const el=e.E[j&&e.E[1]?1:0];hgO(e.hk,el,2,x,y+acSau(x,y)*.8,300,hgTan(v,.4,.75),{ay:.88,sy:.35+.75*nvE(v/.16),sang:.3})}
   if(u<1){hgHai(e.E,(el,q,i)=>hgO(e.hk,el,1,e.x,e.y+24,760*(.62+.38*nvE(u/.2)),q*hgTan(u,.5,1),{ay:.88,fx:i,sang:.35*hgTan(u,.05,.4)}))}},
  'truong-ha'(e){const t=e.t,L=760,c=Math.cos(e.a),s=Math.sin(e.a);
   if(t<1.75){const u=Math.min(1,t/.9),A=hgTan(t,1.35,1.75),S=400,B=S*.66,n=4;ctx.save();for(let i=-2;i<n;i++){const p=-L/2+(i+.5)*B,hd=-L/2-500+(L+500)*u;if(p>hd+B*.5)continue;const xa=Math.max(0,-L/2-p+60)/320,h=xa*230,al=A*Math.min(1,(hd-p)/B+.9)*(i<0?.8:1);hgHai(e.E,(el,q,j)=>hgO(e.hk,el,1,e.x+c*p,e.y+s*p-46-h,S*(j?1.06:1),al*q,{r:e.a+(i<0?.5*(c<0?-1:1):0),fy:(i&1)!==(c<0?1:0)?1:0,sang:.35}))}ctx.restore();

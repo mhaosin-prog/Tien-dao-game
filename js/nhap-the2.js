@@ -95,7 +95,7 @@ function nvNhap(){for(const q of NVS.set){const C=NV[q.k],u=q.t/q.L,c=u<.16?0:u<
 // nhát chém mang màu hệ: lưỡi liềm sáng quét theo hướng đánh
 function nvLiem(x,y,g,R,d,q,w,C,a){const am=C===NV.am,a0=g-d*1.25,a1=a0+d*2.5*q,n=18;ctx.save();ctx.translate(x,y);ctx.scale(1,.74);for(const [dw,c,al] of [[1.9,C.c,.2],[1.15,C.c,.6],[.62,am?'#0a0518':C.c,.95],[.2,C.l,.9]]){ctx.globalCompositeOperation=am||dw===.62?'source-over':'lighter';ctx.globalAlpha=a*al;ctx.fillStyle=c;ctx.beginPath();for(let k=0;k<2;k++)for(let m=0;m<=n;m++){const i=k?n-m:m,u=i/n,z=a0+(a1-a0)*u,b=w*dw*Math.pow(Math.sin(Math.PI*Math.min(1,u*.86+.07)),.9)*(.35+.65*u),r=k?R-b*.8:R+b*.28;ctx.lineTo(Math.cos(z)*r,Math.sin(z)*r)}ctx.fill()}ctx.restore()}
 function nvThan(){if(!nvOn()||P.hvb||P.hvS)return;nvMoi(nvThan1)}
-function nvThan1(iq,nq){const N=NH,to=(N.thuan?1.16:1)*(nq>1&&!iq?1.14:1),k=N.k,C=NV[k],yf=nguCao(),le=N.t<NT_LE,cuoi=Math.min(1,(N.T-N.t)/1.2),X=P.x,Y=P.y-yf,A=(le?N.n/3:1)*cuoi,G=gfxFx();if(A<=0)return;ctx.save();
+function nvThan1(iq,nq){const N=NH,to=(N.thuan?1.16:1)*(nq>1&&!iq?1.14:1),k=N.k,C=NV[k],yf=nguCao(),le=N.t<NT_LE,cuoi=Math.min(1,(N.T-N.t)/1.2),X=P.x,Y=P.y-yf,A=(le?N.n/3:1)*cuoi*hgDon(),G=gfxFx();if(A<=0)return;ctx.save();
  if(k!=='am')glow(C.rgb,X,Y-58,92,104,(k==='tho'?.22:.4)/nq*A*(.85+.15*Math.sin(P.t*6)));
  if(!le){const f=(P.t*8|0)%4;nvO(k,f,2,X,Y-62,(k==='tho'?180:206+4*Math.sin(P.t*5))*to,(k==='am'?.7:C.dac?.95:.62)*A*(nq>1?.8:1))}
  if(!le&&G&&Math.random()<(G>1?.45:.22))kpBurst(C.h,X+(Math.random()-.5)*50,Y-20-Math.random()*80,1,50,{r:8});

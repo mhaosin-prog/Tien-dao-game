@@ -286,7 +286,7 @@ function duTick(dt){const D=DU,now=performance.now();const th=Math.min(.25,(now-
  D.hpT=P.hp;if(b.an){TGT.b=null;TGT.t=0;TGT.lock=0}else{TGT.b=b;TGT.t=6;TGT.lock=1}
  {const dx=P.x-D.cx,dy=(P.y-D.cy)*1.3,q=Math.hypot(dx,dy);if(q>D.R){P.x=D.cx+dx/q*D.R;P.y=D.cy+dy/q*D.R/1.3;P.dash=0}}   // không ra khỏi vòng đấu
  if(D.xong)return;
- if(P.hp<=0||P.ko>0){duGui('z');duXong(2);return}
+ if(P.hp<=0||P.ko>0){duGui('z');for(const w of [600,1500])setTimeout(()=>{if(DU===D&&D.xong===2)guiD(D,'z')},w);duXong(2);return}   // báo thua lặp lại, phòng khi tin đầu bị rớt
  if(D.t>=DU_T){duGui('t');duXong(3,'Hết giờ');return}
  if(now-Math.max(D.mat,D.r.t||0)>7000){duGui('x');duXong(1,'Mất liên lạc với đối thủ')}}
 // ===== đánh tự do ngoài Hoang Dã: ai ở gần cũng nối, không cần mời. Gục thì về Gia Viên, không mất gì =====
