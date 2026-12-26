@@ -18,6 +18,9 @@ const RUSH_SP=620,RUSH_W=72;   // tông thẳng: tốc độ, bề ngang đườ
 const rushTele=()=>B.wolf?.72-.04*(B.lv-1):1.05-.06*(B.lv-1);   // tầng càng cao báo trước càng ngắn
 function laneClear(len){for(let s=40;s<len;s+=30)if(!walkOK(B.x+B.cx*s,B.y+B.cy*s,1))return false;return true}
 // o: kb quãng đẩy lùi (điểm ảnh), stop khựng hình (giây), stun choáng (giây), heavy đòn nặng (cắt được đòn húc)
+// yêu khí hộ thể (yêu thú Trúc Cơ): trừ vào khiên trước, hết khiên mới tới máu. yM: tổng máu và khiên còn lại
+const yM=b=>b.hp+(b.kh||0);
+function yTru(b,d){if(b.kh>0){const x=Math.min(b.kh,d);b.kh-=x;d-=x;b.khF=.25;if(b.kh<.5){b.kh=0;if(typeof ptVo==='function')ptVo(b)}}b.khN=t0;b.hp=Math.max(0,b.hp-d)}
 function boarDie(kb){
  spawnDrops(B.x,B.y,B.lv,B.boss,B.wolf?(B.lead?2:1):0);if(B.boss){banner.s=bName(B)+' đã bị hạ!';banner.t=3.5;shake(8,.5)}B.st='dead';B.ft=0;B.fallen=0;B.stun=0;B.kb=B.kb0=.32;B.kbv=2*kb*1.6/B.kb0;B.burn=null;B.par=0;B.frz=0;B.slow=0;
  hitStop(.12);shake(4,.22);SFX.play('kill');
@@ -26,12 +29,12 @@ function boarDie(kb){
 function hitBoar(dmg,o={}){
  if(B.st==='dead')return;
  if(!o.dot)elReveal();   // Ám tàng hình: ra tay là lộ thân
- if(o.dot){B.hp=Math.max(0,B.hp-dmg);floats.push({x:B.x+(Math.random()-.5)*30,y:B.y-BSH*(B.sc||1)-6,t:.6,s:'-'+dmg,c:'#ff9a4a'});TGT.b=B;TGT.t=Math.max(TGT.t,3);if(B.hp<=0)boarDie(18);return}
+ if(o.dot){yTru(B,dmg);floats.push({x:B.x+(Math.random()-.5)*30,y:B.y-BSH*(B.sc||1)-6,t:.6,s:'-'+dmg,c:'#ff9a4a'});TGT.b=B;TGT.t=Math.max(TGT.t,3);if(B.hp<=0)boarDie(18);return}
  if(!o.el)trainHit();   // luyện Tấn Công: đủ số đòn trúng thì +1
  if(!o.raw)dmg=Math.max(1,Math.round(dmg*defMul(ST.atkT,voidDef(B.def||0))));   // phòng thủ yêu thú
  TGT.b=B;TGT.t=6;   // khung mục tiêu phía trên màn hình
  const kb=(o.kb||18)/(B.sc||1)/(B.boss?2.5:1),heavy=!!o.heavy,busy=B.st==='tele'||B.st==='atk'||B.st==='rtele'||B.st==='rush'||B.st==='roart'||B.st==='roar'||B.st==='howl'||B.st==='ptele'||B.st==='pounce'||B.st==='stele';
- B.hp=Math.max(0,B.hp-dmg);B.fl=.13;
+ yTru(B,dmg);B.fl=.13;
  // hất lùi theo hướng chém, pha một phần hướng từ người chơi tới quái
  const v=V[P.dir],n=Math.hypot(B.x-P.x,B.y-P.y)||1;
  let kx=v[0]*.7+(B.x-P.x)/n*.3,ky=v[1]*.7+(B.y-P.y)/n*.3;const m=Math.hypot(kx,ky)||1;B.kx=kx/m;B.ky=ky/m;

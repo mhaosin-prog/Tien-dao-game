@@ -124,7 +124,7 @@ function tcWorld(dt){
  for(let i=TCB.length-1;i>=0;i--){const q=TCB[i];q.t+=dt;if(q.t<q.D)continue;const o=q.o;if(q.s===scene&&(Math.hypot(P.x-o.x,P.y-o.y)<120||BOARS.some(b=>Math.hypot(b.x-o.x,b.y-o.y)<80)))continue;if(q.c){q.c[2]=q.c[4][0];q.c[3]=q.c[4][1];q.c.length=4}o.brk=0;TCB.splice(i,1)}}
 // ===== uy áp =====
 let tcAp=0,tcApOn=0,tcAura=null;const tcEl_=document.createElement('div');tcEl_.id='tcAp';cv.after(tcEl_);
-const tcSlow=()=>1-.2*tcAp;
+const tcSlow=()=>1-.2*tcAp-ptAp();   // ptAp: uy áp tổ tiên (phan-to.js)
 function tcPress(dt){let k=0,near=null;if(FIGHT())for(const b of BOARS)if(b.tc&&b.st!=='dead'){const d=b.st==='tk'?150:Math.hypot(b.x-P.x,b.y-P.y),v=plKin(b)?0:Math.max(0,Math.min(1,(660+70*(b.tg||0)-d)/360));if(v>k){k=v;near=b}
   for(const o of BOARS)if(!o.tc&&!o.ma&&!o.ev&&!o.di&&!o.boss&&tcSp(o)!==tcSp(b)&&!o.guard&&(o.st==='idle'||o.st==='move')&&!(b.yt==='qua'&&o.g===b.g)){const dx=o.x-b.x,dy=o.y-b.y,q=Math.hypot(dx,dy);if(q<360+45*(b.tg||0)&&q>1){o.st='move';o.tm=.6;o.wx=dx/q;o.wy=dy/q;tcMove(o,o.x+dx/q*100,o.y+dy/q*100,95,dt)}}}
  if(P.ko>0||P.lv>12)k=0;tcAura=near;tcAp+=(k-tcAp)*Math.min(1,dt*2.5);if(tcAp<.01)tcAp=0;if(k>.12&&!tcApOn){tcApOn=1;floats.push({x:P.x,y:P.y-170,t:1.8,s:'Uy áp Trúc Cơ! Hít thở khó khăn…',c:'#ffb0a0',big:1});SFX.play('grunt')}else if(!k)tcApOn=0;

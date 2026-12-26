@@ -21,7 +21,7 @@ function ntLoiTick(N,dt){const S=NTS;
  if(N.cd<=0){const b=nhGan(P.x,P.y,400);if(b){N.cd=3;N.act=.3;ntSet(b.x,b.y,1.05,1);S.sw=1;nhDanh(b,.6,{kb:8,heavy:1,stun:.35},'loi');S.sw=0}}
  if(P.moving&&!P.fly){const v=S.vet[S.vet.length-1];if(!v||Math.hypot(v[0]-P.x,v[1]-P.y)>16)S.vet.push([P.x+(Math.random()-.5)*14,P.y-3+(Math.random()-.5)*8,P.t])}}
 // đòn đánh trúng: giật thêm, lan hai con
-for(const _ of [hitBoar])hitBoar=function(d,o={}){const b=B,h0=b&&b.hp;_(d,o);if(SG||DU||NTS.sw||NVS.sw||!b||!ntOn('loi')||NH.t<NT_LE||o.dot||o._nh||!(b.hp<h0)||NTS.lan>t0)return;NTS.lan=t0+.12;
+for(const _ of [hitBoar])hitBoar=function(d,o={}){const b=B,h0=b&&yM(b);_(d,o);if(SG||DU||NTS.sw||NVS.sw||!b||!ntOn('loi')||NH.t<NT_LE||o.dot||o._nh||!(yM(b)<h0)||NTS.lan>t0)return;NTS.lan=t0+.12;
  const x=b.x,y=b.y,k=b.sc||1;NTS.sw=1;try{const L=[[P.x,P.y-62],[x,y-40*k]];if(b.st!=='dead')nhDanh(b,.15,{kb:2},'loi');let c=b;const da=[b];for(let i=0;i<2;i++){let g=null,m=190;for(const q of BOARS){if(q.st==='dead'||q.hid||da.includes(q))continue;const e=Math.hypot(q.x-c.x,q.y-c.y);if(e<m){m=e;g=q}}if(!g)break;da.push(g);L.push([g.x,g.y-40*(g.sc||1)]);nhDanh(g,.15,{kb:3,stun:.15},'loi');c=g}
   NTS.day={L,t:.2};kpBurst('dien',x,y-40*k,12,260,{r:26})}finally{NTS.sw=0;B=b}};
 {const _=updateMinimap;updateMinimap=function(dt){if(!SG)ntTick(dt);_(dt)}}

@@ -984,3 +984,5 @@ body:not(.playing) #lcBtn,body.rootlock #lcBtn{display:none}
 #lds .ldkhoa b{font-size:clamp(26px,5cqw,46px);line-height:1.1}#lds .ldkhoa span{font-weight:900;font-size:clamp(13px,2.1cqw,19px)}#lds .ldkhoa small{font-size:clamp(10.5px,1.45cqw,14px);max-width:80%}
 .elb.nhs::after{content:'';position:absolute;right:2px;top:2px;width:9px;height:9px;border-radius:50%;background:#fff;box-shadow:0 0 6px 2px var(--c);pointer-events:none}
 .elb.nh{box-shadow:0 0 0 3px #fff,0 0 16px 5px var(--c)!important}
+/* uy áp tổ tiên yêu thú */
+#ptAp{position:fixed;inset:0;pointer-events:none;z-index:3;opacity:0;display:none;--c:#ff5a4a;box-shadow:inset 0 0 90px 30px rgba(0,0,0,.75),inset 0 0 46px 6px var(--c)}

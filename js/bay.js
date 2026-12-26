@@ -12,9 +12,9 @@ function bayChu(){let u=bayMe(),t=BAY.tw;for(const q of BAY.Q.values())if(bayTru
 const bayConDay=u=>{if(u===bayMe())return true;const q=BAY.Q.get(u);return !!q&&performance.now()-q.nghe<8000};
 // ===== đóng gói =====
 const bayCoCo=b=>(b.lead?1:0)|(b.tc?2:0)|(b.boss?4:0)|(b.nest?8:0)|(b.hid?16:0)|(b.ev?b.ev.k==='ken'?32:64:0);
-function bayCon(b){if(!b.cid)b.cid=(++BAY.n).toString(36)+BAY.sn;let st=b.st,tt=b.tt||0,t0_=b.tt0||0;const x={};if(st==='dead'){x.ft=bayRd((b.ft||0)*10);if(b.gop)x.g=b.gop}if(b.lt)x.l=[bayRd(b.lt.x),bayRd(b.lt.y),bayRd(b.lt.R),bayRd(b.lt.seed*100)/100];if(b.ev&&b.ev.k==='ken')x.e=[bayRd(b.ev.t),bayRd(b.ev.T)];if(b.tg)x.tg=b.tg;
+function bayCon(b){if(!b.cid)b.cid=(++BAY.n).toString(36)+BAY.sn;let st=b.st,tt=b.tt||0,t0_=b.tt0||0;const x={};if(st==='dead'){x.ft=bayRd((b.ft||0)*10);if(b.gop)x.g=b.gop}if(b.lt)x.l=[bayRd(b.lt.x),bayRd(b.lt.y),bayRd(b.lt.R),bayRd(b.lt.seed*100)/100];if(b.ev&&b.ev.k==='ken')x.e=[bayRd(b.ev.t),bayRd(b.ev.T)];if(b.tg)x.tg=b.tg;if(b.khM)x.y=[bayRd(b.kh||0),bayRd(b.khM),b.nuo?1:0,b.to?1:0];
  if(!BAY_NGU.test(st)){x.c=[bayRd((b.cx||0)*100),bayRd((b.cy||0)*100),bayRd(b.len||b.rlen||0)];if(tt>0||t0_>0)x.t=[bayRd(tt*100),bayRd(t0_*100)];if(b.at>0)x.a=bayRd(b.at*100);if(st==='bend'&&b.tri)x.r=b.tri.map(p=>p.map(bayRd));if(st==='ltong')x.o=[bayRd(b.tx||0),bayRd(b.ty||0),bayRd(b.tl||0)]}
- if(st==='tk'&&b.tk){const e=b.tk;x.k=[bayRd(e.t*100),e.nu?1:0,b.inv?1:0,b.pose&&b.pose.length===2?b.pose:0,bayRd((e.a||0)*1000),bayRd(e.beam||0),e.n||0,e.s||0,bayRd((e.sh||0)*100),e.mk&&e.mk.x!==undefined?[bayRd(e.mk.x),bayRd(e.mk.y)]:0,e.r?1:0]}
+ if(st==='tk'&&b.tk){const e=b.tk;x.k=[bayRd(e.t*100),e.nu?1:0,b.inv?1:0,b.pose&&b.pose.length===2?b.pose:0,bayRd((e.a||0)*1000),bayRd(e.beam||0),e.n||0,e.s||0,bayRd((e.sh||0)*100),e.mk&&e.mk.x!==undefined?[bayRd(e.mk.x),bayRd(e.mk.y)]:0,e.r?1:0,e.to||0]}
  if(b.h>0)x.h=bayRd(b.h);if(b.jz)x.j=bayRd(b.jz);
  return [b.cid,b.wolf?'soi':b.yt||'heo',bayRd(b.x),bayRd(b.y),Math.max(0,BAY_D4.indexOf(b.dir))+(b.face<0?4:0),st,bayRd(b.hp),bayRd(b.max),b.lv||1,bayCoCo(b),bayRd((b.sc||1)*100),x]}
 function bayGoi(U){const m=bayMem(U),b=m[0]||{},r=U.ref,h=[bayRd(b.hx===undefined?b.x||0:b.hx),bayRd(b.hy===undefined?b.y||0:b.hy)];
@@ -49,14 +49,14 @@ function bayNhap(Q,a){   // dữ liệu một nhóm từ máy đang giữ nó
  for(const b of cu)if(!moi.includes(b))bayXoaCon(b);if(U.ref&&k!=='h')U.ref.m=moi;if(!moi.length){BAY.U.delete(id);return null}return U}
 function bayVao(b,c){const [,,x,y,d,st,hp,max,lv,co,sc,e]=c,X=e||{},moi=b.moi,cu=b.st;b.moi=0;const tc=co&2?1:0,tg=X.tg||0;
  b.lead=co&1?1:0;b.nest=co&8?1:0;if(b.nest&&!b.nl)b.nl=lv;if(b.lv!==lv||(b.tc||0)!==tc||(b.tg||0)!==tg||moi){b.tc=tc;b.tg=tg;b.boss=co&4?1:0;const h0=b.hp;setBoarLv(b,Math.max(1,Math.min(12,lv|0)));b.hp=h0}
- b.sc=sc/100;b.max=Math.max(1,max);b.hid=co&16?1:0;b.dir=BAY_D4[d&3];if(b.yt)b.face=d&4?-1:1;
+ b.sc=sc/100;b.max=Math.max(1,max);if(Array.isArray(X.y)){b.kh=Math.max(0,+X.y[0]||0);b.khM=Math.max(1,+X.y[1]||1);b.nuo=X.y[2]?1:0;b.to=X.y[3]?1:0}else b.kh=b.khM=0;b.hid=co&16?1:0;b.dir=BAY_D4[d&3];if(b.yt)b.face=d&4?-1:1;
  if(co&32)b.ev={k:'ken',t:X.e?X.e[0]:0,T:X.e?X.e[1]:300,s:'wild',ma:1};else b.ev=co&64?{k:'san',s:'wild',ma:1}:null;bayLt(b,X.l||null,1);
  b.nx=x;b.ny=y;if(moi||cu==='dead'&&st!=='dead'||Math.hypot(x-b.x,y-b.y)>380){b.x=x;b.y=y;if(!moi)b.fin=.6}
  if(st==='dead'){if(cu!=='dead'||moi){if(moi){b.st='dead';b.hp=0;b.ft=(X.ft||0)/10;b.fallen=1;b.spn=1}else bayChet(b,X.g)}return}
  if(cu==='dead'){b.ft=0;b.fallen=0;b.spn=0;b.kb=b.stun=0;b.burn=null}
  if(hp<b.hp-1&&!moi)b.fl=.13;b.hp=performance.now()-(b.dmT||0)<700?Math.min(b.hp,hp):hp;if(!(b.hp>=1))b.hp=1;
  if(st!==cu){if(!moi)bayDoi(b,cu,st);b.st=st;b.at=0}b.h2=X.h||0;b.jz2=X.j||0;if(moi||st!=='tk')b.jz=b.jz2;
- if(st==='tk'&&Array.isArray(X.k)){const k=X.k,e=b.tk&&b.tk.ma?b.tk:b.tk={ma:1,ev:new Set()};e.t=k[0]/100;e.nu=k[1];b.inv=k[2];b.pose=Array.isArray(k[3])?k[3]:0;e.a=k[4]/1000;e.beam=k[5];e.n=Math.min(4,k[6]|0);e.s=k[7];e.sh=k[8]/100;e.mk=Array.isArray(k[9])?{x:k[9][0],y:k[9][1]}:null;e.r=k[10]?{}:null;if(cu!=='tk'||moi)bayMoTk(b)}else if(b.tk){b.tk=null;b.pose=null;b.inv=0}
+ if(st==='tk'&&Array.isArray(X.k)){const k=X.k,e=b.tk&&b.tk.ma?b.tk:b.tk={ma:1,ev:new Set()};e.t=k[0]/100;e.nu=k[1];b.inv=k[2];b.pose=Array.isArray(k[3])?k[3]:0;e.a=k[4]/1000;e.beam=k[5];e.n=Math.min(4,k[6]|0);e.s=k[7];e.sh=k[8]/100;e.mk=Array.isArray(k[9])?{x:k[9][0],y:k[9][1]}:null;e.r=k[10]?{}:null;e.to=k[11]||0;if(cu!=='tk'||moi)bayMoTk(b)}else if(b.tk){b.tk=null;b.pose=null;b.inv=0}
  if(X.c){b.cx=X.c[0]/100;b.cy=X.c[1]/100;b.len=b.rlen=X.c[2]}if(X.t){b.tt=X.t[0]/100;b.tt0=Math.max(.05,X.t[1]/100)}else b.tt=0;if(X.a)b.at=X.a/100;if(X.r)b.tri=X.r;if(X.o){b.tx=X.o[0];b.ty=X.o[1];b.tl=X.o[2]}
  if(st==='bend'&&!b.tri||st==='tk'&&!b.tk)b.st='chase';if(st==='rtele'&&!(b.rlen>0))b.rlen=300}
 // tuyệt kỹ bắt đầu trên máy khác: hiện tên chiêu, lùi camera như máy bị nhắm
@@ -106,7 +106,7 @@ function bayDon(U,uid,e){   // máy giữ nhóm nhận đòn của người khá
  const b=bayMem(U).find(b=>b.cid===e[2]);if(!b||b.st==='dead'||b.inv||b.gone)return;
  if(e[0]==='t'){const o=e[3]||{};for(const k of BAY_TT)if(typeof o[k]==='number'&&isFinite(o[k])&&o[k]>0&&o[k]<30){if(k==='stun'&&b.boss)continue;b[k]=Math.max(b[k]||0,o[k]);for(const q of BAY_KEM[k]||[])if(o[q]!==undefined)b[q]=o[q]}
   if(o.burn&&isFinite(o.burn.dps))b.burn={t:Math.min(8,+o.burn.t||3),dps:Math.min(b.max,+o.burn.dps),tk:0};if(o.kdot&&typeof o.kdot==='object')b.kdot=Object.assign(b.kdot||{},o.kdot);return}
- const d=Math.max(1,Math.min(1e9,+e[3]||1)),K=e[4],heavy=e[5],st=b.st;b.gop=b.gop||{};b.gop[uid]=bayRd((b.gop[uid]||0)+Math.min(d,b.hp));U.ke[uid]=(U.ke[uid]||0)+d;b.hp=Math.max(0,b.hp-d);b.fl=.13;b.pT=t0+5;b.hid=0;
+ const d=Math.max(1,Math.min(1e9,+e[3]||1)),K=e[4],heavy=e[5],st=b.st;b.gop=b.gop||{};b.gop[uid]=bayRd((b.gop[uid]||0)+Math.min(d,yM(b)));U.ke[uid]=(U.ke[uid]||0)+d;yTru(b,d);b.fl=.13;b.pT=t0+5;b.hid=0;
  if(Math.hypot(b.x-P.x,b.y-P.y)<900)floats.push({x:b.x+(Math.random()-.5)*30,y:b.y-(b.h||0)-BSH*(b.sc||1)-12,t:.7,s:'-'+d,c:e[6]?'#9fdcff':'#bfe0f0',big:e[6]?1:0});
  if(b.hp<=0){const s=B;B=b;try{if(bayPhan(b,b.gop))boarDie(18);else{b.khongRoi=1;bayLang(()=>boarDie(18));b.khongRoi=0}}finally{B=s}return}
  if(st==='ken'||e[7])return;if(Array.isArray(K)&&K.every(isFinite)){b.kx=K[0]/100;b.ky=K[1]/100;b.kb=b.kb0=Math.max(.05,Math.min(.4,K[2]/100));b.kbv=Math.min(2500,K[3])}

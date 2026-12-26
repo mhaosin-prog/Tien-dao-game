@@ -29,7 +29,7 @@ function nhTick(dt){
  if(N.act>0)N.act-=dt;N.cd-=dt;
  dhNhip(N,dt)}
 // ảnh phân thân đánh theo
-for(const _ of [hitBoar])hitBoar=function(d,o={}){const b=B,h0=b&&b.hp;_(d,o);if(SG||DU||!ntOn('am')||NH.t<NT_LE||!b||o.dot||o._nh||NTS.sw||NVS.sw||!(b.hp<h0)||NHQ.length>5)return;NHQ.push({b,d:Math.max(1,Math.round((h0-b.hp)*.3*dlHs()*elPow('am'))),t:.14})};
+for(const _ of [hitBoar])hitBoar=function(d,o={}){const b=B,h0=b&&yM(b);_(d,o);if(SG||DU||!ntOn('am')||NH.t<NT_LE||!b||o.dot||o._nh||NTS.sw||NVS.sw||!(yM(b)<h0)||NHQ.length>5)return;NHQ.push({b,d:Math.max(1,Math.round((h0-yM(b))*.3*dlHs()*elPow('am'))),t:.14})};
 function nhTheo(dt){for(let i=NHQ.length-1;i>=0;i--){const q=NHQ[i];if((q.t-=dt)>0)continue;NHQ.splice(i,1);if(q.b.st==='dead'||!BOARS.includes(q.b))continue;const pb=B;B=q.b;hitBoar(q.d,{raw:1,_nh:1,kb:3,stop:.01});B=pb;if(NH){NH.act=.22;NH.tg=[q.b.x,q.b.y-40]}}}
 // thủy giao đỡ sát thương trước khiên linh khí
 for(const _ of [khDo])khDo=function(d){if(SG||!ntOn('thuy')||!(NH.hp>0)||!(d>0))return _(d);const x=Math.min(NH.hp,d);NH.hp-=x;NHS.do=1;floats.push({x:P.x-26,y:P.y-126,t:.8,s:'Thủy thuẫn -'+Math.round(x),c:'#8fd8ff'});if(NH.hp<=0){floats.push({x:P.x,y:P.y-172,t:1.1,s:'Thủy thuẫn vỡ!',c:'#8fd8ff'})}return d-x>.5?_(d-x):0};

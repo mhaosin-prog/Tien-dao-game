@@ -1,5 +1,5 @@
 // Tuyệt kỹ của yêu thú Trúc Cơ: mỗi loài một chiêu lớn cỡ cả màn hình, phá nát mặt đất. Không có dị tượng trời đất, chỉ là uy lực.
-// Lúc tung chiêu camera lùi ra, tên chiêu hiện chữ lớn. Dưới 50% máu thì Cuồng Bạo: chiêu mạnh hơn, hồi nhanh hơn. Tung xong kiệt sức 2,2 giây, nhận thêm 35% sát thương.
+// Lúc tung chiêu camera lùi ra, tên chiêu hiện chữ lớn. Dưới 50% máu thì Huyết Mạch Thức Tỉnh (phan-to.js): chiêu mạnh hơn, hồi nhanh hơn. Tung xong kiệt sức 2,2 giây, nhận thêm 35% sát thương.
 // UZ: vùng đánh {k 'c' tròn | 'l' làn, x,y,R | x,y,a,L,w · t đếm từ −trễ · W báo trước · m hệ số công · fx hình · hz giây cháy lại}
 const TKX={};for(const [k,f] of [['doc','kpm2'],['gai','kpm1'],['kiem','kpq3'],['dien','kptp4'],['nguyet','kptp2'],['ho','vo2'],['bang','bang2'],['hoa','hoa2'],['lua','kpf2'],['chay','kpf1'],['am','kpa1'],['ma','kpa3'],['tinh','m-spike'],['nham','tho2'],['tru','kpo3'],['chem','kpkiem'],['bang2','kpb2'],['vong','kpring'],['set','kpl2'],['cau','kpf1']])TKX[k]=loadImg('fx/'+f+'.webp');
 // hình nổ: [ảnh, hàng, ô mỗi khung, số khung, giây, cỡ theo R, chân ảnh, sáng (lighter)]
@@ -35,7 +35,7 @@ function tkWorld(dt){
  const T=tkG,o=tkF;tkF+=(T-tkF)*Math.min(1,dt*(T<tkF?3.2:1.6));if(Math.abs(tkF-T)<.004)tkF=T;if(tkF!==o)zoom=zoom/o*tkF}
 // ===== chữ tên chiêu =====
 const TKN=document.createElement('div');TKN.id='tkN';document.body.appendChild(TKN);let tkNt=0;
-function tkName(b,s,c,nu){TKN.innerHTML='<small>'+bName(b)+(nu?' · Cuồng Bạo':'')+'</small><b>'+s+'</b>';TKN.style.setProperty('--c',c);TKN.classList.remove('on');void TKN.offsetWidth;TKN.classList.add('on');clearTimeout(tkNt);tkNt=setTimeout(()=>TKN.classList.remove('on'),2100)}
+function tkName(b,s,c,nu){TKN.innerHTML='<small>'+bName(b)+(nu?' · Thức Tỉnh':'')+'</small><b>'+s+'</b>';TKN.style.setProperty('--c',c);TKN.classList.remove('on');void TKN.offsetWidth;TKN.classList.add('on');clearTimeout(tkNt);tkNt=setTimeout(()=>TKN.classList.remove('on'),2100)}
 // ===== 11 tuyệt kỹ: hàm chạy mỗi khung, e.t giây từ lúc tung, at(x) đúng một lần ở giây x, trả về 1 khi xong =====
 const RA=(a,c)=>a+Math.random()*(c-a),TAU=6.2832,tkBm=(e,i)=>e.bc?Math.min(e.beam,e.bc[i]):e.beam;   // tkBm: luồng độc thứ i dài bao nhiêu, bị vách trận chặn thì cụt lại (e.bc)
 const TK={
@@ -82,8 +82,8 @@ const TK={
  da:{n:'Sơn Băng Địa Liệt',c:'#8fe8ff',z:.6,f(b,e,at,dt){const W=e.nu?6:4,gx=128,gy=92;b.pose=0;if(at(.55)){zC(b,b.x,b.y,270,.45,1.5,'nham',{S:720,st:.6});e.c=[P.x,P.y]}for(let w=0;w<W;w++)if(at(1.2+w*.92)){const [x,y]=e.c;for(let i=-5;i<=5;i++)for(let j=-4;j<=4;j++)if(((i+j+w)%2+2)%2===0)zC(b,x+i*gx,y+j*gy,66,.8,1.05,'tinh',{d:Math.hypot(i,j)*.02,ncr:(i&1)||(j&1),nb:(i+j)%4})}
    const E=1.2+W*.92;if(at(E+.3))zC(b,P.x,P.y,235,1,2,'tinh',{st:.9,S:700});return e.t>E+1.7}}};
 // ===== bộ não =====
-const tkSp=b=>TK[tcSp(b)];
-function tkStart(b){const T=tkSp(b);if(!T)return;b.st='tk';b.tk={t:0,ev:new Set(),nu:b.hp<b.max*.5?1:0};if(RT.zoom){zoom=RT.zoom;RT.zoom=0}b.jz=0;b.hid=0;b.stun=0;b.kb=0;b.burn=null;b.bx=b.x;b.by=b.y;tkName(b,T.n,T.c,b.tk.nu);tkG=T.z;SFX.play('voidOpen');shake(4,.9);iceTint();kpWave(b.x,b.y,320,T.c,{lw:14,L:.8});for(let i=0;i<8;i++)tcCrk(b.x+Math.cos(i/8*TAU)*120,b.y+Math.sin(i/8*TAU)*80,60)}
+const tkSp=b=>b.tk&&b.tk.to?ptChieu(b):TK[tcSp(b)];
+function tkStart(b,to){if(to===undefined&&b.to){b.toL=!b.toL;if(b.toL)to='chieu'}b.tk={t:0,ev:new Set(),nu:b.hp<b.max*.5?1:0,to:to||0};const T=tkSp(b);if(!T){b.tk=null;return}b.st='tk';if(RT.zoom){zoom=RT.zoom;RT.zoom=0}b.jz=0;b.hid=0;b.stun=0;b.kb=0;b.burn=null;b.bx=b.x;b.by=b.y;tkName(b,T.n,T.c,b.tk.nu);tkG=T.z;SFX.play('voidOpen');shake(4,.9);iceTint();kpWave(b.x,b.y,320,T.c,{lw:14,L:.8});for(let i=0;i<8;i++)tcCrk(b.x+Math.cos(i/8*TAU)*120,b.y+Math.sin(i/8*TAU)*80,60)}
 function tkEnd(b){b.inv=0;b.jz=0;b.pose=null;b.tk=null;tkG=1;b.tkCd=((b.hp<b.max*.5?11:15)+Math.random()*4)*tcTm(b);b.tcCd=Math.max(b.tcCd||0,4);
  if(!walkOK(b.x,b.y,1)){let k=0;for(;k<60;k++){const a=k*2.4,r=k*9,x=b.x+Math.cos(a)*r,y=b.y+Math.sin(a)*r*.8;if(walkOK(x,y,1)){b.x=x;b.y=y;break}}if(k>=60){b.x=b.bx;b.y=b.by}}
  b.st='tkm';b.tt=b.tt0=2.2;floats.push({x:b.x,y:b.y-130*(b.sc||1),t:1.6,s:'Kiệt sức! Đánh ngay!',c:'#ffe08a',big:1})}
@@ -93,7 +93,7 @@ function tkEnd(b){b.inv=0;b.jz=0;b.pose=null;b.tk=null;tkG=1;b.tkCd=((b.hp<b.max
   if(e.t<.9){if(Math.random()<dt*40){const a=Math.random()*TAU,r=RA(90,230);spark(b.x+Math.cos(a)*r,b.y+Math.sin(a)*r*.6-20,T.c,1,30,.5,40)}}const at=x=>e.t>=x&&!e.ev.has(x)&&(e.ev.add(x),1);const end=T.f(b,e,at,dt);e.t+=dt;if(end)tkEnd(b);return}
  if(b.st==='tkm'){tcBase(b,dt);if(b.st==='dead')return;b.kb=0;b.stun=0;b.tt-=dt;if(b.yt==='qua'||b.yt==='dieu')b.h=Math.min(b.h||0,10);if(b.tt<=0){b.st='chase';b.cd=.5}return}
  if(b.tkCd>0&&b.st!=='idle'&&b.st!=='move'&&b.st!=='hide')b.tkCd-=dt;
- if(!b.nuo&&b.hp<b.max*.5){b.nuo=1;b.atk0=b.atk;b.tkCd=Math.min(b.tkCd,.5);b.atk=Math.round(b.atk*1.12);floats.push({x:b.x,y:b.y-150*(b.sc||1),t:1.8,s:'Cuồng Bạo!',c:'#ff5a4a',big:1});shake(6,.5);kpWave(b.x,b.y,260,'#ff5a4a',{lw:14});SFX.play('voidBurst')}
+ if(!b.nuo&&b.hp<b.max*.5){b.nuo=1;b.atk0=b.atk;b.tkCd=Math.min(b.tkCd,.5);b.atk=Math.round(b.atk*1.25);ptTinh(b);floats.push({x:b.x,y:b.y-150*(b.sc||1),t:1.8,s:'Huyết Mạch Thức Tỉnh!',c:ptMau(b),big:1});shake(6,.5);kpWave(b.x,b.y,260,ptMau(b),{lw:14});SFX.play('voidBurst')}
  if(b.st==='chase'&&b.tkCd<=0&&b.cd<=dt*1.5&&P.ko<=0&&!stealthOn()&&!(P.safe>0)&&Math.hypot(P.x-b.x,P.y-b.y)<620&&!BOARS.some(o=>o!==b&&o.st==='tk')){tkStart(b);return}
  _u(dt)}}
 {const _h=hitBoar;hitBoar=function(d,o={}){const b=B,s=b&&b.st;if(b&&b.inv&&s==='tk')return;if(s==='tkm')d=Math.round(d*1.35);_h(d,o);if((s==='tk'||s==='tkm')&&b.st!=='dead'){b.st=s;b.stun=0;b.kb=0}}}
@@ -133,7 +133,7 @@ let hoT=null;function hoTint(){if(hoT||!TKX.cau.complete||!TKX.cau.naturalWidth)
   if(e.beam>0){const im=TKX.doc;for(let i=0;i<e.n;i++){const a=e.a+i/e.n*TAU,c=Math.cos(a),s=Math.sin(a)*.87;ctx.save();ctx.globalCompositeOperation='lighter';ctx.lineCap='round';for(const [w,co] of [[70,'rgba(90,170,20,.22)'],[42,'rgba(150,230,50,.4)'],[17,'rgba(235,255,150,.85)']]){ctx.strokeStyle=co;ctx.lineWidth=w*(.9+.1*Math.sin(t0*30+i));ctx.beginPath();ctx.moveTo(b.x+c*34,b.y-70+s*20);const bm=tkBm(e,i);ctx.lineTo(b.x+c*bm,b.y-24+s*bm);ctx.stroke()}ctx.restore();if(im.complete)for(let u=90;u<e.beam;u+=74){const q=(u+t0*520)%e.beam,S=96+q*.09;if(q<50||q>tkBm(e,i))continue;ctx.save();ctx.globalAlpha=.8;ctx.drawImage(im,(1+((u/74|0)%2))*256,256,256,256,b.x+c*q-S/2,b.y-34+s*q-S*.55,S,S);ctx.restore()}}}
   if(e.sh>0&&e.mk){ctx.save();ctx.fillStyle='rgba(0,0,0,'+(.2+.42*e.sh)+')';ctx.beginPath();ctx.ellipse(e.mk.x,e.mk.y,60+175*e.sh,(60+175*e.sh)*.6,0,0,7);ctx.fill();ctx.restore()}}}}
 {const _d=drawBoar;drawBoar=function(){const b=B;if(b.st==='tk'&&b.inv&&(b.wolf||b.jz>=1300))return;
- if(b.tc&&b.nuo&&b.st!=='dead'){const z=80*b.sc;glow('255,40,20',b.x,b.y-44*b.sc-(b.jz||0),z,z*1.1,.32+.14*Math.sin(b.t*9))}
+ if(b.tc&&b.nuo&&b.st!=='dead'){const z=80*b.sc;glow(hexRgb(ptMau(b)).toString(),b.x,b.y-44*b.sc-(b.jz||0),z,z*1.1,.3+.12*Math.sin(b.t*9))}
  if(b.st==='tk'&&b.tk&&b.tk.t<1){const T=tkSp(b),k=b.tk.t;glow(hexRgb(T.c).toString(),b.x,b.y-50*b.sc,170*k+60,150*k+50,.55)}
  _d();if(b.st==='tkm'){ctx.save();ctx.fillStyle='#ffe066';for(let i=0;i<4;i++){const a=t0*4+i*1.57;ctx.beginPath();ctx.arc(b.x+Math.cos(a)*42,b.y-118*(b.sc||1)*.9+Math.sin(a)*11,5,0,7);ctx.fill()}ctx.restore()}}}
 function tkTest(){const b=BOARS.find(b=>b.tc&&b.st!=='dead');if(!b)return 'Chưa có yêu thú Trúc Cơ ở đây';b.tkCd=0;b.cd=0;if(b.st==='idle'||b.st==='move'||b.st==='hide'){b.st='chase';b.hid=0}return bName(b)+' sắp tung '+tkSp(b).n}
