@@ -7,7 +7,7 @@ const NTS={toi:0,den:0,chop:0,may:[],set:[],vet:[],nut:[],mua:[],bong:[],sw:0,la
 const ntOn=k=>!SG&&!!NH&&NH.k===k&&P.ko<=0,ntDi=()=>ntOn('loi')&&NH.t>NT_LE?1.15:1;
 function ntMo(k){P.nhG=NT_LE;P.atk=0;P.ks=null;P.dash=0;P.run=false;NH.n=0;NH.cd=NT_LE+1.6;NTS.vet.length=0;banner.s=NHD[k][0];banner.t=2.4;SFX.play('voidOpen');
  // mây từ bốn phía kéo về
- NTS.may=Array.from({length:9},(_,i)=>{const a=i/9*6.283+Math.random()*.5;return {a,r:520+Math.random()*180,r1:i<3?26+i*16:70+Math.random()*95,s:i<3?250:170+Math.random()*90,h:248+Math.random()*34,p:Math.random()*6,v:.05+Math.random()*.08}});
+ if(k==='loi')NTS.may=Array.from({length:9},(_,i)=>{const a=i/9*6.283+Math.random()*.5;return {a,r:520+Math.random()*180,r1:i<3?26+i*16:70+Math.random()*95,s:i<3?250:170+Math.random()*90,h:248+Math.random()*34,p:Math.random()*6,v:.05+Math.random()*.08}});
  return true}
 // tia sét gãy khúc: quầng tím, thân tím sáng, lõi trắng
 function ntTia(x0,y0,x1,y1,w=1,amp=.16,nhanh=0){const L=Math.hypot(x1-x0,y1-y0),n=Math.max(3,Math.min(14,L/20|0)),nx=-(y1-y0)/L,ny=(x1-x0)/L,Q=[[x0,y0]];for(let i=1;i<n;i++){const u=i/n,d=(Math.random()-.5)*2*amp*L*Math.min(1,28/L*2.2)*(1-.3*u);Q.push([x0+(x1-x0)*u+nx*d,y0+(y1-y0)*u+ny*d])}Q.push([x1,y1]);
@@ -24,7 +24,7 @@ for(const _ of [hitBoar])hitBoar=function(d,o={}){const b=B,h0=b&&b.hp;_(d,o);if
  const x=b.x,y=b.y,k=b.sc||1;NTS.sw=1;try{const L=[[P.x,P.y-62],[x,y-40*k]];if(b.st!=='dead')nhDanh(b,.15,{kb:2});let c=b;const da=[b];for(let i=0;i<2;i++){let g=null,m=190;for(const q of BOARS){if(q.st==='dead'||q.hid||da.includes(q))continue;const e=Math.hypot(q.x-c.x,q.y-c.y);if(e<m){m=e;g=q}}if(!g)break;da.push(g);L.push([g.x,g.y-40*(g.sc||1)]);nhDanh(g,.15,{kb:3,stun:.15});c=g}
   NTS.day={L,t:.2};kpBurst('dien',x,y-40*k,12,260,{r:26})}finally{NTS.sw=0;B=b}};
 {const _=updateMinimap;updateMinimap=function(dt){if(!SG)ntTick(dt);_(dt)}}
-function ntTick(dt){const S=NTS,on=ntOn('loi')&&FIGHT();if(P.nhG>0)P.nhG=on?P.nhG-dt:0;
+function ntTick(dt){const S=NTS,on=ntOn('loi')&&FIGHT();if(P.nhG>0)P.nhG=!SG&&NH&&P.ko<=0&&FIGHT()?P.nhG-dt:0;
  const D=on?NH.t<NT_LE?.66:.36:0;S.toi+=(D-S.toi)*Math.min(1,dt*(on?3.4:2));if(!on)S.toi=Math.max(0,S.toi-dt*.12);if(S.chop>0)S.chop-=dt*4.5;if(S.day&&(S.day.t-=dt)<=0)S.day=null;
  for(let i=S.set.length-1;i>=0;i--)if((S.set[i].t+=dt)>S.set[i].L)S.set.splice(i,1);for(let i=S.nut.length-1;i>=0;i--)if((S.nut[i].t+=dt)>S.nut[i].L)S.nut.splice(i,1);while(S.vet.length&&P.t-S.vet[0][2]>.7)S.vet.shift();
  if(on&&P.moving){S.bt=(S.bt||0)-dt;if(S.bt<=0){S.bt=.07;S.bong.push([P.x,P.y,P.dir,0]);if(S.bong.length>4)S.bong.shift()}}for(let i=S.bong.length-1;i>=0;i--)if((S.bong[i][3]+=dt)>.3)S.bong.splice(i,1);
