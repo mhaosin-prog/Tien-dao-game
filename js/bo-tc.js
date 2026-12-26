@@ -26,9 +26,9 @@ function boDoi(g,lv){const m=/^tb-(lang|hac|huyet)-(\w+)-(\d)$/.exec(g.t);if(!m)
  for(const s in g.st){const v=g.st[s]*(GPCT[s]?S.pt/cu[1]:S.tm/cu[0]);g.st[s]=gIsP(s)?Math.round(v*10)/10:Math.max(1,Math.round(v))}}
 // ===== hình hiệu ứng: hàng 0 khiên Hắc Thiết · 1 huyết khí Huyết Nha · 2 gió Thanh Loan; cột 0 hiện, 1 lớn, 2 đủ, 3 tan =====
 const boIm=loadImg('fx/bo-do.webp'),BOV=[0,0,0];
-function boVe(r,x,y,S,t,con,a){if(!boIm.complete||!boIm.naturalWidth||a<=0)return;const c=con<.35?3:t<.15?0:t<.3?1:2;ctx.save();ctx.globalCompositeOperation='lighter';ctx.globalAlpha=a*(con<.35?con/.35:1)*(c===2?.85+.15*Math.sin(t0*9):1);ctx.drawImage(boIm,c*256,r*256,256,256,x-S/2,y-S/2,S,S);ctx.restore()}
+function boVe(r,x,y,S,t,con,a){if(!boIm.complete||!boIm.naturalWidth||a<=0)return;const c=con<.35?3:t<.15?0:t<.3?1:2;ctx.save();ctx.globalAlpha=a*(con<.35?con/.35:1)*(c===2?.85+.15*Math.sin(t0*9):1);ctx.drawImage(boIm,c*256,r*256,256,256,x-S/2,y-S/2,S,S);ctx.restore()}
 {const _=drawKP;drawKP=function(){_();if(SG||P.ko>0)return;const y=P.y-(P.flh>0?pkZ():0);
- if(P.hqT>0)boVe(0,P.x,y-58,196,5-P.hqT,P.hqT,.8);if(P.pqN>0)boVe(1,P.x,y-62,190,BOV[1],P.pqT,.22+.13*P.pqN);if(P.loT>0&&P.loT<=5&&!P.ks)boVe(2,P.x,y-6,190,BOV[2],P.loT,.75)}}
+ if(P.hqT>0)boVe(0,P.x,y-58,196,5-P.hqT,P.hqT,.62);if(P.pqN>0)boVe(1,P.x,y-62,190,BOV[1],P.pqT,.3+.13*P.pqN);if(P.loT>0&&P.loT<=5&&!P.ks)boVe(2,P.x,y-6,190,BOV[2],P.loT,.9)}}
 {const _=updateGear;updateGear=function(dt){_(dt);BOV[1]=P.pqN>0?BOV[1]+dt:0;BOV[2]=P.loT>0&&P.loT<=5?BOV[2]+dt:0}}
 // ===== quản trị =====
 let boI=-1;function boAdm(){if(P.lv<13)return 'Cần Trúc Cơ Kỳ mới mặc được';const k=['hac','huyet','loan'][++boI%3];for(const p of ['ao','quan','giay','gang','kiem'])invAdd('tb-'+k+'-'+p+'-2',1);charPanel.refresh();return 'Nhận 5 món '+GSETS.find(s=>s.k===k).n+' Thượng Phẩm, bấm nữa để lấy bộ khác'}

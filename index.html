@@ -5,11 +5,11 @@
 <title>Tu Tiên – Tiên Đạo Chi Lộ</title>
 <meta name="description" content="Demo game tu tiên pixel art chơi ngang màn hình. Nhân vật nam áo trắng chiến đấu, tu luyện và săn nhiều heo rừng yêu thú trên bản đồ hoang dã rất rộng có bốn hướng, sông, cầu gỗ, rừng trúc. Cần điều khiển kéo bên trái, nút Đánh bên phải với Chạy, Tu luyện, Phóng xếp phía trên, có thanh thể lực, chụm hai ngón để thu phóng. Giao diện tối tông xanh ngọc, kiểu RPG nhìn từ trên xuống.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="stylesheet" href="css/style.css?v=13.6">
-<link rel="stylesheet" href="css/giao-dien.css?v=13.6">
-<link rel="stylesheet" href="css/solo.css?v=13.6">
-<link rel="stylesheet" href="css/dotpha.css?v=13.6">
-<link rel="stylesheet" href="css/phapkhieu.css?v=13.6"><link rel="stylesheet" href="css/chanhoa.css?v=13.6">
+<link rel="stylesheet" href="css/style.css?v=13.7">
+<link rel="stylesheet" href="css/giao-dien.css?v=13.7">
+<link rel="stylesheet" href="css/solo.css?v=13.7">
+<link rel="stylesheet" href="css/dotpha.css?v=13.7">
+<link rel="stylesheet" href="css/phapkhieu.css?v=13.7"><link rel="stylesheet" href="css/chanhoa.css?v=13.7">
 </head>
 <body>
 <canvas id="c"></canvas>
@@ -18,7 +18,7 @@
 <div id="ctxB"><button id="shopBtn" hidden><b>🛒 Thương Nhân</b></button><button id="tillBtn" hidden><b>⛏️ Sới Đất</b></button><button id="pickBtn" hidden><b>🌿 Hái</b></button><button id="mineBtn" hidden><b>⛏️ Đào</b></button><button id="placeBtn" hidden><b>✅ Đặt Xuống</b></button><button id="placeX" hidden><b>✖ Cất Lại</b></button><button id="alcBtn" hidden><b>🔥 Luyện Đan</b></button><button id="forgeBtn" hidden><b>⚒️ Rèn</b></button><button id="phuBtn" hidden><b>🧧 Luyện Phù</b></button><button id="furnBtn" hidden><b>📦 Thu Lại</b></button><button id="stone" hidden><i></i><b>💎 Dùng Linh Thạch</b><small id="stoneN"></small></button></div><div class="acts"><button id="atk"><b class="nb">Đánh</b></button><button id="dash"><b class="nb">Phóng</b></button><button id="run"><b class="nb">Chạy</b></button><button id="med"><b class="nb">Tu luyện</b></button><button class="ks" id="ks0" hidden></button><button class="ks" id="ks1" hidden></button><button class="ks" id="ks2" hidden></button><button class="ks" id="ks3" hidden></button><button class="ks" id="ks4" hidden></button><button id="skill" hidden>Ngự<br>kiếm</button></div>
 <button id="fs" aria-label="Toàn màn hình"><svg class="e" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><svg class="c" viewBox="0 0 24 24"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg></button><div id="toast"></div>
 <div id="upd" role="button"></div>
-<div id="ver">v13.6</div>
+<div id="ver">v13.7</div>
 
 <button id="charBtn" aria-label="Nhân vật"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg><span>Nhân vật</span></button>
 <div id="shop" hidden><div class="shbox" role="dialog" aria-label="Cửa hàng đan dược">
@@ -103,52 +103,52 @@
 </div></div>
 
 <!-- Thứ tự nạp quan trọng: các file sau dùng biến của file trước -->
-<script src="js/manifest.js?v=13.6"></script>
-<script src="js/assets.js?v=13.6"></script>
-<script src="js/core.js?v=13.6"></script>
-<script src="js/sfx.js?v=13.6"></script>
-<script src="js/fx.js?v=13.6"></script>
-<script src="js/gfx.js?v=13.6"></script>
-<script src="js/map-home.js?v=13.6"></script>
-<script src="js/map-wild.js?v=13.6"></script>
-<script src="js/town-data.js?v=13.6"></script>
-<script src="js/map-town.js?v=13.6"></script>
-<script src="js/mine-data.js?v=13.6"></script><script src="js/map-mine.js?v=13.6"></script>
-<script src="js/npc.js?v=13.6"></script>
-<script src="js/scene.js?v=13.6"></script>
-<script src="js/player.js?v=13.6"></script>
-<script src="js/boar.js?v=13.6"></script>
-<script src="js/dummy.js?v=13.6"></script>
-<script src="js/skill.js?v=13.6"></script>
-<script src="js/input.js?v=13.6"></script>
-<script src="js/ui.js?v=13.6"></script>
-<script src="js/charpanel.js?v=13.6"></script>
-<script src="js/root.js?v=13.6"></script>
-<script src="js/stats.js?v=13.6"></script>
-<script src="js/stone.js?v=13.6"></script>
-<script src="js/dan2-data.js?v=13.6"></script><script src="js/pill.js?v=13.6"></script>
-<script src="js/tamphap.js?v=13.6"></script>
-<script src="js/loot.js?v=13.6"></script><script src="js/herbs.js?v=13.6"></script><script src="js/tuoi-duoc.js?v=13.6"></script><script src="js/danphuong.js?v=13.6"></script><script src="js/phamcap.js?v=13.6"></script><script src="js/danhieu.js?v=13.6"></script>
-<script src="js/elem.js?v=13.6"></script>
-<script src="js/boss.js?v=13.6"></script><script src="js/wolf.js?v=13.6"></script>
-<script src="js/map-ui.js?v=13.6"></script>
-<script src="js/elem2.js?v=13.6"></script>
-<script src="js/hu-vo.js?v=13.6"></script>
-<script src="js/admin.js?v=13.6"></script><script src="js/congphap.js?v=13.6"></script><script src="js/farm.js?v=13.6"></script><script src="js/wildherb.js?v=13.6"></script><script src="js/furnace.js?v=13.6"></script><script src="js/alchemy.js?v=13.6"></script><script src="js/tudien.js?v=13.6"></script><script src="js/lds.js?v=13.6"></script><script src="js/gear.js?v=13.6"></script><script src="js/tuoitho.js?v=13.6"></script><script src="js/mine.js?v=13.6"></script><script src="js/mskill.js?v=13.6"></script><script src="js/forge.js?v=13.6"></script>
-<script src="js/phu-data.js?v=13.6"></script>
-<script src="js/phu.js?v=13.6"></script>
-<script src="js/phu-fx.js?v=13.6"></script>
-<script src="js/vet-danh.js?v=13.6"></script>
-<script src="js/linhkhi.js?v=13.6"></script>
-<script src="js/dir8-data.js?v=13.6"></script><script src="js/dir8.js?v=13.6"></script><script src="js/phong.js?v=13.6"></script>
-<script src="js/kp-hat.js?v=13.6"></script><script src="js/kp-quang.js?v=13.6"></script><script src="js/kp-kim.js?v=13.6"></script><script src="js/kp-moc.js?v=13.6"></script><script src="js/kp-thuy.js?v=13.6"></script><script src="js/kp-am.js?v=13.6"></script><script src="js/kp-bang.js?v=13.6"></script><script src="js/kp-tho.js?v=13.6"></script><script src="js/kp-hoa.js?v=13.6"></script><script src="js/kp-loi.js?v=13.6"></script><script src="js/yeuthu.js?v=13.6"></script><script src="js/map-dam.js?v=13.6"></script><script src="js/mac.js?v=13.6"></script><script src="js/cuonghoa.js?v=13.6"></script><script src="js/tangbao.js?v=13.6"></script><script src="js/kinhmach.js?v=13.6"></script><script src="js/bang-lc.js?v=13.6"></script><script src="js/dandien.js?v=13.6"></script><script src="js/trucco.js?v=13.6"></script><script src="js/tuyetky.js?v=13.6"></script><script src="js/lanhtho.js?v=13.6"></script><script src="js/vala.js?v=13.6"></script><script src="js/tran.js?v=13.6"></script><script src="js/phu-niem.js?v=13.6"></script><script src="js/phu-cam.js?v=13.6"></script><script src="js/tran2.js?v=13.6"></script><script src="js/tran-kin.js?v=13.6"></script><script src="js/tran-nuoi.js?v=13.6"></script><script src="js/save.js?v=13.6"></script>
-<script src="js/giao-dien.js?v=13.6"></script>
-<script src="js/mang.js?v=13.6"></script>
-<script src="js/solo.js?v=13.6"></script>
-<script src="js/bay.js?v=13.6"></script>
-<script src="js/dotpha.js?v=13.6"></script>
-<script src="js/khien.js?v=13.6"></script><script src="js/phihanh.js?v=13.6"></script><script src="js/khongkich.js?v=13.6"></script><script src="js/phapkhieu.js?v=13.6"></script><script src="js/phapkhieu-ve.js?v=13.6"></script><script src="js/linhdich.js?v=13.6"></script><script src="js/linhhon.js?v=13.6"></script><script src="js/dan2.js?v=13.6"></script><script src="js/chanhoa.js?v=13.6"></script><script src="js/bo-tc.js?v=13.6"></script>
-<script src="js/main.js?v=13.6"></script>
-<script src="js/version.js?v=13.6"></script>
+<script src="js/manifest.js?v=13.7"></script>
+<script src="js/assets.js?v=13.7"></script>
+<script src="js/core.js?v=13.7"></script>
+<script src="js/sfx.js?v=13.7"></script>
+<script src="js/fx.js?v=13.7"></script>
+<script src="js/gfx.js?v=13.7"></script>
+<script src="js/map-home.js?v=13.7"></script>
+<script src="js/map-wild.js?v=13.7"></script>
+<script src="js/town-data.js?v=13.7"></script>
+<script src="js/map-town.js?v=13.7"></script>
+<script src="js/mine-data.js?v=13.7"></script><script src="js/map-mine.js?v=13.7"></script>
+<script src="js/npc.js?v=13.7"></script>
+<script src="js/scene.js?v=13.7"></script>
+<script src="js/player.js?v=13.7"></script>
+<script src="js/boar.js?v=13.7"></script>
+<script src="js/dummy.js?v=13.7"></script>
+<script src="js/skill.js?v=13.7"></script>
+<script src="js/input.js?v=13.7"></script>
+<script src="js/ui.js?v=13.7"></script>
+<script src="js/charpanel.js?v=13.7"></script>
+<script src="js/root.js?v=13.7"></script>
+<script src="js/stats.js?v=13.7"></script>
+<script src="js/stone.js?v=13.7"></script>
+<script src="js/dan2-data.js?v=13.7"></script><script src="js/pill.js?v=13.7"></script>
+<script src="js/tamphap.js?v=13.7"></script>
+<script src="js/loot.js?v=13.7"></script><script src="js/herbs.js?v=13.7"></script><script src="js/tuoi-duoc.js?v=13.7"></script><script src="js/danphuong.js?v=13.7"></script><script src="js/phamcap.js?v=13.7"></script><script src="js/danhieu.js?v=13.7"></script>
+<script src="js/elem.js?v=13.7"></script>
+<script src="js/boss.js?v=13.7"></script><script src="js/wolf.js?v=13.7"></script>
+<script src="js/map-ui.js?v=13.7"></script>
+<script src="js/elem2.js?v=13.7"></script>
+<script src="js/hu-vo.js?v=13.7"></script>
+<script src="js/admin.js?v=13.7"></script><script src="js/congphap.js?v=13.7"></script><script src="js/farm.js?v=13.7"></script><script src="js/wildherb.js?v=13.7"></script><script src="js/furnace.js?v=13.7"></script><script src="js/alchemy.js?v=13.7"></script><script src="js/tudien.js?v=13.7"></script><script src="js/lds.js?v=13.7"></script><script src="js/gear.js?v=13.7"></script><script src="js/tuoitho.js?v=13.7"></script><script src="js/mine.js?v=13.7"></script><script src="js/mskill.js?v=13.7"></script><script src="js/forge.js?v=13.7"></script>
+<script src="js/phu-data.js?v=13.7"></script>
+<script src="js/phu.js?v=13.7"></script>
+<script src="js/phu-fx.js?v=13.7"></script>
+<script src="js/vet-danh.js?v=13.7"></script>
+<script src="js/linhkhi.js?v=13.7"></script>
+<script src="js/dir8-data.js?v=13.7"></script><script src="js/dir8.js?v=13.7"></script><script src="js/phong.js?v=13.7"></script>
+<script src="js/kp-hat.js?v=13.7"></script><script src="js/kp-quang.js?v=13.7"></script><script src="js/kp-kim.js?v=13.7"></script><script src="js/kp-moc.js?v=13.7"></script><script src="js/kp-thuy.js?v=13.7"></script><script src="js/kp-am.js?v=13.7"></script><script src="js/kp-bang.js?v=13.7"></script><script src="js/kp-tho.js?v=13.7"></script><script src="js/kp-hoa.js?v=13.7"></script><script src="js/kp-loi.js?v=13.7"></script><script src="js/yeuthu.js?v=13.7"></script><script src="js/map-dam.js?v=13.7"></script><script src="js/mac.js?v=13.7"></script><script src="js/cuonghoa.js?v=13.7"></script><script src="js/tangbao.js?v=13.7"></script><script src="js/kinhmach.js?v=13.7"></script><script src="js/bang-lc.js?v=13.7"></script><script src="js/dandien.js?v=13.7"></script><script src="js/trucco.js?v=13.7"></script><script src="js/tuyetky.js?v=13.7"></script><script src="js/lanhtho.js?v=13.7"></script><script src="js/vala.js?v=13.7"></script><script src="js/tran.js?v=13.7"></script><script src="js/phu-niem.js?v=13.7"></script><script src="js/phu-cam.js?v=13.7"></script><script src="js/tran2.js?v=13.7"></script><script src="js/tran-kin.js?v=13.7"></script><script src="js/tran-nuoi.js?v=13.7"></script><script src="js/save.js?v=13.7"></script>
+<script src="js/giao-dien.js?v=13.7"></script>
+<script src="js/mang.js?v=13.7"></script>
+<script src="js/solo.js?v=13.7"></script>
+<script src="js/bay.js?v=13.7"></script>
+<script src="js/dotpha.js?v=13.7"></script>
+<script src="js/khien.js?v=13.7"></script><script src="js/phihanh.js?v=13.7"></script><script src="js/khongkich.js?v=13.7"></script><script src="js/phapkhieu.js?v=13.7"></script><script src="js/phapkhieu-ve.js?v=13.7"></script><script src="js/linhdich.js?v=13.7"></script><script src="js/linhhon.js?v=13.7"></script><script src="js/dan2.js?v=13.7"></script><script src="js/chanhoa.js?v=13.7"></script><script src="js/bo-tc.js?v=13.7"></script>
+<script src="js/main.js?v=13.7"></script>
+<script src="js/version.js?v=13.7"></script>
 </body>
 </html>
