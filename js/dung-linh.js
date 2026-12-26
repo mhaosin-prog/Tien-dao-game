@@ -1,6 +1,6 @@
 // DUNG LINH (Trúc Cơ Hậu Kỳ): đang nhập thể một hệ, giữ đầy biểu tượng hệ thứ hai thì hai dòng linh dịch hòa làm một. Chín cặp có tên riêng và luật riêng, cặp khác chạy cả hai hệ.
 // Đơn linh căn: THUẦN LINH, giữ lại chính biểu tượng đó để nhập lần nữa. Vô là Quy Tắc, không hòa với hệ nào: THÔN PHỆ, kéo biểu tượng Vô ra để mở khe nuốt chiêu yêu thú.
-// Ảnh fx/dl.webp: 9 hàng theo DLH, 4 cột (mở, đầy, nổ, tan), chân ở 222/256
+// Ảnh fx/dl-<số thứ tự trong DLH>.webp: 4 ô (va chạm, thành hình, nổ, tan), chân ở 222/256. Chỉ tải khi cần
 const DL_LV=15,DL_HS=.8,DL_THUAN=1.5;
 const DL={'hoa-loi':{n:'Lôi Hỏa Kiếp',t:[70,0,16,.76,.5],c:'#ff7a4a',l:'#fff0c8',d:'đòn trúng phát nổ, lan 30% Tấn Công ra xung quanh'},
  'am-quang':{n:'Âm Dương',t:[10,8,20,.6,.42],c:'#ffe9a8',l:'#ffffff',d:'đòn sáng và đòn tối luân phiên, đủ một cặp thì nổ 50% Tấn Công quanh yêu thú'},
@@ -11,7 +11,7 @@ const DL={'hoa-loi':{n:'Lôi Hỏa Kiếp',t:[70,0,16,.76,.5],c:'#ff7a4a',l:'#ff
  'hoa-moc':{n:'Liệu Nguyên',t:[84,34,0,.66,.38],c:'#ff9a3a',l:'#f4ffb0',d:'lửa thiêu đốt lan từ yêu thú này sang yêu thú đứng gần'},
  'hoa-thuy':{n:'Vụ Hải',t:[70,84,104,.62,.4],c:'#cfe6f2',l:'#ffffff',d:'hơi nước mù mịt, ngừng ra đòn 1,2 giây thì yêu thú mất dấu mình'},
  'kim-tho':{n:'Kim Cương',t:[70,46,4,.66,.34],c:'#ffcf5a',l:'#fffbe0',d:'thân phủ giáp vàng, giảm 50% sát thương nhận vào, không bị đánh khựng hay đẩy lùi'}};
-const DLH=['hoa-loi','am-quang','hoa-tho','bang-thuy','kim-loi','moc-thuy','hoa-moc','hoa-thuy','kim-tho'],dlIm=loadImg('fx/dl.webp'),DLS={no:[],t:0,luot:0,danh:-9,vo:0,cd:0,moi:0},TPK={ngam:null,khe:null,cd:0};
+const DLH=['hoa-loi','am-quang','hoa-tho','bang-thuy','kim-loi','moc-thuy','hoa-moc','hoa-thuy','kim-tho'],DLI={},dlI=f=>DLI[f]||(DLI[f]=loadImg('fx/dl-'+DLH.indexOf(f)+'.webp')),DLS={no:[],t:0,luot:0,danh:-9,vo:0,cd:0,moi:0},TPK={ngam:null,khe:null,cd:0};
 const dlKey=(a,b)=>[a,b].sort().join('-'),dlHs=()=>!NH?1:NH.thuan?DL_THUAN:NH.k2?DL_HS:1,dlDon=()=>!!P.root&&P.root.el.length===1;
 const dlDuoc=()=>P.lv>=DL_LV&&!!NH&&NH.t>NT_LE,dlThuanCo=k=>dlDuoc()&&dlDon()&&NH.k===k&&!NH.thuan;
 const dlTenCap=(a,b)=>{const q=DL[dlKey(a,b)];return q?q.n:'Song Linh '+ELI[a].n+' '+ELI[b].n};
@@ -24,12 +24,13 @@ function dlLiem(){const N=NH,q=N&&N.f&&DL[N.f];if(N&&N.f==='am-quang')return DLS
 function dlHoa(k){const N=NH;P.mp-=nhMp();setMed(0);elReveal();const thuan=N.k===k;if(thuan)N.thuan=1;else{if(N.k2){NHC[N.k]=NH_CD;N.k=N.k2}N.k2=k;N.thuan=0;N.f=DL[dlKey(N.k,k)]?dlKey(N.k,k):''}
  const ten=thuan?'Thuần Linh':dlTenCap(N.k,N.k2);N.t=0;N.T=99;N.bao=0;
  {const s=[N.k2?N.k2:N.k,N.k];NTM.m=N.f==='hoa-loi'?NTM.do:N.f==='kim-loi'?NTM.vang:NTM.tim;if(s.includes('loi')){const kk=N.k;ntMo0('loi');N.k=kk}}
- P.nhG=NT_LE;P.atk=0;P.ks=null;P.dash=0;P.run=false;N.n=0;N.cd=NT_LE+1.6;nvHat();for(const q of [N.k,N.k2])if(q&&NV[q])nvThem(q);NVS.k=(nvDs()[0])||NVS.k;NVS.cu=true;DLS.no.length=0;DLS.t=0;DLS.luot=0;DLS.danh=-9;if(N.f)nvI(N.k);
+ P.nhG=NT_LE;P.atk=0;P.ks=null;P.dash=0;P.run=false;N.n=0;N.cd=NT_LE+1.6;nvHat();for(const q of [N.k,N.k2])if(q&&NV[q])nvThem(q);NVS.k=(nvDs()[0])||NVS.k;NVS.cu=true;DLS.no.length=0;DLS.t=0;DLS.luot=0;DLS.danh=-9;if(N.f)dlI(N.f);
  banner.s=ten;banner.t=2.6;SFX.play('voidOpen');shake(4,.3)}
 // nghi lễ và nhịp chung cho một hệ, hai hệ, Thuần Linh
-function dhNhip(N,dt){const L=N.k2?[N.k,N.k2]:[N.k];
+function dhNhip(N,dt){if(!N.nap&&P.lv>=DL_LV){N.nap=1;for(const b of P.root.el)if(b!==N.k&&DL[dlKey(N.k,b)]){dlI(dlKey(N.k,b));if(NV[b])nvI(b)}}   // tải sẵn ảnh các cặp có thể hòa
+ const L=N.k2?[N.k,N.k2]:[N.k];
  if(N.t<NT_LE){P.safe=Math.max(P.safe||0,.15);P.dir='down';while(N.n<3&&N.t>=NT_GIANG[N.n]){N.n++;const co=(.7+.22*N.n)*(N.thuan?1.3:1),q=N.n===3?L:[L[(N.n-1)%L.length]];for(const k of q)if(k==='loi')ntSet(P.x,P.y,co+.05);else nvGiang(k,co*(L.length>1&&N.n===3?.85:1));
-   if(N.n===3){if(N.f){DLS.no.push({f:N.f,x:P.x,y:P.y,t:0,L:.95,s:370});kpWave(P.x,P.y-4,330,DL[N.f].c,{lw:16});kpWave(P.x,P.y-4,230,'#ffffff',{lw:7});shake(9,.45)}nvVung(P.x,P.y,N.k2||N.thuan?220:170,.8,{kb:60,heavy:1},N.k)}}return}
+   if(N.n===3){if(N.f){DLS.no.push({f:N.f,x:P.x,y:P.y,t:0,L:1.35,s:400});kpWave(P.x,P.y-4,330,DL[N.f].c,{lw:16});kpWave(P.x,P.y-4,230,'#ffffff',{lw:7});shake(9,.45)}nvVung(P.x,P.y,N.k2||N.thuan?220:170,.8,{kb:60,heavy:1},N.k)}}return}
  for(const k of L)if(k==='loi')ntLoiTick(N,dt);else nvTickHe(N,k,dt);nvTickChung(N,dt);
  if(P.atk>0||P.ks||P.skill>0)DLS.danh=P.t;
  if(N.f==='hoa-tho'&&(DLS.t-=dt)<=0){DLS.t=.5;for(const b of BOARS)if(b.st!=='dead'&&!b.hid&&(inOval(b,P.x,P.y,62)||NVS.vet.some(v=>Math.hypot(v.x-b.x,(v.y-b.y)*1.5)<48+boarR(b)*.4))){EPK='hoa';NVS.sw=1;try{dotHit(b,.15)}finally{EPK=null;NVS.sw=0}spark(b.x,b.y-14,'#ff8a3a',4,80,.6,60)}}
@@ -56,7 +57,7 @@ function tpTick(dt){if(TPK.cd>0)TPK.cd-=dt;const K=TPK.khe;if(!K)return;if(K.s!=
   if(P.lv>=DL_LV&&P.root&&(P.nhBiet||0)<2&&started&&!P.lock&&FIGHT()&&!DU){P.nhBiet=2;banner.s='Linh dịch dung hợp';banner.t=3;toast(dlDon()?'Hậu Kỳ, Thuần Linh: đang nhập thể thì giữ đầy chính biểu tượng đó lần nữa':'Hậu Kỳ, Dung Linh: đang nhập thể một hệ thì giữ đầy biểu tượng hệ khác để hai dòng linh dịch hòa làm một')}}_(dt)}}
 {const _=switchScene;switchScene=function(to){DLS.no.length=0;TPK.khe=TPK.ngam=null;return _(to)}}
 // ===== vẽ =====
-function dlO(f,c,x,y,s,a){if(!dlIm.complete||!dlIm.naturalWidth||a<=0)return;const q=dlIm.naturalWidth/4;ctx.save();ctx.globalAlpha=Math.min(1,a);ctx.drawImage(dlIm,c*q,DLH.indexOf(f)*q,q,q,x-s/2,y-s*222/256,s,s);ctx.restore()}
+function dlO(f,c,x,y,s,a){const im=dlI(f);if(!im.complete||!im.naturalWidth||a<=0)return;const q=im.naturalWidth/4;ctx.save();ctx.globalAlpha=Math.min(1,a);ctx.drawImage(im,c*q,0,q,q,x-s/2,y-s*222/256,s,s);ctx.restore()}
 // Thái Cực xoay dưới chân
 function dlThaiCuc(x,y,R,a,t){ctx.save();ctx.globalAlpha=a;ctx.translate(x,y);ctx.scale(1,.42);ctx.rotate(t);const c=(X,Y,r,m,u=0,v=6.2832)=>{ctx.fillStyle=m;ctx.beginPath();ctx.arc(X,Y,r,u,v);ctx.fill()},S='#fff6d8',T='#0b0618';
  ctx.shadowColor='#ffe9a8';ctx.shadowBlur=22;c(0,0,R,S);ctx.shadowBlur=0;c(0,0,R*.97,T,Math.PI/2,Math.PI*1.5);c(0,-R*.485,R*.485,S);c(0,R*.485,R*.485,T);c(0,-R*.485,R*.14,T);c(0,R*.485,R*.14,S);ctx.lineWidth=R*.05;ctx.strokeStyle='#ffe28a';ctx.beginPath();ctx.arc(0,0,R*1.07,0,7);ctx.stroke();ctx.strokeStyle='#6a4cd8';ctx.lineWidth=R*.025;ctx.beginPath();ctx.arc(0,0,R*1.16,0,7);ctx.stroke();
@@ -73,5 +74,5 @@ function dlThaiCuc(x,y,R,a,t){ctx.save();ctx.globalAlpha=a;ctx.translate(x,y);ct
   if(N.f==='kim-loi'){ctx.save();ctx.globalCompositeOperation='lighter';ctx.globalAlpha=.85*c;for(let i=0;i<2;i++){const j=Math.random()*6|0,a=-Math.PI/2+(j-3)*.36,b=a+.36;ntTia(X+Math.cos(a)*112,Y-62+Math.sin(a)*100,X+Math.cos(b)*112,Y-62+Math.sin(b)*100,.55,.2,.2)}ctx.restore()}
   if(N.f==='kim-tho'){ctx.save();const F=P.bongTat;P.bongTat=1;ctx.globalAlpha=.5*c;ctx.filter='sepia(1) saturate(4) hue-rotate(-8deg) brightness(1.15)';sprite(X,Y,P.dir==='left',0,1,1);ctx.filter='none';P.bongTat=F;ctx.restore();glow('255,200,70',X,Y-58,84,100,.35*c)}
   if(N.f==='hoa-thuy')dlSuong(c)}
- for(const q of DLS.no){const u=q.t/q.L,a=u<.6?1:1-(u-.6)/.4,k=u<.2?0:u<.45?1:u<.72?2:3;glow(hexRgb(DL[q.f].c),q.x,q.y-60,q.s*.42,q.s*.42,.6*a);dlO(q.f,k,q.x,q.y+4,q.s*(.85+.25*u),a)}}}
+ for(const q of DLS.no){const u=q.t/q.L,a=u<.6?1:1-(u-.6)/.4,k=u<.2?0:u<.5?1:u<.76?2:3;if(q.f==='am-quang'){const r=q.s*.46,g=ctx.createRadialGradient(q.x,q.y-q.s*.36,8,q.x,q.y-q.s*.36,r);g.addColorStop(0,'rgba(10,5,26,.92)');g.addColorStop(.55,'rgba(12,6,32,.6)');g.addColorStop(1,'rgba(12,6,32,0)');ctx.save();ctx.globalAlpha=a;ctx.fillStyle=g;ctx.fillRect(q.x-r,q.y-q.s*.36-r,r*2,r*2);ctx.restore()}else glow(hexRgb(DL[q.f].c),q.x,q.y-60,q.s*.42,q.s*.42,.45*a);dlO(q.f,k,q.x,q.y+4,q.s*(.85+.25*u),a)}}}
 function dlSuong(c){const x=VIEW.x0,w=VIEW.x1-x,y=VIEW.y0,h=VIEW.y1-y,im=glowImg('225,238,246');ctx.save();for(let i=0;i<16;i++){const s=230+i%5*60,X=x-140+nvM(nvR(i,7)*2600+P.t*(14+i%4*7)-x,w+280),Y=y-60+nvM(nvR(i,8)*1700-y,h+120);ctx.globalAlpha=c*(.24+.1*Math.sin(P.t*.8+i))*(Math.hypot(X-P.x,Y-P.y+50)<130?.5:1);ctx.drawImage(im,X-s/2,Y-s*.3,s,s*.6)}ctx.restore()}
