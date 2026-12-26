@@ -7,7 +7,7 @@ const NHD={kim:['Kim Kiếm Hộ Thân','ba thanh kim kiếm bay quanh người,
  hoa:['Hỏa Tước','hỏa tước lao vào yêu thú rồi nổ, ba lần'],tho:['Nham Khôi','người đá đứng ra chịu đòn thay, yêu thú quanh đó đều đánh vào nó'],loi:['Lôi Châu','lôi châu treo trên đầu, liên tục giật con gần nhất, lan sang con bên cạnh'],bang:['Huyền Băng Kính','cứ 5 giây đỡ trọn một đòn, kẻ đánh bị đóng băng'],
  quang:['Minh Quang Luân','cứ 3 giây lóe sáng: yêu thú lóa mắt, mình sạch độc, lửa, lưới, choáng'],am:['Ảnh Phân Thân','bóng của mình đánh theo từng đòn, sát thương 30%'],vo:['Hư Vô Bộ','']};
 const nhMp=()=>Math.round(1500*SER[P.lv]/170*tpElCost()),hvTon=()=>Math.round(4000*SER[P.lv]/170);   // Linh Khí: một lần ngưng hình · mỗi giây trong hư không
-const nhGioi=k=>P.lv<13||!NHD[k]?'':'<br><b>'+(k==='vo'?'Hư Vô Bộ</b> (giữ 1 giây): bước vào hư không, không ai thấy, không gì chạm tới, tốn '+hvTon().toLocaleString('vi-VN')+' Linh Khí mỗi giây. Đánh, dùng chiêu hoặc chạm lại biểu tượng thì bước ra; cạn Linh Khí thì bị đẩy ra':NHD[k][0]+'</b> (giữ đầy 1 giây rồi thả): '+NHD[k][1]+'. Tốn '+nhMp().toLocaleString('vi-VN')+' Linh Khí, hồi '+NH_CD+' giây');
+const nhGioi=k=>P.lv<13||!NHD[k]?'':'<br><b>'+(k==='vo'?'Hư Vô Bộ</b> (giữ 1 giây): bước vào hư không, đứng yên trong đó, không ai thấy, không gì chạm tới, tốn '+hvTon().toLocaleString('vi-VN')+' Linh Khí mỗi giây. Đánh, dùng chiêu hoặc chạm lại biểu tượng thì bước ra; cạn Linh Khí thì bị đẩy ra':NHD[k][0]+'</b> (giữ đầy 1 giây rồi thả): '+NHD[k][1]+'. Tốn '+nhMp().toLocaleString('vi-VN')+' Linh Khí, hồi '+NH_CD+' giây');
 let NH=null;const NHC={},NHF=[],NHQ=[],NHS={sw:0,noi:0};P.hvb=0;P.hvCd=0;
 const nhIm=loadImg('fx/ngung-hinh.webp'),hkIm=loadImg('fx/hu-khong.webp');
 const nhCo=k=>P.lv>12&&!DU&&!SG&&FIGHT()&&P.ko<=0&&!(NHC[k]>0)&&P.mp>=nhMp()&&!!NHD[k]&&k!=='vo'&&!(NH&&NH.k===k);
@@ -62,7 +62,7 @@ function hvRa(kieu){if(!P.hvb)return;P.hvb=0;P.safe=0;P.hvCd=kieu==='day'?10:3;S
  if(kieu==='day'){P.mp=0;hvBuoc('day');kpWave(P.x,P.y-4,220,'#b48cff',{lw:12});shake(6,.4);floats.push({x:P.x,y:P.y-175,t:1.6,s:'Cạn Linh Khí, hư không đẩy ra!',c:'#d8b8ff',big:1})}
  else if(!kieu)hvBuoc('ra');else if(kieu==='danh')hvKhe(P.x-hvHuong()*34,P.y,hvHuong(),.07,.12,.25,210)}
 function hvTick(dt){if(P.hvCd>0)P.hvCd-=dt;if(P.hvTu>0&&!P.hvb){P.hvTu+=dt;if(P.hvTu>=1){P.hvTu=0;if(P.hvP)P.hvP.vao=1;hvVao()}}
- if(!P.hvb)return;P.hvT+=dt;if(P.ko>0||DU||!FIGHT()||FD.to||P.lock){hvRa('im');return}if(P.atk>0||P.ks||P.skill>0||P.med||P.mine||P.pick||P.dash>0&&0){hvRa('danh');return}
+ if(!P.hvb)return;P.hvT+=dt;P.x=P.hvG[0];P.y=P.hvG[1];P.dash=0;P.moving=false;if(P.ko>0||DU||!FIGHT()||FD.to||P.lock){hvRa('im');return}if(P.atk>0||P.ks||P.skill>0||P.med||P.mine||P.pick||P.fly){hvRa('danh');return}
  P.safe=Math.max(P.safe||0,.3);P.slT=0;P.mp-=hvTon()*dt;if(P.mp<=0)hvRa('day')}
 {const _=cast2;cast2=function(...a){if(!SG){if(P.hvS)return;if(P.hvb)hvRa('danh')}_(...a)}}
 {const _=updateMinimap;updateMinimap=function(dt){if(!SG){hvDien(dt);hvTick(dt);nhTick(dt);nhTheo(dt)}_(dt)}}
@@ -97,7 +97,8 @@ const hvHuong=()=>D8_LEFT[P.dir]||P.dir==='left'?-1:1;
 function hvKhe(x,y,sg,mo,giu,dong,s){const J=[];for(let i=0;i<18;i++)J.push(.72+Math.random()*.42);HVR.push({x,y,sg,mo,giu,dong,s,t:0,J,H:Array.from({length:14},()=>[Math.random()*6.28,70+Math.random()*90,Math.random(),2+Math.random()*6|0])});if(HVR.length>4)HVR.shift()}
 // đi được bao xa về phía đó mà không vướng cây, đá
 function hvThong(sg,m){const x=P.x,y=P.y;let d=0;while(d<m){const ox=P.x,oy=P.y;P.x+=sg*6;resolve(P,ox,oy,0);clampP();if(Math.abs(P.x-ox-sg*6)>1||Math.abs(P.y-oy)>1)break;d+=6}P.x=x;P.y=y;return Math.min(d,m)}
-function hvBuoc(k){let sg=hvHuong(),xa=k==='day'?110:k==='ra'?58:HV_XA;if(P.fly)pkXuong();setMed(0);P.atk=0;P.ks=null;P.skill=0;P.mine=null;P.pick=null;P.dash=0;
+// Trúc Cơ chỉ đứng yên trong hư không, ra ở đúng khe đã vào, quay về phía chỗ cũ. Kim Đan sau này mới đi lại được rồi hiện ra nơi khác.
+function hvBuoc(k){let sg=k==='vao'||!P.hvG?hvHuong():k==='ra'?P.hvG[2]:-P.hvG[2],xa=k==='day'?110:k==='ra'?58:HV_XA;if(P.fly)pkXuong();setMed(0);P.atk=0;P.ks=null;P.skill=0;P.mine=null;P.pick=null;P.dash=0;
  const di=k==='day'?-sg:sg;let d=hvThong(di,xa);if(k!=='day'&&d<xa){const e=hvThong(-sg,xa);if(e>d){sg=-sg;d=e}}
  P.dir=sg<0?'left':'right';P.hvS={k,t:0,sg,x0:P.x,y0:P.y,d,xa};TGT.b=null;TGT.t=0;TGT.lock=0;
  if(k==='vao'){hvKhe(P.x+sg*xa,P.y,sg,HV_MO,HV_DI+.02,.3,235);SFX.play('voidOpen');banner.s='Bước vào hư không';banner.t=1.8}
@@ -106,7 +107,7 @@ function hvDien(dt){for(let i=HVR.length-1;i>=0;i--){const r=HVR[i];r.t+=dt;if(r
  HVA=P.hvb?Math.min(1,HVA+dt/.45):Math.max(0,HVA-dt/.3);const S=P.hvS;if(!S)return;
  if(P.ko>0||FD.to||P.lock||DU){P.hvS=null;return}S.t+=dt;P.safe=Math.max(P.safe||0,.15);P.atk=0;P.ks=null;P.dash=0;P.y=S.y0;
  if(S.k==='vao'){const u=Math.max(0,Math.min(1,(S.t-HV_MO)/HV_DI));P.x=S.x0+S.sg*(S.xa+22)*u;
-  if(u>=1){P.x=S.x0+S.sg*S.d;P.hvS=null;P.hvb=1;P.hvT=0;P.dots=null;P.webT=P.mezT=P.slT=0;kpWave(S.x0+S.sg*S.xa,P.y-4,120,'#b48cff',{lw:6})}}
+  if(u>=1){P.x=S.x0+S.sg*S.d;P.hvS=null;P.hvb=1;P.hvG=[P.x,P.y,-S.sg];P.hvT=0;P.dots=null;P.webT=P.mezT=P.slT=0;kpWave(S.x0+S.sg*S.xa,P.y-4,120,'#b48cff',{lw:6})}}
  else if(S.k==='ra'){const u=Math.max(0,Math.min(1,(S.t-.16)/.46));P.x=S.x0+S.sg*S.d*u;if(u>=1)P.hvS=null}
  else{const u=Math.min(1,S.t/.45);P.x=S.x0-S.sg*S.d*(1-(1-u)*(1-u));if(u>=1){P.hvS=null;P.safe=0;P.hurt=.7;dust(P.x,P.y-2,8,-S.sg*60,0,50,1);shake(4,.2)}}}
 {const _=sprite;sprite=function(x,y,flip,bob,sx,sy){if(SG||HV_SP)return _(x,y,flip,bob,sx,sy);const S=P.hvS;
@@ -116,7 +117,9 @@ function hvDien(dt){for(let i=HVR.length-1;i>=0;i--){const r=HVR[i];r.t+=dt;if(r
  HV_SP=1;P.run=false;P.moving=!day&&di;const b=P.moving?-Math.abs(Math.sin(P.t*8*Math.PI/2))*2:0;
  try{_(x,y-(day?Math.sin(Math.min(1,S.t/.45)*Math.PI)*44:0),P.dir==='left',b,sx,sy)}finally{HV_SP=0;P.moving=m;P.run=r;ctx.restore()}}}
 function hvMo(r){return r.t<r.mo?1-Math.pow(1-r.t/r.mo,3):r.t<r.mo+r.giu?1:Math.max(0,1-Math.pow((r.t-r.mo-r.giu)/r.dong,2))}
-function hvVeKhe(r,truoc){const o=hvMo(r),im=VOID_IMG.rift,cy=r.y-72;if(o<=0)return;const H=r.s*.42*Math.min(1,o*1.5),W=r.s*.15*o;ctx.save();ctx.translate(r.x,cy);
+const kheIm=loadImg('fx/khe-hu-khong.webp');
+function hvVeKhe(r,truoc){if(!truoc&&kheIm.complete&&kheIm.naturalWidth){const u=r.t/r.mo,v=(r.t-r.mo-r.giu)/r.dong,f=u<1?Math.min(3,u*4|0):v<0?r.t-r.mo<.09?3:(r.t*11|0)%2?4:5:v<.4?6:7,s=r.s*1.0787,a=v>.75?Math.max(0,(1-v)/.25):1;
+  glow('150,80,255',r.x,r.y-72,r.s*.4,r.s*.5,.35*hvMo(r));ctx.save();ctx.globalAlpha=a;ctx.drawImage(kheIm,f%4*384,(f/4|0)*384,384,384,r.x-s/2,r.y-72-s/2,s,s);ctx.restore();return}const o=hvMo(r),im=VOID_IMG.rift,cy=r.y-72;if(o<=0)return;const H=r.s*.42*Math.min(1,o*1.5),W=r.s*.15*o;ctx.save();ctx.translate(r.x,cy);
  if(!truoc)glow('150,80,255',0,0,W*3+30,H*1.15,.5*o);
  if(!truoc&&im.complete&&im.naturalWidth){const f=o<.3?0:o<.55?1:o<.85?2:(r.t*14|0)%2?3:2;ctx.save();ctx.scale(.62*(.5+.5*o),1);ctx.rotate(Math.PI/4);ctx.globalCompositeOperation='lighter';ctx.globalAlpha=Math.min(1,o*2);const s=r.s*1.02;ctx.drawImage(im,f*192,0,192,192,-s/2,-s/2,s,s);ctx.restore()}
  if(!truoc){ctx.beginPath();const n=r.J.length;for(let i=0;i<n;i++){const a=i/n*6.2832,q=r.J[i]*(1+.05*Math.sin(r.t*22+i*2)),c=Math.sin(a),x=Math.cos(a)*W*q*(1-.35*Math.abs(c)),y=c*H*(Math.abs(c)>.9?1.08:q>1?1:.94);i?ctx.lineTo(x,y):ctx.moveTo(x,y)}ctx.closePath();

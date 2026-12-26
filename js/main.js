@@ -33,7 +33,7 @@ function frame(now){
  P.t+=dt;LP.x=P.x;LP.y=P.y;stepFade(dt);
  const mz=P.mezT>0?-1:1;let vx=(held.right-held.left+joy.x)*mz,vy=(held.down-held.up+joy.y)*mz;   // bị Huyễn Hồ mê hoặc: đi ngược hướng
 
- if(P.lock||P.webT>0||P.hvS){vx=0;vy=0}   // chưa khai mở linh căn: ngồi yên trên đá
+ if(P.lock||P.webT>0||P.hvS||P.hvb){vx=0;vy=0}   // chưa khai mở linh căn: ngồi yên trên đá
  if(P.med&&(vx||vy))setMed(0);
  P.moving=(vx||vy)&&!P.ks&&P.skill<=0&&P.atk<=0&&P.rec<=0&&P.hurt<=0&&P.ko<=0&&P.dash<=0;
  if(P.lv>12){P.sp=spMax();P.tired=0;if(P.dcd>0)P.dcd-=dt}   // Trúc Cơ bỏ hẳn Thể Lực, Phóng chỉ còn hồi chiêu ngắn
