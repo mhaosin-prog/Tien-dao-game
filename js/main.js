@@ -33,7 +33,7 @@ function frame(now){
  P.t+=dt;LP.x=P.x;LP.y=P.y;stepFade(dt);
  const mz=P.mezT>0?-1:1;let vx=(held.right-held.left+joy.x)*mz,vy=(held.down-held.up+joy.y)*mz;   // bị Huyễn Hồ mê hoặc: đi ngược hướng
 
- if(P.lock||P.webT>0){vx=0;vy=0}   // chưa khai mở linh căn: ngồi yên trên đá
+ if(P.lock||P.webT>0||P.hvS){vx=0;vy=0}   // chưa khai mở linh căn: ngồi yên trên đá
  if(P.med&&(vx||vy))setMed(0);
  P.moving=(vx||vy)&&!P.ks&&P.skill<=0&&P.atk<=0&&P.rec<=0&&P.hurt<=0&&P.ko<=0&&P.dash<=0;
  if(P.lv>12){P.sp=spMax();P.tired=0;if(P.dcd>0)P.dcd-=dt}   // Trúc Cơ bỏ hẳn Thể Lực, Phóng chỉ còn hồi chiêu ngắn
@@ -100,8 +100,8 @@ function frame(now){
  if(OF&&OF.ghost&&!phuHide()){ctx.globalAlpha=.5;sprite(P.x+v[0]*lunge,P.y+v[1]*lunge,P.dir==='left',bob-dl,sq,sq);ctx.globalAlpha=1}   // đứng sau nhà: hiện bóng mờ
  if(scene==='town'){drawShopSigns();drawNPCTags()}drawMineSigns();
  drawSwords();drawKP();drawFxTop();drawKUlt();drawPickBar();drawTitle();
- ctx.fillStyle='#16282b';const bz=pkZ();ctx.fillRect(P.x-22,P.y-SH-10-bz,44,khCo()?10:6);
- ctx.fillStyle='#7fc8b4';ctx.fillRect(P.x-21,P.y-SH-9-bz,42*P.hp/ST.hp,4);if(khCo()){ctx.fillStyle='#ffd062';ctx.fillRect(P.x-21,P.y-SH-4-bz,42*Math.min(1,(P.kh||0)/(khMax()||1)),3)}
+ ctx.fillStyle='#16282b';const bz=pkZ();if(!hvKhuat())ctx.fillRect(P.x-22,P.y-SH-10-bz,44,khCo()?10:6);
+ if(!hvKhuat()){ctx.fillStyle='#7fc8b4';ctx.fillRect(P.x-21,P.y-SH-9-bz,42*P.hp/ST.hp,4);if(khCo()){ctx.fillStyle='#ffd062';ctx.fillRect(P.x-21,P.y-SH-4-bz,42*Math.min(1,(P.kh||0)/(khMax()||1)),3)}}
  drawStaminaFeet();
  for(const q of Q){ctx.fillStyle='rgba(180,255,235,'+Math.max(0,Math.min(1,q.t))*.85+')';ctx.fillRect(Math.round(q.x),Math.round(q.y),3,3)}
  ctx.textAlign='center';
