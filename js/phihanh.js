@@ -11,7 +11,7 @@ PK.forEach((k,i)=>{k.im=pkVe(i);const ic=mkC(192,192),g=ic.getContext('2d');g.im
  ITEMS[id]={id,k:id,name:k.n,cat:'trang',type:'Phi hành · Phi kiếm',grade:PK_T[i],icon:u,price:k.g,doi:k.doi,slot:6,pk:i,main:['Hao Linh Khí khi bay',k.mp+' / giây (kiếm thường '+PK_MP+')'],sub:[['Ô trang bị','Phi Hành'],['Yêu cầu','Trúc Cơ Kỳ'],['Vũ khí','Vẫn cầm trên tay khi bay'],['Đổi bằng',Object.keys(k.doi).map(q=>k.doi[q]+' '+ITEMS[q].name).join(', ')+' · 💎 '+k.g]],sec2:'✦ Thông tin',desc:'Kiếm rèn riêng để ngự không, đỡ hao Linh Khí. Bay được ở Hoang Dã và Hắc Thủy Đàm. Ra tay hoặc bị đánh trúng qua khiên thì phải đáp xuống.',_img:Object.assign(new Image(),{src:u})};SMITH_BUY.push(ITEMS[id])});
 const pkLaKiem=it=>!!it&&(it.pk!==undefined||!!it.weapon&&it.weapon.img!==spearAtkImg);
 // thanh kiếm sẽ đạp: {im, c: [chuôi x,y, mũi x,y] trong ảnh, mau, mp, tay: đang mượn kiếm trên tay}
-const PK_MAU={lang:'#bfe0ff',hac:'#a8b4c8',huyet:'#ff6a5a'};
+const PK_MAU={lang:'#bfe0ff',hac:'#a8b4c8',huyet:'#ff6a5a',loan:'#8fd8ff'};
 function pkCo(){for(const o of [6,2]){const id=EQUIP[o],it=id&&ITEMS[id];if(!pkLaKiem(it))continue;if(it.pk!==undefined){const k=PK[it.pk];return {im:k.im,c:[2,10,61,10],mau:k.c[1],mp:k.mp,tay:0}}
  let q=it.gear?'gear/'+it.gear.set+'-'+it.gear.p:'items/'+id;if(!P8I[q])q='items/thanh-van-kiem';return {im:P8IC[q],c:P8I[q],mau:it.gear&&PK_MAU[it.gear.set]||'#7fe6d0',mp:PK_MP,tay:o===2?1:0}}return null}
 const pkHao=()=>{const k=pkCo();return BUFF['ngu-phong']?0:(k?k.mp:PK_MP)*(P.run?2:1)};

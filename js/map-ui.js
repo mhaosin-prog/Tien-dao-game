@@ -56,7 +56,7 @@ function drawMapView(g,cw,ch,cx,cy,sc,full){
  if(scene==='dam'){g.save();g.strokeStyle='rgba(255,60,50,.85)';g.lineWidth=full?2.5:1.5;g.setLineDash([5,4]);g.beginPath();g.ellipse(X(DBZ.x),Y(DBZ.y),DBZ.r*sc,DBZ.r*DBZ.k*sc,0,0,7);g.stroke();g.restore();
   for(const b of BOARS){if(b.st==='dead'||(b.boss&&!b.tc)||b.hid||b.yt==='xac')continue;g.fillStyle=b.tc?'#ffe14a':'#ff9a5a';g.beginPath();g.arc(X(b.x),Y(b.y),b.tc?(full?5:3.6):full?2.6:2,0,7);g.fill()}
   if(full){g.font='bold 11px system-ui';g.textAlign='center';for(const s of DISL)if(s[0]&&s[0]!=='Huyền Đàm'){g.lineWidth=3;g.strokeStyle='rgba(0,0,0,.75)';g.strokeText(s[0],X(s[1]*TL),Y(s[2]*TL)+(s[2]<6?14:0));g.fillStyle='#d8f0ee';g.fillText(s[0],X(s[1]*TL),Y(s[2]*TL)+(s[2]<6?14:0))}}}
- if(scene==='mine'){for(const n of ONODES){if(!n.st)continue;g.fillStyle=n.k==='linh'?'#8fe0ff':n.k==='huyet'?'#ff5a5a':'#e8c890';g.fillRect(X(n.x)-(full?2.5:1.8),Y(n.y)-(full?2.5:1.8),full?5:3.6,full?5:3.6)}
+ if(scene==='mine'){for(const n of ONODES){if(!n.st)continue;g.fillStyle=n.k==='linh'?'#8fe0ff':n.k==='huyet'?'#ff5a5a':n.k==='thiet'?'#8fa4e8':n.k==='ngoc'?'#6af0cf':'#e8c890';g.fillRect(X(n.x)-(full?2.5:1.8),Y(n.y)-(full?2.5:1.8),full?5:3.6,full?5:3.6)}
   for(const b of BOARS){if(b.st==='dead'||b.hid)continue;g.fillStyle=b.tc?'#ffe14a':'#ff9a5a';g.beginPath();g.arc(X(b.x),Y(b.y),b.boss?(full?5:3.6):(full?2.6:2),0,7);g.fill()}
 }
  if(scene==='town'&&npcInit)for(const n of NPCS)if(n.walk){g.fillStyle='#bfe6dc';g.beginPath();g.arc(X(n.x),Y(n.y),full?2.4:1.8,0,7);g.fill()}

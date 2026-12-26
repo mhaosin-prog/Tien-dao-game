@@ -7,7 +7,7 @@ const khCo=()=>P.lv>12,khTl=()=>khCo()?ST.def/(ST.def+10*SER[P.lv]):0,khMax=()=>
 function khDo(d){   // trả về phần sát thương lọt vào Sinh Lực
  if(SG||!khCo()||!(d>0))return d;P.khT=0;if(!(P.kh>0))return d;
  const x=Math.min(P.kh,d);P.kh-=x;P.khF=.2;floats.push({x:P.x+26,y:P.y-122,t:.8,s:'🛡 -'+Math.round(x),c:'#ffd98a'});
- if(P.kh<.5){P.kh=0;P.khV=.5;floats.push({x:P.x,y:P.y-172,t:1.3,s:'Vỡ khiên!',c:'#ffe08a',big:1});SFX.play('shatter');shake(4,.22)}
+ if(P.kh<.5){P.kh=0;P.khV=.5;floats.push({x:P.x,y:P.y-172,t:1.3,s:'Vỡ khiên!',c:'#ffe08a',big:1});SFX.play('shatter');shake(4,.22);boVo()}
  return Math.round(d-x)}
 {const _u=updateStats;updateStats=function(dt){_u(dt);if(SG)return;if(P.khF>0)P.khF-=dt;if(P.khV>0)P.khV-=dt;if(!khCo()){P.kh=undefined;return}
  const m=khMax();if(P.kh===undefined)khDay();if(P.khM&&P.khM!==m)P.kh*=m/P.khM;P.khM=m;if(P.ko>0){P.kh=0;P.khT=0;return}   // đổi đồ: giữ nguyên tỉ lệ

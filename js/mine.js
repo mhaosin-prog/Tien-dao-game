@@ -3,15 +3,19 @@
 const ORE_DEF={   // [id, tên, giá bán, thời gian đào (giây), hồi lại (giây), cột trong sheet, mô tả]
  sat:['quang-sat','Quặng Sắt',4,3,60,0,'Quặng sắt thô lẫn đá xám, vân kim loại lấp lánh. Thợ Rèn dùng luyện thép rèn binh khí, giáp trụ.'],
  dong:['quang-dong','Quặng Đồng',5,3.5,75,1,'Quặng đồng màu cam nâu, lốm đốm gỉ xanh. Thợ Rèn dùng đúc chuôi kiếm, khoá giáp, đinh tán.'],
- linh:['linh-khoang','Linh Thạch Khoáng',14,6,120,2,'Tinh thể linh thạch còn nguyên khí mạch, chưa qua mài giũa. Dùng rèn binh khí Hắc Thiết, bộ Huyết Nha và chế trận kỳ, bán cũng được giá.'],
- huyet:['huyet-tinh','Huyết Tinh Thạch',80,14,600,3,'Tinh thạch đỏ thẫm kết từ máu yêu thú thấm xuống linh mạch qua trăm năm. Cực hiếm, nguyên liệu rèn bộ Huyết Nha.']};
+ linh:['linh-khoang','Linh Thạch Khoáng',14,6,120,2,'Tinh thể linh thạch còn nguyên khí mạch, chưa qua mài giũa. Dùng chế trận kỳ, bán cũng được giá.'],
+ huyet:['huyet-tinh','Huyết Tinh Thạch',80,14,600,3,'Tinh thạch đỏ thẫm kết từ máu yêu thú thấm xuống linh mạch qua trăm năm. Cực hiếm, nguyên liệu rèn bộ Huyết Nha.'],
+ thiet:['huyen-thiet','Huyền Thiết Khoáng',30,8,150,8,'Quặng đen ánh lam, nặng gấp ba sắt thường, vân bạc chạy ngầm bên trong. Bộ trang bị Trúc Cơ nào cũng cần.'],
+ ngoc:['thanh-phong-ngoc','Thanh Phong Ngọc',90,14,420,9,'Ngọc xanh trong, vân gió xoáy ngầm trong đá, áp tai nghe tiếng gió. Nguyên liệu rèn bộ Thanh Loan.']};
+const ORE_TC={thiet:1,ngoc:1};   // chỉ người Trúc Cơ mới đào nổi
 for(const k in ORE_DEF){const [id,name,sell,T,R,col,desc]=ORE_DEF[k];
- ITEMS[id]={id,k:id,name,sell,cat:'yeu',type:'Khoáng thạch · Mỏ Linh Thạch',grade:k==='huyet'?'Nhị Giai':'Nhất Giai',icon:'assets/items/'+id+'.png',
-  main:['Nguyên liệu','Thợ Rèn'],sub:[['Nguồn',k==='huyet'?'Linh Mạch (Mỏ Linh Thạch)':'Mạch quặng · Thạch Giáp Thú'],['Thời gian đào',T+' giây'],['Giá bán','💎 '+sell]],sec2:'✦ Thông tin',desc,_img:loadImg('items/'+id+'.png')}}
-const oreImg=loadImg('mine/ore-nodes.webp'),pickaxeImg=loadImg('sprites/kp-cuockhoang.webp');
+ ITEMS[id]={id,k:id,name,sell,cat:'yeu',type:'Khoáng thạch · Mỏ Linh Thạch',grade:k==='huyet'||ORE_TC[k]?'Nhị Giai':'Nhất Giai',icon:'assets/items/'+id+'.png',
+  main:['Nguyên liệu','Thợ Rèn'],sub:[['Nguồn',k==='huyet'||ORE_TC[k]?'Linh Mạch (Mỏ Linh Thạch)':'Mạch quặng · Thạch Giáp Thú'],['Thời gian đào',T+' giây'],['Giá bán','💎 '+sell]],sec2:'✦ Thông tin',desc,_img:loadImg('items/'+id+'.png')}}
+const oreImg=loadImg('mine/ore-nodes.webp'),oreImg2=loadImg('mine/ore-nodes2.webp'),pickaxeImg=loadImg('sprites/kp-cuockhoang.webp');
 // mạch quặng (toạ độ ảnh): st 1 = còn quặng, 0 = đã cạn (đang hồi)
 const ONODES=[['sat',1060,450],['sat',1146,1256],['sat',905,700],['dong',880,1170],['dong',1164,624],['dong',1080,1390],
- ['linh',1580,500],['linh',1860,840],['linh',1800,1260],['linh',2160,740],['linh',2500,840],['linh',2300,950],['huyet',2390,750]]
+ ['linh',1580,500],['linh',1860,840],['linh',1800,1260],['linh',2160,740],['linh',2500,840],['linh',2300,950],['huyet',2390,750],
+ ['thiet',1990,860],['thiet',2130,920],['thiet',2430,920],['thiet',2230,820],['ngoc',2530,720],['ngoc',2350,840]]
  .map(([k,x,y])=>({k,x:x*MSC,y:y*MSC,st:1,rt:0,t:Math.random()*6,fin:0}));
 function mineNodeBlock(x,y){for(const n of ONODES){const dx=(x-n.x)/44,dy=(y-n.y+4)/18;if(dx*dx+dy*dy<1)return true}return false}
 // ===== Thạch Giáp Thú =====
@@ -57,6 +61,7 @@ function updateMine(dt){
  if(mnAct){const t='⛏️ Đào '+ITEMS[ORE_DEF[mnAct.k][0]].name;if(mineBtn._t!==t){mineBtn._t=t;mineBtn.querySelector('b').textContent=t}}
 }
 mineBtn.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();const n=mnAct;if(!n||P.ks||P.mine)return;if(INV.length>=INV_CAP&&!invN(ORE_DEF[n.k][0])){toast('Nhẫn trữ vật đã đầy, chưa đào được');return}
+ if(ORE_TC[n.k]&&P.lv<13){toast(ITEMS[ORE_DEF[n.k][0]].name+' cứng vô cùng, Trúc Cơ Kỳ mới đào nổi');return}
  if(n.k==='huyet'&&P.lv<6){toast('Huyết Tinh Thạch cứng như sắt nguội, cần tu vi Luyện Khí Tầng 6 mới đào nổi');return}
  setMed(0);P.atk=0;P.dash=0;P.dir=angDir(Math.atan2(n.y-P.y,n.x-P.x));P.mine={n,t:0,T:ORE_DEF[n.k][3],ev:-1};
  if(n.k==='huyet'){elReveal();toast('Linh mạch rung động… cả khu Linh Mạch đã nhận ra!')}});
@@ -72,7 +77,7 @@ function updateDig(dt){
  if(ph>=.5&&k.ev<sw){k.ev=sw;const n=k.n,c=n.k==='linh'?'#9fe8ff':n.k==='huyet'?'#ff7a7a':n.k==='dong'?'#e8a060':'#c8c8c8';   // bổ trúng: đá vụn, tia lửa
   dust(n.x,n.y-10,4,0,0,60,.9);spark(n.x+(Math.random()-.5)*30,n.y-30,c,5,90,.45,18);shake(1.5,.08);SFX.play('hit')}
  if(k.t>=k.T){const n=k.n,[id,name]=ORE_DEF[n.k];P.mine=null;
-  const cnt=n.k==='sat'?1+((Math.random()*3)|0):n.k==='dong'?1+(Math.random()<.5?1:0):n.k==='linh'?1+(Math.random()<.3?1:0):1;
+  const cnt=n.k==='sat'?1+((Math.random()*3)|0):n.k==='dong'?1+(Math.random()<.5?1:0):n.k==='linh'?1+(Math.random()<.3?1:0):n.k==='thiet'?2+((Math.random()*3)|0):n.k==='ngoc'?1+(Math.random()<.4?1:0):1;
   if(INV.length>=INV_CAP&&!invN(id)){toast('Nhẫn trữ vật đã đầy');return}
   invAdd(id,cnt);let msg='+'+cnt+' '+name;
   if(n.k==='linh'){const s=3+((Math.random()*4)|0);invPut(STONE_ID,s);msg+=' · +'+s+' linh thạch'}
@@ -86,10 +91,10 @@ function updateDig(dt){
  ctx.strokeText(s,P.x,y+h+14);ctx.fillStyle='#fff';ctx.fillText(s,P.x,y+h+14);ctx.restore()}}
 // ===== vẽ =====
 function drawNode(n){
- const S=n.k==='linh'||n.k==='huyet'?135:122,col=ORE_DEF[n.k][5]+(n.st?0:4),al=n.fin>0?1-n.fin/.8:1;
+ const S=n.k==='linh'||n.k==='huyet'||n.k==='ngoc'?135:122,o2=!!ORE_TC[n.k],im=o2?oreImg2:oreImg,col=o2?ORE_DEF[n.k][5]-8+(n.st?0:2):ORE_DEF[n.k][5]+(n.st?0:4),al=n.fin>0?1-n.fin/.8:1;
  ctx.save();ctx.globalAlpha=al;ctx.fillStyle='rgba(0,0,0,.3)';ctx.beginPath();ctx.ellipse(n.x,n.y-2,S*.3,S*.09,0,0,7);ctx.fill();
- if(n.st&&(n.k==='linh'||n.k==='huyet'))glow(n.k==='linh'?'120,220,255':'255,80,80',n.x,n.y-S*.4,S*.6,S*.55,.3+.15*Math.sin(n.t*2.4));
- if(oreImg.complete)ctx.drawImage(oreImg,col*300,0,300,300,n.x-S/2,n.y-S*292/300,S,S);
+ if(n.st&&(n.k==='linh'||n.k==='huyet'||o2))glow(n.k==='linh'?'120,220,255':n.k==='thiet'?'110,140,220':n.k==='ngoc'?'90,240,210':'255,80,80',n.x,n.y-S*.4,S*.6,S*.55,.3+.15*Math.sin(n.t*2.4));
+ if(im.complete&&im.naturalWidth)ctx.drawImage(im,col*300,0,300,300,n.x-S/2,n.y-S*292/300,S,S);
  if(n.st&&n===mnAct){ctx.globalAlpha=.5+.3*Math.sin(n.t*6);ctx.strokeStyle='#ffe2a0';ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(n.x,n.y-2,S*.36,S*.12,0,0,7);ctx.stroke()}
  if(n.st&&n.k==='huyet'&&Math.random()<.06)spark(n.x+(Math.random()-.5)*50,n.y-S*.6,'#ffb0b0',1,30,.6,10);
  ctx.restore()}

@@ -1,7 +1,7 @@
 // Lò Rèn: mua ở Thợ Rèn, đặt ở Gia Viên (như Đan Lò). Luyện Khí Tầng 4 trở lên mới rèn được.
 // Rèn 3 bước: ① Nung (giữ Thổi Bễ đưa nhiệt vào vùng vàng trắng, giữ đủ 2,5 giây) · ② Rèn (5 nhịp búa) · ③ Tôi (nhúng nước lúc phôi đỏ anh đào).
 // Điểm rèn = Nung 30 + Rèn 50 (Hoàn Hảo 10 · Tốt 6 · Hụt 0) + Tôi 20.
-// Khí Đồ theo từng món (18 món), ghép từ Tàn Đồ: mỗi mảnh 25%. Hệ số tỉ lệ: chưa có ×0,3 · 25% ×0,6 · 50% ×0,75 · 75% ×0,9 · Hoàn Mỹ ×1.
+// Khí Đồ theo từng món (24 món), ghép từ Tàn Đồ: mỗi mảnh 25%. Hệ số tỉ lệ: chưa có ×0,3 · 25% ×0,6 · 50% ×0,75 · 75% ×0,9 · Hoàn Mỹ ×1.
 // Khí Đồ còn giới hạn phẩm cao nhất: dưới 50% chỉ ra Hạ · 50% tới Trung · 75% tới Thượng · Hoàn Mỹ mới có thể ra Cực.
 // Tỉ lệ thành = Điểm × hệ số Khí Đồ × Linh Hồn (thiếu: ×(LH/yêu cầu)²; dư: +1% mỗi điểm, tối đa +15%) + 3% mỗi sao Luyện Khí Sư; kẹp 5–95%.
 // Thành công → tung phẩm: phẩm trần = thấp hơn giữa (phẩm theo điểm, phẩm Khí Đồ cho phép); từ Hạ lên Trung 90% · lên Thượng 60% · lên Cực 40%, dừng ở trần.
@@ -9,33 +9,31 @@
 // Ngộ Tính mở rộng vùng Hoàn Hảo của nhịp búa: C ×1 → SSS ×1,5.
 // Thất bại: mất hết nguyên liệu, trả lại 50% quặng (sắt, đồng, linh thạch khoáng) và 1/3 Huyết Tinh Thạch, nguyên liệu hiếm.
 ITEMS['lo-ren']={id:'lo-ren',name:'Lò Rèn',cat:'trang',type:'Lò Rèn',grp:'Lò Rèn',grade:'Nhất Phẩm',icon:'assets/forge/lo-ren.png',forge:1,price:400,sell:120,
- main:['Rèn','Lang Bì · Hắc Thiết · Huyết Nha'],sub:[['Đặt ở','Gia Viên'],['Yêu cầu','Luyện Khí Tầng 4']],sec2:'✦ Thông tin',use:1,useTxt:'📦 Lấy Ra',
+ main:['Rèn','Lang Bì · ba bộ Trúc Cơ'],sub:[['Đặt ở','Gia Viên'],['Yêu cầu','Luyện Khí Tầng 4']],sec2:'✦ Thông tin',use:1,useTxt:'📦 Lấy Ra',
  desc:'Lò rèn đá tròn có ống khói, đe sắt đặt trên gốc cây, bễ da và thùng nước tôi. Ở Gia Viên bấm "Lấy Ra" để đặt lò, lại gần bấm ⚒️ Rèn.'};
-const FG_SETS=['lang','hac','huyet'],FG_P=['ao','quan','giay','gang','kiem','thuong'];
-const FG_REQ={lang:26,hac:34,huyet:54},FG_LKN={lang:4,hac:6,huyet:8},FG_T={lang:1.3,hac:1.1,huyet:.95};   // Linh Hồn yêu cầu, tầng tương ứng, thời gian vòng búa
-const FG_MAT={   // mỗi món một công thức: áo quần tốn da và quặng, giày găng cần đồ nhẹ, binh khí cần nanh, sừng, châu
+const FG_SETS=['lang','hac','huyet','loan'],FG_P=['ao','quan','giay','gang','kiem','thuong'];
+const FG_REQ={lang:26,hac:110,huyet:110,loan:110},FG_LKN={lang:4},FG_T={lang:1.3,hac:.95,huyet:.95,loan:.95};   // Linh Hồn yêu cầu, tầng tương ứng, thời gian vòng búa
+const FG_MAT={   // Lang Bì: áo quần tốn da và quặng, giày găng cần đồ nhẹ, binh khí cần nanh
  lang:{ao:{'da-soi':6,'vay-xa':3,'nanh-soi':2,'quang-dong':4},quan:{'da-soi':5,'vay-xa':2,'nanh-soi':1,'quang-dong':3},
   giay:{'da-soi':4,'long-vuon':2,'nanh-soi':1,'quang-dong':2},gang:{'da-soi':3,'long-vuon':2,'nanh-soi':2,'quang-dong':3},
-  kiem:{'nanh-soi':4,'quang-sat':6,'quang-dong':2,'noc-xa':1},thuong:{'nanh-soi':4,'quang-sat':7,'long-vuon':2,'da-trao':1}},
- hac:{ao:{'quang-sat':9,'quang-dong':4,'da-lon-rung':5,'to-nhen':3,'da-thiem':2},quan:{'quang-sat':8,'quang-dong':3,'da-lon-rung':4,'to-nhen':2,'da-thiem':2},
-  giay:{'quang-sat':6,'quang-dong':3,'da-lon-rung':3,'kim-vu':2},gang:{'quang-sat':6,'quang-dong':3,'da-lon-rung':3,'da-trao':2},
-  kiem:{'quang-sat':11,'nanh-lon-rung':4,'linh-khoang':2,'vu-hoa-nha':4,'noc-nang':1},thuong:{'quang-sat':12,'nanh-lon-rung':4,'linh-khoang':2,'kim-vu':3,'da-trao':1}},
- huyet:{ao:{'huyet-tinh':4,'linh-khoang':6,'quang-sat':10,'da-bao':4,'han-chau':2,'yeu-dan-1':3},quan:{'huyet-tinh':3,'linh-khoang':5,'quang-sat':8,'da-bao':3,'duoi-ho':2,'yeu-dan-1':2},
-  giay:{'huyet-tinh':3,'linh-khoang':4,'quang-sat':6,'da-bao':2,'kim-vu':4,'yeu-dan-1':2},gang:{'huyet-tinh':3,'linh-khoang':4,'quang-sat':6,'da-bao':2,'trao-hoa-nha':4,'yeu-dan-1':2},
-  kiem:{'huyet-tinh':5,'linh-khoang':6,'quang-sat':10,'loi-giac':2,'ho-hoa-chau':2,'yeu-dan-1':4},thuong:{'huyet-tinh':5,'linh-khoang':6,'quang-sat':12,'loi-giac':2,'sung-dieu':2,'yeu-dan-1':4}}};
-const FG_ORE={'quang-sat':1,'quang-dong':1,'linh-khoang':1};
+  kiem:{'nanh-soi':4,'quang-sat':6,'quang-dong':2,'noc-xa':1},thuong:{'nanh-soi':4,'quang-sat':7,'long-vuon':2,'da-trao':1}}};
+// Đồ Trúc Cơ: ba nguyên liệu yêu thú riêng từng bộ [loại 1, 2, 3, đồ quý], số lượng theo món [loại 1, loại 2, loại 3, Huyền Thiết, Yêu Đan Nhị Giai, đồ quý]
+const FG_TC={hac:['ban-thach-phien','ban-son-cot','bang-thiem-bi','mac-lan'],huyet:['nguyet-lang-bi','cu-nha','tu-dien-giac','huyet-tinh'],loan:['quy-mau-ti','kim-duc-vu','duoi-huyen-ho','thanh-phong-ngoc']},
+ FG_TCN={ao:[5,2,0,10,2,1],quan:[4,2,0,8,2,1],giay:[2,0,3,6,1,1],gang:[2,3,0,6,1,1],kiem:[0,4,3,12,3,2],thuong:[0,4,3,12,3,2]};
+for(const s in FG_TC){FG_MAT[s]={};for(const p of FG_P){const [a,b,c,h,y,q]=FG_TCN[p],[A,B_,C,Q]=FG_TC[s],m=FG_MAT[s][p]={};if(a)m[A]=a;if(b)m[B_]=b;if(c)m[C]=c;m['huyen-thiet']=h;m['yeu-dan-2']=y;m[Q]=q;if(GSLOT[p]===2)m['bich-xa-dam']=1}}
+const FG_ORE={'huyen-thiet':1,'quang-sat':1,'quang-dong':1,'linh-khoang':1};
 const fgBack=(id,n)=>FG_ORE[id]?Math.floor(n/2):ITEMS[id].grade==='Nhị Giai'?Math.round(n/3):0;   // rèn hỏng: quặng lại 1/2, Huyết Tinh và nguyên liệu hiếm lại 1/3
-const fgMat=(s,p)=>FG_MAT[s][p];
-const matTxt=m=>Object.keys(m).map(id=>m[id]+' '+ITEMS[id].name).join(', ');
+const fgMat=(s,p)=>{const m=Object.assign({},FG_MAT[s][p]);if(m['bich-xa-dam']&&invN('bich-xa-dam')<1&&invN('xich-viem-tam')>0){delete m['bich-xa-dam'];m['xich-viem-tam']=1}return m};   // tôi lưỡi: Bích Xà Linh Đảm hoặc Xích Viêm Hỏa Tâm, có cái nào dùng cái đó
+const matTxt=m=>Object.keys(m).map(id=>m[id]+' '+(ITEMS[id]?ITEMS[id].name:id)+(id==='bich-xa-dam'?' (hoặc Xích Viêm Hỏa Tâm)':'')).join(', ');
 // ===== Khí Đồ theo món, ghép từ Tàn Đồ =====
 P.kdk={};   // số mảnh đã ghép: 'lang-ao' → 0..4
 const KD_LV=[['Chưa có',0],['Tàn Đồ',25],['Bán Đồ',50],['Đại Đồ',75],['Hoàn Mỹ',100]],KD_F=[.3,.6,.75,.9,1],KD_CAP=[0,0,1,2,3],QSTEP=[.9,.6,.4];
 const kdN=(s,p)=>P.kdk[s+'-'+p]||0,kdHM=()=>Object.values(P.kdk).filter(n=>n>=4).length;
-const KDT_PRICE={lang:40,hac:140,huyet:0};
-for(const s of FG_SETS){const S=GSETS.find(x=>x.k===s),drop=s==='huyet';for(const p of FG_P){const id='kdt-'+s+'-'+p;
- ITEMS[id]={id,name:'Tàn Đồ · '+S.pn[p],cat:'phuong',type:'Khí Đồ · Tàn Đồ (25%)',grade:s==='huyet'?'Tam Phẩm':s==='hac'?'Nhị Phẩm':'Nhất Phẩm',icon:'assets/forge/kdf-'+s+'-1.png',kdt:{s,p},
+const KDT_PRICE={lang:40,hac:0,huyet:0,loan:0};
+for(const s of FG_SETS){const S=GSETS.find(x=>x.k===s),drop=s!=='lang';for(const p of FG_P){const id='kdt-'+s+'-'+p;
+ ITEMS[id]={id,name:'Tàn Đồ · '+S.pn[p],cat:'phuong',type:'Khí Đồ · Tàn Đồ (25%)',grade:drop?'Nhị Phẩm':'Nhất Phẩm',icon:'assets/forge/kdf-'+s+'-1.png',kdt:{s,p},
   price:KDT_PRICE[s],sell:drop?120:Math.round(KDT_PRICE[s]*.3),main:['Ghép vào','Khí Đồ '+S.pn[p]],
-  sub:[['Mỗi mảnh','+25% Khí Đồ'],['Linh Hồn cần',FG_REQ[s]+' (Luyện Khí Tầng '+FG_LKN[s]+')'],['Nguyên liệu',matTxt(fgMat(s,p))],['Nguồn',drop?'Yêu thú Trúc Cơ, Mặc Lân Mãng':'Thợ Rèn']],sec2:'✦ Thông tin',
+  sub:[['Mỗi mảnh','+25% Khí Đồ'],['Linh Hồn cần',FG_REQ[s]+(drop?' (Trúc Cơ)':' (Luyện Khí Tầng '+FG_LKN[s]+')')],['Nguyên liệu',matTxt(fgMat(s,p))],['Nguồn',drop?'Yêu thú Trúc Cơ':'Thợ Rèn']],sec2:'✦ Thông tin',
   desc:'Một mảnh bản vẽ rèn '+S.pn[p]+'. Ghép đủ 4 mảnh thành Khí Đồ Hoàn Mỹ. Khí Đồ càng đầy, tỉ lệ rèn càng cao và càng ra được phẩm cao: 50% tới Trung Phẩm, 75% tới Thượng Phẩm, Hoàn Mỹ mới có thể ra Cực Phẩm.',use:1,useTxt:'📜 Ghép Tàn Đồ'}}}
 function kdLearn(id){const {s,p}=ITEMS[id].kdt,k=s+'-'+p,n=P.kdk[k]||0,S=GSETS.find(x=>x.k===s);
  if(n>=4){toast('Khí Đồ '+S.pn[p]+' đã Hoàn Mỹ');return false}
@@ -44,9 +42,9 @@ function kdLearn(id){const {s,p}=ITEMS[id].kdt,k=s+'-'+p,n=P.kdk[k]||0,S=GSETS.f
 ITEMS['td-khi']={id:'td-khi',name:'Từ Điển Khí Đồ',cat:'phuong',type:'Bảo vật · Từ điển',grade:'Nhất Phẩm',icon:'assets/recipe/tudien-khi.png',
  main:['Khí Đồ đã biết','—'],sub:[],sec2:'✦ Thông tin',desc:'Cuốn từ điển ghi chép bản vẽ rèn mọi binh khí, giáp trụ. Khí Đồ đã ghép hiện rõ, ghép đủ 4 Tàn Đồ thành Hoàn Mỹ; chưa có mảnh nào chỉ là một bóng đen.',use:1,useTxt:'📖 Mở Từ Điển',tdkhi:1,nosell:1};
 {const _ia=invAdd;invAdd=function(id,n){const r=_ia(id,n);if(r&&id==='lo-ren'&&!invN('td-khi'))_ia('td-khi',1);return r}}   // mua Lò Rèn tặng Từ Điển Khí Đồ
-SMITH_BUY.unshift(ITEMS['lo-ren'],ITEMS['lks-book'],...FG_SETS.filter(s=>s!=='huyet').flatMap(s=>FG_P.map(p=>ITEMS['kdt-'+s+'-'+p])));
-// Tàn Đồ Huyết Nha: boss rơi 60% một mảnh ngẫu nhiên
-{const _sd=spawnDrops;spawnDrops=function(x,y,L,boss,wolf){_sd(x,y,L,boss,wolf);if(boss&&B&&B.boss&&Math.random()<.6){const a=Math.random()*6.28;DROPS.push({id:'kdt-huyet-'+FG_P[(Math.random()*6)|0],n:1,x,y:y+4,vx:Math.cos(a)*80,vy:Math.sin(a)*40,z:0,vz:300,t:0})}}}
+SMITH_BUY.unshift(ITEMS['lo-ren'],ITEMS['lks-book'],...FG_SETS.filter(s=>s==='lang').flatMap(s=>FG_P.map(p=>ITEMS['kdt-'+s+'-'+p])));
+// Tàn Đồ Trúc Cơ: boss rơi 60% một mảnh
+{const _sd=spawnDrops;spawnDrops=function(x,y,L,boss,wolf){_sd(x,y,L,boss,wolf);if(boss&&B&&B.boss&&Math.random()<.6){const a=Math.random()*6.28;DROPS.push({id:kdtTC(),n:1,x,y:y+4,vx:Math.cos(a)*80,vy:Math.sin(a)*40,z:0,vz:300,t:0})}}}
 // ===== Luyện Khí Sư: kinh nghiệm dồn đầy thanh, tấn thăng trong sách Luyện Khí Sư =====
 function khiExp(n){const s=P.prof.khi;s.on=1;profExp('khi',n)}
 const fgStar=()=>P.prof.khi?P.prof.khi.star:0;

@@ -161,7 +161,7 @@ const LT_FREE=/^(idle|move|hide)$/;
    tcBase(b,dt);if(b.st==='dead')return;b.hid=0;const a=Math.atan2((b.y-q.y)/LT_K,b.x-q.x)+Math.sin(b.t*.9)*.35,g=tcMove(b,b.x+Math.cos(a)*120,b.y+Math.sin(a)*120,150,dt);b.st='move';b.tm=.5;b.wx=Math.cos(a);b.wy=Math.sin(a);if(g<dt*40){const v=a+(b.lv&1?1.3:-1.3);tcMove(b,b.x+Math.cos(v)*120,b.y+Math.sin(v)*120,150,dt)}return}
  _u(dt)}}
 // ===== chiến lợi phẩm theo tiểu cảnh giới =====
-{const _s=spawnDrops;spawnDrops=function(x,y,L,...a){const b=B,g=b&&b.tc?b.tg||0:0;_s(x,y,L,...a);if(!g)return;const A=(id,n)=>{const q=Math.random()*6.283,s=70+Math.random()*90;ITEMS[id]&&DROPS.push({id,n,x,y:y+6,vx:Math.cos(q)*s,vy:Math.sin(q)*s*.5+14,z:0,vz:320,t:0})};A('yeu-dan-2',g);A(STONE_ID,160*g);for(let i=0;i<g;i++)A('kdt-huyet-'+FG_P[(Math.random()*FG_P.length)|0],1)}}
+{const _s=spawnDrops;spawnDrops=function(x,y,L,...a){const b=B,g=b&&b.tc?b.tg||0:0;_s(x,y,L,...a);if(!g)return;const A=(id,n)=>{const q=Math.random()*6.283,s=70+Math.random()*90;ITEMS[id]&&DROPS.push({id,n,x,y:y+6,vx:Math.cos(q)*s,vy:Math.sin(q)*s*.5+14,z:0,vz:320,t:0})};A('yeu-dan-2',g);A(STONE_ID,160*g);for(let i=0;i<g;i++)A(kdtTC(tcBo(b)),1)}}
 // ===== vẽ: vùng đỏ, viền vuốt cào, vật trong hang =====
 let ltTex=null;function ltTexB(){if(ltTex)return ltTex;const W=768,H=492,c=mkC(W,H),g=c.getContext('2d'),X=W/2,Y=H/2,R=W/2-26;let sd=7;const rn=()=>(sd=(sd*16807)%2147483647)/2147483647;
  g.save();g.translate(X,Y);g.scale(1,LT_K);const q=g.createRadialGradient(0,0,R*.1,0,0,R);q.addColorStop(0,'rgba(150,14,10,.09)');q.addColorStop(.62,'rgba(170,16,10,.15)');q.addColorStop(.93,'rgba(205,24,14,.42)');q.addColorStop(1,'rgba(205,24,14,0)');g.fillStyle=q;g.beginPath();g.arc(0,0,R,0,7);g.fill();

@@ -30,7 +30,7 @@ adm.innerHTML=`<div class="admbox"><div class="admbar"><span>⚙️ Hệ Thống
  <label class="admsw"><input type="checkbox" data-k="stone"><i></i>+9999 Linh Thạch</label>
  <div class="admrow"><button id="admHerb">🌿 +5 dược liệu</button><button id="admSeed">🌱 +5 hạt giống</button></div>
  <div class="admrow"><button id="admDp">📜 Đủ đan phương Hoàn Mỹ</button></div>
- <div class="admrow"><button id="admPq">💊 +2 đan mỗi phẩm</button><button id="admPq2">💊 Đan Nhị Phẩm</button><button id="admTuoi">🌿 Dược liệu già</button><button id="admHoa">🔥 Gọi Chân Hỏa</button><button id="admDp2">📜 Phương + vị Nhị Phẩm</button><button id="admTox">☠️ Xoá đan độc</button></div>
+ <div class="admrow"><button id="admPq">💊 +2 đan mỗi phẩm</button><button id="admPq2">💊 Đan Nhị Phẩm</button><button id="admTuoi">🌿 Dược liệu già</button><button id="admBo">🛡️ Đồ Trúc Cơ</button><button id="admHoa">🔥 Gọi Chân Hỏa</button><button id="admDp2">📜 Phương + vị Nhị Phẩm</button><button id="admTox">☠️ Xoá đan độc</button></div>
  <div class="admrow"><button id="admGear">⚔️ Đủ 3 bộ trang bị (mọi phẩm)</button></div>
  <div class="admrow"><button id="admForge">⚒️ Lò Rèn + Khí Đồ + nguyên liệu</button></div>
  <div class="admrow"><button id="admPhu">🧧 Phù Án + giấy, chu sa, bút, Phù Đồ</button><button id="admPhu2">🧧 +3 mỗi loại phù</button></div><div class="admrow"><button id="admPhu3">🧧 Phù Nhị → Cửu Phẩm</button></div><div class="admrow"><button id="admTran">🚩 Trận Pháp Sư + 9 trận Nhất, Nhị</button><button id="admTran2">🚩 Trận kỳ Tam → Cửu</button></div>
@@ -110,7 +110,7 @@ admBtn.addEventListener('click',()=>{if(started)admEls()});
  document.getElementById('admPc').addEventListener('click',()=>{if(!need())return;P.root.pc={};rootFill(P.root);done('Cảm ứng: '+P.root.el.map(k=>ELI[k].n+' '+rootPc(k)+'%').join(', '))});
  document.getElementById('admPc100').addEventListener('click',()=>{if(!need())return;for(const k of P.root.el)P.root.pc[k]=100;done('Mọi thuộc tính 100%')});
  document.getElementById('admKm').addEventListener('click',()=>{if(!need())return;for(const m of KM)P.km[m.k]=3;done('Đã thông đủ 8 mạch')});
- document.getElementById('admCh').addEventListener('click',()=>{invAdd('ch-thach',500);invAdd('ho-khi-phu',10);invAdd('bo-sua',5);invAdd('tb-huyet-kiem-3',1);for(const id of wornGear())dbWear(EQUIP.indexOf(id),60);done('Nhận 500 Cường Hóa Thạch, 10 Hộ Khí Phù, 5 Bộ Đồ Sửa, Huyết Nha Kiếm Cực Phẩm; đồ đang mặc mòn 60 điểm')});
+ document.getElementById('admCh').addEventListener('click',()=>{invAdd('ch-thach',500);invAdd('ho-khi-phu',10);invAdd('bo-sua',5);invAdd('tb-'+(P.lv>12?'huyet':'lang')+'-kiem-3',1);for(const id of wornGear())dbWear(EQUIP.indexOf(id),60);done('Nhận 500 Cường Hóa Thạch, 10 Hộ Khí Phù, 5 Bộ Đồ Sửa, một thanh kiếm Cực Phẩm; đồ đang mặc mòn 60 điểm')});
  document.getElementById('admBao').addEventListener('click',()=>{invAdd('bao-xeng',1);for(let i=1;i<=4;i++)invAdd('bd-manh-'+i,2);for(let t=0;t<3;t++)if(P.bao.length<BAO_MAX)baoMake(t);done('Nhận Xẻng Tầm Bảo, 8 mảnh, '+P.bao.length+' bản đồ')});
  document.getElementById('admBao2').addEventListener('click',()=>{const b=P.bao[0];if(!b){toast('Chưa có bản đồ');return}const go=()=>{P.x=b.x-150;P.y=b.y+20};if(scene===b.sc)go();else{goScene(b.sc);setTimeout(go,900)}done('Tới gần kho báu')});
  document.getElementById('admTc1').addEventListener('click',()=>done(tcTest('san')));document.getElementById('admTc2').addEventListener('click',()=>done(tcTest('no')));document.getElementById('admTc4').addEventListener('click',()=>done(tkTest()));for(const [i,k] of [['admLt1','toi'],['admLt2','len'],['admLt3','dau'],['admLt4','cuop']])document.getElementById(i).addEventListener('click',()=>done(ltTest(k)));let tcq=0;document.getElementById('admTc3').addEventListener('click',()=>done(tcCall(scene==='mine'?'da':['bao','cao','vuon','coc','dieu','xa','nhen','qua','heo','soi'][tcq++%10])));
@@ -129,6 +129,7 @@ document.getElementById('admLds').addEventListener('click',e=>{const b=e.target.
  toast(s?'Luyện Đan Sư · '+STAR_N[s]+' Tinh ('+GIAI[giaiOf(s)]+')':'Đã bỏ nghề Luyện Đan Sư')});
 
 document.getElementById('admTuoi').addEventListener('click',()=>{const k=ALC.sel&&ITEMS['dan-'+ALC.sel].recipe||ITEMS['dan-dai-hoan'].recipe;for(const h of k)invPut(tdId(h,TD_TRAN[ITEMS[h].grade]),3);toast('+3 vị già nhất cho '+(ALC.sel?ITEMS['dan-'+ALC.sel].name:'Đại Hoàn Đan'));charPanel.refresh()});
+document.getElementById('admBo').addEventListener('click',()=>toast(boAdm()));
 document.getElementById('admHoa').addEventListener('click',()=>toast(chAdm()));
 document.getElementById('admPq').addEventListener('click',()=>{for(const p of PILLS)if(!p.q2)for(const q of [0,1,2,3])invAdd(pqId(p.id,q),2);toast('+2 viên mỗi phẩm (Hạ / Trung / Thượng / Hoàn Mỹ) cho mọi đan');charPanel.refresh()});
 document.getElementById('admTox').addEventListener('click',()=>{P.tox=0;P.pmUsed={};toast('Đã xoá đan độc, Hoàn Mỹ dùng lại được hiệu quả lần đầu')});

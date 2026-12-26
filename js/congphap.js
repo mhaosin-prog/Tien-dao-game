@@ -178,8 +178,9 @@ function kpCast(i,man){
  if(d.el&&!hasEls(d)){toast(d.n+' cần linh căn '+kElN(d));return}
  if((KCD[d.k]||0)>0){toast(d.n+' đang hồi, chờ '+Math.ceil(KCD[d.k])+' giây');return}
  if(ST.mp<=0){toast('Chưa có Linh Khí để vận công pháp');return}
- const mpc=Math.round(d.mp*rootSave()*(BUFF['nguyen-linh']?.75:1));   // Nguyên Linh Đan: công pháp tốn ít Linh Khí hơn
+ const mpc=Math.round(d.mp*rootSave()*(BUFF['nguyen-linh']?.75:1)*(P.loT>0?.85:1));   // Nguyên Linh Đan: công pháp tốn ít Linh Khí hơn
  if(P.mp<mpc){toast('Linh Khí không đủ (cần '+mpc+')');return}
+ P.loK=P.loT>0?d.k:'';P.loT=gearSet('loan')>=4?5+d.T:0;   // Thanh Loan 4 món: công pháp nối tiếp trong 5 giây
  P.mp-=mpc;KCD[d.k]=ADM&&ADM.cd?0:d.cd;setMed(0);
  P.atk=0;P.cq=0;P.cwin=0;P.rec=0;P.atkHeld=0;
  const am=man?{a:man.a,tg:man.tg}:kpAim({'phi-thuong':450,'khai-son':400,'pha-phong':260,'loi-quang':300,'bon-loi':330,'quy-thuy':300,'am-anh':280,'thien-loi':420,'bang-phong':600,'hoa-long':700,'son-ha':260,'loi-hoa':240}[d.k]||KPX[d.k]&&KPX[d.k].rg||220);
@@ -190,7 +191,7 @@ function kpCast(i,man){
 // sát thương công pháp: Tấn Công × hệ số, trừ Phòng Thủ (vẫn tính luyện Tấn Công và hiệu ứng thuộc tính đang bật)
 // Hệ số cân bằng Hoàng Giai (v9.99): số trong kHit của từng chiêu × hệ số này = đúng % ghi trong mô tả. Tổng một lần tung ở Nhập Môn: Hạ ~260%, Trung ~305%, Thượng ~445% Tấn Công.
 const KP_CAN={'thiet-quyen':.926,'khai-son':1.182,'manh-ho':1.333,'co-so-kiem':.833,'pha-phong':1.3,'luu-van':1.227,'thiet-thuong':.833,'hoanh-tao':1.472,'phi-thuong':.964,'hau-tho':1.45,'loi-quang':1.611,'phan-thien':1.364,'bon-loi':1.208,'han-suong':1.37,'quy-thuy':1.179,'am-anh':.817,'loi-hoa':.78,'thien-loi':1.15,'bang-phong':1.143,'hoa-long':1.05,'son-ha':.944,'quang-minh':1.275,'than-hi':1.444,'luu-quang':1.368,'dai-nhat':1.425,'van-quang':1.375,'quan-nhat':1.524,'pho-chieu':1.62,'thien-quang':1.06,'cuu-nhat':.88,'kim-cuong':1.275,'due-kim':1.256,'pha-giap':1.368,'kim-chung':1.333,'kim-luan':1.571,'kim-toa':1.5,'thien-cuong':.854,'van-kiem':.824,'bao-vu':.989,'thanh-moc':1.184,'phi-diep':1.444,'dang-tien':1.529,'kho-moc':2.033,'doc-dang':1.694,'ban-can':1.405,'hoa-khai':.878,'phi-hoa':1.06,'phuoc-long':1.038,'doan-thuy':1.444,'trieu-tich':1.576,'tich-thuy':1.239,'thuy-kinh':.615,'thuy-lao':1.632,'thien-ha':.967,'no-hai':.967,'giao-long':.883,'vo-anh':1.333,'thuc-cot':1.5,'u-minh':1.27,'da-hanh':1.318,'phe-huyet':1.295,'toa-hon':1.605,'nguyet-thuc':.968,'van-quy':.981,'ngung-suong':1.3,'han-tuc':1.368,'bang-truy':1.541,'tuyet-anh':1.362,'bang-nguyen':1.619,'bang-phuong':.872,'han-uyen':.968,'liet-tho':1.27,'ban-thach':1.119,'phi-nham':1.514,'trong-nhac':1.545,'sa-bao':1.533,'thach-kiem':.872,'huyen-vu':.83,'xich-viem':1.195,'liet-diem':1.167,'hoa-vu':1.38,'phan-tam':1.556,'hoa-hoan':1.422,'cuu-duong':.981,'kinh-trap':1.394,'chuong-tam':1.183,'tinh-dien':1.172,'loi-bo':1.077,'loi-thu':.872};let KBS=0;   // KBS: hệ số của chiêu đã rời tay (chưởng, rồng, thương ném…), 0 = lấy theo chiêu đang thi triển
-const kBoost=()=>KBS||(P.ks&&KP_CAN[P.ks.k]||1);
+const kBoost=()=>KBS||(P.ks&&KP_CAN[P.ks.k]||1)*(P.ks&&P.loK===P.ks.k?1.2:1);
 function kHit(b,mul,o={}){
  if(!b||b.st==='dead')return;mul*=o.bst||kBoost();const pb=B;B=b;if(o.el)mul*=elPow(o.elk||(P.ks&&KPD[P.ks.k]&&kEls(KPD[P.ks.k])[0]));   // công pháp thuộc tính: nhân theo % cảm ứng thuộc tính đó
  const crit=Math.random()*100<ST.crT;let dm=ST.atkT*mul*curKM()*tpDmgMul()*(crit?ST.cd/100:1);dm=Math.max(1,Math.round(dm*defMul(ST.atkT,voidDef(b.def||0)*(1-(o.pier||0)))));

@@ -1,15 +1,17 @@
-// ===== Trang bị: 3 bộ có tên (Lang Bì · Hắc Thiết · Huyết Nha), mỗi bộ áo / quần / giày / găng + kiếm / thương =====
+// ===== Trang bị: Lang Bì cho cả Luyện Khí; Trúc Cơ có ba bộ ngang cấp Hắc Thiết (thủ) · Huyết Nha (công) · Thanh Loan (tốc độ, công pháp). Mỗi bộ áo / quần / giày / găng + kiếm / thương =====
 // Ô trang bị: 0 Áo · 1 Quần · 2 Vũ khí · 3 Găng · 4 Giày · 5 Trang sức (sắp có).
-// Phẩm: Hạ ×0,7 · Trung ×1 · Thượng ×1,4 · Cực ×2. Cấp bộ: Lang Bì ×1 · Hắc Thiết ×1,8 · Huyết Nha ×3.
+// Phẩm: Hạ ×0,7 · Trung ×1 · Thượng ×1,4 · Cực ×2. Cấp bộ (số thẳng / số %): Lang Bì ×1,8 / ×1,32 · đồ Trúc Cơ ×35 / ×2,1. Nguyên liệu, nơi rơi đồ Trúc Cơ: bo-tc.js.
 // Hiệu ứng bộ tính theo số món giáp (áo/quần/giày/găng) cùng bộ đang mặc, không kể phẩm; vũ khí không tính.
 const GQ_N=['Hạ Phẩm','Trung Phẩm','Thượng Phẩm','Cực Phẩm'],GQ_M=[.7,1,1.4,2],GQ_P=[.5,1,2.5,6];
-const GSETS=[
- {k:'lang',n:'Lang Bì',tm:1,pm:1,mat:'da sói',b2:'Tốc Độ +10, Phóng tốn ít hơn 15% Thể Lực',b4:'Sau khi Phóng, đòn kế tiếp +30% sát thương và Tỷ Lệ CM +15%',
+const GSETS=[   // tm: hệ số chỉ số thẳng · pt: hệ số chỉ số % · tc: đồ Trúc Cơ · bd: dòng phụ luôn có 1 trong các loại này
+ {k:'lang',n:'Lang Bì',tm:1.8,pt:1.32,pm:1.6,mat:'da sói, vảy rắn, lông vượn',b2:'Tốc Độ +10, Phóng tốn ít hơn 15% Thể Lực',b4:'Sau khi Phóng, đòn kế tiếp +30% sát thương và Tỷ Lệ CM +15%',
   pn:{ao:'Lang Bì Giáp',quan:'Lang Bì Khố',giay:'Lang Bì Hài',gang:'Lang Bì Thủ Sáo',kiem:'Lang Nha Kiếm',thuong:'Lang Nha Thương'}},
- {k:'hac',n:'Hắc Thiết',tm:1.8,pm:3,mat:'quặng sắt, da lợn rừng',b2:'Phòng Thủ +10%, Kháng Hiệu Ứng +5%',b4:'Sinh Lực dưới 30%: hiện khiên bằng 15% Sinh Lực tối đa (mỗi 60 giây)',
+ {k:'hac',n:'Hắc Thiết',tc:1,tm:35,pt:2.1,pm:20,bd:['hp','hpP','def','defP'],mat:'Huyền Thiết và giáp phiến yêu thú Trúc Cơ',b2:'Sinh Lực +10%, Phòng Thủ +10%',b4:'Khiên linh khí vỡ: giảm 30% sát thương nhận trong 5 giây (mỗi 45 giây)',
   pn:{ao:'Hắc Thiết Giáp',quan:'Hắc Thiết Khố',giay:'Hắc Thiết Ngoa',gang:'Hắc Thiết Thủ Sáo',kiem:'Hắc Thiết Kiếm',thuong:'Hắc Thiết Thương'}},
- {k:'huyet',n:'Huyết Nha',tm:3,pm:8,mat:'nguyên liệu yêu thú Trúc Cơ, Huyết Tinh Thạch',b2:'Tấn Công +8%, hút máu 1,5% sát thương',b4:'Hạ yêu thú: Cuồng Huyết 5 giây, Tấn Công +12%, Tốc Độ +15',
+ {k:'huyet',n:'Huyết Nha',tc:1,tm:35,pt:2.1,pm:20,bd:['cr','cd'],mat:'Huyền Thiết và nanh vuốt yêu thú Trúc Cơ',b2:'Tỷ Lệ CM +6%, Sát Thương CM +15%',b4:'Mỗi đòn chí mạng: Tấn Công +3%, tối đa 5 tầng, kéo dài 6 giây',
   pn:{ao:'Huyết Nha Chiến Giáp',quan:'Huyết Nha Khố',giay:'Huyết Nha Ngoa',gang:'Huyết Nha Quyền Sáo',kiem:'Huyết Nha Kiếm',thuong:'Huyết Nha Thương'}},
+ {k:'loan',n:'Thanh Loan',tc:1,tm:35,pt:2.1,pm:20,bd:['mp','mpP','spd'],mat:'Huyền Thiết, linh ti và linh vũ yêu thú Trúc Cơ',b2:'Tốc Độ +15, Linh Khí +10%',b4:'Dùng công pháp xong, công pháp kế tiếp trong 5 giây mạnh hơn 20%, tốn ít hơn 15% Linh Khí',
+  pn:{ao:'Thanh Loan Vũ Y',quan:'Thanh Loan Khố',giay:'Thanh Loan Hài',gang:'Thanh Loan Hộ Thủ',kiem:'Thanh Loan Kiếm',thuong:'Thanh Loan Thương'}},
 ];
 // ===== chỉ số trang bị =====
 // Chỉ số chính: loại cố định theo món (roll 1 trong các loại cho phép), giá trị cố định theo bộ + phẩm.
@@ -26,11 +28,11 @@ const GLBL={hp:'HP',hpP:'HP',mp:'Mana',mpP:'Mana',atk:'Tấn Công',atkP:'Tấn 
 const gIsP=k=>k.endsWith('P')||k==='cr'||k==='cd'||k==='res';
 const gfmt=(k,v)=>'+'+(gIsP(k)?String(Math.round(v*10)/10).replace('.',',')+'%':v);
 const glbl=k=>GLBL[k];   // phân biệt phẳng và % bằng dấu % ở giá trị
-const gVal=(k,base,S,q)=>{const m=(GPCT[k]?.6+.4*S.tm:S.tm)*GQ_M[q];return gIsP(k)?Math.round(base*m*10)/10:Math.max(1,Math.round(base*m))};
+const gVal=(k,base,S,q)=>{const m=(GPCT[k]?S.pt:S.tm)*GQ_M[q];return gIsP(k)?Math.round(base*m*10)/10:Math.max(1,Math.round(base*m))};
 const GEARS=[],GINST=[];
 for(const S of GSETS)for(const p in S.pn)for(let q=0;q<4;q++){const id='tb-'+S.k+'-'+p+'-'+q,wpn=p==='kiem'||p==='thuong',price=Math.round(120*S.pm*GQ_P[q]/5)*5;
  const opts=GMAIN[p].map(k=>glbl(k)+' '+gfmt(k,gVal(k,GMV[k],S,q))).join(' / '),watk=wpn?Math.max(1,Math.round(GWATK[p]*S.tm*GQ_M[q])):0;
- const setL=wpn?[['Bộ',S.n+' (vũ khí không tính số món)']]:[['Bộ '+S.n+' (2 món)',S.b2],['Bộ '+S.n+' (4 món)',S.b4]];
+ const setL=(S.tc?[['Yêu cầu','Trúc Cơ Kỳ']]:[]).concat(wpn?[['Bộ',S.n+' (vũ khí không tính số món)']]:[['Bộ '+S.n+' (2 món)',S.b2],['Bộ '+S.n+' (4 món)',S.b4]]);
  const it={id,name:S.pn[p]+' · '+GQ_N[q],cat:'trang',type:GTYPE[p],grade:GQ_N[q],icon:'assets/gear/'+S.k+'-'+p+'.png',slot:GSLOT[p],gear:{set:S.k,p,q,st:{},opts,watk,setL},
   price,sell:Math.round(price*.3),main:['Chỉ số chính (1 trong)',opts],sec2:'✦ Chỉ số phụ',
   sub:(wpn?[['Công binh khí','+'+watk]]:[]).concat([['Chỉ số phụ',GSUBN[q]+' dòng ngẫu nhiên khi nhận']],setL),
@@ -41,7 +43,7 @@ let gSeq=0;
 function gearMake(tid){const T=ITEMS[tid],g=T.gear,S=GSETS.find(x=>x.k===g.set),q=g.q,mk=GMAIN[g.p][(Math.random()*GMAIN[g.p].length)|0],st={},subs=[];
  st[mk]=gVal(mk,GMV[mk],S,q);
  const fam=k=>k.replace(/P$/,''),pool=Object.keys(GSV).filter(k=>fam(k)!==fam(mk));   // một loại chỉ số chỉ có dạng phẳng hoặc % (HP / HP%, Mana / Mana%…), kể cả với chỉ số chính
- for(let i=0;i<GSUBN[q]&&pool.length;i++){const k=pool.splice((Math.random()*pool.length)|0,1)[0];for(let j=pool.length-1;j>=0;j--)if(fam(pool[j])===fam(k))pool.splice(j,1);const r=.7+Math.random()*.6,v=gIsP(k)?Math.max(.5,Math.round(GSV[k]*r*(.6+.4*S.tm)*GQ_M[q]*10)/10):Math.max(1,Math.round(GSV[k]*r*(GPCT[k]?.6+.4*S.tm:S.tm)*GQ_M[q]));subs.push(k);st[k]=v}
+ for(let i=0;i<GSUBN[q]&&pool.length;i++){const bd=i||!S.bd?[]:pool.filter(k=>S.bd.includes(k)),k=pool.splice(bd.length?pool.indexOf(bd[(Math.random()*bd.length)|0]):(Math.random()*pool.length)|0,1)[0];for(let j=pool.length-1;j>=0;j--)if(fam(pool[j])===fam(k))pool.splice(j,1);const r=.7+Math.random()*.6,v=gIsP(k)?Math.max(.5,Math.round(GSV[k]*r*S.pt*GQ_M[q]*10)/10):Math.max(1,Math.round(GSV[k]*r*(GPCT[k]?S.pt:S.tm)*GQ_M[q]));subs.push(k);st[k]=v}
  return gearBuild(tid,tid+'#'+(++gSeq)+Math.random().toString(36).slice(2,5),mk,st,subs)}
 // dựng món trang bị từ chỉ số đã có (dùng chung cho món mới và món đọc từ bản lưu)
 function gearBuild(tid,id,mk,st,subs){const T=ITEMS[tid],g=T.gear,wpn=!!T.weapon;
@@ -72,18 +74,15 @@ const gearDashMul=()=>gearSet('lang')>=2?.85:1;
  if(T.atkP)s.pc.atk+=T.atkP/100;
  s.crT=Math.round(s.crT*10)/10;s.cd=Math.round(s.cd*10)/10;if(s.res)s.res=Math.round(s.res*10)/10;
  if(gearSet('lang')>=2)s.spd+=10;
- if(gearSet('hac')>=2){s.pc.def+=.1;s.res=(s.res||0)+5}
- if(gearSet('huyet')>=2)s.pc.atk+=.08;
- if(P.chT>0){s.pc.atk+=.12;s.spd+=15}}}
-// Huyết Nha: hút máu 3% (2 món), hạ yêu thú → Cuồng Huyết (4 món)
-{const _hb=hitBoar;hitBoar=function(dmg,o={}){const b=B,h0=b&&b.hp;_hb(dmg,o);if(!b||o.dot)return;const dealt=Math.max(0,h0-b.hp);if(!dealt)return;
- if(gearSet('huyet')>=2&&!o.phu&&P.ko<=0)P.hp=Math.min(ST.hp,P.hp+dealt*.015);
- if(h0>0&&b.st==='dead'&&gearSet('huyet')>=4){const was=P.chT>0;P.chT=5;if(!was){refreshStats();floats.push({x:P.x,y:P.y-170,t:1,s:'Cuồng Huyết!',c:'#ff5a5a'})}}}}
-// Hắc Thiết 4 món: khiên khi Sinh Lực dưới 30%
-{const _hp=hurtPlayer;hurtPlayer=function(dmg,sx,sy){const h0=P.hp;_hp(dmg,sx,sy);const lost=h0-P.hp;if(lost<=0)return;
- if(gearSet('hac')>=4&&P.hp>0&&P.hp<ST.hp*.3&&!(P.gShCd>0)){P.gShCd=60;P.gShield=Math.round(ST.hp*.15);floats.push({x:P.x,y:P.y-170,t:1,s:'Hắc Thiết hộ thể!',c:'#c8d0e0'})}}}
-function updateGear(dt){if(P.gShCd>0)P.gShCd-=dt;if(P.chT>0){P.chT-=dt;if(P.chT<=0)refreshStats()}}
-// Thợ Rèn bán đồ Hạ Phẩm bộ Lang Bì và Hắc Thiết
-const SMITH_BUY=GEARS.filter(it=>it.gear.q===0&&it.gear.set!=='huyet');
+ if(gearSet('hac')>=2){s.pc.hp+=.1;s.pc.def+=.1}
+ if(gearSet('huyet')>=2){s.crT=Math.round((s.crT+6)*10)/10;s.cd=Math.round((s.cd+15)*10)/10}
+ if(gearSet('loan')>=2){s.spd+=15;s.pc.mp+=.1}
+ if(P.pqN>0)s.pc.atk+=.03*P.pqN}}
+// Huyết Nha 4 món: chí mạng chồng tầng Tấn Công
+{const _hb=hitBoar;hitBoar=function(dmg,o={}){_hb(dmg,o);if(SG||!o.crit||o.dot||gearSet('huyet')<4)return;const n=P.pqN||0;P.pqT=6;if(n<5){P.pqN=n+1;refreshStats();if(n===4)floats.push({x:P.x,y:P.y-170,t:1,s:'Phá Quân!',c:'#ff6a5a'})}}}
+function updateGear(dt){if(P.hqCd>0)P.hqCd-=dt;if(P.hqT>0)P.hqT-=dt;if(P.loT>0)P.loT-=dt;if(P.pqT>0&&((P.pqT-=dt)<=0||gearSet('huyet')<4)){P.pqT=0;P.pqN=0;refreshStats()}}
+function boVo(){if(gearSet('hac')<4||P.hqCd>0||P.ko>0)return;P.hqCd=45;P.hqT=5;floats.push({x:P.x,y:P.y-190,t:1.2,s:'Hắc Thiết hộ thể!',c:'#c8d8f0'});SFX.play('perfect')}   // gọi khi khiên linh khí vỡ (khien.js)
+// Thợ Rèn bán đồ Hạ Phẩm bộ Lang Bì
+const SMITH_BUY=GEARS.filter(it=>it.gear.q===0&&it.gear.set==='lang');
 // nhãn ô trang bị
 {const L=['Áo','Quần','Vũ khí','Găng','Giày','Pháp khí','Phi hành','Bảo mệnh'];document.querySelectorAll('#cpChar .slot').forEach(d=>d.dataset.lbl=L[+d.dataset.slot])}

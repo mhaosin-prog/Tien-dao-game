@@ -104,6 +104,7 @@ function syncWeapon(){P.weapon=null;{const it=EQUIP[2]&&ITEMS[EQUIP[2]];if(it&&i
   if(it.phu&&PH_THROW[it.phu.k]){const id=sel.id;closeInfo();close();if(!phDang()||phDang().id!==id){if(phDang()){phThu('');PH_CD.t=0}if(usePhu(id))P.phc.slot=-1}return}   // phù quăng: đóng nhẫn, niệm rồi cầm trong tay
   if(it.use){if(it.lo||it.forge||it.phuan||it.tranb?takeOutFurnace(sel.id):it.kdt?kdLearn(sel.id):it.pdt?pdLearn(sel.id):it.trdo?trLearn(sel.id):it.profBook?learnProf(sel.id):it.learn?(it.kp?learnKP(sel.id):learnTP(sel.id)):usePill(sel.id)){invTake(sel.id,1);closeInfo();renderBag()}return}
   if(sel.from==='bag'){
+   if(it.gear&&GSETS.find(s=>s.k===it.gear.set).tc&&P.lv<13){toast('Trúc Cơ Kỳ mới mặc nổi '+it.name.split(' ·')[0]);return}
    const k=INV.findIndex(i=>i.id===sel.id);if(k<0)return;
    if(--INV[k].n<=0)INV.splice(k,1);
    const old=EQUIP[it.slot];if(old)addItem(old,k);   // ô đã có vũ khí thì thay, vũ khí cũ về lại đúng chỗ trong nhẫn

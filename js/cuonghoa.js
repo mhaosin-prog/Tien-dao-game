@@ -2,7 +2,7 @@
 // Độ bền: vũ khí mòn khi đánh trúng (20 đòn = 1 điểm), giáp mòn khi bị đánh (mỗi 3 lần, 2 món mất 1 điểm, lần lượt). Trên 30%: đủ chỉ số · 1–30%: còn 80% · 0: còn 40%, không bao giờ vỡ.
 // Cường hóa: Hạ tối đa 4 sao, Trung 6, Thượng 8, Cực 10. Từ sao thứ 7, thất bại trừ 1 sao (không xuống dưới 6). Mỗi lần hụt cộng 5% tích vận.
 // Mỗi sao: chỉ số chính dạng số và công binh khí +6%, chỉ số chính dạng % +3%. Mốc 3 · 6 · 9 sao: một dòng phụ +25% (mất sao dưới mốc thì tắt, lên lại thì bật đúng dòng cũ).
-const CH_MAX=[4,6,8,10],CH_P=[1,1,1,.8,.7,.6,.45,.35,.25,.15],CH_C=[2,3,4,6,8,10,14,18,24,30],CH_T={lang:1,hac:1.5,huyet:2},DB_MAX=[60,80,100,130],CH_V=10,CH_MOC=[3,6,9];
+const CH_MAX=[4,6,8,10],CH_P=[1,1,1,.8,.7,.6,.45,.35,.25,.15],CH_C=[2,3,4,6,8,10,14,18,24,30],CH_T={lang:1,hac:2.5,huyet:2.5,loan:2.5},DB_MAX=[60,80,100,130],CH_V=10,CH_MOC=[3,6,9];
 const gMax=g=>DB_MAX[g.q],gDur=g=>g.d===undefined?gMax(g):g.d,gDF=g=>{const r=gDur(g)/gMax(g);return r<=0?.4:r<=.3?.8:1};
 const dbCol=g=>{const r=gDur(g)/gMax(g);return r<=0?'#ff5a4a':r<=.3?'#ffcf5a':'#7fe0a0'};
 function gStar(g,k){const e=g.e||0;if(k===g.mk)return 1+e*(gIsP(k)?.03:.06);let m=1;for(const x of CH_MOC)if(e>=x&&g.b&&g.b[x]===k)m+=.25;return m}
@@ -73,7 +73,7 @@ function chRender(){
   L.querySelectorAll('.cht').forEach(b=>b.onclick=()=>{const k=b.dataset.id;CHS.last=k;CHS.melt[k]=Math.min(invN(k),(CHS.melt[k]||0)+1);chRender()});
   if(l){cq('chAll').onclick=()=>{CHS.melt[l]=invN(l);chRender()};cq('chLess').onclick=()=>{delete CHS.melt[l];CHS.last=null;chRender()}}
   cq('chGo').onclick=()=>{if(!n)return;if(!invN('ch-thach')&&INV.length>=INV_CAP&&!Object.keys(CHS.melt).some(k=>CHS.melt[k]>=invN(k))){toast('Nhẫn trữ vật đã đầy');return}for(const k in CHS.melt)if(CHS.melt[k])invTake(k,CHS.melt[k]);invPut('ch-thach',n);CHS.melt={};CHS.last=null;khiExp(1);SFX.play('perfect');toast('Nung được '+n+' Cường Hóa Thạch');chRender()};L.scrollTop=y;return}
- L.innerHTML=A.length?'<div class="chg">'+A.map(id=>gTile(id,id===CHS.id||id===CHS.to,W.includes(id))).join('')+'</div>':'<div class="chn">Bạn chưa có trang bị nào. Thợ Rèn có bán bộ Lang Bì và Hắc Thiết.</div>';
+ L.innerHTML=A.length?'<div class="chg">'+A.map(id=>gTile(id,id===CHS.id||id===CHS.to,W.includes(id))).join('')+'</div>':'<div class="chn">Bạn chưa có trang bị nào. Thợ Rèn có bán bộ Lang Bì.</div>';
  L.querySelectorAll('.cht').forEach(b=>b.onclick=()=>{const k=b.dataset.id;if(CHS.t==='heir'&&CHS.id&&k!==CHS.id&&ITEMS[k].gear.p===ITEMS[CHS.id].gear.p&&(ITEMS[CHS.id].gear.e||0)>1)CHS.to=k;else{CHS.id=k;CHS.to=null}CHS.res=null;SFX.play('step');chRender()});L.scrollTop=y;
  if(!CHS.id){R.innerHTML='';return}const it=ITEMS[CHS.id],g=it.gear,e=g.e||0,mx=CH_MAX[g.q],hd='<div class="chhd">'+cImg(CHS.id)+'<div><b style="color:'+PQ_COL[g.q]+'">'+it.name+'</b><span class="chst">'+gStars(e,mx)+'</span><small>Độ bền <i style="color:'+dbCol(g)+'">'+Math.ceil(gDur(g))+'/'+gMax(g)+'</i></small></div></div>';
  if(CHS.t==='up'){

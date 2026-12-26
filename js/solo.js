@@ -250,8 +250,7 @@ function duChiu(D,G,dt){const M=G.M,L=G.don.splice(0),b=D.b,S=D.s;let ne=0;
   SFX.play(h.nang?'hitH':'hurt');dust(P.x,P.y-2,h.nang?5:3,h.kx*60,0,50);shake(h.nang?3:1.4,.12);S.do=.25;
   const ba=P.ks&&KPD[P.ks.k]&&KPD[P.ks.k].ult;   // tuyệt kỹ: bá thể
   if(!ba)S.kb={x:h.kx,y:h.ky,t:.16,v:2*Math.min(80,h.kb*.65)/.16};
-  if(h.nang&&!ba&&S.nang<=0){S.nang=1.2;P.kx=P.ky=0;P.hurt=Math.max(P.hurt,.3*ccMul());P.atk=0;P.cq=0;P.cwin=0;P.rec=0;P.dash=0;P.ks=null}
-  if(gearSet('hac')>=4&&P.hp>0&&P.hp<ST.hp*.3&&!(P.gShCd>0)){P.gShCd=60;P.gShield=soR(ST.hp*.15);floats.push({x:P.x,y:P.y-170,t:1,s:'Hắc Thiết hộ thể!',c:'#c8d0e0'})}}
+  if(h.nang&&!ba&&S.nang<=0){S.nang=1.2;P.kx=P.ky=0;P.hurt=Math.max(P.hurt,.3*ccMul());P.atk=0;P.cq=0;P.cwin=0;P.rec=0;P.dash=0;P.ks=null}}
  if(P.hp<=0&&tpVM('cuu-chuyen')&&!(P.ccRev>0)){P.ccRev=D.free?300:999;P.hp=soR(ST.hp*.3);banner.s='Cửu Chuyển · Hồi Sinh';banner.t=2.5;SFX.play('grand');spark(P.x,P.y-60,'#ff9a6a',20,120,1,40)}
  for(const k in G1){const o=G1[k];duGhi(D.doi,k,o.d,o.cm);guiD(D,'h',k,soR(o.d),o.cm?1:0,soR(P.hp),o.do)}
  if(!ne&&(vach||dat)){M.stun=M.slow=M.phuStk=M.par=M.frz=0;M.burn=M.kdot=null}
