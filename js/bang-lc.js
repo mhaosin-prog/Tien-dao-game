@@ -16,7 +16,7 @@ function lcRender(){
   '<div class="lcst"><div><small>Tu hành</small><b>'+x(rootSpd(r))+'</b></div><div><small>Cảm ứng</small><b>'+Math.round(pcAvg(r))+'%</b></div><div><small>Linh Khí</small><b>×'+n+'</b></div></div>'+
   '<div class="lcels'+(n>6?' many':'')+'">'+r.el.map(k=>{const p=rootPc(k),g=gradeOf(p),op=n<=2||lcOpenK===k;
    return '<div class="lce'+(op?' op':'')+'" data-k="'+k+'" style="--c:'+ELI[k].c+'"><img src="'+withVer('assets/elements/'+k+'.png')+'" alt=""><span class="nm">'+ELI[k].n+'</span><span class="br"><i style="width:'+p+'%"></i><u style="left:25%"></u><u style="left:50%"></u><u style="left:75%"></u></span><span class="gr" style="color:'+g.c+'">'+g.n+'</span><b>'+p+'%</b>'+
-    (op?'<p>Sức mạnh '+x(pcPow(p))+' · hấp thu linh khí '+p+'%<br>'+EL_INFO[k]+'</p>':'')+'</div>'}).join('')+'</div>'+
+    (op?'<p>Sức mạnh '+x(pcPow(p))+' · hấp thu linh khí '+p+'%<br>'+EL_INFO[k]+(typeof nhGioi==='function'?nhGioi(k):'')+'</p>':'')+'</div>'}).join('')+'</div>'+
   '<div class="lclaw'+(P.law?' on':'')+'">'+(P.law?'<img src="'+withVer('assets/elements/vo.png')+'" alt=""><div><b>Quy Tắc · Vô</b><small>Hư Vô Pháp Tắc: xuyên phòng thủ, Thôn Phệ, phản đòn, dịch chuyển, tàng hình.</small></div>':'<i>?</i><div><b>Quy Tắc</b><small>Chưa giác ngộ</small></div>')+'</div>'}
 function lcOpen(){if(!started||!lcP.hidden)return;charPanel.close();toastEl.style.opacity=0;lcOpenK=null;lcP.hidden=false;lcRender();kmRender()}
 function lcClose(){lcP.hidden=true}

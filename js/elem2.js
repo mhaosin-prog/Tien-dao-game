@@ -17,7 +17,7 @@ let ES2={cd:{},prevS:false,told:0},E2=[];let AIM=null;
 const exOwn=k=>P.lv>=7&&k!=='vo'&&elOwn(k);
 let EPK=null;   // thuộc tính của chiêu đang gây sát thương (để nhân theo % cảm ứng)
 const E2_EL={blade:'kim',wave:'thuy',fball:'hoa',patch:'hoa',spike:'tho',vine:'moc',storm:'loi',field:'bang',holy:'quang',abyss:'am'};
-const stealthOn=()=>!(typeof LTS!=='undefined'&&LTS.o)&&(!!(EL.vo&&P.lv>=7&&!(ES.reveal>0))||(typeof phuHid==='function'&&phuHid()));
+const stealthOn=()=>!(typeof LTS!=='undefined'&&LTS.o)&&(!!P.hvb||!!(EL.vo&&P.lv>=7&&!(ES.reveal>0))||(typeof phuHid==='function'&&phuHid()));
 function elReveal(){if(EL.vo&&P.lv>=7)ES.reveal=3}
 function fx2(k,row,f,x,y,s,a=1,rot=0,flip=false){const img=EL2_FX[k];if(!img.complete||a<=0)return;
  ctx.save();ctx.globalAlpha=Math.min(1,a);if(k==='am')ctx.globalCompositeOperation='multiply';else if(!EL2_SOLID[k])ctx.globalCompositeOperation='lighter';ctx.translate(x,y);if(rot)ctx.rotate(rot);if(flip)ctx.scale(-1,1);
@@ -57,13 +57,14 @@ function aimUpdate(a){
 }
 // chạm nhanh: bật/tắt như cũ; giữ ≥0,24 giây hoặc kéo: ngắm, thả tay: tung chiêu
 function elPress(k,b,e){
+ if(k==='vo'&&P.lv>12){hvBam(b,e);return}   // Trúc Cơ: giữ để bước vào hư không (ngung-hinh.js)
  if(!exOwn(k)){elToggle(k);return}
  try{b.setPointerCapture(e.pointerId)}catch(_){}
  const p={k,id:e.pointerId,x:e.clientX,y:e.clientY,on:0,dx:0,dy:0,len:0};AIM=p;
  p.tm=setTimeout(()=>{if(AIM===p){p.on=1;b.classList.add('aim')}},240);
  const off=()=>{clearTimeout(p.tm);b.removeEventListener('pointermove',mv);b.removeEventListener('pointerup',up);b.removeEventListener('pointercancel',cc);b.classList.remove('aim')};
  const mv=ev=>{if(ev.pointerId!==p.id)return;p.dx=ev.clientX-p.x;p.dy=ev.clientY-p.y;p.len=Math.hypot(p.dx,p.dy);if(p.len>22&&!p.on){p.on=1;b.classList.add('aim')}};
- const up=ev=>{if(ev.pointerId!==p.id)return;off();if(AIM!==p)return;AIM=null;if(p.on)cast2(k,p);else elToggle(k)};
+ const up=ev=>{if(ev.pointerId!==p.id)return;off();if(AIM!==p)return;AIM=null;if(p.on){if(!(p.tu>=1&&nhTung(k,p)))cast2(k,p)}else elToggle(k)};
  const cc=ev=>{if(ev.pointerId!==p.id)return;off();if(AIM===p)AIM=null};
  b.addEventListener('pointermove',mv);b.addEventListener('pointerup',up);b.addEventListener('pointercancel',cc);
 }

@@ -982,3 +982,5 @@ body:not(.playing) #lcBtn,body.rootlock #lcBtn{display:none}
 #ctxB.low{top:calc(78px + env(safe-area-inset-top,0px))}#ctxB.many.low{max-height:calc(100vh - 216px)}
 #lds .ldkhoa{margin:auto;display:flex;flex-direction:column;align-items:center;gap:.7cqw;text-align:center;color:#6a4a24}
 #lds .ldkhoa b{font-size:clamp(26px,5cqw,46px);line-height:1.1}#lds .ldkhoa span{font-weight:900;font-size:clamp(13px,2.1cqw,19px)}#lds .ldkhoa small{font-size:clamp(10.5px,1.45cqw,14px);max-width:80%}
+.elb.nhs::after{content:'';position:absolute;right:2px;top:2px;width:9px;height:9px;border-radius:50%;background:#fff;box-shadow:0 0 6px 2px var(--c);pointer-events:none}
+.elb.nh{box-shadow:0 0 0 3px #fff,0 0 16px 5px var(--c)!important}
