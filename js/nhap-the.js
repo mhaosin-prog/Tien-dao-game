@@ -4,28 +4,29 @@
 const NTH={loi:1},NT_LE=1.45,NT_GIANG=[.62,.9,1.18];   // nghi lễ dài bao lâu · lúc ba đạo lôi giáng
 const NTI={loi:loadImg('fx/loi.webp'),set:loadImg('fx/nt-loi.webp'),may:loadImg('fx/loic2.webp')};
 const NTS={toi:0,den:0,chop:0,may:[],set:[],vet:[],nut:[],mua:[],bong:[],sw:0,lan:0,ck:0};P.nhG=0;
-const ntOn=k=>!SG&&!!NH&&NH.k===k&&P.ko<=0,ntDi=()=>ntOn('loi')&&NH.t>NT_LE?1.15:1;
-function ntMo(k){P.nhG=NT_LE;P.atk=0;P.ks=null;P.dash=0;P.run=false;NH.n=0;NH.cd=NT_LE+1.6;NTS.vet.length=0;banner.s=NHD[k][0];banner.t=2.4;SFX.play('voidOpen');
+const NTM={tim:['rgba(120,60,255,.28)','rgba(172,110,255,.75)','#fbf4ff'],do:['rgba(255,60,20,.32)','rgba(255,120,50,.8)','#fff2d0'],vang:['rgba(255,180,30,.3)','rgba(255,215,90,.8)','#fffbe6']};NTM.m=NTM.tim;   // màu tia: Dung Linh đổi sang đỏ hoặc vàng
+const ntOn=k=>!SG&&!!NH&&(NH.k===k||NH.k2===k)&&P.ko<=0,ntDi=()=>ntOn('loi')&&NH.t>NT_LE?1.15:1;
+function ntMo0(k){return ntMo_goc(k)}
+function ntMo(k){P.nhG=NT_LE;P.atk=0;P.ks=null;P.dash=0;P.run=false;NH.n=0;NH.cd=NT_LE+1.6;NTS.vet.length=0;banner.s=dlTen(k);banner.t=2.4;SFX.play('voidOpen');
  // mây từ bốn phía kéo về
  if(k==='loi')NTS.may=Array.from({length:9},(_,i)=>{const a=i/9*6.283+Math.random()*.5;return {a,r:520+Math.random()*180,r1:i<3?26+i*16:70+Math.random()*95,s:i<3?250:170+Math.random()*90,h:248+Math.random()*34,p:Math.random()*6,v:.05+Math.random()*.08}});
  return true}
 // tia sét gãy khúc: quầng tím, thân tím sáng, lõi trắng
 function ntTia(x0,y0,x1,y1,w=1,amp=.16,nhanh=0){const L=Math.hypot(x1-x0,y1-y0),n=Math.max(3,Math.min(14,L/20|0)),nx=-(y1-y0)/L,ny=(x1-x0)/L,Q=[[x0,y0]];for(let i=1;i<n;i++){const u=i/n,d=(Math.random()-.5)*2*amp*L*Math.min(1,28/L*2.2)*(1-.3*u);Q.push([x0+(x1-x0)*u+nx*d,y0+(y1-y0)*u+ny*d])}Q.push([x1,y1]);
- for(const [lw,c] of [[11*w,'rgba(120,60,255,.28)'],[5*w,'rgba(172,110,255,.75)'],[1.9*w,'#fbf4ff']]){ctx.strokeStyle=c;ctx.lineWidth=lw;ctx.beginPath();ctx.moveTo(Q[0][0],Q[0][1]);for(const q of Q)ctx.lineTo(q[0],q[1]);ctx.stroke()}
+ for(const [lw,c] of [[11*w,NTM.m[0]],[5*w,NTM.m[1]],[1.9*w,NTM.m[2]]]){ctx.strokeStyle=c;ctx.lineWidth=lw;ctx.beginPath();ctx.moveTo(Q[0][0],Q[0][1]);for(const q of Q)ctx.lineTo(q[0],q[1]);ctx.stroke()}
  if(nhanh)for(let i=2;i<Q.length-1;i+=2)if(Math.random()<nhanh){const a=Math.atan2(y1-y0,x1-x0)+(Math.random()-.5)*1.9,l=18+Math.random()*46*w;ntTia(Q[i][0],Q[i][1],Q[i][0]+Math.cos(a)*l,Q[i][1]+Math.sin(a)*l,w*.45,.2)}}
 function ntSet(x,y,co,nho){NTS.set.push({x,y,co,t:0,L:nho?.34:.46,f:Math.random()<.5});NTS.chop=Math.max(NTS.chop,nho?.3:.55+.3*co);NTS.nut.push({x,y,t:0,L:nho?1.6:5,s:(nho?120:170)*co});if(NTS.nut.length>8)NTS.nut.shift();
  kpBurst('loi'in KPG?'loi':'dien',x,y-16,nho?14:26,300,{r:40});spark(x,y-14,'#d8b8ff',nho?10:20,190,.7,70);kpWave(x,y-4,(nho?110:170)*co,'#a878ff',{lw:nho?7:12});shake(nho?3:4+3*co,.25);SFX.play(nho?'hitH':'voidBurst')}
 function ntLoiTick(N,dt){const S=NTS;
- if(N.t<NT_LE){P.safe=Math.max(P.safe||0,.15);P.dir='down';while(N.n<3&&N.t>=NT_GIANG[N.n]){N.n++;ntSet(P.x,P.y,.75+.22*N.n);if(N.n===3){for(const b of BOARS)if(b.st!=='dead'&&inOval(b,P.x,P.y,170)){S.sw=1;nhDanh(b,.8,{kb:60,heavy:1,stun:.5});S.sw=0}}}return}
- if(N.cd<=0){const b=nhGan(P.x,P.y,400);if(b){N.cd=3;N.act=.3;ntSet(b.x,b.y,1.05,1);S.sw=1;nhDanh(b,.6,{kb:8,heavy:1,stun:.35});S.sw=0}}
+ if(N.cd<=0){const b=nhGan(P.x,P.y,400);if(b){N.cd=3;N.act=.3;ntSet(b.x,b.y,1.05,1);S.sw=1;nhDanh(b,.6,{kb:8,heavy:1,stun:.35},'loi');S.sw=0}}
  if(P.moving&&!P.fly){const v=S.vet[S.vet.length-1];if(!v||Math.hypot(v[0]-P.x,v[1]-P.y)>16)S.vet.push([P.x+(Math.random()-.5)*14,P.y-3+(Math.random()-.5)*8,P.t])}}
 // đòn đánh trúng: giật thêm, lan hai con
-for(const _ of [hitBoar])hitBoar=function(d,o={}){const b=B,h0=b&&b.hp;_(d,o);if(SG||DU||NTS.sw||!b||!ntOn('loi')||NH.t<NT_LE||o.dot||o._nh||!(b.hp<h0)||NTS.lan>t0)return;NTS.lan=t0+.12;
- const x=b.x,y=b.y,k=b.sc||1;NTS.sw=1;try{const L=[[P.x,P.y-62],[x,y-40*k]];if(b.st!=='dead')nhDanh(b,.15,{kb:2});let c=b;const da=[b];for(let i=0;i<2;i++){let g=null,m=190;for(const q of BOARS){if(q.st==='dead'||q.hid||da.includes(q))continue;const e=Math.hypot(q.x-c.x,q.y-c.y);if(e<m){m=e;g=q}}if(!g)break;da.push(g);L.push([g.x,g.y-40*(g.sc||1)]);nhDanh(g,.15,{kb:3,stun:.15});c=g}
+for(const _ of [hitBoar])hitBoar=function(d,o={}){const b=B,h0=b&&b.hp;_(d,o);if(SG||DU||NTS.sw||NVS.sw||!b||!ntOn('loi')||NH.t<NT_LE||o.dot||o._nh||!(b.hp<h0)||NTS.lan>t0)return;NTS.lan=t0+.12;
+ const x=b.x,y=b.y,k=b.sc||1;NTS.sw=1;try{const L=[[P.x,P.y-62],[x,y-40*k]];if(b.st!=='dead')nhDanh(b,.15,{kb:2},'loi');let c=b;const da=[b];for(let i=0;i<2;i++){let g=null,m=190;for(const q of BOARS){if(q.st==='dead'||q.hid||da.includes(q))continue;const e=Math.hypot(q.x-c.x,q.y-c.y);if(e<m){m=e;g=q}}if(!g)break;da.push(g);L.push([g.x,g.y-40*(g.sc||1)]);nhDanh(g,.15,{kb:3,stun:.15},'loi');c=g}
   NTS.day={L,t:.2};kpBurst('dien',x,y-40*k,12,260,{r:26})}finally{NTS.sw=0;B=b}};
 {const _=updateMinimap;updateMinimap=function(dt){if(!SG)ntTick(dt);_(dt)}}
 function ntTick(dt){const S=NTS,on=ntOn('loi')&&FIGHT();if(P.nhG>0)P.nhG=!SG&&NH&&P.ko<=0&&FIGHT()?P.nhG-dt:0;
- const D=on?NH.t<NT_LE?.66:.36:0;S.toi+=(D-S.toi)*Math.min(1,dt*(on?3.4:2));if(!on)S.toi=Math.max(0,S.toi-dt*.12);if(S.chop>0)S.chop-=dt*4.5;if(S.day&&(S.day.t-=dt)<=0)S.day=null;
+ const D=on?(NH.t<NT_LE?.66:.36)*(NH.k2?.55:NH.thuan?1.3:1):0;S.toi+=(D-S.toi)*Math.min(1,dt*(on?3.4:2));if(!on)S.toi=Math.max(0,S.toi-dt*.12);if(S.chop>0)S.chop-=dt*4.5;if(S.day&&(S.day.t-=dt)<=0)S.day=null;
  for(let i=S.set.length-1;i>=0;i--)if((S.set[i].t+=dt)>S.set[i].L)S.set.splice(i,1);for(let i=S.nut.length-1;i>=0;i--)if((S.nut[i].t+=dt)>S.nut[i].L)S.nut.splice(i,1);while(S.vet.length&&P.t-S.vet[0][2]>.7)S.vet.shift();
  if(on&&P.moving){S.bt=(S.bt||0)-dt;if(S.bt<=0){S.bt=.07;S.bong.push([P.x,P.y,P.dir,0]);if(S.bong.length>4)S.bong.shift()}}for(let i=S.bong.length-1;i>=0;i--)if((S.bong[i][3]+=dt)>.3)S.bong.splice(i,1);
  if(!on&&!S.toi){S.may.length=0;S.mua.length=0}}

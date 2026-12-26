@@ -8,44 +8,39 @@ const NHD={kim:['Vạn Kiếm Nhập Thể','vạn kiếm giáng xuống nhập 
  tho:['Hậu Thổ Nhập Thể','đá núi bay lên ghép thành giáp, giảm 30% sát thương nhận vào. Cứ 3 đòn trúng lại một lần địa chấn'],loi:['Lôi Đình Nhập Thể','mây sét tụ lại, ba đạo lôi đình giáng xuống người. Chạy nhanh hơn 15%, đòn đánh trúng giật thêm 15% Tấn Công và lan sang hai con gần đó, cứ 3 giây trời giáng sét vào yêu thú gần nhất'],
  bang:['Huyền Băng Nhập Thể','đất quanh người đóng băng, yêu thú đứng trong đó 1,8 giây thì bị đông cứng'],quang:['Thánh Quang Nhập Thể','cột sáng từ trời chiếu xuống. Cứ 3 giây lóe sáng: yêu thú lóa mắt, mình sạch độc, lửa, lưới, choáng'],am:['U Ảnh Nhập Thể','nhật thực che trời, bóng tối nhập thân. Bóng đánh theo từng đòn, sát thương 30%'],vo:['Hư Vô Bộ','']};
 const nhMp=()=>Math.round(1500*SER[P.lv]/170*tpElCost()),hvTon=()=>Math.round(4000*SER[P.lv]/170);   // Linh Khí: một lần ngưng hình · mỗi giây trong hư không
-const nhGioi=k=>P.lv<13||!NHD[k]?'':'<br><b>'+(k==='vo'?'Hư Vô Bộ</b> (giữ 1 giây): bước vào hư không, đứng yên trong đó, không ai thấy, không gì chạm tới, tốn '+hvTon().toLocaleString('vi-VN')+' Linh Khí mỗi giây. Đánh, dùng chiêu hoặc chạm lại biểu tượng thì bước ra; cạn Linh Khí thì bị đẩy ra':NHD[k][0]+'</b> (giữ đầy 1 giây rồi thả): '+NHD[k][1]+'. Tốn '+nhMp().toLocaleString('vi-VN')+' Linh Khí để bật, rồi cháy '+Math.round(nhMp()*1.5).toLocaleString('vi-VN')+' mỗi giây cho tới khi chạm lại biểu tượng hoặc cạn Linh Khí. Tan xong hồi '+NH_CD+' giây');
+const nhGioi=k=>P.lv<13||!NHD[k]?'':'<br><b>'+(k==='vo'?'Hư Vô Bộ</b> (giữ 1 giây): bước vào hư không, đứng yên trong đó, không ai thấy, không gì chạm tới, tốn '+hvTon().toLocaleString('vi-VN')+' Linh Khí mỗi giây. Đánh, dùng chiêu hoặc chạm lại biểu tượng thì bước ra; cạn Linh Khí thì bị đẩy ra'+tpGioi():NHD[k][0]+'</b> (giữ đầy 1 giây rồi thả): '+NHD[k][1]+'. Tốn '+nhMp().toLocaleString('vi-VN')+' Linh Khí để bật, rồi cháy '+Math.round(nhMp()*1.5).toLocaleString('vi-VN')+' mỗi giây cho tới khi chạm lại biểu tượng hoặc cạn Linh Khí. Tan xong hồi '+NH_CD+' giây'+dlGioi(k));
 let NH=null;const NHC={},NHF=[],NHQ=[],NHS={sw:0,noi:0};P.hvb=0;P.hvCd=0;
 const hkIm=loadImg('fx/hu-khong.webp');
-const nhCo=k=>P.lv>12&&!DU&&!SG&&FIGHT()&&P.ko<=0&&!(NHC[k]>0)&&P.mp>=nhMp()&&!!NHD[k]&&k!=='vo'&&!(P.nhG>0)&&!(NH&&NH.k===k);
+const nhCo=k=>P.lv>12&&!DU&&!SG&&FIGHT()&&P.ko<=0&&!(NHC[k]>0)&&P.mp>=nhMp()&&!!NHD[k]&&k!=='vo'&&!(P.nhG>0)&&(!NH||(NH.k!==k&&NH.k2!==k)||dlThuanCo(k));
 const nhGan=(x,y,r,bo)=>{let o=null,m=r;for(const b of BOARS){if(b.st==='dead'||b.hid||b===bo)continue;const d=Math.hypot(b.x-x,b.y-y);if(d<m){m=d;o=b}}return o};
-const nhDanh=(b,m,o)=>{EPK=NH?NH.k:null;try{return exHit(b,m,o)}finally{EPK=null}};
-function nhTung(k,a){if(!nhCo(k))return false;if(P.hvS)return true;if(P.hvb)hvRa('danh');aimUpdate(a);if(NH)nhTan();P.mp-=nhMp();setMed(0);elReveal();
+const nhDanh=(b,m,o,k)=>{EPK=k||(NH?NH.k:null);try{return exHit(b,m*dlHs(),o)}finally{EPK=null}};
+function nhTung(k,a){if(!nhCo(k))return false;if(P.hvS)return true;if(P.hvb)hvRa('danh');aimUpdate(a);if(NH&&dlDuoc()){dlHoa(k);return true}if(NH)nhTan();P.mp-=nhMp();setMed(0);elReveal();
  NH={k,t:0,T:99,s:scene,act:0,cd:.7,n:0,x:P.x,y:P.y};
  return ntMo(k)}
-function nhTan(){if(NH)NHC[NH.k]=NH_CD;NH=null}
+function nhTan(){if(NH){NHC[NH.k]=NH_CD;if(NH.k2)NHC[NH.k2]=NH_CD}NH=null}
 // chạm lại biểu tượng: thu linh dịch về
-function nhThu(k){if(!NH||NH.k!==k||SG)return false;if(NH.t<NT_LE)return true;nhTan();SFX.play('swing',.5);return true}
+function nhThu(k){if(!NH||NH.k!==k&&NH.k2!==k||SG)return false;if(NH.t<NT_LE)return true;nhTan();SFX.play('swing',.5);return true}
 function nhTick(dt){
  for(const k in NHC)if(NHC[k]>0)NHC[k]-=dt;for(let i=NHF.length-1;i>=0;i--)if((NHF[i].t+=dt)>.45)NHF.splice(i,1);
- if(AIM&&AIM.on&&AIM.k!=='vo'){if(nhCo(AIM.k)){const c=AIM.tu||0;AIM.tu=Math.min(1,c+dt/NH_TU);if(c<1&&AIM.tu>=1){SFX.play('perfect');floats.push({x:P.x,y:P.y-185,t:1.1,s:NHD[AIM.k][0],c:ELI[AIM.k].c,big:1})}}else AIM.tu=0}
+ if(AIM&&AIM.on&&AIM.k!=='vo'){if(nhCo(AIM.k)){const c=AIM.tu||0;AIM.tu=Math.min(1,c+dt/NH_TU);if(c<1&&AIM.tu>=1){SFX.play('perfect');floats.push({x:P.x,y:P.y-185,t:1.1,s:dlTen(AIM.k),c:ELI[AIM.k].c,big:1})}}else AIM.tu=0}
  if(P.lv>12&&P.root&&!P.nhBiet&&started&&!P.lock&&FIGHT()&&!DU){P.nhBiet=1;toast(elOwn('vo')?'Trúc Cơ: giữ biểu tượng Vô 1 giây để bước vào hư không. Các linh căn khác giữ đầy 1 giây rồi thả thì linh dịch nhập thể':'Trúc Cơ: linh dịch đã nhập được vào thân. Giữ biểu tượng linh căn đầy 1 giây rồi thả để bật, chạm lại để thu về')}
  if(!NH)return;const N=NH,k=N.k;if(DU||P.ko>0||!FIGHT()||scene!==N.s||P.lv<13||(N.t+=dt)<0){nhTan();return}
- if(N.t>NT_LE){const h=nhMp()*1.5;P.mp=Math.max(0,P.mp-h*dt);N.T=N.t+P.mp/h;if(P.mp<=0){floats.push({x:P.x,y:P.y-172,t:1.4,s:'Cạn Linh Khí, linh dịch tan!',c:ELI[k].c,big:1});nhTan();return}if(N.T-N.t<5&&!N.bao){N.bao=1;floats.push({x:P.x,y:P.y-172,t:1.3,s:'Linh Khí sắp cạn!',c:'#ffb0a0'})}else if(N.T-N.t>8)N.bao=0}
+ if(N.t>NT_LE){const h=nhMp()*(NH.k2||NH.thuan?3:1.5);P.mp=Math.max(0,P.mp-h*dt);N.T=N.t+P.mp/h;if(P.mp<=0){floats.push({x:P.x,y:P.y-172,t:1.4,s:'Cạn Linh Khí, linh dịch tan!',c:ELI[k].c,big:1});nhTan();return}if(N.T-N.t<5&&!N.bao){N.bao=1;floats.push({x:P.x,y:P.y-172,t:1.3,s:'Linh Khí sắp cạn!',c:'#ffb0a0'})}else if(N.T-N.t>8)N.bao=0}
  if(N.act>0)N.act-=dt;N.cd-=dt;
- if(k==='loi')ntLoiTick(N,dt);else nvTick(N,dt)}
+ dhNhip(N,dt)}
 // ảnh phân thân đánh theo
-for(const _ of [hitBoar])hitBoar=function(d,o={}){const b=B,h0=b&&b.hp;_(d,o);if(SG||DU||!NH||NH.k!=='am'||!b||o.dot||o._nh||!(b.hp<h0)||NHQ.length>5)return;NHQ.push({b,d:Math.max(1,Math.round((h0-b.hp)*.3*elPow('am'))),t:.14})};
+for(const _ of [hitBoar])hitBoar=function(d,o={}){const b=B,h0=b&&b.hp;_(d,o);if(SG||DU||!ntOn('am')||NH.t<NT_LE||!b||o.dot||o._nh||NTS.sw||NVS.sw||!(b.hp<h0)||NHQ.length>5)return;NHQ.push({b,d:Math.max(1,Math.round((h0-b.hp)*.3*dlHs()*elPow('am'))),t:.14})};
 function nhTheo(dt){for(let i=NHQ.length-1;i>=0;i--){const q=NHQ[i];if((q.t-=dt)>0)continue;NHQ.splice(i,1);if(q.b.st==='dead'||!BOARS.includes(q.b))continue;const pb=B;B=q.b;hitBoar(q.d,{raw:1,_nh:1,kb:3,stop:.01});B=pb;if(NH){NH.act=.22;NH.tg=[q.b.x,q.b.y-40]}}}
 // thủy giao đỡ sát thương trước khiên linh khí
-for(const _ of [khDo])khDo=function(d){if(SG||!NH||NH.k!=='thuy'||!(NH.hp>0)||!(d>0))return _(d);const x=Math.min(NH.hp,d);NH.hp-=x;NHS.do=1;floats.push({x:P.x-26,y:P.y-126,t:.8,s:'Thủy thuẫn -'+Math.round(x),c:'#8fd8ff'});if(NH.hp<=0){floats.push({x:P.x,y:P.y-172,t:1.1,s:'Thủy thuẫn vỡ!',c:'#8fd8ff'})}return d-x>.5?_(d-x):0};
-// nham khôi: yêu thú quanh nó tưởng đó là người chơi. Trạng thái xấu trúng nó thì không dính sang mình
-const nhMoi=x=>!SG&&!DU&&!NHS.sw&&!(typeof LTS!=='undefined'&&LTS.o)&&NH&&NH.k==='tho'&&NH.hp>0&&NH.s===scene&&Math.hypot(x.x-NH.x,x.y-NH.y)<430;
-const nhDoi=(fn,x)=>function(...a){const c=x();if(!c||!nhMoi(c))return fn(...a);const S={};for(const k of ['x','y','webT','mezT','slT','dots','moving','kx','ky','hurt'])S[k]=P[k];NHS.sw=1;P.x=NH.x;P.y=NH.y;P.hurt=0;try{return fn(...a)}finally{Object.assign(P,S);NHS.sw=0}};
-updateBoar=nhDoi(updateBoar,()=>B);updateWolves=nhDoi(updateWolves,()=>P);
+for(const _ of [khDo])khDo=function(d){if(SG||!ntOn('thuy')||!(NH.hp>0)||!(d>0))return _(d);const x=Math.min(NH.hp,d);NH.hp-=x;NHS.do=1;floats.push({x:P.x-26,y:P.y-126,t:.8,s:'Thủy thuẫn -'+Math.round(x),c:'#8fd8ff'});if(NH.hp<=0){floats.push({x:P.x,y:P.y-172,t:1.1,s:'Thủy thuẫn vỡ!',c:'#8fd8ff'})}return d-x>.5?_(d-x):0};
 for(const _ of [hurtPlayer])hurtPlayer=function(d,x,y){
  if(SG||DU)return _(d,x,y);
- if(NHS.sw){if(NH&&!(NH.im>t0)){NH.im=t0+.25;const m=Math.max(1,Math.round(d));NH.hp-=m;NH.act=.25;floats.push({x:NH.x+(Math.random()-.5)*30,y:NH.y-150,t:.7,s:'-'+m,c:'#e8c890'});SFX.play('hit');dust(NH.x,NH.y,4,0,0,60,.8);if(NH.hp<=0){SFX.play('shatter');shake(4,.2);nhTan()}}return}
  if(P.hvb)return;
- if(NH&&NH.k==='bang'&&NH.cd<=0&&B&&FIGHT()&&P.ko<=0&&!(P.safe>0)&&!(P.hurt>0)&&!dashInv()){NH.cd=5;NH.act=.35;SFX.play('shatter');kpBurst('bang',P.x,P.y-60,14,260,{r:50});floats.push({x:P.x,y:P.y-160,t:1,s:'Băng kính đỡ đòn!',c:'#bfeaff'});if(B.st!=='dead')kpFrz(B,2);return}
- NHS.do=0;const b=B;_(d,x,y);if(NHS.do&&b&&FIGHT()&&b.st!=='dead'&&!(NHS.qt>t0)&&Math.hypot(b.x-P.x,b.y-P.y)<220){NHS.qt=t0+.8;const N=NH;if(!N)NH={k:'thuy'};nhDanh(b,.6,{kb:50,heavy:1});NH=N;if(N)N.act=.35;fx1('thuy',1,b.x,b.y-30,190,.4)}B=b};
+ NHS.do=0;const b=B;_(d,x,y);if(NHS.do&&b&&FIGHT()&&b.st!=='dead'&&!(NHS.qt>t0)&&Math.hypot(b.x-P.x,b.y-P.y)<220){NHS.qt=t0+.8;NVS.sw=1;nhDanh(b,.6,{kb:50,heavy:1},'thuy');NVS.sw=0;fx1('thuy',1,b.x,b.y-30,190,.4)}B=b};
 // ===== Hư Vô Bộ =====
-function hvBam(btn,e){if(P.hvS)return;if(P.hvb){hvRa();return}const p={id:e.pointerId};try{btn.setPointerCapture(e.pointerId)}catch(_){}P.hvTu=.001;
- const xong=ev=>{if(ev.pointerId!==p.id)return;btn.removeEventListener('pointerup',xong);btn.removeEventListener('pointercancel',xong);const c=P.hvTu;P.hvTu=0;if(!P.hvb&&!p.vao&&ev.type==='pointerup'&&c>0&&c<.4)elToggle('vo')};P.hvP=p;btn.addEventListener('pointerup',xong);btn.addEventListener('pointercancel',xong)}
+function hvBam(btn,e){if(P.hvS)return;if(P.hvb){hvRa();return}const p={id:e.pointerId,x:e.clientX,y:e.clientY,dx:0,dy:0,len:0,keo:0};try{btn.setPointerCapture(e.pointerId)}catch(_){}P.hvTu=.001;
+ const mv=ev=>{if(ev.pointerId!==p.id||P.lv<15||P.hvb||P.hvS)return;p.dx=ev.clientX-p.x;p.dy=ev.clientY-p.y;p.len=Math.hypot(p.dx,p.dy);if(p.len>22&&!p.keo){p.keo=1;P.hvTu=0;TPK.ngam=p}};btn.addEventListener('pointermove',mv);
+ const xong=ev=>{if(ev.pointerId!==p.id)return;btn.removeEventListener('pointerup',xong);btn.removeEventListener('pointercancel',xong);btn.removeEventListener('pointermove',mv);if(TPK.ngam===p)TPK.ngam=null;if(p.keo){P.hvTu=0;if(ev.type==='pointerup')tpMo(p);return}const c=P.hvTu;P.hvTu=0;if(!P.hvb&&!p.vao&&ev.type==='pointerup'&&c>0&&c<.4)elToggle('vo')};P.hvP=p;btn.addEventListener('pointerup',xong);btn.addEventListener('pointercancel',xong)}
 function hvVao(){const no=s=>{toast(s);return 0};if(DU)return no('Đang quyết đấu, chưa bước vào hư không được');if(!FIGHT())return no('Nơi này yên ổn, không cần bước vào hư không');if(P.ko>0||P.lock||FD.to||P.hvS)return 0;if(P.hvCd>0)return no('Hư không còn chấn động, chờ '+Math.ceil(P.hvCd)+' giây');if(P.mp<hvTon())return no('Linh Khí không đủ, hư không không mở');
  return hvBuoc('vao')}
 // kieu: 0 bước ra thong thả, 'danh' xé hư không ra đòn ngay, 'im' hiện lại không động tác, 'day' cạn Linh Khí bị hất văng
@@ -59,7 +54,7 @@ function hvTick(dt){if(P.hvCd>0)P.hvCd-=dt;if(P.hvTu>0&&!P.hvb){P.hvTu+=dt;if(P.
 {const _=updateMinimap;updateMinimap=function(dt){if(!SG){hvDien(dt);hvTick(dt);nhTick(dt);nhTheo(dt)}_(dt)}}
 {const _=switchScene;switchScene=function(to){if(P.hvb)hvRa('im');P.hvS=null;HVR.length=0;HVA=0;NHQ.length=0;return _(to)}}
 // ===== vẽ: cột 0 đang ngưng, 1 đứng yên, 2 ra tay, 3 tan =====
-{const _=visObjs;visObjs=function(){const o=_();if(SG||!NH||!FIGHT())return o;const N=NH;if(N.k==='am')o.push({y:N.y,f:()=>{ctx.save();ctx.globalAlpha=.78*Math.min(1,Math.max(0,N.t-NT_LE)*4);ctx.filter='brightness(.16) contrast(1.1)';sprite(N.x,N.y,P.dir==='left',0,1,1);ctx.restore();if(N.act>0&&N.tg){ctx.save();ctx.strokeStyle='rgba(90,70,150,'+N.act*3+')';ctx.lineWidth=7;ctx.beginPath();ctx.moveTo(N.x,N.y-60);ctx.lineTo(N.tg[0],N.tg[1]);ctx.stroke();ctx.restore()}}});return o}}
+{const _=visObjs;visObjs=function(){const o=_();if(SG||!NH||!FIGHT())return o;const N=NH;if(N.k==='am'||N.k2==='am')o.push({y:N.y,f:()=>{ctx.save();ctx.globalAlpha=.78*Math.min(1,Math.max(0,N.t-NT_LE)*4);ctx.filter='brightness(.16) contrast(1.1)';sprite(N.x,N.y,P.dir==='left',0,1,1);ctx.restore();if(N.act>0&&N.tg){ctx.save();ctx.strokeStyle='rgba(90,70,150,'+N.act*3+')';ctx.lineWidth=7;ctx.beginPath();ctx.moveTo(N.x,N.y-60);ctx.lineTo(N.tg[0],N.tg[1]);ctx.stroke();ctx.restore()}}});return o}}
 // vòng tụ khi đang giữ, và thế giới nhìn từ trong hư không
 {const _=drawPickBar;drawPickBar=function(){_();if(SG)return;const u=AIM&&AIM.on&&AIM.tu>0?AIM.tu:P.hvTu>.18?P.hvTu:0;
  if(u>0){const c=AIM&&AIM.on?ELI[AIM.k].c:'#c9a0ff';ctx.save();ctx.lineWidth=6;ctx.strokeStyle='rgba(0,0,0,.45)';ctx.beginPath();ctx.arc(P.x,P.y-62,76,0,7);ctx.stroke();ctx.strokeStyle=u>=1?'#fff':c;ctx.shadowColor=c;ctx.shadowBlur=u>=1?18:8;ctx.beginPath();ctx.arc(P.x,P.y-62,76,-Math.PI/2,-Math.PI/2+u*6.2832);ctx.stroke();ctx.restore()}
