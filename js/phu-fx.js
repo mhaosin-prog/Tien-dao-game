@@ -56,7 +56,7 @@ function phHit(b,w,e,o={}){const pb=B;B=b;hitBoar(Math.max(1,Math.round(w.v*defM
 const phBig=p=>1+Math.min(1.1,.16*(p-1));   // phẩm cao thì hiệu ứng lớn hơn
 const phNut=(x,y,R,c,p)=>{if(p>1&&typeof tcSlam==='function')tcSlam(null,x,y,R,{nd:1,w:.02,c})};   // từ Nhị Phẩm (Trúc Cơ) phù nổ là nứt đất, vỡ đá
 // so tu vi lá phù với yêu thú: Luyện Khí tính theo tầng, từ Trúc Cơ tính theo tiểu cảnh giới
-const phLvN=(p,s)=>p<2?[3,6,9,12][s]:12+(p-2)*4+s+1,bLvN=b=>b.tc?13+(b.tg||0):b.lv||1;
+const phLvN=(p,s)=>p<2?[3,6,9,12][s]:12+(p-2)*4+s+1,bLvN=b=>b.tc?13+Math.min(3,ptKy(b)):b.lv||1;
 // giữ yêu thú D giây: ngang hoặc thấp hơn lá phù thì đủ giờ, mạnh hơn thì giãy ra sớm, hơn hẳn một đại cảnh giới thì chỉ khựng lại một nhịp
 function phHold(b,D,p,s){const rb=b.tc?2:1,g=bLvN(b)-phLvN(p,s);D*=rb>p?.14:rb<p?(b.boss?1:1.4):(g<=0?1:Math.max(.4,1-.12*g))*(b.boss&&!b.tc?.5:1);if(b.tc)b.pin=Math.max(b.pin||0,D);else b.stun=Math.max(b.stun||0,D);return D}
 // Lôi Phù giáng xuống những con nào: con trúng phù trước, rồi tới các con gần nhất, tối đa 3

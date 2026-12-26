@@ -18,7 +18,7 @@ const SOI2=loadImg('enemies/soi2.webp');
 const tcUp=b=>{b.tc=1;if(b.rock||(!b.yt&&!b.wolf))b.boss=1;setBoarLv(b,12);if(b.boss){b.sc=b.rock?1.4:2.08;b.roarCd=3;b.lx=undefined;b.armUsed=0;b.armor=0;b.cdSlam=2;b.cdLine=4;b.cdRain=6;b.skCd=1.5}b.tcCd=3};   // Lợn, Thạch Giáp Thú mang hình và chiêu của hai boss cũ
 const tcSp=b=>b.yt||(b.rock?'da':b.wolf?'soi':'heo'),tcEl=b=>ytEl(b)||'tho';
 const tcAble=b=>!b.boss&&!b.guard&&!b.fake&&!b.canh&&!/^(con|mac|xac)$/.test(b.yt||'')&&b.st!=='dead'&&!b.gone;
-const lvTxt=b=>b.tc||b.tcf?'Trúc Cơ '+PHASES[b.tg||0]:'Tầng '+b.lv;
+const lvTxt=b=>b.tc||b.tcf?(ptKy(b)>3?'':'Trúc Cơ ')+ptTen(ptKy(b)):'Tầng '+b.lv;
 {const _n=bName;bName=b=>b.st==='ken'?'Kén · '+_n(b):b.tc||b.tcf?TCN[tcSp(b)]:_n(b)}
 // Chỉ số Trúc Cơ riêng từng loài: [máu, công, thủ, nhịp hồi chiêu (nhỏ = ra chiêu dày)]
 const TCS={da:[1.55,.9,1.8,1.25],coc:[1.5,.9,1.25,1.2],vuon:[1.3,1.02,1.1,1.25],heo:[1.25,1.1,1.2,1.05],nhen:[1.1,.95,1,1],xa:[.95,1.05,.7,1],soi:[.9,1.1,.75,.82],bao:[.85,1.2,.75,.8],cao:[.8,1.03,.65,.9],dieu:[.75,1.4,.7,.82],qua:[.65,.9,.5,.82]};

@@ -20,7 +20,7 @@ function laneClear(len){for(let s=40;s<len;s+=30)if(!walkOK(B.x+B.cx*s,B.y+B.cy*
 // o: kb quãng đẩy lùi (điểm ảnh), stop khựng hình (giây), stun choáng (giây), heavy đòn nặng (cắt được đòn húc)
 // yêu khí hộ thể (yêu thú Trúc Cơ): trừ vào khiên trước, hết khiên mới tới máu. yM: tổng máu và khiên còn lại
 const yM=b=>b.hp+(b.kh||0);
-function yTru(b,d){if(b.kh>0){const x=Math.min(b.kh,d);b.kh-=x;d-=x;b.khF=.25;if(b.kh<.5){b.kh=0;if(typeof ptVo==='function')ptVo(b)}}b.khN=t0;b.hp=Math.max(0,b.hp-d)}
+function yTru(b,d,thu){if(!thu&&b.tk&&b.tk.to==='hien')return;if(b.kh>0){const x=Math.min(b.kh,d);b.kh-=x;d-=x;b.khF=.25;if(b.kh<.5){b.kh=0;if(typeof ptVo==='function')ptVo(b)}}b.khN=t0;if(!thu&&typeof ptMoc==='function')d=ptMoc(b,d);b.hp=Math.max(0,b.hp-d)}
 function boarDie(kb){
  spawnDrops(B.x,B.y,B.lv,B.boss,B.wolf?(B.lead?2:1):0);if(B.boss){banner.s=bName(B)+' đã bị hạ!';banner.t=3.5;shake(8,.5)}B.st='dead';B.ft=0;B.fallen=0;B.stun=0;B.kb=B.kb0=.32;B.kbv=2*kb*1.6/B.kb0;B.burn=null;B.par=0;B.frz=0;B.slow=0;
  hitStop(.12);shake(4,.22);SFX.play('kill');

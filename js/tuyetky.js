@@ -83,7 +83,8 @@ const TK={
    const E=1.2+W*.92;if(at(E+.3))zC(b,P.x,P.y,235,1,2,'tinh',{st:.9,S:700});return e.t>E+1.7}}};
 // ===== bộ não =====
 const tkSp=b=>b.tk&&b.tk.to?ptChieu(b):TK[tcSp(b)];
-function tkStart(b,to){if(to===undefined&&b.to){b.toL=!b.toL;if(b.toL)to='chieu'}b.tk={t:0,ev:new Set(),nu:b.hp<b.max*.5?1:0,to:to||0};const T=tkSp(b);if(!T){b.tk=null;return}b.st='tk';if(RT.zoom){zoom=RT.zoom;RT.zoom=0}b.jz=0;b.hid=0;b.stun=0;b.kb=0;b.burn=null;b.bx=b.x;b.by=b.y;tkName(b,T.n,T.c,b.tk.nu);tkG=T.z;SFX.play('voidOpen');shake(4,.9);iceTint();kpWave(b.x,b.y,320,T.c,{lw:14,L:.8});for(let i=0;i<8;i++)tcCrk(b.x+Math.cos(i/8*TAU)*120,b.y+Math.sin(i/8*TAU)*80,60)}
+function tkTinh(b){b.nuo=1;b.atk0=b.atk;b.tkCd=Math.min(b.tkCd,.5);b.atk=Math.round(b.atk*1.25);ptTinh(b);floats.push({x:b.x,y:b.y-150*(b.sc||1),t:1.8,s:'Huyết Mạch Thức Tỉnh!',c:ptMau(b),big:1});shake(6,.5);kpWave(b.x,b.y,260,ptMau(b),{lw:14});SFX.play('voidBurst')}
+function tkStart(b,to){if(to===undefined&&b.to)to='chieu';b.tk={t:0,ev:new Set(),nu:b.hp<b.max*.5?1:0,to:to||0};const T=tkSp(b);if(!T){b.tk=null;return}b.st='tk';if(RT.zoom){zoom=RT.zoom;RT.zoom=0}b.jz=0;b.hid=0;b.stun=0;b.kb=0;b.burn=null;b.bx=b.x;b.by=b.y;tkName(b,T.n,T.c,b.tk.nu);tkG=T.z;SFX.play('voidOpen');shake(4,.9);iceTint();kpWave(b.x,b.y,320,T.c,{lw:14,L:.8});for(let i=0;i<8;i++)tcCrk(b.x+Math.cos(i/8*TAU)*120,b.y+Math.sin(i/8*TAU)*80,60)}
 function tkEnd(b){b.inv=0;b.jz=0;b.pose=null;b.tk=null;tkG=1;b.tkCd=((b.hp<b.max*.5?11:15)+Math.random()*4)*tcTm(b);b.tcCd=Math.max(b.tcCd||0,4);
  if(!walkOK(b.x,b.y,1)){let k=0;for(;k<60;k++){const a=k*2.4,r=k*9,x=b.x+Math.cos(a)*r,y=b.y+Math.sin(a)*r*.8;if(walkOK(x,y,1)){b.x=x;b.y=y;break}}if(k>=60){b.x=b.bx;b.y=b.by}}
  b.st='tkm';b.tt=b.tt0=2.2;floats.push({x:b.x,y:b.y-130*(b.sc||1),t:1.6,s:'Kiệt sức! Đánh ngay!',c:'#ffe08a',big:1})}
@@ -93,7 +94,7 @@ function tkEnd(b){b.inv=0;b.jz=0;b.pose=null;b.tk=null;tkG=1;b.tkCd=((b.hp<b.max
   if(e.t<.9){if(Math.random()<dt*40){const a=Math.random()*TAU,r=RA(90,230);spark(b.x+Math.cos(a)*r,b.y+Math.sin(a)*r*.6-20,T.c,1,30,.5,40)}}const at=x=>e.t>=x&&!e.ev.has(x)&&(e.ev.add(x),1);const end=T.f(b,e,at,dt);e.t+=dt;if(end)tkEnd(b);return}
  if(b.st==='tkm'){tcBase(b,dt);if(b.st==='dead')return;b.kb=0;b.stun=0;b.tt-=dt;if(b.yt==='qua'||b.yt==='dieu')b.h=Math.min(b.h||0,10);if(b.tt<=0){b.st='chase';b.cd=.5}return}
  if(b.tkCd>0&&b.st!=='idle'&&b.st!=='move'&&b.st!=='hide')b.tkCd-=dt;
- if(!b.nuo&&b.hp<b.max*.5){b.nuo=1;b.atk0=b.atk;b.tkCd=Math.min(b.tkCd,.5);b.atk=Math.round(b.atk*1.25);ptTinh(b);floats.push({x:b.x,y:b.y-150*(b.sc||1),t:1.8,s:'Huyết Mạch Thức Tỉnh!',c:ptMau(b),big:1});shake(6,.5);kpWave(b.x,b.y,260,ptMau(b),{lw:14});SFX.play('voidBurst')}
+ if(!b.nuo&&b.hp<b.max*.5)tkTinh(b);
  if(b.st==='chase'&&b.tkCd<=0&&b.cd<=dt*1.5&&P.ko<=0&&!stealthOn()&&!(P.safe>0)&&Math.hypot(P.x-b.x,P.y-b.y)<620&&!BOARS.some(o=>o!==b&&o.st==='tk')){tkStart(b);return}
  _u(dt)}}
 {const _h=hitBoar;hitBoar=function(d,o={}){const b=B,s=b&&b.st;if(b&&b.inv&&s==='tk')return;if(s==='tkm')d=Math.round(d*1.35);_h(d,o);if((s==='tk'||s==='tkm')&&b.st!=='dead'){b.st=s;b.stun=0;b.kb=0}}}
