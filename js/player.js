@@ -17,7 +17,7 @@ function startAtk(step){
  P.atk=P.atkT;
 }
 function attack(){
- if(paused||P.lock||P.hvS||P.ks||P.skill>0||P.hurt>0||P.ko>0||P.dash>0||P.rec>0)return;
+ if(paused||P.lock||P.hvS||P.nhG>0||P.ks||P.skill>0||P.hurt>0||P.ko>0||P.dash>0||P.rec>0)return;
  const C=wpnC().combo;
  if(P.atk>0){if(C&&P.cs<C.length-1&&1-P.atk/P.atkT>.4)P.cq=1;return}   // xếp hàng đòn kế
  startAtk(C&&P.cwin>0&&P.cs<C.length-1?P.cs+1:0);

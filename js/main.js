@@ -33,7 +33,7 @@ function frame(now){
  P.t+=dt;LP.x=P.x;LP.y=P.y;stepFade(dt);
  const mz=P.mezT>0?-1:1;let vx=(held.right-held.left+joy.x)*mz,vy=(held.down-held.up+joy.y)*mz;   // bị Huyễn Hồ mê hoặc: đi ngược hướng
 
- if(P.lock||P.webT>0||P.hvS||P.hvb){vx=0;vy=0}   // chưa khai mở linh căn: ngồi yên trên đá
+ if(P.lock||P.webT>0||P.hvS||P.hvb||P.nhG>0){vx=0;vy=0}   // chưa khai mở linh căn: ngồi yên trên đá
  if(P.med&&(vx||vy))setMed(0);
  P.moving=(vx||vy)&&!P.ks&&P.skill<=0&&P.atk<=0&&P.rec<=0&&P.hurt<=0&&P.ko<=0&&P.dash<=0;
  if(P.lv>12){P.sp=spMax();P.tired=0;if(P.dcd>0)P.dcd-=dt}   // Trúc Cơ bỏ hẳn Thể Lực, Phóng chỉ còn hồi chiêu ngắn
@@ -42,7 +42,7 @@ function frame(now){
  P.run=(runT||runK)&&!P.tired;
  if(P.moving){
   P.dir=dir8(vx,vy);
-  const n=Math.hypot(vx,vy),m=Math.min(1,n);const sp=(P.fly?(P.flA<PK_DEN?.35:1)*(P.run?PK_SP[1]:PK_SP[0]):P.run?200:115)*ST.spd/100*(P.slT>0?.6:1)*(P.fly?1:damSlow())*tcSlow();P.x+=vx/n*sp*m*dt;P.y+=vy/n*sp*m*dt;   // Tốc Độ 100 = tốc độ gốc
+  const n=Math.hypot(vx,vy),m=Math.min(1,n);const sp=(P.fly?(P.flA<PK_DEN?.35:1)*(P.run?PK_SP[1]:PK_SP[0]):P.run?200:115)*ST.spd/100*(P.slT>0?.6:1)*(P.fly?1:damSlow())*tcSlow()*ntDi();P.x+=vx/n*sp*m*dt;P.y+=vy/n*sp*m*dt;   // Tốc Độ 100 = tốc độ gốc
   clampP();
  }
  if(P.moving&&P.run&&!P.fly){const f=Math.floor(P.t*12)%4;   // bước chạy: tiếng chân, bụi đất, cỏ vụn

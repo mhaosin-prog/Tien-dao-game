@@ -4,7 +4,7 @@
 const DP_DEAD=14,DP_FLICK=34,DP_FAST=130,DP_HOLD=.3;   // px, px, ms, giây chờ khi đang dở động tác khác
 let DP=null,DQ=null;
 // đang vung đòn / vừa phóng xong thì ghi nhớ lệnh một chút rồi phóng ngay khi rảnh tay
-function dashGo(a){if(paused||!started||P.lock||P.hvS||P.hvb||FD.to)return;if(dashBusy())DQ={a,t:P.t+DP_HOLD};else{DQ=null;dash(a)}}
+function dashGo(a){if(paused||!started||P.lock||P.hvS||P.nhG>0||P.hvb||FD.to)return;if(dashBusy())DQ={a,t:P.t+DP_HOLD};else{DQ=null;dash(a)}}
 function dashQueue(){if(!DQ)return;if(P.t>DQ.t||paused||P.ko>0||P.lock||FD.to){DQ=null;return}if(!dashBusy()){const a=DQ.a;DQ=null;dash(a)}}
 dashBtn.addEventListener('pointerdown',e=>{
  e.preventDefault();e.stopPropagation();if(DP||paused||!started)return;

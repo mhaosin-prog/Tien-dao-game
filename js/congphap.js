@@ -173,7 +173,7 @@ function kpAim(rg){
 }
 function kpCast(i,man){
  const id=P.kp.eq[i];if(!id||!started)return;const d=ITEMS[id].def;
- if(paused||P.lock||P.hvS||P.ko>0||P.hurt>0||P.ks||P.dash>0||FD.to)return;
+ if(paused||P.lock||P.hvS||P.nhG>0||P.ko>0||P.hurt>0||P.ks||P.dash>0||FD.to)return;
  const wt=wType();if(d.wt!==wt){toast(d.n+' cần '+WT_N[d.wt]+(d.wt==='quyen'?' · tháo vũ khí ra':' · trang bị '+WT_N[d.wt]));return}
  if(d.el&&!hasEls(d)){toast(d.n+' cần linh căn '+kElN(d));return}
  if((KCD[d.k]||0)>0){toast(d.n+' đang hồi, chờ '+Math.ceil(KCD[d.k])+' giây');return}
