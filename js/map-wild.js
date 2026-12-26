@@ -174,12 +174,12 @@ const WCH=512,WCC=new Map();
 // o: {sz cỡ mảng, map, cap, mx,my mảng cuối, make(i,j) generator trả về canvas, mini() → {img,k}}
 let chT=0;
 function chGround(o){
- const Z=o.sz,n=v=>Math.floor(v/Z),cl=(v,m)=>Math.max(0,Math.min(m,v)),x0=cl(n(VIEW.x0),o.mx),x1=cl(n(VIEW.x1),o.mx),y0=cl(n(VIEW.y0),o.my),y1=cl(n(VIEW.y1),o.my),J=o.jobs||(o.jobs=new Map()),t1=++chT,miss=[];let have=0;
+ const Z=o.sz,n=v=>Math.floor(v/Z),cl=(v,m)=>Math.max(0,Math.min(m,v)),x0=cl(n(VIEW.x0),o.mx),x1=cl(n(VIEW.x1),o.mx),y0=cl(n(VIEW.y0),o.my),y1=cl(n(VIEW.y1),o.my),J=o.jobs||(o.jobs=new Map()),t1=++chT,miss=[];let have=0,tr=Math.max(.3,.9/(ctx.getTransform().a||1));   // tr: phần chồng mép giữa hai ô đất, tối thiểu gần 1 điểm ảnh để không lộ đường kẻ khi camera lùi xa
  const run=(key,ms)=>{let j=J.get(key);if(!j){j={g:o.make(key%64,(key/64)|0)};J.set(key,j)}const e=performance.now()+ms;for(;;){const r=j.g.next();if(r.done){J.delete(key);if(r.value)o.map.set(key,{c:r.value,t:t1});return 1}if(performance.now()>=e)return 0}};
  for(let j=y0;j<=y1;j++)for(let i=x0;i<=x1;i++){const c=o.map.get(i+j*64);if(c){c.t=t1;have++}else miss.push([i,j])}
  if(miss.length&&!have){for(const [i,j] of miss)run(i+j*64,1e9);miss.length=0}   // vừa vào khu: dựng hết trong lúc màn hình đang mờ
- let mi=null;for(let j=y0;j<=y1;j++)for(let i=x0;i<=x1;i++){const c=o.map.get(i+j*64);if(c)ctx.drawImage(c.c,i*Z-.3,j*Z-.3,Z+.6,Z+.6);
-  else if(mi=mi||o.mini()){const X=i*Z/mi.k,Y=j*Z/mi.k,S=Z/mi.k,w=Math.min(S,mi.img.width-X),h=Math.min(S,mi.img.height-Y);if(w>0&&h>0)ctx.drawImage(mi.img,X,Y,w,h,i*Z-.3,j*Z-.3,w*mi.k+.6,h*mi.k+.6)}else{ctx.fillStyle='#54683a';ctx.fillRect(i*Z,j*Z,Z,Z)}}
+ let mi=null;for(let j=y0;j<=y1;j++)for(let i=x0;i<=x1;i++){const c=o.map.get(i+j*64);if(c)ctx.drawImage(c.c,i*Z-tr,j*Z-tr,Z+tr*2,Z+tr*2);
+  else if(mi=mi||o.mini()){const X=i*Z/mi.k,Y=j*Z/mi.k,S=Z/mi.k,w=Math.min(S,mi.img.width-X),h=Math.min(S,mi.img.height-Y);if(w>0&&h>0)ctx.drawImage(mi.img,X,Y,w,h,i*Z-tr,j*Z-tr,w*mi.k+tr*2,h*mi.k+tr*2)}else{ctx.fillStyle='#54683a';ctx.fillRect(i*Z,j*Z,Z,Z)}}
  const cx=(VIEW.x0+VIEW.x1)/2,cy=(VIEW.y0+VIEW.y1)/2;let bk=-1,bd=1e9;const see=(i,j,v)=>{const key=i+j*64,d=Math.hypot((i+.5)*Z-cx,(j+.5)*Z-cy)-(J.has(key)?200:0)+(v?0:1e5);if(d<bd){bd=d;bk=key}};
  if(miss.length)for(const [i,j] of miss)see(i,j,1);
  else for(let j=cl(n(VIEW.y0-330),o.my);j<=cl(n(VIEW.y1+330),o.my);j++)for(let i=cl(n(VIEW.x0-420),o.mx);i<=cl(n(VIEW.x1+420),o.mx);i++){const c=o.map.get(i+j*64);if(c)c.t=t1;else see(i,j)}

@@ -57,7 +57,9 @@ function pkNguoi(x,y,sx,sy){
   ve();vk();ctx.save();ctx.beginPath();ctx.ellipse(hx,hy,13,12,0,0,7);ctx.clip();ve();ctx.restore()}
  ctx.restore();return true}
 function pkZ(){const h=P.flh||0;if(!(h>0))return 0;const e=h*h*(3-2*h),a=P.flA||0;let z=PK_CAO*e;if(P.fly||a>0&&P.flT){if(a<PK_DEN)z+=30*Math.sin(Math.min(1,a/PK_DEN)*Math.PI);else if(a<PK_DEN+.28)z-=9*Math.sin((a-PK_DEN)/.28*Math.PI);else z+=Math.sin((a-PK_DEN-.28)*2.6)*3}return z}   // độ cao đang bay
-const pkNang=f=>{const z=pkZ();if(!z)return f();ctx.save();ctx.translate(0,-z);f();ctx.restore()};
+// chân người cao hơn mặt đất bao nhiêu: bay, đứng trên chiêu Huyền Giai (dương), đứng trong hố lún (âm)
+function nguCao(){return pkZ()-(typeof AC_ALL!=='undefined'&&AC_ALL.length&&!(HGS&&HGS.h>4)?acSau(P.x,P.y):0)}const nguTren=()=>!SG&&HGS&&HGS.h>20;
+const pkNang=f=>{const z=nguCao();if(!z)return f();ctx.save();ctx.translate(0,-z);f();ctx.restore()};
 {const _=sprite;sprite=function(x,y,f,bob,sx,sy){const h=P.flh||0;if(!(h>0)||P.ko>0)return _(x,y,f,bob,sx,sy);
  const k=pkCo()||{im:PK[0].im,c:[2,10,61,10],mau:PK[0].c[1],tay:0},e=h*h*(3-2*h),z=pkZ(),u=V[P.dir]||[0,1],A=DIRANG[P.dir]||0,mv=P.moving;
  ctx.fillStyle='rgba(0,0,0,'+(.34-.14*e)+')';ctx.beginPath();ctx.ellipse(x,y-2,28-7*e,7-2*e,0,0,7);ctx.fill();

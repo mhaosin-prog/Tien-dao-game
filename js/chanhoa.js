@@ -73,7 +73,7 @@ function chTick(dt){
  const f=P.hoaF,b=CHN.b;if(b){
   if(!f){chXoa()}else if(P.ko>0){chThua()}else if(b.st==='dead'||b.hp<=0)chThang();
   else if(CHD[f.k].s!==scene||Math.hypot(b.x-P.x,b.y-P.y)>1300){chXoa();f.t=Math.max(f.t,90);toast('Hỏa linh không thấy ai, tan trở lại thành ngọn lửa')}}
- for(let i=CHN.J.length-1;i>=0;i--){const o=CHN.J[i];o.t+=dt;o.x+=Math.cos(o.a)*o.v*dt;o.y+=Math.sin(o.a)*o.v*dt;o.h+=(46+(P.flh>0?pkZ():0)-o.h)*Math.min(1,dt*5);
+ for(let i=CHN.J.length-1;i>=0;i--){const o=CHN.J[i];o.t+=dt;o.x+=Math.cos(o.a)*o.v*dt;o.y+=Math.sin(o.a)*o.v*dt;o.h+=(46+(nguCao())-o.h)*Math.min(1,dt*5);
   if(P.ko<=0&&Math.abs(P.x-o.x)<34&&Math.abs(P.y-o.y)<26){CHN.J.splice(i,1);chNo(o.k,o.x,o.y-o.h,120,.34);mHurt(o.b,o.b.atk*o.m,o.x-Math.cos(o.a)*9,o.y-Math.sin(o.a)*9);continue}
   if(o.t>1.35){CHN.J.splice(i,1);CHN.E.push({k:o.k,c:3,x:o.x,y:o.y-24,S:90,t:0,D:.5})}}
  for(let i=CHN.Z.length-1;i>=0;i--){const z=CHN.Z[i],t=z.t;z.t+=dt;if(t<0&&z.t>=0&&z.di){z.x+=(P.x-z.x)*.75;z.y+=(P.y-z.y)*.75}   // viên chẵn đuổi theo chỗ đang đứng

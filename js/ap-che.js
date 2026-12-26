@@ -34,8 +34,10 @@ const acKhoa=n=>!SG&&P.acM>=n;
  const m=acMuc(b.x,b.y,acCua(b),0);b.ac=(b.ac||0)+((m/3)-(b.ac||0))*Math.min(1,dt*8);if(m<3)b.acX=undefined;if(!m)return _(dt);
  if(m>=3){if(b.acX===undefined){b.acX=b.x;b.acY=b.y}const x=b.acX,y=b.acY;b.x=x;b.y=y;b.stun=Math.max(b.stun||0,.12);b.kb=0;b.h=(b.h||0)*Math.max(0,1-dt*8);_(dt);if(b.st!=='dead'){b.x=x;b.y=y}return}_(dt*AC_F[m])}}
 // ===== vẽ =====
-{const _=drawObj;drawObj=function(o){const d=AC_ALL.length?acSau(o.x,o.y):0;if(!d)return _(o);ctx.save();ctx.translate(0,d);_(o);ctx.restore()}}
-const acNen=(x,y,d,q,f)=>{ctx.save();ctx.translate(x+(q>.5?Math.sin(t0*47+x)*1.6*q:0),y+d);ctx.scale(1+.13*q,1-.28*q);ctx.translate(-x,-y);try{return f()}finally{ctx.restore()}};
+{const _=drawObj;drawObj=function(o){const d=AC_ALL.length?acSau(o.x,o.y):0;if(!d)return _(o);ctx.save();acCat(o.x,o.y);ctx.translate(0,d);_(o);ctx.restore()}}
+// vật đứng trong hố: phần lọt xuống dưới mép trước bị mép hố che
+function acCat(x,y){for(const p of AC_ALL)if(p.D>.5&&acTrong(p,x,y)){ctx.beginPath();ctx.rect(p.x-3e3,p.y-4e3,6e3,4e3);ctx.ellipse(p.x,p.y,p.R*1.01,p.R*AC_E*1.01,0,0,Math.PI);ctx.clip()}}
+const acNen=(x,y,d,q,f)=>{ctx.save();if(d)acCat(x,y);ctx.translate(x+(q>.5?Math.sin(t0*47+x)*1.6*q:0),y+d);ctx.scale(1+.13*q,1-.28*q);ctx.translate(-x,-y);try{return f()}finally{ctx.restore()}};
 {const _=drawBoar;drawBoar=function(){const b=B,d=AC_ALL.length?acSau(b.x,b.y):0,q=b.st==='dead'?0:b.ac||0;if(!d&&q<.02)return _();acNen(b.x,b.y,d,q,_)}}
 {const _=sprite;sprite=function(x,y,f,bob,sx,sy){if(HGS&&HGS.h>4||Math.hypot(x-P.x,y-P.y)>40)return _(x,y,f,bob,sx,sy);const d=AC_ALL.length?acSau(P.x,P.y):0,q=P.acV||0;if(!d&&q<.02)return _(x,y,f,bob,sx,sy);return acNen(P.x,P.y,d,q,()=>_(x,y,f,bob,sx,sy))}}
 const acNg=(s,k)=>{const v=Math.sin(s*12.9+k*78.2)*43758.5;return v-Math.floor(v)};
@@ -53,7 +55,8 @@ function acHo(p){const A=p.tan?Math.max(0,1-p.tan/1.2):1,m=ctx.getTransform(),cv
  if(p.ep<.42){const s=acI('chan'),f=Math.min(3,p.ep/.105|0),Z=R*2.5;if(s.complete&&s.naturalWidth){ctx.save();ctx.globalCompositeOperation='lighter';ctx.globalAlpha=.9;ctx.drawImage(s,f*448,0,448,448,x-Z/2,y-Z*.555*1.05,Z,Z*1.05);ctx.restore()}}}
 {const _=drawKPGround;drawKPGround=function(){if(!SG)for(const p of AC_ALL)acHo(p);_()}}
 // khí ép từ trời xuống, đất đá văng: vẽ trên cùng
+const ACN={};function acNhuom(c){const im=acI('ep');if(!im.complete||!im.naturalWidth)return null;if(!ACN[c]){const v=document.createElement('canvas');v.width=im.naturalWidth;v.height=im.naturalHeight;const g=v.getContext('2d');g.drawImage(im,0,0);g.globalCompositeOperation='source-atop';g.globalAlpha=.6;g.fillStyle=c;g.fillRect(0,0,v.width,v.height);ACN[c]=v}return ACN[c]}
 function acKhi(){const S=HGS,p=ACP[ACP.length-1];
- if(S&&S.ph==='treo'&&S.t>.35){const n=p&&!p.tan?p.n:0,im=acI('ep'),R=HG_R[S.k]*1.3,k=R/186,u=Math.min(1,(S.t-.35)*1.6),y=S.y+acSau(S.x,S.y),c=HG_C[hgE()[0]||'trang'];if(im.complete&&im.naturalWidth){ctx.save();ctx.globalCompositeOperation='lighter';const W=448*k,H=W*1.12,a=[.36,.36,.34,.32][n]*u,f=(t0*9|0)%2&&n?n-1:n;ctx.globalAlpha=a*(.85+.15*Math.sin(t0*17));ctx.drawImage(im,f*448,0,448,448,S.x-W/2,y-H*.826,W,H);if(hgE()[0]){glow(hexRgb(c),S.x,y-H*.4,W*.42,H*.5,.12+.06*n)}ctx.restore()}}
+ if(S&&S.ph==='treo'&&S.t>.35){const n=p&&!p.tan?p.n:0,im=acNhuom(HG_C[hgE()[0]||'trang']),R=HG_R[S.k]*1.3,k=R/186,u=Math.min(1,(S.t-.35)*1.6),y=S.y+acSau(S.x,S.y),c=HG_C[hgE()[0]||'trang'];if(im){ctx.save();ctx.globalCompositeOperation='lighter';const W=448*k,H=W*1.12,a=[.36,.36,.34,.32][n]*u,f=(t0*9|0)%2&&n?n-1:n;ctx.globalAlpha=a*(.85+.15*Math.sin(t0*17));ctx.drawImage(im,f*448,0,448,448,S.x-W/2,y-H*.826,W,H);if(hgE()[0]){glow(hexRgb(c),S.x,y-H*.4,W*.42,H*.5,.12+.06*n)}ctx.restore()}}
  for(const q of ACP)if(q.ep<.62){const im=acI('da');if(im.complete&&im.naturalWidth){const f=Math.min(3,q.ep/.155|0),Z=q.R*2.08*(1+.12*q.ep);ctx.save();ctx.globalAlpha=q.ep>.45?Math.max(0,(.62-q.ep)/.17):1;ctx.drawImage(im,f*448,0,448,448,q.x-Z/2,q.y-Z*.62,Z,Z);ctx.restore()}}}
 {const _=drawKP;drawKP=function(){acKhi();_()}}
