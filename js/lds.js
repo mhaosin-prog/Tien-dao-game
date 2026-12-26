@@ -1,18 +1,24 @@
 // ===== Sách Luyện Đan Sư: điều kiện tấn thăng Nhất Tinh → Cửu Tinh =====
 // Đan Lão bán. Mỗi sao một trang; đủ mọi điều kiện → nút Tấn Thăng phát sáng; tấn thăng: hào quang + lật sang trang sao kế tiếp.
 // Nhất Tinh: (chính) Linh Hồn 50, luyện thành 1 viên đan Nhất Phẩm · (phụ) mở khóa 8 dược liệu Nhất Phẩm, 1 đan phương Nhất Phẩm Hoàn Mỹ.
+// Nhị Tinh (người làm game chốt): (chính) đầy kinh nghiệm, 1 viên Nhị Phẩm · (phụ) hơn 10 viên Nhất Phẩm, trong đó 1 viên Thượng Phẩm, 1 đan phương Nhị Phẩm Hoàn Mỹ, biết 10 dược liệu Nhị Phẩm.
 // Từ Nhị Tinh: thêm kinh nghiệm Luyện Đan Sư đầy thanh; Đan Nhị Phẩm không cần sao: chỉ cần Linh Hồn 110 và Hắc Thiết Lò (dan2.js).
 ITEMS['lds-book']={id:'lds-book',name:'Luyện Đan Sư',cat:'phuong',type:'Bảo vật · Sách tấn thăng',grade:'Nhất Phẩm',icon:'assets/recipe/lds-book.png',price:150,sell:0,
  main:['Tấn thăng','Luyện Đan Sư'],sub:[['Bán tại','Đan Lão']],sec2:'✦ Thông tin',desc:'Điển tịch của Đan Minh, ghi điều kiện khảo hạch từng bậc Luyện Đan Sư. Đủ điều kiện thì tấn thăng ngay trong sách.',use:1,useTxt:'📖 Mở Sách',ldsb:1,nosell:1};
 DL_BOOKS.push(ITEMS['lds-book']);
 const n1Seen=()=>HERB_ALL.filter(h=>h.includes('-n1-')&&P.seenH[h]).length;
+// đếm viên đan theo phẩm (dan1, dan1t, dan2). Bản lưu cũ chưa có số này: Nhất Phẩm lấy theo số lò đã thành (brewOk), mỗi lò ít nhất một viên
+P.dan1=null;P.dan1t=null;P.dan2=0;
+const danN1=()=>P.dan1==null?P.brewOk||0:P.dan1,danN1T=()=>P.dan1t==null?((P.brewBest||0)>=2?1:0):P.dan1t;
+function danDem(p,q,k){P.dan1=danN1();P.dan1t=danN1T();if(p.q2)P.dan2=(P.dan2||0)+k;else{P.dan1+=k;if(q>=2)P.dan1t=1}}   // gọi trước khi brewOk, brewBest đổi
+const n2Seen=()=>HERB_ALL.filter(h=>h.includes('-n2-')&&P.seenH[h]).length,hm2Count=()=>PILLS.filter(p=>p.q2&&p.recipe&&dpN(p.k)>=5).length;
 const hmCount=()=>PILLS.filter(p=>p.recipe&&dpN(p.k)>=5).length;
 const QN=['Hạ Phẩm','Trung Phẩm','Thượng Phẩm','Hoàn Mỹ'];
 // điều kiện: [nhãn, giá trị hiện tại, cần, chính?]
 function ldsReq(t){const s=P.prof.dan,ok=(v,n)=>({v,n});const ex=t>=2?[['Kinh nghiệm Luyện Đan Sư đầy thanh',s.star===t-1?s.exp:0,PROF_EXP[t-1],1]]:[];
  switch(t){
   case 1:return [['Linh Hồn đạt 50',ST.soul,50,1],['Luyện thành 1 viên đan dược Nhất Phẩm',P.brewOk||0,1,1],['Mở khóa 8 loại dược liệu Nhất Phẩm',n1Seen(),8,0],['Sở hữu 1 đan phương Nhất Phẩm Hoàn Mỹ',hmCount(),1,0]];
-  case 2:return ex.concat([['Linh Hồn đạt 54',ST.soul,54,1],['Luyện thành 10 lò đan',P.brewOk||0,10,1],['Mở khóa 15 loại dược liệu Nhất Phẩm',n1Seen(),15,0],['Sở hữu 3 đan phương Hoàn Mỹ',hmCount(),3,0],['Luyện ra đan Thượng Phẩm',(P.brewBest||0)>=2?1:0,1,0]]);
+  case 2:return ex.concat([['Luyện thành 1 viên đan Nhị Phẩm',P.dan2||0,1,1],['Luyện thành hơn 10 viên đan Nhất Phẩm',danN1(),11,0],['Trong đó ít nhất 1 viên Thượng Phẩm trở lên',danN1T(),1,0],['Sở hữu 1 đan phương Nhị Phẩm Hoàn Mỹ',hm2Count(),1,0],['Hiểu biết 10 loại dược liệu Nhị Phẩm',n2Seen(),10,0]]);
   case 3:return ex.concat([['Linh Hồn đạt 58',ST.soul,58,1],['Luyện thành 30 lò đan',P.brewOk||0,30,1],['Mở khóa 25 loại dược liệu Nhất Phẩm',n1Seen(),25,0],['Sở hữu 8 đan phương Hoàn Mỹ',hmCount(),8,0],['Luyện thành 5 lò đan Thượng Phẩm trở lên',(P.brewBest||0)>=3?5:P.brewTh||0,5,0]]);
   default:return ex.concat([['Luyện thành đan dược '+['','','','','Nhị','Nhị','Tam','Tứ','Ngũ','Lục'][t]+' Phẩm (sắp mở)',0,1,1],['Linh Hồn cảnh giới cao hơn (sắp mở)',0,1,1]]);
  }}

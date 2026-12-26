@@ -5,7 +5,7 @@ const SAVE={slot:0,t:0,sig:'',sid:Math.random().toString(36).slice(2,8),off:0,lo
 const saveOK=(()=>{try{localStorage.setItem('tt-t','1');localStorage.removeItem('tt-t');return true}catch(_){return false}})();
 // ===== đọc / ghi =====
 const SAVE_P=['name','av','root','law','km','peak','mp','hp','exp','lv','sp','tr','trc','tp','dpk','tox','perm','pmUsed','prof','title','kp','seenH','age','ngo','kdk','pdk','qs',
- 'brewOk','brewBest','brewTh','forgeOk','forgeBest','forgePerf5','phuOk','phuPb','phuBest','phuKinds','phuPerf','phuBut','lifeExtra','trv','bao','baoOk','vmSeen','trdk','trw','trh','trDao','trKinds','khieu','d2n','dc','weak','dpN','dpDang','trOk','trBest','trPerf','trPb','hoa','hoaF','hoaC'];
+ 'brewOk','brewBest','brewTh','dan1','dan1t','dan2','forgeOk','forgeBest','forgePerf5','phuOk','phuPb','phuBest','phuKinds','phuPerf','phuBut','lifeExtra','trv','bao','baoOk','vmSeen','trdk','trw','trh','trDao','trKinds','khieu','d2n','dc','weak','dpN','dpDang','trOk','trBest','trPerf','trPb','hoa','hoaF','hoaC'];
 P.dc=0;P.weak=0;P.dpN=0;P.dpDang=0;
 P.trv=3;   // 3: cân bằng v10 · 2: trần luyện Tấn Công, Phòng Thủ giảm dần theo kỳ (từ v9.56)
 const allBoars=()=>[...new Set([...BOARS,...MINE_B,...DAM_B,...(WILD_B||[])])];
