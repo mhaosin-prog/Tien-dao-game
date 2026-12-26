@@ -980,3 +980,5 @@ body:not(.playing) #lcBtn,body.rootlock #lcBtn{display:none}
 #rootCard .rcbox,#rootCard .rcbox *,#shop .idesc,#cpCong .cgleft,#cpCong .cgleft *,#kpTrain .ktbody *,#stFull .sfbody *,#forge .fgsel,#forge .fgsel *,#forge .fginfo,#forge .fginfo *,#phuW .fgsel,#phuW .fgsel *,#phuW .fginfo,#phuW .fginfo *,#tranW .fgsel,#tranW .fgsel *,#tranW .fginfo,#tranW .fginfo *,#gfxP .gfbody,#gfxP .gfbody *,.kmside *,#chp .chl,#chp .chl *,#chp .chr,#chp .chr *,#bdp .bdj,#bdp .bdj *,#menu :not(input){touch-action:pan-y}
 /* đang hiện khung mục tiêu: các nút ngữ cảnh lùi xuống dưới khung */
 #ctxB.low{top:calc(78px + env(safe-area-inset-top,0px))}#ctxB.many.low{max-height:calc(100vh - 216px)}
+#lds .ldkhoa{margin:auto;display:flex;flex-direction:column;align-items:center;gap:.7cqw;text-align:center;color:#6a4a24}
+#lds .ldkhoa b{font-size:clamp(26px,5cqw,46px);line-height:1.1}#lds .ldkhoa span{font-weight:900;font-size:clamp(13px,2.1cqw,19px)}#lds .ldkhoa small{font-size:clamp(10.5px,1.45cqw,14px);max-width:80%}
