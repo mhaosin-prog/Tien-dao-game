@@ -64,7 +64,7 @@ function elPress(k,b,e){
  p.tm=setTimeout(()=>{if(AIM===p){p.on=1;b.classList.add('aim')}},240);
  const off=()=>{clearTimeout(p.tm);b.removeEventListener('pointermove',mv);b.removeEventListener('pointerup',up);b.removeEventListener('pointercancel',cc);b.classList.remove('aim')};
  const mv=ev=>{if(ev.pointerId!==p.id)return;p.dx=ev.clientX-p.x;p.dy=ev.clientY-p.y;p.len=Math.hypot(p.dx,p.dy);if(p.len>22&&!p.on){p.on=1;b.classList.add('aim')}};
- const up=ev=>{if(ev.pointerId!==p.id)return;off();if(AIM!==p)return;AIM=null;if(p.on){if(!(p.tu>=1&&nhTung(k,p)))cast2(k,p)}else elToggle(k)};
+ const up=ev=>{if(ev.pointerId!==p.id)return;off();if(AIM!==p)return;AIM=null;if(p.on){if(!(p.tu>=1&&nhTung(k,p)))cast2(k,p)}else if(!nhThu(k))elToggle(k)};
  const cc=ev=>{if(ev.pointerId!==p.id)return;off();if(AIM===p)AIM=null};
  b.addEventListener('pointermove',mv);b.addEventListener('pointerup',up);b.addEventListener('pointercancel',cc);
 }

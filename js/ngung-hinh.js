@@ -1,28 +1,31 @@
-// Trúc Cơ: linh dịch NGƯNG HÌNH. Giữ biểu tượng linh căn để ngắm như chiêu ngoại phóng, giữ tiếp 1 giây cho tụ đầy rồi thả: linh dịch thành một vật có hình, ở lại chiến đấu NH_T giây.
-// Mỗi lúc một hình, tung hình mới thì hình cũ tan. Hình đang hồi hoặc thiếu Linh Khí thì thả tay vẫn ra chiêu ngoại phóng như cũ.
+// Trúc Cơ: LINH DỊCH NHẬP THỂ. Giữ biểu tượng linh căn để ngắm như chiêu ngoại phóng, giữ tiếp 1 giây cho tụ đầy rồi thả: linh dịch nhập thân (vẽ và luật từng hệ ở nhap-the.js, nhap-the2.js).
+// Không giới hạn thời gian: giữ được bao lâu tùy Linh Khí, mỗi giây cháy gấp rưỡi một lần bật. Chạm biểu tượng hoặc cạn Linh Khí thì tan, lúc đó mới bắt đầu hồi NH_CD giây.
 // Vô là Quy Tắc, không ngưng hình: HƯ VÔ BỘ, bước hẳn vào hư không. Không ai thấy, không gì chạm tới, ở bao lâu cũng được miễn còn Linh Khí; cạn thì bị hư không đẩy ra.
 // Chưa dùng khi đấu người (DU): máy đối thủ chưa diễn lại được các hình này. Hư Vô Bộ thì vẫn tránh được người đánh lén ở Hoang Dã.
-const NH_T=15,NH_CD=40,NH_TU=1,NH_ROW={kim:0,moc:1,thuy:2,hoa:3,tho:4,loi:5,bang:6,quang:7};
+const NH_CD=25,NH_TU=1;
 const NHD={kim:['Vạn Kiếm Nhập Thể','vạn kiếm giáng xuống nhập thân. Mỗi nhát chém phóng thêm một đạo kiếm quang xuyên yêu thú, sát thương 35% Tấn Công'],moc:['Thanh Mộc Nhập Thể','cỏ hoa trồi lên quanh người, bước tới đâu mọc tới đó. Hồi 2% Sinh Lực mỗi giây'],
  thuy:['Thương Hải Nhập Thể','sóng lớn cuộn vào thân, đỡ sát thương bằng 25% Sinh Lực và quật lại kẻ đánh 60% Tấn Công'],hoa:['Xích Viêm Nhập Thể','mưa lửa đổ xuống, liệt hỏa nhập thân. Đòn trúng thiêu đốt thêm 30% Tấn Công trong 1,5 giây, cứ 3 giây một thiên thạch rơi vào yêu thú gần nhất'],
  tho:['Hậu Thổ Nhập Thể','đá núi bay lên ghép thành giáp, giảm 30% sát thương nhận vào. Cứ 3 đòn trúng lại một lần địa chấn'],loi:['Lôi Đình Nhập Thể','mây sét tụ lại, ba đạo lôi đình giáng xuống người. Chạy nhanh hơn 15%, đòn đánh trúng giật thêm 15% Tấn Công và lan sang hai con gần đó, cứ 3 giây trời giáng sét vào yêu thú gần nhất'],
  bang:['Huyền Băng Nhập Thể','đất quanh người đóng băng, yêu thú đứng trong đó 1,8 giây thì bị đông cứng'],quang:['Thánh Quang Nhập Thể','cột sáng từ trời chiếu xuống. Cứ 3 giây lóe sáng: yêu thú lóa mắt, mình sạch độc, lửa, lưới, choáng'],am:['U Ảnh Nhập Thể','nhật thực che trời, bóng tối nhập thân. Bóng đánh theo từng đòn, sát thương 30%'],vo:['Hư Vô Bộ','']};
 const nhMp=()=>Math.round(1500*SER[P.lv]/170*tpElCost()),hvTon=()=>Math.round(4000*SER[P.lv]/170);   // Linh Khí: một lần ngưng hình · mỗi giây trong hư không
-const nhGioi=k=>P.lv<13||!NHD[k]?'':'<br><b>'+(k==='vo'?'Hư Vô Bộ</b> (giữ 1 giây): bước vào hư không, đứng yên trong đó, không ai thấy, không gì chạm tới, tốn '+hvTon().toLocaleString('vi-VN')+' Linh Khí mỗi giây. Đánh, dùng chiêu hoặc chạm lại biểu tượng thì bước ra; cạn Linh Khí thì bị đẩy ra':NHD[k][0]+'</b> (giữ đầy 1 giây rồi thả): '+NHD[k][1]+'. Tốn '+nhMp().toLocaleString('vi-VN')+' Linh Khí, hồi '+NH_CD+' giây');
+const nhGioi=k=>P.lv<13||!NHD[k]?'':'<br><b>'+(k==='vo'?'Hư Vô Bộ</b> (giữ 1 giây): bước vào hư không, đứng yên trong đó, không ai thấy, không gì chạm tới, tốn '+hvTon().toLocaleString('vi-VN')+' Linh Khí mỗi giây. Đánh, dùng chiêu hoặc chạm lại biểu tượng thì bước ra; cạn Linh Khí thì bị đẩy ra':NHD[k][0]+'</b> (giữ đầy 1 giây rồi thả): '+NHD[k][1]+'. Tốn '+nhMp().toLocaleString('vi-VN')+' Linh Khí để bật, rồi cháy '+Math.round(nhMp()*1.5).toLocaleString('vi-VN')+' mỗi giây cho tới khi chạm lại biểu tượng hoặc cạn Linh Khí. Tan xong hồi '+NH_CD+' giây');
 let NH=null;const NHC={},NHF=[],NHQ=[],NHS={sw:0,noi:0};P.hvb=0;P.hvCd=0;
 const hkIm=loadImg('fx/hu-khong.webp');
-const nhCo=k=>P.lv>12&&!DU&&!SG&&FIGHT()&&P.ko<=0&&!(NHC[k]>0)&&P.mp>=nhMp()&&!!NHD[k]&&k!=='vo'&&!(NH&&NH.k===k);
+const nhCo=k=>P.lv>12&&!DU&&!SG&&FIGHT()&&P.ko<=0&&!(NHC[k]>0)&&P.mp>=nhMp()&&!!NHD[k]&&k!=='vo'&&!(P.nhG>0)&&!(NH&&NH.k===k);
 const nhGan=(x,y,r,bo)=>{let o=null,m=r;for(const b of BOARS){if(b.st==='dead'||b.hid||b===bo)continue;const d=Math.hypot(b.x-x,b.y-y);if(d<m){m=d;o=b}}return o};
 const nhDanh=(b,m,o)=>{EPK=NH?NH.k:null;try{return exHit(b,m,o)}finally{EPK=null}};
-function nhTung(k,a){if(!nhCo(k))return false;if(P.hvS)return true;if(P.hvb)hvRa('danh');aimUpdate(a);if(NH)nhTan();P.mp-=nhMp();NHC[k]=NH_CD;setMed(0);elReveal();
- NH={k,t:0,T:NH_T,s:scene,act:0,cd:.7,n:0,x:P.x,y:P.y};
+function nhTung(k,a){if(!nhCo(k))return false;if(P.hvS)return true;if(P.hvb)hvRa('danh');aimUpdate(a);if(NH)nhTan();P.mp-=nhMp();setMed(0);elReveal();
+ NH={k,t:0,T:99,s:scene,act:0,cd:.7,n:0,x:P.x,y:P.y};
  return ntMo(k)}
-function nhTan(){NH=null}
+function nhTan(){if(NH)NHC[NH.k]=NH_CD;NH=null}
+// chạm lại biểu tượng: thu linh dịch về
+function nhThu(k){if(!NH||NH.k!==k||SG)return false;if(NH.t<NT_LE)return true;nhTan();SFX.play('swing',.5);return true}
 function nhTick(dt){
  for(const k in NHC)if(NHC[k]>0)NHC[k]-=dt;for(let i=NHF.length-1;i>=0;i--)if((NHF[i].t+=dt)>.45)NHF.splice(i,1);
  if(AIM&&AIM.on&&AIM.k!=='vo'){if(nhCo(AIM.k)){const c=AIM.tu||0;AIM.tu=Math.min(1,c+dt/NH_TU);if(c<1&&AIM.tu>=1){SFX.play('perfect');floats.push({x:P.x,y:P.y-185,t:1.1,s:NHD[AIM.k][0],c:ELI[AIM.k].c,big:1})}}else AIM.tu=0}
- if(P.lv>12&&P.root&&!P.nhBiet&&started&&!P.lock&&FIGHT()&&!DU){P.nhBiet=1;toast(elOwn('vo')?'Trúc Cơ: giữ biểu tượng Vô 1 giây để bước vào hư không. Các linh căn khác giữ đầy 1 giây rồi thả thì linh dịch nhập thể':'Trúc Cơ: linh dịch đã nhập được vào thân. Giữ biểu tượng linh căn cho tụ đầy 1 giây rồi thả')}
- if(!NH)return;const N=NH,k=N.k;if(DU||P.ko>0||!FIGHT()||scene!==N.s||P.lv<13||(N.t+=dt)>=N.T){nhTan();return}
+ if(P.lv>12&&P.root&&!P.nhBiet&&started&&!P.lock&&FIGHT()&&!DU){P.nhBiet=1;toast(elOwn('vo')?'Trúc Cơ: giữ biểu tượng Vô 1 giây để bước vào hư không. Các linh căn khác giữ đầy 1 giây rồi thả thì linh dịch nhập thể':'Trúc Cơ: linh dịch đã nhập được vào thân. Giữ biểu tượng linh căn đầy 1 giây rồi thả để bật, chạm lại để thu về')}
+ if(!NH)return;const N=NH,k=N.k;if(DU||P.ko>0||!FIGHT()||scene!==N.s||P.lv<13||(N.t+=dt)<0){nhTan();return}
+ if(N.t>NT_LE){const h=nhMp()*1.5;P.mp=Math.max(0,P.mp-h*dt);N.T=N.t+P.mp/h;if(P.mp<=0){floats.push({x:P.x,y:P.y-172,t:1.4,s:'Cạn Linh Khí, linh dịch tan!',c:ELI[k].c,big:1});nhTan();return}if(N.T-N.t<5&&!N.bao){N.bao=1;floats.push({x:P.x,y:P.y-172,t:1.3,s:'Linh Khí sắp cạn!',c:'#ffb0a0'})}else if(N.T-N.t>8)N.bao=0}
  if(N.act>0)N.act-=dt;N.cd-=dt;
  if(k==='loi')ntLoiTick(N,dt);else nvTick(N,dt)}
 // ảnh phân thân đánh theo
