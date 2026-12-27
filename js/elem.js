@@ -152,7 +152,7 @@ function boarFxFront(){
  if(B.st==='dead'&&!(B.ft<.4))return;const sc=B.sc||1,cy=B.y-38*sc;
  if(B.amN>0)fxDraw('am',2,loopF(6),B.x,cy,(120+22*B.amN)*sc,Math.min(1,B.amT)*(.35+.2*B.amN));
  if(B.blind>0)fxDraw('quang',2,loopF(9),B.x,cy-24*sc,135*sc,Math.min(1,B.blind*2));
- if(B.burn)fxDraw('hoa',1,loopF(9),B.x,cy-8*sc,165*sc,Math.min(1,B.burn.t*1.5)*.9);
+ if(B.burn)pkLua(B.x,B.y,sc*(B.boss||B.tc?1.3:1),Math.min(1,B.burn.t*2),(B.lv||1)%5);
  if(B.par>0)fxDraw('loi',1,loopF(12),B.x,cy,170*sc,.9);
  if(B.frz>0){const e=B.frz0-B.frz,f=e<.25?0:B.frz>.4?1:2;kfx('b2',2,e<.08?0:e<.18?1:B.frz>.14?2:3,B.x,B.y-62*sc,172*sc,.95,0)}
 }

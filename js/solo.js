@@ -62,7 +62,7 @@ function duSan(L){   // sửa nhân vật đang ở trong P (bản sao) cho ngan
 // ===== hồ sơ chiến đấu gửi cho người khác =====
 function soHoSo(){const p={};for(const k of SO_P)if(P[k]!==undefined)p[k]=P[k];
  p.age=Math.floor(P.age);p.prof=Object.fromEntries(Object.entries(P.prof).map(([k,v])=>[k,{on:v.on,exp:0,star:v.star}]));p.kp=Object.assign({},p.kp,{learned:Object.fromEntries(Object.entries(P.kp.learned).map(([k,v])=>[k,typeof v==='number'?Math.floor((v-1)/25)*25+1:v]))});p.tp=Object.assign({},p.tp,{learned:Object.fromEntries(Object.entries(P.tp.learned).map(([k,v])=>[k,typeof v==='number'?Math.floor(v/100)*100:v]))});
- const g=[],e=EQUIP.map((id,i)=>{const it=id&&ITEMS[id];if(!it)return null;if(!it.inst)return id;g.push({i,t:it.tpl,mk:it.gear.mk,st:it.gear.st,sb:it.gear.subs,e:it.gear.e||0,d:gDur(it.gear),b:it.gear.b||{},v:it.gear.v||'',vc:it.gear.vc||0});return null});
+ const g=[],e=EQUIP.map((id,i)=>{const it=id&&ITEMS[id];if(!it)return null;if(!it.inst)return id;g.push({i,t:it.tpl,mk:it.gear.mk,st:it.gear.st,sb:it.gear.subs,e:it.gear.e||0,d:gDur(it.gear),b:it.gear.b||{},v:it.gear.v||'',vc:it.gear.vc||0,o:it.gear.o||0});return null});
  return JSON.stringify({v:2,p,g,e})}
 const soSo=(v,a,b,d)=>typeof v==='number'&&isFinite(v)?Math.max(a,Math.min(b,v)):d;
 function soBong(uid,txt){   // dựng bóng từ hồ sơ; dữ liệu từ máy người khác nên phải lọc trước
@@ -74,7 +74,7 @@ function soBong(uid,txt){   // dựng bóng từ hồ sơ; dữ liệu từ máy
  if(P1.tp.main&&!ITEMS[P1.tp.main])P1.tp.main=null;if(P1.title&&!P1.prof[P1.title])P1.title=null;
  const eq=d.e.slice(0,8).map(id=>id&&ITEMS[id]&&!ITEMS[id].inst?id:null);while(eq.length<8)eq.push(null);const ids=[];
  for(const g of d.g.slice(0,8)){const T=ITEMS[g.t];if(!T||!T.gear||T.inst||!(g.mk in GMV)||!Array.isArray(g.sb)||!g.sb.every(k=>k in GSV)||!g.st)continue;
-  const id='nguoi-'+(++soN);gearBuild(g.t,id,g.mk,Object.fromEntries([g.mk,...g.sb].map(k=>[k,soSo(g.st[k],0,1e4,0)])),g.sb);const G=ITEMS[id].gear;if(typeof g.v==='string'&&/^[kmthdlabq]{0,36}$/.test(g.v)){G.v=g.v;G.vc=g.vc&&g.v.length===36?1:0}G.e=soSo(g.e,0,CH_MAX[G.q],0)|0;G.d=soSo(g.d,0,gMax(G),gMax(G));G.b={};for(const m of CH_MOC)if(g.b&&G.subs.includes(g.b[m]))G.b[m]=g.b[m];
+  const id='nguoi-'+(++soN);gearBuild(g.t,id,g.mk,Object.fromEntries([g.mk,...g.sb].map(k=>[k,soSo(g.st[k],0,1e4,0)])),g.sb);const G=ITEMS[id].gear;if(typeof g.v==='string'&&/^[kmthdlabq]{0,36}$/.test(g.v)){vNhan(G,g)}G.e=soSo(g.e,0,CH_MAX[G.q],0)|0;G.d=soSo(g.d,0,gMax(G),gMax(G));G.b={};for(const m of CH_MOC)if(g.b&&G.subs.includes(g.b[m]))G.b[m]=g.b[m];
   gRefresh(id);eq[g.i===6?6:g.i===5&&T.weapon?5:T.slot]=id;ids.push(id)}
  const G={uid,s:soTrang(P1),ids,don:[],hu:0,M:null};
  voi(G,()=>{EQUIP=eq;syncWeapon();P.hp=ST.hp;P.mp=ST.mp;P.sp=999});return G}

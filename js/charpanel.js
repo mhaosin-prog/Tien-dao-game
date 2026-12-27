@@ -70,7 +70,7 @@ function syncWeapon(){P.weapon=null;{const it=EQUIP[2]&&ITEMS[EQUIP[2]];if(it&&i
   // nút luôn nằm cột bên phải: Trang Bị (ô trống), Thay Thế (ô đã có vũ khí), Tháo Xuống (đang mặc)
   const act=$('iAct'),k=it.use?'use':s.from==='equip'?'un':EQUIP[it.slot]?'sw':'eq';act.hidden=it.slot==null&&!it.use;
   act.className='ib '+k;act.innerHTML={eq:'🛡️ Trang Bị',sw:'🔄 Thay Thế',un:'⬇️ Tháo Xuống',use:it.useTxt||'💊 Sử Dụng'}[k];
-  $('iPk').hidden=!(s.from==='bag'&&it.weapon&&it.inst&&it.gear);$('iPk').innerHTML=it.inst&&it.gear&&!vN(it.gear)?'🔮 Cần khắc đạo văn':'🔮 Đặt Ô Pháp Khí';
+  $('iPk').hidden=!(s.from==='bag'&&it.weapon&&it.inst&&it.gear);$('iPk').innerHTML=it.inst&&it.gear&&!it.gear.o?'🔮 Cần khắc ô ấn':'🔮 Đặt Ô Pháp Khí';
   $('iBay').hidden=!(s.from==='bag'&&P.lv>12&&pkLaKiem(it)&&it.pk===undefined);
   $('iVut').hidden=!(s.from==='bag'&&vutDuoc(s.id));$('iVutP').hidden=true;
   info.hidden=false;if(typeof qsInfo==='function')qsInfo(s.id);
@@ -90,7 +90,7 @@ function syncWeapon(){P.weapon=null;{const it=EQUIP[2]&&ITEMS[EQUIP[2]];if(it&&i
  $('iBay').addEventListener('click',()=>{   // đặt một thanh kiếm thường vào ô Phi Hành
   if(!sel||sel.from!=='bag')return;const k=INV.findIndex(i=>i.id===sel.id);if(k<0)return;if(--INV[k].n<=0)INV.splice(k,1);const old=EQUIP[6];EQUIP[6]=sel.id;if(old)addItem(old,k);syncWeapon();closeInfo();renderEquip();renderStats();if(tab==='bag')renderBag()});
  $('iPk').addEventListener('click',()=>{   // kiếm, thương đã khắc đạo văn thì thành pháp khí, bay lơ lửng quanh người
-  if(!sel||sel.from!=='bag')return;const it=ITEMS[sel.id];if(!it.gear||!it.weapon)return;if(!vN(it.gear)){toast('Khắc ít nhất 1 đạo văn ở Thợ Rèn hoặc Lò Rèn thì mới thành pháp khí');return}
+  if(!sel||sel.from!=='bag')return;const it=ITEMS[sel.id];if(!it.gear||!it.weapon)return;if(!it.gear.o){toast('Khắc ô ấn ở Thợ Rèn hoặc Lò Rèn thì mới thành pháp khí');return}
   if(GSETS.find(s=>s.k===it.gear.set).tc&&P.lv<13){toast('Trúc Cơ Kỳ mới ngự nổi '+it.name.split(' ·')[0]);return}const k=INV.findIndex(i=>i.id===sel.id);if(k<0)return;if(--INV[k].n<=0)INV.splice(k,1);const old=EQUIP[5];EQUIP[5]=sel.id;if(old)addItem(old,k);syncWeapon();closeInfo();renderEquip();renderStats();if(tab==='bag')renderBag()});
  function doAct(){
   if(!sel)return;const it=ITEMS[sel.id];
