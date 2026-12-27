@@ -7,8 +7,8 @@ const AC_T=[.7,1.5,2.4],AC_F=[1,.5,.12,0],AC_SAU=[.115,.2,.3],AC_RK=1.45,AC_E=.6
 const acCanh=L=>L>16?2:L>12?1:0,acCua=b=>acCanh(b.ng||b.ta?b.lv:b.tc?13:Math.min(12,b.lv||1));
 const acTrong=(p,x,y)=>((x-p.x)/p.R)**2+((y-p.y)/(p.R*AC_E))**2<.96;
 const acMuc=(x,y,c,G)=>{let m=0;for(const p of AC_ALL)if(!p.tan&&!(p.auto&&p.t>1.7)&&p.canh>c&&p.G!==G&&p.n>m&&acTrong(p,x,y))m=p.n;return m};
-const acSau=(x,y)=>{let d=0;for(const p of AC_ALL)if(p.D>.5&&acTrong(p,x,y))d+=p.D;return d},acDi=()=>P.acM>0?AC_F[P.acM]:1,acXa=()=>!!HGS||KPR.some(e=>e.k==='hg'&&e.t-(e.no||0)<1.7);
-const ACI={},acI=n=>ACI[n]||(ACI[n]=loadImg('fx/ac-'+n+'.webp')),acDat=()=>scene==='mine'?2:scene==='dam'?1:0;
+const acSau=(x,y)=>{let d=0;for(const p of AC_ALL)if(p.D>.5&&acTrong(p,x,y))d+=p.D;return d},acDi=()=>P.acM>0?AC_F[P.acM]:1,acXa=()=>!!HGS||KPR.some(e=>e.k==='hg'&&!HT[e.hk]&&e.t-(e.no||0)<1.7);
+const ACI={},acI=n=>ACI[n]||(ACI[n]=tuSan(loadImg('fx/ac-'+n+'.webp'))),acDat=()=>scene==='mine'?2:scene==='dam'?1:0;
 function acTick(dt){
  const S=HGS&&(HGS.ph==='treo'||HGS.ph==='giang')?HGS:null;let c=ACP[ACP.length-1];if(c&&c.tan)c=null;
  if(S&&S.t<.2){acI('ho-'+acDat());for(const n of ['ep','chan','da'])acI(n);if(hgE()[0])acI('nut-'+hgE()[0])}
@@ -48,12 +48,14 @@ const acNg=(s,k)=>{const v=Math.sin(s*12.9+k*78.2)*43758.5;return v-Math.floor(v
 function acHo(p){const A=p.tan?Math.max(0,1-p.tan/1.2):1,m=ctx.getTransform(),cv_=ctx.canvas,d=p.D,R=p.R,E=R*AC_E,x=p.x,y=p.y,c=hexRgb(HG_C[p.el||'trang']),im=acI('ho-'+p.dat),k=R/257;if(d<.6&&!p.n)return;if(p.an){acSong(p);return}
  ctx.save();ctx.beginPath();ctx.ellipse(x,y,R,E,0,0,7);ctx.clip();ctx.beginPath();ctx.ellipse(x,y+d,R,E,0,0,7);ctx.clip();   // đáy hố: chính mặt đất đang vẽ, dời xuống d
  const X0=Math.max(0,Math.floor(m.a*(x-R)+m.e)),X1=Math.min(cv_.width,Math.ceil(m.a*(x+R)+m.e)),Y0=Math.max(0,Math.floor(m.d*(y-E)+m.f)),Y1=Math.min(cv_.height,Math.ceil(m.d*(y+E)+m.f));
- if(X1>X0&&Y1>Y0){ctx.setTransform(1,0,0,1,0,0);ctx.drawImage(cv_,X0,Y0,X1-X0,Y1-Y0,X0,Y0+Math.round(d*m.d),X1-X0,Y1-Y0);ctx.setTransform(m)}
+ const O=scene==='wild'?WCO:scene==='dam'?DCO:null;   // vẽ lại đúng mấy ô đất, không chép ngược từ màn hình (chép ngược bắt GPU dừng chờ)
+ if(O){const Z=O.sz,n=v=>Math.floor(v/Z);for(let j=n(y-E-d);j<=n(y+E);j++)for(let i=n(x-R);i<=n(x+R);i++){const o=i>=0&&j>=0&&O.map.get(i+j*64);if(o)ctx.drawImage(o.c,i*Z-.5,j*Z-.5+d,Z+1,Z+1)}}
+ else if(X1>X0&&Y1>Y0){ctx.setTransform(1,0,0,1,0,0);ctx.drawImage(cv_,X0,Y0,X1-X0,Y1-Y0,X0,Y0+Math.round(d*m.d),X1-X0,Y1-Y0);ctx.setTransform(m)}
  const g=ctx.createRadialGradient(x,y+d,R*.35,x,y+d,R);g.addColorStop(0,'rgba(10,5,2,'+.13*p.n*A+')');g.addColorStop(1,'rgba(10,5,2,'+(.35+.12*p.n)*A+')');ctx.fillStyle=g;ctx.fillRect(x-R,y-E,R*2,E*2+d);ctx.strokeStyle='rgba(0,0,0,'+.45*A+')';ctx.lineWidth=d*.7;ctx.beginPath();ctx.ellipse(x,y+d*1.25,R,E,0,Math.PI*1.02,Math.PI*1.98);ctx.stroke();ctx.restore();
  if(im.complete&&im.naturalWidth&&p.n){ctx.save();ctx.globalAlpha=A;ctx.drawImage(im,(p.n-1)*640,0,640,424,x-321*k,y-200*k,640*k,424*k);ctx.restore()}
  // vòng nứt của hệ trên đáy hố; khí trắng thì chỉ có khe sáng
- const q=R*.74/250,nut=p.el&&acI('nut-'+p.el),u=Math.min(1,p.n/2)*A*Math.min(1,.55+p.ep*2);if(nut&&nut.complete&&nut.naturalWidth){const w=1+.05*Math.exp(-p.ep*5);ctx.save();ctx.globalAlpha=u*(.82+.18*Math.sin(t0*7));ctx.drawImage(nut,x-320*q*w,y+d-252*q*w,640*q*w,450*q*w);if(p.el!=='am'&&gfxFx()){ctx.globalCompositeOperation='lighter';ctx.globalAlpha*=.25+.2*Math.sin(t0*9);ctx.drawImage(nut,x-320*q*w,y+d-252*q*w,640*q*w,450*q*w)}ctx.restore()}
- else{ctx.save();ctx.globalCompositeOperation='lighter';ctx.strokeStyle='rgba('+c+','+(.4+.25*Math.sin(t0*6))*A+')';ctx.lineWidth=2.4;const r=R*.74;ctx.beginPath();for(let i=0;i<=40;i++){const a=i/40*TAU,z=1+(acNg(p.s,i%40)-.5)*.08;ctx[i?'lineTo':'moveTo'](x+Math.cos(a)*r*z,y+d+Math.sin(a)*r*AC_E*z)}ctx.stroke();for(let i=0;i<12;i++){const a=i/12*TAU+acNg(p.s,i)*.4;let X=x+Math.cos(a)*r,Y=y+d+Math.sin(a)*r*AC_E;ctx.beginPath();ctx.moveTo(X,Y);for(let j=1;j<4;j++){const z=a+(acNg(p.s,i*4+j)-.5)*1.2,l=10+acNg(p.s,i+j*9)*14;X+=Math.cos(z)*l;Y+=Math.sin(z)*l*AC_E;ctx.lineTo(X,Y)}ctx.stroke()}ctx.restore()}
+ const q=R*.74/250,nut=p.el&&!p.auto&&acI('nut-'+p.el),u=Math.min(1,p.n/2)*A*Math.min(1,.55+p.ep*2);if(nut&&nut.complete&&nut.naturalWidth){const w=1+.05*Math.exp(-p.ep*5);ctx.save();ctx.globalAlpha=u*(.82+.18*Math.sin(t0*7));ctx.drawImage(nut,x-320*q*w,y+d-252*q*w,640*q*w,450*q*w);if(p.el!=='am'&&!tuNhe()){ctx.globalCompositeOperation='lighter';ctx.globalAlpha*=.25+.2*Math.sin(t0*9);ctx.drawImage(nut,x-320*q*w,y+d-252*q*w,640*q*w,450*q*w)}ctx.restore()}
+  else if(!p.auto){ctx.save();ctx.globalCompositeOperation='lighter';ctx.strokeStyle='rgba('+c+','+(.4+.25*Math.sin(t0*6))*A+')';ctx.lineWidth=2.4;const r=R*.74;ctx.beginPath();for(let i=0;i<=40;i++){const a=i/40*TAU,z=1+(acNg(p.s,i%40)-.5)*.08;ctx[i?'lineTo':'moveTo'](x+Math.cos(a)*r*z,y+d+Math.sin(a)*r*AC_E*z)}ctx.stroke();for(let i=0;i<12;i++){const a=i/12*TAU+acNg(p.s,i)*.4;let X=x+Math.cos(a)*r,Y=y+d+Math.sin(a)*r*AC_E;ctx.beginPath();ctx.moveTo(X,Y);for(let j=1;j<4;j++){const z=a+(acNg(p.s,i*4+j)-.5)*1.2,l=10+acNg(p.s,i+j*9)*14;X+=Math.cos(z)*l;Y+=Math.sin(z)*l*AC_E;ctx.lineTo(X,Y)}ctx.stroke()}ctx.restore()}
  acSong(p)}
 // sóng chấn mỗi đợt
 function acSong(p){const x=p.x,y=p.y,R=p.R;if(p.ep<.42){const s=acI('chan'),f=Math.min(3,p.ep/.105|0),Z=R*2.5;if(s.complete&&s.naturalWidth){ctx.save();ctx.globalCompositeOperation='lighter';ctx.globalAlpha=.9;ctx.drawImage(s,f*448,0,448,448,x-Z/2,y-Z*.555*1.05,Z,Z*1.05);ctx.restore()}}}

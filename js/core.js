@@ -1,5 +1,5 @@
 // Lõi: canvas, camera, trạng thái nhân vật và hằng số chung
-const cv=document.getElementById('c'),ctx=cv.getContext('2d');
+const cv=document.getElementById('c'),ctx=cv.getContext('2d',{alpha:false});
 const MS=1.3;let W=Math.round(1360*MS),H=Math.round(765*MS);let DPR=1,VW=1,VH=1,zoom=1,t0=0;const cam={x:884,y:728};
 let GAME_READY=0;   // đã tải và giải nén xong mọi ảnh
 let DPR_CAP=2;   // độ phân giải tối đa; tự hạ khi máy chạy không kịp
@@ -8,7 +8,7 @@ addEventListener('resize',resize);resize();
 const clampZ=z=>Math.max(.6,Math.min(2.5,z));
 // khung hình chậm kéo dài (dưới ~42 hình/giây) thì hạ độ phân giải từng bước 0,25, thấp nhất 1,25
 const FT=[];let ftCool=2;
-function perfWatch(raw){
+function perfWatch(raw){tuDo(raw);
  if(!started||paused||document.hidden||raw<=0||(typeof GFX!=='undefined'&&GFX.q!=='auto'))return;   // chỉ tự hạ khi chọn Tự động
  if(ftCool>0){ftCool-=raw;return}
  FT.push(raw);if(FT.length<60)return;

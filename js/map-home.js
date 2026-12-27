@@ -36,7 +36,8 @@ function camUpdate(dt){
  const s=VH/520*zoom,hw=VW/s/2,hh=VH/s/2;
  cam.x+=(P.x-cam.x)*Math.min(1,dt*6);cam.y+=(P.y-55-cam.y)*Math.min(1,dt*6);
  cam.x=W<hw*2?W/2:Math.max(hw,Math.min(W-hw,cam.x));cam.y=H<hh*2?H/2:Math.max(hh,Math.min(H-hh,cam.y));
- ctx.setTransform(DPR,0,0,DPR,0,0);ctx.fillStyle='#0b1416';ctx.fillRect(0,0,VW,VH);
+ ctx.setTransform(DPR,0,0,DPR,0,0);ctx.fillStyle='#0b1416';if(!(scene==='wild'||scene==='dam')||cam.x-hw<1||cam.x+hw>W-1||cam.y-hh<1||cam.y+hh>H-1)ctx.fillRect(0,0,VW,VH);else if(TS.shk>0){const q=20;ctx.fillRect(0,0,VW,q);ctx.fillRect(0,VH-q,VW,q);ctx.fillRect(0,q,q,VH-q*2);ctx.fillRect(VW-q,q,q,VH-q*2)}   // đất phủ kín màn rồi thì khỏi xoá, rung thì chỉ xoá viền
+ 
  const [ox,oy]=shakeOff();ctx.setTransform(DPR*s,0,0,DPR*s,DPR*(VW/2-cam.x*s+ox),DPR*(VH/2-cam.y*s+oy));VIEW.x0=cam.x-hw;VIEW.x1=cam.x+hw;VIEW.y0=cam.y-hh;VIEW.y1=cam.y+hh;
 }
 function drawGround(){ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality=GFX_SQ();ctx.drawImage(mapImg,0,0,W,H)}

@@ -11,7 +11,7 @@ const nvI=k=>NVI[k]||(NVI[k]=loadImg('fx/nt-'+k+'.webp')),nvDs=()=>NH?[NH.k,NH.k
 // chạy một hàm vẽ cho từng hệ đang mang (Dung Linh có hai)
 function nvMoi(fn){const N=NH,D=nvDs(),a=N.k,b=NVS.k;try{D.forEach((k,i)=>{N.k=NVS.k=k;fn(i,D.length)})}finally{N.k=a;NVS.k=b}}
 // vẽ một ô: s cỡ, a độ rõ, r xoay, lat lật
-function nvO(k,c,r,x,y,s,a=1,xoay=0,lat=0,sy=1){const im=nvI(k);if(!im.complete||!im.naturalWidth||a<=0)return;ctx.save();ctx.globalAlpha=Math.min(1,a);ctx.globalCompositeOperation='source-over';ctx.translate(x,y);if(xoay)ctx.rotate(xoay);if(lat||sy!==1)ctx.scale(lat?-1:1,sy);const q=im.naturalWidth/4;ctx.drawImage(im,c*q,r*q,q,q,-s/2,-s/2,s,s);ctx.restore()}
+function nvO(k,c,r,x,y,s,a=1,xoay=0,lat=0,sy=1){if(tuNgoai(x,y,s*.72))return;const im=nvI(k);if(!im.complete||!im.naturalWidth||a<=0)return;ctx.save();ctx.globalAlpha=Math.min(1,a);ctx.globalCompositeOperation='source-over';ctx.translate(x,y);if(xoay)ctx.rotate(xoay);if(lat||sy!==1)ctx.scale(lat?-1:1,sy);const q=im.naturalWidth/4;ctx.drawImage(im,c*q,r*q,q,q,-s/2,-s/2,s,s);ctx.restore()}
 const nvDat=(k,c,x,y,s,a)=>nvO(k,c,3,x,y-(NV[k].gy-128)/256*s,s,a);
 function nvChan(k,c,x,y,s,a,lat){nvO(k,c,1,x,y-s*(NV[k].fy-128)/256,s,a,0,lat)}   // hàng nhập thân: đáy ô ở chân
 const nvHat=()=>NVS.hat=Array.from({length:26},(_,i)=>({a:i*2.399,r:120+Math.random()*170,h:Math.random()*150,p:Math.random()*6,s:.7+Math.random()*.7,l:.35+i/26*.75}));
@@ -52,7 +52,7 @@ function nvKhung(dt){const S=NVS,on=nvOn(),k=on?nvDs()[0]:S.k,C=NV[k];if(!C)retu
 {const _=switchScene;switchScene=function(to){Object.assign(NVS,{toi:0,chop:0,cu:false,k:''});for(const q of ['set','vet','bong','chem','roi','no','dot'])NVS[q].length=0;return _(to)}}
 // ===== trời và thời tiết =====
 const nvM=(a,b)=>((a%b)+b)%b,nvR=(i,j)=>nvM(Math.sin(i*127.1+j*311.7)*43758.5453,1);
-function nvTroi(){const S=NVS;if(S.toi<=0||!S.k)return;const x=VIEW.x0,y=VIEW.y0,w=VIEW.x1-x,h=VIEW.y1-y,px=P.x,py=P.y-50,m=S.mau||NV[S.k].t,c=m[0]+','+m[1]+','+m[2];ctx.save();const g=ctx.createRadialGradient(px,py,40,px,py,w*.6);g.addColorStop(0,'rgba('+c+','+S.toi*.5+')');g.addColorStop(.4,'rgba('+c+','+S.toi*.85+')');g.addColorStop(1,'rgba('+c+','+Math.min(.95,S.toi*1.45)+')');ctx.fillStyle=g;ctx.fillRect(x-20,y-20,w+40,h+40);
+function nvTroi(){const S=NVS;if(S.toi<=0||!S.k)return;const nhuong=tuNhuong();const x=VIEW.x0,y=VIEW.y0,w=VIEW.x1-x,h=VIEW.y1-y,px=P.x,py=P.y-50,m=S.mau||NV[S.k].t,c=m[0]+','+m[1]+','+m[2];ctx.save();tuNen(c,[[0,.345],[.4,.586],[1,1]],px,py,w*.6,Math.min(.95,S.toi*1.45)*nhuong);if(nhuong<.5){ctx.restore();return}
  const G=gfxFx(),DS=nvOn()?nvDs():[S.k];if(G)for(const kk of DS){const C=NV[kk],n=Math.round((G>1?44:22)*(DS.length>1?.6:NH&&NH.thuan?1.7:1)),t=P.t,le=nvOn()&&NH.t<NT_LE,A=Math.min(1,S.toi*2.6),k=C.w,W=w+80,H=h+80;for(let i=0;i<n;i++){const a=nvR(i,1),b=nvR(i,2),z=.6+nvR(i,3)*.8;let dx=0,dy=0;
   if(k==='mua')dy=le?0:t*620*z;else if(k==='tuyet'){dy=t*62*z;dx=Math.sin(t*1.3+i)*22}else if(k==='tan'){dy=-t*95*z;dx=Math.sin(t*2+i)*18}else if(k==='la'){dy=t*52*z;dx=t*46*z+Math.sin(t*2+i)*20}else if(k==='bui'){dy=-t*(le?120:24)*z}else if(k==='sao'){dy=-t*36*z}else if(k==='kiem'){dy=t*420*z}else{dy=-t*30*z;dx=Math.sin(t+i)*30}
   const X=x-40+nvM(a*W*3+dx-x,W),Y=y-40+nvM(b*H*3+dy-y,H),nh=.5+.5*Math.sin(t*4*z+i*2);ctx.globalAlpha=A*(.45+.4*nh);
@@ -66,7 +66,7 @@ function nvTroi(){const S=NVS;if(S.toi<=0||!S.k)return;const x=VIEW.x0,y=VIEW.y0
 // ===== dưới đất, sau lưng nhân vật =====
 const nvE=u=>u<=0?0:u>=1?1:1-Math.pow(1-u,3);
 function nvSau(){const S=NVS;for(const v of S.vet){const u=v.t/v.L;nvDat(v.k,u<.12?0:u<.8?1:3,v.x,v.y,v.s*(v.k==='bang'?1.35:1)*Math.min(1,.6+v.t*4),(u<.6?1:1-(u-.6)/.4)*(v.k==='kim'||v.k==='quang'?.55:.8))}
- if(S.bong.length&&!P.hvb){const F=P.bongTat,d=P.dir,yf=nguCao();P.bongTat=1;for(const b of S.bong){P.dir=b[2];ctx.save();ctx.globalAlpha=.34*(1-b[3]/.28);if(S.k==='am')ctx.filter='brightness(.1)';sprite(b[0],b[1]-yf,P.dir==='left',0,1,1);ctx.restore()}P.dir=d;P.bongTat=F}
+ if(S.bong.length&&!P.hvb){const F=P.bongTat,d=P.dir,yf=nguCao();P.bongTat=1;for(const b of S.bong){P.dir=b[2];ctx.save();ctx.globalAlpha=.34*(1-b[3]/.28);if(S.k==='am'&&!tuNhe())ctx.filter='brightness(.1)';sprite(b[0],b[1]-yf,P.dir==='left',0,1,1);ctx.restore()}P.dir=d;P.bongTat=F}
  if(!nvOn()||P.hvb)return;nvMoi(nvSau1)}
 function nvSau1(i,n){const N=NH,k=N.k,t=N.t,le=t<NT_LE,to=(N.thuan?1.35:1)*(n>1&&!i?1.22:1),X=P.x,Y=P.y,yf=nguCao(),e=nvE(t/1.1),cuoi=Math.min(1,(N.T-t)/1),f=(P.t*6|0)%2+1;
  // vòng dưới chân

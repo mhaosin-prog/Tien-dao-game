@@ -25,7 +25,7 @@
 .acts .ks{width:50px;height:50px;background:none;box-shadow:none;overflow:visible}
 #ks0{right:130px;bottom:83px}#ks1{right:88px;bottom:125px}#ks2{right:32px;bottom:136px}#ks3{right:182px;bottom:114px}#ks4{right:114px;bottom:183px}
 .acts .ks::after{content:none}
-.ks .ic{position:absolute;inset:3px;border-radius:50%;background:#08161c url(../assets/ui/kp-icons.webp) calc(var(--ix,0)*-44px) calc(var(--iy,0)*-44px)/704px 264px no-repeat}
+.ks .ic{position:absolute;inset:3px;border-radius:50%;background:#08161c url(../assets/ui/kp-icons.webp) calc(var(--ix,0)*-44px) calc(var(--iy,0)*-44px)/704px 308px no-repeat}
 .ks .cd{position:absolute;inset:3px;border-radius:50%;background:conic-gradient(rgba(4,10,13,.76) calc(var(--cd,0)*360deg),transparent 0)}
 .ks .vg{position:absolute;inset:-6px;background:var(--gd-vong-cp) center/100% 100% no-repeat}
 .ks i,.ks .gi,.elb .gi{pointer-events:none}

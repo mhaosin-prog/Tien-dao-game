@@ -6,10 +6,10 @@ const KPH={   // ty: kiểu hạt · w: màu sóng · f: màu loé
 const KPG={kim:[.28,.34,520,1.6],tan:[.5,.7,-120,2.4],dien:[.12,.16,0,3],bang:[.4,.4,640,1.2],da:[.45,.4,820,.8],giot:[.35,.35,700,1],khoi:[.55,.6,-60,2.8],sao:[.4,.55,-30,2.6],la:[.7,.8,46,2.6],hoa:[.7,.8,46,2.6]};   // [sống tối thiểu, thêm ngẫu nhiên, trọng lực, cản]
 const KPC={kim:['#fff6d0','#ffd76a','#e8f2ff','#ffb84a'],tan:['#fff0a0','#ffb03a','#ff6a2a','#ff8a3a'],dien:['#ffffff','#d8c0ff','#a878ff','#c8e0ff'],bang:['#ffffff','#bfeeff','#8fd8ff','#dff6ff'],da:['#8a6238','#b08650','#6a4a2a','#c8a068'],
  giot:['#ffffff','#9fdcff','#4aa3f0','#6ab8ff'],khoi:['#0c1018','#161c2a','#222c42','#0c1018'],sao:['#ffffff','#fff3c0','#ffe08a','#ffffff'],la:['#8ff0a0','#5fd080','#c4f58a','#8ff0a0'],hoa:['#ffc4dc','#ff9cc4','#ffe4ee','#ffc4dc']};
-function kpBurst(ty,x,y,n,pw,o={}){if(!KPG[ty])ty='kim';const G=KPG[ty];n=Math.round(n*[.35,.7,1][gfxFx()]);for(let i=0;i<n&&KPT.length<KPT_MAX[gfxFx()];i++){const a=o.a!==undefined?o.a+(Math.random()-.5)*(o.w||1):Math.random()*6.283,v=pw*(.35+Math.random()*.9)*(ty==='khoi'?.45:ty==='tan'||ty==='sao'?.7:1);
+function kpBurst(ty,x,y,n,pw,o={}){if(!KPG[ty])ty='kim';const G=KPG[ty];n=Math.round(n*[.35,.7,1][gfxFx()]*[1,.7,.4][TAI]);for(let i=0;i<n&&KPT.length<KPT_MAX[gfxFx()];i++){const a=o.a!==undefined?o.a+(Math.random()-.5)*(o.w||1):Math.random()*6.283,v=pw*(.35+Math.random()*.9)*(ty==='khoi'?.45:ty==='tan'||ty==='sao'?.7:1);
  KPT.push({ty,x:x+(Math.random()-.5)*(o.r||10),y:y+(Math.random()-.5)*(o.r||10)*.7,vx:Math.cos(a)*v,vy:Math.sin(a)*v*.75-(ty==='da'||ty==='giot'||ty==='bang'?130:35),t:0,L:G[0]+Math.random()*G[1],
   s:ty==='kim'||ty==='giot'?1.2+Math.random()*2:ty==='khoi'?11+Math.random()*13:ty==='dien'?12+Math.random()*20:ty==='tan'?2+Math.random()*2.6:4+Math.random()*5,q:Math.random()*6.28,w:(Math.random()-.5)*9,c:KPC[ty][i&3]})}}
-function kpWave(x,y,r,c,o={}){KPT.push({ty:'song',x,y,r,c,t:0,L:o.L||.42,lw:o.lw||9})}
+function kpWave(x,y,r,c,o={}){if(tuNgoai(x,y,r))return;let q=0;const m=tuNhe()?4:8;for(let i=KPT.length-1;i>=0;i--)if(KPT[i].ty==='song'&&++q>=m){KPT.splice(i,1);break}KPT.push({ty:'song',x,y,r,c,t:0,L:o.L||.42,lw:o.lw||9})}
 function kpFlash(x,y,r,c,L=.16,al=1){KPT.push({ty:'loe',x,y,r,c:hexRgb(c),t:0,L,al})}
 // cú nổ trọn gói: sóng + hạt + loé
 function kpBoom(el,x,y,r,k=1){const H=KPH[el]||KPH.thuong;kpWave(x,y,r*1.35,H.w,{lw:9+6*k,L:.42+.08*k});if(k>1&&!H.b)kpWave(x,y,r*.85,'#ffffff',{lw:6+k,L:.34});kpBurst(H.ty,x,y-22,20+22*k,330+130*k,{r:r*.6});if(el!=='am')kpFlash(x,y-30,r*(.7+.2*k),H.f,.16+.03*k,H.b||1)}

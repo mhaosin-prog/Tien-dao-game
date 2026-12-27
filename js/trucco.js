@@ -133,7 +133,7 @@ function tcPress(dt){let k=0,near=null;if(FIGHT())for(const b of BOARS)if(b.tc&&
 // ===== vẽ =====
 const tcCell=(c,r,x,y,S,a=1,by=.5,fx=1,rot=0)=>{if(!TC_IM.complete||a<=0)return;ctx.save();ctx.globalAlpha*=a;ctx.translate(x,y);if(rot)ctx.rotate(rot);if(fx<0)ctx.scale(-1,1);ctx.drawImage(TC_IM,c*256,r*256,256,256,-S/2,-S*by,S,S);ctx.restore()};
 const inV=(x,y,m=160)=>x>VIEW.x0-m&&x<VIEW.x1+m&&y>VIEW.y0-m&&y<VIEW.y1+m;
-{const _g=drawKPGround;drawKPGround=function(){for(const e of TCX){if(!inV(e.x,e.y,200)||e.k!=='nut'||e.t<0&&!e.c)continue;const al=Math.min(1,(e.D-e.t)/3),S=e.R*2.35;
+{const _g=drawKPGround;drawKPGround=function(){for(const e of TCX){if(!inV(e.x,e.y,e.R*1.4)||e.k!=='nut'||e.t<0&&!e.c)continue;const al=Math.min(1,(e.D-e.t)/3),S=e.R*2.35;
   if(!e.go&&!e.nd){const k=Math.max(0,Math.min(1,e.t/e.W));yMark(e.x,e.y,e.R*.86,k)}if(e.t<0)continue;
   const f=e.go?(e.R>95||e.c?3:2):Math.min(2,Math.floor(e.t/e.W*3));if(e.ln!==undefined)tcCell(e.go?3:f,1,e.x,e.y,S*1.25,al,.53,1,Math.atan2(Math.sin(e.ln)*.8,Math.cos(e.ln)));else tcCell(f,0,e.x,e.y,S,al,.55,e.f)}
  _g()}}

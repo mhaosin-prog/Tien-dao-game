@@ -40,15 +40,15 @@ const ntA=(c,f)=>{ctx.globalCompositeOperation=f;ctx.globalAlpha=c};
  // dư ảnh tím phía sau khi di chuyển
  if(S.bong.length&&!P.hvb){ctx.globalCompositeOperation='source-over';const F=P.bongTat,d=P.dir,yf=nguCao();P.bongTat=1;ctx.filter='brightness(.55) sepia(1) hue-rotate(215deg) saturate(5)';for(const b of S.bong){P.dir=b[2];ctx.globalAlpha=.42*(1-b[3]/.3);sprite(b[0],b[1]-yf,P.dir==='left',0,1,1)}ctx.filter='none';P.dir=d;P.bongTat=F}
  ctx.restore()}}
-function ntTroi(){const S=NTS;if(S.toi<=0)return;const x=VIEW.x0,y=VIEW.y0,w=VIEW.x1-x,h=VIEW.y1-y,px=P.x,py=P.y-50;ctx.save();
- const g=ctx.createRadialGradient(px,py,40,px,py,w*.6);g.addColorStop(0,'rgba(24,12,52,'+S.toi*.42+')');g.addColorStop(.4,'rgba(14,8,38,'+S.toi+')');g.addColorStop(1,'rgba(5,3,18,'+Math.min(.95,S.toi*1.45)+')');ctx.fillStyle=g;ctx.fillRect(x-20,y-20,w+40,h+40);
+function ntTroi(){const S=NTS;if(S.toi<=0)return;const x=VIEW.x0,y=VIEW.y0,w=VIEW.x1-x,h=VIEW.y1-y,px=P.x,py=P.y-50,nhuong=tuNhuong()*(NVS.toi>.2&&NVS.k?.45:1);ctx.save();
+ tuNen('12,7,32',[[0,.29],[.4,.69],[1,1]],px,py,w*.6,Math.min(.95,S.toi*1.45)*nhuong);if(nhuong<.2){ctx.restore();return}
  // mưa giông xiên
  if(gfxFx()){const n=gfxFx()>1?46:24;ctx.globalAlpha=Math.min(1,S.toi*1.5);ctx.strokeStyle='rgba(170,180,255,.34)';ctx.lineWidth=1.3;ctx.beginPath();for(let i=0;i<n;i++){const u=(i*.618+t0*(1.5+i%5*.16))%1,X=x+((i*97.3)%1000)/1000*(w+120)-u*70,Y=y+u*(h+60)-30;ctx.moveTo(X,Y);ctx.lineTo(X-6,Y+22)}ctx.stroke()}
  ctx.restore()}
 function ntMay(){const S=NTS,N=NH,im=NTI.may;if(!S.may.length||S.toi<=0||!im.complete)return;const on=ntOn('loi'),t=on?N.t:9,u=Math.min(1,t/.6),e=1-Math.pow(1-u,3),A=Math.min(1,S.toi*3),le=on&&t<NT_LE;ctx.save();
  for(let i=S.may.length-1;i>=0;i--){const m=S.may[i],r=m.r+(m.r1-m.r)*e,a=m.a+t0*m.v,cx=P.x+Math.cos(a)*r*1.25,cy=Math.max(P.y-nguCao()-m.h-(le?0:18),VIEW.y0+(le?58:nguTren()?14:40))+Math.sin(a)*r*.2,nh=S.chop>.25||Math.sin(t0*9+m.p*7)>.93,f=le?t>.5?i<3?2:nh?2:1:0:nh?2:i%3?0:1,s=m.s*(1+.04*Math.sin(t0*2+m.p));
   ctx.globalAlpha=A*(le?.96:.82);ctx.drawImage(im,f*256,0,256,256,cx-s/2,cy-s*.36,s,s*.72);if(nh){ctx.globalCompositeOperation='lighter';ctx.globalAlpha=A*.5;ctx.drawImage(im,512,0,256,256,cx-s/2,cy-s*.36,s,s*.72);ctx.globalCompositeOperation='source-over'}}
- if(on&&t>.35&&Math.random()<.5){ctx.globalCompositeOperation='lighter';ctx.globalAlpha=.9*A;const c=Math.max(P.y-250,VIEW.y0+36),k=()=>(Math.random()-.5)*240;ntTia(P.x+k(),c+k()*.12,P.x+k(),c+k()*.12,.6,.14,.3)}
+ if(on&&t>.35&&Math.random()<(tuDinh()?.12:.5)){ctx.globalCompositeOperation='lighter';ctx.globalAlpha=.9*A;const c=Math.max(P.y-250,VIEW.y0+36),k=()=>(Math.random()-.5)*240;ntTia(P.x+k(),c+k()*.12,P.x+k(),c+k()*.12,.6,.14,.3)}
  ctx.restore()}
 function ntSetVe(){const S=NTS,Q=NTI.set;if(!S.set.length||!Q.complete)return;ctx.save();for(const q of S.set){const u=q.t/q.L,top=Math.max(VIEW.y0+30,q.y-300),H=q.y-top,a=u<.45?1:1-(u-.45)/.55,f=u<.14?0:u<.45?1:u<.7?2:3,w=H*.8*q.co;ctx.globalCompositeOperation='lighter';
   glow('110,70,255',q.x,q.y-H*.45,64*q.co,H*.7,.4*a);ctx.globalAlpha=a*.9;ctx.save();ctx.translate(q.x,0);if(q.f)ctx.scale(-1,1);ctx.drawImage(Q,f*256,0,256,232,-w/2,top,w,H+10);ctx.restore();
