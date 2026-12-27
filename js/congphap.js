@@ -125,7 +125,7 @@ function kpPress(i,b,e){const id=P.kp.eq[i];if(!id)return;const d=ITEMS[id].def;
   if(p.on&&p.len>22){kpAimCalc(p);kpCast(i,p)}else kpCast(i)};
  const cc=ev=>{if(ev.pointerId!==p.id)return;off();if(KAIM===p)KAIM=null};
  addEventListener('pointermove',mv);addEventListener('pointerup',up);addEventListener('pointercancel',cc)}
-const kpCanAim=d=>started&&!paused&&wType()===d.wt&&!((KCD[d.k]||0)>0)&&!P.ks;
+const kpCanAim=d=>started&&!paused&&wType()===d.wt&&(!((KCD[d.k]||0)>0)||!!HTS&&HTS.k===d.k)&&!P.ks;   // Trung Phẩm đang bật: vẫn kéo ngắm được cho từng thức
 // tính hướng/điểm đang ngắm (thế giới): kéo thì theo tay, chưa kéo thì như tự nhắm
 function kpAimCalc(p){const S=KP_AIM[p.k]||['fan',150,1];
  if(p.len>22){p.a=Math.atan2(p.dy,p.dx);p.tg=null;
