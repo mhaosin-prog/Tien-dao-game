@@ -12,10 +12,10 @@ const ACI={},acI=n=>ACI[n]||(ACI[n]=loadImg('fx/ac-'+n+'.webp')),acDat=()=>scene
 function acTick(dt){
  const S=HGS&&(HGS.ph==='treo'||HGS.ph==='giang')?HGS:null;let c=ACP[ACP.length-1];if(c&&c.tan)c=null;
  if(S&&S.t<.2){acI('ho-'+acDat());for(const n of ['ep','chan','da'])acI(n);if(hgE()[0])acI('nut-'+hgE()[0])}
- if(S&&S.ph==='treo'&&S.t>=AC_T[0]){const R=HG_R[S.k]*AC_RK;if(c&&Math.hypot(S.x-c.x,(S.y-c.y)/AC_E)>R*.4){c.tan=.001;c=null}
-  if(!c){c={x:S.x,y:S.y,R,n:0,cho:0,D:0,ep:9,tan:0,s:Math.random()*99,el:'',canh:acCanh(P.lv),G:SG,dat:acDat(),an:S.k==='bang-son'?1:0,t:0};ACP.push(c);while(ACP.length>3)ACP.shift()}
+ if(S&&S.ph==='treo'&&S.t>=AC_T[0]){const R=HG_R[S.k]*AC_RK,g2=HG2[S.k],sx=g2?P.x:S.x,sy=g2?P.y:S.y;if(c&&Math.hypot(sx-c.x,(sy-c.y)/AC_E)>R*.4){c.tan=.001;c=null}
+  if(!c){c={x:sx,y:sy,R,n:0,cho:0,D:0,ep:9,tan:0,s:Math.random()*99,el:'',canh:acCanh(P.lv),G:SG,dat:acDat(),an:S.k==='bang-son'||g2?1:0,t:0};ACP.push(c);while(ACP.length>3)ACP.shift()}
   c.el=hgE()[0]||'';c.cho-=dt;if(c.n<AC_T.filter(t=>S.t>=t).length&&c.cho<=0){acDot(c);c.cho=.4}}
- else if(c&&!c.auto&&!acXa())c.tan=.001;
+ else if(c&&!c.auto&&(c.an&&!S||!acXa()))c.tan=.001;
  for(const e of KPR)if(e.k==='hg'&&e.hk==='bang-son'&&e.no&&!e.ho){e.ho=1;ACP=ACP.filter(p=>!p.an);ACP.push({x:e.x,y:e.y,R:HG_R['bang-son']*AC_RK,n:0,cho:0,D:0,ep:9,tan:0,s:Math.random()*99,el:e.E[0]||'',canh:acCanh(P.lv),G:SG,dat:acDat(),auto:1,t:0})}
  for(let i=ACP.length-1;i>=0;i--){const p=ACP[i];p.ep+=dt;p.t+=dt;if(p.auto&&!p.tan){p.cho-=dt;if(p.n<3&&p.cho<=0){acDot(p);p.cho=.17}if(p.t>5.4)p.tan=.001}const T=p.tan||!p.n||p.an?0:AC_SAU[p.n-1]*p.R;p.D+=(T-p.D)*Math.min(1,dt*(p.tan?3.4:15));if(p.tan){p.tan+=dt;if(p.tan>1.2)ACP.splice(i,1)}}}
 function acDot(p){const i=p.n++,R=p.R,gan=Math.hypot(p.x-cam.x,p.y-cam.y)<900;p.ep=0;if(!gan)return;if(p.an){shake(4+i*3,.35);SFX.play(i===2?'grunt':'voidOpen');if(!SG)acTen(p,i);return}if(!SG)hitStop(.045+i*.02);shake(8+i*4,.45);SFX.play('hitH');SFX.play('crack');if(i===2)SFX.play('grunt');
@@ -61,6 +61,6 @@ function acSong(p){const x=p.x,y=p.y,R=p.R;if(p.ep<.42){const s=acI('chan'),f=Ma
 // khí ép từ trời xuống, đất đá văng: vẽ trên cùng
 const ACN={};function acNhuom(c){const im=acI('ep');if(!im.complete||!im.naturalWidth)return null;if(!ACN[c]){const v=document.createElement('canvas');v.width=im.naturalWidth;v.height=im.naturalHeight;const g=v.getContext('2d');g.drawImage(im,0,0);g.globalCompositeOperation='source-atop';g.globalAlpha=.6;g.fillStyle=c;g.fillRect(0,0,v.width,v.height);ACN[c]=v}return ACN[c]}
 function acKhi(){const S=HGS,p=ACP[ACP.length-1];
- if(S&&S.ph==='treo'&&S.t>.35){const n=p&&!p.tan?p.n:0,im=acNhuom(HG_C[hgE()[0]||'trang']),R=HG_R[S.k]*1.3,k=R/186,u=Math.min(1,(S.t-.35)*1.6),y=S.y+acSau(S.x,S.y),c=HG_C[hgE()[0]||'trang'];if(im){ctx.save();ctx.globalCompositeOperation='lighter';const W=448*k,H=W*1.12,a=[.36,.36,.34,.32][n]*u,f=(t0*9|0)%2&&n?n-1:n;ctx.globalAlpha=a*(.85+.15*Math.sin(t0*17));ctx.drawImage(im,f*448,0,448,448,S.x-W/2,y-H*.826,W,H);if(hgE()[0]){glow(hexRgb(c),S.x,y-H*.4,W*.42,H*.5,.12+.06*n)}ctx.restore()}}
+ if(S&&S.ph==='treo'&&S.t>.35&&!HG2[S.k]){const n=p&&!p.tan?p.n:0,im=acNhuom(HG_C[hgE()[0]||'trang']),R=HG_R[S.k]*1.3,k=R/186,u=Math.min(1,(S.t-.35)*1.6),y=S.y+acSau(S.x,S.y),c=HG_C[hgE()[0]||'trang'];if(im){ctx.save();ctx.globalCompositeOperation='lighter';const W=448*k,H=W*1.12,a=[.36,.36,.34,.32][n]*u,f=(t0*9|0)%2&&n?n-1:n;ctx.globalAlpha=a*(.85+.15*Math.sin(t0*17));ctx.drawImage(im,f*448,0,448,448,S.x-W/2,y-H*.826,W,H);if(hgE()[0]){glow(hexRgb(c),S.x,y-H*.4,W*.42,H*.5,.12+.06*n)}ctx.restore()}}
  for(const q of ACP)if(!q.an&&q.ep<.62){const im=acI('da');if(im.complete&&im.naturalWidth){const f=Math.min(3,q.ep/.155|0),Z=q.R*2.08*(1+.12*q.ep);ctx.save();ctx.globalAlpha=q.ep>.45?Math.max(0,(.62-q.ep)/.17):1;ctx.drawImage(im,f*448,0,448,448,q.x-Z/2,q.y-Z*.62,Z,Z);ctx.restore()}}}
 {const _=drawKP;drawKP=function(){acKhi();_()}}

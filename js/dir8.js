@@ -107,9 +107,10 @@ function p8KP(x,y,bob,sx,sy){
  if(D8_LEFT[P.dir])ctx.scale(-1,1);ctx.translate(0,bob);ctx.scale(sx*s,sy*s);
  const cell=q=>ctx.drawImage(im,f*cw,q*h,cw,h,-cw/2,-h,cw,h);
  // quay lưng cầm thương trước bụng: thương ở phía bên kia thân nên vẽ trước
- const bk=r===1&&(k==='hoanhtao'||k==='camthuong'&&f<3);if(!bk)cell(r);
+ const bk=r===1&&(k==='hoanhtao'||k==='xungtran'||k==='rutkiem'&&f!==2||k==='camthuong'&&f<3);if(!bk)cell(r);
  if(m&&P.weapon&&P8K){
-  if(wType()==='thuong')p8Line(P8K,m[0],m[1],m[4],Math.min(325,Math.max(290,m[5])));
+  if(k==='rutkiem'&&f!==2)voSword(m);
+  else if(wType()==='thuong')p8Line(P8K,m[0],m[1],m[4],Math.min(325,Math.max(290,m[5])));
   else if(m[5]<115)p8Line(P8K,m[2],m[3],m[4],158,1);   // chuôi khuất sau tay/thân: neo theo mũi
   else p8Line(P8K,m[0],m[1],m[4],Math.min(172,Math.max(158,m[5])))}
  cell(bk?r:r+3);ctx.restore();return true}

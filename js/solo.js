@@ -100,7 +100,7 @@ function soNhanVT(uid,txt){if(uid===MANG.uid||typeof txt!=='string')return;let a
  r.v={n:a[1],sc:SO_CANH[a[2]]||'',x:soSo(a[3],-200,2e4,0),y:soSo(a[4],-400,2e4,0),dir:D8[a[5]]||'down',f:a[6]|0,hp:Math.max(0,a[7]),max:Math.max(1,a[8]),lv:soSo(a[9],0,16,1)|0,el:String(a[10]||'').split('.').filter(k=>EL_KEYS.includes(k)),pv:a[11],ten:String(a[12]||'').slice(0,16),dau:a[13]?1:0,tt:a[14]|0,dan:String(a[15]||'').split('.').filter(k=>DU_DAN.has(k)),kt:soSo(a[16],-1,100,-1),sid:String(a[17]||''),tw:+a[18]||0}}
 function soNapHS(r,ep){if(r.nap||!r.v||!ep&&(r.pv===r.v.pv||performance.now()<(r.doi||0)))return r.cho;const pv=r.v.pv;r.nap=1;
  return r.cho=MANG.T.lay('ng/'+r.uid).then(t=>{r.nap=0;r.pv=pv;const G=t&&soBong(r.uid,t);if(!G)return;const o=r.G;const L=o&&LKS.find(L=>L.G===o);if(o&&DU&&DU.G===o||L&&gBan(o)){r.pv=-1;r.doi=performance.now()+1500;soBo(G);return}r.G=G;if(L)lkGan(L,o);const g=gP(G);g.x=r.v.x;g.y=r.v.y;g.dir=r.v.dir;soBo(o)}).catch(e=>{r.nap=0;mangHong(e)})}
-const gBan=G=>{const q=gP(G);return !!q.ks||q.atk>0||q.dash>0||!!q.phc||q.skill>0||['FORMS','KPR','E2','PX_FLY','SWD','PXF'].some(k=>G.s[SO_I[k]].length>0)};   // bóng đang dở chiêu thì chưa thay hồ sơ mới
+const gBan=G=>{const q=gP(G);return !!q.ks||!!G.s[SO_I.HGS]||q.atk>0||q.dash>0||!!q.phc||q.skill>0||['FORMS','KPR','E2','PX_FLY','SWD','PXF'].some(k=>G.s[SO_I[k]].length>0)};   // bóng đang dở chiêu thì chưa thay hồ sơ mới
 const soTuoi=r=>r&&r.v&&performance.now()-r.t<(r.v.dau?7000:15000);
 const soGan=()=>{const L=[];if(scene==='wild'&&!FD.to&&!DU)for(const r of NG.values())if(soTuoi(r)&&r.v.sc==='wild'){const d=Math.hypot(r.v.x-P.x,r.v.y-P.y);if(d<1500)L.push([d,r])}return L.sort((a,b)=>a[0]-b[0]).slice(0,NG_MAX).map(a=>a[1])};
 let soThay=[];
