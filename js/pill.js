@@ -140,7 +140,7 @@ function invN(id){const e=INV.find(i=>i.id===id);return e?e.n:0}
  $('shMinus').addEventListener('click',()=>{q--;detail()});$('shPlus').addEventListener('click',()=>{q++;detail()});
  $('shPlus10').addEventListener('click',()=>{q+=10;detail()});$('shBuy').addEventListener('click',buy);
  // ẩn nút ngữ cảnh khi đang mở bảng (thay cho CSS :has, đỡ tính lại giao diện mỗi khung hình)
- const CTXB=document.getElementById('ctxB'),PNL_ID=['cp','shop','fm','adm','alc','dpView','seedPick','herbPick','chp','bdp','lcP'];let PNL=[];   // các bảng tạo sau pill.js → tra lại khi thiếu
+ const CTXB=document.getElementById('ctxB'),PNL_ID=['cp','shop','fm','adm','alc','dpView','seedPick','herbPick','chp','bdp','lcP','gfxP'];let PNL=[];   // các bảng tạo sau pill.js → tra lại khi thiếu
  function ctxPanels(){if(PNL.length<PNL_ID.length)PNL=PNL_ID.map(id=>document.getElementById(id)).filter(Boolean);setCls(CTXB,'off',PNL.some(p=>!p.hidden));let n=0;for(const b of CTXB.children)if(!b.hidden)n++;setCls(CTXB,'many',n>3)}   // từ 4 nút trở lên: thu nhỏ, tràn thì sang cột bên trái, không đè nút chiêu
  // nút "Mua Đan Dược" hiện khi đứng gần Thương Nhân
  window.updateShopBtn=()=>{ctxPanels();let v=null;

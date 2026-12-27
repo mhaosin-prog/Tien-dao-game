@@ -1,13 +1,13 @@
 // Bảng quản trị (thử nghiệm): chỉnh tu vi/cảnh giới, vô hạn thể lực, huỷ hồi chiêu, vô hạn Linh Khí, +9999 Linh Thạch
 const ADM={sp:0,cd:0,mp:0,stone:0};
-const admBtn=document.createElement('button');admBtn.id='admBtn';admBtn.setAttribute('aria-label','Quản trị');admBtn.textContent='⚙️';document.body.appendChild(admBtn);
+const admBtn=document.createElement('button');admBtn.id='admBtn';admBtn.setAttribute('aria-label','Quản trị');admBtn.textContent='🛠️';document.body.appendChild(admBtn);
 const adm=document.createElement('div');adm.id='adm';adm.hidden=true;
-adm.innerHTML=`<div class="admbox"><div class="admbar"><span>⚙️ Hệ Thống · Quản Trị</span><button class="admx" id="admX" aria-label="Đóng">✕</button></div>
+adm.innerHTML=`<div class="admbox"><div class="admbar"><span>🛠️ Quản Trị</span><button class="admx" id="admX" aria-label="Đóng">✕</button></div>
 <div class="admbody">
  <div class="admsec">🧘 Tu vi · Cảnh giới</div>
  <div class="admlv"><button data-a="lv-">−</button><b id="admLv"></b><button data-a="lv+">+</button></div>
  <div class="admexp"><i id="admExpFill"></i><span id="admExp"></span></div>
- <div class="admrow"><button id="admGfx">🎛️ Lưu game · Cài đặt</button><button id="admSave">💾 Lưu ngay</button></div>
+ <div class="admrow"><button id="admSave">💾 Lưu ngay</button></div>
  <div class="admrow"><button data-a="e100">+100</button><button data-a="e1k">+1.000</button><button data-a="e10k">+10.000</button><button data-a="efull">Đầy tầng</button></div>
  <div class="admnote" id="admNote"></div>
  <div class="admsec">🌱 Linh căn</div>
@@ -134,7 +134,7 @@ document.getElementById('admHoa').addEventListener('click',()=>toast(chAdm()));
 document.getElementById('admPq').addEventListener('click',()=>{for(const p of PILLS)if(!p.q2)for(const q of [0,1,2,3])invAdd(pqId(p.id,q),2);toast('+2 viên mỗi phẩm (Hạ / Trung / Thượng / Hoàn Mỹ) cho mọi đan');charPanel.refresh()});
 document.getElementById('admTox').addEventListener('click',()=>{P.tox=0;P.pmUsed={};toast('Đã xoá đan độc, Hoàn Mỹ dùng lại được hiệu quả lần đầu')});
 
-document.getElementById('admGfx').addEventListener('click',()=>openGfx());document.getElementById('admSave').addEventListener('click',()=>saveNow(1));
+document.getElementById('admSave').addEventListener('click',()=>saveNow(1));
 document.getElementById('admForge').addEventListener('click',()=>{if(typeof FG_SETS==='undefined')return;invAdd('lo-ren',1);invAdd('lks-book',1);for(const s of FG_SETS)for(const p of FG_P)invAdd('kdt-'+s+'-'+p,4);for(const id of new Set(FG_SETS.flatMap(s=>FG_P.flatMap(p=>Object.keys(FG_MAT[s][p])))))invAdd(id,30);toast('Nhận Lò Rèn, sách Luyện Khí Sư, mỗi món 4 Tàn Đồ, mỗi nguyên liệu ×20');charPanel.refresh()});
 document.getElementById('admGear').addEventListener('click',()=>{for(const it of GEARS)invAdd(it.id,1);toast('Nhận đủ 3 bộ trang bị, mỗi món 4 phẩm');charPanel.refresh()});
 

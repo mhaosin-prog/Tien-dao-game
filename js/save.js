@@ -102,7 +102,7 @@ function saveLoad(i){
   const ex=P.x,ey=P.y;if(d.x!=null&&d.sc===scene){P.x=d.x;P.y=d.y;if(!walkOK(P.x,P.y)){P.x=ex;P.y=ey}}   // bản đồ đổi làm chỗ đứng bị chặn: về lối vào
   if(V[d.dir])P.dir=d.dir;LP.x=P.x;LP.y=P.y;cam.x=P.x;cam.y=P.y-55;setMed(0)}
  refreshStats();if(root){P.hp=Math.min(ST.hp,Math.max(1,hp));P.mp=Math.min(ST.mp,mp);P.sp=Math.min(spMax(),sp)}
- rootUI();renderTitles();charPanel.refresh();
+ rootUI();renderTitles();kpButtons();charPanel.refresh();
  document.body.classList.add('playing');const m=$('menu');m.classList.add('out');setTimeout(()=>{m.style.display='none'},400);
  toast('Mừng đạo hữu '+P.name+' trở lại!');saveNow();
 }

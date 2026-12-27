@@ -24,7 +24,7 @@ const fpsTag=document.createElement('div');fpsTag.id='fpsTag';fpsTag.hidden=true
 // ===== bảng cài đặt =====
 const gfxP=document.createElement('div');gfxP.id='gfxP';gfxP.hidden=true;
 gfxP.innerHTML='<div class="gfbox"><div class="gfbar"><span>⚙️ Cài Đặt</span><button class="gfx" id="gfX" aria-label="Đóng">✕</button></div><div class="gfbody">'+
- '<div id="gfSave"></div><div class="gfsec">Chất lượng đồ hoạ</div><div class="gfq" id="gfQ">'+Object.keys(GFX_Q).map(k=>'<button data-q="'+k+'"><b>'+GFX_Q[k].n+'</b><small>'+GFX_Q[k].d+'</small></button>').join('')+'</div>'+
+ '<div id="gfSave"></div><div class="gfsec">Nút bấm</div><div class="gfrow svg"><button id="gfB"><b>🎮 Sắp xếp nút</b><small>Kéo nút chiêu, nút đánh tới chỗ bạn thích, chỉnh to nhỏ</small></button><button id="gfB0"><b>↺ Về mặc định</b><small>Trả mọi nút về chỗ cũ</small></button></div><div class="gfsec">Chất lượng đồ hoạ</div><div class="gfq" id="gfQ">'+Object.keys(GFX_Q).map(k=>'<button data-q="'+k+'"><b>'+GFX_Q[k].n+'</b><small>'+GFX_Q[k].d+'</small></button>').join('')+'</div>'+
  '<div class="gfsec">Khung hình</div><div class="gfrow" id="gfF"><button data-f="30"><b>30 FPS</b><small>Mát máy, tiết kiệm pin</small></button><button data-f="60"><b>60 FPS</b><small>Mượt nhất</small></button></div>'+
  '<div class="gfsec">Khác</div><div class="gfrow"><button id="gfS"><b>Hiện FPS</b><small id="gfSs"></small></button></div>'+
  '<div class="gfnote">Cài đặt tự lưu trên máy này.</div></div></div>';

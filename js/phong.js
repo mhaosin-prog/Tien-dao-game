@@ -13,14 +13,14 @@ dashBtn.addEventListener('pointerdown',e=>{
  p.tm=setTimeout(()=>{if(DP===p&&!p.fired)show()},170);
  const mv=ev=>{if(ev.pointerId!==p.id)return;
   const dx=ev.clientX-p.x,dy=ev.clientY-p.y;p.len=Math.hypot(dx,dy);if(p.len>DP_DEAD){p.a=Math.atan2(dy,dx);p.out=1}
-  const k=Math.min(1,20/(p.len||1));dashBtn.style.translate=dx*k+'px '+dy*k+'px';
+  const k=Math.min(1,20/(p.len||1));bcTr(dashBtn,dx*k,dy*k);
   if(p.fired){   // ngón tay còn lướt tiếp lúc nhân vật đang lấy đà: nắn hướng theo
    if(p.len>DP_DEAD){if(DQ)DQ.a=p.a;else if(P.dash>0&&DASH_T-P.dash<.08)dashTurn(p.a)}return}
   if(p.len>=DP_FLICK&&ev.timeStamp-p.t<=DP_FAST){p.fired=1;p.on=0;clearTimeout(p.tm);dashBtn.classList.add('drag');dashGo(p.a);return}
   if(!p.on&&p.len>DP_DEAD&&ev.timeStamp-p.t>DP_FAST)show();
   dashBtn.classList.toggle('cancel',!!(p.on&&p.out&&p.len<=DP_DEAD))};
  const off=()=>{clearTimeout(p.tm);removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',cc);removeEventListener('blur',cb);
-  dashBtn.classList.remove('drag','cancel');dashBtn.style.translate='';if(DP===p)DP=null};
+  dashBtn.classList.remove('drag','cancel');bcTr(dashBtn,0,0);if(DP===p)DP=null};
  const up=ev=>{if(ev.pointerId!==p.id)return;off();if(p.fired)return;
   if(p.len>DP_DEAD)dashGo(p.a);else if(!(p.on&&p.out))dashGo()};
  const cc=ev=>{if(ev.pointerId===p.id)off()},cb=()=>off();

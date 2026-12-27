@@ -263,8 +263,8 @@ body:not(.playing) #mm{display:none}
 .acts>.row:first-child{position:absolute;right:calc(100% + 12px);top:0;flex-direction:column;align-items:flex-end;white-space:nowrap}
 .acts>.row:first-child>button{width:max-content}
 /* nút + bảng quản trị */
-#admBtn{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));right:calc(204px + env(safe-area-inset-right,0px));width:36px;height:36px;padding:0;border-radius:50%;font-size:18px;z-index:30;opacity:.85;display:flex;align-items:center;justify-content:center}
-body:not(.playing) #admBtn{display:none}
+:is(#admBtn,#caiBtn){position:fixed;top:calc(10px + env(safe-area-inset-top,0px));right:calc(204px + env(safe-area-inset-right,0px));width:36px;height:36px;padding:0;border-radius:50%;font-size:18px;z-index:30;opacity:.85;display:flex;align-items:center;justify-content:center}
+body:not(.playing) :is(#admBtn,#caiBtn){display:none}
 #adm{position:fixed;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;background:rgba(5,10,11,.72);padding:6px}
 #adm[hidden]{display:none}
 #adm .admbox{width:min(420px,100%);max-height:100%;display:flex;flex-direction:column;background:linear-gradient(#142225,#0c1517);border:2px solid var(--gold);border-radius:14px;overflow:hidden}
