@@ -3,7 +3,7 @@
 // Cường hóa: Hạ tối đa 4 sao, Trung 6, Thượng 8, Cực 10. Từ sao thứ 7, thất bại trừ 1 sao (không xuống dưới 6). Mỗi lần hụt cộng 5% tích vận.
 // Mỗi sao: chỉ số chính dạng số và công binh khí +6%, chỉ số chính dạng % +3%. Mốc 3 · 6 · 9 sao: một dòng phụ +25% (mất sao dưới mốc thì tắt, lên lại thì bật đúng dòng cũ).
 const CH_MAX=[4,6,8,10],CH_P=[1,1,1,.8,.7,.6,.45,.35,.25,.15],CH_C=[2,3,4,6,8,10,14,18,24,30],CH_T={lang:1,hac:2.5,huyet:2.5,loan:2.5},DB_MAX=[60,80,100,130],CH_V=10,CH_MOC=[3,6,9];
-const gMax=g=>DB_MAX[g.q],gDur=g=>g.d===undefined?gMax(g):g.d,gDF=g=>{const r=gDur(g)/gMax(g);return r<=0?.4:r<=.3?.8:1};
+const gMax=g=>DB_MAX[g.q]+(g.v?vDem(g,'tho')*VAN_BEN:0),gDur=g=>g.d===undefined?gMax(g):g.d,gDF=g=>{const r=gDur(g)/gMax(g);return r<=0?.4:r<=.3?.8:1};
 const dbCol=g=>{const r=gDur(g)/gMax(g);return r<=0?'#ff5a4a':r<=.3?'#ffcf5a':'#7fe0a0'};
 function gStar(g,k){const e=g.e||0;if(k===g.mk)return 1+e*(gIsP(k)?.03:.06);let m=1;for(const x of CH_MOC)if(e>=x&&g.b&&g.b[x]===k)m+=.25;return m}
 const gRnd=(k,v)=>gIsP(k)?Math.round(v*10)/10:Math.round(v);
@@ -17,11 +17,11 @@ function gRefresh(id){   // ghi lại tên, dòng mô tả, công binh khí theo
  it.desc=T.desc.split('. Chỉ số chính')[0]+'. Độ bền mòn dần khi '+(it.weapon?'đánh trúng':'bị đánh')+', cạn thì chỉ số còn 40% nhưng không vỡ. Sửa và cường hóa ở Thợ Rèn hoặc Lò Rèn.';
  if(it.weapon)it.weapon.atk=gW(g)}
 {const _b=gearBuild;gearBuild=function(...a){const id=_b(...a);gRefresh(id);return id}}
-const gBadge=id=>{const it=ITEMS[id];if(!it||!it.inst||!it.gear)return '';const g=it.gear,r=gDur(g)/gMax(g);return (g.e?'<i class="gbe'+(g.e>=10?' m':g.e>=7?' h':'')+'">+'+g.e+'</i>':'')+(r<1?'<i class="gbd"><u style="width:'+Math.round(r*100)+'%;background:'+dbCol(g)+'"></u></i>':'')};
+const gBadge=id=>{const it=ITEMS[id];if(!it||!it.inst||!it.gear)return '';const g=it.gear,r=gDur(g)/gMax(g);return (g.e?'<i class="gbe'+(g.e>=10?' m':g.e>=7?' h':'')+'">+'+g.e+'</i>':'')+(r<1?'<i class="gbd"><u style="width:'+Math.round(r*100)+'%;background:'+dbCol(g)+'"></u></i>':'')+vBadge(id)};
 // ===== mòn dần =====
 let dbW=0,dbA=0,dbSlot=0,dbLast=-1;
 function dbWear(slot,n=1){const id=EQUIP[slot],it=id&&ITEMS[id];if(!it||!it.inst||!it.gear)return false;const g=it.gear,a=gDF(g),d0=gDur(g);if(d0<=0)return true;g.d=Math.max(0,d0-n);const b=gDF(g);gRefresh(id);if(a!==b){refreshStats();toast(b<.5?'🛠️ '+it.name+' đã hỏng, chỉ số còn 40%. Hãy đi sửa!':'🛠️ '+it.name+' sắp hỏng, chỉ số còn 80%');SFX.play('crack')}return true}
-{const _h=hitBoar;hitBoar=function(d,o={}){const b=B,h0=b&&yM(b);_h(d,o);if(!b||o.dot||o.phu||!(yM(b)<h0)||t0===dbLast)return;dbLast=t0;if(++dbW>=20){dbW=0;dbWear(2)}}}   // một đòn trúng nhiều con chỉ tính một lần
+{const _h=hitBoar;hitBoar=function(d,o={}){const b=B,h0=b&&yM(b);_h(d,o);if(!b||o.dot||o.phu||!(yM(b)<h0)||t0===dbLast)return;dbLast=t0;if(++dbW>=20){dbW=0;dbWear(2);dbWear(5)}}}   // một đòn trúng nhiều con chỉ tính một lần
 {const _p=hurtPlayer;hurtPlayer=function(d,x,y){const h0=P.hp;_p(d,x,y);if(P.hp<h0&&++dbA>=3){dbA=0;const S=[0,1,3,4];for(let i=0,n=0;i<4&&n<2;i++){dbSlot=(dbSlot+1)%4;if(dbWear(S[dbSlot]))n++}}}}
 // ===== vật phẩm =====
 for(const [id,name,type,sell,price,desc,extra] of [
@@ -46,7 +46,7 @@ function chDo(id,ward){   // trả về 1 thành công, 0 thất bại, -1 khôn
  g.f=g.f||{};if(ok){g.e=e+1;if(CH_MOC.includes(g.e)){g.b=g.b||{};if(!g.b[g.e]&&g.subs.length)g.b[g.e]=g.subs[(Math.random()*g.subs.length)|0]}khiExp(2+g.e)}
  else{g.f[e]=(g.f[e]||0)+1;if(risk&&!ward)g.e=Math.max(6,e-1);khiExp(1)}
  gRefresh(id);syncWeapon();return ok?1:0}
-const fixN=L=>L.reduce((a,id)=>{const g=ITEMS[id].gear;return a+Math.max(0,gMax(g)-gDur(g))*({lang:.3,hac:.6,huyet:1.1})[g.set]*GQ_M[g.q]},0);
+const fixN=L=>L.reduce((a,id)=>{const g=ITEMS[id].gear;return a+Math.max(0,gMax(g)-gDur(g))*({lang:.3,hac:.6,huyet:1.1,loan:1.1,phk:.6})[g.set]*GQ_M[g.q]},0);
 const fixGold=L=>Math.ceil(fixN(L)),fixOre=L=>{const n=fixN(L);return n?Math.max(1,Math.ceil(n/9)):0};
 function fixDo(L,ore){const w=ore?['quang-sat',fixOre(L)]:[STONE_ID,fixGold(L)];if(!w[1])return;if(!invTake(w[0],w[1])){toast('Không đủ '+ITEMS[w[0]].name);return}for(const id of L){const g=ITEMS[id].gear;g.d=gMax(g);gRefresh(id)}if(ore)khiExp(2);syncWeapon();SFX.play('perfect');toast('Đã sửa '+L.length+' món');}
 const meltable=()=>INV.filter(o=>{const it=ITEMS[o.id];return it.cat==='yeu'&&it.sell>0&&!['ch-thach','ho-khi-phu','bo-sua','yeu-dan-1','mac-lan','giao-chau'].includes(o.id)});

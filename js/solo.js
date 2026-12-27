@@ -62,7 +62,7 @@ function duSan(L){   // sửa nhân vật đang ở trong P (bản sao) cho ngan
 // ===== hồ sơ chiến đấu gửi cho người khác =====
 function soHoSo(){const p={};for(const k of SO_P)if(P[k]!==undefined)p[k]=P[k];
  p.age=Math.floor(P.age);p.prof=Object.fromEntries(Object.entries(P.prof).map(([k,v])=>[k,{on:v.on,exp:0,star:v.star}]));p.kp=Object.assign({},p.kp,{learned:Object.fromEntries(Object.entries(P.kp.learned).map(([k,v])=>[k,typeof v==='number'?Math.floor((v-1)/25)*25+1:v]))});p.tp=Object.assign({},p.tp,{learned:Object.fromEntries(Object.entries(P.tp.learned).map(([k,v])=>[k,typeof v==='number'?Math.floor(v/100)*100:v]))});
- const g=[],e=EQUIP.map((id,i)=>{const it=id&&ITEMS[id];if(!it)return null;if(!it.inst)return id;g.push({i,t:it.tpl,mk:it.gear.mk,st:it.gear.st,sb:it.gear.subs,e:it.gear.e||0,d:gDur(it.gear),b:it.gear.b||{}});return null});
+ const g=[],e=EQUIP.map((id,i)=>{const it=id&&ITEMS[id];if(!it)return null;if(!it.inst)return id;g.push({i,t:it.tpl,mk:it.gear.mk,st:it.gear.st,sb:it.gear.subs,e:it.gear.e||0,d:gDur(it.gear),b:it.gear.b||{},v:it.gear.v||'',vc:it.gear.vc||0});return null});
  return JSON.stringify({v:2,p,g,e})}
 const soSo=(v,a,b,d)=>typeof v==='number'&&isFinite(v)?Math.max(a,Math.min(b,v)):d;
 function soBong(uid,txt){   // dựng bóng từ hồ sơ; dữ liệu từ máy người khác nên phải lọc trước
@@ -74,8 +74,8 @@ function soBong(uid,txt){   // dựng bóng từ hồ sơ; dữ liệu từ máy
  if(P1.tp.main&&!ITEMS[P1.tp.main])P1.tp.main=null;if(P1.title&&!P1.prof[P1.title])P1.title=null;
  const eq=d.e.slice(0,8).map(id=>id&&ITEMS[id]&&!ITEMS[id].inst?id:null);while(eq.length<8)eq.push(null);const ids=[];
  for(const g of d.g.slice(0,8)){const T=ITEMS[g.t];if(!T||!T.gear||T.inst||!(g.mk in GMV)||!Array.isArray(g.sb)||!g.sb.every(k=>k in GSV)||!g.st)continue;
-  const id='nguoi-'+(++soN);gearBuild(g.t,id,g.mk,Object.fromEntries([g.mk,...g.sb].map(k=>[k,soSo(g.st[k],0,1e4,0)])),g.sb);const G=ITEMS[id].gear;G.e=soSo(g.e,0,CH_MAX[G.q],0)|0;G.d=soSo(g.d,0,gMax(G),gMax(G));G.b={};for(const m of CH_MOC)if(g.b&&G.subs.includes(g.b[m]))G.b[m]=g.b[m];
-  gRefresh(id);eq[g.i===6?6:T.slot]=id;ids.push(id)}
+  const id='nguoi-'+(++soN);gearBuild(g.t,id,g.mk,Object.fromEntries([g.mk,...g.sb].map(k=>[k,soSo(g.st[k],0,1e4,0)])),g.sb);const G=ITEMS[id].gear;if(typeof g.v==='string'&&/^[kmthdlabq]{0,36}$/.test(g.v)){G.v=g.v;G.vc=g.vc&&g.v.length===36?1:0}G.e=soSo(g.e,0,CH_MAX[G.q],0)|0;G.d=soSo(g.d,0,gMax(G),gMax(G));G.b={};for(const m of CH_MOC)if(g.b&&G.subs.includes(g.b[m]))G.b[m]=g.b[m];
+  gRefresh(id);eq[g.i===6?6:g.i===5&&T.weapon?5:T.slot]=id;ids.push(id)}
  const G={uid,s:soTrang(P1),ids,don:[],hu:0,M:null};
  voi(G,()=>{EQUIP=eq;syncWeapon();P.hp=ST.hp;P.mp=ST.mp;P.sp=999});return G}
 let soN=0;
@@ -188,7 +188,7 @@ function duNhanTin(txt){const D=DU;let e;try{e=JSON.parse(txt)}catch(_){return}i
 function duNhanChung(D,e){const k=e[1],N=i=>soSo(e[i],-1e5,1e5,0);
  if(k==='h'){const d=Math.max(0,N(3)),b=D.b;duGhi(D.toi,String(e[2]),d,e[4]);b.hp=Math.max(0,N(5));D.thu=performance.now();if(D.free&&d>0)TU.danh=D.thu;if(b.an)return;if(e[6])floats.push({x:b.x,y:b.y-150,t:.8,s:'Đỡ',c:'#c8d0e0'});if(d>0)floats.push({x:b.x+(Math.random()-.5)*26,y:b.y-BSH-14,t:e[4]?1:.8,s:'-'+soR(d),c:e[4]?'#ff9a3c':e[2]==='dot'?'#ff9a4a':undefined,big:e[4]?1:0});return}
  if(k==='n'){floats.push({x:D.b.x,y:D.b.y-150,t:.7,s:'Né!',c:'#bfeee0'});return}
- if(k==='r'){D.cho.push(['r',N(2)]);return}
+ if(k==='r'){D.cho.push(['r',N(2)]);return}if(k==='pv'){D.cho.push(['pv',String(e[2]),N(3),N(4)]);return}
  if(['a','k','d','e','w','s','p','tr','tb','th','te','hv','hx','ht','hu','hb','hc','hd'].includes(k))D.cho.push(e.slice(1))}
 // đòn đối thủ ra trong lúc bị vách trận ngăn cách: trừ vào độ bền trận; đứng cạnh tường đất của mình thì phá tường
 const DU_PHA={a:1,k:4,e:3.5,s:3};
@@ -265,7 +265,7 @@ function duChiu(D,G,dt){const M=G.M,L=G.don.splice(0),b=D.b,S=D.s;let ne=0;
 // ===== mỗi khung hình của trận =====
 function gNhip(D,dt,now){const G=D.G,v=D.r.v,b=D.b;
  if(G&&v){const M=G.M,mx=P.x,my=P.y;M.x=M.x0=mx;M.y=M.y0=my;M.st='chase';M.stun=0;M.def=khDef();M.lv=Math.max(1,P.lv);M.ccImm=Math.max(0,D.s.mien);G.luu={};for(const k of DU_TT)G.luu[k]=M[k]&&typeof M[k]==='object'&&k!=='link'?JSON.parse(JSON.stringify(M[k])):M[k];
-  for(const e of D.cho.splice(0))if(e[0]==='r'){if(D.t>=0&&!D.xong&&!(D.free&&P.ko>0)){const d=Math.max(1,soR(Math.min(e[1],ST.hp*.3)));P.hp=Math.max(0,P.hp-d);D.hpT=P.hp;duGhi(D.doi,'phan',d);floats.push({x:P.x,y:P.y-140,t:.9,s:'-'+d+' phản đòn',c:'#d8b8ff'});guiD(D,'h','phan',d,0,soR(P.hp),0)}}else if(!D.xong){voi(G,()=>{BOARS=[M];duDien(G,e)});if(D.t>=0&&!(D.free&&(P.ko>0||P.safe>0)))duPhaVach(b,e[0])}
+  for(const e of D.cho.splice(0))if(e[0]==='r'){if(D.t>=0&&!D.xong&&!(D.free&&P.ko>0)){const d=Math.max(1,soR(Math.min(e[1],ST.hp*.3)));P.hp=Math.max(0,P.hp-d);D.hpT=P.hp;duGhi(D.doi,'phan',d);floats.push({x:P.x,y:P.y-140,t:.9,s:'-'+d+' phản đòn',c:'#d8b8ff'});guiD(D,'h','phan',d,0,soR(P.hp),0)}}else if(e[0]==='pv'){if(D.t>=0&&!D.xong)vPhan(D,e)}else if(!D.xong){voi(G,()=>{BOARS=[M];duDien(G,e)});if(D.t>=0&&!(D.free&&(P.ko>0||P.safe>0)))duPhaVach(b,e[0])}
   voi(G,()=>{BOARS=[M];P.t+=dt;P.mp=ST.mp;P.sp=999;TGT.b=M;if(P.hurt>0)P.hurt-=dt;if(v.f&32&&!P.ks&&P.atk<=0&&P.dash<=0)P.hurt=Math.max(P.hurt,.12);
    gDi(v,dt,1);G.xa=1;for(const [q,f] of G.hen.splice(0))phLoi(q,f);G.xa=0;
    if(P.skill>0){if(SKT-P.skill<SK_REL)trackTgt(0);else if(!P.sf){P.sf=1;fireSwords()}P.skill=Math.max(0,P.skill-dt)}G.lab='kiem';updateSwords(dt);G.lab='';P.hp=Math.max(1,Math.min(ST.hp,b.hp));gLuot(dt);updateAtk(dt);updateElem(dt);updateEl2(dt);updateKP(dt);for(const k in BUFF)if(DU_DAN.has(k))BUFF[k]=9;updatePills(dt);updateGear(dt);slash();for(const f of FORMS)f.hp=Math.max(f.hp,f.hm*.02);if(FORMS.length||TRX.length||TRB.length){P.mp=1e12;trTick(dt);P.mp=ST.mp;if(FORMS.length){trGiu(dt);trKin(dt);if(FORMS.length>1)trKep()}}G.tuong=!!ES.wall&&inWall(M.x,M.y);B=M;boarStatus(dt);for(const f of floats){f.t-=dt;f.y-=30*dt}floats=floats.filter(f=>f.t>0);if(KULT>0)KULT-=dt});

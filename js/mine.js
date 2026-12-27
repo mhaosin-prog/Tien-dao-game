@@ -81,7 +81,7 @@ function updateDig(dt){
   if(INV.length>=INV_CAP&&!invN(id)){toast('Nhẫn trữ vật đã đầy');return}
   invAdd(id,cnt);let msg='+'+cnt+' '+name;
   if(n.k==='linh'){const s=3+((Math.random()*4)|0);invPut(STONE_ID,s);msg+=' · +'+s+' linh thạch'}
-  n.st=0;n.rt=ORE_DEF[n.k][4];floats.push({x:n.x,y:n.y-70,t:1.2,s:msg,c:n.k==='huyet'?'#ff9a9a':'#ffe2a0',big:n.k==='huyet'?1:0});
+  n.st=0;n.rt=ORE_DEF[n.k][4];msg+=vMo(n.k);floats.push({x:n.x,y:n.y-70,t:1.2,s:msg,c:n.k==='huyet'?'#ff9a9a':'#ffe2a0',big:n.k==='huyet'?1:0});
   spark(n.x,n.y-40,n.k==='linh'?'#9fe8ff':n.k==='huyet'?'#ff7a7a':'#ffe2a0',12,90,.7,30);shake(3,.15);SFX.play(n.k==='huyet'?'perfect':'absorb');charPanel.refresh()}
 }
 {const _k=kpSprite;kpSprite=function(){if(P.mine&&!P.ks){const ph=(P.mine.t%DIG_P)/DIG_P;return [pickaxeImg,331,302,ph<.22?0:ph<.5?1:ph<.75?2:3]}return _k()}}

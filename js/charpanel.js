@@ -70,6 +70,7 @@ function syncWeapon(){P.weapon=null;{const it=EQUIP[2]&&ITEMS[EQUIP[2]];if(it&&i
   // nút luôn nằm cột bên phải: Trang Bị (ô trống), Thay Thế (ô đã có vũ khí), Tháo Xuống (đang mặc)
   const act=$('iAct'),k=it.use?'use':s.from==='equip'?'un':EQUIP[it.slot]?'sw':'eq';act.hidden=it.slot==null&&!it.use;
   act.className='ib '+k;act.innerHTML={eq:'🛡️ Trang Bị',sw:'🔄 Thay Thế',un:'⬇️ Tháo Xuống',use:it.useTxt||'💊 Sử Dụng'}[k];
+  $('iPk').hidden=!(s.from==='bag'&&it.weapon&&it.inst&&it.gear);$('iPk').innerHTML=it.inst&&it.gear&&!vN(it.gear)?'🔮 Cần khắc đạo văn':'🔮 Đặt Ô Pháp Khí';
   $('iBay').hidden=!(s.from==='bag'&&P.lv>12&&pkLaKiem(it)&&it.pk===undefined);
   $('iVut').hidden=!(s.from==='bag'&&vutDuoc(s.id));$('iVutP').hidden=true;
   info.hidden=false;if(typeof qsInfo==='function')qsInfo(s.id);
@@ -88,6 +89,9 @@ function syncWeapon(){P.weapon=null;{const it=EQUIP[2]&&ITEMS[EQUIP[2]];if(it&&i
  vutP.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!sel)return;const v=b.dataset.v;if(v==='thoi')vutP.hidden=true;else if(v==='ok')vutLam();else{vutN=v==='all'?invN(sel.id):vutN+ +v;vutVe()}});
  $('iBay').addEventListener('click',()=>{   // đặt một thanh kiếm thường vào ô Phi Hành
   if(!sel||sel.from!=='bag')return;const k=INV.findIndex(i=>i.id===sel.id);if(k<0)return;if(--INV[k].n<=0)INV.splice(k,1);const old=EQUIP[6];EQUIP[6]=sel.id;if(old)addItem(old,k);syncWeapon();closeInfo();renderEquip();renderStats();if(tab==='bag')renderBag()});
+ $('iPk').addEventListener('click',()=>{   // kiếm, thương đã khắc đạo văn thì thành pháp khí, bay lơ lửng quanh người
+  if(!sel||sel.from!=='bag')return;const it=ITEMS[sel.id];if(!it.gear||!it.weapon)return;if(!vN(it.gear)){toast('Khắc ít nhất 1 đạo văn ở Thợ Rèn hoặc Lò Rèn thì mới thành pháp khí');return}
+  if(GSETS.find(s=>s.k===it.gear.set).tc&&P.lv<13){toast('Trúc Cơ Kỳ mới ngự nổi '+it.name.split(' ·')[0]);return}const k=INV.findIndex(i=>i.id===sel.id);if(k<0)return;if(--INV[k].n<=0)INV.splice(k,1);const old=EQUIP[5];EQUIP[5]=sel.id;if(old)addItem(old,k);syncWeapon();closeInfo();renderEquip();renderStats();if(tab==='bag')renderBag()});
  function doAct(){
   if(!sel)return;const it=ITEMS[sel.id];
   if(it.dpky){openKy();return}
@@ -105,6 +109,7 @@ function syncWeapon(){P.weapon=null;{const it=EQUIP[2]&&ITEMS[EQUIP[2]];if(it&&i
   if(it.use){if(it.lo||it.forge||it.phuan||it.tranb?takeOutFurnace(sel.id):it.kdt?kdLearn(sel.id):it.pdt?pdLearn(sel.id):it.trdo?trLearn(sel.id):it.profBook?learnProf(sel.id):it.learn?(it.kp?learnKP(sel.id):learnTP(sel.id)):usePill(sel.id)){invTake(sel.id,1);closeInfo();renderBag()}return}
   if(sel.from==='bag'){
    if(it.gear&&GSETS.find(s=>s.k===it.gear.set).tc&&P.lv<13){toast('Trúc Cơ Kỳ mới mặc nổi '+it.name.split(' ·')[0]);return}
+   if(it.gear&&it.gear.set==='phk'&&P.lv<4){toast('Luyện Khí Tầng 4 mới ngự nổi pháp khí');return}
    const k=INV.findIndex(i=>i.id===sel.id);if(k<0)return;
    if(--INV[k].n<=0)INV.splice(k,1);
    const old=EQUIP[it.slot];if(old)addItem(old,k);   // ô đã có vũ khí thì thay, vũ khí cũ về lại đúng chỗ trong nhẫn
