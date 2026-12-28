@@ -1,6 +1,6 @@
 // PHÁP KHÍ · cấp Phàm Khí. Trang bị nào cũng thành pháp khí được: khắc Ô ẤN (một lần, sau khi rèn), rồi đặt đạo văn vào ô.
 //  Phẩm theo số ô: Hạ 1–12 · Trung 13–24 · Thượng 25–36 · Cực = đủ 36 ô, đầy 36 đạo văn, rồi Liên Văn (tỷ lệ và lượng ×1,5).
-//  Món nào tấn công thì đạo văn món đó mới chạy. Kiếm, thương cầm tay (ô 2): khi chém hoặc dùng công pháp. Pháp khí lơ lửng (ô 5): chỉ khi chính nó tấn công (nút sẽ có sau), hiện chỉ cộng chỉ số và Thổ.
+//  Món nào tấn công thì đạo văn món đó mới chạy. Kiếm, thương cầm tay (ô 2): khi chém hoặc dùng công pháp. Pháp khí lơ lửng (ô 5): chỉ khi chính nó tấn công bằng skill (phap-bao.js); Thổ thì có ngay.
 //  Áo, quần, găng, giày: pháp khí bị động, mặc là có; mỗi văn tính 1/4, chạy lên kẻ đánh trúng mình (Kim, Thổ thì luôn có).
 //  g.o: số ô ấn · g.v: chuỗi đạo văn, mỗi chữ một văn · g.vc: 1 = đã Liên Văn · g.tn: tay nghề khi luyện (Ấn, Chuông, Gương, Hồ Lô). ST.van: tổng cả người, tính trong calcStats nên bóng người chơi khác cũng có.
 const VAN_E=['kim','moc','thuy','hoa','tho','loi','am','bang','quang'],VAN_C={kim:'k',moc:'m',thuy:'t',hoa:'h',tho:'d',loi:'l',am:'a',bang:'b',quang:'q'},VAN_K={};for(const k of VAN_E)VAN_K[VAN_C[k]]=k;
@@ -40,13 +40,13 @@ function vDong(g,p){const L=[],m=g.vc?VAN_CUC:1,G=vGiap(p),q=G?VAN_GIAP:1,s=vGia
  it.desc=it.desc.replace(/ Đạo văn trên giáp.*$/,'')+(n&&vGiap(g.p)?' Đạo văn trên giáp tính một phần tư, chạy ngược lên kẻ đánh trúng bạn.':'')}}
 const vBadge=id=>{const g=ITEMS[id].gear,n=vN(g);return g.o?'<i class="gbv" style="color:'+VAN_PC[vPh(g)]+'">'+(g.vc?'✦':n+'/'+g.o)+'</i>':''};
 // ===== cộng dồn cả người =====
-function vanTinh(){const T={co:0,on:{},df:{},luc:{},tho:0,xg:0},cong=(o,k,p,t)=>{const q=o[k]||(o[k]={p:0,t:0});q.p+=p;q.t=Math.max(q.t,t)};
+function vanTinh(){const T={co:0,on:{},df:{},luc:{},tho:0,xg:0,pk:null},cong=(o,k,p,t)=>{const q=o[k]||(o[k]={p:0,t:0});q.p+=p;q.t=Math.max(q.t,t)};
  EQUIP.forEach((id,i)=>{const it=i!==6&&id&&ITEMS[id],g=it&&it.gear;if(!g||!g.v)return;T.co=1;const G=i<5&&i!==2,m=(g.vc?VAN_CUC:1)*gDF(g),s=vGiay(g),D={};for(const c of g.v)D[c]=(D[c]||0)+1;
-  for(const c in D){const k=VAN_K[c];if(!k)continue;const v=D[c]*VAN_P[k]*m*(G?VAN_GIAP:1);if(k==='tho')T.tho+=v;else if(i===5)continue;else if(k==='kim')T.xg+=v;else cong(G?T.df:T.on,k,v,s);if(i===2)T.luc[k]=(T.luc[k]||0)+D[c]*VAN_LUC*m}});return T.co?T:null}
+  for(const c in D){const k=VAN_K[c];if(!k)continue;const v=D[c]*VAN_P[k]*m*(G?VAN_GIAP:1);if(i===5){const q=T.pk||(T.pk={on:{},luc:{},xg:0});q.luc[k]=(q.luc[k]||0)+D[c]*VAN_LUC*m;if(k==='kim'){q.xg+=v;continue}if(k!=='tho'){cong(q.on,k,v,s);continue}}if(k==='tho')T.tho+=v;else if(k==='kim')T.xg+=v;else cong(G?T.df:T.on,k,v,s);if(i===2)T.luc[k]=(T.luc[k]||0)+D[c]*VAN_LUC*m}});return T.co?T:null}
 {const _=buffMod;buffMod=function(s){_(s);s.van=P.bang?null:vanTinh();if(s.van&&s.van.tho)s.pc.def+=s.van.tho}}
 {const _=syncWeapon;syncWeapon=function(){_();if(ST.van)refreshStats()}}
 function vLuc(k){const v=ST.van;return v&&v.luc[k]||0}
-{const _=voidDef;voidDef=function(D){const v=ST.van;return _(v&&v.xg?D*(1-Math.min(.6,v.xg)):D)}}
+{const _=voidDef;voidDef=function(D){const v=vNguon();return _(v&&v.xg?D*(1-Math.min(.6,v.xg)):D)}}
 // ===== kháng: tỷ lệ thật = tỷ lệ × (1 − kháng/75), thời gian thật = thời gian × (1 − kháng) =====
 const vKhang=b=>b.ta?Math.min(75,b.khang||0):b.boss||b.to?45:b.tc?((b.tg||0)>=2?30:15):0,vTL=(p,K)=>p*Math.max(0,1-K/75);
 // đặt hiệu ứng lên kẻ địch b; V: bảng {hệ:{p,t}}; d: sát thương gốc cho Hoả; b.ta: mình đang bị đòn của người khác
@@ -57,7 +57,8 @@ function vDat(b,V,d){const K=vKhang(b),sup=elSup(b);
  for(const k of L){if(Math.random()>=vTL(V[k].p,K)*sup)continue;const t=V[k].t*(b.ta?1:1-K/100);   // người chơi: thời gian đã nhân (1 − kháng) khi máy họ nhận hiệu ứng
   b.stun=Math.max(b.stun||0,t);b.ccImm=t+3;if(k==='moc'){b.rootT=t;b.rootT0=t}else if(k==='loi')b.par=Math.max(b.par||0,t);else if(k==='bang'){b.frz=t;b.frz0=t}else b.blind=Math.max(b.blind||0,t);
   vHien(k,b,t);if(!b.ta)floats.push({x:b.x,y:b.y-BSH*(b.sc||1)-34,t:1,s:{moc:'Trói buộc!',loi:'Tê liệt!',bang:'Đóng băng!',quang:'Chói mắt!'}[k],c:'rgb('+VAN_M[k]+')',big:1});SFX.play(k==='bang'?'shatter':k==='loi'?'hitH':'absorb');return}}
-{let on=0;const _=hitBoar;hitBoar=function(d,o={}){const b=B,v=ST.van;if(on||!b||o.dot||o.phu||b.st==='dead'||b.fake)return _(d,o);
+const vNguon=()=>PBV?ST.van&&ST.van.pk:ST.van;   // đòn của pháp bảo thì dùng đạo văn của chính nó
+{let on=0;const _=hitBoar;hitBoar=function(d,o={}){const b=B,v=vNguon();if(on||!b||o.dot||o.phu||b.st==='dead'||b.fake)return _(d,o);
  if(!v||!(v.xg||Object.keys(v.on).length)||o.el||b.ng&&!SG||b.vT>t0||t0<b.vT-1&&b.vT)return _(d,o);b.vT=t0+.25;   // mỗi kẻ địch tối đa 4 lần xét mỗi giây, để chiêu nhiều nhát không ăn gian
  const V=v.on,w=V.thuy;if(w&&Math.random()<vTL(w.p,vKhang(b))){o=Object.assign({},o,{kb:(o.kb||18)+60+w.t*55});}
  vNo(b);const h0=yM(b);on=1;try{_(d,o)}finally{on=0}if(b.st==='dead'||!(yM(b)<h0))return;const pb=B;B=b;vDat(b,V,h0-yM(b));B=pb}}
@@ -95,7 +96,7 @@ const vO1=(im,c,r,x,y,S,a=1,fl)=>{const w=im.width/4;ctx.save();ctx.globalAlpha*
 // trạng thái đang dính trên người (lặp đều tới khi hết)
 function vHien(k,b,D){const c=VFX.find(e=>e.b===b&&e.k===k&&!e.no);if(c&&t0-c.t<c.D&&t0>=c.t){c.D=Math.max(c.D,t0-c.t+D);return}if(VFX.length>18)VFX.shift();VFX.push({k,b,D,t:t0})}
 // chớp nổ lúc trúng đòn, lần lượt theo các hệ có trên vũ khí
-function vNo(b,k){if(b._vn>t0&&b._vn<t0+1)return;b._vn=t0+.12;if(!k){const g=EQUIP[2]&&ITEMS[EQUIP[2]]&&ITEMS[EQUIP[2]].gear;if(!g||!g.v)return;const T=[...new Set(g.v)];k=VAN_K[T[vLuot++%T.length]]}
+function vNo(b,k){if(b._vn>t0&&b._vn<t0+1)return;b._vn=t0+.12;if(!k){const id=EQUIP[PBV?5:2],g=id&&ITEMS[id]&&ITEMS[id].gear;if(!g||!g.v)return;const T=[...new Set(g.v)];k=VAN_K[T[vLuot++%T.length]]}
  if(VFX.length>18)VFX.shift();VFX.push({k,b,no:1,D:.32,t:t0,dx:(Math.random()-.5)*26,dy:(Math.random()-.5)*26,fl:b.x<P.x})}
 // lửa bám trên thân, dùng cho mọi kiểu thiêu đốt
 const LUA_D=[[-.3,-52,82],[.28,-70,84],[-.02,-28,98],[.38,-26,70],[-.42,-18,68],[.04,-92,66]];   // chỗ lửa bén trên thân: lệch ngang, cao, cỡ
@@ -145,7 +146,7 @@ function vXong(id){const g=ITEMS[id].gear;g.d=Math.min(gMax(g),gDur(g));gRefresh
   (g.vc||full||day?'':'<div class="vke">'+VAN_E.map(k=>'<button data-k="'+k+'" class="'+(k===VK_.k?'on':'')+(invN('dvt-'+k)?'':' het')+'">'+cImg('dvt-'+k)+'<i>'+invN('dvt-'+k)+'</i></button>').join('')+'</div><div class="chn"><b>'+VAN_N[VK_.k]+'</b>: '+VAN_T[VK_.k]+' +'+vPct(VAN_P[VK_.k]*(vGiap(g.p)?VAN_GIAP:1))+' mỗi văn'+(vGiap(g.p)?' (giáp tính 1/4)':'')+'</div>')+
   (D.length?'<div class="vkd">'+D.map(q=>'<div><b>'+q[0]+'</b><span>'+q[1]+'</span></div>').join('')+'</div>':'')+
   (g.vc?'<div class="chn">36 đạo văn đã liên kết. Đây là đỉnh của Phàm Khí.</div>':day?'<div class="chn">Đã đầy '+g.o+' ô ấn. Muốn lên phẩm cao hơn thì phải luyện món nhiều ô hơn.</div>':kh?'<div class="chn no">🔒 '+kh+'</div>':'<div class="chrow"><span>'+(full?'Liên Văn':'Tỷ lệ khắc')+'</span><b class="'+((full?vLienTi():vTi(g))>=.6?'ok':'no')+'">'+Math.round((full?vLienTi():vTi(g))*100)+'%</b></div><div class="chn">'+(full?'Thành: Cực Phẩm, mọi hiệu ứng ×1,5. Hỏng: vỡ '+LIEN_VO+' văn cuối.':'Hỏng thì chỉ mất đá, văn đã khắc còn nguyên.')+'</div>')+
-  (g.set==='phk'?'<div class="chn">Pháp khí lơ lửng: đạo văn chỉ chạy khi chính nó tấn công (sẽ mở sau). Riêng Thổ có ngay.</div>':vGiap(g.p)?'<div class="chn">Pháp khí bị động: mặc trên người là có, chạy lên kẻ đánh trúng bạn.</div>':'')+
+  (g.set==='phk'?'<div class="chn">Đạo văn chạy theo skill của chính món này. Riêng Thổ có ngay.</div>':vGiap(g.p)?'<div class="chn">Pháp khí bị động: mặc trên người là có, chạy lên kẻ đánh trúng bạn.</div>':'')+
   '<div class="vkb">'+(g.vc||day?'':full?'<button class="chgo'+(kh?' dis':'')+'" id="vkL">✦ Liên Văn</button>':'<button class="chgo'+(kh||!co?' dis':'')+'" id="vk1">Khắc 1</button><button class="chgo'+(kh||!co?' dis':'')+'" id="vk5">Khắc 5</button>')+(n&&!g.vc?'<button class="chgo ghost" id="vkT">'+(VK_.tay?'Chắc chứ?':'Tẩy 1')+'</button>':'')+'</div>';
  cq('vkR').querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{VK_.k=b.dataset.k;VK_.tay=0;chRender()});
  const chay=async lan=>{if(VK_.busy)return;if(kh){toast(kh);return}if(!co){toast('Hết Đạo Văn Thạch hệ '+VAN_N[VK_.k]);return}VK_.busy=1;VK_.tay=0;let ok=0,hu=0;for(let i=0;i<lan;i++){const n0=vN(g),r=vKhac(id,VK_.k);if(r<0)break;SFX.play(r?'hitH':'shatter');VK_.fx.push({i:Math.min(35,n0),k:VK_.k,ok:r,t:performance.now()});r?ok++:hu++;await new Promise(q=>setTimeout(q,lan>1?170:120))}VK_.busy=0;const ph1=vPh(g);VK_.res={ok:ok>0,s:(ok?'Thành '+ok:'')+(ok&&hu?' · ':'')+(hu?'hỏng '+hu:'')+(ph1>ph?' · lên '+VAN_PN[ph1]+'!':'')};if(ph1>ph)SFX.play('perfect');vXong(id);if(!CHP.hidden)chRender()};

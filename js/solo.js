@@ -10,7 +10,7 @@ const SO_P=['name','root','law','km','lv','peak','tr','tp','perm','kp','title','
 const LK_MAX=5,LK_XA=1000,LKS=[],TU={choang:0,mien:0,nang:0,kb:null,do:0,danh:-1e9,ke:null,ve:0};let AN=false,soFN=0;
 let DU=null,SG=null;   // trận đang đánh · bóng đang được tráo vào
 // ===== tráo trạng thái =====
-const SO_V='P,ST,EQUIP,BUFF,HOT,EL,ES,ES2,E2,AIM,KAIM,EPK,KCD,KPR,KPT,KULT,KMUL,FXA,VET,vetArm,VS,DSH,TGT,BOARS,B,FORMS,TS,held,joy,floats,P8K,DQ,DP,TRX,TRB,TRP,TRS,PXF,PX_FLY,PX_TR,AO,KC,DTH,PX,PH_CD,PH_TT,PH_DTS,PN_FX,PNA,PNQ,SWD,STR,HGS,HGP,ACP,HTS';
+const SO_V='P,ST,EQUIP,BUFF,HOT,EL,ES,ES2,E2,AIM,KAIM,EPK,KCD,KPR,KPT,KULT,KMUL,FXA,VET,vetArm,VS,DSH,TGT,BOARS,B,FORMS,TS,held,joy,floats,P8K,DQ,DP,TRX,TRB,TRP,TRS,PXF,PX_FLY,PX_TR,AO,KC,DTH,PX,PH_CD,PH_TT,PH_DTS,PN_FX,PNA,PNQ,SWD,STR,HGS,HGP,ACP,HTS,PBS';
 const soLay=new Function('return ['+SO_V+']'),soDat=new Function('a','['+SO_V+']=a'),SO_I={};SO_V.split(',').forEach((k,i)=>SO_I[k]=i);
 const soKPush=KPR.push,soKPR=()=>{const a=[];a.push=soKPush;return a};
 function soSao(o,d=0){   // bản sao sâu của dữ liệu thường; ảnh, hàm và yêu thú giữ nguyên
@@ -22,7 +22,7 @@ const soTrang=P1=>{const a=soLay(),z=(k,v)=>{a[SO_I[k]]=v};z('P',P1);z('EQUIP',A
  z('VS',{proc:0,cd:0,fx:[],motes:[],trail:[],fly:[],tr:0,cine:null});z('DSH',{tr:[],on:0,gh:0});z('TGT',{b:null,t:0});z('BOARS',[]);z('FORMS',[]);z('TS',{hs:0,slow:0,shk:0,shm:0});
  z('held',{up:0,down:0,left:0,right:0});z('joy',{x:0,y:0});z('floats',[]);z('P8K',null);z('DQ',null);z('DP',null);soDo(z);return a};
 // phù, trận, phi kiếm đang bay của riêng một người
-function soDo(z){z('HGS',null);z('HTS',null);z('HGP',{k:'',t:0});z('ACP',[]);for(const k of ['TRX','TRB','PXF','PX_FLY','PX_TR','PN_FX','SWD','STR'])z(k,[]);for(const k of ['TRP','TRS','PNA','PNQ'])z(k,null);z('AO',{t:0,sw:0,p:1});z('KC',{hp:0,max:0,fl:0,t:0});z('DTH',{d:0,x:0,y:0});z('PX',{hide:0,arr:0,aoe:0});z('PH_CD',{t:0,m:1.2});z('PH_TT',0);z('PH_DTS',0)}
+function soDo(z){z('HGS',null);z('HTS',null);z('PBS',null);z('HGP',{k:'',t:0});z('ACP',[]);for(const k of ['TRX','TRB','PXF','PX_FLY','PX_TR','PN_FX','SWD','STR'])z(k,[]);for(const k of ['TRP','TRS','PNA','PNQ'])z(k,null);z('AO',{t:0,sw:0,p:1});z('KC',{hp:0,max:0,fl:0,t:0});z('DTH',{d:0,x:0,y:0});z('PX',{hide:0,arr:0,aoe:0});z('PH_CD',{t:0,m:1.2});z('PH_TT',0);z('PH_DTS',0)}
 function voi(G,f){if(SG)return f();const s=soLay();soDat(G.s);SG=G;try{return f()}finally{G.s=soLay();soDat(s);SG=null}}
 // ===== chặn những việc không được làm khi đang diễn bóng =====
 {const _=toast;toast=function(s){if(!SG)_(s)}}{const _=syncElBar;syncElBar=function(){if(!SG)_()}}{const _=setMed;setMed=function(v){if(SG)P.med=v?1:0;else if(!(DU&&v))_(v)}}
@@ -100,7 +100,7 @@ function soNhanVT(uid,txt){if(uid===MANG.uid||typeof txt!=='string')return;let a
  r.v={n:a[1],sc:SO_CANH[a[2]]||'',x:soSo(a[3],-200,2e4,0),y:soSo(a[4],-400,2e4,0),dir:D8[a[5]]||'down',f:a[6]|0,hp:Math.max(0,a[7]),max:Math.max(1,a[8]),lv:soSo(a[9],0,16,1)|0,el:String(a[10]||'').split('.').filter(k=>EL_KEYS.includes(k)),pv:a[11],ten:String(a[12]||'').slice(0,16),dau:a[13]?1:0,tt:a[14]|0,dan:String(a[15]||'').split('.').filter(k=>DU_DAN.has(k)),kt:soSo(a[16],-1,100,-1),sid:String(a[17]||''),tw:+a[18]||0}}
 function soNapHS(r,ep){if(r.nap||!r.v||!ep&&(r.pv===r.v.pv||performance.now()<(r.doi||0)))return r.cho;const pv=r.v.pv;r.nap=1;
  return r.cho=MANG.T.lay('ng/'+r.uid).then(t=>{r.nap=0;r.pv=pv;const G=t&&soBong(r.uid,t);if(!G)return;const o=r.G;const L=o&&LKS.find(L=>L.G===o);if(o&&DU&&DU.G===o||L&&gBan(o)){r.pv=-1;r.doi=performance.now()+1500;soBo(G);return}r.G=G;if(L)lkGan(L,o);const g=gP(G);g.x=r.v.x;g.y=r.v.y;g.dir=r.v.dir;soBo(o)}).catch(e=>{r.nap=0;mangHong(e)})}
-const gBan=G=>{const q=gP(G);return !!q.ks||!!G.s[SO_I.HGS]||!!G.s[SO_I.HTS]||q.atk>0||q.dash>0||!!q.phc||q.skill>0||['FORMS','KPR','E2','PX_FLY','SWD','PXF'].some(k=>G.s[SO_I[k]].length>0)};   // bóng đang dở chiêu thì chưa thay hồ sơ mới
+const gBan=G=>{const q=gP(G);return !!q.ks||!!G.s[SO_I.HGS]||!!G.s[SO_I.HTS]||!!G.s[SO_I.PBS]||q.atk>0||q.dash>0||!!q.phc||q.skill>0||['FORMS','KPR','E2','PX_FLY','SWD','PXF'].some(k=>G.s[SO_I[k]].length>0)};   // bóng đang dở chiêu thì chưa thay hồ sơ mới
 const soTuoi=r=>r&&r.v&&performance.now()-r.t<(r.v.dau?7000:15000);
 const soGan=()=>{const L=[];if(scene==='wild'&&!FD.to&&!DU)for(const r of NG.values())if(soTuoi(r)&&r.v.sc==='wild'){const d=Math.hypot(r.v.x-P.x,r.v.y-P.y);if(d<1500)L.push([d,r])}return L.sort((a,b)=>a[0]-b[0]).slice(0,NG_MAX).map(a=>a[1])};
 let soThay=[];

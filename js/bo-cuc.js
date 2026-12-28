@@ -2,7 +2,7 @@
 // Khoá: cần di chuyển, bản đồ nhỏ, khung nhân vật (ảnh, Sinh Lực, Linh Khí), lệnh bài, nút góc trên. Lưu ở máy (tt-nut).
 const caiBtn=document.createElement('button');caiBtn.id='caiBtn';caiBtn.setAttribute('aria-label','Cài đặt');document.body.appendChild(caiBtn);caiBtn.addEventListener('click',()=>{if(started)openGfx()});
 // k: khoá lưu · n: tên · v: khung chữ nhật (không phải nút tròn). Dải trên cùng là chỗ kéo lên để huỷ chiêu nên không đặt nút
-const BC_DS=[{k:'atk',n:'Đánh'},{k:'dash',n:'Phóng'},{k:'run',n:'Chạy'},{k:'bay',n:'Ngự kiếm'},{k:'med',n:'Tu luyện'},...[0,1,2,3,4].map(i=>({k:'ks'+i,n:'Chiêu '+(i+1)})),{k:'elBar',n:'Thuộc tính',v:1},{k:'qsBar',n:'Ô nhanh',v:1},{k:'hgThu',n:'Thu hồi chiêu',v:1},{k:'hgTung',n:'Tung chiêu',v:1}];
+const BC_DS=[{k:'atk',n:'Đánh'},{k:'dash',n:'Phóng'},{k:'run',n:'Chạy'},{k:'bay',n:'Ngự kiếm'},{k:'med',n:'Tu luyện'},{k:'pkS',n:'Pháp khí'},...[0,1,2,3,4].map(i=>({k:'ks'+i,n:'Chiêu '+(i+1)})),{k:'elBar',n:'Thuộc tính',v:1},{k:'qsBar',n:'Ô nhanh',v:1},{k:'hgThu',n:'Thu hồi chiêu',v:1},{k:'hgTung',n:'Tung chiêu',v:1}];
 // BCV[k]={x,y,s}: x>=0 tính từ mép trái, x<0 từ mép phải; y tương tự với mép trên, mép dưới; s: to nhỏ
 let BCV=(()=>{try{const o=JSON.parse(localStorage.getItem('tt-nut')||'{}'),r={};for(const d of BC_DS){const q=o[d.k];if(q&&[q.x,q.y,q.s].every(Number.isFinite))r[d.k]={x:q.x,y:q.y,s:Math.max(.7,Math.min(1.6,q.s))}}return r}catch(_){return {}}})();
 const bcEl=k=>document.getElementById(k),bcLuu=()=>{try{localStorage.setItem('tt-nut',JSON.stringify(BCV))}catch(_){}};
