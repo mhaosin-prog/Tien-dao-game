@@ -73,7 +73,7 @@ Object.assign(HG_DAT,{
   if(e.t>1.75)hgO('bang-son','bang',3,e.x,e.y+acSau(e.x,e.y),620,.9*hgTan(e.t-1.75,2,2.8),{ay:.64})}});
 Object.assign(HG_VE,{
  'kim-o'(e){const im=ptI('qua'),[a,b]=AN_KO,t=e.t;if(!im.complete||!im.naturalWidth)return;
-  if(t<b){const u=Math.max(0,(t-a)/(b-a)),v=u*u*(3-2*u),x=e.x0+(e.x-e.x0)*v,y=e.y0+(e.y-e.y0)*v,cao=170+70*Math.sin(Math.min(1,u*1.5)*2.1)-190*Math.max(0,u-.7)/.3,S=(t<a?300*nvE(t/.3):330+90*v),r=t<a?0:Math.max(-.5,Math.min(.5,Math.cos(e.a)*.5))*Math.sin(u*3.14),vo=1+.07*Math.sin(t0*22);
+  if(t<b){const u=Math.max(0,(t-a)/(b-a)),v=u*u*(3-2*u),x=e.x0+(e.x-e.x0)*v,y=e.y0+(e.y-e.y0)*v,cao=262+20*Math.sin(Math.min(1,u*1.5)*2.1)-190*Math.max(0,u-.55)/.45,S=(t<a?300*nvE(t/.3):330+90*v),r=t<a?0:Math.max(-.5,Math.min(.5,Math.cos(e.a)*.5))*Math.sin(u*3.14),vo=1+.07*Math.sin(t0*22);
    if(t>a)for(let i=3;i>0;i--){const p=Math.max(0,u-i*.09),q=p*p*(3-2*p);anO(im,1,0,4,1,e.x0+(e.x-e.x0)*q,e.y0+(e.y-e.y0)*q-cao,S*(1-.06*i),.34-.08*i,{r,sx:vo})}
    anO(im,t<.12?0:t<a?1:2,0,4,1,x,y-cao,S,Math.min(1,t*8),{r,sx:vo});return}
   const u=t-b;if(u<.55)anO(im,3,0,4,1,e.x,e.y-120-90*u,430*(1+u*.6),hgTan(u,.1,.55),{});if(u<1){hgO('xa-nhat','hoa',2,e.x,e.y+20,640*(.6+.4*nvE(u/.2)),hgTan(u,.45,1),{ay:.88,sang:.4*hgTan(u,.05,.5)});hgO('bang-son','hoa',1,e.x,e.y+22,560*(.6+.4*nvE(u/.2)),hgTan(u,.5,1),{ay:.88})}},
@@ -90,7 +90,8 @@ function anVong(){const S=ANS;if(!S)return;const q=S.n+Math.min(1,S.t/AN_NH),s=(
 // chữ ấn: ấn vừa thành bật lớn trước ngực rồi bay về vòng quanh người
 {const _=drawKP;drawKP=function(){const S=ANS;_();if(!S)return;const im=pbKinh(AN_MAU[S.el]);if(!im)return;const chu=AN_C[S.k].chu;
  for(let i=0;i<=S.n&&i<4;i++){const moi=i===S.n,v=moi?Math.min(1,S.t/AN_NH):1,g=-Math.PI/2+i*Math.PI/2+t0*1.1,ve=(x,y,z,a)=>{ctx.save();ctx.globalAlpha=a;ctx.drawImage(im,chu[i]*72,0,72,72,x-z/2,y-z/2,z,z);ctx.restore()};
-  const X=P.x+Math.cos(g)*104,Y=P.y-72+Math.sin(g)*88,k=moi?nvE(Math.max(0,(v-.45)/.55)):1;ve(P.x+(X-P.x)*k,P.y-150+(Y-P.y+150)*k,moi?132-70*k+34*(1-Math.min(1,v*4)):62,moi?Math.min(1,v*5):.95)}}}
+  const X=P.x+Math.cos(g)*104,Y=P.y-72+Math.sin(g)*88,k=moi?nvE(Math.max(0,(v-.45)/.55)):1;ve(P.x+(X-P.x)*k,P.y-212+(Y-P.y+212)*k,moi?132-70*k+34*(1-Math.min(1,v*4)):62,moi?Math.min(1,v*5):.95)}}}
 // dáng: chắp tay kết ấn, lúc thi triển thì đẩy chưởng
-{const _=kpSprite;kpSprite=function(){const K=P.ks;if(K&&(K.k==='f-an0'||K.k==='f-an1'))return [KP_IMG.cast,KP_DIM.cast[0],KP_DIM.cast[1],K.k==='f-an0'?K.t>.72?1:0:HGP.t>.42?1:2];return _()}}
-{const _=sprite;sprite=function(x,y,f,bob,sx,sy){if(!ANS||P.bongTat||P.ko>0||P.dash>0||P.hurt>0||P.ks)return _(x,y,f,bob,sx,sy);P.ks={k:'f-an0',t:ANS.t/AN_NH,T:9,a:DIRANG[P.dir],ev:0,hit:new Set()};try{return _(x,y,f,bob,sx,sy)}finally{P.ks=null}}}
+KP_IMG.ketan=loadImg('sprites/kp-ketan.webp');   // bốn cột = bốn ấn, cùng khuôn với kp-cast
+{const _=kpSprite;kpSprite=function(){const K=P.ks,D=KP_DIM.cast;if(K&&K.k==='f-an0')return KP_IMG.ketan.naturalWidth?[KP_IMG.ketan,D[0],D[1],K.n|0]:[KP_IMG.cast,D[0],D[1],0];if(K&&K.k==='f-an1')return [KP_IMG.cast,D[0],D[1],HGP.t>.42?1:2];return _()}}
+{const _=sprite;sprite=function(x,y,f,bob,sx,sy){if(!ANS||P.bongTat||P.ko>0||P.dash>0||P.hurt>0||P.ks)return _(x,y,f,bob,sx,sy);P.ks={k:'f-an0',n:Math.min(3,ANS.n),t:ANS.t/AN_NH,T:9,a:DIRANG[P.dir],ev:0,hit:new Set()};try{return _(x,y,f,bob,sx,sy)}finally{P.ks=null}}}

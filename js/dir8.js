@@ -93,7 +93,7 @@ function p8Weapon(q){
 // vũ khí khi hai tay bận (niệm phù, quăng phù, tưới cây): kiếm giắt hông, thương cắm bên cạnh
 function p8Hip(x,y,bob){
  if(!P.weapon||!P8K||!(P.phc||P.phg||P.ks&&(P.ks.k==='f-water'||P.ks.k==='f-an0'||P.ks.k==='f-an1')))return;const S=kpSprite();if(!S||P.phg&&!P.phc&&S[0]!==PX_IMG.niem)return;
- const H=P8HIP[S[0]===PX_IMG.niem?'niem':S[0]===PX_IMG.quang?'quang':'cast'],d=cardDir(P.dir),m=H[d==='down'?0:d==='up'?1:2][S[3]],s=SH/CH;
+ const H=P8HIP[S[0]===PX_IMG.niem?'niem':S[0]===PX_IMG.quang?'quang':'cast'],d=cardDir(P.dir),m=H[d==='down'?0:d==='up'?1:2][P.ks&&P.ks.k==='f-an0'?0:S[3]],s=SH/CH;
  ctx.save();ctx.translate(x,y);if(D8_LEFT[P.dir])ctx.scale(-1,1);ctx.scale(s,s);
  if(wType()==='thuong')p8Line(P8K,d==='up'?96:-96,-3,-Math.PI/2,325,0,d!=='up');
  else if(m){const a=Math.atan2(m[3]-m[1],m[2]-m[0]);ctx.translate(0,bob/s);p8Line(voKey(),m[2],m[3],a,Math.min(205,Math.max(172,Math.hypot(m[2]-m[0],m[3]-m[1]))),1)}
