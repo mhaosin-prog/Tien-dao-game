@@ -24,7 +24,7 @@ const anR=q=>95+240*q;   // bán kính ấn theo phần Linh Khí đã rút
 // ===== dùng =====
 const bqL=(A,lb)=>lb?LB_BANG.get(A):A,pbNon=()=>{const it=pbMon();return it&&it.gear.lb&&P.lv<13?.5:1};   // chưa tới Trúc Cơ mà dùng Linh Khí: nửa uy lực, hao gấp đôi
 const LB_N={an:'Trấn Vực Ấn',chuong:'Luyện Hồn Lao',guong:'Vạn Tượng Kính',holo:'Thôn Thiên Hồ'};
-const LB_BANG=new Map([[AN_HS,[0,28,28,29,31]],[CH_BEN,[0,1.2,1.8,2.5,3.5]],[CH_NGAN,[0,.6,.7,1,1.4]],[GU_DON,[0,3,2.5,2,1.5]],[HL_SUC,[0,1.3,2,2.8,4]],[HL_TOC,[0,.006,.009,.012,.016]]]);
+const LB_BANG=new Map([[AN_HS,[0,18,18,19,20]],[CH_BEN,[0,1.2,1.8,2.5,3.5]],[CH_NGAN,[0,.6,.7,1,1.4]],[GU_DON,[0,3,2.5,2,1.5]],[HL_SUC,[0,1.3,2,2.8,4]],[HL_TOC,[0,.006,.009,.012,.016]]]);
 let pbGiu=null;   // ngón đang giữ nút: {id,x0,y0,dx,dy,len,huy}
 function pbDuoc(k){if(!started||paused||P.lock||P.ko>0||P.hvS||P.hvb||FD.to||duKhoa()||P.nhot)return false;const it=pbMon();if(!it)return false;
  if(!it.gear.o){toast('Khắc ô ấn cho '+it.name+' ở Thợ Rèn hoặc Lò Rèn thì mới dùng được');return false}
@@ -90,7 +90,7 @@ function pbNhan(e){const N=(i,a=-1e5,b=1e5)=>soSo(e[i],a,b,0),k=e[1];
  if(e[0]==='ka'){const it=pbMon();if(!it||it.gear.p!==k)return;const ph=vPh(it.gear);if(!ph)return;if(k==='an'){const M=BOARS[0]||P;PBS={k,ph,lb:it.gear.lb,st:'nap',t:0,q:0,x:M.x,y:M.y};SFX.play('voidOpen')}else if(k==='chuong')chUp(ph,N(3),N(4));else if(k==='guong')PBS={k,ph,lb:it.gear.lb,kho:0,st:'treo',t:0,m:0,tia:[]};else PBS={k,ph,lb:it.gear.lb,st:'rot',t:0,nhan:0};return}
  const S=PBS;if(!S||S.k!==k)return;if(k==='an'){if(S.st!=='nap')return;const q=N(2,-1,1);if(q<0){PBS=null;return}S.q=Math.min(q,AN_MAX[S.ph]);S.x=N(3);S.y=N(4);S.st='roi';S.t=0}else if(k==='chuong')chThu(e[2]?'vo':'thu');else{if(k==='holo'&&S.lb){S.nhan=N(2,0,1);lkRong(S)}PBS=null}}
 {const _=duNhanChung;duNhanChung=function(D,e){const k=e[1];if(k==='ka'||k==='kb'){D.cho.push(e.slice(1));return}if(k==='kc'){const S=PBS;if(S&&S.k==='chuong'&&S.st==='nhot'&&!S.ng.includes(D.b)){S.ng.push(D.b);S.da=1;if(D.free){TU.danh=D.thu=performance.now()}}return}return _(D,e)}}
-{const _=duDien;duDien=function(G,e){if(e[0]==='ka'||e[0]==='kb'){pbNhan(e);return}return _(G,e)}}
+{const _=duDien;duDien=function(G,e){if(e[0]==='ka'||e[0]==='kb'){if(e[1]==='trieu'){if(tp2K()==='thuong-hai')cyP().song={t:.1};return}pbNhan(e);return}return _(G,e)}}
 const chGiam=D=>{const S=PBS;return !!S&&S.k==='chuong'&&S.st==='nhot'&&S.ng.includes(D.b)};
 {const _=duPhaVach;duPhaVach=function(b,k){const S=PBS;if(S&&S.k==='chuong'&&S.st==='nhot'&&S.ng.includes(b)){const m={a:1,k:4,e:3.5,s:3,hc:2.5,hx:8,kb:4}[k];if(m)chMat(Math.max(1,b.atk*m*defMul(b.atk,khDef())));return}return _(b,k)}}
 {const _=duChiu;duChiu=function(D,G,dt){const M=G.M;if(chGiam(D)){G.don.length=0;for(const k of ['stun','slow','par','frz','rootT','phuStk'])M[k]=0}   // kẻ đang bị mình nhốt không đánh ra ngoài được

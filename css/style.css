@@ -992,3 +992,4 @@ body:not(.playing) #lcBtn,body.rootlock #lcBtn{display:none}
 #tkN.hg{top:max(24px,env(safe-area-inset-top))!important}#tkN.hg b{font-size:23px!important}#tkN.hg small{font-size:11px!important}
 
 .ks .th{position:absolute;right:-3px;bottom:-3px;min-width:20px;height:20px;border-radius:10px;background:#c22a4a;color:#fff;font:800 13px/20px system-ui;text-align:center;box-shadow:0 0 0 2px #ffe08a;z-index:6;pointer-events:none}.ks .th[hidden]{display:none}
+#tpPick .tpnut{display:flex;flex-direction:column;gap:5px;flex:none}#tpPick small.cy{color:#d8b8ff}

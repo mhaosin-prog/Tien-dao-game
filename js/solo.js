@@ -56,7 +56,7 @@ const ngVang=f=>{if(!LKS.length||DU||SG)return f();ngTru();try{return f()}finall
 function duBang(s){const k=SER[Math.max(1,P.lv)];s.hp=Math.round(600*k);s.mp=Math.round(400*k);s.def=Math.round(22*k*(EL.kim?1+.15*elPow('kim'):1));s.atk=s.atkT=Math.round(34*k);s.cr=s.crT=12;s.cd=175;s.spd=125;s.res=0;return s}
 {const _=calcStats;calcStats=function(){const s=_();return P.bang?duBang(s):s}}
 function duSan(L){   // sửa nhân vật đang ở trong P (bản sao) cho ngang cấp
- P.bang=1;P.lv=L;P.tp.main=null;P.km={};P.age=16;if(P.root){P.root.pc={};for(const k of P.root.el)P.root.pc[k]=60}
+ P.bang=1;P.lv=L;P.tp.main=P.tp.sub=null;P.km={};P.age=16;if(P.root){P.root.pc={};for(const k of P.root.el)P.root.pc[k]=60}
  for(const id in P.kp.learned)if(ITEMS[id])P.kp.learned[id]=kpNeed(id,2)+1;
  const w=EQUIP[2]||null;EQUIP=[null,null,w,null,null,null,null,null];syncWeapon()}
 // ===== hồ sơ chiến đấu gửi cho người khác =====
@@ -71,7 +71,7 @@ function soBong(uid,txt){   // dựng bóng từ hồ sơ; dữ liệu từ máy
  P1.lv=soSo(P1.lv,0,16,1)|0;P1.name=P1.name.slice(0,16);P1.age=soSo(P1.age,0,400,16);
  if(P1.root)if(!Array.isArray(P1.root.el)||!P1.root.el.every(k=>EL_KEYS.includes(k)))return null;
  for(const k in P1.kp.learned)if(!ITEMS[k]||!ITEMS[k].def||!KPD[ITEMS[k].def.k])delete P1.kp.learned[k];P1.kp.eq=[null,null,null,null,null];
- if(P1.tp.main&&!ITEMS[P1.tp.main])P1.tp.main=null;if(P1.title&&!P1.prof[P1.title])P1.title=null;
+ if(P1.tp.main&&!ITEMS[P1.tp.main])P1.tp.main=null;if(P1.tp.sub&&(!ITEMS[P1.tp.sub]||!ITEMS[P1.tp.sub].def||ITEMS[P1.tp.sub].def.hg))P1.tp.sub=null;if(P1.title&&!P1.prof[P1.title])P1.title=null;
  const eq=d.e.slice(0,8).map(id=>id&&ITEMS[id]&&!ITEMS[id].inst?id:null);while(eq.length<8)eq.push(null);const ids=[];
  for(const g of d.g.slice(0,8)){const T=ITEMS[g.t];if(!T||!T.gear||T.inst||!(g.mk in GMV)||!Array.isArray(g.sb)||!g.sb.every(k=>k in GSV)||!g.st)continue;
   const id='nguoi-'+(++soN);gearBuild(g.t,id,g.mk,Object.fromEntries([g.mk,...g.sb].map(k=>[k,soSo(g.st[k],0,1e4,0)])),g.sb);const G=ITEMS[id].gear;if(typeof g.v==='string'&&/^[kmthdlabq]{0,36}$/.test(g.v)){vNhan(G,g)}G.e=soSo(g.e,0,CH_MAX[G.q],0)|0;G.d=soSo(g.d,0,gMax(G),gMax(G));G.b={};for(const m of CH_MOC)if(g.b&&G.subs.includes(g.b[m]))G.b[m]=g.b[m];
@@ -244,7 +244,7 @@ function duChiu(D,G,dt){const M=G.M,L=G.don.splice(0),b=D.b,S=D.s;let ne=0;
   d=h.dot?Math.max(1,soR(d)):takeDmg(d*amCut(b),1e12);
   
   const sh=P.gShield>0?Math.min(soR(P.gShield),d):0;if(sh){P.gShield=Math.max(0,P.gShield-sh);floats.push({x:P.x+26,y:P.y-120,t:.8,s:'Khiên -'+sh,c:'#c8d0e0'})}
-  const dm=khDo(d-sh);if(dm>0&&P.fly)pkXuong(1);P.hp=Math.max(0,P.hp-dm);o.d+=dm;o.cm|=cm;
+  const dm=khDo(d-sh);if(!h.dot&&d>0)cyHurt(d,b,D);if(dm>0&&P.fly)pkXuong(1);P.hp=Math.max(0,P.hp-dm);o.d+=dm;o.cm|=cm;
   if(dm>0)floats.push({x:P.x+(Math.random()-.5)*20,y:P.y-140,t:cm?1:.8,s:'-'+dm,c:h.dot?'#ff9a6a':'#ff7a7a',big:cm?1:0});
   if(h.dot)continue;
   if(EL.kim)ES.kimHit=.4;if(EL.thuy){ES.thuyHit=.45;ES.thuyFlip=b.x>P.x}

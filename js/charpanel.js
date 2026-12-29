@@ -183,7 +183,7 @@ function renderCong(){
   d.onclick=()=>{if(!op){d.classList.remove('shake');void d.offsetWidth;d.classList.add('shake');toast('Ô trang bị công pháp thứ '+(i+1)+' mở khi đạt '+kpSlotReq(i));SFX.play('step');return}openKPPick(i)}});
  const t=document.getElementById('cgTam'),open=P.lv>=1,id=P.tp.main,it=id&&ITEMS[id];
  t.className='cgbig '+(!open?'lock':it?'full':'');t.innerHTML=it?'<img src="'+it.icon+'" alt="">':'';
- document.getElementById('cgNote').innerHTML=it?'<b>'+it.name+'</b><br>'+TP_SN[tpStage(id)]:open?'Chạm để chọn tâm pháp':'Mở ở Luyện Khí Tầng 1';
+ document.getElementById('cgNote').innerHTML=it?'<b>'+it.name+'</b><br>'+TP_SN[tpStage(id)]+(P.lv>12&&P.tp.sub&&ITEMS[P.tp.sub]?'<br><small>Phụ tu: '+ITEMS[P.tp.sub].name+'</small>':''):open?'Chạm để chọn tâm pháp':'Mở ở Luyện Khí Tầng 1';
  t.onclick=()=>{if(!open){t.classList.remove('shake');void t.offsetWidth;t.classList.add('shake');toast('Ô Tâm Pháp mở khi đạt Luyện Khí Tầng 1');SFX.play('step');return}openTPPick()};
  document.getElementById('cgCount').textContent=L.length+'/'+kpCap();
 }
