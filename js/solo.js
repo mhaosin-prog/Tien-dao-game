@@ -189,7 +189,7 @@ function duNhanChung(D,e){const k=e[1],N=i=>soSo(e[i],-1e5,1e5,0);
  if(k==='h'){const d=Math.max(0,N(3)),b=D.b;duGhi(D.toi,String(e[2]),d,e[4]);b.hp=Math.max(0,N(5));D.thu=performance.now();if(D.free&&d>0)TU.danh=D.thu;if(b.an)return;if(e[6])floats.push({x:b.x,y:b.y-150,t:.8,s:'Đỡ',c:'#c8d0e0'});if(d>0)floats.push({x:b.x+(Math.random()-.5)*26,y:b.y-BSH-14,t:e[4]?1:.8,s:'-'+soR(d),c:e[4]?'#ff9a3c':e[2]==='dot'?'#ff9a4a':undefined,big:e[4]?1:0});return}
  if(k==='n'){floats.push({x:D.b.x,y:D.b.y-150,t:.7,s:'Né!',c:'#bfeee0'});return}
  if(k==='r'){D.cho.push(['r',N(2)]);return}if(k==='pv'){D.cho.push(['pv',String(e[2]),N(3),N(4)]);return}
- if(['a','k','d','e','w','s','p','tr','tb','th','te','hv','hx','ht','hu','hb','hc','hd','hk','hn','hz'].includes(k))D.cho.push(e.slice(1))}
+ if(['a','k','d','e','w','s','p','tr','tb','th','te','hv','hx','ht','hu','hb','hc','hd','hk','hn','hz','hy'].includes(k))D.cho.push(e.slice(1))}
 // đòn đối thủ ra trong lúc bị vách trận ngăn cách: trừ vào độ bền trận; đứng cạnh tường đất của mình thì phá tường
 const DU_PHA={a:1,k:4,e:3.5,s:3};
 function duPhaVach(b,k){const m=DU_PHA[k];if(!m)return;if(FORMS.length){const f=trDome()||trGiam(b,P.x,P.y);if(f&&(f.k!=='kim'||trFlat(f,b.x,b.y)<f.R+240))trDo(f,b,b.atk*m,f.k==='kim'?trGoc(f,b.x,b.y):trGoc(f,P.x,P.y))}duPhaTuong(b)}

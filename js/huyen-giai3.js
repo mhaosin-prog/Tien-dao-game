@@ -15,7 +15,7 @@ for(const d of [
  KPX[d.k]={ev:[],fn(){},sp:()=>null,rg:d.rg};KP_EV[d.k]=[];KP_AIM[d.k]=['pos',d.rg,130]}
 subBadgeReady(kpBooks);
 // sách: chỉ yêu thú phản tổ Đỉnh Phong rơi, 15% (chưa có bộ Trung Phẩm nào thì 30%)
-function htRoi(b){if((b.tg||0)<3)return;const A=KPS.filter(i=>i.def.hg===2),N=A.filter(i=>!(i.id in P.kp.learned)&&!invN(i.id));if(!N.length||Math.random()>.15*(N.length===A.length?2:1))return;const W=N.filter(i=>i.def.wt===wType()),it=W.length&&Math.random()<.6?W[0]:N[(Math.random()*N.length)|0];DROPS.push({id:it.id,n:1,x:b.x,y:b.y+6,vx:RA(-60,60),vy:30,z:0,vz:420,t:0});floats.push({x:b.x,y:b.y-210,t:3,s:'Huyền Giai Trung Phẩm: '+it.name+'!',c:'#ffd070',big:1})}
+function htRoi(b){if((b.tg||0)<3)return;const A=KPS.filter(i=>i.def.hg===2&&(!i.def.an||hasEls(i.def))),N=A.filter(i=>!(i.id in P.kp.learned)&&!invN(i.id));if(!N.length||Math.random()>.15*(N.length===A.length?2:1))return;const W=N.filter(i=>i.def.wt===wType()),it=W.length&&Math.random()<.6?W[0]:N[(Math.random()*N.length)|0];DROPS.push({id:it.id,n:1,x:b.x,y:b.y+6,vx:RA(-60,60),vy:30,z:0,vz:420,t:0});floats.push({x:b.x,y:b.y-210,t:3,s:'Huyền Giai Trung Phẩm: '+it.name+'!',c:'#ffd070',big:1})}
 // ===== bật, tung thức, thu =====
 const htCua=d=>!!d&&d.hg===2;
 const htHe=()=>{const n=NH&&NH.t>=NT_LE?NH:null;return [n?n.k:'',n&&n.k2||'']};

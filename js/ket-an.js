@@ -7,7 +7,7 @@ let ANS=null;   // {k,d,i,id,m,el,t,n,man,day}: đang kết ấn · t: giờ tro
 const AN_C={'kim-o':{chu:[8,3,7,0],R:190,rg:620},'cuu-tieu-loi':{chu:[8,9,7,5],R:230,rg:600},'van-ly-bang':{chu:[10,9,4,0],R:340,rg:0}};
 function anThem(d,C){AN_C[d.k]=C;d.an=1;
  d.hg=1;d.grade='Huyền Giai Hạ Phẩm';d.minLv=HG_LV;d.price=60000;d.T=.5;d.rg=C.rg||C.R;
- Object.defineProperty(d,'wt',{get:()=>wType(),enumerable:true});Object.defineProperty(d,'mp',{get:hgMp,enumerable:true});const it=kpItem(d);
+ Object.defineProperty(d,'wt',{get:()=>wType(),enumerable:true});Object.defineProperty(d,'mp',{get:()=>d.hg===2?htMp():hgMp(),enumerable:true});const it=kpItem(d);
  it.type='Công Pháp Huyền Giai · Kết Ấn · '+EL_N[d.el];it.grp='Công Pháp · Kết Ấn';it.icon='assets/items/book-huyen.webp';it.sell=6000;
  it.sub=[['Thi triển','✋ Kết ấn, không cần vũ khí'],['Linh căn cần',EL_EM[d.el]+' '+EL_N[d.el]],['Cảnh giới cần','Trúc Cơ Trung Kỳ'],['Lĩnh ngộ tốn','🩸 '+HG_HUYET+' Tổ Huyết'],['Hồi chiêu',d.cd+' giây'],['Uy lực','620% khi đủ 4 ấn, đổi theo cảm ứng linh căn · Nhập Thể đúng hệ ×1,2'],['Số ấn 1 / 2 / 3 / 4','30% / 55% / 78% / 100%']];
  it.desc=d.desc+' Bấm một lần để kết ấn, đủ bốn ấn tự thi triển, bấm lần nữa để thi triển sớm. Trúng đòn sẽ vỡ một ấn.';
@@ -93,10 +93,10 @@ Object.assign(HG_VE,{
 function anVong(){const S=ANS;if(!S)return;const q=S.n+Math.min(1,S.t/AN_NH),s=(150+58*q)*nvE(Math.min(1,(S.n*AN_NH+S.t)/.18));anO(anAnh('ac-nut-'+S.el),0,0,1,1,P.x,P.y,s,.55+.11*q,{})}
 {const _=drawKPGround;drawKPGround=function(){_();if(SG)return;anVong();for(const D of soVeDS())if(D.G&&D.G.M&&D.G.s[SO_I.ANS])voi(D.G,anVong)}}
 // chữ ấn: ấn vừa thành bật lớn trước ngực rồi bay về vòng quanh người
-{const _=drawKP;drawKP=function(){const S=ANS;_();if(!S)return;const im=pbKinh(AN_MAU[S.el]);if(!im)return;const chu=AN_C[S.k].chu;
- for(let i=0;i<=S.n&&i<4;i++){const moi=i===S.n,v=moi?Math.min(1,S.t/AN_NH):1,g=-Math.PI/2+i*Math.PI/2+t0*1.1,ve=(x,y,z,a)=>{ctx.save();ctx.globalAlpha=a;ctx.drawImage(im,chu[i]*72,0,72,72,x-z/2,y-z/2,z,z);ctx.restore()};
+{const _=drawKP;drawKP=function(){const S=ANS;_();if(!S)return;const im=pbKinh(AN_MAU[S.el]);if(!im)return;const chu=S.chu||AN_C[S.k].chu;
+ for(let i=0;i<=S.n&&i<4;i++){if(S.tp&&i===S.n&&!S.hang||chu[i]===undefined)continue;const moi=i===S.n,v=moi?Math.min(1,S.t/AN_NH):1,g=-Math.PI/2+i*Math.PI/2+t0*1.1,ve=(x,y,z,a)=>{ctx.save();ctx.globalAlpha=a;ctx.drawImage(im,chu[i]*72,0,72,72,x-z/2,y-z/2,z,z);ctx.restore()};
   const X=P.x+Math.cos(g)*104,Y=P.y-72+Math.sin(g)*88,k=moi?nvE(Math.max(0,(v-.45)/.55)):1;ve(P.x+(X-P.x)*k,P.y-212+(Y-P.y+212)*k,moi?132-70*k+34*(1-Math.min(1,v*4)):62,moi?Math.min(1,v*5):.95)}}}
 // dáng: chắp tay kết ấn, lúc thi triển thì đẩy chưởng
 KP_IMG.ketan=loadImg('sprites/kp-ketan.webp');   // bốn cột = bốn ấn, cùng khuôn với kp-cast
 {const _=kpSprite;kpSprite=function(){const K=P.ks,D=KP_DIM.cast;if(K&&K.k==='f-an0')return KP_IMG.ketan.naturalWidth?[KP_IMG.ketan,D[0],D[1],K.n|0]:[KP_IMG.cast,D[0],D[1],0];if(K&&K.k==='f-an1')return [KP_IMG.cast,D[0],D[1],HGP.t>.42?1:2];return _()}}
-{const _=sprite;sprite=function(x,y,f,bob,sx,sy){if(!ANS||P.bongTat||P.ko>0||P.dash>0||P.hurt>0||P.ks)return _(x,y,f,bob,sx,sy);P.ks={k:'f-an0',n:Math.min(3,ANS.n),t:ANS.t/AN_NH,T:9,a:DIRANG[P.dir],ev:0,hit:new Set()};try{return _(x,y,f,bob,sx,sy)}finally{P.ks=null}}}
+{const _=sprite;sprite=function(x,y,f,bob,sx,sy){if(!ANS||P.bongTat||P.ko>0||P.dash>0||P.hurt>0||P.ks)return _(x,y,f,bob,sx,sy);P.ks={k:'f-an0',n:ANS.pose===undefined?Math.min(3,ANS.n):ANS.pose,t:ANS.t/AN_NH,T:9,a:DIRANG[P.dir],ev:0,hit:new Set()};try{return _(x,y,f,bob,sx,sy)}finally{P.ks=null}}}

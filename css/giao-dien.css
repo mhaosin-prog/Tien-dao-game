@@ -183,3 +183,9 @@ body.bcEdit .acts #pkS[hidden]{display:block!important;opacity:.55}
 #nhanBtn{--h:var(--gd-the-nhan);left:calc(134px + var(--sal))}#theBtn{--h:var(--gd-the-lt);left:calc(184px + var(--sal))}#nhanBtn,#theBtn{white-space:nowrap}
 @media (max-height:330px){#nhanBtn{left:calc(128px + var(--sal))}#theBtn{left:calc(174px + var(--sal))}}
 @media (orientation:portrait){#nhanBtn{left:116px}#theBtn{left:168px}}
+/* chọn ấn (kết ấn Trung Phẩm) */
+#anC{position:fixed;z-index:40;right:calc(226px + env(safe-area-inset-right,0px));bottom:calc(98px + env(safe-area-inset-bottom,0px));width:178px;text-align:center;font-family:var(--gd-f);touch-action:none}#anC[hidden]{display:none}
+#anC .t{display:inline-block;margin-bottom:4px;padding:2px 9px;border-radius:9px;background:rgba(8,22,28,.82);border:1px solid rgba(217,176,90,.7);color:#e8dcff;font-size:11px;white-space:nowrap}#anC .t b{color:#ffe9b0}#anC .t i{font-style:normal;opacity:.85}#anC .t u{text-decoration:none;color:#ffb070;font-weight:700}
+#anC .r{display:flex;gap:8px;justify-content:center}#anC button{width:54px;height:54px;border-radius:50%;border:2px solid #d9b05a;background:radial-gradient(circle at 50% 35%,#3a2470,#150c30);color:#fff;font-size:19px;line-height:1;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;box-shadow:0 0 0 2px rgba(20,10,4,.8),inset 0 0 10px rgba(190,150,255,.35);touch-action:none}#anC button span{font:700 10px/1 var(--gd-f);color:#ffefc2;text-shadow:0 1px 2px #000}
+#anC button[data-a=c]{background:radial-gradient(circle at 50% 35%,#7a2a24,#2a0c0a)}#anC button[data-a=h]{background:radial-gradient(circle at 50% 35%,#1f6a5c,#08231f)}#anC button.tap{transform:scale(.88);filter:brightness(1.5)}
+body.bcEdit #anC[hidden]{display:block!important;opacity:.6}
