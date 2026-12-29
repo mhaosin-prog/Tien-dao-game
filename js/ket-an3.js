@@ -1,17 +1,17 @@
 // KẾT ẤN TRUNG PHẨM: người chơi tự chọn ba ấn Công / Khống / Hộ. Ấn đầu quyết định dạng chiêu, hai ấn sau cộng thêm hiệu quả, ba ấn giống nhau ra tuyệt kỹ.
-//  Công · Thiên Phạt: dồn một chỗ, 700%          Khống · Lôi Ngục: vùng rộng trói địch, 520%          Hộ · Pháp Tướng: đứng cạnh đánh giúp 8 giây, 500%
+//  Công · Thiên Phạt: dồn một chỗ, 700%          Khống · Lôi Ngục: vùng rộng trói địch, 520%          Hộ · Linh Thú: đứng cạnh đánh giúp 8 giây, 500% (Pháp Tướng để dành cho cảnh giới cao, ảnh ở kho/)
 //  Mỗi ấn sau: Công +1/7 sát thương · Khống vùng rộng +15%, choáng +0,35 giây · Hộ hồi 8% Sinh Lực và 15% Linh Thuẫn
 //  Tuyệt kỹ: Công ×3 = 900% · Khống ×3 thêm 15% sát thương · Hộ ×3 kéo dài 12 giây (750%)
 const AN3_NH=.26,AN3_CHO=6,AN3_N={c:'Công',k:'Khống',h:'Hộ'},AN3_CHU={c:7,k:4,h:3},AN3_DANG={c:1,k:2,h:0},AN3_R={c:170,k:280,h:0},AN3_TAM={c:620,k:560,h:0};
-const AN3_TEN={loi:{c:'Thiên Phạt',k:'Lôi Ngục',h:'Lôi Thần Pháp Tướng',ccc:'Cửu Thiên Lôi Phạt',kkk:'Vạn Lôi Thiên Lao',hhh:'Lôi Tổ Giáng Thế'}};
+const AN3_TEN={loi:{c:'Thiên Phạt',k:'Lôi Ngục',h:'Lôi Lân Hộ Pháp',ccc:'Cửu Thiên Lôi Phạt',kkk:'Vạn Lôi Thiên Lao',hhh:'Lôi Lân Vương Giáng Thế'}};
 const an3Ten=(el,s)=>{const T=AN3_TEN[el];return T[s]||T[s[0]]},an3Dem=(s,k)=>[...s.slice(1)].filter(q=>q===k).length;
 const an3Luc=s=>(1+an3Dem(s,'c')/7)*(s==='kkk'?1.15:1);
 function anThem3(d,C){anThem(d,C);d.hg=2;d.grade='Huyền Giai Trung Phẩm';d.minLv=HT_LV;d.huyet=HT_HUYET;d.cd=45;d.price=150000;const it=ITEMS['kp-'+d.k];it.grade=d.grade;it.price=d.price;it.sell=15000;
- it.sub=[['Thi triển','✋ Tự chọn 3 ấn, không cần vũ khí'],['Linh căn cần',EL_EM[d.el]+' '+EL_N[d.el]],['Cảnh giới cần','Trúc Cơ Hậu Kỳ'],['Lĩnh ngộ tốn','🩸 '+HT_HUYET+' Tổ Huyết'],['Hồi chiêu',d.cd+' giây'],['⚔️ Ấn đầu Công','700%, dồn một chỗ'],['🕸️ Ấn đầu Khống','520%, vùng rộng, trói chân'],['🛡️ Ấn đầu Hộ','500%, pháp tướng đánh giúp 8 giây'],['Ấn sau Công','+1/7 sát thương mỗi ấn'],['Ấn sau Khống','vùng rộng +15%, choáng +0,35 giây'],['Ấn sau Hộ','hồi 8% Sinh Lực, 15% Linh Thuẫn'],['Ba ấn giống nhau','ra tuyệt kỹ, mạnh nhất 900%']];
+ it.sub=[['Thi triển','✋ Tự chọn 3 ấn, không cần vũ khí'],['Linh căn cần',EL_EM[d.el]+' '+EL_N[d.el]],['Cảnh giới cần','Trúc Cơ Hậu Kỳ'],['Lĩnh ngộ tốn','🩸 '+HT_HUYET+' Tổ Huyết'],['Hồi chiêu',d.cd+' giây'],['⚔️ Ấn đầu Công','700%, dồn một chỗ'],['🕸️ Ấn đầu Khống','520%, vùng rộng, trói chân'],['🛡️ Ấn đầu Hộ','500%, lôi lân đánh giúp 8 giây'],['Ấn sau Công','+1/7 sát thương mỗi ấn'],['Ấn sau Khống','vùng rộng +15%, choáng +0,35 giây'],['Ấn sau Hộ','hồi 8% Sinh Lực, 15% Linh Thuẫn'],['Ba ấn giống nhau','ra tuyệt kỹ, mạnh nhất 900%']];
  it.desc=d.desc+' Bấm chiêu rồi chọn ba ấn, đủ ba thì tự thi triển; bấm lại nút chiêu để thi triển sớm. Trúng đòn sẽ vỡ một ấn. Cảm ứng linh căn càng cao càng mạnh, Nhập Thể đúng hệ ×1,2.'}
-anThem3({k:'ngu-loi',n:'Ngũ Lôi Chính Pháp Ấn',w:['Ngũ','Lôi','Chính','Pháp'],el:'loi',ic:107,ink:'#e8d8ff',eff:'Tự chọn ba ấn Công, Khống, Hộ. Ấn đầu Công: thiên phạt giáng xuống một chỗ ×700%. Ấn đầu Khống: lôi ngục vây kín ×520%. Ấn đầu Hộ: pháp tướng đánh giúp ×500%. Hai ấn sau cộng thêm hiệu quả, ba ấn giống nhau ra tuyệt kỹ',desc:'Lôi có năm đường, đi đường nào là do bàn tay người kết ấn.'},{chu:[7,4,3,0],R:170,rg:620});
+anThem3({k:'ngu-loi',n:'Ngũ Lôi Chính Pháp Ấn',w:['Ngũ','Lôi','Chính','Pháp'],el:'loi',ic:107,ink:'#e8d8ff',eff:'Tự chọn ba ấn Công, Khống, Hộ. Ấn đầu Công: thiên phạt giáng xuống một chỗ ×700%. Ấn đầu Khống: lôi ngục vây kín ×520%. Ấn đầu Hộ: gọi lôi lân đánh giúp ×500%. Hai ấn sau cộng thêm hiệu quả, ba ấn giống nhau ra tuyệt kỹ',desc:'Lôi có năm đường, đi đường nào là do bàn tay người kết ấn.'},{chu:[7,4,3,0],R:170,rg:620});
 subBadgeReady(kpBooks);
-{const _=anTai;anTai=k=>{_(k);if(k==='ngu-loi'){anAnh('kpl1');anAnh('kpl2');hgI('xa-nhat','loi')}}}
+{const _=anTai;anTai=k=>{_(k);if(k==='ngu-loi'){anAnh('an-loi-nguc');anAnh('kpl2');hgI('xa-nhat','loi')}}}
 // ===== nút chọn ấn =====
 const anC=document.createElement('div');anC.id='anC';anC.hidden=true;anC.innerHTML='<div class="t"></div><div class="r"><button data-a="c">⚔️<span>Công</span></button><button data-a="k">🕸️<span>Khống</span></button><button data-a="h">🛡️<span>Hộ</span></button></div>';document.body.appendChild(anC);
 anC.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-a]');if(!b)return;e.preventDefault();e.stopPropagation();an3Chon(b.dataset.a);b.classList.add('tap');setTimeout(()=>b.classList.remove('tap'),130)});
@@ -56,7 +56,7 @@ const AN3_STEP={
 // ===== vẽ (hệ Lôi) =====
 const AN3_DAT={
  c(e){const u=e.t-(e.K||9);if(u<.1)anO(anAnh('ac-nut-'+e.E[0]),0,0,1,1,e.x,e.y,(e.tk?560:460)*nvE(e.t/.35),Math.min(1,e.t*4)*(.8+.18*Math.sin(t0*15)),{});if(u>.45)anH(e,3,1,e.x,e.y+acSau(e.x,e.y),e.tk?760:640,Math.min(1,(u-.45)*4)*hgTan(u,2,2.9),{ay:.785})},
- k(e){const u=e.t-(e.K||9),A=Math.min(1,e.t*4)*hgTan(u,0,.3),S=e.R*2.35;if(A>0){anO(anAnh('ac-nut-'+e.E[0]),0,0,1,1,e.x,e.y,S*1.08*nvE(e.t/.35),A,{});anO(anAnh('kpl1'),2,2,4,3,e.x,e.y,S*.8*nvE(e.t/.5),A*.8,{sy:1})}if(u>.3)anH(e,3,1,e.x,e.y+acSau(e.x,e.y),e.R*2.4,Math.min(1,(u-.3)*4)*hgTan(u,1.6,2.5),{ay:.785})},
+ k(e){const u=e.t-(e.K||9),A=Math.min(1,e.t*4)*hgTan(u,0,.3),S=e.R*2.35;if(A>0){anO(anAnh('ac-nut-'+e.E[0]),0,0,1,1,e.x,e.y,S*1.08*nvE(e.t/.35),A,{});anO(anAnh('an-loi-nguc'),0,0,4,2,e.x,e.y,S*1.18*nvE(e.t/.5),A*.85,{ay:.855})}if(u>.3)anH(e,3,1,e.x,e.y+acSau(e.x,e.y),e.R*2.4,Math.min(1,(u-.3)*4)*hgTan(u,1.6,2.5),{ay:.785})},
  h(e){const A=Math.min(1,e.t*3)*hgTan(e.t,(e.D||8)-.3,(e.D||8)+.4);anO(anAnh('ac-nut-'+e.E[0]),0,0,1,1,P.x,P.y,(e.tk?380:300)*nvE(e.t/.4),A*(.5+.12*Math.sin(t0*6)),{})}};
 const AN3_VE={
  c(e){const t=e.t,K=e.K||3,Y=Math.max(Math.min(e.y-350,e.y0-285),VIEW.y0+105),A=Math.min(1,t*4)*hgTan(t,K+.35,K+.95),u=t-K;
@@ -64,9 +64,9 @@ const AN3_VE={
   if(u>-.42&&u<0){const w=(u+.42)/.42;hgO('xa-nhat',e.E[0],0,e.x,e.y+14-(e.y-Y+80)*(1-w*w),e.tk?560:440,Math.min(1,w*5),{ay:.95,sang:.4})}
   if(u>=0&&u<1){anTia(e,2,e.x,e.y+6,Math.max(560,(e.y-Y)*1.42)*(e.tk?1.12:1)*(.8+.2*nvE(u/.12)),hgTan(u,.65,1),Y+10);if(e.tk)for(const j of [-1,1])anTia(e,2,e.x+j*215,e.y+30,430*(.8+.2*nvE(u/.12)),hgTan(u,.5,.9),Y+10)}
   if(t<K+.05)anH(e,t<.25?0:t<.9?1:2,0,e.x+Math.sin(t0*1.3)*6,Y,(e.tk?760:680)*(.6+.4*nvE(t/.5))+12*Math.sin(t0*13),A,{});else anH(e,3,0,e.x,Y,(e.tk?760:700)+170*u,A,{})},
- k(e){const t=e.t,K=e.K||3.75,u=t-K,R=e.R,n=e.tk?12:9,L=[];if(u<.35)for(let i=0;i<n;i++){const g=i/n*TAU+t*.12,v=t-.1-i*.025;if(v>0)L.push([e.x+Math.cos(g)*R,e.y+Math.sin(g)*R*.68,v,i])}for(const q of e.bolt)if(t-q[2]<.42)L.push([q[0],q[1],q[2],-1,q[3]]);L.sort((a,b)=>a[1]-b[1]);
-  for(const [x,y,v,i,k] of L){if(i<0){anTia(e,t-v<.06?0:1,x,y+8,250,hgTan(t-v,.16,.42),y-320)}else anO(anAnh('kpl2'),v<.1?0:1,0,4,3,x,y+20,(e.tk?230:195)*(1+.05*Math.sin(t0*17+i*2)),Math.min(1,v*6)*hgTan(u,0,.35),{ay:.9,fx:(i+(t0*9|0))%2,sy:1.15})}
-  if(u<.15)anO(anAnh('kpl1'),(t0*10|0)%3,1,4,3,e.x,e.y-150-8*Math.sin(t*3),(e.tk?250:190)*nvE(t/.5)*(1+Math.max(0,u+.5)*.6),Math.min(1,t*4),{});
+ k(e){const t=e.t,K=e.K||3.75,u=t-K,R=e.R,n=e.tk?10:8,L=[];if(u<.5)for(let i=0;i<n;i++){const g=i/n*TAU+-1.57,v=t-.1-i*.05;if(v>0)L.push([e.x+Math.cos(g)*R,e.y+Math.sin(g)*R*.68,v,i])}for(const q of e.bolt)if(t-q[2]<.42)L.push([q[0],q[1],q[2],-1,q[3]]);L.sort((a,b)=>a[1]-b[1]);
+  for(const [x,y,v,i,k] of L){if(i<0){anTia(e,t-v<.06?0:1,x,y+8,250,hgTan(t-v,.16,.42),y-320)}else anO(anAnh('an-loi-nguc'),v<.09?0:v<.3?1:u<0?2:3,0,4,2,x,y+18,(e.tk?300:265)*(.8+.2*nvE(v/.2)),Math.min(1,v*8)*hgTan(u,.12,.5),{ay:.9,fx:i%2,sy:v<.09?1:.45+.55*nvE((v-.09)/.2)})}
+  {const S=(e.tk?380:320)*nvE(t/.5),y=e.y-165-8*Math.sin(t*3);if(u<0)anO(anAnh('an-loi-nguc'),t<.3?0:t<.9?1:2,1,4,2,e.x,y,S*(1+.05*Math.sin(t0*9)+Math.max(0,u+.5)*.35),Math.min(1,t*4),{});else if(u<.6)anO(anAnh('an-loi-nguc'),3,1,4,2,e.x,y,S*(1.2+u*1.3),hgTan(u,.15,.6),{})}
   if(u>=0&&u<.95){anTia(e,2,e.x,e.y+8,R*2.1*(.8+.2*nvE(u/.12)),hgTan(u,.55,.95),e.y-R*1.55);hgO('bang-son',e.E[0],1,e.x,e.y+22,R*2.2*(.6+.4*nvE(u/.2)),hgTan(u,.35,.8)*.8,{ay:.88})}},
  h(e){const t=e.t,D=e.D||8,im=anAnh('kpl2'),A=Math.min(1,t*3)*hgTan(t,D,D+.5),S=(e.tk?300:225)*nvE(t/.35),q=e.danh,w=q?t-q.t:9;for(const [x,y,T] of e.bolt){const v=t-T;if(v<.6){if(v<.42)anTia(e,v<.06?0:1,x,y+8,e.tk?300:260,hgTan(v,.16,.42),y-262);anH(e,v<.3?1:3,0,x,y-262,(e.tk?330:270)*nvE(Math.min(1,v*8+.4)),hgTan(v,.3,.6),{})}}
   let x=e.hx||P.x,y=e.hy||P.y,f=(t0*3|0)%2?1:3,fx=e.ben>0?0:1,a=A;if(w<.22){const u=w/.22,v=u*u;x=q.x0+(q.x-q.x0)*v;y=q.y0+(q.y-q.y0)*v;f=(t0*14|0)%4;fx=q.x<q.x0}else if(w<.55){const u=(w-.22)/.33,v=1-(1-u)**2;x=q.x+(x-q.x)*v;y=q.y+(y-q.y)*v-60*Math.sin(u*3.14);f=(t0*14|0)%4;fx=q.x>q.x0}
