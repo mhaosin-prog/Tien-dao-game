@@ -151,7 +151,7 @@ function drawKPAim(){const p=KAIM;if(!p||!p.on||!started)return;kpAimCalc(p);
  ctx.restore()}
 function kpButtons(){
  KB.forEach((b,i)=>{const id=P.kp.eq[i],d=id&&ITEMS[id].def;b.hidden=!d;if(!d)return;
-  b.style.setProperty('--ix',d.ic%16);b.style.setProperty('--iy',Math.floor(d.ic/16));b.dataset.wt=d.wt;b.title=d.n});
+  b.style.setProperty('--ix',d.ic%16);b.style.setProperty('--iy',Math.floor(d.ic/16));b.dataset.wt=d.an?'an':d.wt;b.title=d.n});
 }
 kpButtons();
 function updateKPBtns(){
@@ -379,7 +379,7 @@ function openKPPick(slot,only){
  document.getElementById('kpT').textContent=slot>=0?'📜 Trang bị vào ô '+(slot+1):'📜 Công Pháp';
  if(!ids.length)L.innerHTML='<div class="tpempty">Chưa lĩnh ngộ công pháp nào.<br>Mua sách công pháp ở <b>Lão Thủ Thư</b> (Thanh Vân Trấn), rồi bấm Lĩnh Ngộ trong Nhẫn Trữ Vật.</div>';
  else L.innerHTML=ids.map(id=>{const it=ITEMS[id],d=it.def,s=P.kp.eq.indexOf(id),here=slot>=0&&s===slot;
-  return '<div class="tpr'+(s>=0?' on':'')+'"><img src="'+it.icon+'" alt=""><div class="tpi"><b>'+it.name+'</b><small>'+WT_EM[d.wt]+' '+WT_N[d.wt]+' · 💧'+d.mp+' · ⏱'+d.cd+'s</small><small>'+d.eff+'</small>'+
+  return '<div class="tpr'+(s>=0?' on':'')+'"><img src="'+it.icon+'" alt=""><div class="tpi"><b>'+it.name+'</b><small>'+(d.an?'✋ Kết ấn':WT_EM[d.wt]+' '+WT_N[d.wt])+' · 💧'+d.mp+' · ⏱'+d.cd+'s</small><small>'+d.eff+'</small>'+
    (s>=0?'<small class="vm ok">Đang ở ô '+(s+1)+'</small>':'')+'</div>'+((here||(slot<0&&s>=0))?'<button class="rm" data-id="'+id+'">Gỡ xuống</button>':'<button data-id="'+id+'">Trang Bị</button>')+'</div>'}).join('');
  kpPick.hidden=false;
 }
