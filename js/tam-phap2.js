@@ -6,19 +6,19 @@
 // P.cy: trạng thái chân ý của từng người {n đếm, tg giây, t... mốc}. CYV: hình đang diễn.
 const TP2_F=[.5,.65,.8,1],TP2=[],TP2D={},CY_NG=1.5;let CYV=[];   // CY_NG: hai lần bộc phát cách nhau ít nhất 1,5 giây, để chiêu nhiều nhịp không kích liên tục
 {const D=[
- {k:'huyen-nguyen',n:'Huyền Nguyên Chân Công',w:['Huyền','Nguyên','Chân','Công'],em:'💠',grp:'Tu luyện',srcs:['stone','hit'],src:'hấp thụ linh thạch, đánh trúng địch',main:['Linh Khí / Tu luyện / Hồi Linh Khí','+60% / +70% / +40%'],
+ {k:'huyen-nguyen',n:'Huyền Nguyên Chân Công',w:['Huyền','Nguyên','Chân','Công'],em:'💠',grp:'Linh lực',srcs:['stone','hit'],src:'hấp thụ linh thạch, đánh trúng địch',main:['Linh Khí / Hồi Linh Khí / Tấn Công / Sinh Lực','+60% / +40% / +12% / +12%'],
   cy:['Chu Thiên Tuần Hoàn','mỗi đòn trúng địch rút về 1% Linh Khí tối đa'],vm:'Linh Khí trên 80%: sát thương +12%',desc:'Linh dịch chảy thành vòng, đi hết một chu thiên lại về đan điền, dùng mãi không cạn.'},
- {k:'huyet-ha',n:'Huyết Hà Chân Kinh',w:['Huyết','Hà','Chân','Kinh'],em:'🩸',grp:'Công',srcs:['hit','kill'],src:'đánh trúng, hạ địch',main:['Tấn Công / Tỷ Lệ CM','+28% / +4%'],
+ {k:'huyet-ha',n:'Huyết Hà Chân Kinh',w:['Huyết','Hà','Chân','Kinh'],em:'🩸',grp:'Công',srcs:['hit','kill'],src:'đánh trúng, hạ địch',main:['Tấn Công','+32%'],
   cy:['Huyết Hà','mỗi đòn trúng tích 1 tầng huyết khí, mỗi tầng +2% sát thương; đủ 10 tầng huyết hà bộc phát quanh địch ×180% (cách nhau ít nhất 1,5 giây)'],vm:'Từ 5 tầng trở lên: hút 3% sát thương thành Sinh Lực',desc:'Khí huyết hóa thành sông, càng đánh càng dâng, dâng tới đỉnh thì vỡ bờ.'},
  {k:'bat-diet',n:'Bất Diệt Kim Thân',w:['Bất','Diệt','Kim','Thân'],em:'🛡️',grp:'Thủ',srcs:['hurt'],src:'chịu đòn',main:['Sinh Lực / Phòng Thủ / Kháng Hiệu Ứng','+30% / +30% / +12%'],
   cy:['Kim Thân','Sinh Lực dưới 40%: kim thân hộ thể 5 giây, giảm 60% sát thương phải nhận (mỗi 60 giây)'],vm:'Kim thân tan: hồi 15% Sinh Lực',desc:'Thân này đã qua vạn kiếp, đao binh chạm vào chỉ nghe tiếng chuông.'},
- {k:'canh-kim',n:'Canh Kim Kiếm Điển',w:['Canh','Kim','Kiếm','Điển'],em:'⚔️',grp:'Công',el:'kim',srcs:['hit'],src:'đánh trúng địch',main:['Tấn Công / Tỷ Lệ CM','+26% / +6%'],
+ {k:'canh-kim',n:'Canh Kim Kiếm Điển',w:['Canh','Kim','Kiếm','Điển'],em:'⚔️',grp:'Công',el:'kim',srcs:['hit'],src:'đánh trúng địch',main:['Tấn Công','+32%'],
   cy:['Vạn Kiếm Tùy Tâm','mỗi đòn trúng thứ 6, kiếm trận từ đất dựng lên ×190%, bỏ qua 30% Phòng Thủ (cách nhau ít nhất 1,5 giây)'],vm:'Kiếm trận dựng thêm lần nữa sau nửa giây, bằng một nửa',desc:'Canh kim chi khí sắc bén nhất thiên hạ. Kiếm không ở tay, kiếm ở khắp nơi.'},
  {k:'van-moc',n:'Vạn Mộc Trường Xuân Công',w:['Vạn','Mộc','Trường','Xuân'],em:'🌳',grp:'Dưỡng sinh',el:'moc',srcs:['regen','hurt'],src:'hồi phục Sinh Lực, chịu đòn',main:['Sinh Lực / Hồi Sinh Lực cả khi giao chiến','+40% / 0,6%/giây'],
   cy:['Khô Mộc Phùng Xuân','Sinh Lực dưới 50%: rừng thiêng mọc quanh thân, hồi 25% trong 5 giây và trói chân kẻ địch gần (mỗi 45 giây)'],vm:'Thọ nguyên +30 năm',desc:'Cây khô gặp xuân lại nảy chồi. Còn một hơi thở là còn cả cánh rừng.'},
  {k:'thuong-hai',n:'Thương Hải Quy Nguyên Quyết',w:['Thương','Hải','Quy','Nguyên'],em:'🌊',grp:'Linh lực',el:'thuy',srcs:['stone','cast'],src:'hấp thụ linh thạch, thi triển công pháp',main:['Linh Khí / Hồi Linh Khí / Tấn Công','+80% / +60% / +12%'],
   cy:['Triều Sinh Triều Lạc','cứ 3 lần thi triển công pháp, thủy triều dâng quanh thân ×240% và trả lại 12% Linh Khí'],vm:'Kẻ bị triều cuốn chậm một nửa trong 3 giây',desc:'Trăm sông đổ về biển, biển lại hóa mưa về nguồn. Linh lực đi rồi lại đến.'},
- {k:'cuu-duong',n:'Cửu Dương Phần Thiên Công',w:['Cửu','Dương','Phần','Thiên'],em:'🔥',grp:'Công',el:'hoa',srcs:['hit'],src:'đánh trúng địch',main:['Tấn Công / Sát Thương CM','+26% / +20%'],
+ {k:'cuu-duong',n:'Cửu Dương Phần Thiên Công',w:['Cửu','Dương','Phần','Thiên'],em:'🔥',grp:'Công',el:'hoa',srcs:['hit'],src:'đánh trúng địch',main:['Tấn Công / Sinh Lực','+30% / +8%'],
   cy:['Dương Hỏa Ấn','mỗi đòn trúng in một ấn lên địch, đủ 4 ấn thì nổ ×170% lan ra xung quanh (mỗi địch cách 1,5 giây)'],vm:'Vụ nổ gây thiêu đốt 3 giây',desc:'Trong thân có chín mặt trời, mỗi lần ra tay là một lần mặt trời mọc.'},
  {k:'huyen-hoang',n:'Huyền Hoàng Hậu Thổ Kinh',w:['Huyền','Hoàng','Hậu','Thổ'],em:'⛰️',grp:'Thủ',el:'tho',srcs:['hurt'],src:'chịu đòn',main:['Sinh Lực / Phòng Thủ','+25% / +40%'],
   cy:['Địa Mạch Phản Chấn','chịu 4 đòn, địa trụ trồi lên quanh thân ×220% và làm choáng (mỗi 5 giây một lần)'],vm:'Mỗi lần phản chấn nhận khiên bằng 10% Sinh Lực',desc:'Đại địa chịu muôn vật giẫm lên mà không oán. Nhưng khi đại địa nổi giận, núi cũng phải dời.'},
@@ -38,8 +38,8 @@ const TP2_F=[.5,.65,.8,1],TP2=[],TP2D={},CY_NG=1.5;let CYV=[];   // CY_NG: hai l
  if(HB.complete&&HB.naturalWidth)bia();else HB.addEventListener('load',bia,{once:true})}
 const tp2K=()=>{const id=P.tp.main;return P.lv>12&&id&&ITEMS[id]&&ITEMS[id].def.hg?ITEMS[id].def.k:''};
 const tp2F=k=>tp2K()===k?TP2_F[tpStage('tp-'+k)]:0,tp2VM=k=>tp2K()===k&&tpStage('tp-'+k)===3;
-function tp2Mod(s){const k=tp2K();if(!k)return;const f=tp2F(k),q=s.pc,C={'huyen-nguyen':{mp:.6},'huyet-ha':{atk:.28,cr:4},'bat-diet':{hp:.3,def:.3,re:12},'canh-kim':{atk:.26,cr:6},'van-moc':{hp:.4},'thuong-hai':{mp:.8,atk:.12},'cuu-duong':{atk:.26,cd:20},'huyen-hoang':{hp:.25,def:.4},'cuu-tieu':{atk:.22,sp:18},'huyen-am':{atk:.15,def:.22,hp:.12},'dai-nhat':{atk:.2,hp:.18},'u-minh':{atk:.24}}[k];
- for(const m of ['atk','hp','def','mp'])if(C[m])q[m]+=C[m]*f;if(C.cr)s.crT+=C.cr*f;if(C.cd)s.cd+=Math.round(C.cd*f);if(C.sp)s.spd+=Math.round(C.sp*f);if(C.re)s.resTp+=Math.round(C.re*f)}
+function tp2Mod(s){const k=tp2K();if(!k)return;const f=tp2F(k),q=s.pc,C={'huyen-nguyen':{mp:.6,atk:.12,hp:.12},'huyet-ha':{atk:.32},'bat-diet':{hp:.3,def:.3,re:12},'canh-kim':{atk:.32},'van-moc':{hp:.4},'thuong-hai':{mp:.8,atk:.12},'cuu-duong':{atk:.3,hp:.08},'huyen-hoang':{hp:.25,def:.4},'cuu-tieu':{atk:.22,sp:18},'huyen-am':{atk:.15,def:.22,hp:.12},'dai-nhat':{atk:.2,hp:.18},'u-minh':{atk:.24}}[k];
+ for(const m of ['atk','hp','def','mp'])if(C[m])q[m]+=C[m]*f;if(C.sp)s.spd+=Math.round(C.sp*f);if(C.re)s.resTp+=Math.round(C.re*f)}
 // ----- chân ý -----
 const cyP=()=>{const k=tp2K();if(!P.cy||P.cy.k!==k)P.cy={k,n:0,tang:0,hon:0,cd:0,t:0};return P.cy};
 const cyHoi=v=>{if(SG||P.ko>0)return;P.hp=Math.min(ST.hp,P.hp+v)};

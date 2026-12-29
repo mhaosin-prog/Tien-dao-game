@@ -106,7 +106,7 @@ function syncWeapon(){P.weapon=null;{const it=EQUIP[2]&&ITEMS[EQUIP[2]];if(it&&i
   if(it.tdkhi){bookOpen('khi');return}
   if(it.dpv){openFragment(sel.id);closeInfo();return}
   if(it.phu&&PH_THROW[it.phu.k]){const id=sel.id;closeInfo();close();if(!phDang()||phDang().id!==id){if(phDang()){phThu('');PH_CD.t=0}if(usePhu(id))P.phc.slot=-1}return}   // phù quăng: đóng nhẫn, niệm rồi cầm trong tay
-  if(it.use){if(it.lo||it.forge||it.phuan||it.tranb?takeOutFurnace(sel.id):it.kdt?kdLearn(sel.id):it.pdt?pdLearn(sel.id):it.trdo?trLearn(sel.id):it.profBook?learnProf(sel.id):it.learn?(it.kp?learnKP(sel.id):learnTP(sel.id)):usePill(sel.id)){invTake(sel.id,1);closeInfo();renderBag()}return}
+  if(it.use){if(it.lo||it.forge||it.phuan||it.tranb?takeOutFurnace(sel.id):it.kdt?kdLearn(sel.id):it.pdt?pdLearn(sel.id):it.trdo?trLearn(sel.id):it.profBook?learnProf(sel.id):it.bd?learnBD(sel.id):it.learn?(it.kp?learnKP(sel.id):learnTP(sel.id)):usePill(sel.id)){invTake(sel.id,1);closeInfo();renderBag()}return}
   if(sel.from==='bag'){
    if(it.gear&&GSETS.find(s=>s.k===it.gear.set).tc&&P.lv<13){toast('Trúc Cơ Kỳ mới mặc nổi '+it.name.split(' ·')[0]);return}
    if(it.gear&&it.gear.set==='phk'&&P.lv<4){toast('Luyện Khí Tầng 4 mới ngự nổi pháp khí');return}

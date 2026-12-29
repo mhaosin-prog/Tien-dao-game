@@ -2,9 +2,11 @@
 // Mua ở Lão Thủ Thư, lĩnh ngộ trong Nhẫn Trữ Vật, chủ tu ở tab Công Pháp. Kinh nghiệm cần: Trung Phẩm ×1,5, Thượng Phẩm ×2,5.
 // Độ thuần thục: Nhập Môn → Tiểu Thành → Đại Thành → Viên Mãn (hiệu lực ¼ → ½ → ¾ → đầy đủ, Viên Mãn mở đặc hiệu).
 const TP_ST=[0,1200,3000,6000],TP_SN=['Nhập Môn','Tiểu Thành','Đại Thành','Viên Mãn'],TP_F=[.25,.5,.75,1];
+// LUẬT TUYỆT ĐỐI (29/12): tốc độ tu luyện chỉ do linh căn quyết định; ngoài ra chỉ nồng độ linh khí, trận pháp, đan dược và thiên tài địa bảo nâng linh căn. Không công pháp, tâm pháp nào được tăng.
+// Tâm pháp là bị động: tăng Linh Khí, sát thương, Sinh Lực, chỉ số cơ bản. KHÔNG tăng Tỷ Lệ CM và Sát Thương CM (chỉ trang bị mới tăng).
 const TP_DEF=[
  {k:'liet-huyet',n:'Liệt Huyết Quyết',w:['Liệt','Huyết','Quyết'],ink:'#7a1410',em:'⚔️',grp:'Công',
-  main:['Tấn Công / Tỷ Lệ CM','+12% / +3%'],vm:'Sinh Lực dưới 50%: Tấn Công thêm +10%',src:'đánh trúng yêu thú',
+  main:['Tấn Công','+15%'],vm:'Sinh Lực dưới 50%: Tấn Công thêm +10%',src:'đánh trúng yêu thú',
   desc:'Tâm pháp luyện khí huyết, thúc đẩy huyết khí sôi trào để tăng sát thương.'},
  {k:'thiet-cot',n:'Thiết Cốt Công',w:['Thiết','Cốt','Công'],ink:'#4a2c12',em:'🛡️',grp:'Thủ',
   main:['Sinh Lực / Phòng Thủ','+15% / +15%'],vm:'Đòn nặng (trên 10% Sinh Lực) giảm thêm 20% sát thương',src:'chịu đòn',
@@ -12,9 +14,9 @@ const TP_DEF=[
  {k:'phong-hanh',n:'Phong Hành Thuật',w:['Phong','Hành','Thuật'],ink:'#14502a',em:'💨',grp:'Tốc',
   main:['Tốc Độ / Thể Lực hồi','+15 / +30%'],vm:'Phóng xong, đòn kế tiếp +25% sát thương',src:'chạy và Phóng',
   desc:'Thân pháp như gió, di chuyển nhẹ nhàng, Phóng tốn ít thể lực hơn 20%.'},
- {k:'tu-linh',n:'Tụ Linh Quyết',w:['Tụ','Linh','Quyết'],ink:'#123a6e',em:'💠',grp:'Tu luyện',
-  main:['Tu luyện / Linh Khí tối đa','+25% / +30%'],vm:'Thuộc tính và chiêu ngoại phóng tốn ít hơn 15% Linh Khí',src:'hấp thụ linh thạch',
-  desc:'Pháp môn tụ linh khí thiên địa vào đan điền, tu luyện nhanh hơn, Linh Khí hồi nhanh hơn 40%.'},
+ {k:'tu-linh',n:'Tụ Linh Quyết',w:['Tụ','Linh','Quyết'],ink:'#123a6e',em:'💠',grp:'Linh lực',
+  main:['Linh Khí tối đa / Hồi Linh Khí','+40% / +40%'],vm:'Thuộc tính và chiêu ngoại phóng tốn ít hơn 15% Linh Khí',src:'hấp thụ linh thạch',
+  desc:'Pháp môn tụ linh khí thiên địa vào đan điền, đan điền rộng hơn, Linh Khí hồi nhanh hơn 40%.'},
  {k:'thanh-tam',n:'Thanh Tâm Quyết',w:['Thanh','Tâm','Quyết'],ink:'#1a5a5a',em:'🪷',grp:'Đan đạo',srcs:['brew'],
   main:['Ngộ Tính / Tinh hoa luyện đan','+1 bậc / +3%'],vm:'Đan độc tan nhanh gấp đôi',src:'luyện đan',
   desc:'Tĩnh tâm định thần, tâm như nước lặng: lĩnh ngộ công pháp nhanh hơn, khống chế lò đan tinh tế hơn.'},
@@ -28,7 +30,7 @@ const TP_DEF=[
   main:['Linh Khí tối đa / Hồi Linh Khí','+50% / +40%'],vm:'Bị đánh: 20% cơ hội làm chậm kẻ địch 50% trong 2 giây',src:'hấp thụ linh thạch',
   desc:'Thủy khí miên man, linh lực dồi dào như sông dài không cạn.'},
  {k:'liet-diem',n:'Liệt Diễm Quyết',w:['Liệt','Diễm','Quyết'],ink:'#8a1a08',em:'🔥',grp:'Công',tier:1,el:'hoa',srcs:['hit'],
-  main:['Tấn Công / Sát Thương CM','+16% / +10%'],vm:'Đòn bạo kích gây thiêu đốt 3 giây',src:'đánh trúng yêu thú',
+  main:['Tấn Công','+20%'],vm:'Đòn bạo kích gây thiêu đốt 3 giây',src:'đánh trúng yêu thú',
   desc:'Hỏa khí thiêu đốt kinh mạch, ra tay như liệt diễm bùng cháy.'},
  {k:'hau-tho-q',n:'Hậu Thổ Quyết',w:['Hậu','Thổ','Quyết'],ink:'#5a3a10',em:'⛰️',grp:'Thủ',tier:1,el:'tho',srcs:['hurt'],
   main:['Sinh Lực / Phòng Thủ','+20% / +15%'],vm:'Đứng yên 2 giây: giảm 30% sát thương phải nhận',src:'chịu đòn',
@@ -37,17 +39,17 @@ const TP_DEF=[
   main:['Sinh Lực / Phòng Thủ / Linh Khí','+40% / +25% / −30%'],vm:'Gục ngã thì hồi sinh tại chỗ với 30% Sinh Lực (mỗi 5 phút một lần)',src:'chịu đòn',
   desc:'Thể tu cổ pháp, chín lần tôi luyện nhục thân. Đổi lại linh lực suy giảm.'},
  {k:'thai-at',n:'Thái Ất Kiếm Tâm',w:['Thái','Ất','Kiếm','Tâm'],ink:'#1a3a5a',em:'🗡️',grp:'Kiếm',tier:2,srcs:['hit'],
-  main:['Khi cầm kiếm: Tấn Công / Tỷ Lệ CM','+24% / +6%'],vm:'Đòn đánh thường thứ 5 liên tiếp phóng kiếm khí ×200%',src:'đánh trúng yêu thú',
+  main:['Khi cầm kiếm: Tấn Công','+30%'],vm:'Đòn đánh thường thứ 5 liên tiếp phóng kiếm khí ×200%',src:'đánh trúng yêu thú',
   desc:'Kiếm tâm thông minh, nhân kiếm hợp nhất. Chỉ phát huy khi cầm kiếm.'},
  {k:'phe-huyet',n:'Phệ Huyết Ma Công',w:['Phệ','Huyết','Ma','Công'],ink:'#5a0a1a',em:'🩸',grp:'Ma đạo',tier:2,srcs:['kill','hit'],
-  main:['Tấn Công / Hút máu','+20% / 4% sát thương'],vm:'Hạ yêu thú hồi 5% Sinh Lực',src:'hạ yêu thú',
-  desc:'Ma công hút huyết khí kẻ địch nuôi mình. Ma khí vướng thân, tu luyện chậm hơn 10%.'},
+  main:['Tấn Công / Hút máu / Phòng Thủ','+20% / 4% sát thương / −10%'],vm:'Hạ yêu thú hồi 5% Sinh Lực',src:'hạ yêu thú',
+  desc:'Ma công hút huyết khí kẻ địch nuôi mình. Ma khí ăn mòn da thịt, Phòng Thủ giảm 10%.'},
  {k:'thai-hu',n:'Thái Hư Thần Hồn Quyết',w:['Thái','Hư','Thần','Hồn'],ink:'#3a1a6a',em:'👁️',grp:'Thần hồn',tier:2,srcs:['brew','train'],
   main:['Linh Hồn / Kháng Hiệu Ứng / Ngộ Tính','+25% / +20% / +1 bậc'],vm:'Vòng tinh luyện khi luyện đan chậm hẳn (×1,5)',src:'luyện đan, bế quan',
   desc:'Tôi luyện thần hồn trong thái hư, hồn lực ngưng thực, ngộ tính tăng tiến.'},
- {k:'am-duong',n:'Âm Dương Song Tu Quyết',w:['Âm','Dương','Song','Tu'],ink:'#2a2a2a',em:'☯️',grp:'Tu luyện',tier:2,srcs:['stone'],
-  main:['Tu luyện / Tốc độ hấp thụ linh thạch','+50% / +30%'],vm:'Mỗi lần đột phá lên kỳ mới: thọ nguyên +5 năm',src:'hấp thụ linh thạch',
-  desc:'Âm dương điều hòa, linh khí vận chuyển tuần hoàn không ngừng, tu vi tăng tiến thần tốc.'},
+ {k:'am-duong',n:'Âm Dương Song Tu Quyết',w:['Âm','Dương','Song','Tu'],ink:'#2a2a2a',em:'☯️',grp:'Cân bằng',tier:2,srcs:['stone'],
+  main:['Tấn Công / Sinh Lực / Phòng Thủ / Linh Khí','+15% / +15% / +15% / +25%'],vm:'Mỗi lần đột phá lên kỳ mới: thọ nguyên +5 năm',src:'hấp thụ linh thạch',
+  desc:'Âm dương điều hòa, công thủ tương sinh, mọi mặt đều được bồi đắp, không có chỗ yếu.'},
 ];
 const TP_TIER=['Hạ Phẩm','Trung Phẩm','Thượng Phẩm'],TP_PRICE=[200,900,3000],TP_MINLV=[1,4,7],TP_XF=[1,1.5,2.5];
 const TP_SRC={'liet-huyet':['hit'],'thiet-cot':['hurt'],'phong-hanh':['run','dash'],'tu-linh':['stone']};
@@ -105,12 +107,12 @@ function updateTP(dt){if(P.med&&P.tp.main)tpGain(dt);   // ngồi tu luyện: 1 
 // ===== hệ số chỉ số (gọi từ các hệ thống khác) =====
 function tpMod(s){   // % cộng vào s.pc (không nhân chồng)
  const F=tpF,q=s.pc;s.resTp=0;
- q.atk+=.12*F('liet-huyet')+.16*F('liet-diem')+.2*F('phe-huyet');s.crT+=3*F('liet-huyet');s.cd+=Math.round(10*F('liet-diem'));
- q.hp+=.15*F('thiet-cot')+.25*F('thanh-moc')+.2*F('hau-tho-q')+.4*F('cuu-chuyen');
- q.def+=.15*F('thiet-cot')+.25*F('kim-cuong')+.15*F('hau-tho-q')+.25*F('cuu-chuyen');
- q.mp+=.3*F('tu-linh')+.5*F('huyen-thuy')-(F('cuu-chuyen')?.3:0);
+ q.atk+=.15*F('liet-huyet')+.2*F('liet-diem')+.2*F('phe-huyet')+.15*F('am-duong');
+ q.hp+=.15*F('thiet-cot')+.25*F('thanh-moc')+.2*F('hau-tho-q')+.4*F('cuu-chuyen')+.15*F('am-duong');
+ q.def+=.15*F('thiet-cot')+.25*F('kim-cuong')+.15*F('hau-tho-q')+.25*F('cuu-chuyen')+.15*F('am-duong')-(F('phe-huyet')?.1:0);
+ q.mp+=.4*F('tu-linh')+.5*F('huyen-thuy')+.25*F('am-duong')-(F('cuu-chuyen')?.3:0);
  q.soul+=.25*F('thai-hu');s.spd+=Math.round(15*F('phong-hanh'));s.resTp+=Math.round(10*F('kim-cuong')+20*F('thai-hu'));
- if(F('thai-at')&&typeof wType==='function'&&wType()==='kiem'){q.atk+=.24*F('thai-at');s.crT+=6*F('thai-at')}
+ if(F('thai-at')&&typeof wType==='function'&&wType()==='kiem')q.atk+=.3*F('thai-at');
  if(typeof tp2Mod==='function')tp2Mod(s);s.res=Math.min(75,(s.res||0)+s.resTp);
 }
 const tpDmgMul=()=>{let m=1;if(tpVM('liet-huyet')&&P.hp<ST.hp*.5)m*=1+.1*tpH();if(P.pdNext){m*=1+.25*tpH();P.pdNext=0}if(P.lbNext){m*=1.3;P.lbNext=0;P._lbCr=15}return typeof cyMul==='function'?m*cyMul():m};   // Lang Bì 4 món: đòn sau khi Phóng
@@ -118,8 +120,8 @@ const tpTakeMul=d=>{let m=tpVM('thiet-cot')&&d>ST.hp*.1?1-.2*tpH():1;
  if(tpVM('kim-cuong')&&!(P.kcCd>0)){P.kcCd=10/tpH();floats.push({x:P.x,y:P.y-160,t:.9,s:'Kim Cương hộ thể!',c:'#ffe08a'});return 0}
  if(tpVM('hau-tho-q')&&(P.stillT||0)>=2)m*=1-.3*tpH();return typeof cyTake==='function'?m*cyTake():m};
 const tpSpMul=()=>1+.3*tpF('phong-hanh'),tpDashMul=()=>1-.2*tpF('phong-hanh');
-const tpMpMul=()=>1+.4*tpF('tu-linh')+.4*tpF('huyen-thuy')+(typeof tp2F==='function'?.4*tp2F('huyen-nguyen')+.6*tp2F('thuong-hai'):0),tpCultMul=()=>(1+(typeof tp2F==='function'?.7*tp2F('huyen-nguyen'):0)+.25*tpF('tu-linh')+.5*tpF('am-duong'))*(tpMain('phe-huyet')&&P.lv>=1?.9:1),tpElCost=()=>(tpVM('tu-linh')?1-.15*tpH():1)*rootSave();
-const tpStoneMul=()=>1/(1+.3*tpF('am-duong'));   // thời gian mỗi viên linh thạch
+const tpMpMul=()=>1+.4*tpF('tu-linh')+.4*tpF('huyen-thuy')+(typeof tp2F==='function'?.4*tp2F('huyen-nguyen')+.6*tp2F('thuong-hai'):0),tpCultMul=()=>1,tpElCost=()=>(tpVM('tu-linh')?1-.15*tpH():1)*rootSave();
+const tpStoneMul=()=>1;   // thời gian mỗi viên linh thạch
 const tpNgoBonus=()=>(tpF('thanh-tam')?1:0)+(tpF('thai-hu')?1:0);
 const tpEssBonus=()=>Math.round(3*tpF('thanh-tam'));
 const tpLifeBonus=()=>(tpVM('thanh-moc')?10*tpH():0)+(typeof tp2VM==='function'&&tp2VM('van-moc')?30:0)+(P.lifeExtra||0);

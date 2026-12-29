@@ -16,8 +16,8 @@ const ltSay=(b,s,c='#ffb09a',big=1)=>{if(ltNear(b,900))floats.push({x:b.x,y:b.y-
 {const _s=setBoarLv;setBoarLv=function(b,L){_s(b,L);const g=b.tc?b.tg||0:0;if(!b.tc)return;b.max=b.hp=Math.round(b.max*TG_HP[g]);b.atk=Math.round(b.atk*TG_ATK[g]);b.def=Math.round(b.def*TG_ATK[g]);b.sc*=1+.06*g}}
 function ltSet(b,g){const r=b.hp/b.max,tk=b.tcCd;b.tg=Math.max(0,Math.min(3,g|0));setBoarLv(b,12);if(b.boss)b.sc=(b.rock?1.4:2.08)*(1+.06*b.tg);b.hp=Math.max(1,Math.round(b.max*r));b.nuo=0;b.tcCd=tk;b.tga=0;b.tgT=0}
 function ltAge(b,s){if(b.tg>=3||b.du)return;if(!b.tgT){b.tgT=TG_T[b.tg||0]*(.8+Math.random()*.5);b.tga=b.tga||0}
- if(++b.tga<b.tgT||s===scene&&(b.st==='tk'||b.st==='chase'))return;const near=s===scene&&ltNear(b,1100);
- if(Math.random()<TG_P[b.tg||0]){ltSet(b,(b.tg||0)+1);if(b.lt)b.lt.R=ltR(b.lt);
+ if((b.tga+=hmToc(b))<b.tgT||s===scene&&(b.st==='tk'||b.st==='chase'))return;const near=s===scene&&ltNear(b,1100);
+ if(Math.random()<TG_P[b.tg||0]+hmOdds(b)){ltSet(b,(b.tg||0)+1);if(b.lt)b.lt.R=ltR(b.lt);
   if(s===scene){tcSlam(b,b.x,b.y,190,{t:.3,nd:1});for(let i=0;i<10;i++){const a=i/10*6.283;tcSlam(b,b.x+Math.cos(a)*(230+b.tg*30),b.y+Math.sin(a)*(150+b.tg*20),84,{t:-.12-i*.04,nd:1})}}
   if(near){banner.s=bName(b)+' đột phá · Trúc Cơ '+PHASES[b.tg]+'!';banner.t=3.5;shake(9,.8);SFX.play('voidBurst')}else if(started&&P.lv>0)toast('Uy áp từ '+TC_VN[s]+' lại nặng thêm: '+bName(b)+' đã lên Trúc Cơ '+PHASES[b.tg])}
  else{b.tga=b.tgT*.5;b.hp=Math.max(1,Math.round(b.hp*.7));if(near)ltSay(b,'Đột phá thất bại','#ffd27a')}}
@@ -180,7 +180,7 @@ const LTP={xa:'gai',coc:'bang',da:'tinh',nhen:'am',vuon:'nham',heo:'nham',soi:'n
   if(full){g.font='bold 11px system-ui';g.textAlign='center';g.lineWidth=3;g.strokeStyle='rgba(0,0,0,.8)';const s=ltName(l)+' · '+PHASES[Math.max(...l.own.map(b=>b.tg||0))]+(l.own.length>1?' ×'+l.own.length:'')+(l.sub.length?' · '+l.sub.length+' thuộc hạ':''),w=g.measureText(s).width/2+4,x0=x;const X=Math.max(w,Math.min(cw-w,x0));g.strokeText(s,X,y-r*LT_K-5);g.fillStyle='#ffb0a0';g.fillText(s,X,y-r*LT_K-5)}g.restore()}}}
 {const _d=drawBoar;drawBoar=function(){const b=B;_d();if(b.sub&&b.lt&&b.st!=='dead'&&!b.hid&&!b.ev){const y=b.y-(b.h||0)-(b.jz||0)-(b.yt?104:92)*(b.sc||1)-14;ctx.fillStyle='#ff5a40';ctx.beginPath();ctx.moveTo(b.x-6,y-7);ctx.lineTo(b.x+6,y-7);ctx.lineTo(b.x,y+1);ctx.fill()}}}   // thuộc hạ: dấu đỏ nhỏ trên đầu
 // ===== lưu =====
-const ltSaveX=b=>{const l=b.lt;return [b.tg||0,Math.round(b.tga||0),l?Math.round(l.x):0,l?Math.round(l.y):0,l&&l.own[0]===b?l.sub.filter(q=>ltOk(q)&&!q.ev&&!q.tc).slice(0,6).map(q=>q.lv):[]]};
+const ltSaveX=b=>{const l=b.lt;return [b.tg||0,Math.round(b.tga||0),l?Math.round(l.x):0,l?Math.round(l.y):0,l&&l.own[0]===b?l.sub.filter(q=>ltOk(q)&&!q.ev&&!q.tc).slice(0,6).map(q=>q.lv):[],Math.round(b.hm||0)]};
 function ltLoad(b,a){const [,sp,,,,hp]=a,g=Math.max(0,Math.min(3,a[7]|0));if(g)ltSet(b,g);b.tga=Math.max(0,+a[8]||0);b.hp=Math.max(1,Math.round(b.max*Math.min(100,hp)/100));const x=+a[9]||0,y=+a[10]||0,s=scene;if(!x||!y)return;
  let l=LT.find(q=>q.s===s&&q.sp===sp&&Math.hypot(q.x-x,q.y-y)<30);if(l)ltJoin(b,l,1);else if(ltFit(s,x,y,360,b)||b.boss){l=ltMake(s,b,x,y);ltAnchor(b,l);l.on=1}else return;
  if(Array.isArray(a[11]))for(const L of a[11].slice(0,6)){const i=l.sub.length,v=i*2.4+l.seed;let u=l.x+Math.cos(v)*l.R*.5,w=l.y+Math.sin(v)*l.R*.5*LT_K;if(!walkOK(u,w,1)){u=l.x;w=l.y}const q=tcMake(sp,u,w,s);setBoarLv(q,Math.max(1,Math.min(12,L|0)));ltJoin(q,l,0)}}

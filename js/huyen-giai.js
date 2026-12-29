@@ -181,7 +181,7 @@ const HG_VE={
  'xa-nhat'(e){const t=e.t;if(t<.36){const v=(t/.34)**2;glow(hexRgb(hgMau(e)),e.x,e.y-760*(1-v)-150,150,320,.7);hgHai(e.E,(el,q,i)=>hgO(e.hk,el,0,e.x+(i?10:0),e.y+10-900*(1-v),470,q,{ay:.92,sang:.4}));return}
   const u=t-.34;hgHai(e.E,(el,q,i)=>hgO(e.hk,el,3,e.x+(i?14:0),e.y,(520+(i?20:0))*nvE((u+.05)/.2),q*hgTan(u,8,9.2),{ay:.72,fx:i,sang:.14+.14*Math.sin(t0*5)}));
   if(u<1.1){const A=hgTan(u,.55,1.1),w=.8+.35*nvE(u/.15)-.5*Math.max(0,u-.6);hgHai(e.E,(el,q,i)=>{const im=hgI(e.hk,el);if(im.complete&&im.naturalWidth){ctx.save();ctx.globalAlpha=A*q*.95;const S=720*w;ctx.drawImage(im,2*HG_N+HG_N*.2,2,HG_N*.6,HG_N*.16,e.x-S*.3,e.y+20-S*.88-1400,S*.6,1400+S*.02);ctx.restore()}hgO(e.hk,el,2,e.x,e.y+20,720*w,A*q,{ay:.88,fx:i,sang:.4*hgTan(u,.05,.5)})})}}};
-function hgTest(){for(const i of TP2)if(!(i.id in P.tp.learned)&&!invN(i.id))invPut(i.id,1);for(const i of KPS)if(i.def.hg&&!(i.id in P.kp.learned)&&!invN(i.id))invPut(i.id,1);if(invN('to-huyet')<36)invPut('to-huyet',36-invN('to-huyet'));return 'Đã nhận đủ sách Huyền Giai và 36 Tổ Huyết'}
+function hgTest(){for(const k in BDCP)if(!bdCo(k)&&!invN('bd-'+k))invPut('bd-'+k,1);for(const i of TP2)if(!(i.id in P.tp.learned)&&!invN(i.id))invPut(i.id,1);for(const i of KPS)if(i.def.hg&&!(i.id in P.kp.learned)&&!invN(i.id))invPut(i.id,1);if(invN('to-huyet')<36)invPut('to-huyet',36-invN('to-huyet'));return 'Đã nhận đủ sách Huyền Giai và 36 Tổ Huyết'}
 kpButtons();
 // nạp sẵn ảnh của bộ đang trang bị theo linh căn, tránh khựng lần tung đầu
 {const _=kpButtons;kpButtons=function(){_();for(const id of P.kp.eq){const d=id&&ITEMS[id]&&ITEMS[id].def;if(d&&d.hg)for(const e of ['',...(P.root&&P.root.el||[])])if(HG_C[e]||!e)hgI(d.k,e)}}}

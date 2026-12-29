@@ -12,7 +12,7 @@ function bayChu(){let u=bayMe(),t=BAY.tw;for(const q of BAY.Q.values())if(bayTru
 const bayConDay=u=>{if(u===bayMe())return true;const q=BAY.Q.get(u);return !!q&&performance.now()-q.nghe<8000};
 // ===== đóng gói =====
 const bayCoCo=b=>(b.lead?1:0)|(b.tc?2:0)|(b.boss?4:0)|(b.nest?8:0)|(b.hid?16:0)|(b.ev?b.ev.k==='ken'?32:64:0);
-function bayCon(b){if(!b.cid)b.cid=(++BAY.n).toString(36)+BAY.sn;let st=b.st,tt=b.tt||0,t0_=b.tt0||0;const x={};if(st==='dead'){x.ft=bayRd((b.ft||0)*10);if(b.gop)x.g=b.gop}if(b.lt)x.l=[bayRd(b.lt.x),bayRd(b.lt.y),bayRd(b.lt.R),bayRd(b.lt.seed*100)/100];if(b.ev&&b.ev.k==='ken')x.e=[bayRd(b.ev.t),bayRd(b.ev.T)];if(b.tg)x.tg=b.tg;if(b.khM)x.y=[bayRd(b.kh||0),bayRd(b.khM),b.nuo?1:0,b.to?1:0];
+function bayCon(b){if(!b.cid)b.cid=(++BAY.n).toString(36)+BAY.sn;let st=b.st,tt=b.tt||0,t0_=b.tt0||0;const x={};if(st==='dead'){x.ft=bayRd((b.ft||0)*10);if(b.gop)x.g=b.gop}if(b.lt)x.l=[bayRd(b.lt.x),bayRd(b.lt.y),bayRd(b.lt.R),bayRd(b.lt.seed*100)/100];if(b.ev&&b.ev.k==='ken')x.e=[bayRd(b.ev.t),bayRd(b.ev.T)];if(b.tg)x.tg=b.tg;if(b.hm)x.h=bayRd(b.hm);if(b.khM)x.y=[bayRd(b.kh||0),bayRd(b.khM),b.nuo?1:0,b.to?1:0];
  if(!BAY_NGU.test(st)){x.c=[bayRd((b.cx||0)*100),bayRd((b.cy||0)*100),bayRd(b.len||b.rlen||0)];if(tt>0||t0_>0)x.t=[bayRd(tt*100),bayRd(t0_*100)];if(b.at>0)x.a=bayRd(b.at*100);if(st==='bend'&&b.tri)x.r=b.tri.map(p=>p.map(bayRd));if(st==='ltong')x.o=[bayRd(b.tx||0),bayRd(b.ty||0),bayRd(b.tl||0)]}
  if(st==='tk'&&b.tk){const e=b.tk;x.k=[bayRd(e.t*100),e.nu?1:0,b.inv?1:0,b.pose&&b.pose.length===2?b.pose:0,bayRd((e.a||0)*1000),bayRd(e.beam||0),e.n||0,e.s||0,bayRd((e.sh||0)*100),e.mk&&e.mk.x!==undefined?[bayRd(e.mk.x),bayRd(e.mk.y)]:0,e.r?1:0,e.to||0]}
  if(b.h>0)x.h=bayRd(b.h);if(b.jz)x.j=bayRd(b.jz);
@@ -47,7 +47,7 @@ function bayNhap(Q,a){   // dữ liệu một nhóm từ máy đang giữ nó
  const cu=U.ref?bayMem(U):[],moi=[];for(const c of L){if(!Array.isArray(c)||c.length<12||!(c[1]==='heo'||c[1]==='soi'||Object.hasOwn(YT,c[1])&&!/^(mac|xac)$/.test(c[1]))||(k==='h')!==(c[1]==='heo')||(k==='w')!==(c[1]==='soi')||![2,3,6,7,8,10].every(i=>isFinite(c[i])))continue;
   let b=cu.find(b=>b.cid===c[0]&&(b.yt||(b.wolf?'soi':'heo'))===c[1]);if(!b){b=bayMoi(U,c[1],c[2],c[3]);b.cid=c[0];b.ma=1;b.tb={};b.nx=c[2];b.ny=c[3];b.moi=1;BOARS.push(b)}b.bu=U;b.hx=h[0];b.hy=h[1];moi.push(b);if(k==='h')U.ref=b;bayVao(b,c)}
  for(const b of cu)if(!moi.includes(b))bayXoaCon(b);if(U.ref&&k!=='h')U.ref.m=moi;if(!moi.length){BAY.U.delete(id);return null}return U}
-function bayVao(b,c){const [,,x,y,d,st,hp,max,lv,co,sc,e]=c,X=e||{},moi=b.moi,cu=b.st;b.moi=0;const tc=co&2?1:0,tg=X.tg||0;
+function bayVao(b,c){const [,,x,y,d,st,hp,max,lv,co,sc,e]=c,X=e||{},moi=b.moi,cu=b.st;b.moi=0;if(moi)hmDat(b,X.h||20);const tc=co&2?1:0,tg=X.tg||0;
  b.lead=co&1?1:0;b.nest=co&8?1:0;if(b.nest&&!b.nl)b.nl=lv;if(b.lv!==lv||(b.tc||0)!==tc||(b.tg||0)!==tg||moi){b.tc=tc;b.tg=tg;b.boss=co&4?1:0;const h0=b.hp;setBoarLv(b,Math.max(1,Math.min(12,lv|0)));b.hp=h0}
  b.sc=sc/100;b.max=Math.max(1,max);if(Array.isArray(X.y)){b.kh=Math.max(0,+X.y[0]||0);b.khM=Math.max(1,+X.y[1]||1);const n=X.y[2]?1:0,o=X.y[3]?1:0;if(tc&&b.atkG&&(moi||n!==(b.nuo||0)||o!==(b.to||0))){b.nuo=n;b.to=o;ptCong(b,b.atkG,b.defG)}b.nuo=n;b.to=o}else b.kh=b.khM=0;b.hid=co&16?1:0;b.dir=BAY_D4[d&3];if(b.yt)b.face=d&4?-1:1;
  if(co&32)b.ev={k:'ken',t:X.e?X.e[0]:0,T:X.e?X.e[1]:300,s:'wild',ma:1};else b.ev=co&64?{k:'san',s:'wild',ma:1}:null;bayLt(b,X.l||null,1);

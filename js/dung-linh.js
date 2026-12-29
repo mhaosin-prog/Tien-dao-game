@@ -1,7 +1,7 @@
-// DUNG LINH (Trúc Cơ Hậu Kỳ): đang nhập thể một hệ, giữ đầy biểu tượng hệ thứ hai thì hai dòng linh dịch hòa làm một. Chín cặp có tên riêng và luật riêng, cặp khác chạy cả hai hệ.
+// DUNG LINH: phải lĩnh ngộ và vận công pháp bị động (cong-phap-bd.js) mới dùng được, không tự mở theo cảnh giới. Đang nhập thể một hệ, giữ đầy biểu tượng hệ thứ hai thì hai dòng linh dịch hòa làm một. Chín cặp có tên riêng và luật riêng, cặp khác chạy cả hai hệ.
 // Đơn linh căn: THUẦN LINH, giữ lại chính biểu tượng đó để nhập lần nữa. Vô là Quy Tắc, không hòa với hệ nào: THÔN PHỆ, kéo biểu tượng Vô ra để mở khe nuốt chiêu yêu thú.
 // Ảnh fx/dl-<số thứ tự trong DLH>.webp: 4 ô (va chạm, thành hình, nổ, tan), chân ở 222/256. Chỉ tải khi cần
-const DL_LV=15,DL_HS=.8,DL_THUAN=1.5;
+const DL_LV=13,dlMo=()=>P.lv>=DL_LV&&bdOn(dlDon()?'thuan-linh':'dung-linh'),tpMoK=()=>P.lv>=DL_LV&&bdOn('thon-phe'),DL_HS=.8,DL_THUAN=1.5;
 const DL={'hoa-loi':{n:'Lôi Hỏa Kiếp',t:[70,0,16,.76,.5],c:'#ff7a4a',l:'#fff0c8',d:'đòn trúng phát nổ, lan 30% Tấn Công ra xung quanh'},
  'am-quang':{n:'Âm Dương',t:[10,8,20,.6,.42],c:'#ffe9a8',l:'#ffffff',d:'đòn sáng và đòn tối luân phiên, đủ một cặp thì nổ 50% Tấn Công quanh yêu thú'},
  'hoa-tho':{n:'Dung Nham',t:[92,22,0,.7,.42],c:'#ff8a2a',l:'#ffe9a0',d:'bước tới đâu dung nham chảy tới đó, yêu thú đứng trên bị thiêu 15% Tấn Công mỗi nửa giây'},
@@ -13,11 +13,11 @@ const DL={'hoa-loi':{n:'Lôi Hỏa Kiếp',t:[70,0,16,.76,.5],c:'#ff7a4a',l:'#ff
  'kim-tho':{n:'Kim Cương',t:[70,46,4,.66,.34],c:'#ffcf5a',l:'#fffbe0',d:'thân phủ giáp vàng, giảm 50% sát thương nhận vào, không bị đánh khựng hay đẩy lùi'}};
 const DLH=['hoa-loi','am-quang','hoa-tho','bang-thuy','kim-loi','moc-thuy','hoa-moc','hoa-thuy','kim-tho'],DLI={},dlI=f=>DLI[f]||(DLI[f]=loadImg('fx/dl-'+DLH.indexOf(f)+'.webp')),DLS={no:[],t:0,luot:0,danh:-9,vo:0,cd:0,moi:0},TPK={ngam:null,khe:null,cd:0};
 const dlKey=(a,b)=>[a,b].sort().join('-'),dlHs=()=>!NH?1:NH.thuan?DL_THUAN:NH.k2?DL_HS:1,dlDon=()=>!!P.root&&P.root.el.length===1;
-const dlDuoc=()=>P.lv>=DL_LV&&!!NH&&NH.t>NT_LE,dlThuanCo=k=>dlDuoc()&&dlDon()&&NH.k===k&&!NH.thuan;
+const dlDuoc=()=>dlMo()&&!!NH&&NH.t>NT_LE,dlThuanCo=k=>dlDuoc()&&dlDon()&&NH.k===k&&!NH.thuan;
 const dlTenCap=(a,b)=>{const q=DL[dlKey(a,b)];return q?q.n:'Song Linh '+ELI[a].n+' '+ELI[b].n};
 const dlTen=k=>NH&&dlDuoc()&&k!==NH.k?dlTenCap(NH.k2||NH.k,k):NH&&dlDuoc()&&dlDon()?'Thuần Linh':NHD[k][0];
 const dlAn=()=>!SG&&!!NH&&NH.f==='hoa-thuy'&&NH.t>NT_LE&&P.t-DLS.danh>1.2;
-function dlGioi(k){if(P.lv<DL_LV)return P.lv<13?'':'<br><b>Dung Linh</b>: mở ở Trúc Cơ Hậu Kỳ';if(!P.root)return '';if(dlDon())return '<br><b>Thuần Linh</b>: đang nhập thể thì giữ đầy biểu tượng này lần nữa, mọi hiệu quả gấp rưỡi, Linh Khí cháy gấp đôi';
+function dlGioi(k){if(P.lv<DL_LV||!P.root)return '';if(!dlMo())return '<br><b>'+(dlDon()?'Thuần Linh':'Dung Linh')+'</b>: cần công pháp bị động '+BDCP[dlDon()?'thuan-linh':'dung-linh'].n;if(dlDon())return '<br><b>Thuần Linh</b>: đang nhập thể thì giữ đầy biểu tượng này lần nữa, mọi hiệu quả gấp rưỡi, Linh Khí cháy gấp đôi';
  return '<br><b>Dung Linh</b> (đang nhập thể thì giữ đầy biểu tượng hệ khác, Linh Khí cháy gấp đôi):'+P.root.el.filter(b=>b!==k&&b!=='vo'&&NHD[b]).map(b=>{const q=DL[dlKey(k,b)];return '<br>· với '+ELI[b].n+': '+(q?'<b>'+q.n+'</b>, '+q.d:'mang cả hai hệ')}).join('')+'<br>Khi dung hợp, mỗi hệ giữ 80% hiệu quả'}
 const dlMau=C=>NH&&NH.f?DL[NH.f].t:C.t;
 function dlLiem(){const N=NH,q=N&&N.f&&DL[N.f];if(N&&N.f==='am-quang')return DLS.luot%2?{c:'#6a4cd8',l:'#d8ccff'}:NV.quang;return q?{c:q.c,l:q.l}:{c:ELI[N.k].c,l:ELI[N.k2].c}}
@@ -27,7 +27,7 @@ function dlHoa(k){const N=NH;P.mp-=nhMp();setMed(0);elReveal();const thuan=N.k==
  P.nhG=NT_LE;P.atk=0;P.ks=null;P.dash=0;P.run=false;N.n=0;N.cd=NT_LE+1.6;nvHat();for(const q of [N.k,N.k2])if(q&&NV[q])nvThem(q);NVS.k=(nvDs()[0])||NVS.k;NVS.cu=true;DLS.no.length=0;DLS.t=0;DLS.luot=0;DLS.danh=-9;if(N.f)dlI(N.f);
  banner.s=ten;banner.t=2.6;SFX.play('voidOpen');shake(4,.3)}
 // nghi lễ và nhịp chung cho một hệ, hai hệ, Thuần Linh
-function dhNhip(N,dt){if(!N.nap&&P.lv>=DL_LV){N.nap=1;for(const b of P.root.el)if(b!==N.k&&DL[dlKey(N.k,b)]){dlI(dlKey(N.k,b));if(NV[b])nvI(b)}}   // tải sẵn ảnh các cặp có thể hòa
+function dhNhip(N,dt){if(!N.nap&&dlMo()){N.nap=1;for(const b of P.root.el)if(b!==N.k&&DL[dlKey(N.k,b)]){dlI(dlKey(N.k,b));if(NV[b])nvI(b)}}   // tải sẵn ảnh các cặp có thể hòa
  const L=N.k2?[N.k,N.k2]:[N.k];
  if(N.t<NT_LE){P.safe=Math.max(P.safe||0,.15);P.dir='down';while(N.n<3&&N.t>=NT_GIANG[N.n]){N.n++;const co=(.7+.22*N.n)*(N.thuan?1.3:1),q=N.n===3?L:[L[(N.n-1)%L.length]];for(const k of q)if(k==='loi')ntSet(P.x,P.y,co+.05);else nvGiang(k,co*(L.length>1&&N.n===3?.85:1));
    if(N.n===3){if(N.f){DLS.no.push({f:N.f,x:P.x,y:P.y,t:0,L:1.35,s:400});kpWave(P.x,P.y-4,330,DL[N.f].c,{lw:16});kpWave(P.x,P.y-4,230,'#ffffff',{lw:7});shake(9,.45)}nvVung(P.x,P.y,N.k2||N.thuan?220:170,.8,{kb:60,heavy:1},N.k)}}return}
@@ -43,7 +43,7 @@ function dlTrung(b,dong){const N=NH,f=N&&N.f;if(!f)return;const x=b.x,y=b.y,no=(
  else if(f==='hoa-moc'){const q=NVS.dot.find(q=>q.b===b);if(!q)NVS.dot.push({b,t:.5,n:3})}}
 // ===== Thôn Phệ của Vô =====
 const TP_CD=14,TP_T=2.6,TP_R=165,tpMp=()=>Math.round(2500*SER[P.lv]/170*tpElCost());
-const tpGioi=()=>P.lv<DL_LV?(P.lv<13?'':'<br><b>Thôn Phệ</b>: mở ở Trúc Cơ Hậu Kỳ'):'<br><b>Thôn Phệ</b> (kéo biểu tượng ra để ngắm rồi thả): mở khe hư không hút yêu thú vào, nuốt chiêu đang tung, mỗi chiêu nuốt được trả lại 12% Linh Khí. Khe khép gây 80% Tấn Công. Tốn '+tpMp().toLocaleString('vi-VN')+' Linh Khí, hồi '+TP_CD+' giây';
+const tpGioi=()=>!tpMoK()?(P.lv<13?'':'<br><b>Thôn Phệ</b>: cần công pháp bị động '+BDCP['thon-phe'].n):'<br><b>Thôn Phệ</b> (kéo biểu tượng ra để ngắm rồi thả): mở khe hư không hút yêu thú vào, nuốt chiêu đang tung, mỗi chiêu nuốt được trả lại 12% Linh Khí. Khe khép gây 80% Tấn Công. Tốn '+tpMp().toLocaleString('vi-VN')+' Linh Khí, hồi '+TP_CD+' giây';
 const tpDich=p=>{const a=Math.atan2(p.dy,p.dx),d=290*Math.min(1,p.len/90);return [P.x+Math.cos(a)*d,P.y+Math.sin(a)*d]};
 function tpMo(p){const no=s=>toast(s);if(DU)return no('Đang quyết đấu, chưa dùng Thôn Phệ được');if(!FIGHT()||P.ko>0||P.lock||P.hvb||P.hvS)return;if(TPK.cd>0)return no('Thôn Phệ đang hồi, chờ '+Math.ceil(TPK.cd)+' giây');if(P.mp<tpMp())return no('Linh Khí không đủ (cần '+tpMp().toLocaleString('vi-VN')+')');
  const [x,y]=tpDich(p);P.mp-=tpMp();TPK.cd=TP_CD;setMed(0);elReveal();TPK.khe={x,y,t:0,n:0,s:scene,an:new Set()};hvKhe(x,y,1,.3,TP_T-.3,.35,300);kpWave(x,y-4,220,'#b48cff',{lw:10});SFX.play('voidOpen');shake(4,.25);floats.push({x:P.x,y:P.y-165,t:1.1,s:'Thôn Phệ',c:'#d8b8ff',big:1})}
@@ -54,7 +54,7 @@ function tpTick(dt){if(TPK.cd>0)TPK.cd-=dt;const K=TPK.khe;if(!K)return;if(K.s!=
   if(d>26&&!b.boss){const m=(150-d*.4)*dt/Math.max(1,(b.sc||1)*.9),ox=b.x,oy=b.y;b.x+=dx/d*m;b.y+=dy/d*m;resolve(b,ox,oy,1)}}
  if(K.t>=TP_T){TPK.khe=null;kpWave(K.x,K.y-4,230,'#b48cff',{lw:13});kpBurst('dien',K.x,K.y-40,18,300,{r:40});shake(6,.3);SFX.play('voidBurst');for(const b of BOARS)if(b.st!=='dead'&&!b.hid&&inOval(b,K.x,K.y,TP_R))exHit(b,.8,{kb:50,heavy:1})}}
 {const _=updateMinimap;updateMinimap=function(dt){if(!SG){tpTick(dt);for(let i=DLS.no.length-1;i>=0;i--)if((DLS.no[i].t+=dt)>=DLS.no[i].L)DLS.no.splice(i,1);if(!NH)NTM.m=NTM.tim;
-  if(P.lv>=DL_LV&&P.root&&(P.nhBiet||0)<2&&started&&!P.lock&&FIGHT()&&!DU){P.nhBiet=2;banner.s='Linh dịch dung hợp';banner.t=3;toast(dlDon()?'Hậu Kỳ, Thuần Linh: đang nhập thể thì giữ đầy chính biểu tượng đó lần nữa':'Hậu Kỳ, Dung Linh: đang nhập thể một hệ thì giữ đầy biểu tượng hệ khác để hai dòng linh dịch hòa làm một')}}_(dt)}}
+  if(dlMo()&&P.root&&(P.nhBiet||0)<2&&started&&!P.lock&&FIGHT()&&!DU){P.nhBiet=2;banner.s='Linh dịch dung hợp';banner.t=3;toast(dlDon()?'Thuần Linh: đang nhập thể thì giữ đầy chính biểu tượng đó lần nữa':'Dung Linh: đang nhập thể một hệ thì giữ đầy biểu tượng hệ khác để hai dòng linh dịch hòa làm một')}}_(dt)}}
 {const _=switchScene;switchScene=function(to){DLS.no.length=0;TPK.khe=TPK.ngam=null;return _(to)}}
 // ===== vẽ =====
 function dlO(f,c,x,y,s,a){const im=dlI(f);if(!im.complete||!im.naturalWidth||a<=0)return;const q=im.naturalWidth/4;ctx.save();ctx.globalAlpha=Math.min(1,a);ctx.drawImage(im,c*q,0,q,q,x-s/2,y-s*222/256,s,s);ctx.restore()}
