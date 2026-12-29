@@ -104,7 +104,9 @@ const guMien=()=>false;
 {const _=updateKP;updateKP=function(dt){if(!SG&&P.nhot&&!(Math.abs(t0-P.nhot)<.12))P.nhot=0;return _(dt)}}
 // ===== vẽ =====
 let anIn=[];   // dấu ấn hằn trên đất
-const pbO=(k,ph,x,y,S,a=1,r=0,sy=1)=>{const im=pkAnh(V_LON);if(!im)return;ctx.save();ctx.globalAlpha*=Math.max(0,Math.min(1,a));ctx.translate(x,y);if(r)ctx.rotate(r);if(sy!==1)ctx.scale(2-sy>1.6?1.6:2-sy,sy);ctx.drawImage(im,(ph-1)*320,PB_HANG[k]*320,320,320,-S/2,-S/2,S,S);ctx.restore()};
+// hình lớn của Linh Khí: ấn núi, chuông quai rồng, gương song long
+const LKI=(k,ph)=>pkAnh('assets/fx/lk-'+k+'-'+ph+'.webp'),pbHinh=(k,ph,lb)=>lb?LKI(k,ph):PF(k+'-'+ph);
+const pbO=(k,ph,x,y,S,a=1,r=0,sy=1,lb=0)=>{const im=lb?LKI(k,ph):pkAnh(V_LON);if(!im)return;ctx.save();ctx.globalAlpha*=Math.max(0,Math.min(1,a));ctx.translate(x,y);if(r)ctx.rotate(r);if(sy!==1)ctx.scale(2-sy>1.6?1.6:2-sy,sy);if(lb)ctx.drawImage(im,-S/2,-S/2,S,S);else ctx.drawImage(im,(ph-1)*320,PB_HANG[k]*320,320,320,-S/2,-S/2,S,S);ctx.restore()};
 // dòng linh khí chảy từ (x0,y0) tới (x1,y1)
 function pbDong(x0,y0,x1,y1,c,n,A,cong=60){ctx.save();ctx.lineCap='round';const m=tuNhe()?n>>1:n;for(let i=0;i<m;i++){const s=((i*.618)%1-.5)*2,v=(t0*(1.1+.5*((i*.37)%1))+i*.271)%1,f=u=>{const w=Math.sin(u*Math.PI);return [x0+(x1-x0)*u+s*cong*w*.7,y0+(y1-y0)*u-cong*w*(.5+.5*s)]},[a,b]=f(v),[d,e]=f(Math.max(0,v-.09)),z=Math.sin(v*Math.PI);ctx.globalAlpha=A*z;ctx.strokeStyle=c;ctx.lineWidth=2+3.4*z;ctx.beginPath();ctx.moveTo(d,e);ctx.lineTo(a,b);ctx.stroke();ctx.strokeStyle='#fff';ctx.lineWidth=1.3*z+.4;ctx.beginPath();ctx.moveTo((a+d)/2,(b+e)/2);ctx.lineTo(a,b);ctx.stroke()}ctx.restore()}
 // dòng nước linh khí liền mạch, uốn nhẹ, có giọt chạy theo
@@ -130,9 +132,9 @@ function pbVeTren(){const S=PBS;if(!S)return;const c=PB_MAU[S.ph],it=pbMon(),g=i
   if(S.ph>2&&S.st!=='in'){const f=Math.min(3,S.q/AN_MAX[S.ph]*4|0),w=Z*(S.ph>3?2:1.5);pbI(PF('may'),f,4,1,S.x,S.y-Math.min(78+R*.3,S.y-VIEW.y0-Z*.8)-Z*.42,w*(1+.03*Math.sin(t0*3)),(S.st==='roi'?1-S.t/AN_ROI*.6:Math.min(1,S.t*2.5))*.95)}
   if(S.st==='nap'){pbDong(P.x,P.y-66,S.x,y+Z*.1,c,14,.9,70);pbVan(S.x,y+Z*.08,Z*.52,Z*.17,g,.95,26+Z*.06,true)}
   if(S.st==='roi'&&S.t>AN_ROI*.45)for(let i=0;i<7;i++){const x=S.x+(i-3)*Z*.095;ctx.save();ctx.globalAlpha=.55;ctx.strokeStyle=i%2?c:'#fff';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(x,y-Z*.38);ctx.lineTo(x,y-Z*(.62+.1*(i%3)));ctx.stroke();ctx.restore()}
-  const ru=S.st==='nap'&&S.q>=AN_MAX[S.ph]*.85?Math.sin(t0*60)*2:0;pbO('an',S.ph,S.x+ru,y+(S.st==='in'?Z*.03*Math.max(0,1-S.t*8):0),Z,S.st==='in'?Math.min(1,(.42-S.t)*4):1,0,S.st==='in'?1-.1*Math.max(0,1-S.t*7):1);
+  const ru=S.st==='nap'&&S.q>=AN_MAX[S.ph]*.85?Math.sin(t0*60)*2:0;pbO('an',S.ph,S.x+ru,y+(S.st==='in'?Z*.03*Math.max(0,1-S.t*8):0),Z,S.st==='in'?Math.min(1,(.42-S.t)*4):1,0,S.st==='in'?1-.1*Math.max(0,1-S.t*7):1,S.lb);
   if(S.st==='nap'){pbVan(S.x,y+Z*.08,Z*.52,Z*.17,g,.95,26+Z*.06,false);if(!SG){const w=74,x=S.x-w/2,yy=S.y+20;ctx.fillStyle='rgba(6,12,16,.85)';ctx.fillRect(x-2,yy-2,w+4,10);ctx.fillStyle=c;ctx.fillRect(x,yy,w*S.q/AN_MAX[S.ph],6);ctx.save();ctx.font='700 13px '+GD_F;ctx.textAlign='center';ctx.lineWidth=3;ctx.strokeStyle='rgba(6,10,12,.9)';const s='×'+vS(S.q*bqL(AN_HS,S.lb)[S.ph]);ctx.strokeText(s,S.x,yy+22);ctx.fillStyle='#fff3cc';ctx.fillText(s,S.x,yy+22);ctx.restore()}}return}
- if(S.k==='chuong'){const Z=S.R*2/.66,im=PF('chuong-'+S.ph),he=pbHe(S);let x=S.x,y=S.y-Z*.36,z=Z,A=1,r=0,xi=-1;
+ if(S.k==='chuong'){const Z=S.R*2/.66,im=pbHinh('chuong',S.ph,S.lb),he=pbHe(S);let x=S.x,y=S.y-Z*.36,z=Z,A=1,r=0,xi=-1;
   if(S.st==='bay'){const u=Math.min(1,S.t/.42),f=u<.5?0:(u-.5)/.5;xi=Math.min(2,u*4|0);x=S.x;y=S.y-Z*.36-170*(1-f*f);z=Z*(.55+.45*u);A=Math.min(1,u*2.2);r=(1-u)*Math.sin(u*14)*.2}
   else if(S.st==='nhot'){r=S.rung>0?Math.sin(t0*46)*.05*S.rung/.35:0;A=.75;xi=3}
   const xich=PF('xich');
@@ -151,12 +153,12 @@ const GU_MANH=[0,3,4,5,6];
 function pbVeNguoi(sau){const S=PBS;if(!S)return;
  if(S.k==='guong'){const vao=Math.min(1,S.t*2.6),Z=[0,150,165,182,200][S.ph]*(.3+.7*vao*(2-vao)),y=P.y-148+5*Math.sin(t0*2.2),mh=PF('manh'),lo=S.tia.length?1-(t0-S.tia[S.tia.length-1].t)/.3:0;
   if(sau){const kh=pkAnh(V_KHI),f=Math.floor(t0*7)%4;if(S.ph>3)pbI(PF('may'),1+(t0*1.5|0)%2,4,1,P.x,y,Z*1.75,.55*vao);if(kh)pbI(kh,f+(S.ph-1)*4,4,Math.round(kh.height/(kh.width/4)),P.x,y,Z*1.25,.5);
-   pbI(PF('guong-'+S.ph),0,1,1,P.x,y,Z*(1+.05*lo),vao,Math.sin(t0*.9)*.05);if(lo>0)pbI(mh,6,4,2,P.x,y,Z*.75,lo*.9,t0*2)}
+   pbI(pbHinh('guong',S.ph,S.lb),0,1,1,P.x,y,Z*(1+.05*lo),vao,Math.sin(t0*.9)*.05);if(lo>0)pbI(mh,6,4,2,P.x,y,Z*.75,lo*.9,t0*2)}
   const n=GU_MANH[S.ph];for(let i=0;i<n;i++){const a=i/n*TAU+t0*1.5,s=Math.sin(a);if((s<0)!==!!sau)continue;pbI(mh,i%6,4,2,P.x+Math.cos(a)*78*vao,P.y-54+s*25+4*Math.sin(t0*3+i*2),46*(.85+.15*s)*vao,1,Math.cos(a)*.28,.55+.45*Math.abs(s))}
   if(!sau)for(let j=0;j<S.tia.length;j++){const q=S.tia[j],u=(t0-q.t)/.3,v=Math.min(1,u*2.2),x0=P.x,y0=y,a=Math.atan2(q.y-y0,q.x-x0);   // mảnh gương mang bóng đòn vừa chịu bắn trả
    if(v<1)for(let k=4;k>=0;k--){const w=Math.max(0,v-k*.08);pbI(mh,(j+k)%6,4,2,x0+(q.x-x0)*w,y0+(q.y-y0)*w,64-k*8,.95-k*.2,a+Math.PI/2)}else pbI(mh,u<.75?6:7,4,2,q.x,q.y,u<.75?150:170,1.6-u)}return}
  if(S.k!=='holo')return;const it=pbMon(),im=it&&pkAnh(it.iv||it.icon),t=S.t,ro=PF('rong'),kh=PF('khi'),ra=Math.min(1,t*5),D=1.5,cu=t>D-.25?Math.max(0,1-(t-D+.25)/.35):1;if(!im)return;
- const hx=P.x+64,hy=P.y-66+3*Math.sin(t0*3),Zh=[0,58,64,70,78][S.ph],mx=hx-Zh*.2,my=hy-Zh*.4;
+ const hx=P.x+64,hy=P.y-66+3*Math.sin(t0*3),Zh=[0,58,64,70,78][S.ph]*(S.lb?1.3:1),mx=hx-Zh*.2,my=hy-Zh*.4;
  if(sau&&S.ph>3)pbI(PF('may'),1+(t0*2|0)%2,4,1,P.x,P.y-165,300,.75*Math.sin(Math.min(1,t/D)*Math.PI));
  if(t>.75&&kh){const u=Math.min(1,(t-.75)/.75);pbI(kh,1+Math.min(3,u*4|0),5,1,P.x,P.y-64,172,(sau?.75:.3)*cu)}
  if(ro&&t>.42){const u=Math.min(1,(t-.42)*4),w=[0,236,252,268,286][S.ph]*(.5+.5*u),sy=.86,h=w;   // rồng lượn một vòng quanh người: xoay ảnh trong mặt phẳng tròn rồi ép dẹt lại

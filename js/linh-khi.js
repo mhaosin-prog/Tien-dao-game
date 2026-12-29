@@ -47,7 +47,7 @@ function lkVat(o,ve){for(const e of LKV){
   if(e.k==='vuc'){const im=hgI('bang-son',e.el),dt=e.t-(e.tg===undefined?9e9:e.tg);if(e.t<1)o.push({y:e.y+12,f:()=>ve(()=>{const u=e.t,z=e.R*1.75*(1-(1-Math.min(1,u*4))**3);pbI(im,1,4,1,e.x,e.y+e.R*.2-z*.42,z,u<.55?1:(1-u)/.45)})});
    if(dt>=0&&dt<.75)for(const [x,y,tr,s] of e.g){const u=(dt-tr)/.6;if(u<=0||u>=1)continue;o.push({y,f:()=>ve(()=>{const k=Math.min(1,u*5),w=150*s;ctx.save();ctx.beginPath();ctx.rect(x-w,y-w*1.2,w*2,w*1.2+8);ctx.clip();pbI(im,s===1?1:2,4,1,x,y-w*.4+(1-k)*w*.7,w,u<.6?1:(1-u)/.4);ctx.restore()})})}}
   else if(e.k==='rong')o.push({y:Math.max(e.r.y,P.y)+30,f:()=>ve(()=>{if(!e.no)rongVe({t:e.t,cuoi:0},e.r,e.el,Math.min(1,e.t*6),190,560);else{const u=(e.t-e.no)/.5;pbI(hgI('bang-son',e.el),1,4,1,e.nx,e.ny-90,270*(.7+.4*u),1.3-u*1.3)}})});
-  else if(e.k==='kinh')o.push({y:P.y+60,f:()=>ve(()=>{const u=e.t/e.T,mh=PF('manh'),c=e.ph;pbI(PF('guong-'+c),0,1,1,e.x,e.y-110,230+320*u,(1-u)*.85,u*.8);pbI(mh,6,4,2,e.x,e.y-80,340*(.4+u),1-u,u);const n=tuNhe()?8:16;for(let i=0;i<n;i++){const a=i/n*TAU+.2,r=GU_R*.95*(1-(1-Math.min(1,u*1.5))**2);pbI(mh,i%6,4,2,e.x+Math.cos(a)*r,e.y-50+Math.sin(a)*r/1.32,58,(1-u)*1.4,a+Math.PI/2)}})});
+  else if(e.k==='kinh')o.push({y:P.y+60,f:()=>ve(()=>{const u=e.t/e.T,mh=PF('manh'),c=e.ph;pbI(LKI('guong',c),0,1,1,e.x,e.y-110,230+320*u,(1-u)*.85,u*.8);pbI(mh,6,4,2,e.x,e.y-80,340*(.4+u),1-u,u);const n=tuNhe()?8:16;for(let i=0;i<n;i++){const a=i/n*TAU+.2,r=GU_R*.95*(1-(1-Math.min(1,u*1.5))**2);pbI(mh,i%6,4,2,e.x+Math.cos(a)*r,e.y-50+Math.sin(a)*r/1.32,58,(1-u)*1.4,a+Math.PI/2)}})});
   else if(e.k==='hut')o.push({y:P.y+50,f:()=>ve(()=>{const u=e.t/e.T;ctx.save();ctx.globalAlpha=1;for(let i=0;i<9;i++){const v=u*1.5-i*.05;if(v<=0||v>=1)continue;const w=v*v,x=e.x+(P.x+40-e.x)*w+Math.sin(i*2+v*7)*26*(1-v),y=e.y+(P.y-80-e.y)*w-60*Math.sin(v*Math.PI);pbI(PF('khi'),0,5,1,x,y,54*(1-.6*v),.9,t0*6+i)}ctx.restore()})})}}
 {const _=visObjs;visObjs=function(){const o=_();if(SG)return o;if(LKV.length)lkVat(o,f=>f());for(const D of soVeDS())if(D.G&&D.G.s[SO_I.LKV]&&D.G.s[SO_I.LKV].length)voi(D.G,()=>lkVat(o,f=>{if(D.G)voi(D.G,f)}));return o}}
 {const _=pbVeDat;pbVeDat=function(){_();if(LKV.length)lkVeDat();const S=PBS;
@@ -56,12 +56,12 @@ function lkVat(o,ve){for(const e of LKV){
   if(S&&S.lb&&S.k==='an'&&S.st==='nap')pbI(lkNut(lkEl()),0,1,1,S.x,S.y,anR(S.q)*2.1,Math.min(.8,S.t*1.5))}}
 // khí linh: tiểu long theo hệ đạo văn bơi quanh chủ, chữ văn xoay quanh thân món đồ
 function lkLinh(sau){const it=pbMon(),g=it&&it.gear;if(!g||!g.lb||P.ko>0||PBS&&PBS.k!=='guong'||typeof hvKhuat==='function'&&!SG&&hvKhuat())return;const el=pkChinh(g),a=t0*1.25,q=Math.sin(a),cy=P.y-74;
- if(!PBS&&(q<0)===!!sau){const x=P.x+Math.cos(a)*74,y=P.y-82+q*20+Math.sin(t0*2.7)*4;pbVong(x,y,46,15,VAN_SAC[el]||PB_MAU[vPh(g)],.95,17,8,1.6)}
+ if(!PBS&&(q<0)===!!sau){const x=P.x+Math.cos(a)*74,y=P.y-82+q*20+Math.sin(t0*2.7)*4;pbVong(x,y,54,17,VAN_SAC[el]||PB_MAU[vPh(g)],.95,17,8,1.6)}
  const v=[],b=-t0*1.7,f=z=>[P.x+Math.cos(z)*98,cy+Math.sin(z)*36+10*Math.sin(z*5)];for(let i=0;i<22;i++)v.push(f(b+i*.085));const h=f(b);ctx.save();ctx.beginPath();if(sau)ctx.rect(P.x-160,cy-160,320,160);else ctx.rect(P.x-160,cy,320,160);ctx.clip();rongVe({t:0,cuoi:1},{x:h[0],y:h[1],v,lat:1},el,1,46,150);ctx.restore()}
 {const _=pkLuon;pkLuon=function(sau){if(sau)lkLinh(1);_(sau);if(!sau)lkLinh(0)}}
 // gương đã tích bao nhiêu
 {const _=pbVeNguoi;pbVeNguoi=function(sau){_(sau);const S=PBS;if(sau||!S||!S.lb||S.k!=='guong'||SG)return;const w=84,x=P.x-w/2,y=P.y+16,f=Math.min(1,(S.kho||0)/(ST.hp*GU_NG));ctx.fillStyle='rgba(6,12,16,.85)';ctx.fillRect(x-2,y-2,w+4,9);ctx.fillStyle=f>.75?'#ffd27a':PB_MAU[S.ph];ctx.fillRect(x,y,w*f,5)}}
-{const _=pbNut;pbNut=function(){_();const it=pbMon();if(!it||!it.gear.lb)return;const el=pkChinh(it.gear);lkNut(el);hgI('bang-son',el);hgI('long-du',el);if(it.gear.p==='holo')hgI('long-du',el||'thuy')}}
+{const _=pbNut;pbNut=function(){_();const it=pbMon();if(!it||!it.gear.lb)return;const el=pkChinh(it.gear);if(it.gear.p!=='holo')LKI(it.gear.p,Math.max(1,vPh(it.gear)));lkNut(el);hgI('bang-son',el);hgI('long-du',el);if(it.gear.p==='holo')hgI('long-du',el||'thuy')}}
 // ===== mô tả =====
 function lkTa(p,ph){const q=Math.max(1,ph),mp=v=>Math.round(v*100)+'%',T=A=>LB_BANG.get(A)[q],uy=['Linh uy','Bỏ qua '+mp(LK_UY)+' Phòng Thủ'];
  if(p==='an')return [['Cách dùng','Giữ nút để rút Linh Khí, kéo để ngắm, thả ra thì giáng'],['Rút tối đa',mp(AN_MAX[q])+' Linh Khí, giáng tới '+Math.round(AN_MAX[q]*T(AN_HS)*100)+'% Tấn Công'],['✦ Trấn vực',VUC_T+' giây, mỗi giây đạo văn trồi lên đánh '+mp(VUC_M)+' đòn giáng, kẻ bên trong chậm một nửa'],uy,['Hồi chiêu',PB_CD.an+' giây']];

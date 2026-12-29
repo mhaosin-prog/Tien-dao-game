@@ -36,7 +36,7 @@ SMITH_BUY.push(...Object.keys(PK_LOAI).map(p=>ITEMS['pk-'+p]),...VAN_E.map(k=>IT
 function vDong(g,p){const L=[],m=g.vc?VAN_CUC:1,G=vGiap(p),q=G?VAN_GIAP:1,s=vGiay(g);
  for(const k of VAN_E){const n=vDem(g,k);if(!n)continue;const v=n*VAN_P[k]*m*q;let t=VAN_T[k]+' '+vPct(v);if(VAN_CC[k])t+=' trong '+vS(s)+' giây';else if(k==='hoa')t+=G?' Tấn Công trong 3 giây':' sát thương đòn trong 3 giây';else if(k==='am')t+=' trong 3 giây';else if(k==='tho')t+=', độ bền +'+n*VAN_BEN;
   if(!G)t+=' · hệ '+VAN_N[k]+' +'+vPct(n*VAN_LUC*m);L.push([VAN_N[k]+' ×'+n,t])}return L}
-{const _=gRefresh;gRefresh=function(id){_(id);const it=ITEMS[id];if(!it||!it.inst||!it.gear)return;const g=it.gear,n=vN(g),ph=vPh(g);if(g.set==='phk'){it.sub=it.sub.slice(1);it.name=PK_LOAI[g.p][0];it.iv='assets/items/pk-'+g.p+'-'+Math.max(0,ph-1)+'.webp';it.icon=g.lb?it.iv.replace('/pk-','/lk-'):it.iv;it.grade=ph?VAN_BAC(g)+VAN_PN[ph]:'Phôi pháp khí';it.main=[glbl(g.mk),gfmt(g.mk,gRnd(g.mk,g.st[g.mk]*gStar(g,g.mk)))]}
+{const _=gRefresh;gRefresh=function(id){_(id);const it=ITEMS[id];if(!it||!it.inst||!it.gear)return;const g=it.gear,n=vN(g),ph=vPh(g);if(g.set==='phk'){it.sub=it.sub.slice(1);it.name=PK_LOAI[g.p][0];it.iv='assets/items/pk-'+g.p+'-'+Math.max(0,ph-1)+'.webp';if(g.lb)it.iv=it.iv.replace('/pk-','/lk-');it.icon=it.iv;it.grade=ph?VAN_BAC(g)+VAN_PN[ph]:'Phôi pháp khí';it.main=[glbl(g.mk),gfmt(g.mk,gRnd(g.mk,g.st[g.mk]*gStar(g,g.mk)))]}
  if(g.o)it.sub.splice(1,0,['Bậc',VAN_BAC(g)+VAN_PN[ph]],['Đạo văn',n+' / '+g.o+' ô'],...vDong(g,g.p));else it.sub.splice(1,0,['Ô ấn','Chưa khắc']);
  it.desc=it.desc.replace(/ Đạo văn trên giáp.*$/,'')+(n&&vGiap(g.p)?' Đạo văn trên giáp tính một phần tư, chạy ngược lên kẻ đánh trúng bạn.':'')}}
 const vBadge=id=>{const g=ITEMS[id].gear,n=vN(g);return g.o?'<i class="gbv" style="color:'+VAN_PC[vPh(g)]+'">'+(g.vc?'✦':n+'/'+g.o)+'</i>':''};
@@ -112,7 +112,7 @@ function vVe(){const lua=P.dots&&Object.keys(P.dots).some(k=>k!=='doc');if(lua&&
 const pkChinh=g=>{const D={};let m=0,k='';for(const c of g.v||''){D[c]=(D[c]||0)+1;if(D[c]>m){m=D[c];k=VAN_K[c]}}return k};
 function pkLuon(sau){   // pháp khí lượn quanh người, linh khí cuộn quanh nó theo phẩm
  const id=EQUIP[5],it=id&&ITEMS[id];if(!it||P.ko>0||typeof hvKhuat==='function'&&!SG&&hvKhuat())return;const a=t0*1.25,s=Math.sin(a),im=pkAnh(it.iv||it.icon);if(s<0!==!!sau||!im)return;
- const x=P.x+Math.cos(a)*74,y=P.y-82+s*20+Math.sin(t0*2.7)*4,g=it.gear||{},ph=vPh(g),ki=!!it.weapon,r=ki?Math.PI*.75+Math.sin(t0*1.7)*.1:Math.sin(t0*1.7)*.12,S=(ki?92:70)*(sau?.88:1),kh=ph&&pkAnh(V_KHI),w=S*(ki?1.5:1.75),f=Math.floor(t0*7)%4,q=kh?kh.width/4:0;
+ const x=P.x+Math.cos(a)*74,y=P.y-82+s*20+Math.sin(t0*2.7)*4,g=it.gear||{},ph=vPh(g),ki=!!it.weapon,r=ki?Math.PI*.75+Math.sin(t0*1.7)*.1:Math.sin(t0*1.7)*.12,S=(ki?92:g.lb?88:70)*(sau?.88:1),kh=ph&&pkAnh(V_KHI),w=S*(ki?1.5:1.75),f=Math.floor(t0*7)%4,q=kh?kh.width/4:0;
  ctx.save();ctx.globalAlpha=.22;ctx.fillStyle='#0a1412';ctx.beginPath();ctx.ellipse(x,P.y+s*14,S*.24,S*.09,0,0,6.2832);ctx.fill();ctx.restore();
  if(kh)ctx.drawImage(kh,f*q,(ph-1)*q,q,q*.52,x-w/2,y-w/2,w,w*.52);
  ctx.save();ctx.translate(x,y);ctx.rotate(r);ctx.drawImage(im,-S/2,-S/2,S,S);ctx.restore();
