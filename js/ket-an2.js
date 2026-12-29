@@ -34,8 +34,6 @@ Object.assign(HG_STEP,{
   hgLan(e,'n',2.2,()=>{hgNo(e,e.x,e.y,R,3.4,{to:1,kb:20,stun:.5});hgChan(e,290,15)});return e.t<4.9}});
 // ===== vẽ =====
 const anDat=(e,u,S,a,b)=>{if(u>0)hgO('bang-son',e.E[0],3,e.x,e.y+acSau(e.x,e.y),S*nvE(u/.22),hgTan(u,a,b),{ay:.64,sang:e.E[0]==='am'?0:.14+.1*Math.sin(t0*5)})},anNoVe=(e,u,S)=>{if(u<0||u>1)return;const k=e.E[0];hgO('xa-nhat',k,2,e.x,e.y+20,S*(.6+.4*nvE(u/.18)),hgTan(u,.45,1),{ay:.88,sang:.4*hgTan(u,.05,.5)});hgO('bang-son',k,1,e.x,e.y+22,S*.86*(.6+.4*nvE(u/.2)),hgTan(u,.42,.95),{ay:.88})},anVg=(e,S,T)=>anO(anAnh('ac-nut-'+e.E[0]),0,0,1,1,e.x,e.y,S*nvE(e.t/.35),Math.min(1,e.t*4)*hgTan(e.t,T,T+.25)*.9,{});
-// ảnh riêng từng hệ: assets/fx/an-<hệ>.webp, 4 cột × 2 hàng (hàng 0 và hàng 1 là hai mạch diễn: hiện, lớn, đỉnh, vỡ)
-const anH=(e,c,r,x,y,S,a,o)=>anO(anAnh('an-'+e.E[0]),c,r,4,2,x,y,S,a,o);
 Object.assign(HG_DAT,{
  'van-nhan'(e){const u=e.t-2.1;anVg(e,440,2);anDat(e,u,480,1.9,2.6)},
  'thanh-de'(e){const t=e.t;anO(anAnh('kpm2'),t<.25?0:t<.7?1:t<2.35?2:3,0,4,3,e.x,e.y,640*nvE(t/.45),Math.min(1,t*5)*hgTan(t,2.6,3.6),{});anDat(e,t-2.35,480,1.8,2.6)},

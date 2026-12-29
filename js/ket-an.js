@@ -17,7 +17,7 @@ for(const d of [
  {k:'cuu-tieu-loi',n:'Cửu Tiêu Thần Lôi Ấn',w:['Cửu','Tiêu','Thần','Lôi'],el:'loi',ic:99,cd:36,ink:'#e8d8ff',eff:'Kết bốn ấn gọi lôi vân bám theo mục tiêu. Tám đạo thiên lôi giáng xuống, mỗi đạo ×40%, đạo thứ chín ×300% đánh cả vùng và làm choáng',desc:'Tám đạo trước là hỏi tội, đạo thứ chín mới là hành hình.'},
  {k:'van-ly-bang',n:'Vạn Lý Băng Phong Ấn',w:['Vạn','Lý','Băng','Phong'],el:'bang',ic:100,cd:38,ink:'#d8f4ff',eff:'Kết bốn ấn đóng băng mặt đất quanh thân ×120%, băng sơn trồi lên ×200%, rồi tất cả vỡ nát ×300%. Kẻ trong vùng bị đông cứng (trừ boss)',desc:'Ấn vừa thành, vạn dặm đã không còn tiếng gió.'}])anThem(d,AN_C[d.k]);
 subBadgeReady(kpBooks);
-const anAnh=n=>pkAnh('assets/fx/'+n+'.webp');let anTai=k=>{const e=KPD[k].el;anAnh('ac-nut-'+e);pbKinh(AN_MAU[e]);hgI('bang-son',e);hgI('xa-nhat',e);if(k==='kim-o')ptI('qua');else if(k==='cuu-tieu-loi'){anAnh('pb-may');anAnh('loi2')}else anAnh('kpb2')};
+const anAnh=n=>pkAnh('assets/fx/'+n+'.webp');let anTai=k=>{const e=KPD[k].el;anAnh('ac-nut-'+e);anAnh('an-'+e);pbKinh(AN_MAU[e]);if(e==='bang')hgI('bang-son',e)};
 // ===== bắt đầu, vỡ ấn, thi triển =====
 function anBat(i,d,id,man){
  if(paused||P.lock||P.hvS||P.hvb||P.nhG>0||P.ko>0||P.hurt>0||P.ks||P.dash>0||FD.to||HGS||HTS||P.nhot)return;if(duKhoa()||acKhoa(3))return;if(!FIGHT()){toast('Nơi yên ổn, không cần vận Huyền Giai');return}
@@ -66,25 +66,29 @@ Object.assign(HG_STEP,{
   hgLan(e,'n',1.75,()=>{hgNo(e,e.x,e.y,R,3,{to:1,kb:30,stun:.4});hgChan(e,320,15);for(const q of e.nui||[])kpBurst('bang',q[0],q[1]-60,14,560,{r:70})});return e.t<4.6}});
 // ===== vẽ =====
 function anO(im,c,r,C,R,x,y,S,a,o={}){if(!im||a<=0||!(im.naturalWidth||im.width)||tuNgoai(x,y,S*1.2))return;const w=(im.naturalWidth||im.width)/C,h=(im.naturalHeight||im.height)/R;ctx.save();if(o.l)ctx.globalCompositeOperation='lighter';ctx.globalAlpha=Math.min(1,a);ctx.translate(x,y);if(o.r)ctx.rotate(o.r);ctx.scale((o.fx?-1:1)*(o.sx||1),o.sy||1);const H=S*h/w;ctx.drawImage(im,c*w+.5,r*h+.5,w-1,h-1,-S/2,-H*(o.ay===undefined?.5:o.ay),S,H);ctx.restore()}
+// ảnh riêng từng hệ: assets/fx/an-<hệ>.webp, 4 cột × 2 hàng (mỗi hàng một mạch diễn: hiện, lớn, đỉnh, vỡ)
+const anH=(e,c,r,x,y,S,a,o)=>anO(anAnh('an-'+e.E[0]),c,r,4,2,x,y,S,a,o);
+// tia sét của ảnh Lôi: giãn dọc cho đầu tia chạm tới mây (mây vẽ đè lên sau nên không thấy chỗ nối)
+function anTia(e,c,x,y,S,a,Y){const ay=c===2?.772:.79,sy=(y-Y)/(S*(ay-.0625));anH(e,c,1,x,y,S,a,{ay,sy:Math.max(.9,Math.min(c===2?1.25:2.2,sy)),fx:c<2&&(x*7+y|0)%2})}
 Object.assign(HG_DAT,{
- 'kim-o'(e){const u=e.t-AN_KO[1];if(u>0)hgO('bang-son','hoa',3,e.x,e.y+acSau(e.x,e.y),470*nvE(u/.25),hgTan(u,3.7,4.5),{ay:.64,sang:.16+.12*Math.sin(t0*5)});
-  if(e.t<1)anO(anAnh('ac-nut-hoa'),0,0,1,1,e.x,e.y,360*nvE(e.t/.3),.75*Math.min(1,e.t*4)*hgTan(e.t,.8,1),{})},
- 'cuu-tieu-loi'(e){const u=e.t-1.9;if(u<.1)anO(anAnh('ac-nut-loi'),0,0,1,1,e.x,e.y,520*nvE(e.t/.35),Math.min(1,e.t*4)*(.75+.2*Math.sin(t0*14)),{});if(u>0)hgO('bang-son','loi',3,e.x,e.y+acSau(e.x,e.y),560*nvE(u/.2),hgTan(u,2.2,3),{ay:.64,sang:.2+.14*Math.sin(t0*9)})},
- 'van-ly-bang'(e){const u=nvE((e.t-.05)/.5);if(e.t<1.75)anO(anAnh('kpb2'),e.t>.7?2:1,1,4,3,e.x,e.y,860*u,Math.min(1,e.t*6),{sy:.98});else anO(anAnh('kpb2'),3,1,4,3,e.x,e.y,860+60*nvE((e.t-1.75)/.4),hgTan(e.t-1.75,.5,1.3),{});
-  if(e.t>1.75)hgO('bang-son','bang',3,e.x,e.y+acSau(e.x,e.y),620,.9*hgTan(e.t-1.75,2,2.8),{ay:.64})}});
+ 'kim-o'(e){const u=e.t-AN_KO[1];if(e.t<1)anO(anAnh('ac-nut-hoa'),0,0,1,1,e.x,e.y,360*nvE(e.t/.3),.75*Math.min(1,e.t*4)*hgTan(e.t,.8,1),{});
+  if(u>.5)anH(e,3,1,e.x,e.y+10,600,Math.min(1,(u-.5)*4)*hgTan(u,3.6,4.4),{ay:.81,sy:1+.03*Math.sin(t0*11)})},
+ 'cuu-tieu-loi'(e){const u=e.t-1.9;if(u<.1)anO(anAnh('ac-nut-loi'),0,0,1,1,e.x,e.y,520*nvE(e.t/.35),Math.min(1,e.t*4)*(.75+.2*Math.sin(t0*14)),{});if(u>.45)anH(e,3,1,e.x,e.y+acSau(e.x,e.y),620,Math.min(1,(u-.45)*4)*hgTan(u,2.2,3),{ay:.785})},
+ 'van-ly-bang'(e){const t=e.t,u=nvE((t-.05)/.5);if(t<1.75)anH(e,t<.2?0:t<.7?1:2,1,e.x,e.y,t<.2?1300*u:1040*Math.max(.55,u),Math.min(1,t*6),{ay:.51});else anH(e,3,1,e.x,e.y,1040+90*nvE((t-1.75)/.4),hgTan(t-1.75,1.4,2.6),{ay:.51})}});
 Object.assign(HG_VE,{
- 'kim-o'(e){const im=ptI('qua'),[a,b]=AN_KO,t=e.t;if(!im.complete||!im.naturalWidth)return;
-  if(t<b){const u=Math.max(0,(t-a)/(b-a)),v=u*u*(3-2*u),x=e.x0+(e.x-e.x0)*v,y=e.y0+(e.y-e.y0)*v,cao=262+20*Math.sin(Math.min(1,u*1.5)*2.1)-190*Math.max(0,u-.55)/.45,S=(t<a?300*nvE(t/.3):330+90*v),r=t<a?0:Math.max(-.5,Math.min(.5,Math.cos(e.a)*.5))*Math.sin(u*3.14),vo=1+.07*Math.sin(t0*22);
-   if(t>a)for(let i=3;i>0;i--){const p=Math.max(0,u-i*.09),q=p*p*(3-2*p);anO(im,1,0,4,1,e.x0+(e.x-e.x0)*q,e.y0+(e.y-e.y0)*q-cao,S*(1-.06*i),.34-.08*i,{r,sx:vo})}
-   anO(im,t<.12?0:t<a?1:2,0,4,1,x,y-cao,S,Math.min(1,t*8),{r,sx:vo});return}
-  const u=t-b;if(u<.55)anO(im,3,0,4,1,e.x,e.y-120-90*u,430*(1+u*.6),hgTan(u,.1,.55),{});if(u<1){hgO('xa-nhat','hoa',2,e.x,e.y+20,640*(.6+.4*nvE(u/.2)),hgTan(u,.45,1),{ay:.88,sang:.4*hgTan(u,.05,.5)});hgO('bang-son','hoa',1,e.x,e.y+22,560*(.6+.4*nvE(u/.2)),hgTan(u,.5,1),{ay:.88})}},
- 'cuu-tieu-loi'(e){const may=anAnh('pb-may'),t=e.t,A=Math.min(1,t*4)*hgTan(t,2.3,2.9),Y=Math.max(e.y-330,VIEW.y0+90),S=640*(.6+.4*nvE(t/.5));
-  const tia=(x,y,v,big)=>{const s=big?640:250,c=v<.07?0:v<.2?1:2;if(!big){anO(anAnh('loi2'),c,0,4,1,x,y+16,250,hgTan(v,.16,.4),{l:1,ay:.92});const im=hgI('xa-nhat','loi');if(im.complete&&im.naturalWidth&&y-Y>210){ctx.save();ctx.globalAlpha=hgTan(v,.1,.32);ctx.drawImage(im,2*HG_N+HG_N*.3,2,HG_N*.4,HG_N*.5,x-34,Y+10,68,y-Y-190);ctx.restore()}}};
-  for(const [x,y,T] of e.bolt)if(t-T<.4)tia(x,y,t-T);
-  if(e.z&&t-1.9<1){const u=t-1.9,B=760*(.7+.3*nvE(u/.15));const im=hgI('xa-nhat','loi');if(im.complete&&im.naturalWidth){ctx.save();ctx.globalAlpha=hgTan(u,.4,.8);const h=e.y+20-B*.88-Y;if(h>0)ctx.drawImage(im,2*HG_N+HG_N*.2,2,HG_N*.6,HG_N*.16,e.x-B*.3,Y,B*.6,h+B*.02);ctx.restore()}hgO('xa-nhat','loi',2,e.x,e.y+20,B,hgTan(u,.5,1),{ay:.88,sang:.45*hgTan(u,.05,.5)});hgO('bang-son','loi',1,e.x,e.y+22,640*(.6+.4*nvE(u/.2)),hgTan(u,.45,1),{ay:.88})}
-  const f=Math.min(3,t<.25?0:t<.5?1:t<1.6?2+(t0*12|0)%2:3);anO(may,f,0,4,1,e.x+Math.sin(t0*1.3)*6,Y,S,A,{});anO(may,2,0,4,1,e.x-Math.sin(t0)*9,Y-22,S*.8,A*.7,{fx:1})},
- 'van-ly-bang'(e){const im=anAnh('kpb2'),t=e.t;for(const [x,y,tr,z,fx] of [...(e.nui||[])].sort((a,b)=>a[1]-b[1])){const v=t-.7-tr;if(v<0)continue;const S=300*z;if(t<1.75){const c=v<.08?0:v<.16?1:2;anO(im,c,2,4,3,x,y+22,S,1,{ay:.98,fx,sy:.5+.5*nvE(v/.16)})}else{const u=t-1.75;anO(im,3,2,4,3,x,y-50-70*u,S*(1+u*.7),hgTan(u,.15,.7),{fx})}}
-  if(t>1.75&&t<2.75){const u=t-1.75;hgO('bang-son','bang',1,e.x,e.y+24,820*(.6+.4*nvE(u/.2)),hgTan(u,.45,1),{ay:.88,sang:.3*hgTan(u,.05,.4)})}}});
+ 'kim-o'(e){const [a,b]=AN_KO,t=e.t;
+  for(let i=1;i<4;i++){const p=i*.25,T=a+(b-a)*(.5-Math.sin(Math.asin(1-2*p)/3)),v=t-T;if(v>0&&v<1.5)anH(e,v<.75?0:3,1,e.x0+(e.x-e.x0)*p,e.y0+(e.y-e.y0)*p+8,215*nvE(v/.12),hgTan(v,1.1,1.5),{ay:.81})}
+  if(t<b){const u=Math.max(0,(t-a)/(b-a)),v=u*u*(3-2*u),x=e.x0+(e.x-e.x0)*v,y=e.y0+(e.y-e.y0)*v,cao=262+20*Math.sin(Math.min(1,u*1.5)*2.1)-190*Math.max(0,u-.55)/.45,S=t<a?360*nvE(t/.3):390+80*v,r=t<a?0:Math.max(-.5,Math.min(.5,Math.cos(e.a)*.5))*Math.sin(u*3.14),vo=1+.07*Math.sin(t0*22);
+   if(t>a)for(let i=3;i>0;i--){const p=Math.max(0,u-i*.09),q=p*p*(3-2*p);anH(e,1,0,e.x0+(e.x-e.x0)*q,e.y0+(e.y-e.y0)*q-cao,S*(1-.06*i),.34-.08*i,{r,sx:vo})}
+   anH(e,t<.2?0:t<a?1:2,0,x,y-cao,S,Math.min(1,t*8),{r,sx:vo});return}
+  const u=t-b;if(u<.8)anH(e,u<.13?1:2,1,e.x,e.y+10,(u<.13?560:680)*(.75+.25*nvE(u/.1)),hgTan(u,.5,.8),{ay:.81});if(u<.6)anH(e,3,0,e.x,e.y-150-90*u,520*(1+u*.7),hgTan(u,.12,.6),{})},
+ 'cuu-tieu-loi'(e){const t=e.t,Y=Math.max(Math.min(e.y-340,e.y0-285),VIEW.y0+110),A=Math.min(1,t*4)*hgTan(t,2.35,2.9);
+  for(const [x,y,T,k] of e.bolt){const v=t-T;if(v<.4)anTia(e,v<.06?0:1,x,y+8,k?250:290,hgTan(v,.16,.4),Y+10)}
+  const u=t-1.9;if(e.z&&u<.95)anTia(e,2,e.x,e.y+6,Math.max(520,(e.y-Y)*1.38)*(.8+.2*nvE(u/.12)),hgTan(u,.6,.95),Y+10);
+  if(t<1.95)anH(e,t<.25?0:t<1.05?1:2,0,e.x+Math.sin(t0*1.3)*6,Y,(t<1.05?640:700+18*Math.sin(t0*13))*(.6+.4*nvE(t/.5)),A,{});else anH(e,3,0,e.x,Y,700+150*(t-1.95),A,{});},
+ 'van-ly-bang'(e){const t=e.t,L=[];if(t>.62&&e.nui)L.push([e.x,e.y-112,0,1.42,0,1]);for(const q of e.nui||[])if(Math.abs(q[0]-e.x)>150||q[1]>e.y)L.push(q);L.sort((a,b)=>a[1]-b[1]);
+  for(const [x,y,tr,z,fx,to] of L){const v=t-.7-tr;if(v<0)continue;const S=(to?235:250)*z;if(t<1.75)anH(e,to?v<.08?0:v<.18?1:2:v<.12||y>e.y+60?0:1,0,x,y+24,S,1,{ay:.86,fx,sy:.5+.5*nvE(v/.16)});else{const u=t-1.75;anH(e,3,0,x,y-S*.32-60*u,S*(1+u*.8),hgTan(u,.15,.75),{fx})}}
+  if(t>1.75&&t<2.75){const u=t-1.75;hgO('bang-son','bang',1,e.x,e.y+24,760*(.6+.4*nvE(u/.2)),hgTan(u,.2,.7)*.8,{ay:.88})}}});
 // vòng ấn dưới chân
 function anVong(){const S=ANS;if(!S)return;const q=S.n+Math.min(1,S.t/AN_NH),s=(150+58*q)*nvE(Math.min(1,(S.n*AN_NH+S.t)/.18));anO(anAnh('ac-nut-'+S.el),0,0,1,1,P.x,P.y,s,.55+.11*q,{})}
 {const _=drawKPGround;drawKPGround=function(){_();if(SG)return;anVong();for(const D of soVeDS())if(D.G&&D.G.M&&D.G.s[SO_I.ANS])voi(D.G,anVong)}}
