@@ -10,7 +10,7 @@ const SO_P=['name','root','law','km','lv','peak','tr','tp','perm','kp','title','
 const LK_MAX=5,LK_XA=1000,LKS=[],TU={choang:0,mien:0,nang:0,kb:null,do:0,danh:-1e9,ke:null,ve:0};let AN=false,soFN=0;
 let DU=null,SG=null;   // trận đang đánh · bóng đang được tráo vào
 // ===== tráo trạng thái =====
-const SO_V='P,ST,EQUIP,BUFF,HOT,EL,ES,ES2,E2,AIM,KAIM,EPK,KCD,KPR,KPT,KULT,KMUL,FXA,VET,vetArm,VS,DSH,TGT,BOARS,B,FORMS,TS,held,joy,floats,P8K,DQ,DP,TRX,TRB,TRP,TRS,PXF,PX_FLY,PX_TR,AO,KC,DTH,PX,PH_CD,PH_TT,PH_DTS,PN_FX,PNA,PNQ,SWD,STR,HGS,HGP,ACP,HTS,PBS';
+const SO_V='P,ST,EQUIP,BUFF,HOT,EL,ES,ES2,E2,AIM,KAIM,EPK,KCD,KPR,KPT,KULT,KMUL,FXA,VET,vetArm,VS,DSH,TGT,BOARS,B,FORMS,TS,held,joy,floats,P8K,DQ,DP,TRX,TRB,TRP,TRS,PXF,PX_FLY,PX_TR,AO,KC,DTH,PX,PH_CD,PH_TT,PH_DTS,PN_FX,PNA,PNQ,SWD,STR,HGS,HGP,ACP,HTS,PBS,LKV';
 const soLay=new Function('return ['+SO_V+']'),soDat=new Function('a','['+SO_V+']=a'),SO_I={};SO_V.split(',').forEach((k,i)=>SO_I[k]=i);
 const soKPush=KPR.push,soKPR=()=>{const a=[];a.push=soKPush;return a};
 function soSao(o,d=0){   // bản sao sâu của dữ liệu thường; ảnh, hàm và yêu thú giữ nguyên
@@ -22,7 +22,7 @@ const soTrang=P1=>{const a=soLay(),z=(k,v)=>{a[SO_I[k]]=v};z('P',P1);z('EQUIP',A
  z('VS',{proc:0,cd:0,fx:[],motes:[],trail:[],fly:[],tr:0,cine:null});z('DSH',{tr:[],on:0,gh:0});z('TGT',{b:null,t:0});z('BOARS',[]);z('FORMS',[]);z('TS',{hs:0,slow:0,shk:0,shm:0});
  z('held',{up:0,down:0,left:0,right:0});z('joy',{x:0,y:0});z('floats',[]);z('P8K',null);z('DQ',null);z('DP',null);soDo(z);return a};
 // phù, trận, phi kiếm đang bay của riêng một người
-function soDo(z){z('HGS',null);z('HTS',null);z('PBS',null);z('HGP',{k:'',t:0});z('ACP',[]);for(const k of ['TRX','TRB','PXF','PX_FLY','PX_TR','PN_FX','SWD','STR'])z(k,[]);for(const k of ['TRP','TRS','PNA','PNQ'])z(k,null);z('AO',{t:0,sw:0,p:1});z('KC',{hp:0,max:0,fl:0,t:0});z('DTH',{d:0,x:0,y:0});z('PX',{hide:0,arr:0,aoe:0});z('PH_CD',{t:0,m:1.2});z('PH_TT',0);z('PH_DTS',0)}
+function soDo(z){z('HGS',null);z('HTS',null);z('PBS',null);z('LKV',[]);z('HGP',{k:'',t:0});z('ACP',[]);for(const k of ['TRX','TRB','PXF','PX_FLY','PX_TR','PN_FX','SWD','STR'])z(k,[]);for(const k of ['TRP','TRS','PNA','PNQ'])z(k,null);z('AO',{t:0,sw:0,p:1});z('KC',{hp:0,max:0,fl:0,t:0});z('DTH',{d:0,x:0,y:0});z('PX',{hide:0,arr:0,aoe:0});z('PH_CD',{t:0,m:1.2});z('PH_TT',0);z('PH_DTS',0)}
 function voi(G,f){if(SG)return f();const s=soLay();soDat(G.s);SG=G;try{return f()}finally{G.s=soLay();soDat(s);SG=null}}
 // ===== chặn những việc không được làm khi đang diễn bóng =====
 {const _=toast;toast=function(s){if(!SG)_(s)}}{const _=syncElBar;syncElBar=function(){if(!SG)_()}}{const _=setMed;setMed=function(v){if(SG)P.med=v?1:0;else if(!(DU&&v))_(v)}}
@@ -62,7 +62,7 @@ function duSan(L){   // sửa nhân vật đang ở trong P (bản sao) cho ngan
 // ===== hồ sơ chiến đấu gửi cho người khác =====
 function soHoSo(){const p={};for(const k of SO_P)if(P[k]!==undefined)p[k]=P[k];
  p.age=Math.floor(P.age);p.prof=Object.fromEntries(Object.entries(P.prof).map(([k,v])=>[k,{on:v.on,exp:0,star:v.star}]));p.kp=Object.assign({},p.kp,{learned:Object.fromEntries(Object.entries(P.kp.learned).map(([k,v])=>[k,typeof v==='number'?Math.floor((v-1)/25)*25+1:v]))});p.tp=Object.assign({},p.tp,{learned:Object.fromEntries(Object.entries(P.tp.learned).map(([k,v])=>[k,typeof v==='number'?Math.floor(v/100)*100:v]))});
- const g=[],e=EQUIP.map((id,i)=>{const it=id&&ITEMS[id];if(!it)return null;if(!it.inst)return id;g.push({i,t:it.tpl,mk:it.gear.mk,st:it.gear.st,sb:it.gear.subs,e:it.gear.e||0,d:gDur(it.gear),b:it.gear.b||{},v:it.gear.v||'',vc:it.gear.vc||0,o:it.gear.o||0});return null});
+ const g=[],e=EQUIP.map((id,i)=>{const it=id&&ITEMS[id];if(!it)return null;if(!it.inst)return id;g.push({i,t:it.tpl,mk:it.gear.mk,st:it.gear.st,sb:it.gear.subs,e:it.gear.e||0,d:gDur(it.gear),b:it.gear.b||{},v:it.gear.v||'',vc:it.gear.vc||0,o:it.gear.o||0,lb:it.gear.lb||0});return null});
  return JSON.stringify({v:2,p,g,e})}
 const soSo=(v,a,b,d)=>typeof v==='number'&&isFinite(v)?Math.max(a,Math.min(b,v)):d;
 function soBong(uid,txt){   // dựng bóng từ hồ sơ; dữ liệu từ máy người khác nên phải lọc trước
