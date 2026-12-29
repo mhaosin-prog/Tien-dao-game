@@ -5,18 +5,19 @@ const AN_NH=.3,AN_LUC=[0,.3,.55,.78,1],AN_CD=6,AN_NT=1.2;
 const AN_MAU={hoa:'#ffe2a0',loi:'#ecd8ff',bang:'#e4faff'};   // mực chữ ấn, sáng hơn màu hệ cho dễ đọc
 let ANS=null;   // {k,d,i,id,m,el,t,n,man,day}: đang kết ấn · t: giờ trong ấn đang bắt · n: số ấn đã xong
 const AN_C={'kim-o':{chu:[8,3,7,0],R:190,rg:620},'cuu-tieu-loi':{chu:[8,9,7,5],R:230,rg:600},'van-ly-bang':{chu:[10,9,4,0],R:340,rg:0}};
-for(const d of [
- {k:'kim-o',n:'Kim Ô Phần Thiên Ấn',w:['Kim','Ô','Phần','Thiên'],el:'hoa',ic:98,cd:34,ink:'#ffe0b8',eff:'Kết bốn ấn gọi Kim Ô. Kim Ô lao tới mục tiêu, thiêu mọi kẻ trên đường bay ×120%, bổ xuống nổ ×340%, đất cháy 4 giây ×160%',desc:'Mười ngón đan vào nhau, mặt trời nhỏ liền mở mắt.'},
- {k:'cuu-tieu-loi',n:'Cửu Tiêu Thần Lôi Ấn',w:['Cửu','Tiêu','Thần','Lôi'],el:'loi',ic:99,cd:36,ink:'#e8d8ff',eff:'Kết bốn ấn gọi lôi vân bám theo mục tiêu. Tám đạo thiên lôi giáng xuống, mỗi đạo ×40%, đạo thứ chín ×300% đánh cả vùng và làm choáng',desc:'Tám đạo trước là hỏi tội, đạo thứ chín mới là hành hình.'},
- {k:'van-ly-bang',n:'Vạn Lý Băng Phong Ấn',w:['Vạn','Lý','Băng','Phong'],el:'bang',ic:100,cd:38,ink:'#d8f4ff',eff:'Kết bốn ấn đóng băng mặt đất quanh thân ×120%, băng sơn trồi lên ×200%, rồi tất cả vỡ nát ×300%. Kẻ trong vùng bị đông cứng (trừ boss)',desc:'Ấn vừa thành, vạn dặm đã không còn tiếng gió.'}]){
- const C=AN_C[d.k];d.an=1;d.hg=1;d.grade='Huyền Giai Hạ Phẩm';d.minLv=HG_LV;d.price=60000;d.T=.5;d.rg=C.rg||C.R;
+function anThem(d,C){AN_C[d.k]=C;d.an=1;
+ d.hg=1;d.grade='Huyền Giai Hạ Phẩm';d.minLv=HG_LV;d.price=60000;d.T=.5;d.rg=C.rg||C.R;
  Object.defineProperty(d,'wt',{get:()=>wType(),enumerable:true});Object.defineProperty(d,'mp',{get:hgMp,enumerable:true});const it=kpItem(d);
  it.type='Công Pháp Huyền Giai · Kết Ấn · '+EL_N[d.el];it.grp='Công Pháp · Kết Ấn';it.icon='assets/items/book-huyen.webp';it.sell=6000;
  it.sub=[['Thi triển','✋ Kết ấn, không cần vũ khí'],['Linh căn cần',EL_EM[d.el]+' '+EL_N[d.el]],['Cảnh giới cần','Trúc Cơ Trung Kỳ'],['Lĩnh ngộ tốn','🩸 '+HG_HUYET+' Tổ Huyết'],['Hồi chiêu',d.cd+' giây'],['Uy lực','620% khi đủ 4 ấn, đổi theo cảm ứng linh căn · Nhập Thể đúng hệ ×1,2'],['Số ấn 1 / 2 / 3 / 4','30% / 55% / 78% / 100%']];
  it.desc=d.desc+' Bấm một lần để kết ấn, đủ bốn ấn tự thi triển, bấm lần nữa để thi triển sớm. Trúng đòn sẽ vỡ một ấn.';
  KPX[d.k]={ev:[],fn(){},sp:()=>null,rg:d.rg};KP_EV[d.k]=[];KP_AIM[d.k]=C.rg?['pos',C.rg,C.R]:['self',C.R];HT[d.k]=1}
+for(const d of [
+ {k:'kim-o',n:'Kim Ô Phần Thiên Ấn',w:['Kim','Ô','Phần','Thiên'],el:'hoa',ic:98,cd:34,ink:'#ffe0b8',eff:'Kết bốn ấn gọi Kim Ô. Kim Ô lao tới mục tiêu, thiêu mọi kẻ trên đường bay ×120%, bổ xuống nổ ×340%, đất cháy 4 giây ×160%',desc:'Mười ngón đan vào nhau, mặt trời nhỏ liền mở mắt.'},
+ {k:'cuu-tieu-loi',n:'Cửu Tiêu Thần Lôi Ấn',w:['Cửu','Tiêu','Thần','Lôi'],el:'loi',ic:99,cd:36,ink:'#e8d8ff',eff:'Kết bốn ấn gọi lôi vân bám theo mục tiêu. Tám đạo thiên lôi giáng xuống, mỗi đạo ×40%, đạo thứ chín ×300% đánh cả vùng và làm choáng',desc:'Tám đạo trước là hỏi tội, đạo thứ chín mới là hành hình.'},
+ {k:'van-ly-bang',n:'Vạn Lý Băng Phong Ấn',w:['Vạn','Lý','Băng','Phong'],el:'bang',ic:100,cd:38,ink:'#d8f4ff',eff:'Kết bốn ấn đóng băng mặt đất quanh thân ×120%, băng sơn trồi lên ×200%, rồi tất cả vỡ nát ×300%. Kẻ trong vùng bị đông cứng (trừ boss)',desc:'Ấn vừa thành, vạn dặm đã không còn tiếng gió.'}])anThem(d,AN_C[d.k]);
 subBadgeReady(kpBooks);
-const anAnh=n=>pkAnh('assets/fx/'+n+'.webp'),anTai=k=>{const e=KPD[k].el;anAnh('ac-nut-'+e);pbKinh(AN_MAU[e]);hgI('bang-son',e);hgI('xa-nhat',e);if(k==='kim-o')ptI('qua');else if(k==='cuu-tieu-loi'){anAnh('pb-may');anAnh('loi2')}else anAnh('kpb2')};
+const anAnh=n=>pkAnh('assets/fx/'+n+'.webp');let anTai=k=>{const e=KPD[k].el;anAnh('ac-nut-'+e);pbKinh(AN_MAU[e]);hgI('bang-son',e);hgI('xa-nhat',e);if(k==='kim-o')ptI('qua');else if(k==='cuu-tieu-loi'){anAnh('pb-may');anAnh('loi2')}else anAnh('kpb2')};
 // ===== bắt đầu, vỡ ấn, thi triển =====
 function anBat(i,d,id,man){
  if(paused||P.lock||P.hvS||P.hvb||P.nhG>0||P.ko>0||P.hurt>0||P.ks||P.dash>0||FD.to||HGS||HTS||P.nhot)return;if(duKhoa()||acKhoa(3))return;if(!FIGHT()){toast('Nơi yên ổn, không cần vận Huyền Giai');return}
