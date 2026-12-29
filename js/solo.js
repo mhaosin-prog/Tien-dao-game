@@ -42,7 +42,7 @@ const duDung=id=>{const it=ITEMS[id];return !!it&&(it.phu?it.phu.k!=='don':it.tr
 {const _=usePhu;usePhu=function(id,...a){if(DU&&!SG&&(duDo()||!duDung(id)))return false;return _(id,...a)}}
 {const _=trDeploy;trDeploy=function(id,...a){if(DU&&!SG&&(duDo()||!duDung(id)))return false;return _(id,...a)}}
 {const _=skill;skill=function(){return duDo()?false:_()}}{const _=castWall;castWall=function(){if(!duDo())_()}}{const _=lcOpen;lcOpen=function(){if(!duCam('Đang so tài'))_()}}
-$('charBtn').addEventListener('pointerdown',e=>{if(DU){e.stopImmediatePropagation();e.preventDefault();duCam('Đang so tài: không mở bảng nhân vật')}},true);$('charBtn').addEventListener('click',e=>{if(DU){e.stopImmediatePropagation()}},true);
+for(const k of ['charBtn','nhanBtn']){$(k).addEventListener('pointerdown',e=>{if(DU){e.stopImmediatePropagation();e.preventDefault();duCam('Đang so tài: không mở bảng nhân vật, nhẫn trữ vật')}},true);$(k).addEventListener('click',e=>{if(DU){e.stopImmediatePropagation()}},true)}
 addEventListener('keydown',e=>{if(DU&&/^[cib]$/i.test(e.key))e.stopImmediatePropagation()},true);
 // người chơi khác nằm trong BOARS để chiêu của mình chạm được, nhưng bộ não yêu thú, lãnh thổ, bản đồ… chạy thì tạm lấy ra
 function ngCong(){if(DU||SG)return;for(const L of LKS)if(L.b.co&&!BOARS.includes(L.b))BOARS.push(L.b)}

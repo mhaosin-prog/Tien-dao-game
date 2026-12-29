@@ -1,4 +1,4 @@
-// Bảng Nhân vật: tab Nhân Vật (hình nhân vật + 6 ô trang bị) và tab Nhẫn Trữ Vật (ô vật phẩm)
+// Bảng Nhân vật (trang bị, công pháp, danh hiệu) và bảng Nhẫn Trữ Vật (nút riêng)
 const INV_CAP=100;
 const INV_CATS=[['all','Tất Cả'],['dan','Đan Dược'],['lieu','Dược Liệu'],['giong','Hạt Giống'],['trang','Trang Bị'],['cong','Công Pháp'],['phuong','Đan Phương'],['yeu','Yêu Liệu']];
 // danh mục vật phẩm; slot = ô trang bị (0-2 cột trái từ trên xuống, 3-5 cột phải)
@@ -126,10 +126,10 @@ function syncWeapon(){P.weapon=null;{const it=EQUIP[2]&&ITEMS[EQUIP[2]];if(it&&i
   $('cpChar').hidden=t!=='char';$('cpBag').hidden=t!=='bag';$('cpCong').hidden=t!=='cong';if(t==='cong')renderCong();$('cpTitle').hidden=t!=='title';if(t==='title'){renderTitles();return}
   if(t==='bag'){renderBag();grid.scrollTop=0}else{renderEquip();renderHead();renderStats()}
  }
- function open(){
+ function open(t){t=t==='bag'?'bag':'char';
   if(!started||!cp.hidden)return;
-  renderHead();
-  toastEl.style.opacity=0;cp.hidden=false;show('char');drawFig();   // luôn mở tab Nhân Vật trước
+  cp.classList.toggle('nhan',t==='bag');cp.querySelector('.cpbox').setAttribute('aria-label',t==='bag'?'Nhẫn trữ vật':'Nhân vật');renderHead();
+  toastEl.style.opacity=0;cp.hidden=false;show(t);drawFig();   // Nhẫn Trữ Vật có nút riêng, dùng chung khung bảng nhưng tách khỏi các tab Nhân Vật
  }
  function renderHead(){
   $('cpName').textContent=P.name||'Vô Danh';$('cpRealm').textContent=realmName();
@@ -157,14 +157,14 @@ function syncWeapon(){P.weapon=null;{const it=EQUIP[2]&&ITEMS[EQUIP[2]];if(it&&i
  document.body.appendChild(stFull);
  $('stFullX').addEventListener('click',()=>{stFull.hidden=true});stFull.addEventListener('pointerdown',e=>{if(e.target===stFull)stFull.hidden=true});
  function close(){if(cp.hidden)return;closeInfo();stFull.hidden=true;cp.hidden=true;cancelAnimationFrame(anim)}
- tapBtn($('charBtn'),open);
+ tapBtn($('charBtn'),()=>open());tapBtn($('nhanBtn'),()=>open('bag'));tapBtn($('theBtn'),()=>{if(started)toast('Luyện Thể đang được biên soạn, sẽ mở sau')});
  $('cpClose').addEventListener('click',close);
  $('iClose').addEventListener('click',closeInfo);$('iX').addEventListener('click',closeInfo);
  $('iAct').addEventListener('click',doAct);
  info.addEventListener('pointerdown',e=>{if(e.target===info)closeInfo()});
  cp.addEventListener('pointerdown',e=>{if(e.target===cp)close()});   // chạm ra ngoài bảng để đóng
  document.querySelectorAll('#cp .cpt').forEach(b=>b.addEventListener('click',()=>show(b.dataset.tab)));
- addEventListener('keydown',e=>{if((e.key==='c'||e.key==='C')&&!e.repeat){cp.hidden?open():close()}else if(e.key==='Escape'){if(!info.hidden)closeInfo();else close()}});
+ addEventListener('keydown',e=>{if((e.key==='c'||e.key==='C')&&!e.repeat){cp.hidden?open():close()}else if((e.key==='b'||e.key==='B')&&!e.repeat&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){cp.hidden?open('bag'):close()}else if(e.key==='Escape'){if(!info.hidden)closeInfo();else close()}});
  window.charPanel={open,close,refresh:()=>{if(!cp.hidden){tab==='bag'?renderBag():renderEquip()}}};
 })();
 

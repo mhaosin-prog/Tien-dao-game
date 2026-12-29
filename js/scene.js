@@ -32,7 +32,7 @@ const CTXE=document.getElementById('ctxB');
 function drawHUD2(){
  // giữa trên màn hình, xếp chồng cho khỏi đè nhau: khung mục tiêu → thông báo / tên vùng → linh khí. Đang có thông báo thì tên vùng xuống dưới chân nhân vật, linh khí chờ thông báo tắt
  const tg=tgtOn()?tgtBox(TGT.b).y+41:0,ty=tg?tg+6:76,on=toastOn();if(toastEl._y!==ty){toastEl._y=ty;toastEl.style.top=ty+'px'}setCls(CTXE,'low',tg);
- {const r=CTX_R(),A=gdTrai()+6,L=r.width?Math.round((A+r.left-8)/2):0,k=L?L+'px':'50%';if(toastEl._x!==k){toastEl._x=k;toastEl.style.left=k;toastEl.style.width=L?'max-content':'';toastEl.style.maxWidth=L?Math.max(200,r.left-8-A)+'px':''}}   // có nút ngữ cảnh: thông báo nằm gọn giữa biểu tượng đan và nút, không che nút
+ {const r=CTX_R(),A=gdTrai()+6,L=r.width?Math.round((A+r.left-8)/2):0,M=L?Math.max(200,r.left-8-A):gdNgang()?Math.max(230,Math.min(420,VW-2*gdBuf()[0]-10)):0,k=L?L+'px':'50%';if(toastEl._x!==k+M){toastEl._x=k+M;toastEl.style.left=k;toastEl.style.width=M?'max-content':'';toastEl.style.maxWidth=M?M+'px':''}}   // có nút ngữ cảnh: thông báo nằm gọn giữa biểu tượng đan và nút, không che nút
  if(banner.t>0){const y=on?VH-108:tg?tg+5:52;ctx.globalAlpha=Math.max(0,Math.min(1,banner.t,3-banner.t));ctx.font='700 15.5px '+GD_F;ctx.textAlign='center';
   const w=ctx.measureText(banner.s).width+34,r=CTX_R();let x=VW/2;if(r.width&&y<r.bottom&&x+w/2>r.left-8)x=Math.max(w/2+(y<138?gdTrai():8),r.left-12-w/2);gdBang(x-w/2,y,w,28);   // né các nút ngữ cảnh bên phải
   ctx.fillStyle='#fff0c4';ctx.fillText(banner.s,x,y+19.4);ctx.globalAlpha=1}

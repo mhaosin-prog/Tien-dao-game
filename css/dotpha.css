@@ -10,7 +10,7 @@
 #dkpK .dkpb{display:block;width:min(420px,100%);text-align:center;animation:soNay2 .45s ease-out}#dkpK h2{font-size:25px}#dkpK.no h2{color:#ff9a86}#dkpK td{text-align:left}#dkpK td:nth-child(n+2){text-align:right}#dkpK .nho{margin-top:7px;font-size:12px;color:#a9c0b8}
 @keyframes soNay2{0%{transform:scale(1.12);opacity:0}100%{transform:none;opacity:1}}
 #dkpY{position:fixed;left:50%;bottom:calc(74px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:5;pointer-events:none;padding:3px 11px;border-radius:12px;background:rgba(60,8,8,.72);color:#ffcabc;font-size:12px;white-space:nowrap}
-body.dotpha .acts,body.dotpha #joy,body.dotpha #atk,body.dotpha #dash,body.dotpha #run,body.dotpha #med,body.dotpha #elBar,body.dotpha #qsBar,body.dotpha #ctxB,body.dotpha #charBtn,body.dotpha #lcBtn,body.dotpha #rootBtn,body.tamma #mmBox,body.tamma #mm{visibility:hidden!important;pointer-events:none!important}
+body.dotpha .acts,body.dotpha #joy,body.dotpha #atk,body.dotpha #dash,body.dotpha #run,body.dotpha #med,body.dotpha #elBar,body.dotpha #qsBar,body.dotpha #ctxB,body.dotpha #charBtn,body.dotpha #lcBtn,body.dotpha #nhanBtn,body.dotpha #theBtn,body.dotpha #rootBtn,body.tamma #mmBox,body.tamma #mm{visibility:hidden!important;pointer-events:none!important}
 #dkpBtn b{color:#fff3b0}
 @media(prefers-reduced-motion:reduce){#dkpK .dkpb{animation:none}}
 

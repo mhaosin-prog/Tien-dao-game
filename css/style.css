@@ -811,9 +811,9 @@ body:not(.playing) #qsBar,body.rootlock #qsBar{display:none}
 #dash.cancel{box-shadow:0 0 0 3px #ff7a6a,0 0 14px #ff5a4a;filter:none}
 
 /* ===== bảng Linh Căn · Kinh Mạch ===== */
-#lcBtn{position:fixed;left:calc(110px + env(safe-area-inset-left,0px));top:calc(82px + env(safe-area-inset-top,0px));width:54px;height:54px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0;font-size:9px;font-weight:600;cursor:pointer}
+#lcBtn,#nhanBtn,#theBtn{position:fixed;left:calc(110px + env(safe-area-inset-left,0px));top:calc(82px + env(safe-area-inset-top,0px));width:54px;height:54px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0;font-size:9px;font-weight:600;cursor:pointer}
 #lcBtn svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-body:not(.playing) #lcBtn,body.rootlock #lcBtn{display:none}
+:is(body:not(.playing),body.rootlock) :is(#lcBtn,#nhanBtn,#theBtn){display:none}
 #cpRoot{cursor:pointer}
 #lcP{position:fixed;inset:0;z-index:35;display:flex;align-items:center;justify-content:center;background:rgba(5,10,11,.74);padding:8px calc(8px + env(safe-area-inset-right,0px)) 8px calc(8px + env(safe-area-inset-left,0px))}
 #lcP[hidden]{display:none}
@@ -994,3 +994,4 @@ body:not(.playing) #lcBtn,body.rootlock #lcBtn{display:none}
 .ks .th{position:absolute;right:-3px;bottom:-3px;min-width:20px;height:20px;border-radius:10px;background:#c22a4a;color:#fff;font:800 13px/20px system-ui;text-align:center;box-shadow:0 0 0 2px #ffe08a;z-index:6;pointer-events:none}.ks .th[hidden]{display:none}
 :is(#tpPick,#bdPick) .tpnut{display:flex;flex-direction:column;gap:5px;flex:none}:is(#tpPick,#bdPick) small.cy{color:#d8b8ff}
 #cpCong .cgleft{gap:1px;justify-content:space-evenly}#cpCong .cgleft .cgbig{width:62px;height:62px;flex:none}#cpCong .cgleft .cgt{margin:0;line-height:1.15}#cpCong .cgleft .cgt2{margin-top:2px}#cpCong .cgleft .cgnote{line-height:1.2}#cpCong .cgleft .cgeq{gap:2px}#cpCong .cgleft .cgeq .cgslot{width:38px;height:38px}
+#cp:not(.nhan) .cpt[data-tab=bag],#cp.nhan .cpt:not([data-tab=bag]){display:none}#cp.nhan .cpt[data-tab=bag]{pointer-events:none}

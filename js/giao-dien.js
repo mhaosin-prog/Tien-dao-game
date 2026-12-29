@@ -1,7 +1,7 @@
 // Giao diện ngọc bích viền vàng. Mỗi mảnh là một ảnh nền trong suốt ở assets/ui/a (xuất từ tools ngoài): muốn đổi hình chỉ cần thay ảnh cùng khung, mã không phải sửa.
 // Nút, ô, bản đồ nhỏ, cần điều khiển là thẻ HTML, hình nền đặt trong css/giao-dien.css qua biến --gd-*. Thanh trạng thái và khung mục tiêu vẽ trên canvas ở đây.
 // Toạ độ khung trạng thái tính theo bản thiết kế: ảnh đại diện tâm (57,47), ống Sinh Lực bắt đầu (80,34), ống Linh Khí (84,53.4), hạt Thể Lực hàng y = 73.8.
-const GD_ART=['danh','phong','chay','thien','caidat','toan','the-nv','the-lc','ngoc','vong-cp','vong-h','o-nhanh','vong-can','khung-bd','bang','ban-h','khung','nut','nut2','muc','o-do','dong'];
+const GD_ART=['danh','phong','chay','thien','caidat','toan','the-nv','the-lc','the-nhan','the-lt','ngoc','vong-cp','vong-h','o-nhanh','vong-can','khung-bd','bang','ban-h','khung','nut','nut2','muc','o-do','dong'];
 document.documentElement.style.setProperty('--gd-nen','url("'+new URL(withVer('assets/ui/menu-nen.webp'),document.baseURI).href+'")');
 for(const n of GD_ART){const p='ui/a/'+n+'.webp';loadImg(p);document.documentElement.style.setProperty('--gd-'+n,'url("'+new URL(withVer('assets/'+p),document.baseURI).href+'")')}
 const GD_TT=loadImg('ui/a/khung-tt.webp'),GD_MT=loadImg('ui/a/khung-mt.webp'),GD_F='"Lora TT",Georgia,serif';
@@ -10,7 +10,7 @@ let gdFv=0;if(document.fonts)document.fonts.load('700 12px "Lora TT"','Luyện K
 let gdSalV=0,gdSalT=-9;const gdSal=()=>{if(t0-gdSalT>1||t0<gdSalT){gdSalT=t0;gdSalV=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--sal'))||0}return gdSalV};
 const gdNgang=()=>VW>VH,gdTL=()=>gdNgang()?Math.max(.78,Math.min(.88,(VW-376)/292)):Math.max(.55,Math.min(1,(VW-172)/278)),gdOx=()=>gdNgang()?8+gdSal():-14;
 const gdPhai=()=>gdOx()+292*gdTL();   // mép phải khung trạng thái
-const gdThap=()=>VH<=330,gdBuf=()=>[gdSal()+(gdThap()?134:138),gdNgang()?gdThap()?86:89:Math.round(100*gdTL())+4];   // chỗ đặt biểu tượng đan: bên phải hai lệnh bài
+const gdThap=()=>VH<=330,gdBuf=()=>[(gdNgang()?gdSal()+(gdThap()?224:238):222),gdNgang()?gdThap()?86:89:Math.round(100*gdTL())+4];   // chỗ đặt biểu tượng đan: bên phải bốn lệnh bài
 const gdTrai=()=>gdBuf()[0]+(Object.keys(BUFF).length?72:0);   // mép trái của khoảng trống giữa màn hình, ngang tầm hai lệnh bài
 // ===== ống Sinh Lực / Linh Khí: dải màu có vân nước, trôi chậm =====
 const GD_MAU={hp:[['#ffb39c',0],['#f4503f',.22],['#bb1a1f',.65],['#6d0a12',1]],mp:[['#d0f7ff',0],['#53bdf8',.22],['#1f66cc',.65],['#0f2c6c',1]]},GD_DAI={};
