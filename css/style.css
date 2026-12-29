@@ -206,7 +206,7 @@ body.rootlock #joy,body.rootlock .acts,body.rootlock #charBtn{display:none}
 #shop .iname{color:#ffe08a;font-weight:800;font-size:15px;line-height:1.15}
 #shop .igrade{color:var(--jade);font-size:11px;margin-top:2px}
 #shop .imain{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:4px 8px;border:1px solid rgba(217,180,90,.6);border-radius:8px;background:rgba(217,180,90,.08);font-size:11.5px}
-#shop .imain b{color:#ffe08a;font-size:14px;white-space:nowrap}
+#shop .imain b{color:#ffe08a;font-size:14px}#shop .imain span{flex:none}#shop .imain.dai{align-items:flex-start;flex-direction:column;gap:1px}#shop .imain.dai b{font-size:11.5px;font-weight:600;line-height:1.35}
 #shop .idesc{flex:1;min-height:0;overflow-y:auto;font-size:11px;line-height:1.4;color:rgba(230,242,239,.75)}
 #shop .shhave{font-size:11px;color:var(--jade)}
 #shop .shq{display:flex;align-items:center;gap:5px}

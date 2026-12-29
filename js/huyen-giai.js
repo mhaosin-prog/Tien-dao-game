@@ -22,7 +22,7 @@ const hgE=()=>{if(HGS&&HGS.E0)return HGS.E0;const n=NH&&NH.t>=NT_LE?NH:null;retu
   KPX[d.k]={ev:[],fn(){},sp:()=>null,rg:HG_TAM};KP_EV[d.k]=[];KP_AIM[d.k]=['pos',HG_TAM,HG_R[d.k]]}
  const _m=makeKBook;makeKBook=function(d){if(!d.hg||!HB.naturalWidth)return _m(d);const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');g.drawImage(HB,0,0,256,256);g.save();g.translate(152,82);g.rotate(-.26);g.textAlign='center';g.textBaseline='middle';g.fillStyle='#1c0f30';g.font='bold 19px "Noto Serif","Times New Roman",serif';d.w.forEach((w,i)=>g.fillText(w,0,(i-1.5)*21));g.restore();drawSubBadge(g,d.grade);return c};
  if(HB.complete&&HB.naturalWidth)subBadgeReady(kpBooks);else HB.addEventListener('load',()=>subBadgeReady(kpBooks),{once:true})}
-{const _l=learnKP;learnKP=function(id){const d=ITEMS[id]&&ITEMS[id].def;if(!d||!d.hg)return _l(id);if(id in P.kp.learned)return _l(id);const can=d.huyet||HG_HUYET;
+{const _l=learnKP;learnKP=function(id){const d=ITEMS[id]&&ITEMS[id].def;if(!d||!d.hg)return _l(id);if(id in P.kp.learned)return _l(id);const can=cpFree()?0:d.huyet||HG_HUYET;
  if(P.lv<d.minLv){toast(d.n+' cần Trúc Cơ '+(d.hg===2?'Hậu':'Trung')+' Kỳ mới lĩnh ngộ được');return false}if(invN('to-huyet')<can){toast('Lĩnh ngộ '+d.n+' cần '+can+' Tổ Huyết, đang có '+invN('to-huyet'));return false}
  const lv=d.minLv;d.minLv=0;let ok;try{ok=_l(id)}finally{d.minLv=lv}if(ok){invTake('to-huyet',can);banner.s='Huyền Giai · '+d.n;banner.t=3.2;shake(6,.5)}return ok}}
 // sách: yêu thú phản tổ chết mới rơi (Hậu Kỳ 20%, Đỉnh Phong 35%; chưa có bộ nào thì gấp đôi)
