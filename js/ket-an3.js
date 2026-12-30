@@ -3,6 +3,7 @@
 //  Mỗi ấn sau: Công +1/7 sát thương · Khống vùng rộng +15%, choáng +0,35 giây · Hộ hồi 8% Sinh Lực và 15% Linh Thuẫn
 //  Tuyệt kỹ: Công ×3 = 900% · Khống ×3 thêm 15% sát thương · Hộ ×3 kéo dài 12 giây (750%)
 const AN3_NH=.26,AN3_CHO=6,AN3_N={c:'Công',k:'Khống',h:'Hộ'},AN3_CHU={c:7,k:4,h:3},AN3_DANG={c:1,k:2,h:0},AN3_R={c:170,k:280,h:0},AN3_TAM={c:620,k:560,h:0};
+const AN3_HE={};   // hình riêng từng hệ: {vc,vk,vh: vẽ trên · gc,gk,gh: vẽ dưới đất}, xem ket-an4.js
 const AN3_TEN={loi:{c:'Thiên Phạt',k:'Lôi Ngục',h:'Lôi Lân Hộ Pháp',ccc:'Cửu Thiên Lôi Phạt',kkk:'Vạn Lôi Thiên Lao',hhh:'Lôi Lân Vương Giáng Thế'}};
 const an3Ten=(el,s)=>{const T=AN3_TEN[el];return T[s]||T[s[0]]},an3Dem=(s,k)=>[...s.slice(1)].filter(q=>q===k).length;
 const an3Luc=s=>(1+an3Dem(s,'c')/7)*(s==='kkk'?1.15:1);
@@ -33,7 +34,7 @@ function an3Tung(){const S=ANS,s=S.chon,f=s[0],T=AN3_TAM[f],nt=NH&&NH.t>=NT_LE&&
  KCD[S.k]=ADM&&ADM.cd?0:S.d.cd*(kpStage(S.id)===4?.85:1);kpAddExp(S.id,6*ngoF());if(coDich())duGui('hn',S.k,s.length,soR(P.x),soR(P.y),soR(x),soR(y),nt,b&&b.ng?1:0,s);
  const h=an3Dem(s,'h');if(h){P.hp=Math.min(ST.hp,P.hp+ST.hp*.08*h);if(khCo())P.kh=Math.min(khMax(),(P.kh||0)+khMax()*.15*h)}
  hgTen(an3Ten(S.el,s),[...s].map(q=>AN3_N[q]).join(' · ')+(s[2]&&s[0]===s[1]&&s[1]===s[2]?' · Tuyệt kỹ':''),HG_C[S.el]);ANS=null;an3Sinh(S.k,s,P.x,P.y,x,y,nt,b)}
-function an3Sinh(k,s,x0,y0,x,y,nt,tg){const el=KPD[k].el,f=s[0],nk=an3Dem(s,'k'),a=Math.atan2(y-y0,x-x0),e={k:'hg',hk:k,ht:1,th:0,t:0,x,y,x0,y0,a,E:[el,''],s,tk:s==='ccc'||s==='kkk'||s==='hhh',m:an3Luc(s)*elPow(el)*(nt?AN_NT:1),R:AN3_R[f]*(1+.15*nk),nk,tu:1,tg,n:{},hits:new Map(),step:AN3_STEP[f],draw:AN3_VE[f],g:AN3_DAT[f],q:Math.random(),bolt:[]};
+function an3Sinh(k,s,x0,y0,x,y,nt,tg){const el=KPD[k].el,f=s[0],nk=an3Dem(s,'k'),a=Math.atan2(y-y0,x-x0),e={k:'hg',hk:k,ht:1,th:0,t:0,x,y,x0,y0,a,E:[el,''],s,tk:s==='ccc'||s==='kkk'||s==='hhh',m:an3Luc(s)*elPow(el)*(nt?AN_NT:1),R:AN3_R[f]*(1+.15*nk),nk,tu:1,tg,n:{},hits:new Map(),step:AN3_STEP[f],draw:(AN3_HE[el]||{})['v'+f]||AN3_VE[f],g:(AN3_HE[el]||{})['g'+f]||AN3_DAT[f],q:Math.random(),bolt:[]};
  if(SG)SG.nh=k;if(f!=='h')P.dir=hg2Huong(a);if(f==='h')for(let i=KPR.length-1;i>=0;i--)if(KPR[i].hk===k&&KPR[i].s&&KPR[i].s[0]==='h')KPR.splice(i,1);
  KPR.push(e);e.km=kpDmgMul(k);e.kbs=1;HGP={k,t:.5,q:{k:'f-an1',t:0,T:1}};SFX.play('perfect');SFX.play('voidOpen');shake(7,.4);kpWave(x0,y0-50,270,HG_C[el],{lw:15});kpWave(x0,y0-50,150,'#ffffff',{lw:8});kpBurst(hgHat(el),x0,y0-70,38,480,{r:70})}
 // bóng của đối thủ
@@ -42,16 +43,17 @@ function an3Sinh(k,s,x0,y0,x,y,nt,tg){const el=KPD[k].el,f=s[0],nk=an3Dem(s,'k')
  const s=e[9],N=i=>soSo(e[i],-1e5,1e5,0);if(typeof s!=='string'||!/^[ckh]{1,3}$/.test(s))return;P.ks=null;P.atk=P.dash=0;anTai(d.k);ANS=null;const b=e[8]&&!AN?BOARS.find(b=>b.st!=='dead'):null;an3Sinh(d.k,s,N(3),N(4),b?b.x:N(5),b?b.y:N(6),e[7]?1:0,b)}}
 // ===== luật =====
 const an3Gan=(x,y,T)=>{if(TGT.b&&TGT.b.st!=='dead'&&BOARS.includes(TGT.b)&&!TGT.b.hid&&Math.hypot(TGT.b.x-x,TGT.b.y-y)<T)return TGT.b;let r=null,m=T;each(b=>{if(b.hid)return;const d=Math.hypot(b.x-x,b.y-y);if(d<m){m=d;r=b}});return r};
+const an3Lech=(e,i)=>[Math.sin(i*2.4+e.q*6)*38,Math.cos(i*1.7+e.q*9)*18],an3Nhip=e=>e.tk?[9,.16]:[5,.22];   // chỗ rơi và nhịp của từng đòn nhỏ nhánh Công
 const AN3_STEP={
  c(e,dt){const n=e.tk?9:5,B=.5+(n-1)*(e.tk?.16:.22),K=B+.55;e.K=K;anBam(e,dt,K-.15);
-  for(let i=0;i<n;i++)hgLan(e,'l'+i,.5+i*(e.tk?.16:.22),()=>{hgNo(e,e.x,e.y,95,4/n,{kb:3});e.bolt.push([e.x+RA(-34,34),e.y+RA(-18,18),e.t,i%2]);shake(4,.14);SFX.play('hitH');kpBurst('dien',e.x,e.y-20,10,420,{r:46});tcCrk(e.x+RA(-40,40),e.y+RA(-26,26),70)});
+  for(let i=0;i<n;i++)hgLan(e,'l'+i,.5+i*(e.tk?.16:.22),()=>{hgNo(e,e.x,e.y,95,4/n,{kb:3});{const [lx,ly]=an3Lech(e,i);e.bolt.push([e.x+lx,e.y+ly,e.t,i%2])};shake(4,.14);SFX.play('hitH');kpBurst(hgHat(e.E[0]),e.x,e.y-20,10,420,{r:46});tcCrk(e.x+RA(-40,40),e.y+RA(-26,26),70)});
   hgLan(e,'n',K,()=>{hgNo(e,e.x,e.y,e.R,3,{to:1,kb:24,stun:.5+.35*e.nk});hgChan(e,e.tk?340:290,e.tk?22:17)});return e.t<K+3},
  k(e,dt){anBam(e,dt,.3);const R=e.R;e.K=3.75;if(e.t>.4&&e.t<e.K)each(b=>{if(b.boss||b.ta||b.ng||b.st==='tk')return;const dx=e.x-b.x,dy=e.y-b.y,D=Math.hypot(dx,dy);if(D<R*1.1&&D>70){const ox=b.x,oy=b.y,v=(e.tk?130:75)*dt/D;b.x+=dx*v;b.y+=dy*v;resolve(b,ox,oy,1)}});
   for(let i=0;i<8;i++)hgLan(e,'t'+i,.45+i*.4,()=>{hgNo(e,e.x,e.y,R,.45,{kb:0,stun:SG?.12:.42});kpWave(e.x,e.y-4,R*1.05,HG_C[e.E[0]],{lw:8,L:.4});shake(3,.15);SFX.play('hitH');const g=i*2.4,r=R*(.2+.09*i);e.bolt.push([e.x+Math.cos(g)*r,e.y+Math.sin(g)*r*.68,e.t,i%2])});
   hgLan(e,'n',e.K,()=>{hgNo(e,e.x,e.y,R,1.6,{to:1,kb:18,stun:.5+.35*e.nk});hgChan(e,R*1.05,15)});return e.t<e.K+2.6},
  h(e,dt){if(P.ko>0||!FIGHT())return false;const D=e.tk?12:8,n=e.tk?15:10;e.D=D;const q=Math.min(1,dt*6),v=V[P.dir]||[0,1],sx=v[0]>0?-1:v[0]<0?1:e.ben||1;e.ben=sx;if(e.hx===undefined){e.hx=P.x+sx*(e.tk?150:118);e.hy=P.y-14}e.hx+=(P.x+sx*(e.tk?150:118)-e.hx)*q;e.hy+=(P.y-14-e.hy)*q;e.x=P.x;e.y=P.y;
   if(e.c===undefined){e.c=0;e.cho=.7}e.cho-=dt;if(e.c<n&&e.cho<=0){const b=an3Gan(P.x,P.y,520);if(b){e.c++;e.cho=.78;e.danh={t:e.t,x0:e.hx,y0:e.hy,b,x:b.x,y:b.y}}else e.cho=.15}
-  const A=e.danh;if(A&&!A.xong){if(A.b.st!=='dead'){A.x=A.b.x;A.y=A.b.y}if(e.t-A.t>=.22){A.xong=1;if(hgNo(e,A.x,A.y,90,.5,{kb:8,stun:.1+.1*e.nk})&&!SG&&khCo())P.kh=Math.min(khMax(),(P.kh||0)+khMax()*.02);e.bolt=[[A.x,A.y,e.t,1]];shake(4,.15);SFX.play('hitH');kpBurst('dien',A.x,A.y-30,12,420,{r:50});tcCrk(A.x,A.y,65)}}
+  const A=e.danh;if(A&&!A.xong){if(A.b.st!=='dead'){A.x=A.b.x;A.y=A.b.y}if(e.t-A.t>=.22){A.xong=1;if(hgNo(e,A.x,A.y,90,.5,{kb:8,stun:.1+.1*e.nk})&&!SG&&khCo())P.kh=Math.min(khMax(),(P.kh||0)+khMax()*.02);e.bolt=[[A.x,A.y,e.t,1]];shake(4,.15);SFX.play('hitH');kpBurst(hgHat(e.E[0]),A.x,A.y-30,12,420,{r:50});tcCrk(A.x,A.y,65)}}
   return e.t<D+.5}};
 // ===== vẽ (hệ Lôi) =====
 const AN3_DAT={
@@ -68,9 +70,12 @@ const AN3_VE={
   for(const [x,y,v,i,k] of L){if(i<0){anTia(e,t-v<.06?0:1,x,y+8,250,hgTan(t-v,.16,.42),y-320)}else anO(anAnh('an-loi-nguc'),v<.09?0:v<.3?1:u<0?2:3,0,4,2,x,y+18,(e.tk?300:265)*(.8+.2*nvE(v/.2)),Math.min(1,v*8)*hgTan(u,.12,.5),{ay:.9,fx:i%2,sy:v<.09?1:.45+.55*nvE((v-.09)/.2)})}
   {const S=(e.tk?380:320)*nvE(t/.5),y=e.y-165-8*Math.sin(t*3);if(u<0)anO(anAnh('an-loi-nguc'),t<.3?0:t<.9?1:2,1,4,2,e.x,y,S*(1+.05*Math.sin(t0*9)+Math.max(0,u+.5)*.35),Math.min(1,t*4),{});else if(u<.6)anO(anAnh('an-loi-nguc'),3,1,4,2,e.x,y,S*(1.2+u*1.3),hgTan(u,.15,.6),{})}
   if(u>=0&&u<.95){anTia(e,2,e.x,e.y+8,R*2.1*(.8+.2*nvE(u/.12)),hgTan(u,.55,.95),e.y-R*1.55);hgO('bang-son',e.E[0],1,e.x,e.y+22,R*2.2*(.6+.4*nvE(u/.2)),hgTan(u,.35,.8)*.8,{ay:.88})}},
- h(e){const t=e.t,D=e.D||8,im=anAnh('an-loi-lan'),A=Math.min(1,t*3)*hgTan(t,D,D+.5),S=(e.tk?330:245)*nvE(t/.35),q=e.danh,w=q?t-q.t:9;for(const [x,y,T] of e.bolt){const v=t-T;if(v<.6){if(v<.42)anTia(e,v<.06?0:1,x,y+8,e.tk?300:260,hgTan(v,.16,.42),y-262);anH(e,v<.3?1:3,0,x,y-262,(e.tk?250:210)*nvE(Math.min(1,v*8+.4)),hgTan(v,.3,.6),{})}}
+ h(e){const t=e.t;for(const [x,y,T] of e.bolt){const v=t-T;if(v<.6){if(v<.42)anTia(e,v<.06?0:1,x,y+8,e.tk?300:260,hgTan(v,.16,.42),y-262);anH(e,v<.3?1:3,0,x,y-262,(e.tk?250:210)*nvE(Math.min(1,v*8+.4)),hgTan(v,.3,.6),{})}}
+  an3Thu(e,'an-loi-lan')}};
+// linh thú của nhánh Hộ, dùng chung cho mọi hệ. o.bay: độ cao khi bay (hàng 0 là vòng vỗ cánh)
+function an3Thu(e,ten,o={}){const t=e.t,D=e.D||8,im=anAnh(ten),A=Math.min(1,t*3)*hgTan(t,D,D+.5),S=(e.tk?330:245)*nvE(t/.35)*(o.z||1),q=e.danh,w=q?t-q.t:9;
   // hiện ra gầm một tiếng, đứng hoặc bước theo chủ; đánh: thu mình, phóng, giáng móng, nhảy lùi về
-  let x=e.hx||P.x,y=e.hy||P.y,r=0,c=P.moving?2+(t0*6|0)%2:(t0*2.2|0)%2,fx=e.ben>0?0:1,cao=0;if(t<.65){r=1;c=3}
+  let x=e.hx||P.x,y=e.hy||P.y,r=0,c=o.bay?(t0*(P.moving?11:8)|0)%4:P.moving?2+(t0*6|0)%2:(t0*2.2|0)%2,fx=e.ben>0?0:1,cao=0;if(t<.65){r=1;c=3}
   if(w<.22){const u=w/.22,v=u*u;x=q.x0+(q.x-q.x0)*v;y=q.y0+(q.y-q.y0)*v;r=1;c=u<.3?0:1;cao=50*Math.sin(u*3.14);fx=q.x<q.x0}else if(w<.36){x=q.x+(q.x<q.x0?46:-46);y=q.y+4;r=1;c=2;fx=q.x<q.x0}else if(w<.62){const u=(w-.36)/.26,v=1-(1-u)**2,X=q.x+(q.x<q.x0?46:-46);x=X+(x-X)*v;y=q.y+(y-q.y)*v;r=1;c=1;cao=66*Math.sin(u*3.14);fx=q.x>q.x0}
-  if(t>D)c=r?c:0;ctx.save();ctx.globalAlpha=.3*A;ctx.fillStyle='#0a0618';ctx.beginPath();ctx.ellipse(x,y+12,S*.3,S*.075,0,0,7);ctx.fill();ctx.restore();
-  if(w<.22&&c===1)for(let j=2;j;j--)anO(im,1,1,4,2,x-(q.x-q.x0)*.13*j,y-(q.y-q.y0)*.13*j+16-cao,S,A*.3/j,{ay:.87,fx});anO(im,c,r,4,2,x,y+16-cao,S,A,{ay:.87,fx})}};
+  if(t>D)c=r?c:0;const B=o.bay?o.bay+7*Math.sin(t0*3.2):0,ay=o.bay?.5:.87;if(o.bay&&w>=.12&&w<.36)cao-=o.bay*.55;cao+=B;ctx.save();ctx.globalAlpha=.3*A;ctx.fillStyle='#0a0618';ctx.beginPath();ctx.ellipse(x,y+12,S*(o.bay?.2:.3),S*(o.bay?.05:.075),0,0,7);ctx.fill();ctx.restore();
+  if(w<.22&&c===1)for(let j=2;j;j--)anO(im,1,1,4,2,x-(q.x-q.x0)*.13*j,y-(q.y-q.y0)*.13*j+16-cao,S,A*.3/j,{ay,fx});anO(im,c,r,4,2,x,y+16-cao,S,A,{ay,fx})}
