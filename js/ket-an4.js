@@ -14,16 +14,16 @@ function an4Roi(e,ve){const t=e.t,[n,g]=an3Nhip(e),Y=an4Y(e,300),L=e.tk?78:104;f
 // nhánh Khống: trụ vây quanh và vật ở giữa, xếp theo chiều sâu
 function an4Vay(e,tru,giua,nhip){const t=e.t,u=t-(e.K||3.75),R=e.R,n=e.tk?10:8,L=[[e.x,e.y+26,0,-2]];if(u<.5)for(let i=0;i<n;i++){const g=i/n*TAU-1.57,v=t-.1-i*.05;if(v>0)L.push([e.x+Math.cos(g)*R,e.y+Math.sin(g)*R*.68,v,i])}for(const q of e.bolt)if(t-q[2]<.5)L.push([q[0],q[1],t-q[2],-1]);L.sort((a,b)=>a[1]-b[1]);
  for(const [x,y,v,i] of L)if(i===-2)giua(t,u);else if(i<0)nhip(x,y,v);else an4(tru,v<.09?0:v<.3?1:u<0?2:3,1,x,y+16,(e.tk?300:265)*(.8+.2*nvE(v/.2)),Math.min(1,v*8)*hgTan(u,.12,.5),{ay:.86,fx:i%2,sy:v<.09?1:.45+.55*nvE((v-.09)/.2)})}
-const an4Vong=(e,n,no,ay)=>{const u=e.t-(e.K||9),A=Math.min(1,e.t*4)*hgTan(u,0,.3),S=e.R*2.35;if(A>0){anO(anAnh('ac-nut-'+e.E[0]),0,0,1,1,e.x,e.y,S*1.08*nvE(e.t/.35),A*.8,{});an4(n,0,1,e.x,e.y,S*1.22*nvE(e.t/.5),A*.85,{ay:.825})}if(u>.3)an4(no,3,1,e.x,e.y+acSau(e.x,e.y),e.R*2.3,Math.min(1,(u-.3)*4)*hgTan(u,1.6,2.5),{ay})};
+const an4Vong=(e,n,no,ay,vg)=>{const u=e.t-(e.K||9),A=Math.min(1,e.t*4)*hgTan(u,0,.3),S=e.R*2.35;if(A>0){anO(anAnh('ac-nut-'+e.E[0]),0,0,1,1,e.x,e.y,S*1.08*nvE(e.t/.35),A*.8,{});an4(n,0,1,e.x,e.y,S*1.22*nvE(e.t/.5),A*.85,{ay:vg||.825})}if(u>.3)an4(no,3,1,e.x,e.y+acSau(e.x,e.y),e.R*2.3,Math.min(1,(u-.3)*4)*hgTan(u,1.6,2.5),{ay})};
 // khuôn A (vật tròn rơi, giữa là lò / xoáy): d ảnh Công, l ảnh Khống, p ảnh Hộ, o {day: đáy vật rơi, no: đáy khung vỡ, thu: thông số linh thú}
 const an4A=(d,l,p,o={})=>({
  gc(e){const u=e.t-(e.K||9);if(u<.1)an4(d,0,1,e.x,e.y,(e.tk?600:500)*nvE(e.t/.35),Math.min(1,e.t*4)*(.9+.1*Math.sin(t0*12)),{ay:.78});if(u>.4)an4(d,3,1,e.x,e.y+acSau(e.x,e.y),e.tk?760:640,Math.min(1,(u-.4)*4)*hgTan(u,2,2.9),{ay:.77})},
  vc(e){const t=e.t,u=t-(e.K||3);for(const [x,y,T] of e.bolt){const v=t-T;if(v<.5)an4(d,1,1,x,y+6,230*(.7+.3*nvE(v/.1)),hgTan(v,.25,.5),{ay:.79})}
   an4Roi(e,(i,x,y,z,a)=>an4(d,(t0*5+i|0)%2,0,x,y,150*z,a,{r:t*1.5+i}));
   const Y=an4Y(e,300);if(u<0){const w=Math.max(0,1+u/.42),q=w*w,S=(e.tk?620:500),A=Math.min(1,Math.max(0,(u+.62)*5));if(A>0)an4(d,2,0,e.x,Y-60+(e.y+20-Y+60)*q,S,A,{ay:.5+((o.day||.82)-.5)*q})}
-  else if(u<1.05){an4(d,3,0,e.x,e.y-110,(e.tk?640:520)*(1+u*.9),hgTan(u,.08,.45),{r:u*.4});an4(d,2,1,e.x,e.y+8,(e.tk?740:610)*(.65+.35*nvE(u/.16)),hgTan(u,.65,1.05),{ay:.785})}},
- gk(e){an4Vong(e,l,d,.77)},
- vk(e){an4Vay(e,l,(t,u)=>{const S=(e.tk?500:410);if(u<0){const c=t<.32?0:u>-1.1?2:1,rung=u>-1.1?Math.sin(t0*48)*3:0;an4(l,c,0,e.x+rung,e.y+34,S*(.7+.3*nvE(t/.45))*(1+.018*Math.sin(t0*11)),Math.min(1,t*5)*.96,{ay:.925})}else{if(u<.9)an4(l,3,0,e.x,e.y+34,S*(1.05+u*.25),hgTan(u,.35,.9),{ay:.84});if(u<1)an4(d,2,1,e.x,e.y+14,e.R*2.05*(.65+.35*nvE(u/.16)),hgTan(u,.55,1),{ay:.785})}},(x,y,v)=>an4(d,1,1,x,y+6,200*(.7+.3*nvE(v/.1)),hgTan(v,.25,.5),{ay:.79}))},
+  else if(u<1.05){an4(d,3,0,e.x,e.y-110,(e.tk?640:520)*(1+u*.9),hgTan(u,.08,.45),{r:u*.4});an4(d,2,1,e.x,e.y+8,(o.nz||1)*(e.tk?740:610)*(.65+.35*nvE(u/.16)),hgTan(u,.65,1.05),{ay:.785})}},
+ gk(e){an4Vong(e,l,d,.77,o.vg)},
+ vk(e){an4Vay(e,l,(t,u)=>{const S=(e.tk?500:410);if(u<0){const c=t<.32?0:u>-1.1?2:1,rung=u>-1.1?Math.sin(t0*48)*3:0;an4(l,c,0,e.x+rung,e.y+34,S*(.7+.3*nvE(t/.45))*(1+.018*Math.sin(t0*11)),Math.min(1,t*5)*.96,{ay:.925})}else{if(u<.9)an4(l,3,0,e.x,e.y+34,S*(1.05+u*.25),hgTan(u,.35,.9),{ay:o.no||.84});if(u<1)an4(d,2,1,e.x,e.y+14,(o.nz||1)*e.R*2.05*(.65+.35*nvE(u/.16)),hgTan(u,.55,1),{ay:.785})}},(x,y,v)=>an4(d,1,1,x,y+6,200*(.7+.3*nvE(v/.1)),hgTan(v,.25,.5),{ay:.79}))},
  vh(e){for(const [x,y,T] of e.bolt){const v=e.t-T;if(v<.5)an4(d,1,1,x,y+8,(e.tk?260:215)*(.7+.3*nvE(v/.1)),hgTan(v,.25,.5),{ay:.79})}an3Thu(e,'an-'+p,o.thu)}});
 // khuôn B (vật nhọn cắm xuống, giữa là quan tài / kén): o {mui: mũi vật rơi, hoa: mặt đất của khung nở, thu}
 const an4B=(d,l,p,o={})=>({
