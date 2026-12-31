@@ -37,13 +37,14 @@ function chHang(v){const o=chKho(),key=o.k+'|'+(SAVE.made||0)+'|'+(P.root?P.root
  else if(v==='smith'){
   nhom('Đồ nghề',['lo-ren','lks-book','bo-sua','bao-xeng','ho-khi-phu'].map(k=>[I(k),vo]));
   nhom('Vật liệu rèn',[[I('quang-sat'),so(10,20)],[I('quang-dong'),so(8,16)],[I('linh-khoang'),so(2,5)]].concat(rut(VAN_E,4).map(k=>[I('dvt-'+k),so(8,16)])));
+  nhom('Hàng hiếm',(ti(.35)?[[I('ch-thach'),so(1,2)]]:[]).concat(ti(.25)?[[I(rut(['huyen-thiet','huyen-thiet','huyet-tinh','thanh-phong-ngoc'],1)[0]),so(1,2)]]:[]));
   nhom('Trang bị',rut(FG_P,4).map(q=>[I('tb-lang-'+q+'-0'),1]).concat(ti(.15)?[[I('tb-lang-'+rut(FG_P,1)[0]+'-1'),1]]:[]));
   nhom('Phi kiếm',[0,1,2].map(i=>[I('phi-kiem-'+i),vo]))}
  CHB[v]={key,G,N};return G}
 const chMoQT=()=>{const b=document.getElementById('admBtn');return !!b&&b.style.display!=='none'};
 const chCon=(v,it)=>{chHang(v);const n=CHB[v].N[it.id];return n===undefined?1/0:n===1/0?n:Math.max(0,n-(chKho().b[v+'|'+it.id]|0))};
 // Đan Lão bán đan đắt hơn Thương Nhân một phần tư; quặng chưa có giá bán thì lấy ba lần giá thu mua
-const chGia=(v,it)=>{const g=it.price===undefined?(it.sell||1)*3:it.price;return v==='danlao'&&it.pq!==undefined?Math.round(g*1.25):g};
+const chGia=(v,it)=>{const g=it.price||(it.price===undefined||it.sell>0?(it.sell||1)*3:0);return v==='danlao'&&it.pq!==undefined?Math.round(g*1.25):g};
 function chMua(v,it,n){const o=chKho();if(CHB[v]&&CHB[v].N[it.id]<1/0)o.b[v+'|'+it.id]=(o.b[v+'|'+it.id]|0)+n;saveNow()}
 // quà: tâm pháp nhập môn (một lần) ở Lão Thủ Thư · hạt giống mỗi ngày ở Dược Lão
 const chTp=()=>TPS.filter(i=>i.grade==='Hoàng Giai Hạ Phẩm'&&!(i.id in P.tp.learned)&&!invN(i.id));
