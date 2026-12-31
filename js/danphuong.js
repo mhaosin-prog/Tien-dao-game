@@ -59,7 +59,7 @@ const herbRow=(h,show,fresh,p)=>show?'<li'+(fresh?' class="new"':'')+'><img src=
 function openKy(){const ks=PILLS.filter(p=>p.recipe);const full=ks.filter(p=>dpN(p.k)>=5).length,seen=ks.filter(p=>dpN(p.k)).length;
  dpShow('📖 Từ Điển Đan Phương · Nhất Phẩm','<div class="kysum">Đã thấy '+seen+'/'+ks.length+' · Hoàn Mỹ '+full+'</div><div class="kygrid">'+ks.map(p=>{const n=dpN(p.k);
   return '<button class="kyc '+(n>=5?'full':n?'part':'dark')+'" data-k="'+p.k+'"><img src="'+withVer(p.icon)+'" alt=""><b>'+(n?p.name:'???')+'</b><small>'+(n?DP_LV[n][0]+' '+DP_LV[n][1]+'%':'Chưa từng thấy')+'</small></button>'}).join('')+'</div>');
- $d('dpB').querySelectorAll('.kyc').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.k;if(!dpN(k)){toast('Chưa từng thấy đan phương này. Mua Tàn Phương ở Đan Lão.');return}viewRecipe(k,null,openKy)}))}
+ $d('dpB').querySelectorAll('.kyc').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.k;if(!dpN(k)){toast('Chưa từng thấy đan phương này. Mua Tàn Phương ở Thương Nhân.');return}viewRecipe(k,null,openKy)}))}
 // chi tiết một đan phương (fresh: các vị vừa ghi thêm)
 function viewRecipe(k,fresh,back){const p=ITEMS['dan-'+k],kn=dpKnown(k),n=kn.length,L=DP_LV[n];
  dpShow('📜 '+p.name+' · '+L[0]+' ('+L[1]+'%)','<div class="dptop"><img class="dppaper" src="'+dpArt(k,n)+'" alt=""><div><b>'+p.name+'</b><small>'+p.main[0]+': '+p.main[1]+'</small><small>Tỉ lệ thành đan: <em>'+L[1]+'%</em></small><small>Đã biết '+n+'/5 vị</small></div></div>'+

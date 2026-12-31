@@ -35,7 +35,7 @@ function lksReq(t){const s=P.prof.khi,ex=t>=2?[['Kinh nghiệm Luyện Khí Sư 
  }}
 // Sách Luyện Phù Sư (Lão Thủ Thư bán)
 ITEMS['lps-book']={id:'lps-book',name:'Luyện Phù Sư',cat:'phuong',type:'Bảo vật · Sách tấn thăng',grade:'Nhất Phẩm',icon:'assets/recipe/lps-book.png',price:150,sell:0,
- main:['Tấn thăng','Luyện Phù Sư'],sub:[['Bán tại','Lão Thủ Thư']],sec2:'✦ Thông tin',desc:'Điển tịch của Phù Minh, bìa sơn son dán một lá phù trấn thư, ghi điều kiện khảo hạch từng bậc Luyện Phù Sư. Đủ điều kiện thì tấn thăng ngay trong sách. Mỗi sao cộng 3% tỉ lệ luyện phù.',use:1,useTxt:'📖 Mở Sách',lpsb:1,nosell:1};
+ main:['Tấn thăng','Luyện Phù Sư'],sub:[['Bán tại','Thương Nhân']],sec2:'✦ Thông tin',desc:'Điển tịch của Phù Minh, bìa sơn son dán một lá phù trấn thư, ghi điều kiện khảo hạch từng bậc Luyện Phù Sư. Đủ điều kiện thì tấn thăng ngay trong sách. Mỗi sao cộng 3% tỉ lệ luyện phù.',use:1,useTxt:'📖 Mở Sách',lpsb:1,nosell:1};
 const phuBrush=()=>!!(P.phuBut&&P.phuBut.n>0)||[1,2,3].some(t=>invN('phu-but-'+t)>0);
 function lpsReq(t){const s=P.prof.phu,ex=t>=2?[['Kinh nghiệm Luyện Phù Sư đầy thanh',s.star===t-1?s.exp:0,PROF_EXP[t-1],1]]:[],best=P.phuBest==null?-1:P.phuBest,ok=P.phuOk||0,
  hm=typeof PHU_DEF!=='undefined'?PHU_DEF.filter(d=>pdN(d.k)>=4).length:0,kinds=Object.keys(P.phuKinds||{}).length;

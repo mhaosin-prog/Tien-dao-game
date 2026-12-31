@@ -377,7 +377,7 @@ let kpSlot=-1;
 function openKPPick(slot,only){
  kpSlot=slot;const L=document.getElementById('kpList'),ids=only?[only]:Object.keys(P.kp.learned);
  document.getElementById('kpT').textContent=slot>=0?'📜 Trang bị vào ô '+(slot+1):'📜 Công Pháp';
- if(!ids.length)L.innerHTML='<div class="tpempty">Chưa lĩnh ngộ công pháp nào.<br>Mua sách công pháp ở <b>Lão Thủ Thư</b> (Thanh Vân Trấn), rồi bấm Lĩnh Ngộ trong Nhẫn Trữ Vật.</div>';
+ if(!ids.length)L.innerHTML='<div class="tpempty">Chưa lĩnh ngộ công pháp nào.<br>Mua sách ở <b>Lão Thủ Thư</b> hoặc <b>Thương Nhân</b> (Thanh Vân Trấn), rồi bấm Lĩnh Ngộ trong Nhẫn Trữ Vật.</div>';
  else L.innerHTML=ids.map(id=>{const it=ITEMS[id],d=it.def,s=P.kp.eq.indexOf(id),here=slot>=0&&s===slot;
   return '<div class="tpr'+(s>=0?' on':'')+'"><img src="'+it.icon+'" alt=""><div class="tpi"><b>'+it.name+'</b><small>'+(d.an?'✋ Kết ấn':WT_EM[d.wt]+' '+WT_N[d.wt])+' · 💧'+d.mp+' · ⏱'+d.cd+'s</small><small>'+d.eff+'</small>'+
    (s>=0?'<small class="vm ok">Đang ở ô '+(s+1)+'</small>':'')+'</div>'+((here||(slot<0&&s>=0))?'<button class="rm" data-id="'+id+'">Gỡ xuống</button>':'<button data-id="'+id+'">Trang Bị</button>')+'</div>'}).join('');

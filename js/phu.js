@@ -61,7 +61,7 @@ for(let t=1;t<=3;t++){const b=PH_BUT[t];ITEMS['phu-but-'+t]={id:'phu-but-'+t,nam
 // Phù Đồ: P.pdk[k] = số mảnh đã ghép (0..4)
 P.pdk={};const pdN=k=>P.pdk[k]||0;
 for(const d of PHU_DEF){ITEMS['pdt-'+d.k]={id:'pdt-'+d.k,name:'Tàn Phù Đồ · '+d.n,cat:'phuong',type:'Phù Đồ · Tàn Đồ (25%)',grade:d.shop?'Nhất Phẩm':'Nhị Phẩm',icon:'assets/phu/i-tando.png',pdt:d.k,
- price:d.shop?50:0,sell:d.shop?15:90,main:['Ghép vào','Phù Đồ '+d.n],sub:[['Mỗi mảnh','+25% Phù Đồ'],['Linh Hồn cần',d.req],['Linh Khí rót',d.mp],['Nguồn',d.shop?'Lão Thủ Thư':'Yêu thú Trúc Cơ, Mặc Lân Mãng']],sec2:'✦ Thông tin',
+ price:d.shop?50:0,sell:d.shop?15:90,main:['Ghép vào','Phù Đồ '+d.n],sub:[['Mỗi mảnh','+25% Phù Đồ'],['Linh Hồn cần',d.req],['Linh Khí rót',d.mp],['Nguồn',d.shop?'Thương Nhân':'Yêu thú Trúc Cơ, Mặc Lân Mãng']],sec2:'✦ Thông tin',
  desc:'Mảnh phù đồ cổ chép cách vẽ '+d.n+' (chữ '+d.c+'). Ghép đủ 4 mảnh thành Phù Đồ Hoàn Mỹ: 50% tới Trung Phẩm, 75% tới Thượng Phẩm, Hoàn Mỹ mới có thể ra Cực Phẩm.',use:1,useTxt:'📜 Ghép Tàn Phù Đồ'}}
 function pdLearn(id){const k=ITEMS[id].pdt,n=pdN(k),d=PHD[k];if(n>=4){toast('Phù Đồ '+d.n+' đã Hoàn Mỹ');return false}
  P.pdk[k]=n+1;SFX.play(n+1>=4?'perfect':'absorb');toast('📜 Phù Đồ '+d.n+': '+KD_LV[n+1][0]+' '+KD_LV[n+1][1]+'%'+(n+1>=4?' ✦':''));return true}
@@ -210,7 +210,7 @@ function renderPhSel(){const k=PH.k,d=PHD[k],n=pdN(k),req=d.req,L=ST.soul,bt=phB
  pq('phMem').onchange=e=>{PH.mem=e.target.checked?1:0};
  pq('phGo').onclick=()=>{if(!fit){toast('Giấy '+gy.n+' không chịu nổi lực lượng '+pfRn(mk.p,mk.s)+', hãy đổi giấy tốt hơn');return}
   if(!hasM){toast('Thiếu '+MT.filter(id=>!invN(id)).map(id=>ITEMS[id].name).join(', ')+(PH.pp<4||!invN('phu-chusa')?' · Thương Nhân có bán':' · chỉ có trong Rương Hắc Long'));return}
-  if(!bt){toast('Chưa có bút lông · Lão Thủ Thư có bán');return}
+  if(!bt){toast('Chưa có bút lông · Thương Nhân có bán');return}
   if(!(P.phuBut&&P.phuBut.n>0)){invTake('phu-but-'+bt,1);P.phuBut={t:bt,n:PH_BUT[bt].uses};toast('Lấy '+PH_BUT[bt].n+' ra dùng')}
   P.phuBut.n--;const bt2=P.phuBut.t;if(P.phuBut.n<=0)toast(PH_BUT[bt2].n+' đã mòn, lá này là lần cuối');
   invTake(gy.id,1);invTake('phu-chusa',1);charPanel.refresh();
