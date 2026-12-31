@@ -70,18 +70,14 @@ vill3:[
  ['Người đời nói đọc sách là vô dụng. Huynh đài nghĩ sao?',['Dùng được hay không là ở người đọc.','Chí lý! Tại hạ sẽ treo câu này ngay đầu giường.'],['Ừ, vô dụng thật.','Huynh đài nói thẳng quá, tại hạ đau lòng.'],['Đọc công pháp thì có ích.','Vậy huynh đài cho tại hạ xem bìa thôi cũng được.']]]};
 const nmChao={thuthu:'Hôm nay nói đủ rồi, để ta đọc nốt trang này.',smith:'Ta đang dở tay! Mai lại tới.',duoclao:'Hôm nay trò chuyện vậy là vui rồi, mai lại ghé nhé.',merchant:'Khách quan mai lại ghé, ta để dành chuyện hay cho.',danlao:'Lò đang cần canh, mai hãy tới.',vill1:'Tôi phải gánh củi tiếp đây, mai gặp ngài nhé!',vill2:'Rau sắp héo rồi, mai mình nói tiếp nha.',vill3:'Tại hạ còn dở mấy câu thơ, hẹn huynh đài ngày mai.'};
 let nmDang=null;   // đang nói chuyện với ai
-function nmNoi(k){const n=NPCS.find(n=>n.k===k),o=nmKho(k),ai=NM_NG[k][3];if(!n||ND.noi||!nvH.hidden)return;TD.thoi();nmDang=n;o.g=1;const het=()=>{nmDang=null;NVC.cho=Math.max(NVC.cho||0,.8)};
- if(nmXong(k)){ndNoi([[ai,nmChao[k]]],het);return}
- const L=NM_CH[k],c=L[(o.i|0)%L.length],D=[[c[1],2],[c[2],1],[c[3],1]].map(a=>[Math.random(),a]).sort((a,b)=>a[0]-b[0]).map(a=>a[1]);if(P.med)setMed(0);
- nvChon(c[0],D.map(([d,v])=>[d[0],()=>{o.n=chNgay();o.i=((o.i|0)+1)%L.length;const m=nmMuc(o.d),t=nmCong(k,v);saveNow();ndNoi([['ta',d[0]],[ai,d[1]]],()=>{het();SFX.play(v>1?'perfect':'absorb');const s=t?'Thiện cảm +'+t+' · '+NM_MUC[nmMuc(o.d)][0]+' '+o.d:'Thiện cảm đang ở giới hạn '+NM_TRAN;toast(NM_NG[k][0]+' · '+s+(nmMuc(o.d)>m?'. Quan hệ đã tiến một bậc!':''))})}]),ai)}
 // ===== nút Trò chuyện, dân trấn dừng lại khi mình tới gần =====
 const nmB=document.createElement('button');nmB.id='nmBtn';nmB.hidden=true;nmB.innerHTML='<b></b>';document.getElementById('ctxB').appendChild(nmB);let nmGan=null;
-tapBtn(nmB,()=>{if(nmGan)nmNoi(nmGan.k)});
+tapBtn(nmB,()=>{if(nmGan)ggMo(nmGan.k)});
 {const _=updateNPC;updateNPC=function(dt){if(scene==='town'&&npcInit)for(const n of NPCS)if(n.walk){n.near=Math.hypot(P.x-n.x,P.y-n.y);if(n===nmDang||(n.near<120&&!P.moving&&!(n.ch>0))){n.wait=Math.max(n.wait||0,.5);n.path=null}}_(dt);
- let g=null;if(scene==='town'&&npcInit&&started&&!SG&&!DU&&!P.lock&&!P.fly&&!FD.to&&P.ko<=0&&P.nd>=20)for(const n of NPCS)if(!npcAn(n)&&NM_NG[n.k]&&n.near<(n.walk?130:170)&&!ndGoi(n.k)&&(!g||n.near<g.near))g=n;
+ let g=null;if(scene==='town'&&npcInit&&started&&!SG&&!DU&&!P.lock&&!P.fly&&!FD.to&&P.ko<=0&&(P.nd>=4||!P.root))for(const n of NPCS)if(!npcAn(n)&&NM_NG[n.k]&&n.near<(n.walk?130:170)&&!ndGoi(n.k)&&(!g||n.near<g.near))g=n;
  if(scene==='town'&&npcInit)for(const n of NPCS){if(n.near<170&&!npcAn(n)&&NM_NG[n.k]&&!nmKho(n.k).g)nmKho(n.k).g=1;if(n.walk&&n.near<130&&n.wait>0&&!n.mv&&!(n.ch>0&&n!==nmDang)&&!n.vi){const dx=P.x-n.x,dy=P.y-n.y;n.dir=Math.abs(dx)>Math.abs(dy)*1.2?(dx>0?'right':'left'):dy>0?'down':'up'}}
  nmGan=g}}
-{const _=updateMinimap;updateMinimap=function(dt){_(dt);if(scene!=='town')nmGan=null;const g=nmGan;setHid(nmB,!g||P.lock);if(g){const x=nmXong(g.k);setTxt(nmB.firstChild,'💬 '+(g.walk?g.n:'Trò chuyện')+(x?' · mai':''));setCls(nmB,'xong',x)}}}
+{const _=updateMinimap;updateMinimap=function(dt){_(dt);if(scene!=='town')nmGan=null;const g=nmGan;setHid(nmB,!g||P.lock);if(g){setTxt(nmB.firstChild,'💬 '+g.n)}}}
 // ===== tên và thiện cảm trên đầu =====
 function drawNPCTags(){
  if(scene!=='town'||!npcInit)return;ctx.textAlign='center';ctx.lineJoin='round';

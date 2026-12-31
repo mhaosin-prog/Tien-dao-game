@@ -137,7 +137,7 @@ function invN(id){const e=INV.find(i=>i.id===id);return e?e.n:0}
  }
  document.querySelectorAll('#shop .shtab').forEach(b=>b.addEventListener('click',()=>{if(mode===b.dataset.m)return;mode=b.dataset.m;sel=null;q=1;render()}));
  const open=()=>{if(!started)return;mode='buy';sel=buyList()[0];q=1;sh.hidden=false;render()},close=()=>{sh.hidden=true};
- tapBtn(btn,()=>{if(sh.hidden)open()});$('shX').addEventListener('click',close);
+ window.shMo=()=>{if(sh.hidden)open()};tapBtn(btn,()=>{if(sh.hidden)open()});$('shX').addEventListener('click',close);
  sh.addEventListener('pointerdown',e=>{if(e.target===sh)close()});
  $('shMinus').addEventListener('click',()=>{q--;detail()});$('shPlus').addEventListener('click',()=>{q++;detail()});
  $('shPlus10').addEventListener('click',()=>{q+=10;detail()});$('shBuy').addEventListener('click',buy);
@@ -148,6 +148,6 @@ function invN(id){const e=INV.find(i=>i.id===id);return e?e.n:0}
  const SHTEN={merchant:'🛒 Thương Nhân',thuthu:'📚 Mua Công Pháp',duoclao:'🌿 Dược Lão',danlao:'⚗️ Đan Lão',smith:'⚒️ Thợ Rèn'};
  window.updateShopBtn=()=>{ctxPanels();let v=null;
   if(scene==='town'&&npcInit&&!P.lock)for(const n of NPCS)if((n.k==='merchant'||n.k==='thuthu'||n.k==='duoclao'||n.k==='danlao'||n.k==='smith')&&n.near<170){v=n.k;break}
-  setHid(btn,!v);if(v){setTxt(btn.querySelector('b'),ndGoi(v)?'💬 Trò chuyện':SHTEN[v])}if(v&&v!==vendor){vendor=v;0;if(!sh.hidden)open()}
+  setHid(btn,!v||!ndGoi(v)&&P.nd>=4);if(v){setTxt(btn.querySelector('b'),ndGoi(v)?'💬 Trò chuyện':SHTEN[v])}if(v&&v!==vendor){vendor=v;0;if(!sh.hidden)open()}
   if(!v&&!sh.hidden)close()};
 })();

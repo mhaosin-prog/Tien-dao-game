@@ -27,7 +27,7 @@ function qiTick(dt){
 {const _u=updatePills;updatePills=function(dt){_u(dt);qiTick(dt)}}
 {const _t=drawFxTop;drawFxTop=function(){_t();if(!QIP.length)return;if(!qiSpr)qiSprites();ctx.save();
  for(const p of QIP){const a=Math.min(1,p.t*1.2,(p.L-p.t)*1.2)*(.62+.38*Math.sin(p.t*2.6+p.w));if(a<=.03)continue;ctx.globalAlpha=a;ctx.drawImage(qiSpr[p.k],p.x-p.s/2,p.y-p.s/2,p.s,p.s)}ctx.restore()}}
-function drawQiInfo(y0=84){if(QIB.t<=0||FD.to||P.phc||P.phg)return;const a=Math.min(1,QIB.t,(5-QIB.t)*2),[s,c]=qiRate(QIB.q),l1='✦ Linh khí '+String(QIB.q).replace('.',',')+' / giây',l2=P.root?'ạn hấp thu '+fmtN(cultRate()*(typeof cultMul==='function'?cultMul():1))+' tu vi / giây':'';
+function drawQiInfo(y0=84){if(!ggP.hidden||QIB.t<=0||FD.to||P.phc||P.phg)return;const a=Math.min(1,QIB.t,(5-QIB.t)*2),[s,c]=qiRate(QIB.q),l1='✦ Linh khí '+String(QIB.q).replace('.',',')+' / giây',l2=P.root?'ạn hấp thu '+fmtN(cultRate()*(typeof cultMul==='function'?cultMul():1))+' tu vi / giây':'';
  // nằm giữa hai lệnh bài (và biểu tượng đan) với nút ngữ cảnh bên phải. Không vừa thì xếp thành ba dòng hẹp, vẫn không vừa mới xuống hàng dưới
  const r=CTX_R(),A=gdTrai()+6,Z=r.width?r.left-12:VW-176,F=['bold 13px system-ui','12px system-ui'],rong=L=>Math.max(...L.map(([t,k])=>(ctx.font=F[k],ctx.measureText(t).width)))+30;
  ctx.save();ctx.globalAlpha=Math.max(0,a);ctx.textAlign='center';let L=[[l1+(l2?' · b'+l2:''),0],[s,1]],w=rong(L),y=y0;
