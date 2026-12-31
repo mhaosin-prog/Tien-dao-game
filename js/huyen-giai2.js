@@ -75,7 +75,7 @@ Object.assign(HG_VE,{
     if(t<.42)hgHai(e.E,(el,al,i)=>hgO(e.hk,el,0,X,Y+(i?8:0),D*1.06,al*A*hgTan(t,.16,.42)*u,{r:e.a,fy,ay:.44,sang:.5}))}
   const u=t-HG2_TACH;if(u>=0&&t<HG2_VO+.12){const mo=u<.2?nvE(u/.2):1-.12*Math.sin(t0*5)-.25*Math.max(0,(t-HG2_VO+.35)/.35),A=t>HG2_VO?1-(t-HG2_VO)/.12:1;glow(hexRgb(hgMau(e)),X,Y,D*.5,150,.35*A);hgHai(e.E,(el,al,i)=>{if(i)ctx.save(),ctx.globalCompositeOperation='lighter';hgO(e.hk,el,1,X,Y,D*1.04,(i?.7:1)*A,{r:e.a,fy,sy:.78*mo,sang:.25});if(i)ctx.restore()})}
   const v=t-HG2_VO;if(v>=0&&v<.85)for(let j=0;j<3;j++){const q=D*(j+.5)/3-D/2;hgHai(e.E,(el,al,i)=>hgO(e.hk,el,2,X+c*q,Y+s*q,(j===1?560:430)*(.6+.6*nvE(v/.35)),al*hgTan(v,.3,.85),{r:e.a,fy,fx:(j+i)&1,sang:.4*hgTan(v,.05,.4)}))}},
- 'ba-vuong'(e){const c=Math.cos(e.a);for(const [x,y,T,j] of e.phun||[]){const v=e.t-T;if(v>.95)continue;const el=e.E[j&&e.E[1]?1:0];hgO(e.hk,el,2,x,y+14,330,hgTan(v,.5,.95),{ay:.93,sy:.3+.8*nvE(v/.16),fx:j,sang:.3})}
+ 'ba-vuong'(e){const c=Math.cos(e.a);for(const [x,y,T,j] of e.phun||[]){const v=e.t-T;if(v>.95)continue;const el=e.E[j&&e.E[1]?1:0];hgO(e.hk,el,2,x,y+14,330,hgTan(v,.5,.95),{ay:.93,troi:nvE(v/.2),fx:j,sang:.3})}
   // chiến mã lao tiếp rồi tan
   const u=e.t-HG2_CHAY;if(u>.02&&u<.55){const q=e.D+u*620,A=hgTan(u,.05,.55);hgHai(e.E,(el,al,i)=>hg2Ngua(e,e.x0+c*q,e.y0+Math.sin(e.a)*q,A*al*(i?.6:1),el))}}});
 function hg2Ngua(e,x,y,A,el){const c=Math.cos(e.a),s=Math.sin(e.a),L=c<0,g=Math.max(-.5,Math.min(.5,s*.5))*(L?-1:1),n=Math.sin(e.t*26);hgO(e.hk,el,1,x,y+14-Math.abs(n)*9,330*(1+.12*e.tu),A,{ay:.82,r:g+n*.035*(L?-1:1),fx:L,sang:.25})}

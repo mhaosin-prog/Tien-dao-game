@@ -171,7 +171,7 @@ const HG_DAT={
  'truong-ha'(e){if(e.t<.7)return;const u=e.t-.7;hgHai(e.E,(el,q,i)=>hgO(e.hk,el,3,e.x,e.y+acSau(e.x,e.y),560*nvE(u/.25),q*hgTan(u,5.8,6.8),{ay:.64,fx:i,sang:.16+.12*Math.sin(t0*5)}))},
  'xa-nhat'(e){if(e.t<.34)return;const u=e.t-.34;glow(hexRgb(hgMau(e)),e.x,e.y,320,200,.4*hgTan(u,8,9.2))}};
 const HG_VE={
- 'bang-son'(e){if(!e.no)return;const u=e.t-e.no;let dem=0;for(const [x,y,T,j] of e.phun||[]){const v=u-T;if(v>.75||tuNhe()&&dem++%2)continue;const el=e.E[j&&e.E[1]?1:0];hgO(e.hk,el,2,x,y+acSau(x,y)*.8,300,hgTan(v,.4,.75),{ay:.88,sy:.35+.75*nvE(v/.16),sang:.3})}
+ 'bang-son'(e){if(!e.no)return;const u=e.t-e.no;let dem=0;for(const [x,y,T,j] of e.phun||[]){const v=u-T;if(v>.75||tuNhe()&&dem++%2)continue;const el=e.E[j&&e.E[1]?1:0];hgO(e.hk,el,2,x,y+acSau(x,y)*.8,300,hgTan(v,.4,.75),{ay:.88,troi:nvE(v/.18),sang:.3})}
   if(u<1){hgHai(e.E,(el,q,i)=>hgO(e.hk,el,1,e.x,e.y+24,760*(.62+.38*nvE(u/.2)),q*hgTan(u,.5,1),{ay:.88,fx:i,sang:.35*hgTan(u,.05,.4)}))}},
  'truong-ha'(e){const t=e.t,L=760,c=Math.cos(e.a),s=Math.sin(e.a);
   if(t<1.75){const u=Math.min(1,t/.9),A=hgTan(t,1.35,1.75),S=400,B=S*.66,n=4;ctx.save();for(let i=-2;i<n;i++){const p=-L/2+(i+.5)*B,hd=-L/2-500+(L+500)*u;if(p>hd+B*.5)continue;const xa=Math.max(0,-L/2-p+60)/320,h=xa*230,al=A*Math.min(1,(hd-p)/B+.9)*(i<0?.8:1);hgHai(e.E,(el,q,j)=>hgO(e.hk,el,1,e.x+c*p,e.y+s*p-46-h,S*(j?1.06:1),al*q,{r:e.a+(i<0?.5*(c<0?-1:1):0),fy:(i&1)!==(c<0?1:0)?1:0,sang:.35}))}ctx.restore();

@@ -8,4 +8,4 @@ anThem3({k:'than-moc-an',n:'Thần Mộc Thông Thiên Ấn',w:['Thần','Mộc'
 subBadgeReady(kpBooks);
 Object.assign(AN4_ANH,{'long-uyen-an':['an-thuy-long','an-thuy-xoay','an-thuy-giao'],'than-moc-an':['an-moc-can','an-moc-lao','an-moc-loc']});
 AN3_HE.thuy=an4A('thuy-long','thuy-xoay','thuy-giao',{day:.92,no:.91,thu:{bay:78,z:1.06}});
-AN3_HE.moc=an4B('moc-can','moc-lao','moc-loc',{mui:.94,hoa:.85,hz:.74});
+AN3_HE.moc=an4B('moc-can','moc-lao','moc-loc',{mui:.94,hoa:.85,hz:.74,rut:1});

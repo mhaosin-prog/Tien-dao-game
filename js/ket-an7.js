@@ -6,5 +6,5 @@ anThem3({k:'thanh-quang-an',n:'Thánh Quang Tịnh Thế Ấn',w:['Thánh','Quan
 anThem3({k:'thon-thien-an',n:'Ma La Thôn Thiên Ấn',w:['Ma','La','Thôn','Thiên'],el:'am',ic:115,ink:'#ecd8ff',eff:an5Eff('ma trảo xé không gian chụp xuống','vực oan hồn nuốt cả vùng','hắc báo'),desc:'Nhìn vào vực quá lâu, vực sẽ đưa tay ra bắt.'},{chu:[7,4,3,0],R:170,rg:620});
 subBadgeReady(kpBooks);
 Object.assign(AN4_ANH,{'thanh-quang-an':['an-quang-kiem','an-quang-long','an-quang-hac'],'thon-thien-an':['an-am-trao','an-am-vuc','an-am-bao']});
-AN3_HE.quang=an4B('quang-kiem','quang-long','quang-hac',{mui:.97,hoa:.8,hz:.84,thu:{bay:92,z:1.06}});
+AN3_HE.quang=an4B('quang-kiem','quang-long','quang-hac',{mui:.97,hoa:.8,hz:.84,up:1,lac:.05,thu:{bay:92,z:1.06}});
 AN3_HE.am=an4B('am-trao','am-vuc','am-bao',{mui:.96,hoa:.8,hz:.74,lo:.91,ln:.9});

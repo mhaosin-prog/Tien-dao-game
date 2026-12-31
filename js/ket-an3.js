@@ -57,9 +57,9 @@ const AN3_STEP={
   return e.t<D+.5}};
 // ===== vẽ (hệ Lôi) =====
 const AN3_DAT={
- c(e){const u=e.t-(e.K||9);if(u<.1)anO(anAnh('ac-nut-'+e.E[0]),0,0,1,1,e.x,e.y,(e.tk?560:460)*nvE(e.t/.35),Math.min(1,e.t*4)*(.8+.18*Math.sin(t0*15)),{});if(u>.45)anH(e,3,1,e.x,e.y+acSau(e.x,e.y),e.tk?760:640,Math.min(1,(u-.45)*4)*hgTan(u,2,2.9),{ay:.785})},
- k(e){const u=e.t-(e.K||9),A=Math.min(1,e.t*4)*hgTan(u,0,.3),S=e.R*2.35;if(A>0){anO(anAnh('ac-nut-'+e.E[0]),0,0,1,1,e.x,e.y,S*1.08*nvE(e.t/.35),A,{});anO(anAnh('an-loi-nguc'),0,0,4,2,e.x,e.y,S*1.18*nvE(e.t/.5),A*.85,{ay:.855})}if(u>.3)anH(e,3,1,e.x,e.y+acSau(e.x,e.y),e.R*2.4,Math.min(1,(u-.3)*4)*hgTan(u,1.6,2.5),{ay:.785})},
- h(e){const A=Math.min(1,e.t*3)*hgTan(e.t,(e.D||8)-.3,(e.D||8)+.4);anO(anAnh('ac-nut-'+e.E[0]),0,0,1,1,P.x,P.y,(e.tk?380:300)*nvE(e.t/.4),A*(.5+.12*Math.sin(t0*6)),{})}};
+ c(e){const u=e.t-(e.K||9);if(u<.1)anO(anAnh('ac-nut-'+e.E[0]),0,0,1,1,e.x,e.y,(e.tk?560:460)*nvE(e.t/.35),Math.min(1,e.t*4)*(.8+.18*Math.sin(t0*15)),{r:t0*.7});if(u>.45)anH(e,3,1,e.x,e.y+acSau(e.x,e.y),e.tk?760:640,Math.min(1,(u-.45)*4)*hgTan(u,2,2.9),{ay:.785})},
+ k(e){const u=e.t-(e.K||9),A=Math.min(1,e.t*4)*hgTan(u,0,.3),S=e.R*2.35;if(A>0){anO(anAnh('ac-nut-'+e.E[0]),0,0,1,1,e.x,e.y,S*1.08*nvE(e.t/.35),A,{r:t0*.5});anO(anAnh('an-loi-nguc'),0,0,4,2,e.x,e.y,S*1.18*nvE(e.t/.5),A*.85,{ay:.855})}if(u>.3)anH(e,3,1,e.x,e.y+acSau(e.x,e.y),e.R*2.4,Math.min(1,(u-.3)*4)*hgTan(u,1.6,2.5),{ay:.785})},
+ h(e){const A=Math.min(1,e.t*3)*hgTan(e.t,(e.D||8)-.3,(e.D||8)+.4);anO(anAnh('ac-nut-'+e.E[0]),0,0,1,1,P.x,P.y,(e.tk?380:300)*nvE(e.t/.4),A*(.5+.12*Math.sin(t0*6)),{r:t0*.6})}};
 const AN3_VE={
  c(e){const t=e.t,K=e.K||3,Y=Math.max(Math.min(e.y-350,e.y0-285),VIEW.y0+105),A=Math.min(1,t*4)*hgTan(t,K+.35,K+.95),u=t-K;
   for(const [x,y,T,k] of e.bolt){const v=t-T;if(v<.4)anTia(e,v<.06?0:1,x,y+8,k?270:310,hgTan(v,.16,.4),Y+10)}
@@ -67,7 +67,7 @@ const AN3_VE={
   if(u>=0&&u<1){anTia(e,2,e.x,e.y+6,Math.max(560,(e.y-Y)*1.42)*(e.tk?1.12:1)*(.8+.2*nvE(u/.12)),hgTan(u,.65,1),Y+10);if(e.tk)for(const j of [-1,1])anTia(e,2,e.x+j*215,e.y+30,430*(.8+.2*nvE(u/.12)),hgTan(u,.5,.9),Y+10)}
   if(t<K+.05)anH(e,t<.25?0:t<.9?1:2,0,e.x+Math.sin(t0*1.3)*6,Y,(e.tk?760:680)*(.6+.4*nvE(t/.5))+12*Math.sin(t0*13),A,{});else anH(e,3,0,e.x,Y,(e.tk?760:700)+170*u,A,{})},
  k(e){const t=e.t,K=e.K||3.75,u=t-K,R=e.R,n=e.tk?10:8,L=[];if(u<.5)for(let i=0;i<n;i++){const g=i/n*TAU+-1.57,v=t-.1-i*.05;if(v>0)L.push([e.x+Math.cos(g)*R,e.y+Math.sin(g)*R*.68,v,i])}for(const q of e.bolt)if(t-q[2]<.42)L.push([q[0],q[1],q[2],-1,q[3]]);L.sort((a,b)=>a[1]-b[1]);
-  for(const [x,y,v,i,k] of L){if(i<0){anTia(e,t-v<.06?0:1,x,y+8,250,hgTan(t-v,.16,.42),y-320)}else anO(anAnh('an-loi-nguc'),v<.09?0:v<.3?1:u<0?2:3,0,4,2,x,y+18,(e.tk?300:265)*(.8+.2*nvE(v/.2)),Math.min(1,v*8)*hgTan(u,.12,.5),{ay:.9,fx:i%2,sy:v<.09?1:.45+.55*nvE((v-.09)/.2)})}
+  for(const [x,y,v,i,k] of L){if(i<0){anTia(e,t-v<.06?0:1,x,y+8,250,hgTan(t-v,.16,.42),y-320)}else sdTru(e,anAnh('an-loi-nguc'),0,x,y+18,e.tk?300:265,v,u,i,n,.9)}
   {const S=(e.tk?380:320)*nvE(t/.5),y=e.y-165-8*Math.sin(t*3);if(u<0)anO(anAnh('an-loi-nguc'),t<.3?0:t<.9?1:2,1,4,2,e.x,y,S*(1+.05*Math.sin(t0*9)+Math.max(0,u+.5)*.35),Math.min(1,t*4),{});else if(u<.6)anO(anAnh('an-loi-nguc'),3,1,4,2,e.x,y,S*(1.2+u*1.3),hgTan(u,.15,.6),{})}
   if(u>=0&&u<.95){anTia(e,2,e.x,e.y+8,R*2.1*(.8+.2*nvE(u/.12)),hgTan(u,.55,.95),e.y-R*1.55);hgO('bang-son',e.E[0],1,e.x,e.y+22,R*2.2*(.6+.4*nvE(u/.2)),hgTan(u,.35,.8)*.8,{ay:.88})}},
  h(e){const t=e.t;for(const [x,y,T] of e.bolt){const v=t-T;if(v<.6){if(v<.42)anTia(e,v<.06?0:1,x,y+8,e.tk?300:260,hgTan(v,.16,.42),y-262);anH(e,v<.3?1:3,0,x,y-262,(e.tk?250:210)*nvE(Math.min(1,v*8+.4)),hgTan(v,.3,.6),{})}}
