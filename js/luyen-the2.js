@@ -53,7 +53,7 @@ function ltChay(dt){const o=ltKho();
  else if(P.moving&&P.run){ltDiem(6*dt);if(LTT)ltMe('chan',LT_MOI_G*dt)}}
 {const _=updateDummy;updateDummy=function(dt){_(dt);if(!SG&&started&&P.lv>0)ltChay(dt);
   const on=started&&scene==='home'&&!P.lock&&!FD.to&&!P.ks&&P.ko<=0&&!FPLACE;ltGan=null;if(on&&!LTT)for(const v of LT_VT){const d=Math.hypot(P.x-v.x,(P.y-v.y-(v.k==='nguc'?20:0))*1.25);if(d<v.g&&(!ltGan||d<ltGan.d_)){v.d_=d;ltGan=v}}
-  setHid(ltBtn,!(ltGan||LTT&&ltDung_(LTT.k)));setHid(ltNg,!LTT);const t=LTT?'👊 Đúng Nhịp':ltGan?ltGan.t:'';if(ltBtn._t!==t){ltBtn._t=t;ltBtn.firstChild.textContent=t}const u=LTT?LTT.k==='lung'?'🪨 Đặt Đá Xuống':LTT.k==='chan'?'⛓️ Tháo Đá':LTT.k==='tang'?'✖ Đứng Dậy':'✖ Nghỉ':'';if(ltNg._t!==u){ltNg._t=u;ltNg.firstChild.textContent=u}
+  if(P.lv<4)ltGan=null;setHid(ltBtn,!(ltGan||LTT&&ltDung_(LTT.k)));setHid(ltNg,!LTT);const t=LTT?'👊 Đúng Nhịp':ltGan?ltGan.t:'';if(ltBtn._t!==t){ltBtn._t=t;ltBtn.firstChild.textContent=t}const u=LTT?LTT.k==='lung'?'🪨 Đặt Đá Xuống':LTT.k==='chan'?'⛓️ Tháo Đá':LTT.k==='tang'?'✖ Đứng Dậy':'✖ Nghỉ':'';if(ltNg._t!==u){ltNg._t=u;ltNg.firstChild.textContent=u}
   setCls(ltBtn,'nhip',!!LTT&&ltDung_(LTT.k)&&Math.abs(LTT.d-LT_NHIP)<=LT_LECH);if(scene==='home'&&FURN.length)ltDon()}}
 // lò, án đã đặt trúng chỗ của bài tập: cất lại vào nhẫn
 function ltDon(){for(let i=FURN.length-1;i>=0;i--){const f=FURN[i];if(LT_VT.some(v=>Math.hypot(f.x-v.x,(f.y-v.y)*1.6)<v.S*.42)){FURN.splice(i,1);invPut(f.id,1);toast(ITEMS[f.id].name+' đặt trúng sân tập, đã cất vào nhẫn')}}}

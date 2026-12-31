@@ -268,7 +268,7 @@ function drawYt(){const b=B,q=YT[b.yt],T2=(b.tc||b.tcf||hmTo(b))&&q.im2,im=T2&&b
  if(b.fl>0){ctx.globalAlpha=al*Math.min(1,b.fl/.1)*.85;ctx.drawImage(ytTint(im,sx,sy,'#fff'),-S/2,-S*by,S,S)}else if(tele){ctx.globalAlpha=al*(.15+.3*(.5+.5*Math.sin(b.t*26)));ctx.drawImage(ytTint(im,sx,sy,'#ff3b2f'),-S/2,-S*by,S,S)}
  ctx.restore();if(b.hid)return;
  if(up){ctx.save();ctx.translate(0,-up)}boarFxFront();if(up)ctx.restore();
- if(b.st!=='dead'&&al>.5){const hy=b.y-up-S*(b.yt==='qua'?.66:b.yt==='vuon'?.78:b.yt==='xa'?.52:b.yt==='con'?.36:b.yt==='dieu'?.68:.6)*b.sc-10;ctx.fillStyle='#e6f2ef';ctx.fillRect(b.x-22,hy,44,5);ctx.fillStyle='#d65a5a';ctx.fillRect(b.x-22,hy,44*b.hp/b.max,5);
+ if(b.st!=='dead'&&al>.5){const hy=b.y-up-S*(b.yt==='qua'?.66:b.yt==='vuon'?.78:b.yt==='xa'?.52:b.yt==='con'?.36:b.yt==='dieu'?.68:.6)*b.sc-10;ctx.fillStyle='#e6f2ef';ctx.fillRect(b.x-22,hy,44,5);ctx.fillStyle='#d65a5a';ctx.fillRect(b.x-22,hy,44*slTi(b),5);slHoi(b,b.x,hy,5);
   if(b.yt==='con'&&TGT.b!==b)return;if(b.yt==='qua'&&b!==b.g.m.find(o=>o.st!=='dead')&&TGT.b!==b)return;ctx.font='bold 12px system-ui';ctx.textAlign='center';ctx.lineWidth=3;ctx.strokeStyle='rgba(0,0,0,.7)';const s=bName(b)+' · '+lvTxt(b);ctx.strokeText(s,b.x,hy-4);ctx.fillStyle=tenMau(b);ctx.fillText(s,b.x,hy-4)}}
 {const _d=drawBoar;drawBoar=function(){if(B.yt)drawYt();else _d()}}
 function ytAvatar(b,x,y){const q=YT[b.yt],[a,c,s]=(b.tc||b.tcf)&&q.av2||q.av;const im=(b.tc||b.tcf)&&q.im2||q.im;if(im.complete)ctx.drawImage(im,a,c,s,s,x-18,y-18,36,36)}

@@ -27,7 +27,7 @@ let P={lock:0,root:null,blood:0,peak:0,mp:0,spA:0,spH:0,weapon:null,run:0,x:884,
 const Q=[];                // hạt linh khí bay lên khi tu luyện
 let runT=0,runK=0;         // chạy: bật bằng nút (runT) hoặc giữ Shift (runK)
 const KO_T=3.2;            // thời gian gục ngã
-const DASH_T=.42,DASH_D=240,DASH_COST=25,RUN_COST=14;
+const DASH_T=.42,DASH_D=240,DASH_COST=20,RUN_COST=6;
 let paused=1,started=0;
 const $=id=>document.getElementById(id);
 

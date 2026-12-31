@@ -55,7 +55,7 @@ function updateStats(dt){
 }
 // ===== vẽ =====
 const spMax=()=>100+15*Math.max(0,Math.min(12,P.lv))+(typeof ltCs==='function'&&P.lv<13?ltCs('bung'):0);   // Thể Lực: Phàm Nhân 100, mỗi tầng +15, tầng 12 là 280
-const spSeg=i=>Math.max(0,Math.min(1,(P.sp-25*i)/25));   // mức đầy của đoạn thể lực thứ i (mỗi đoạn = 25 = 1 lần Phóng)
+const spSeg=i=>Math.max(0,Math.min(1,(P.sp-DASH_COST*i)/DASH_COST));   // mức đầy của đoạn thể lực thứ i (mỗi đoạn = 1 lần Phóng)
 const spCol=f=>P.tired?'#8a7a45':f<1?'#c9a93e':'#f2cf4a';
 // ảnh đại diện; khung trạng thái góc trên trái vẽ ở giao-dien.js
 const avImg=new Image();avImg.src=withVer('assets/ui/avatar-default.png');
@@ -63,7 +63,7 @@ function setAvatar(url){avImg.src=url||withVer('assets/ui/avatar-default.png')}
 // dưới chân nhân vật (toạ độ bản đồ)
 function drawStaminaFeet(){
  if(!(P.spA>.02)||P.lv>12)return;   // Trúc Cơ không còn Thể Lực
- const N=Math.ceil(spMax()/25),g=N>6?1.5:2,h=5,w=Math.min(84,48+(N-4)*6),sw=(w-(N-1)*g)/N,x0=P.x-w/2,y=P.y+8;
+ const N=Math.ceil(spMax()/DASH_COST),g=N>6?1.5:2,h=5,w=Math.min(84,48+(N-4)*6),sw=(w-(N-1)*g)/N,x0=P.x-w/2,y=P.y+8;
  ctx.globalAlpha=P.spA;
  for(let i=0;i<N;i++){const x=x0+i*(sw+g),f=spSeg(i);
   ctx.fillStyle='rgba(10,16,18,.6)';ctx.fillRect(x-.5,y-.5,sw+1,h+1);

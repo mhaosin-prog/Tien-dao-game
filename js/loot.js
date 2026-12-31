@@ -1,20 +1,20 @@
 // Yêu liệu rơi ra khi giết yêu thú: bật ra trên đất, lại gần bấm Đánh hoặc chạm vào để nhặt; bán cho Thương Nhân lấy linh thạch
 const LOOT_DEF=[   // [id, tên, giá bán, tỉ lệ rơi (Lợn Rừng), dòng chính, mô tả]
- ['da-lon-rung','Da Lợn Rừng',3,.6,['Nguyên liệu','Thợ Rèn'],'Tấm da thô lông cứng của lợn rừng. Nung thành Cường Hóa Thạch, hoặc bán cho Thương Nhân, Thợ Rèn.'],
- ['nanh-lon-rung','Nanh Lợn Rừng',5,.35,['Nguyên liệu','Thợ Rèn'],'Nanh cong sắc của lợn rừng. Nung thành Cường Hóa Thạch, hoặc bán cho Thương Nhân, Thợ Rèn.'],
- ['da-soi','Da Sói',4,.55,['Nguyên liệu','Thợ Rèn'],'Tấm da sói xám lông dày, đầu lông còn vương chút linh khí. Dùng rèn giáp Lang Bì, hoặc bán cho Thương Nhân, Thợ Rèn.'],
- ['nanh-soi','Nanh Sói',6,.3,['Nguyên liệu','Thợ Rèn'],'Nanh sói cong và sắc, có vết nứt phát ánh xanh mờ. Dùng rèn bộ Lang Bì, hoặc bán cho Thương Nhân, Thợ Rèn.'],
+ ['da-lon-rung','Da Lợn Rừng',3,.35,['Nguyên liệu','Thợ Rèn'],'Tấm da thô lông cứng của lợn rừng. Nung thành Cường Hóa Thạch, hoặc bán cho Thương Nhân, Thợ Rèn.'],
+ ['nanh-lon-rung','Nanh Lợn Rừng',5,.2,['Nguyên liệu','Thợ Rèn'],'Nanh cong sắc của lợn rừng. Nung thành Cường Hóa Thạch, hoặc bán cho Thương Nhân, Thợ Rèn.'],
+ ['da-soi','Da Sói',4,.35,['Nguyên liệu','Thợ Rèn'],'Tấm da sói xám lông dày, đầu lông còn vương chút linh khí. Dùng rèn giáp Lang Bì, hoặc bán cho Thương Nhân, Thợ Rèn.'],
+ ['nanh-soi','Nanh Sói',6,.18,['Nguyên liệu','Thợ Rèn'],'Nanh sói cong và sắc, có vết nứt phát ánh xanh mờ. Dùng rèn bộ Lang Bì, hoặc bán cho Thương Nhân, Thợ Rèn.'],
  ['yeu-dan-1','Yêu Đan Nhất Giai',25,.06,['Tu vi khi hấp thụ','+100'],'Yêu đan kết từ yêu khí của yêu thú nhất giai. Hấp thụ nhận 100 tu vi, hoặc bán.'],
 ];
 const LOOTS=LOOT_DEF.map(([id,name,sell,p,main,desc])=>{
  const it={id,k:id==='yeu-dan-1'?'yeu-dan':id,name,sell,p,cat:'yeu',type:'Yêu liệu · '+(id.endsWith('soi')?'Thanh Lang':id==='yeu-dan-1'?'Yêu thú':'Lợn Rừng'),grade:'Nhất Giai',icon:'assets/items/'+id+'.png',
-  main,sub:[['Nguồn',id.endsWith('soi')?'Thanh Lang (sói)':id==='yeu-dan-1'?'Mọi yêu thú':'Lợn Rừng'],['Tỉ lệ rơi',id==='yeu-dan-1'?'4–40% theo tầng':Math.round(p*100)+'%'],['Giá bán','💎 '+sell]],sec2:'✦ Thông tin',desc};
+  main,sub:[['Nguồn',id.endsWith('soi')?'Thanh Lang (sói)':id==='yeu-dan-1'?'Mọi yêu thú':'Lợn Rừng'],['Tỉ lệ rơi',id==='yeu-dan-1'?'3–26% theo tầng':Math.round(p*100)+'%'],['Giá bán','💎 '+sell]],sec2:'✦ Thông tin',desc};
  if(id==='yeu-dan-1'){it.use=1;it.grp='Tu luyện';it.cd=0;it.useTxt='✨ Hấp Thụ'}
  it._img=loadImg('items/'+id+'.png');ITEMS[id]=it;return it;
 });
 // Nguyên liệu của yêu thú tiên hiệp: mỗi loài một món thường, một món hiếm. YLOOT[loài]=[[id,tỉ lệ],[id,tỉ lệ]] (Hỏa Nha đi bầy nên tỉ lệ mỗi con thấp)
 const YLOOT={},YSRC={xa:['Bích Lân Xà','Rừng Tây'],vuon:['Cử Phụ','Rừng Bắc'],qua:['Hỏa Nha','Rừng Nam'],cao:['Huyễn Hồ','Rừng Đông'],nhen:['Quỷ Diện Chu','Rừng Tây, Đông'],coc:['Hàn Thiềm','Rừng Bắc'],dieu:['Cổ Điêu','Rừng Bắc, Nam'],bao:['Lôi Giác Báo','Rừng Đông, Nam']};
-for(const [sp,id,name,sell,p,rare,desc] of [
+for(const [sp,id,name,sell,p0,rare,desc] of [
  ['xa','vay-xa','Vảy Bích Lân',5,.7,0,'Vảy rắn xanh ngọc, mỏng mà dai, xếp lớp lên áo giáp thì đao kiếm khó xuyên.'],
  ['xa','noc-xa','Nọc Bích Lân',12,.3,1,'Lọ nọc rắn sánh xanh. Tôi lưỡi thép vào nọc, vết chém khó lành.'],
  ['vuon','long-vuon','Da Lông Cử Phụ',5,.7,0,'Cuộn da vượn lông dày, lót giày và găng rất êm.'],
@@ -30,23 +30,23 @@ for(const [sp,id,name,sell,p,rare,desc] of [
  ['dieu','kim-vu','Linh Vũ Cổ Điêu',8,.7,0,'Lông vũ vàng óng cứng như thép mỏng, gắn vào giày thì bước nhẹ hẳn.'],
  ['dieu','sung-dieu','Sừng Cổ Điêu',26,.24,1,'Chiếc sừng trên đầu Cổ Điêu, cứng hơn tinh thiết. Nung ra được nhiều Cường Hóa Thạch.'],
  ['bao','da-bao','Da Lôi Báo',10,.65,0,'Da báo tím đốm vàng, chạm vào còn tê tay.'],
- ['bao','loi-giac','Lôi Giác',28,.22,1,'Sừng sét của Lôi Giác Báo, tia lửa điện vẫn nhảy quanh. Nung ra được nhiều Cường Hóa Thạch.']]){
+ ['bao','loi-giac','Lôi Giác',28,.22,1,'Sừng sét của Lôi Giác Báo, tia lửa điện vẫn nhảy quanh. Nung ra được nhiều Cường Hóa Thạch.']]){const p=Math.round(p0*60)/100;   // v19.6: giảm còn sáu phần mười
  ITEMS[id]={id,k:id,name,sell,p,cat:'yeu',type:'Yêu liệu · '+YSRC[sp][0],grade:rare?'Nhị Giai':'Nhất Giai',icon:'assets/items/'+id+'.png',main:['Nguyên liệu','Thợ Rèn'],
   sub:[['Nguồn',YSRC[sp][0]+' ('+YSRC[sp][1]+')'],['Tỉ lệ rơi',Math.round(p*100)+'%'+(sp==='qua'?' mỗi con':'')],['Giá bán','💎 '+sell]],sec2:'✦ Thông tin',desc,_img:loadImg('items/'+id+'.png')};
  (YLOOT[sp]=YLOOT[sp]||[]).push([id,p])}
 const DROPS=[];
-const YD_P=[0,.04,.06,.08,.11,.15,.2,.25,.27,.3,.35,.38,.4];   // tỉ lệ Yêu Đan theo tầng yêu thú
+const YD_P=[0,.03,.04,.05,.07,.1,.13,.16,.18,.2,.23,.25,.26];   // tỉ lệ Yêu Đan theo tầng yêu thú
 function spawnDrops(x,y,L=1,boss,wolf=0){
  let i=0;
  if(wolf){   // Thanh Lang: chỉ rơi Yêu Đan (theo tầng); Đầu Đàn rơi thêm vài viên linh thạch
   const add=(id,n)=>{const a=-1.2-Math.random()*.8+i*.9;i++;DROPS.push({id,n,x,y:y+4,vx:Math.cos(a)*70+(Math.random()-.5)*40,vy:Math.random()*30,z:0,vz:240+Math.random()*60,t:0})};
   if(Math.random()<YD_P[Math.min(12,L)]*1.1)add('yeu-dan-1',1);
-  if(wolf===2){add('da-soi',1);add('nanh-soi',1);add(STONE_ID,3+((Math.random()*5)|0))}else{if(Math.random()<.55)add('da-soi',1);if(Math.random()<.3)add('nanh-soi',1)}
+  if(wolf===2){add('da-soi',1);add('nanh-soi',1);add(STONE_ID,3+((Math.random()*5)|0))}else{if(Math.random()<ITEMS['da-soi'].p)add('da-soi',1);if(Math.random()<ITEMS['nanh-soi'].p)add('nanh-soi',1)}
   return}
  if(boss){   // boss: chắc chắn rơi nhiều yêu liệu + linh thạch
   const add=(id,n)=>{const a=Math.random()*6.28,s=60+Math.random()*90;DROPS.push({id,n,x,y:y+4,vx:Math.cos(a)*s,vy:Math.sin(a)*s*.5,z:0,vz:260+Math.random()*80,t:0})};
   for(let k=0;k<3;k++)add('yeu-dan-1',1);for(let k=0;k<3;k++)add('da-lon-rung',1);for(let k=0;k<2;k++)add('nanh-lon-rung',1);add(STONE_ID,40+((Math.random()*31)|0))}
-const list=LOOTS.filter(it=>!it.id.endsWith('soi')).map(it=>({id:it.id,p:it.id==='yeu-dan-1'?YD_P[L]:it.p}));if(L>=4)list.push({id:'da-lon-rung',p:.5},{id:'nanh-lon-rung',p:.3});   // tầng cao rơi thêm
+const list=LOOTS.filter(it=>!it.id.endsWith('soi')).map(it=>({id:it.id,p:it.id==='yeu-dan-1'?YD_P[L]:it.p}));if(L>=4)list.push({id:'da-lon-rung',p:.25},{id:'nanh-lon-rung',p:.12});   // tầng cao rơi thêm
  for(const it of list)if(Math.random()<it.p){const a=-1.2-Math.random()*.8+i*.9;i++;
   DROPS.push({id:it.id,x,y:y+4,vx:Math.cos(a)*70+(Math.random()-.5)*40,vy:Math.random()*30,z:0,vz:240+Math.random()*60,t:0})}
 }

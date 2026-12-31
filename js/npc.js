@@ -50,11 +50,11 @@ function npcPath(sx,sy,tx,ty){
 function npcLos(ax,ay,bx,by){const NG=npcGrid(),n=Math.ceil(Math.hypot(bx-ax,by-ay)/4);
  for(let i=1;i<=n;i++){const x=ax+(bx-ax)*i/n,y=ay+(by-ay)*i/n;if(NG[((y/TSC/4)|0)*TOWN_GW+((x/TSC/4)|0)]||!walkTown(x+6,y)||!walkTown(x-6,y)||!walkTown(x,y-4)||!walkTown(x,y+4))return false}return true}
 // chặn người chơi đi xuyên NPC đứng yên
-function npcBlock(x,y){if(!npcInit)return false;for(const n of NPCS)if(!n.walk&&((x-n.x)/30)**2+((y-n.y)/13)**2<1)return true;return false}
+function npcBlock(x,y){if(!npcInit)return false;for(const n of NPCS)if(!n.walk&&!npcAn(n)&&((x-n.x)/30)**2+((y-n.y)/13)**2<1)return true;return false}
 function updateNPC(dt){
  if(scene!=='town'||!townImg.naturalWidth)return;if(!npcInit)initNPC();
  for(const n of NPCS){n.t+=dt;
-  if(!n.walk){n.near=Math.hypot(P.x-n.x,P.y-n.y);continue}
+  if(!n.walk){n.near=npcAn(n)?1e9:Math.hypot(P.x-n.x,P.y-n.y);continue}
   if(n.wait>0){n.wait-=dt;n.mv=0;if(n.wait<=0){const w=NPC_WP[(Math.random()*NPC_WP.length)|0];n.path=npcPath(n.x,n.y,w[0]*TSC,w[1]*TSC);n.pi=0;if(!n.path)n.wait=1}continue}
   if(!n.path||n.pi>=n.path.length){n.path=null;n.wait=1.5+Math.random()*4;n.dir='down';continue}
   // nhìn xa nhất thấy thẳng trên đường đi cho dáng đi tự nhiên
@@ -67,9 +67,11 @@ function updateNPC(dt){
   n.mv=1;n.dir=Math.abs(dx)>Math.abs(dy)*1.2?(dx>0?'right':'left'):(dy>0?'down':'up');
  }
 }
+// Nhân vật đi theo cốt truyện: ai chưa được nhắc tới trong truyện thì chưa có mặt ở trấn. Nhân vật cũ và nhân vật đã bấm Bỏ qua thì thấy đủ.
+const npcAn=n=>!n.walk&&!!P.ctr&&(n.k==='smith'?P.nd<23:n.k==='duoclao'?P.nd<29:n.k!=='thuthu');
 function npcVisible(){
  if(scene!=='town'||!npcInit)return [];
- return NPCS.filter(n=>n.x>VIEW.x0-120&&n.x<VIEW.x1+120&&n.y>VIEW.y0-20&&n.y<VIEW.y1+160);
+ return NPCS.filter(n=>!npcAn(n)&&n.x>VIEW.x0-120&&n.x<VIEW.x1+120&&n.y>VIEW.y0-20&&n.y<VIEW.y1+160);
 }
 function drawNPC(n){
  const img=NPC_IMG[n.k];if(!img.complete)return;

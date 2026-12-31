@@ -96,7 +96,7 @@ function drawBoss(){
  ctx.restore();
  boarFxFront();
  if(st!=='dead'&&al>.5){const hy=B.y-dh-6;
-  ctx.fillStyle='#2a0d0d';ctx.fillRect(B.x-50,hy,100,7);ctx.fillStyle='#e0302a';ctx.fillRect(B.x-49,hy+1,98*B.hp/B.max,5);
+  ctx.fillStyle='#2a0d0d';ctx.fillRect(B.x-50,hy,100,7);ctx.fillStyle='#e0302a';ctx.fillRect(B.x-49,hy+1,98*slTi(B),5);slHoi(B,B.x,hy+1,5);
   ctx.font='bold 14px system-ui';ctx.textAlign='center';ctx.lineWidth=3.5;ctx.strokeStyle='rgba(0,0,0,.8)';const s=BOSS_NAME+' · '+lvTxt(B);
   ctx.strokeText(s,B.x,hy-5);ctx.fillStyle=tenMau(B);ctx.fillText(s,B.x,hy-5)}
 }

@@ -84,7 +84,7 @@ function vPhan(D,e){   // giáp của đối thủ dội lại mình
  if(!VAN_CC[k]||S.mien>0)return;const s=t*(1-K/100);S.choang=s;S.mien=s+3;P.dash=0;if(!(P.ks&&KPD[P.ks.k]&&KPD[P.ks.k].ult))P.ks=null;P.atk=P.rec=0;P.skill=0;vHien(k,P,s);floats.push({x:P.x,y:P.y-165,t:1,s:{moc:'Trói chân!',loi:'Tê liệt!',bang:'Đóng băng!',quang:'Chói mắt!'}[k],c:'#ffd27a'})}
 // ===== nguồn đá =====
 const vNgau=L=>'dvt-'+L[(Math.random()*L.length)|0],V_NGU=['kim','moc','thuy','hoa','tho'];
-{const _=spawnDrops;spawnDrops=function(x,y,L,boss,wolf){const b=B;_(x,y,L,boss,wolf);if(!b||b.fake||b.yt==='con'||b.yt==='xac'||b.st==='ken'||b.yt==='hl')return;const n=b.boss?6:b.tc?2+(b.tg||0):Math.random()<.3?1:0,e=typeof ytEl==='function'&&ytEl(b);if(!n)return;
+{const _=spawnDrops;spawnDrops=function(x,y,L,boss,wolf){const b=B;_(x,y,L,boss,wolf);if(!b||b.fake||b.yt==='con'||b.yt==='xac'||b.st==='ken'||b.yt==='hl')return;const n=b.boss?6:b.tc?2+(b.tg||0):Math.random()<.2?1:0,e=typeof ytEl==='function'&&ytEl(b);if(!n)return;
  const G={};for(let i=0;i<n;i++){const id=e&&VAN_C[e]?'dvt-'+e:vNgau(V_NGU);G[id]=(G[id]||0)+1}for(const id in G){const a=Math.random()*6.283;DROPS.push({id,n:G[id],x,y:y+5,vx:Math.cos(a)*95,vy:Math.sin(a)*48+12,z:0,vz:320,t:0})}}}
 const V_QUANG={sat:['kim','tho'],dong:['kim','hoa'],linh:VAN_E,thiet:['kim','tho'],ngoc:['moc','thuy','bang','quang'],huyet:['hoa','am','loi']};
 function vMo(k){if(Math.random()>=.35||!V_QUANG[k])return '';const id=vNgau(V_QUANG[k]);invPut(id,1);return ' · +1 '+ITEMS[id].name}

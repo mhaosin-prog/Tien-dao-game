@@ -4,11 +4,11 @@
 const EL_KEYS=['kim','moc','thuy','hoa','tho','loi','bang','quang','am','vo'],EL_FX={};
 for(const k of EL_KEYS)EL_FX[k]=loadImg('fx/'+k+'.webp');
 let EL={};   // thuộc tính đang bật
-// Linh Khí tiêu hao là con số cố định (không theo % tối đa). Bản cơ bản (tầng 1–6) nhẹ, bản nâng cao Hậu Kỳ (tầng 7–8) tốn hơn, từ tầng 9 và Đỉnh Phong đã thuần thục nên tốn ít lại.
-const EL_COST={kim:1.5,moc:2,thuy:1.5,hoa:1.5,loi:1.5,am:1.5,bang:1.5,quang:1.5,vo:2};   // Linh Khí mỗi giây (cơ bản)
-const elTier=()=>P.lv>=9?1.25:P.lv>=7?2:1,elCastTier=()=>P.lv>=9?.9:P.lv>=7?1.3:1;
-const elCps=k=>EL_COST[k]*elTier()*(k==='vo'&&P.lv>=7?1.25:1)*tpElCost();   // Vô từ tầng 7 là tàng hình: 5/giây ở tầng 7–8, 3,1/giây từ tầng 9
-const elNum=v=>String(Math.round(v*10)/10).replace('.',',');
+// Linh Khí tiêu hao lớn dần theo tầng, cùng nhịp với Linh Khí gốc (200 × SER). Mỗi thuộc tính tốn 2,5% Linh Khí gốc mỗi giây (Mộc, Vô 3,5%); bản nâng cao Hậu Kỳ (tầng 7–8) tốn thêm 30%, từ tầng 9 thuần thục nên về như cũ.
+const EL_COST={kim:5,moc:7,thuy:5,hoa:5,loi:5,am:5,bang:5,quang:5,vo:7};   // Linh Khí mỗi giây ở Tầng 1
+const elSer=()=>SER[Math.max(1,Math.min(16,P.lv))],elTier=()=>elSer()*(P.lv===7||P.lv===8?1.3:1),elCastTier=()=>elSer()*(P.lv>=9?.9:P.lv>=7?1.3:1);
+const elCps=k=>EL_COST[k]*elTier()*(k==='vo'&&P.lv>=7?1.25:1)*tpElCost();   // Vô từ tầng 7 là tàng hình, tốn thêm một phần tư
+const elNum=v=>v>=100?Math.round(v).toLocaleString('vi'):String(Math.round(v*10)/10).replace('.',',');
 // số thuộc tính bật cùng lúc theo kỳ: Sơ Kỳ 1, Trung Kỳ 2, Hậu Kỳ 3, Đỉnh Phong 4
 const elMax=()=>P.lv>=1?[1,2,3,4][phaseIdx(P.lv)]:0;
 // cảnh giới áp chế: đánh yêu thú cao tầng hơn thì tỉ lệ khống chế / phản đòn giảm một nửa mỗi tầng chênh lệch

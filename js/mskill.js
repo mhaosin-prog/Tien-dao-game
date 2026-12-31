@@ -140,7 +140,7 @@ function drawKing(){
  if(B.armor>0&&mDomeImg.complete){const s=430,fd=Math.floor(B.t*5)%3;ctx.save();ctx.globalAlpha=al*(.5+.12*Math.sin(B.t*4));ctx.globalCompositeOperation='lighter';ctx.drawImage(mDomeImg,fd*384,0,384,384,B.x-s/2,B.y-s*.8,s,s);ctx.restore()}
  boarFxFront();
  if(st!=='dead'&&al>.5){const hy=B.y-dh-2;
-  ctx.fillStyle='#0d1e2a';ctx.fillRect(B.x-52,hy,104,8);ctx.fillStyle='#e0302a';ctx.fillRect(B.x-51,hy+1,102*B.hp/B.max,6);
+  ctx.fillStyle='#0d1e2a';ctx.fillRect(B.x-52,hy,104,8);ctx.fillStyle='#e0302a';ctx.fillRect(B.x-51,hy+1,102*slTi(B),6);slHoi(B,B.x,hy+1,6);
   if(B.armor>0){ctx.fillStyle='#8fe0ff';ctx.fillRect(B.x-51,hy-5,102*B.armor/B.armMax,4)}
   ctx.font='bold 14px system-ui';ctx.textAlign='center';ctx.lineWidth=3.5;ctx.strokeStyle='rgba(0,0,0,.8)';const s='👑 Thạch Giáp Thú Vương · '+lvTxt(B);
   ctx.strokeText(s,B.x,hy-9);ctx.fillStyle=tenMau(B);ctx.fillText(s,B.x,hy-9)}

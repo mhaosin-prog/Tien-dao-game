@@ -4,7 +4,7 @@ const SV=1,SAVE_N=3,SAVE_EVERY=15,SK_=i=>'tt-save-'+i;
 const SAVE={slot:0,t:0,sig:'',sid:Math.random().toString(36).slice(2,8),off:0,lost:[],play:0,made:0,boss:null};
 const saveOK=(()=>{try{localStorage.setItem('tt-t','1');localStorage.removeItem('tt-t');return true}catch(_){return false}})();
 // ===== đọc / ghi =====
-const SAVE_P=['name','av','root','law','km','peak','mp','hp','exp','lv','sp','tr','trc','lt','cho','nd','hq','yeu','tp','dpk','tox','perm','pmUsed','prof','title','kp','seenH','age','ngo','kdk','pdk','qs',
+const SAVE_P=['name','av','root','law','km','peak','mp','hp','exp','lv','sp','tr','trc','lt','cho','nd','ctr','hq','yeu','tp','dpk','tox','perm','pmUsed','prof','title','kp','seenH','age','ngo','kdk','pdk','qs',
  'gBo','brewOk','brewBest','brewTh','dan1','dan1t','dan2','forgeOk','forgeBest','forgePerf5','phuOk','phuPb','phuBest','phuKinds','phuPerf','phuBut','lifeExtra','trv','bao','baoOk','vmSeen','trdk','trw','trh','trDao','trKinds','khieu','d2n','dc','weak','dpN','dpDang','trOk','trBest','trPerf','trPb','hoa','hoaF','hoaC'];
 P.dc=0;P.weak=0;P.dpN=0;P.dpDang=0;
 P.trv=3;   // 3: cân bằng v10 · 2: trần luyện Tấn Công, Phòng Thủ giảm dần theo kỳ (từ v9.56)
@@ -62,7 +62,7 @@ function saveApply(d){
  {const L=d.p.lv||1;for(const o of d.inv)if(o)o.id=phMig(o.id,L);if(Array.isArray(d.p.qs))d.p.qs=d.p.qs.map(i=>phMig(i,L))}   // phù cũ chưa có phẩm (trước v9.85)
  INV.length=0;SAVE.lost=[];for(const o of d.inv)if(o&&o.id&&o.n>0){const e=INV.find(q=>q.id===o.id);if(e)e.n+=o.n;else (ITEMS[o.id]?INV:SAVE.lost).push(o)}   // vật phẩm bản này chưa biết: giữ lại, không xoá
  for(let i=0;i<EQUIP.length;i++){const id=d.eq[i];EQUIP[i]=id&&ITEMS[id]?id:null}
- for(const k of SAVE_P)if(k in d.p)P[k]=saveMix(P[k],d.p[k]);if(!d.p.lt)P.lt=undefined;if(!d.p.cho)P.cho=undefined;if(d.p.lt&&P.lt){if(d.p.lt.g===undefined)P.lt.g=d.p.lv|0;if(!d.p.lt.hut)P.lt.hut={}}P.hq=d.p.hq===undefined?10:d.p.hq;P.yeu=d.p.yeu|0;P.nd=d.p.nd===undefined?(d.p.root?99:0):d.p.nd;   // bản lưu trước v18.4: Luyện Thể dựng lại từ phần đã luyện (sau khi đổi P.tr bên dưới)
+ for(const k of SAVE_P)if(k in d.p)P[k]=saveMix(P[k],d.p[k]);if(!d.p.lt)P.lt=undefined;if(!d.p.cho)P.cho=undefined;if(d.p.lt&&P.lt){if(d.p.lt.g===undefined)P.lt.g=d.p.lv|0;if(!d.p.lt.hut)P.lt.hut={}}P.hq=d.p.hq===undefined?10:d.p.hq;P.yeu=d.p.yeu|0;P.nd=d.p.nd===undefined?(d.p.root?99:0):d.p.nd;P.ctr=d.p.ctr===undefined?(P.nd<99?1:0):d.p.ctr;   // bản lưu trước v18.4: Luyện Thể dựng lại từ phần đã luyện (sau khi đổi P.tr bên dưới)
  P.bao=(Array.isArray(d.p.bao)?d.p.bao:[]).filter(b=>b&&(b.sc==='wild'||b.sc==='dam')&&isFinite(b.x)&&isFinite(b.y)&&b.t>=0&&b.t<3&&b.st<2).slice(0,BAO_MAX);
  if(d.p.trv!==3){const cu=d.p.trv===2?[50,25,14,8]:[50,50,50,50];   // trần cũ theo kỳ: đổi theo phần trăm đã luyện
   for(const [k,m] of [['atk',1],['def',.5]])P.tr[k]=P.tr[k].map((v,L)=>L<1||L>12?0:Math.round(Math.min(1,v/Math.max(1,Math.round(cu[phaseIdx(L)]*SER[L]*m)))*trCap(k,L)));

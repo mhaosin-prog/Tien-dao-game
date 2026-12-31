@@ -19,7 +19,7 @@ function updateWildHerbs(dt){
  for(const h of WHERB){h.t+=dt;if(h.fin>0)h.fin-=dt}
  const n1=WHERB.filter(h=>!h.rare).length;
  if(n1<WH_MAX){whT+=dt;if(whT>=WH_RESP){whT=0;whSpawn(false)}}else whT=0;
- if(!WHERB.some(h=>h.rare&&!h.lh)){wh2T-=dt;if(wh2T<=0){wh2T=WH2_TRY;if(Math.random()<WH2_P){whSpawn(true);if(scene==='wild')toast('Nghe đồn Huyết Nha Lĩnh vừa mọc một gốc linh dược hiếm…')}}}
+ if(!WHERB.some(h=>h.rare&&!h.lh)){wh2T-=dt;if(wh2T<=0){wh2T=WH2_TRY;if(Math.random()<WH2_P)whSpawn(true)}}
  // nút hái
  const ok=yON()&&started&&!P.lock&&!P.ks&&P.ko<=0&&!FD.to;let best=null,bd=80;
  if(ok)for(const h of WHERB){if((h.sc||'wild')!==scene)continue;const d=Math.hypot(P.x-h.x,(P.y-h.y)*1.2);if(d<bd){bd=d;best=h}}

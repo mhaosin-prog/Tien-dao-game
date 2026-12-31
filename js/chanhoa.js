@@ -27,15 +27,15 @@ function chCho(k){const D=CHD[k],b0=B;B={};try{
   let ok=1;for(let a=0;a<6&&ok;a++)ok=tcIn(D.s,()=>walkOK(x+Math.cos(a)*70,y+Math.sin(a)*48,1));if(ok)return [x,y]}
  return null}finally{B=b0}}
 function chMoc(k,p){if(k===undefined)k=(Math.random()*5)|0;p=p||chCho(k);if(!p)return 0;P.hoaF={k,x:Math.round(p[0]),y:Math.round(p[1]),t:CH_SONG};P.hoaC=0;CHN.cu=CHN.bao=CHN.g1=0;
- if(chTC()&&!DU&&!DKP.st&&started){toast('🔥 Linh hồn rung động: có Chân Hỏa vừa hiện thế, '+CHD[k].o);SFX.play('perfect')}return 1}
+ if(chTC()&&!DU&&!DKP.st&&started){}return 1}
 function chTat(s){P.hoaF=null;CHN.cu=CHN.bao=CHN.g1=0;if(s)toast(s)}
 function chDem(){   // mỗi giây chơi
  if(!P.hoaF){if(!chTC())return;if(!(P.hoaC>0))P.hoaC=CH_NGHI[0]+Math.random()*(CH_NGHI[1]-CH_NGHI[0]);if(--P.hoaC<=0)chMoc();return}
- if(CHN.b||LH.on)return;const f=P.hoaF,D=CHD[f.k];if(--f.t<=0){chTat(chTC()?D.n+' đã tan vào trời đất':'');return}
+ if(CHN.b||LH.on)return;const f=P.hoaF,D=CHD[f.k];if(--f.t<=0){chTat('');return}
  if(!chHere()||!chTC()||DU)return;if(!CHN.g1&&Math.hypot(f.x-P.x,f.y-P.y)<260)CHN.g1=CHN.cu=1;   // đã đứng ngay cạnh thì khỏi báo
- if(!CHN.g1){CHN.g1=1;CHN.w=.01;if(!CHN.cu)toast('🔥 Linh hồn chấn động: '+D.n+' đang ở trong vùng này')}
- else if(!CHN.cu&&Math.hypot(f.x-P.x,f.y-P.y)<lhcTam(2)){CHN.cu=1;CHN.w=.01;toast('🔥 '+D.n+' ở phía '+lhcHuong(f)+(chAn(f)?', còn chìm dưới nước, chờ triều rút':''));SFX.play('absorb')}
- if(f.t===60)toast('🔥 '+D.n+' sắp tắt, còn 1 phút')}
+ if(!CHN.g1)CHN.g1=1;
+ else if(!CHN.cu&&Math.hypot(f.x-P.x,f.y-P.y)<lhcTam(2)){CHN.cu=1}
+}
 {const _=tcTick1;tcTick1=function(){_();if(started&&!SG)chDem()}}
 // ===== Hỏa Linh: mạnh ngang yêu thú Trúc Cơ cùng kỳ với người chơi =====
 YT.hl={n:'Hỏa Linh',el:'hoa',hp:1,atk:1,def:1,sp:165,S:210,base:.944,rg:1300,sh:46,av:[0,0,288],im:chL};YFLY.hl=1;TCN.hl='Hỏa Linh';   // lửa bay được nên đánh tới cả người đang ngự kiếm
@@ -93,7 +93,7 @@ function chVeLinh(b){const c=CHD[b.hk].c,S=YT.hl.S,k=b.tt0?1-b.tt/b.tt0:0,f=/^(h
  glow(c,b.x,b.y-6,110,38,.45+.12*Math.sin(b.t*5));ctx.fillStyle='rgba(0,0,0,.35)';ctx.beginPath();ctx.ellipse(b.x,b.y-2,56,13,0,0,7);ctx.fill();
  ctx.save();ctx.translate(b.x+(ov?Math.sin(b.t*44)*1.8:0),y);if(b.face<0)ctx.scale(-1,1);ctx.globalAlpha=b.fin>0?1-b.fin/.6:1;ctx.drawImage(chL,f*288,b.hk*288,288,288,-S/2,-S*.944,S,S);
  if(b.fl>0){ctx.globalAlpha=Math.min(1,b.fl/.1)*.8;ctx.drawImage(tintC(chL,f*288,b.hk*288,288,288,'#fff'),-S/2,-S*.944,S,S)}else if(ov){ctx.globalAlpha=.12+.3*k*(.5+.5*Math.sin(b.t*26));ctx.drawImage(tintC(chL,f*288,b.hk*288,288,288,chRg(c)),-S/2,-S*.944,S,S)}ctx.restore();boarFxFront();
- const hy=b.y-S*.96-8;ctx.fillStyle='#e6f2ef';ctx.fillRect(b.x-30,hy,60,6);ctx.fillStyle='#d65a5a';ctx.fillRect(b.x-30,hy,60*Math.max(0,b.hp)/b.max,6);ctx.font='bold 12px system-ui';ctx.textAlign='center';ctx.lineWidth=3;ctx.strokeStyle='rgba(0,0,0,.7)';const s=bName(b)+' · '+lvTxt(b);ctx.strokeText(s,b.x,hy-4);ctx.fillStyle=tenMau(b);ctx.fillText(s,b.x,hy-4)}
+ const hy=b.y-S*.96-8;ctx.fillStyle='#e6f2ef';ctx.fillRect(b.x-30,hy,60,6);ctx.fillStyle='#d65a5a';ctx.fillRect(b.x-30,hy,60*slTi(b),6);slHoi(b,b.x,hy,6);ctx.font='bold 12px system-ui';ctx.textAlign='center';ctx.lineWidth=3;ctx.strokeStyle='rgba(0,0,0,.7)';const s=bName(b)+' · '+lvTxt(b);ctx.strokeText(s,b.x,hy-4);ctx.fillStyle=tenMau(b);ctx.fillText(s,b.x,hy-4)}
 {const _=drawBoar;drawBoar=function(){if(B.yt==='hl'){if(B.st!=='dead'&&chL.complete)chVeLinh(B)}else _()}}
 {const _=ytAvatar;ytAvatar=function(b,x,y){if(b.yt==='hl')chVeLua(ctx,b.hk,x,y+17,30,t0);else _(b,x,y)}}
 {const _=visObjs;visObjs=function(){const o=_();if(SG||!FIGHT())return o;const f=P.hoaF;if(f&&!CHN.b&&!(CHN.hoi>1)&&chHere()&&inV(f.x,f.y,150))o.push({y:f.y,f:()=>chVeNgon(f)});return o}}
@@ -110,7 +110,6 @@ function chVeTen(){const f=P.hoaF;if(!f||!CHN.cu||CHN.b||LH.on||!chTC()||!chHere
   ctx.translate(x,y);ctx.scale(1.45,1.45);glow(c,0,0,36,36,.6+.3*p);ctx.save();ctx.rotate(Math.atan2(dy,dx));ctx.fillStyle=chRg(c);ctx.strokeStyle='rgba(10,16,20,.85)';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(30+3*p,0);ctx.lineTo(14,-12);ctx.lineTo(18,0);ctx.lineTo(14,12);ctx.closePath();ctx.stroke();ctx.fill();ctx.restore();
   ctx.fillStyle='rgba(8,18,22,.8)';ctx.beginPath();ctx.arc(0,0,15,0,7);ctx.fill();ctx.strokeStyle='rgba('+c+',.9)';ctx.lineWidth=1.6;ctx.stroke();chVeLua(ctx,f.k,0,12,20,t0)}ctx.restore()}
 {const _=drawPickBar;drawPickBar=function(){_();if(!SG)chVeTen()}}
-{const _=drawMapView;drawMapView=function(g,cw,ch,cx,cy,sc,full,...r){_(g,cw,ch,cx,cy,sc,full,...r);const f=P.hoaF;if(!f||!CHN.cu||!chTC()||!chHere())return;const x=cw/2+(f.x-cx)*sc,y=ch/2+(f.y-cy)*sc,R=full?7:5;if(x<0||y<0||x>cw||y>ch)return;g.fillStyle=chRg(CHD[f.k].c);g.strokeStyle='#0a1216';g.lineWidth=1.5;g.beginPath();g.moveTo(x,y-R*1.5);g.quadraticCurveTo(x+R*1.3,y,x,y+R);g.quadraticCurveTo(x-R*1.3,y,x,y-R*1.5);g.fill();g.stroke()}}
 // ===== luyện hóa: giữ thì vòng hồn lực siết lại, thả thì lửa đẩy vòng ra. Vòng nằm trong dải sáng thì tiến độ tăng =====
 // r: bán kính vòng 0…1 · c: tâm dải sáng (trôi chậm) · w: nửa bề rộng dải. Chạm 0,06 là phản phệ, chạm 0,97 là lửa sắp thoát; mỗi lần −15% Sinh Lực, lần thứ ba mất lửa.
 const LH={on:0},LH_T=15,LH_LOI=3,LH_BUNG=[25,52,78],lhW=()=>.12*(1+Math.max(0,Math.min(1,(ST.soul-110)/200))),lhHop=k=>CHD[k].el.some(e=>rootHas(e));

@@ -27,7 +27,7 @@ const GDP={};   // vệt máu của người chơi (không để trong P kẻo l
 const gdVet=(o,f,dt)=>{if(o.gdF===undefined||f>=o.gdV){o.gdV=f;o.gdC=.35}else if(f<o.gdF-.0005)o.gdC=.35;o.gdF=f;if(o.gdV>f&&(o.gdC-=dt)<=0)o.gdV=Math.max(f,o.gdV-dt*.6);return o.gdV};
 // ===== khung trạng thái: phần ít đổi (ảnh, khung, chữ, hạt) vẽ sẵn một tấm, chỉ vẽ lại khi có thay đổi =====
 let gdC1=null,gdK1='';
-function gdKhung(){const N=Math.ceil(spMax()/25),tc=P.lv>12,hat=tc?'':[...Array(N)].map((_,i)=>Math.round(spSeg(i)*4)).join(''),tuoi=typeof lifeMax==='function'?Math.floor(P.age)+' / '+lifeMax():'',conl=typeof lifeLeft==='function'?lifeLeft():99,S=Math.max(2,DPR),K=[tc,realmName(),tuoi,conl<1?2:conl<5?1:0,hat,P.tired?1:0,Math.round((P.tox||0)/2),avImg.src.length,avImg.complete&&avImg.naturalWidth,GD_TT.naturalWidth,gdFv,S].join('|');
+function gdKhung(){const N=Math.ceil(spMax()/DASH_COST),tc=P.lv>12,hat=tc?'':[...Array(N)].map((_,i)=>Math.round(spSeg(i)*4)).join(''),tuoi=typeof lifeMax==='function'?Math.floor(P.age)+' / '+lifeMax():'',conl=typeof lifeLeft==='function'?lifeLeft():99,S=Math.max(2,DPR),K=[tc,realmName(),tuoi,conl<1?2:conl<5?1:0,hat,P.tired?1:0,Math.round((P.tox||0)/2),avImg.src.length,avImg.complete&&avImg.naturalWidth,GD_TT.naturalWidth,gdFv,S].join('|');
  if(K===gdK1)return gdC1;gdK1=K;const c=gdC1&&gdC1.width===Math.ceil(300*S)?gdC1:(gdC1=mkC(Math.ceil(300*S),Math.ceil(98*S))),g=c.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,c.width,c.height);g.setTransform(S,0,0,S,0,0);
  g.save();g.beginPath();g.arc(57,47,24.6,0,7);g.fillStyle='#1c4a48';g.fill();g.clip();if(avImg.complete&&avImg.naturalWidth)g.drawImage(avImg,32,22,50,50);g.restore();
  if(GD_TT.naturalWidth)g.drawImage(GD_TT,20,2,276,92);
@@ -51,14 +51,14 @@ let gdC2=null,gdK2='';
 const gdNhat=h=>'#'+[1,3,5].map(i=>Math.round(parseInt(h.slice(i,i+2),16)*.64+92).toString(16).padStart(2,'0')).join('');   // màu cảnh giới pha nhạt cho dễ đọc trên nền tối
 function drawTargetHUD(){const b=TGT.b;if(!tgtOn())return;if(b.st==='dead'&&b.ft>1.4){TGT.t=0;return}
  const {w,x,y}=tgtBox(b),TK=.9,W=(w+2)/TK,cc=b.tc||b.tcf,col=tenMau(b),dt=Math.min(.1,Math.max(0,t0-(b.gdT||t0)));b.gdT=t0;ctx.save();ctx.globalAlpha=Math.min(1,TGT.t/.4);ctx.translate(Math.round(x)-2,y-8);ctx.scale(TK,TK);tgtMat(b,26,32);
- const f=Math.max(0,b.hp/b.max);gdOng(50,34,W-68,11.5,f,gdVet(b,f,dt),b.st==='fear'?'vang':'hp',0);
+ const f=slTi(b);gdOng(50,34,W-68,11.5,f,gdVet(b,f,dt),b.st==='fear'?'vang':'hp',0);
  const nm=bName(b),lv=cc?lvTxt(b):lvN(b.lv),S=Math.max(2,DPR),K=[nm,lv,W,col,GD_MT.naturalWidth,gdFv,S].join('|');
  if(K!==gdK2||!gdC2){gdK2=K;gdC2=mkC(Math.ceil(W*S),Math.ceil(60*S));const g=gdC2.getContext('2d'),I=GD_MT,q=I.naturalWidth/238,h=I.naturalHeight;g.scale(S,S);
   if(h){g.drawImage(I,0,0,62*q,h,0,0,62,60);g.drawImage(I,62*q,0,134*q,h,61.7,0,W-103.4,60);g.drawImage(I,196*q,0,42*q,h,W-42,0,42,60)}
   g.strokeStyle=col;g.lineWidth=1.8;g.beginPath();g.arc(26,32,17.2,0,7);g.stroke();g.lineJoin='round';g.strokeStyle='rgba(6,10,12,.85)';g.lineWidth=2.4;
   const Z=W-70;let a=11.6,c=9.6;g.font='700 '+a+'px '+GD_F;let n=g.measureText(nm).width;g.font='700 '+c+'px '+GD_F;let m=g.measureText(lv).width;const u=Math.min(1,Z/(n+m+8));if(u<1){a*=u;c*=u}
   g.textAlign='left';g.font='700 '+a+'px '+GD_F;g.strokeText(nm,52,27);g.fillStyle='#fff3df';g.fillText(nm,52,27);g.textAlign='right';g.font='700 '+c+'px '+GD_F;g.strokeText(lv,W-19,27);g.fillStyle=cc?'#ffd98a':gdNhat(col);g.fillText(lv,W-19,27)}
- ctx.drawImage(gdC2,0,0,W,60);gdSo(b.st==='dead'?'Đã hạ':Math.ceil(b.hp)+' / '+b.max,50+(W-68)/2-3,39.9,9.2);ctx.restore()}
+ ctx.drawImage(gdC2,0,0,W,60);gdSo(b.st==='dead'?'Đã hạ':slMo(b)?'? ? ?':Math.ceil(b.hp)+' / '+b.max,50+(W-68)/2-3,39.9,9.2);ctx.restore()}
 GD_MAU.vang=[['#fff0b0',0],['#ecb948',.22],['#a8701c',.65],['#5a3608',1]];
 // ===== biển tên vùng, thông tin linh khí: bảng ngọc hai đầu nhọn =====
 function gdBang(x,y,w,h){const m=Math.min(11,h*.4);const p=()=>{ctx.beginPath();ctx.moveTo(x-m*.6,y+h/2);ctx.lineTo(x+m*.4,y);ctx.lineTo(x+w-m*.4,y);ctx.lineTo(x+w+m*.6,y+h/2);ctx.lineTo(x+w-m*.4,y+h);ctx.lineTo(x+m*.4,y+h);ctx.closePath()};p();ctx.fillStyle='rgba(8,30,35,.86)';ctx.fill();ctx.strokeStyle='rgba(20,11,3,.75)';ctx.lineWidth=3.6;ctx.stroke();const G=ctx.createLinearGradient(x,0,x+w,0);G.addColorStop(0,'#b57d2f');G.addColorStop(.5,'#fff0b8');G.addColorStop(1,'#a66d27');ctx.strokeStyle=G;ctx.lineWidth=1.5;p();ctx.stroke()}
