@@ -68,7 +68,7 @@ function cyTrieu(){if(tp2K()!=='thuong-hai')return;const c=cyP(),f=tp2F('thuong-
 function cyChet(){if(SG||!(P.ko>0)||!tp2VM('u-minh')||P.cyRev>t0)return;const c=cyP();if(c.hon<5)return;c.hon=0;P.cyRev=t0+300;P.ko=0;P.hp=Math.round(ST.hp*.25);banner.s='Bách Quỷ Thế Mệnh';banner.t=2.5;SFX.play('grand');cyHinh(['bat-hoang','am'],1,P.x,P.y+14,420,{ay:.76,T:.9})}
 {const _=boarDie;boarDie=function(kb){const b=B;_(kb);if(SG||!b||b.fake)return;if(tp2K()==='u-minh'){const c=cyP();c.hon=Math.min(5,c.hon+1);cyHinh('hut',0,b.x,b.y-50,80,{T:1,am:1})}if(b.tc)tp2Roi(b)}}
 // sách rơi từ yêu thú Trúc Cơ: ưu tiên linh căn của mình, chưa có quyển nào thì gấp đôi
-function tp2Roi(b){const A=TP2,co=i=>i.id in P.tp.learned||invN(i.id),N=A,M=N.filter(i=>!i.def.el||rootHas(i.def.el));if(!N.length)return;if(Math.random()>[.1,.16,.24,.35][Math.min(3,b.tg||0)]*(A.some(co)?1:2))return;const L=M.length&&Math.random()<.75?M:N,it=L[(Math.random()*L.length)|0];
+function tp2Roi(b){const A=TP2,co=i=>i.id in P.tp.learned||invN(i.id),N=A,M=N.filter(i=>!i.def.el||rootHas(i.def.el));if(!N.length)return;if(Math.random()>[.05,.08,.12,.18][Math.min(3,b.tg||0)]*(A.some(co)?1:2))return;const L=M.length&&Math.random()<.75?M:N,it=L[(Math.random()*L.length)|0];
  DROPS.push({id:it.id,n:1,x:b.x,y:b.y+6,vx:RA(-60,60),vy:30,z:0,vz:420,t:0});floats.push({x:b.x,y:b.y-200,t:2.6,s:'Huyền Giai xuất thế: '+it.name+'!',c:'#d8b0ff',big:1})}
 function cyTick(dt){const k=tp2K();if(!SG){for(const e of CYV)e.t+=dt;if(CYV.length)CYV=CYV.filter(e=>e.t<e.T+e.tr)}
  if(P.cyKT>0&&(P.cyKT-=dt)<=0){P.cyKT=0;if(tp2VM('bat-diet')){cyHoi(ST.hp*.15);floats.push({x:P.x,y:P.y-160,t:1.2,s:'+'+soR(ST.hp*.15).toLocaleString('vi-VN'),c:'#ffe08a'})}}
