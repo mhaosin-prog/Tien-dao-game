@@ -31,7 +31,7 @@ const PILLS=PILL_DEF.concat(PILL_DEF2).map(([id,n,price,grp,main,dur,cd,desc],i)
 });
 // ===== hệ số do đan dược (gọi từ các hệ thống khác) =====
 const cultMul=()=>(BUFF['tu-nguyen']?2.5:BUFF['tu-khi']?2:1)*(BUFF['tay-tuy']?1.6:1)*(typeof tpCultMul==='function'?tpCultMul():1)*(typeof toxCult==='function'?toxCult():1)*(typeof kmCult==='function'?1+kmCult():1);   // đan độc làm chậm tu luyện    // tu vi khi tu luyện
-const trMul=()=>BUFF['luyen-cot']?3:1;                       // tiến độ luyện tập
+const trMul=()=>Math.max(BUFF['luyen-cot']?3:1,typeof ltTam==='function'?ltTam():1);                       // tiến độ luyện tập
 const dashCost=()=>P.lv>12?0:DASH_COST*dashHeSo(),dashHeSo=()=>(BUFF['nguyen-linh']?.5:1)*(typeof tpDashMul==='function'?tpDashMul():1)*(typeof gearDashMul==='function'?gearDashMul():1)*(typeof kmF==='function'?1-kmF('akieu')/100:1),skCost=()=>P.lv>12?0:SK_COST*(BUFF['nguyen-linh']?.5:1);
 function buffMod(s){   // chỉ số tạm thời (gọi cuối calcStats)
  if(BUFF['bao-linh'])s.pc.atk+=.3;else if(BUFF['cuong-luc'])s.pc.atk+=.2;   // cùng công dụng: chỉ tính viên mạnh hơn
@@ -92,7 +92,7 @@ function invN(id){const e=INV.find(i=>i.id===id);return e?e.n:0}
 // ===== cửa hàng Thương Nhân =====
 (function(){
  const sh=$('shop'),grid=$('shGrid'),btn=$('shopBtn');let mode='buy',sel=PILLS[0],q=1,vendor='merchant';
- const buyList=()=>vendor==='thuthu'?TPS.concat(LT_SACH,cpFree()?KPS.concat(Object.keys(BDCP).map(k=>ITEMS['bd-'+k])):KPS.filter(it=>!it.def.grade),typeof PHU_BUY!=='undefined'?PHU_BUY:[]):vendor==='duoclao'?DL_HERBS.map(k=>ITEMS['duoc-'+k]).concat(DL_SEEDS):vendor==='danlao'?DL_LOS.concat(DL_BOOKS,DL_DPS):vendor==='smith'?SMITH_BUY:PILLS.filter(p=>!p.q2).concat(typeof PHU_MATS!=='undefined'?PHU_MATS:[],KPS.filter(it=>it.def.grade)),owned=it=>(it.dpOf&&dpN(it.dpOf)>=5)||(it.profBook&&(P.prof[it.profBook].on||invN(it.id)))||it.learn&&((it.id in P.tp.learned)||(it.id in P.kp.learned)||it.bd&&bdCo(it.k.slice(3))||it.ltb&&ltHoc(it.k)||invN(it.id)>0);
+ const buyList=()=>vendor==='thuthu'?TPS.concat(LT_SACH,cpFree()?KPS.concat(Object.keys(BDCP).map(k=>ITEMS['bd-'+k])):KPS.filter(it=>!it.def.grade),typeof PHU_BUY!=='undefined'?PHU_BUY:[]):vendor==='duoclao'?DL_HERBS.map(k=>ITEMS['duoc-'+k]).concat(LT_DO,DL_SEEDS):vendor==='danlao'?DL_LOS.concat(DL_BOOKS,DL_DPS):vendor==='smith'?SMITH_BUY:PILLS.filter(p=>!p.q2).concat(typeof PHU_MATS!=='undefined'?PHU_MATS:[],KPS.filter(it=>it.def.grade)),owned=it=>(it.dpOf&&dpN(it.dpOf)>=5)||(it.profBook&&(P.prof[it.profBook].on||invN(it.id)))||it.learn&&((it.id in P.tp.learned)||(it.id in P.kp.learned)||it.bd&&bdCo(it.k.slice(3))||it.ltb&&ltHoc(it.k)||invN(it.id)>0);
  const icon=it=>'<img class="it" src="'+withVer(it.icon)+'" alt="'+it.name+'" draggable="false">';
  const sellList=()=>INV.filter(i=>ITEMS[i.id].sell&&(vendor==='duoclao'?ITEMS[i.id].dl:vendor==='smith'?(ITEMS[i.id].cat==='yeu'||ITEMS[i.id].gear):!ITEMS[i.id].dl)).map(i=>ITEMS[i.id]);   // Thợ Rèn thu mua da, nanh yêu thú và trang bị   // Dược Lão thu mua dược liệu & hạt giống; Thương Nhân thu mua yêu liệu
  function render(){
@@ -140,7 +140,7 @@ function invN(id){const e=INV.find(i=>i.id===id);return e?e.n:0}
  $('shMinus').addEventListener('click',()=>{q--;detail()});$('shPlus').addEventListener('click',()=>{q++;detail()});
  $('shPlus10').addEventListener('click',()=>{q+=10;detail()});$('shBuy').addEventListener('click',buy);
  // ẩn nút ngữ cảnh khi đang mở bảng (thay cho CSS :has, đỡ tính lại giao diện mỗi khung hình)
- const CTXB=document.getElementById('ctxB'),PNL_ID=['cp','shop','fm','adm','alc','dpView','seedPick','herbPick','chp','bdp','lcP','gfxP'];let PNL=[];   // các bảng tạo sau pill.js → tra lại khi thiếu
+ const CTXB=document.getElementById('ctxB'),PNL_ID=['cp','shop','fm','adm','alc','dpView','seedPick','herbPick','chp','bdp','lcP','gfxP','ltP','ltB'];let PNL=[];   // các bảng tạo sau pill.js → tra lại khi thiếu
  function ctxPanels(){if(PNL.length<PNL_ID.length)PNL=PNL_ID.map(id=>document.getElementById(id)).filter(Boolean);setCls(CTXB,'off',PNL.some(p=>!p.hidden));let n=0;for(const b of CTXB.children)if(!b.hidden)n++;setCls(CTXB,'many',n>3)}   // từ 4 nút trở lên: thu nhỏ, tràn thì sang cột bên trái, không đè nút chiêu
  // nút "Mua Đan Dược" hiện khi đứng gần Thương Nhân
  window.updateShopBtn=()=>{ctxPanels();let v=null;

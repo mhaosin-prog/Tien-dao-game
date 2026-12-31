@@ -7,13 +7,13 @@ const LT_CAN=m=>m<=12?TR_CAP[m]*20:[2000,3000,4000,5000][m-13];   // điểm rè
 // c(m): chỉ số cộng dồn khi tròn mức m
 const ltCong_=T=>{const o=[0];for(let i=1;i<=LT_MAX;i++)o[i]=o[i-1]+T(i);return o};
 const LT_BP=[
- {k:'dau',n:'Đầu',ic:'🗿',cs:'Kháng Hiệu Ứng',u:'%',c:ltCong_(m=>m<13?.5:1.5),ren:'Chịu đòn nặng (mất từ 8% Sinh Lực), hạ yêu thú',cp:'thiet-dau',tuy:'Mỗi 30 giây miễn trọn một lần bị khựng hoặc choáng'},
+ {k:'dau',n:'Đầu',ic:'🗿',cs:'Kháng Hiệu Ứng',u:'%',c:ltCong_(m=>m<13?.5:1.5),ren:'Chịu đòn nặng (mất từ 8% Sinh Lực), hạ yêu thú · Gia Viên: húc cọc đá',cp:'thiet-dau',tuy:'Mỗi 30 giây miễn trọn một lần bị khựng hoặc choáng'},
  {k:'tay',n:'Tay',ic:'✊',cs:'Tấn Công',c:ltCong_(m=>m<13?TR_CAP[m]:150),ren:'Đánh trúng yêu thú hoặc mộc nhân',cp:'thiet-sa',tuy:'Tay không đánh khiên yêu khí mạnh gấp rưỡi'},
- {k:'nguc',n:'Ngực',ic:'🛡️',cs:'Sinh Lực',c:ltCong_(m=>m<13?TR_CAP[m]:1200),ren:'Mất Sinh Lực khi giao chiến',cp:'hon-nguyen',tuy:'Sinh Lực dưới 25% thì tự hồi 20% trong 5 giây, mỗi 2 phút một lần'},
- {k:'lung',n:'Lưng',ic:'🐢',cs:'Phòng Thủ',c:ltCong_(m=>m<13?TR_CAP[m]/2:75),ren:'Chịu đòn',cp:'thiet-boi',tuy:'Không bị đẩy lùi'},
- {k:'bung',n:'Bụng',ic:'🌀',cs:'Thể Lực',cs2:'Linh Khí tối đa',c:ltCong_(m=>m<13?5:0),c2:ltCong_(m=>m<13?0:2),ren:'Phóng, vận công pháp',cp:'thiet-nguu',tuy:'Độc và bỏng chỉ còn một nửa'},
- {k:'tang',n:'Nội tạng',ic:'🪷',cs:'Tự hồi Sinh Lực',u:'%/giây',c:ltCong_(m=>m<13?.025:.05),ren:'Ngồi thiền điều tức, uống đan',cp:'ngu-tang',tuy:'Đan độc nhận vào giảm 30%'},
- {k:'chan',n:'Chân',ic:'🦵',cs:'Tốc Độ',c:ltCong_(m=>m<13?TR_SPD[m]:3),ren:'Chạy',cp:'than-hanh',tuy:'Phóng được hai lần liền'}];
+ {k:'nguc',n:'Ngực',ic:'🛡️',cs:'Sinh Lực',c:ltCong_(m=>m<13?TR_CAP[m]:1200),ren:'Mất Sinh Lực khi giao chiến · Gia Viên: đứng dưới thác',cp:'hon-nguyen',tuy:'Sinh Lực dưới 25% thì tự hồi 20% trong 5 giây, mỗi 2 phút một lần'},
+ {k:'lung',n:'Lưng',ic:'🐢',cs:'Phòng Thủ',c:ltCong_(m=>m<13?TR_CAP[m]/2:75),ren:'Chịu đòn · Gia Viên: vác đá',cp:'thiet-boi',tuy:'Không bị đẩy lùi'},
+ {k:'bung',n:'Bụng',ic:'🌀',cs:'Thể Lực',cs2:'Linh Khí tối đa',c:ltCong_(m=>m<13?5:0),c2:ltCong_(m=>m<13?0:2),ren:'Phóng, vận công pháp · Gia Viên: đứng tấn',cp:'thiet-nguu',tuy:'Độc và bỏng chỉ còn một nửa'},
+ {k:'tang',n:'Nội tạng',ic:'🪷',cs:'Tự hồi Sinh Lực',u:'%/giây',c:ltCong_(m=>m<13?.025:.05),ren:'Ngồi thiền điều tức, uống đan · Gia Viên: ngâm thuốc',cp:'ngu-tang',tuy:'Đan độc nhận vào giảm 30%'},
+ {k:'chan',n:'Chân',ic:'🦵',cs:'Tốc Độ',c:ltCong_(m=>m<13?TR_SPD[m]:3),ren:'Chạy · Gia Viên: đeo đá chạy nhanh gấp rưỡi',cp:'than-hanh',tuy:'Phóng được hai lần liền'}];
 const LTB={};for(const b of LT_BP)LTB[b.k]=b;
 // ===== công pháp luyện thể =====
 const LT_CP={
@@ -46,7 +46,7 @@ const ltToc=k=>ltHoc(LTB[k].cp)?1:.5;
 function ltMod(s){if(P.lv<1)return;s.hp+=ltCs('nguc');s.res=(s.res||0)+ltCs('dau');s.pc.mp+=ltCs('bung',1)/100;const n=ltThan()*LT_THAN_PC;s.pc.hp+=n;s.pc.def+=n}
 // ===== rèn =====
 const LT_NHAC={};
-function ltThem(k,d){const o=ltKho(),m0=ltM(k),T=ltTran(k);if(m0>=T-1e-9){if(m0<P.lv&&m0<LT_MAX&&!LT_NHAC[k]&&d>0){LT_NHAC[k]=1;toast(LTB[k].n+' đã tới giới hạn, cần '+LT_CP[LTB[k].cp].n+' để rèn tiếp')}return}
+function ltThem(k,d){if(typeof ltThuong==='function'&&ltThuong(k)>0)return;const o=ltKho(),m0=ltM(k),T=ltTran(k);if(m0>=T-1e-9){if(m0<P.lv&&m0<LT_MAX&&!LT_NHAC[k]&&d>0){LT_NHAC[k]=1;toast(LTB[k].n+' đã tới giới hạn, cần '+LT_CP[LTB[k].cp].n+' để rèn tiếp')}return}
  let m=m0,q=d;for(let i=0;i<20&&q>0&&m<T-1e-9;i++){const c=Math.floor(m+1e-9)+1,can=LT_CAN(c),thieu=(c-m)*can;if(q>=thieu){q-=thieu;m=c}else{m+=q/can;q=0}}
  if(Math.abs(m-Math.round(m))<1e-7)m=Math.round(m);o.m[k]=Math.min(T,m);const a=Math.floor(m0+1e-9),b=Math.floor(m+1e-9);if(b>a)ltLen(k,a,b)}
 function ltLen(k,a,b){const B=LTB[k],hai=b>12&&B.c2,v=Math.round((ltGia(k,b,hai)-ltGia(k,a,hai))*1000)/1000,th0=ltLen.th,l0=ltLop(a),l1=ltLop(b);refreshStats();const so=v?' · '+(hai?B.cs2:B.cs)+' +'+String(v).replace('.',',')+(hai?'%':B.u||''):'';
@@ -76,30 +76,26 @@ function ltAo(n){if(t0-ltAoT<.35)return;ltAoT=t0;kpWave(P.x,P.y-46,74,LT_C[n-1],
 // ===== bảng =====
 const ltP=document.createElement('div');ltP.id='ltP';ltP.hidden=true;ltP.innerHTML='<div class="lcbox" role="dialog" aria-label="Luyện Thể"><div class="lcbar"><span class="lct r">💪 Luyện Thể <small id="ltT"></small></span><button class="lcx" id="ltX" aria-label="Đóng">✕</button></div><div class="lcbody"><div class="lthinh" id="ltH"></div><div class="ltgiua" id="ltI"></div><div class="ltben" id="ltL"></div></div></div>';document.body.appendChild(ltP);
 let ltSel='tay';
-// hình người: nửa phải, tự soi gương qua trục x=100
-const LT_HINH={
- dau:[['M100 8C111 8 118 16 118 28C118 41 110 53 100 53C90 53 82 41 82 28C82 16 89 8 100 8Z',0],['M92 51L108 51L111 64C104 68 96 68 89 64Z',0]],
- lung:[['M112 60C122 65 134 68 145 74C138 72 124 74 112 70Z',1],['M137 98C141 110 138 128 127 143C129 128 131 112 131 103Z',1]],
- nguc:[['M102 72C114 70 130 73 138 81C140 93 134 104 122 107C113 108 105 105 102 100Z',1]],
- tay:[['M141 76C153 78 160 88 159 101C158 112 154 118 149 120C144 112 141 98 141 88Z',1],['M150 122C156 120 160 113 161 108C166 122 168 138 167 150C162 153 156 152 153 149C152 138 150 130 150 122Z',1],['M154 153C160 155 164 155 168 153C171 160 170 170 164 173C158 174 153 170 152 163Z',1]],
- bung:[['M102 106C110 111 120 110 127 107C128 122 126 136 122 150C116 157 109 161 102 162Z',1]],
- tang:[['M100 100C106 107 108 113 107 119C105 126 95 126 93 119C92 113 94 107 100 100Z',0]],
- chan:[['M102 166C110 163 118 158 124 151C131 165 133 184 129 206C126 219 121 226 116 227C109 224 104 206 102 186Z',1],['M115 231C121 230 126 226 129 220C133 234 131 252 124 268C121 271 117 271 114 268C111 254 111 242 115 231Z',1],['M113 272C118 274 122 274 125 272C128 279 136 284 137 289C132 292 117 292 112 290Z',1]]};
-function ltHinh(){const lop=k=>ltLop(ltM(k));let g='<defs>'+LT_BP.map(b=>{const l=lop(b.k),c=l?LT_C[l-1]:'#6f8f8a',o=l?.5+.08*l:.16;return '<linearGradient id="ltg-'+b.k+'" x1="0" y1="0" x2=".4" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="'+(l?.75:.2)+'"/><stop offset=".35" stop-color="'+c+'" stop-opacity="'+(o+.2)+'"/><stop offset="1" stop-color="'+c+'" stop-opacity="'+o*.7+'"/></linearGradient>'}).join('')+'<radialGradient id="lth"><stop offset="0" stop-color="'+(ltThan()?LT_C[ltThan()-1]:'#5fc4ac')+'" stop-opacity=".42"/><stop offset="1" stop-color="#1c4a45" stop-opacity="0"/></radialGradient></defs><ellipse cx="100" cy="140" rx="100" ry="150" fill="url(#lth)"/><circle class="kmr" cx="100" cy="112" r="92"/><circle class="kmr ltq" cx="100" cy="112" r="84" stroke-dasharray="2 9"/><ellipse cx="100" cy="290" rx="62" ry="8" fill="rgba(0,0,0,.5)"/>';
- for(const k of ['lung','dau','nguc','bung','tay','chan','tang']){const m=ltM(k),l=lop(k),c=l?LT_C[l-1]:'#7fa39c';g+='<g class="ltb'+(k===ltSel?' on':'')+' l'+l+'" data-k="'+k+'" style="--c:'+c+'">'+LT_HINH[k].map(([d,s])=>'<path d="'+d+'" fill="url(#ltg-'+k+')"/>'+(s?'<path d="'+d+'" fill="url(#ltg-'+k+')" transform="translate(200 0) scale(-1 1)"/>':'')).join('')+'</g>'}
- return '<svg viewBox="0 0 200 300" aria-label="Thân người">'+g+'</svg>'}
+// mỗi bộ phận học theo một hung thú: chưa rèn chỉ là bóng đen, rèn tới đâu hiện rõ tới đó, Tẩy Tủy thì bừng sáng. Ảnh fx/to-*.webp: 0 bóng · 1 hiện hình · 2 bừng sáng
+const LT_THU={dau:['heo','Man Trư','Húc'],tay:['vuon','Cự Viên','Đập'],nguc:['qua','Hỏa Phượng','Niết bàn'],lung:['da','Thạch Giáp','Đỡ'],bung:['coc','Hàn Thiềm','Nuốt'],tang:['xa','Cửu Đầu Xà','Tái sinh'],chan:['soi','Thiên Lang','Chạy']};
+const ltAnh=(k,c)=>'background-image:url('+withVer('assets/fx/to-'+LT_THU[k][0]+'.webp')+');background-position:'+c*100/3+'% 0';
+const ltThuVe=k=>{const m=ltM(k),f=Math.min(1,m/12),z=m>=LT_MAX;return '<i style="'+ltAnh(k,0)+'"></i>'+(m>0?'<i style="'+ltAnh(k,z?2:1)+';opacity:'+(z?1:(.18+.82*f).toFixed(2))+'"></i>':'')};
+function ltHinh(){const k=ltSel,m=ltM(k),l=ltLop(m),c=l?LT_C[l-1]:'#54706b',tr=Math.floor(m+1e-9);let v='';
+ for(let i=0;i<16;i++){const a0=(i*22.5-90+2.2)*Math.PI/180,a1=((i+1)*22.5-90-2.2)*Math.PI/180,q=(a,r)=>(100+Math.cos(a)*r).toFixed(1)+' '+(100+Math.sin(a)*r).toFixed(1),L=LT_MOC.findIndex(x=>i<x),f=Math.max(0,Math.min(1,m-i)),a2=a0+(a1-a0)*f,d=a=>'M'+q(a0,91)+'A91 91 0 0 1 '+q(a,91);
+  v+='<path d="'+d(a1)+'" stroke="rgba(255,255,255,.1)"/>'+(f>0?'<path d="'+d(a2)+'" stroke="'+LT_C[L]+'"/>':'')}
+ return '<div class="ltthu'+(m>=LT_MAX?' tuy':m>0?' co':'')+'" style="--c:'+c+'"><div class="ltvq"></div>'+ltThuVe(k)+'<svg viewBox="0 0 200 200">'+v+'</svg></div><div class="ltten"><b style="color:'+(l?c:'#cfe0dc')+'">'+LT_THU[k][1]+'</b><small>'+(l?LT_LOP[l-1]+' viên mãn':'Còn là bóng, chưa hiện hình')+'</small></div>'}
 const ltSo=v=>String(v).replace('.',',');
 function ltVe(){const b=LTB[ltSel],m=ltM(b.k),l=ltLop(m),T=ltTran(b.k),n=ltThan(),cp=LT_CP[b.cp],co=ltHoc(b.cp),hai=b.c2&&(m>=12),u=hai?'%':b.u||'',ten=hai?b.cs2:b.cs,tr=Math.floor(m+1e-9),fr=m-tr,ke=LT_MOC[Math.min(4,l)],y0=ltP.querySelector('#ltI').scrollTop;
  $('ltT').textContent=n?'Thân thành '+LT_THAN[n-1]+' · Sinh Lực, Phòng Thủ +'+n*2+'%':'Cả bảy chỗ xong '+LT_LOP[0]+' thì thành '+LT_THAN[0];$('ltH').innerHTML=ltHinh();
  const vach=LT_LOP.map((t,i)=>{const a=i?LT_MOC[i-1]:0,f=Math.max(0,Math.min(1,(m-a)/(LT_MOC[i]-a)));return '<div class="'+(i<l?'x':i===l?'d':'')+'" style="--c:'+LT_C[i]+'"><u><i style="width:'+f*100+'%"></i></u><small>'+t+'</small></div>'}).join('');
  const chan=m>=LT_MAX?'Đã viên mãn':m>=P.lv-1e-9?'Đã tới trần của '+realmName()+', lên tu vi để rèn tiếp':m>=T-1e-9?'Đã tới giới hạn, cần '+cp.n:'Mức '+(tr+1)+': '+Math.floor(fr*LT_CAN(tr+1))+' / '+LT_CAN(tr+1)+' điểm rèn';
  const G=(x)=>b.c2?(x<=12?b.cs+' +'+ltGia(b.k,x):b.cs2+' +'+ltSo(ltGia(b.k,x,1))+'%'):b.cs+' +'+ltSo(ltGia(b.k,x))+(b.u||'');
- $('ltI').innerHTML='<div class="lttop"><b style="color:'+(l?LT_C[l-1]:'#cfe0dc')+'">'+b.ic+' '+b.n+'</b><span>Mức '+tr+' / 16</span></div><div class="ltlop">'+vach+'</div><p class="ltm">'+chan+'</p>'+
+ $('ltI').innerHTML='<div class="lttop"><b style="color:'+(l?LT_C[l-1]:'#cfe0dc')+'">'+b.n+'</b><span>Mức '+tr+' / 16</span></div><div class="ltlop">'+vach+'</div><p class="ltm">'+chan+'</p>'+
   '<p class="ltc">'+(m>0?'<em>Đang có: '+G(b.c2&&m>12?m:Math.min(m,16))+'</em>':'<span>Chưa rèn</span>')+(m<LT_MAX?'<span> → xong '+LT_LOP[l]+': '+G(ke)+'</span>':'')+'</p>'+
   '<p><b>Cách rèn:</b> '+b.ren+'</p><p class="ltk'+(ltTuy(b.k)?' on':'')+'"><b>Tẩy Tủy:</b> '+b.tuy+'</p>'+
-  '<div class="ltcp'+(co?' on':'')+'"><img src="'+ITEMS['lt-'+b.cp].icon+'" alt=""><span><b>'+cp.n+'</b><small>'+(co?'Đã lĩnh ngộ · rèn đủ tốc độ, tới Tẩy Tủy':'Chưa có · '+(ltTT()?'đang rèn nửa tốc độ, tới hết Luyện Cân':'đang rèn nửa tốc độ, tới hết Luyện Bì')+'. Sách ở Lão Thủ Thư')+'</small></span></div>'+
+  (typeof ltMoiVe==='function'?ltMoiVe(b.k):'')+'<div class="ltcp'+(co?' on':'')+'"><img src="'+ITEMS['lt-'+b.cp].icon+'" alt=""><span><b>'+cp.n+'</b><small>'+(co?'Đã lĩnh ngộ · rèn đủ tốc độ, tới Tẩy Tủy':'Chưa có · '+(ltTT()?'đang rèn nửa tốc độ, tới hết Luyện Cân':'đang rèn nửa tốc độ, tới hết Luyện Bì')+'. Sách ở Lão Thủ Thư')+'</small></span></div>'+
   '<div class="ltcp'+(ltTT()?' on':'')+'"><img src="'+ITEMS['lt-'+(ltHoc('luu-ly')?'luu-ly':'bach-luyen')].icon+'" alt=""><span><b>'+(ltTT()?LT_CP[ltHoc('luu-ly')?'luu-ly':'bach-luyen'].n:'Toàn thân')+'</b><small>'+(ltTT()?'Việc gì cũng rèn cả bảy chỗ, tốc độ '+ltTT()*100+'%, tới hết Luyện Cân':'Chưa có công pháp toàn thân. Sách ở Lão Thủ Thư')+'</small></span></div>';ltP.querySelector('#ltI').scrollTop=y0;
- $('ltL').innerHTML=LT_BP.map(x=>{const l=ltLop(ltM(x.k));return '<button data-k="'+x.k+'" class="'+(x.k===ltSel?'on':'')+'" style="--c:'+(l?LT_C[l-1]:'#54706b')+'"><span>'+x.n+'</span><u>'+[0,1,2,3,4].map(i=>'<i'+(l>i?' style="background:'+LT_C[i]+'"':'')+'></i>').join('')+'</u></button>'}).join('')}
+ $('ltL').innerHTML=LT_BP.map(x=>{const l=ltLop(ltM(x.k));return '<button data-k="'+x.k+'" class="'+(x.k===ltSel?'on':'')+'" style="--c:'+(l?LT_C[l-1]:'#54706b')+'"><em>'+ltThuVe(x.k)+'</em><span>'+x.n+'<u>'+[0,1,2,3,4].map(i=>'<i'+(l>i?' style="background:'+LT_C[i]+'"':'')+'></i>').join('')+'</u></span></button>'}).join('')}
 function ltMo(){if(!started||!ltP.hidden)return;if(DU){toast('Đang so tài, không mở được');return}if(P.lv<1){toast('Đạt Luyện Khí Tầng 1 mới rèn được thân thể');return}charPanel.close();lcClose();toastEl.style.opacity=0;ltP.hidden=false;ltVe()}
 $('ltX').addEventListener('click',()=>{ltP.hidden=true});ltP.addEventListener('pointerdown',e=>{if(e.target===ltP)ltP.hidden=true});ltP.addEventListener('click',e=>{const k=e.target.closest('[data-k]');if(k){ltSel=k.dataset.k;$('ltI').scrollTop=0;SFX.play('step');ltVe()}});
 let ltVT=0;{const _=updateMinimap;updateMinimap=function(...a){_(...a);if(!ltP.hidden&&performance.now()-ltVT>700){ltVT=performance.now();ltVe()}}}

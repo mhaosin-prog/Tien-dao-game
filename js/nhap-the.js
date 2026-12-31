@@ -5,7 +5,7 @@ const NTH={loi:1},NT_LE=1.45,NT_GIANG=[.62,.9,1.18];   // nghi lễ dài bao lâ
 const NTI={loi:loadImg('fx/loi.webp'),set:loadImg('fx/nt-loi.webp'),may:loadImg('fx/loic2.webp')};
 const NTS={toi:0,den:0,chop:0,may:[],set:[],vet:[],nut:[],mua:[],bong:[],sw:0,lan:0,ck:0};P.nhG=0;
 const NTM={tim:['rgba(120,60,255,.28)','rgba(172,110,255,.75)','#fbf4ff'],do:['rgba(255,60,20,.32)','rgba(255,120,50,.8)','#fff2d0'],vang:['rgba(255,180,30,.3)','rgba(255,215,90,.8)','#fffbe6']};NTM.m=NTM.tim;   // màu tia: Dung Linh đổi sang đỏ hoặc vàng
-const ntOn=k=>!SG&&!!NH&&(NH.k===k||NH.k2===k)&&P.ko<=0,ntDi=()=>ntOn('loi')&&NH.t>NT_LE?1.15:1;
+const ntOn=k=>!SG&&!!NH&&(NH.k===k||NH.k2===k)&&P.ko<=0,ntDi=()=>(ntOn('loi')&&NH.t>NT_LE?1.15:1)*(typeof ltNang==='function'?ltNang():1);
 function ntMo0(k){return ntMo_goc(k)}
 function ntMo(k){P.nhG=NT_LE;P.atk=0;P.ks=null;P.dash=0;P.run=false;NH.n=0;NH.cd=NT_LE+1.6;NTS.vet.length=0;banner.s=dlTen(k);banner.t=2.4;SFX.play('voidOpen');
  // mây từ bốn phía kéo về
