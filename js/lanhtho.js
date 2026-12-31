@@ -62,7 +62,7 @@ function ltHurt(b,o,d){if(!ltOk(o)||o.inv||o.st==='ken')return;const e=ytEl(b),k
 // bị đánh hoặc bị nhắm tới: bỏ việc đang làm, quay lại đánh trả
 function ltMad(o,b){if(!ltTc(o)&&ltOk(o)&&!o.ev&&!o.sub&&o.lv){if(ltTc(b))o.run={b,t:3.5};else if(!(o.du&&ltOk(o.du.o)))o.du={o:b,t:0};return}
  if(typeof vlOn!=='undefined'&&vlOn&&Math.random()<.5)return;if(o.du&&ltOk(o.du.o)||!ltTc(o)||o.ev||o.thua>0||!ltOk(b))return;o.du={o:b,t:0};if(o.di&&o.di.k!=='danh')o.di=null}
-function ltDie(o,by){const s=B,n=DROPS.length,near=ltNear(o,1100),T=Object.assign({},TS),bs=banner.s,bt=banner.t,mp=P.mp,hp=P.hp;B=o;const nm=bName(o),tc=o.tc;boarDie(18);B=s;P.mp=mp;P.hp=hp;
+function ltDie(o,by){const s=B,n=DROPS.length,near=ltNear(o,1100),T=Object.assign({},TS),bs=banner.s,bt=banner.t,mp=P.mp,hp=P.hp;B=o;const nm=bName(o),tc=o.tc;window.THU_CAN=1;try{boarDie(18)}finally{window.THU_CAN=0}B=s;P.mp=mp;P.hp=hp;
  if(!near){DROPS.length=n;Object.assign(TS,T);banner.s=bs;banner.t=bt}else{for(let i=DROPS.length-1;i>=n;i--)if(DROPS[i].id==='yeu-dan-2'||Math.random()<.45)DROPS.splice(i,1);if(tc){banner.s=bName(by)+' cắn chết '+nm+', nuốt yêu đan!';banner.t=4}else{banner.s=bs;banner.t=bt}}
  if(tc&&ltTc(by)){by.tga=(by.tga||0)+(by.tgT||TG_T[by.tg||0]||0)*.25;if(!near&&P.lv>0)toast(bName(by)+' vừa cắn chết '+nm+' tranh lãnh thổ')}}
 function ltWin(w){if(!w)return;w.du=null;if(w.st!=='dead'&&w.st!=='tk'){w.st='idle';w.tm=1.5}ltBack(w)}

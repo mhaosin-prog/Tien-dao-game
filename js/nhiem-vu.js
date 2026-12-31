@@ -57,7 +57,7 @@ function nvHeoGan(){const gx=47.5*TL,gy=2.6*TL;NVC.ds=(NVC.ds||[]).filter(b=>BOA
 function nvDatHeo(){for(const b of BOARS)if(b.ndh)b.ndh=0;let x=P.x+260,y=P.y+70;for(let i=0;i<80;i++){const a=(i%16)/16*6.283,r=230+(i/16|0)*45,u=P.x+Math.cos(a)*r,v=P.y+Math.sin(a)*r*.6;if(v>P.y-20&&walkOK(u,v,1)&&walkOK((u+P.x)/2,(v+P.y)/2,1)){x=u;y=v;break}}
  const b=Object.assign(newBoar(x,y),{ndh:1});setBoarLv(b,1);b.hx=x;b.hy=y;b.dir=x>P.x?'left':'right';b.tm=6;BOARS.push(b);NVC.heo=b}
 {const _=updateBoar;updateBoar=function(dt){const b=B;if(b&&b.ndh&&!SG){if(P.lock||ND.noi){b.t+=dt;return}if(b.st==='fear')b.st='chase'}_(dt)}}   // con đầu tiên đánh tới cùng, không bỏ chạy
-{const _=boarDie;boarDie=function(k){const b=B,n0=DROPS.length;_(k);if(SG||!b||P.nd>=99||P.nd<21)return;
+{const _=boarDie;boarDie=function(k){const b=B,n0=DROPS.length;_(k);if(SG||!b||window.THU_CAN||P.nd>=99||P.nd<21)return;
  if(b.ndh&&P.nd===21){b.ndh=0;NVC.heo=null;DROPS.splice(n0);for(const [id,h] of [[NV_NANH,-1],['da-lon-rung',1]])DROPS.push({id,x:b.x,y:b.y+4,vx:h*95,vy:14,z:0,vz:260,t:0});P.nd=22}
  else if(P.nd===28&&nvHeoT({...b,st:'x'})&&!DROPS.slice(n0).some(d=>d.id===NV_NANH)&&Math.random()<.25)DROPS.push({id:NV_NANH,x:b.x,y:b.y+4,vx:-30,vy:20,z:0,vz:250,t:0})}}   // lúc làm nhiệm vụ: nanh rơi khoảng 40% số con
 // ===== hỏi sư phụ =====

@@ -59,7 +59,7 @@ function ltRen(k,n,rieng){if(SG||DU||P.lv<1||!P.root||!(n>0))return;n*=trMul();l
 function learnLT(id){const k=id.slice(3),d=LT_CP[k];if(!d)return false;if(P.lv<(d.lv||1)){toast(d.n+' cần Luyện Khí Tầng '+(d.lv||1));return false}if(ltHoc(k)){toast('Đã lĩnh ngộ '+d.n);return false}ltKho().hoc[k]=1;for(const q in LT_NHAC)delete LT_NHAC[q];SFX.play('ascend');spark(P.x,P.y-60,'#ffe08a',14,90,.9,40);toast('Lĩnh ngộ '+d.n+(d.bp?' · '+LTB[d.bp].n+' rèn đủ tốc độ, lên được tới Tẩy Tủy':' · làm việc gì cũng rèn toàn thân'));return true}
 // nguồn rèn
 {const _=hurtPlayer;hurtPlayer=function(d,x,y){const a=P.hp+(P.kh||0)+(P.gShield||0),on=!SG&&!DU;_(d,x,y);const m=a-P.hp-(P.kh||0)-(P.gShield||0);if(on&&m>0){const f=m/(ST.hp+(P.lv>12&&typeof khMax==='function'?khMax():0));ltRen('nguc',Math.min(100,f*300));if(f>=.08)ltRen('dau',30);const n=ltThan();if(n&&P.ko<=0)ltAo(n)}if(ltTuy('lung'))P.kx=P.ky=0}}
-{const _=boarDie;boarDie=function(k){const b=B;_(k);if(b&&!b.fake&&!SG)ltRen('dau',b.boss?120:15)}}
+{const _=boarDie;boarDie=function(k){const b=B;_(k);if(b&&!b.fake&&!SG&&!window.THU_CAN)ltRen('dau',b.boss?120:15)}}
 {const _=dash;dash=function(a){if(P.lv>12){if(!(P.dcd>0))P.ltD2=0;else if(!P.ltD2&&P.dash<=0&&ltTuy('chan')){P.dcd=0;P.ltD2=1}}const o=P.dash,d=P.dcd;_(a);if(P.dash>0&&!(o>0)&&!SG)ltRen('bung',8)}}
 {const _=kpCast;kpCast=function(i,m){const a=P.mp;_(i,m);if(!SG&&P.mp<a-.5)ltRen('bung',6)}}
 {const _=usePill;usePill=function(id){const r=_(id);if(r&&!SG)ltRen('tang',80,1);return r}}
