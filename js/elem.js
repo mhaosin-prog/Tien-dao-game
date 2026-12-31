@@ -21,7 +21,7 @@ const EL_INFO={
 const THO_COST=50,THO_CD=12,THO_T=8,THO_HP=4;   // tường đất: tốn 50 Linh Khí, hồi 12 giây, đứng 8 giây, chịu 4 đòn (đòn tông tính 2)
 let ES={thoCd:0,amCd:0,heal:0,kimHit:0,thuyHit:0,thuyFlip:0,wall:null};
 let FXA=[];   // hiệu ứng chạy một lần
-const elOwn=k=>k==='vo'?!!(P.law==='vo'&&P.root&&P.lv>=1):!!(P.root&&P.lv>=1&&P.root.el.includes(k));
+const elOwn=k=>typeof ND==='object'&&ND.ph==='lc'?k!=='vo':k==='vo'?!!(P.law==='vo'&&P.root&&P.lv>=1):!!(P.root&&P.lv>=1&&P.root.el.includes(k));
 // Quang: lóa mắt (đánh trượt một nửa số đòn), sau đó miễn 4 giây. Ám: tầng ăn mòn giữ 5 giây
 const BL_P=.08,BL_T=2,BL_MISS=.5,AM_MAX=3,AM_K=.06,AM_T=5;
 const amCut=b=>(b&&b.amN>0?1-Math.min(.35,AM_K*b.amN*elPow('am')):1)*(b&&b.wkT>0?.75:1);   // wkT: bị Trọng Nhạc đè, đánh yếu đi

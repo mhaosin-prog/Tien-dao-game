@@ -34,7 +34,7 @@ function refreshStats(){ST=calcStats();P.hp=Math.min(P.hp,ST.hp);P.mp=Math.min(P
 const mpRate=()=>ST.mp>0?(BUFF['quy-nguyen']?4:1)*(P.med?MP_MED:MP_IDLE)*rootMult()*(typeof tpMpMul==='function'?tpMpMul():1)*(typeof kmF==='function'?1+kmF('aduy')/100:1):0;
 // ===== luyện tập =====
 function trainGain(){}   // cách luyện cũ (trước v18.4), nay là Luyện Thể
-function trainHit(){if(typeof tpOn==='function')tpOn('liet-huyet','hit',3);if(P.lv>=1)ltRen('tay',1)}
+function trainHit(){if(typeof tpOn==='function')tpOn('liet-huyet','hit',3);if(P.lv>=1)ltRen('tay',wType()==='thuong'?4.5:3)}   // thương ra đòn chậm hơn kiếm, quyền một phần ba nên mỗi đòn được nhiều điểm hơn
 function trainHurt(){if(typeof tpOn==='function')tpOn('thiet-cot','hurt',6);if(P.lv>=1)ltRen('lung',4)}
 // sát thương một đòn = Tấn Công × hệ số đòn; có thể chí mạng (× Sát Thương CM)
 function rollDmg(mul,noWeapon){

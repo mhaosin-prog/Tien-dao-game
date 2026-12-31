@@ -21,6 +21,9 @@ let ccHoi=0;ccP.addEventListener('click',e=>{const b=e.target.closest('button');
 tapBtn(ccB,()=>{ccHoi=0;toastEl.style.opacity=0;ccVe();ccP.hidden=false});
 {const _=updateMinimap;updateMinimap=function(dt){_(dt);if(SG)return;const c=ccCho();setHid(ccB,!c||!ccP.hidden);if(!c){if(!ccP.hidden)ccP.hidden=true;if(P.exp<expNeed())ccBao=0}
  else if(!ccBao&&!P.lock){ccBao=1;toast('Tu vi đã đầy. Rèn đủ thân thể rồi hãy bấm Đột Phá, thiếu bao nhiêu mất bấy nhiêu')}}}
+// Tầng 3: nhắc trước rằng từ Tầng 4 phải có sách mới rèn tiếp được
+{const _=updateMinimap;updateMinimap=function(dt){_(dt);if(SG||P.lv!==3||!started||P.lock||P.nd<99||!P.root)return;const o=ltKho();if(o.nh3)return;if(ltTT()||LT_BP.every(b=>ltHoc(b.cp))){o.nh3=1;return}
+ if(ND.noi||NT.q||NT.g||!cpKin()||ndMoKhac()||DU||ntBusy())return;o.nh3=1;ndNoi([['loi','Luyện Khí Tầng 3 rồi. Có chuyện này vi sư phải nhắc trước.'],['loi','Không có sách thì thân thể chỉ rèn được tới mức 3. Từ <b>Tầng 4</b>, thiếu sách mà cứ đột phá là mất căn cơ.'],['loi','Tới <b>Lão Thủ Thư</b> tìm sách Luyện Thể. Một cuốn Bách Luyện Đoán Thể Quyết đủ rèn cả bảy chỗ tới mức 12, còn sách riêng từng chỗ thì rèn nhanh gấp đôi.']],()=>saveNow())}}
 // tỉ lệ đột phá Trúc Cơ: nhắc phần căn cơ sẽ mất
 {const _=dkpVe;dkpVe=function(){_();const n=LT_BP.filter(b=>ccThieu(b.k)).length,x=dkpV.querySelector('.xau');if(n&&x)x.insertAdjacentHTML('afterend','<p class="ccx">Còn '+n+' bộ phận chưa rèn tới trần. Thành Trúc Cơ thì phần thiếu mất luôn.</p>')}}
 // ===== bế quan tâm pháp: đổi năm tháng lấy thuần thục, theo Ngộ Tính và Linh Hồn như công pháp =====

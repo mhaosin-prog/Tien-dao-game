@@ -1,5 +1,5 @@
 // NHẬP ĐẠO: chuỗi nhiệm vụ đầu của người mới. P.nd là bước đang làm, 99 là đã xong (nhân vật có trước v19.2 tính là xong).
-// 0 khai mở linh căn · 1 đọc thư · 2 tới trấn gặp Lão Thủ Thư · 4 học tâm pháp trong nhẫn · 5 xem ô tâm pháp · 6 ngồi thiền tới Tầng 1 · 7 xem chỉ số · 8 ảo cảnh · 99 xong
+// 0 khai mở linh căn · 1 đọc thư · 2 tới trấn gặp Lão Thủ Thư · 4 học tâm pháp trong nhẫn · 5 xem ô tâm pháp · 6 ngồi thiền tới Tầng 1 · 6.5 vận linh căn · 7 xem chỉ số · 8 ảo cảnh · 99 xong
 P.nd=P.nd||0;
 const ND={noi:null,tan:null,ph:'',ne:0,tr:0,t:0,giu:null,mo:0,chac:0,vu:0,xem:0,cuoi:0,st:'',hut:0},ND_W=2000,ND_H=1125,ND_SAN=[230,268,1770,812];
 const ndChay=()=>started&&!SG&&P.root&&P.nd<99,ndMong=()=>scene==='mong';
@@ -57,20 +57,23 @@ function ndBuoc(){   // {t: chữ, n: nút cần bấm, d: [x,y] chỗ cần t�
  if(n===5)return {t:'Mở Nhân Vật, vào Công Pháp, chạm ô Tâm Pháp',n:!cp?ndNut('#charBtn','Mở Nhân Vật'):nhan?ndNut('#cpClose','Đóng nhẫn lại'):$('cpCong').hidden?ndTab('cong','Vào Công Pháp'):tpPick.hidden?ndNut('#cgTam','Chạm ô Tâm Pháp'):null};
  if(n===6)return scene==='town'?{t:'Về Gia Viên ngồi tu luyện tới Luyện Khí Tầng 1',d:[TOWN_IN.x,TOWN_OUT_Y]}:{t:'Ngồi tu luyện tới Luyện Khí Tầng 1 · '+Math.floor(Math.min(1,P.exp/expNeed())*100)+'%',n:P.med?null:cp?ndNut('#cpClose','Đóng bảng'):ndNut('#med','Tu Luyện')};
  if(n===7)return {t:ND.xem?'Đóng bảng Nhân Vật':'Mở Nhân Vật xem chỉ số',n:!NTP.hidden||P.lock?null:!cp?ndNut('#charBtn','Mở Nhân Vật'):nhan||ND.xem?ndNut('#cpClose','Đóng bảng'):$('cpChar').hidden?ndTab('char','Vào Nhân Vật'):null};
+ if(n===6.5&&ND.ph==='tl'){const on=Object.keys(EL).length||ES.wall||ND.dat;return {t:on?'Linh khí đã bao bọc thân thể. Giữ nút Đánh · trúng '+ND.dem+'/3':'Chạm biểu tượng linh căn của con',n:on?(ND.dem?null:ndNut('#atk','Đánh con heo')):ndNut('#elBar .elb','Vận '+(elBar.firstChild?ELI[elBar.firstChild.dataset.k].n:''))}}
  if(n===8&&ndMong()){if(ND.ph==='vk'){const V=ndVuKhi();return {t:'Trang bị một món vũ khí: kiếm hoặc thương',n:EQUIP[2]?(cp?ndNut('#cpClose','Đóng nhẫn'):null):ndNhan(V,'Chọn kiếm hoặc thương','Bấm Trang Bị')}}
   if(ND.ph==='ne')return {t:'Né cú húc: bước ngang hoặc bấm Phóng. Chưa được đánh'};if(ND.ph==='danh')return {t:'Hạ con heo rừng'}}
  return {t:''}}
 // ===== vào ảo cảnh =====
 function ndNgat(){ND.mo=.001;P.lock=1;setMed(0);P.moving=false;SFX.play('voidOpen');toast('Trước mắt bỗng mơ hồ…');ndMan.className='';ndMan.hidden=false}
 function ndHeo(ne){const b=Object.assign(newBoar(ND_W*.59,ND_H*.54),{ndb:1});setBoarLv(b,1);b.hx=b.x;b.hy=b.y;b.dir='left';b.tm=99;b.nT=ne?1.6:0;return b}
-function ndVao(){ND.giu={s:scene,x:P.x,y:P.y,d:P.dir,W,H,b:BOARS.splice(0),r:DROPS.splice(0),g:YG.splice(0)};scene='mong';W=ND_W;H=ND_H;P.x=ND_W*.34;P.y=ND_H*.58;P.dir='right';LP.x=P.x;LP.y=P.y;cam.x=P.x;cam.y=P.y-55;floats=[];TGT.b=null;TGT.t=0;TGT.lock=0;
- P.hp=ST.hp;P.sp=spMax();P.ko=0;P.hurt=0;document.body.classList.add('ndmong');BOARS.push(ndHeo(1));ND.ph='vk';ND.ne=ND.tr=0;if(!EQUIP[2]&&!ndVuKhi().length)invPut('thanh-van-kiem',1);banner.t=0}
+for(const k of ['drawHUDTT','drawBuffHUD','drawTargetHUD']){const _=window[k];window[k]=function(...a){if(ND.ph!=='lc')return _(...a)}}   // đang chiếu phim thì ẩn khung trạng thái
+function ndVao(ph='vk'){hintT=14;ND.giu={s:scene,x:P.x,y:P.y,d:P.dir,W,H,b:BOARS.splice(0),r:DROPS.splice(0),g:YG.splice(0)};scene='mong';W=ND_W;H=ND_H;P.x=ND_W*.34;P.y=ND_H*.58;P.dir='right';LP.x=P.x;LP.y=P.y;cam.x=P.x;cam.y=P.y-55;floats=[];TGT.b=null;TGT.t=0;TGT.lock=0;
+ P.hp=ST.hp;P.sp=spMax();P.ko=0;P.hurt=0;document.body.classList.add('ndmong');BOARS.push(ndHeo(1));ND.ph=ph;ND.ne=ND.tr=0;if(ph==='vk'&&!EQUIP[2]&&!ndVuKhi().length)invPut('thanh-van-kiem',1);banner.t=0}
 function ndVe(){const g=ND.giu;ND.giu=null;ND.ph='';BOARS.splice(0,1e9,...g.b);DROPS.splice(0,1e9,...g.r);YG.splice(0,1e9,...g.g);scene=g.s;W=g.W;H=g.H;P.x=g.x;P.y=g.y;P.dir=g.d;LP.x=P.x;LP.y=P.y;cam.x=P.x;cam.y=P.y-55;floats=[];TGT.b=null;TGT.t=0;TGT.lock=0;P.hp=ST.hp;P.mp=ST.mp;P.ko=0;P.hurt=0;P.dash=0;P.atk=0;P.ks=null;P.safe=3;P.kx=P.ky=0;document.body.classList.remove('ndmong','ndne')}
 const ndGapHeo=(ph)=>{BOARS.splice(0,1e9,ndHeo(ph==='ne'));P.x=ND_W*.34;P.y=ND_H*.58;P.dir='right';LP.x=P.x;LP.y=P.y;P.hp=ST.hp;P.sp=spMax();P.ko=0;P.hurt=0;P.dash=0;P.atk=0;ND.ph=ph;ND.ne=ND.tr=0;document.body.classList.toggle('ndne',ph==='ne');saveHud()};
 function saveHud(){ndD.hidden=ND.ph!=='ne';if(!ndD.hidden)ndD.innerHTML='<span class="n">Né '+[0,1,2,3,4].map(i=>'<i class="'+(i<ND.ne?'on':'')+'"></i>').join('')+'</span><span class="t">Trúng '+[0,1,2].map(i=>'<i class="'+(i<ND.tr?'on':'')+'"></i>').join('')+'</span>'}
 const ndHieu=ph=>{banner.s=ph==='ne'?'Né cú húc 5 lần':'Hạ con heo rừng';banner.t=3};
 // heo lúc tập né: đứng thở rồi tông, cứ thế lặp lại
-{const _=updateBoar;updateBoar=function(dt){const b=B;if(!b||!b.ndb||SG){_(dt);return}if(P.lock||ND.ph==='vk'||ND.ph==='tan'&&b.st!=='dead'){b.st='idle';b.tm=9;b.t+=dt;return}
+{const _=updateBoar;updateBoar=function(dt){const b=B;if(!b||!b.ndb||SG){_(dt);return}if(ND.ph==='lc'||ND.ph==='tl'){boarStatus(dt);if(b.fl>0)b.fl-=dt;b.t+=dt;b.hp=b.max;b.kb=0;b.st='idle';b.tm=9;b.dir='left';return}   // đứng yên cho người chơi xem
+ if(P.lock||ND.ph==='vk'||ND.ph==='tan'&&b.st!=='dead'){b.st='idle';b.tm=9;b.t+=dt;return}
  if(ND.ph==='danh'){if(b.st==='fear')b.st='chase';if(b.st==='idle'||b.st==='move')b.st='chase';
   const dx=P.x-b.x,dy=P.y-b.y,n=Math.hypot(dx,dy)||1;if(b.st==='chase'&&n>400&&!(b.stun>0)){const ox=b.x,oy=b.y;b.x+=dx/n*150*dt;b.y+=dy/n*150*dt;resolve(b,ox,oy,1);b.dir=boarDir(dx,dy);b.t+=dt;b.st='move';return}_(dt);return}   // sân rộng: ở xa thì chạy lại, không đứng im
  if(ND.ph!=='ne')return;b.hp=b.max;
@@ -83,7 +86,7 @@ function ndXong(b){b.nT=.9;b.stun=0;b.st='idle';if(ND.ph!=='ne')return;if(b.trun
  if(ND.tr>=3)ndNoi([['loi','Chớ nhìn con heo, hãy nhìn vệt đỏ dưới đất. Vệt đỏ hiện ra là nó đã chọn hướng, bước ngang qua một bên là thoát. Làm lại nào.']],()=>{ndGapHeo('ne');ndHieu('ne')});
  else if(ND.ne>=5)ndNoi([['loi','Tốt. Biết né rồi mới nên học đánh.'],['loi','Giờ hãy hạ nó. Đợi nó húc hụt, lúc nó khựng lại thì xông vào giữ nút Đánh.']],()=>{ndGapHeo('danh');ndHieu('danh')})}
 {const _=hurtPlayer;hurtPlayer=function(d,x,y){if(SG||!ndMong()||ND.ph!=='ne'){_(d,x,y);return}if(P.hurt>0||P.lock)return;if(dashInv()){perfectDodge();return}if(B)B.trung=1;const n=Math.hypot(P.x-x,P.y-y)||1;P.kx=(P.x-x)/n;P.ky=(P.y-y)/n;P.hurt=.55;P.dash=0;P.atk=0;SFX.play('hurt');shake(4,.2);floats.push({x:P.x,y:P.y-140,t:1,s:'Trúng rồi!',c:'#ff7a7a',big:1})}}
-{const _=hitBoar;hitBoar=function(d,o={}){const b=B;if(b&&b.ndb&&!SG&&ND.ph!=='danh'){if(!(b.nhac>t0)){b.nhac=t0+1.2;floats.push({x:b.x,y:b.y-110,t:.9,s:'Chưa tới lúc đánh',c:'#bfeee0'})}return}return _(d,o)}}
+{const _=hitBoar;hitBoar=function(d,o={}){const b=B;if(b&&b.ndb&&!SG&&ND.ph!=='danh'&&ND.ph!=='lc'&&ND.ph!=='tl'){if(!(b.nhac>t0)){b.nhac=t0+1.2;floats.push({x:b.x,y:b.y-110,t:.9,s:'Chưa tới lúc đánh',c:'#bfeee0'})}return}return _(d,o)}}
 {const _=boarDie;boarDie=function(k){const b=B;if(!b||!b.ndb||SG)return _(k);b.st='dead';b.hp=0;b.ft=0;b.fallen=0;b.stun=0;b.kb=0;b.burn=null;SFX.play('kill');hitStop(.12);shake(4,.22);if(ND.ph==='danh'){ND.ph='tan';ND.t=0}}}
 {const _=ltRen;ltRen=function(...a){if(!ndMong())_(...a)}}   // trong ảo cảnh không rèn thân, không bị thương
 // ===== cảnh lôi đài: mặt đài hình thang, bốn trụ hạc cản đường, hai trụ dưới che được người đứng sau =====
@@ -107,12 +110,31 @@ function ndVoVe(dt){const V=ND.vo;if(!V)return;const g=ndV.getContext('2d'),w=nd
  if(r>1.75){ND.vo=null;ndV.hidden=true;ndHet()}}
 function ndHet(){P.nd=99;P.lock=0;for(const [k,n] of [['dan-sinh-co',3],['dan-hoi-khi',3]])if(ITEMS[k])invPut(k,n);SFX.play('grand');banner.s='Tâm vững, đường mở';banner.t=3.5;saveNow();
  ndNoi([['loi','Con tỉnh lại rồi. Đó là ảo trận vi sư để lại trong nhà, chờ ngày con dẫn khí nhập thể.'],['loi','Tâm đã vững, từ nay con được ra Hoang Dã. Đi từ ven rừng trước, chớ ham vào sâu.']],()=>toast('Nhận 3 Sinh Cơ Đan, 3 Hồi Khí Đan · Hoang Dã đã mở'))}
+// ===== vận linh căn: sư phụ cho xem đoạn phim chín thuộc tính trên lôi đài, rồi người chơi tự thử =====
+const ND_LC=[['kim','Kim quang phủ thân, da thịt cứng hơn'],['moc','Sinh khí nuôi thân, tự hồi Sinh Lực'],['thuy','Dòng nước bao quanh, nuốt bớt lực đánh'],['hoa','Đòn đánh bùng lửa, thiêu đốt kẻ địch'],['tho','Dựng tường đất chắn trước mặt'],['loi','Sấm sét theo đòn, đánh tê liệt'],['bang','Hơi lạnh thấm vào, làm chậm và đóng băng'],['quang','Ánh sáng chói lòa, địch đánh trượt'],['am','Bóng tối ăn mòn, địch yếu dần']],ND_LT=2.3;
+const ndPh=ndEl('ndPh','<i></i><i></i><p></p><button>Bỏ qua ▸</button>');
+ndPh.querySelector('button').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();eatClick();if(ND.ph==='lc'&&!ND.den)ndHetPhim()});
+function ndDen(f,xong){ND.den={t:0,f,xong,k:0};P.lock=1;ndMan.className='';ndMan.style.background='rgba(0,0,0,0)';ndMan.hidden=false}
+function ndDenTick(dt){const D=ND.den;D.t+=dt;const t=D.t;if(t>=.7&&!D.k){D.k=1;D.f()}ndMan.style.background='rgba(0,0,0,'+Math.max(0,Math.min(1,t<.9?t/.7:1-(t-.9)/.7)).toFixed(2)+')';if(t>=1.6){ND.den=null;ndMan.hidden=true;P.lock=0;if(D.xong)D.xong()}}
+function ndLinhCan(){ndNoi([['loi','Khí đã nhập thể. Từ hôm nay con là tu sĩ Luyện Khí.'],['loi','Linh căn không chỉ để hấp thu linh khí. Luyện Khí Sơ Kỳ, dù mới Tầng 1, cũng đã có thể vận linh khí <b>bao bọc thân thể</b>.'],['loi','Mỗi thuộc tính một vẻ khác nhau. Nhắm mắt lại, vi sư cho con xem.']],()=>ndDen(()=>{ndVao('lc');ND.pt=0;ND.pi=-1;P.x=ND_W*.47;P.y=ND_H*.56;LP.x=P.x;LP.y=P.y;cam.x=P.x+45;cam.y=P.y-75;P.eqG=EQUIP[2];ndPh.hidden=false;document.body.classList.add('ndphim')}))}
+function ndPhim(dt){const b=BOARS[0];if(!b)return;P.mp=ST.mp;P.sp=99;P.hp=ST.hp;P.x=ND_W*.47;P.y=ND_H*.56;P.dir='right';b.x=P.x+(ND.pi>=0&&ND_LC[ND.pi]&&ND_LC[ND.pi][0]==='tho'?205:88);b.y=P.y;if(ND.den&&!ND.den.k)return;P.lock=0;
+ ND.pt+=dt;const i=Math.floor(ND.pt/ND_LT),t=ND.pt-i*ND_LT;if(i!==ND.pi){ndPhTat();if(i>=ND_LC.length){if(!ND.den)ndHetPhim();return}ND.pi=i;ND.pe=0;const [k,s]=ND_LC[i],co=P.root.el.includes(k);ndPh.children[2].innerHTML='<img src="'+withVer('assets/elements/'+k+'.png')+'" alt=""><b style="color:'+ELI[k].c+'">'+ELI[k].n+'</b> '+s+(co?'<em>Linh căn của con</em>':'')}
+ const k=ND_LC[i][0],lan=(n,v)=>t>=v&&!(ND.pe&n)&&(ND.pe|=n);
+ if(lan(1,.25)){const e=elBar.querySelector('[data-k='+k+']');if(e){e.classList.add('tap');setTimeout(()=>e.classList.remove('tap'),220)}SFX.play('absorb');spark(P.x,P.y-60,ELI[k].c,12,90,.8,30);if(k==='tho'){ES.thoCd=0;ES.wall={x:P.x+100,y:P.y,side:1,t:0,hp:THO_HP,st:'rise'};shake(3,.2);dust(P.x+100,P.y-2,10,0,0,90,1.2);SFX.play('fall')}else EL[k]=1}
+ if(k==='tho')return;if(lan(2,.75)||lan(4,1.25))attack();
+ if(lan(8,1.5)){B=b;const cy=b.y-40;if(k==='loi'){fxPlay('loi',2,b.x,b.y-150,340,.55);shake(5,.25);SFX.play('hitH');b.par=.7}else if(k==='bang'){b.frz=b.frz0=.75;SFX.play('hit')}else if(k==='quang')b.blind=.75;else if(k==='am')amAdd(b,3);else if(k==='kim')ES.kimHit=.4;else if(k==='thuy'){ES.thuyHit=.45;ES.thuyFlip=true}else if(k==='moc'){fxPlay('moc',1,P.x,P.y-62,215,.7,{follow:1});floats.push({x:P.x,y:P.y-150,t:.8,s:'+Sinh Lực',c:'#8df0a0'})}else if(k==='hoa')fxPlay('hoa',0,b.x,cy,190,.45)}}
+function ndPhTat(){for(const k in EL)delete EL[k];if(ES.wall&&ES.wall.st!=='break'){ES.wall.st='break';ES.wall.t=0}const b=BOARS[0];if(b)Object.assign(b,{burn:null,par:0,frz:0,blind:0,blImm:0,amN:0,amT:0,slow:0,ccImm:0,stun:0});P.hp=ST.hp}
+function ndHetPhim(){ndDen(()=>{ndPhTat();ES.wall=null;ES.thoCd=0;FXA.length=0;ndPh.hidden=true;document.body.classList.remove('ndphim');ND.ph='tl';ND.dem=0;ND.dat=0;P.atk=P.rec=0;P.atkHeld=0;P.mp=ST.mp;P.x=ND_W*.44;P.y=ND_H*.56;LP.x=P.x;LP.y=P.y;cam.x=P.x;const b=BOARS[0];b.x=ND_W*.52;b.y=P.y;refreshStats();for(const k of elBar.children)k.classList.remove('tap')},()=>{const L=P.root.el.map(k=>ELI[k].n);
+ ndNoi([['loi','Con mang linh căn <b>'+L.join(', ')+'</b>'+(P.root.el.length>8?'':', chỉ vận được '+(L.length>1?'những thuộc tính ấy':'thuộc tính ấy'))+'. Sơ Kỳ mỗi lúc vận được một thuộc tính, lên cao hơn thì vận được nhiều cùng lúc.'],['loi','Con heo kia đứng yên cho con tập. Chạm biểu tượng linh căn ở cuối màn hình, rồi đánh nó thử xem.']])})}
+function ndTuThu(){if(ND.den||ND.noi)return;const b=BOARS[0];P.hp=ST.hp;if(P.mp<ST.mp*.3)P.mp=ST.mp;if(ES.wall)ND.dat=1;
+ if(ND.dem>=3){ND.dem=0;ND.ph='tx';ndNoi([['loi','Tốt lắm. Vận linh căn thì hao Linh Khí từng giây, xong việc nhớ chạm lần nữa để thu lại. Thổ thì khác, mỗi lần dựng tường mới tốn.'],['loi','Mở mắt ra đi. Còn một chuyện nữa vi sư phải dặn.']],()=>ndDen(()=>{ndPhTat();ES.wall=null;ES.thoCd=0;ndVe();P.nd=7;ND.xem=0;refreshStats();saveNow()}))}}
+{const _=hitBoar;hitBoar=function(d,o={}){const b=B;_(d,o);if(b&&b.ndb&&!SG&&ND.ph==='tl'&&!o.dot&&!o.el&&(Object.keys(EL).length||ND.dat))ND.dem++}}
 // ===== lời dặn =====
 function ndGiangTP(){const it=ITEMS[P.tp.main]||ITEMS[Object.keys(P.tp.learned)[0]];ndNoi([['loi','Đây là nơi con đặt tâm pháp chủ tu. Con đang tu <b>'+it.name+'</b>.'],['loi','Tâm pháp có bốn bậc. <b>Nhập Môn</b> phát huy 25% công hiệu, <b>Tiểu Thành</b> 50%, <b>Đại Thành</b> 75%, <b>Viên Mãn</b> đủ 100% và mở thêm năng lực riêng.'],['loi','Sách cũng chia phẩm. Hoàng Giai Hạ Phẩm học được ngay, Trung Phẩm chờ Tầng 4, Thượng Phẩm chờ Tầng 7, Huyền Giai phải tới Trúc Cơ.'],['loi','Ngồi tu luyện thì tâm pháp tự tiến dần. '+it.name+' còn tiến nhanh hơn khi '+it.def.src+'.'],['loi','Muốn nhanh nữa thì bấm <b>Bế Quan</b>: đổi tuổi thọ lấy lĩnh ngộ. Ngộ Tính càng cao thì mỗi năm ngộ được càng nhiều. Ngộ Tính của con là <b>'+NGO[ngoI()]+'</b>.'],['loi','Nhưng thọ nguyên có hạn, cạn là hết đường tu. Lên Tầng 1 rồi hãy bế quan. Giờ về Gia Viên ngồi tu luyện đi.']],()=>{P.nd=6;tpPick.hidden=true;charPanel.close();saveNow()})}
 function ndGiangCS(){ndNoi([['loi','Đây là chỉ số của con. Tu vi chỉ cho phần gốc, phần còn lại con phải tự rèn.'],['loi','Đánh trúng thì rèn <b>Tay</b>, tăng Tấn Công. Chịu đòn thì rèn <b>Lưng</b>, tăng Phòng Thủ. Chạy thì rèn <b>Chân</b>, tăng Tốc Độ. Còn bốn chỗ nữa, xem ở nút <b>Luyện Thể</b>.'],['loi','Mỗi tầng tu vi mở thêm một mức rèn. Chưa rèn tới đỉnh mà đã lên tầng thì phần thiếu <b>mất luôn</b>, sau này không bù được.'],['loi','Vì vậy khi tu vi đầy mà thân thể còn thiếu, con sẽ không tự lên tầng. Nút <b>Đột Phá</b> hiện ra, trong đó ghi rõ còn thiếu chỗ nào. Chớ vội, phải giữ vững căn cơ.']],()=>{ND.xem=1})}
 // ===== mỗi khung hình =====
 ndQ.querySelector('button').addEventListener('pointerdown',e=>{e.stopPropagation();e.preventDefault();eatClick();if(!ND.chac){ND.chac=3;e.target.textContent='Chạm lần nữa';return}ND.chac=0;ndBo()});
-function ndBo(){if(ND.vo||ND.mo)return;if(ndMong())ndVe();P.nd=99;P.lock=0;ND.noi=null;for(const e of [ndN,ndT,ndC,ndD,ndTro,ndMan,ndQ])e.hidden=true;document.getElementById('c').style.filter='';toast(P.lv<1?'Đã bỏ qua hướng dẫn. Đạt Tầng 1 thì ra được Hoang Dã, Lão Thủ Thư vẫn còn một cuốn tâm pháp tặng bạn':'Đã bỏ qua hướng dẫn');saveNow()}
+function ndBo(){if(ND.vo||ND.mo||ND.den)return;ndPh.hidden=true;for(const k in EL)delete EL[k];ES.wall=null;document.body.classList.remove('ndphim');if(ndMong())ndVe();P.nd=99;P.lock=0;ND.noi=null;for(const e of [ndN,ndT,ndC,ndD,ndTro,ndMan,ndQ])e.hidden=true;document.getElementById('c').style.filter='';toast(P.lv<1?'Đã bỏ qua hướng dẫn. Đạt Tầng 1 thì ra được Hoang Dã, Lão Thủ Thư vẫn còn một cuốn tâm pháp tặng bạn':'Đã bỏ qua hướng dẫn');saveNow()}
 function ndTick(dt){
  if(!ndChay()&&!ND.vo){if(!ndQ.hidden)ndQ.hidden=true;if(!ndTro.hidden)ndTro.hidden=true;return}
  if(P.nd<99&&P.lv>=2){ndBo();return}
@@ -123,20 +145,22 @@ function ndTick(dt){
  else if(n===2&&(Object.keys(P.tp.learned).length||ndSach().length))P.nd=4;
  else if(n===4&&Object.keys(P.tp.learned).length){P.nd=5;saveNow()}
  else if(n===5&&!ND.noi&&!tpPick.hidden&&!cpKin())ndGiangTP();
- else if(n===6&&P.lv>=1){P.nd=7;ND.xem=0;setMed(0);saveNow()}
- else if(n===7&&!ND.noi&&NTP.hidden){if(!ND.xem&&!cpKin()&&!$('cpChar').hidden)ndGiangCS();else if(ND.xem&&cpKin()){P.nd=8;ND.cho=1.6;saveNow()}}
+ else if(n===6&&P.lv>=1){P.nd=6.5;ND.xem=0;setMed(0);saveNow()}
+ else if(n===6.5&&!ndMong()&&yen&&!ND.den&&NTP.hidden&&!NT.q&&!NT.g&&cpKin()&&!FD.to&&P.ko<=0&&!ndMoKhac()&&(ND.cho=(ND.cho||0)-dt)<=0)ndLinhCan();
+ else if(n===7&&!ND.noi&&NTP.hidden&&!ND.den){if(!ND.xem&&!cpKin()&&!$('cpChar').hidden)ndGiangCS();else if(ND.xem&&cpKin()){P.nd=8;ND.cho=1.6;saveNow()}}
  else if(n===8&&!ndMong()&&!ND.mo&&!ND.vo&&yen&&cpKin()&&!FD.to&&P.ko<=0&&!ndMoKhac()&&(ND.cho=(ND.cho||0)-dt)<=0)ndNgat();
  // choáng → tối → mở mắt
  if(ND.mo){ND.mo+=dt;const t=ND.mo,c=document.getElementById('c');if(t<2.6){c.style.filter='blur('+(2+Math.sin(t*5)*1.6+t*1.4).toFixed(1)+'px)';ndMan.style.background='rgba(0,0,0,'+Math.min(1,Math.max(0,(t-.7)/1.7)).toFixed(2)+')'}
   else if(ND.ph===''){c.style.filter='blur(4px)';ndVao();ndMan.style.background='none';ndMan.className='mat'}
-  if(t>=2.6){const k=t-3.2,m=k<0?0:k<.7?Math.sin(k/.7*3.14)*.35:k<1?0:Math.min(1,(k-1)/1.1);ndMan.style.setProperty('--m',(m*52).toFixed(1)+'%');c.style.filter=k<1.4?'blur('+(4-Math.max(0,k)*2.8).toFixed(1)+'px)':'';if(k>2.2){ND.mo=0;ndMan.hidden=true;c.style.filter='';P.lock=0;ndNoi([['ta','Đây là… lôi đài? Rõ ràng ta vừa còn ở trong sân nhà.'],['loi','Phía trước có yêu thú. Mở Nhẫn Trữ Vật, cầm vũ khí lên đã. Kiếm nhanh, thương dài, chọn món nào cũng được.']])}}}
+  if(t>=2.6){const k=t-3.2,m=k<0?0:k<.7?Math.sin(k/.7*3.14)*.35:k<1?0:Math.min(1,(k-1)/1.1);ndMan.style.setProperty('--m',(m*52).toFixed(1)+'%');c.style.filter=k<1.4?'blur('+(4-Math.max(0,k)*2.8).toFixed(1)+'px)':'';if(k>2.2){ND.mo=0;ndMan.hidden=true;c.style.filter='';P.lock=0;ndNoi([['ta','Lại là lôi đài này? Rõ ràng ta vừa còn đứng trong sân nhà.'],['loi','Phía trước có yêu thú. Mở Nhẫn Trữ Vật, cầm vũ khí lên đã. Kiếm nhanh, thương dài, chọn món nào cũng được.']])}}}
  if(ndMong()&&!ND.mo&&!ND.noi){if(ND.ph==='vk'&&EQUIP[2]&&cpKin()){ndNoi([['loi','Khoan đánh. Trước hết phải biết né.'],['loi','Con heo chọn hướng nào, đất hiện <b>vệt đỏ</b> hướng ấy. Bước ngang ra khỏi vệt đỏ, hoặc bấm <b>Phóng</b> đúng lúc nó lao tới.'],['loi','Né được 5 lần là qua, trúng 3 lần thì làm lại.']],()=>{ndGapHeo('ne');ndHieu('ne')})}
   else if(ND.ph==='danh'&&P.ko>0&&P.ko<.9){P.ko=0;P.hp=ST.hp;ndNoi([['loi','Ngã thì đứng dậy, đây chỉ là ảo cảnh. Thấy vệt đỏ thì tránh, nó khựng lại thì đánh. Làm lại nào.']],()=>{ndGapHeo('danh');ndHieu('danh')})}
   else if(ND.ph==='tan'){ND.t+=dt;if(ND.t>1.3&&!ND.vo){charPanel.close();P.lock=1;ndVo()}}}
+ if(ND.den)ndDenTick(dt);if(ND.ph==='lc')ndPhim(dt);else if(ND.ph==='tl')ndTuThu();
  if(ndMong()&&P.med)setMed(0);
  if(ND.vo)return;
  // dòng nhiệm vụ, vòng sáng quanh nút
- const an=!!ND.noi||!ndT.hidden||!ndC.hidden||!!ND.mo||P.nd<2||P.nd===8&&!ndMong()||ND.ph==='tan'||P.nd>=99,b=an?{t:''}:ndBuoc();ND.d=an?null:b.d;setHid(ndQ,an||!b.t||!cpKin()||ndMoKhac());if(!ndQ.hidden){setTxt(ndQ.firstChild,ndMong()?'Ảo cảnh':'Nhập Đạo');setTxt(ndQ.children[1],b.t)}setHid(ndD,an||ND.ph!=='ne');
+ const an=!!ND.noi||!ndT.hidden||!ndC.hidden||!!ND.mo||P.nd<2||P.nd===8&&!ndMong()||P.nd===6.5&&ND.ph!=='tl'||!!ND.den||ND.ph==='tan'||P.nd>=99,b=an?{t:''}:ndBuoc();ND.d=an?null:b.d;setHid(ndQ,an||!b.t||!cpKin()||ndMoKhac());if(!ndQ.hidden){setTxt(ndQ.firstChild,ndMong()?'Ảo cảnh':'Nhập Đạo');setTxt(ndQ.children[1],b.t)}setHid(ndD,an||ND.ph!=='ne');
  const N=an||P.lock?null:b.n;setHid(ndTro,!N);if(N){const r=N.e.getBoundingClientRect(),k=Math.round(r.left)+','+Math.round(r.top)+','+Math.round(r.width)+','+Math.round(r.height)+N.s;if(k!==ND.st){ND.st=k;const d=r.top>innerHeight*.55,x=Math.max(74,Math.min(innerWidth-74,r.left+r.width/2));ndTro.className=d?'tren':'';ndTro.style.cssText='left:'+(r.left-5)+'px;top:'+(r.top-5)+'px;width:'+(r.width+10)+'px;height:'+(r.height+10)+'px;--x:'+(x-r.left+5)+'px';ndTro.lastChild.textContent=N.s}}else ND.st=''}
 {const _=updateMinimap;updateMinimap=function(dt){_(dt);if(!SG){ndTick(dt);if(ND.vo)ndVoVe(Math.min(.05,dt||.016))}}}
 // mũi tên chỉ chỗ cần tới

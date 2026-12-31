@@ -67,7 +67,7 @@ function learnLT(id){const k=id.slice(3),d=LT_CP[k];if(!d)return false;if(P.lv<(
 {const _=yTru;yTru=function(b,d,thu){if(!thu&&!SG&&b.kh>0&&wType()==='quyen'&&ltTuy('tay')){b.kh=Math.max(.01,b.kh-d*.5)}return _(b,d,thu)}}
 function ltCho(){if(!ltTuy('dau')||SG||P.ltDau>t0)return false;P.ltDau=t0+30;floats.push({x:P.x,y:P.y-176,t:1.1,s:'Đầu sắt, không khựng!',c:'#ffd45a'});return true}
 let ltHoi=0,ltAoT=-9;
-{const _=updateStats;updateStats=function(dt){_(dt);if(SG||P.lv<1)return;if(P.med)ltRen('tang',1.5*dt,1);if(P.ko>0)return;
+{const _=updateStats;updateStats=function(dt){_(dt);if(SG||P.lv<1)return;if(P.med)ltRen('tang',4.5*dt,1);if(P.ko>0)return;
   if(P.hp>0&&P.hp<ST.hp&&!DU&&t0-(P.lastHurt||-99)>5)P.hp=Math.min(ST.hp,P.hp+ST.hp*ltCs('tang')/100*dt);
   if(ltTuy('nguc')&&P.hp>0&&P.hp<ST.hp*.25&&!(P.ltNg>t0)){P.ltNg=t0+120;ltHoi=5;floats.push({x:P.x,y:P.y-170,t:1.4,s:'Hộ tâm!',c:'#ffd45a',big:1});kpWave(P.x,P.y-40,130,'#ffd45a',{lw:9})}
   if(ltHoi>0){ltHoi-=dt;if(P.hp>0)P.hp=Math.min(ST.hp,P.hp+ST.hp*.04*dt)}}}
