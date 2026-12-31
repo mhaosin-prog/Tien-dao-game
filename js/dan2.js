@@ -9,8 +9,8 @@ const d2Fl=(s,c='#ffe08a')=>floats.push({x:P.x,y:P.y-150,t:1.4,s,c,big:1});
 function dan2Dung(it,k,no){
  if(D2_TC.has(k)&&P.lv<13)return no('Cần Trúc Cơ mới hấp thu được '+it.name);
  switch(k){
-  case 'ngung-dich':{if(P.peak)return no('Tu vi đã viên mãn');const n=Math.round(2500*PM);gainExp(n);d2Fl('+'+n.toLocaleString('vi-VN')+' tu vi','#bfeee0');break}
-  case 'pha-canh':{if(P.peak)return no('Tu vi đã viên mãn');const n=Math.round(expNeed()*.1*PM);gainExp(n);d2Fl('Ngộ đạo · +'+n.toLocaleString('vi-VN')+' tu vi');SFX.play('grand');break}
+  case 'ngung-dich':{if(P.exp>=expNeed())return no(P.peak?'Tu vi đã viên mãn':ccDay());const n=Math.round(2500*PM);gainExp(n);d2Fl('+'+n.toLocaleString('vi-VN')+' tu vi','#bfeee0');break}
+  case 'pha-canh':{if(P.exp>=expNeed())return no(P.peak?'Tu vi đã viên mãn':ccDay());const n=Math.round(expNeed()*.1*PM);gainExp(n);d2Fl('Ngộ đạo · +'+n.toLocaleString('vi-VN')+' tu vi');SFX.play('grand');break}
   case 'dai-hoan':if(P.hp>=ST.hp-.5)return no('Sinh Lực đang đầy');healHP(Math.min(1,.5*PM));break;
   case 'huyen-giap':if(P.kh>=khMax()-1)return no('Khiên đang đầy');P.kh=khMax();P.khF=.3;d2Fl('Khiên đầy','#ffd98a');break;
   case 'thanh-doc':if(!(P.tox>0))return no('Trong người không có đan độc');P.tox=Math.max(0,P.tox-80*PM);d2Fl('Đan độc −'+Math.round(80*PM),'#bff7e6');break;

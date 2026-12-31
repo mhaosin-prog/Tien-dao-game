@@ -8,8 +8,12 @@ ITEMS['td-duoc']={id:'td-duoc',name:'Từ Điển Dược Liệu',cat:'phuong',t
 // thông báo gộp: nhiều vị cùng lúc (ví dụ nút quản trị) chỉ báo một lần
 let tdQ=[],tdT=0;
 function tdNote(s){tdQ.push(s);clearTimeout(tdT);tdT=setTimeout(()=>{const q=tdQ;tdQ=[];toast(q.length===1?q[0]:q[0].split(':')[0]+': mở khóa '+q.length+' mục mới');SFX.play('perfect')},60)}
-{const _ia=invAdd;invAdd=function(id,n){const r=_ia(id,n);if(r&&ITEMS[id]&&ITEMS[id].cat==='lieu'&&!P.seenH[hGoc(id)]){P.seenH[hGoc(id)]=1;if(started)tdNote('📗 Từ Điển Dược Liệu: mở khóa '+ITEMS[hGoc(id)].name)}return r}}
-{const _g=dpGiveKy;dpGiveKy=function(){_g();if(!invN('td-duoc'))invAdd('td-duoc',1);if(ITEMS['td-khi']&&!invN('td-khi'))invAdd('td-khi',1);if(!invN('td-phu'))invAdd('td-phu',1)}}   // khởi đầu: Từ Điển Dược Liệu + Từ Điển Khí Đồ
+{const _ia=invAdd;invAdd=function(id,n){const r=_ia(id,n);if(r&&ITEMS[id]&&ITEMS[id].cat==='lieu'&&!P.seenH[hGoc(id)]){P.seenH[hGoc(id)]=1;if(started&&invN('td-duoc'))tdNote('📗 Từ Điển Dược Liệu: mở khóa '+ITEMS[hGoc(id)].name)}return r}}
+// bách khoa của nghề được tặng khi có lò, án, bàn của nghề đó (sách tấn thăng thì phải mua)
+const BK_TANG=[[/^dan-lo-\d/,['dp-ky','td-duoc']],[/^lo-ren/,['td-khi']],[/^phu-an/,['td-phu']],[/^tran-ban/,['td-tran']]];
+function bkTang(id){const r=[];for(const [re,L] of BK_TANG)if(re.test(id))for(const t of L)if(ITEMS[t]&&!invN(t)){invPut(t,1);r.push(ITEMS[t].name)}return r}
+{const _ia=invAdd;invAdd=function(id,n){const r=_ia(id,n);if(r&&started&&id){const L=bkTang(id);if(L.length)setTimeout(()=>toast('Tặng kèm: '+L.join(', ')),900);if(/^dp-(?!ky)/.test(id)&&!invN('dp-ky'))invPut('dp-ky',1)}return r}}
+dpGiveKy=function(){for(const o of [...INV,...FURN])bkTang(o.id);if(P.dpk&&Object.keys(P.dpk).length&&!invN('dp-ky'))invPut('dp-ky',1)}
 // theo dõi Từ Điển Đan Phương: ghi chép mới / lên bậc
 let dpSeen={};
 setInterval(()=>{if(!started)return;for(const p of PILLS){if(!p.recipe)continue;const n=dpN(p.k),o=dpSeen[p.k]||0;if(n!==o){dpSeen[p.k]=n;

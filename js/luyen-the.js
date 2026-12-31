@@ -34,19 +34,19 @@ subBadgeReady(()=>{for(const it of LT_SACH){const c=makeBook(it.def);it._img=c;t
 // ===== kho, mức, chỉ số =====
 // bản lưu cũ: đổi phần đã luyện (P.tr) sang mức tương ứng, chỉ số giữ nguyên
 function ltDoiCu(b,v){const c=LTB[b].c;let m=0;while(m<12&&v>=c[m+1]-1e-6)m++;return m>=12?12:m+Math.max(0,v-c[m])/(c[m+1]-c[m])}
-function ltKho(){let o=P.lt;if(!o||typeof o!=='object'||!o.m||!o.hoc){const T=P.tr||{},s=k=>Array.isArray(T[k])?sumA(T[k]):0;o=P.lt={v:1,m:{tay:ltDoiCu('tay',s('atk')),lung:ltDoiCu('lung',s('def')),chan:ltDoiCu('chan',s('spd'))},hoc:{}}}return o}
+function ltKho(){let o=P.lt;if(!o||typeof o!=='object'||!o.m||!o.hoc){const T=P.tr||{},s=k=>Array.isArray(T[k])?sumA(T[k]):0;o=P.lt={v:1,m:{tay:ltDoiCu('tay',s('atk')),lung:ltDoiCu('lung',s('def')),chan:ltDoiCu('chan',s('spd'))},hoc:{},hut:{},g:P.lv|0}}return o}
 const ltM=k=>Math.max(0,Math.min(LT_MAX,+ltKho().m[k]||0)),ltHoc=k=>!!ltKho().hoc[k],ltNoi=(c,m)=>{const i=Math.floor(m);return i>=LT_MAX?c[LT_MAX]:c[i]+(c[i+1]-c[i])*(m-i)};
 const ltGia=(k,m,hai)=>{const b=LTB[k],v=ltNoi(hai?b.c2:b.c,m);return b.u==='%/giây'?Math.round(v*1000)/1000:b.u==='%'||hai?Math.round(v*10)/10:Math.round(v)};
 const ltCs=(k,hai)=>P.lv<1?0:ltGia(k,ltM(k),hai);
 const ltLop=m=>{let i=0;while(i<5&&m>=LT_MOC[i]-1e-9)i++;return i};   // số lớp đã luyện xong 0..5
 const ltTuy=k=>P.lv>12&&ltM(k)>=LT_MAX,ltThan=()=>P.lv<1?0:Math.min(...LT_BP.map(b=>ltLop(ltM(b.k))));
 const ltTT=()=>ltHoc('luu-ly')?.5:ltHoc('bach-luyen')?.25:0;
-const ltTran=k=>Math.min(Math.max(0,P.lv),ltHoc(LTB[k].cp)?LT_MAX:ltTT()?12:3);   // rèn được tới mức nào
+const ltTran=k=>Math.min(Math.max(0,P.lv-ccHut(k)),ltHoc(LTB[k].cp)?LT_MAX:ltTT()?12:3);   // rèn được tới mức nào
 const ltToc=k=>ltHoc(LTB[k].cp)?1:.5;
 function ltMod(s){if(P.lv<1)return;s.hp+=ltCs('nguc');s.res=(s.res||0)+ltCs('dau');s.pc.mp+=ltCs('bung',1)/100;const n=ltThan()*LT_THAN_PC;s.pc.hp+=n;s.pc.def+=n}
 // ===== rèn =====
 const LT_NHAC={};
-function ltThem(k,d){if(typeof ltThuong==='function'&&ltThuong(k)>0)return;const o=ltKho(),m0=ltM(k),T=ltTran(k);if(m0>=T-1e-9){if(m0<P.lv&&m0<LT_MAX&&!LT_NHAC[k]&&d>0){LT_NHAC[k]=1;toast(LTB[k].n+' đã tới giới hạn, cần '+LT_CP[LTB[k].cp].n+' để rèn tiếp')}return}
+function ltThem(k,d){if(typeof ltThuong==='function'&&ltThuong(k)>0)return;const o=ltKho(),m0=ltM(k),T=ltTran(k);if(m0>=T-1e-9){if(m0<P.lv-ccHut(k)-1e-9&&m0<LT_MAX&&!LT_NHAC[k]&&d>0){LT_NHAC[k]=1;toast(LTB[k].n+' đã tới giới hạn, cần '+LT_CP[LTB[k].cp].n+' để rèn tiếp')}return}
  let m=m0,q=d;for(let i=0;i<20&&q>0&&m<T-1e-9;i++){const c=Math.floor(m+1e-9)+1,can=LT_CAN(c),thieu=(c-m)*can;if(q>=thieu){q-=thieu;m=c}else{m+=q/can;q=0}}
  if(Math.abs(m-Math.round(m))<1e-7)m=Math.round(m);o.m[k]=Math.min(T,m);const a=Math.floor(m0+1e-9),b=Math.floor(m+1e-9);if(b>a)ltLen(k,a,b)}
 function ltLen(k,a,b){const B=LTB[k],hai=b>12&&B.c2,v=Math.round((ltGia(k,b,hai)-ltGia(k,a,hai))*1000)/1000,th0=ltLen.th,l0=ltLop(a),l1=ltLop(b);refreshStats();const so=v?' · '+(hai?B.cs2:B.cs)+' +'+String(v).replace('.',',')+(hai?'%':B.u||''):'';
@@ -88,7 +88,7 @@ const ltSo=v=>String(v).replace('.',',');
 function ltVe(){const b=LTB[ltSel],m=ltM(b.k),l=ltLop(m),T=ltTran(b.k),n=ltThan(),cp=LT_CP[b.cp],co=ltHoc(b.cp),hai=b.c2&&(m>=12),u=hai?'%':b.u||'',ten=hai?b.cs2:b.cs,tr=Math.floor(m+1e-9),fr=m-tr,ke=LT_MOC[Math.min(4,l)],y0=ltP.querySelector('#ltI').scrollTop;
  $('ltT').textContent=n?'Thân thành '+LT_THAN[n-1]+' · Sinh Lực, Phòng Thủ +'+n*2+'%':'Cả bảy chỗ xong '+LT_LOP[0]+' thì thành '+LT_THAN[0];$('ltH').innerHTML=ltHinh();
  const vach=LT_LOP.map((t,i)=>{const a=i?LT_MOC[i-1]:0,f=Math.max(0,Math.min(1,(m-a)/(LT_MOC[i]-a)));return '<div class="'+(i<l?'x':i===l?'d':'')+'" style="--c:'+LT_C[i]+'"><u><i style="width:'+f*100+'%"></i></u><small>'+t+'</small></div>'}).join('');
- const chan=m>=LT_MAX?'Đã viên mãn':m>=P.lv-1e-9?'Đã tới trần của '+realmName()+', lên tu vi để rèn tiếp':m>=T-1e-9?'Đã tới giới hạn, cần '+cp.n:'Mức '+(tr+1)+': '+Math.floor(fr*LT_CAN(tr+1))+' / '+LT_CAN(tr+1)+' điểm rèn';
+ const chan=m>=LT_MAX?'Đã viên mãn':m>=P.lv-ccHut(b.k)-1e-9?'Đã tới trần của '+realmName()+(ccHut(b.k)>0?' (căn cơ hụt '+ccSo(ccHut(b.k))+' mức)':'')+', lên tu vi để rèn tiếp':m>=T-1e-9?'Đã tới giới hạn, cần '+cp.n:'Mức '+(tr+1)+': '+Math.floor(fr*LT_CAN(tr+1))+' / '+LT_CAN(tr+1)+' điểm rèn';
  const G=(x)=>b.c2?(x<=12?b.cs+' +'+ltGia(b.k,x):b.cs2+' +'+ltSo(ltGia(b.k,x,1))+'%'):b.cs+' +'+ltSo(ltGia(b.k,x))+(b.u||'');
  $('ltI').innerHTML='<div class="lttop"><b style="color:'+(l?LT_C[l-1]:'#cfe0dc')+'">'+b.n+'</b><span>Mức '+tr+' / 16</span></div><div class="ltlop">'+vach+'</div><p class="ltm">'+chan+'</p>'+
   '<p class="ltc">'+(m>0?'<em>Đang có: '+G(b.c2&&m>12?m:Math.min(m,16))+'</em>':'<span>Chưa rèn</span>')+(m<LT_MAX?'<span> → xong '+LT_LOP[l]+': '+G(ke)+'</span>':'')+'</p>'+

@@ -48,7 +48,7 @@ const chGia=(v,it)=>{const g=it.price||(it.price===undefined||it.sell>0?(it.sell
 function chMua(v,it,n){const o=chKho();if(CHB[v]&&CHB[v].N[it.id]<1/0)o.b[v+'|'+it.id]=(o.b[v+'|'+it.id]|0)+n;saveNow()}
 // quà: tâm pháp nhập môn (một lần) ở Lão Thủ Thư · hạt giống mỗi ngày ở Dược Lão
 const chTp=()=>TPS.filter(i=>i.grade==='Hoàng Giai Hạ Phẩm'&&!(i.id in P.tp.learned)&&!invN(i.id));
-function chQua(v){const o=chKho();if(v==='thuthu'&&!o.tp)return chTp().length?{co:1,t:'Tâm pháp nhập môn, ngẫu nhiên một cuốn miễn phí'}:null;
+function chQua(v){const o=chKho();if(v==='thuthu'&&!o.tp)return chTp().length?{co:1,t:'Tâm pháp nhập môn, chọn một cuốn miễn phí'}:null;
  if(v==='duoclao')return o.h===chNgay()?{co:0,t:'Hôm nay đã nhận hạt giống, mai lại tới'}:{co:1,t:'Hạt giống miễn phí hôm nay'};return null}
-function chNhan(v){const o=chKho(),q=chQua(v);if(!q||!q.co)return;let it;if(v==='thuthu'){const L=chTp();it=L[Math.random()*L.length|0];o.tp=1}else{const L=SEEDS.filter(i=>i.grade===(Math.random()<.05?'Nhị Phẩm':'Nhất Phẩm'));it=L[Math.random()*L.length|0];o.h=chNgay()}
+function chNhan(v){const o=chKho(),q=chQua(v);if(!q||!q.co)return;if(v==='thuthu'){ndChon();return}let it;{const L=SEEDS.filter(i=>i.grade===(Math.random()<.05?'Nhị Phẩm':'Nhất Phẩm'));it=L[Math.random()*L.length|0];o.h=chNgay()}
  invPut(it.id,1);SFX.play('perfect');toast('Nhận được '+it.name+(it.grade==='Nhị Phẩm'?' · Nhị Phẩm!':''));saveNow()}

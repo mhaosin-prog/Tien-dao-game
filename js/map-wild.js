@@ -22,7 +22,7 @@ const A={
 };
 const TL=80,MW=96,MH=72,WW=MW*TL,WH=MH*TL,HW=Math.round(1360*MS),HH=Math.round(765*MS),CX=48,CY=36;
 let curR='';let scene='home';
-const FIGHT=()=>scene==='wild'||scene==='mine'||scene==='dam';   // cảnh có yêu thú
+const FIGHT=()=>scene==='wild'||scene==='mine'||scene==='dam'||scene==='mong';   // cảnh có yêu thú ('mong': ảo cảnh nhập môn)
 const VIEW={x0:0,x1:1,y0:0,y1:1};
 let WALL=[],WOBJ=[],WCOL=[],BRG=[],BOARS=[B];
 const BR={x0:3*TL,x1:93*TL,y0:6*TL,y1:53.4*TL},RIV={y0:54.2*TL,y1:57.8*TL};

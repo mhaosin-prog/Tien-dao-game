@@ -57,7 +57,7 @@ const EL_NAME={kim:'Kim',moc:'Mộc',thuy:'Thủy',hoa:'Hỏa',tho:'Thổ',loi:'
 const bookImg=loadImg('items/book-hoang.webp'),TPS=[];
 P.tp={learned:{},main:null,sub:null};   // sub: phụ tu, chỉ nhận Hoàng Giai, từ Trúc Cơ (tam-phap2.js)
 for(const d of TP_DEF){d.tier=d.tier||0;d.srcs=d.srcs||TP_SRC[d.k];const pr=TP_PRICE[d.tier];
- const req=(d.tier?'Luyện Khí '+(d.tier===1?'Trung':'Hậu')+' Kỳ':'Luyện Khí tầng 1')+(d.el?' · linh căn '+EL_NAME[d.el]:'');
+ const req=(d.tier?'Luyện Khí '+(d.tier===1?'Trung':'Hậu')+' Kỳ':'Đã khai mở linh căn')+(d.el?' · linh căn '+EL_NAME[d.el]:'');
  const it={id:'tp-'+d.k,k:d.k,def:d,name:d.n,price:pr,cat:'cong',type:'Tâm Pháp · '+d.grp,grp:'Tâm Pháp · '+d.grp,grade:'Hoàng Giai '+TP_TIER[d.tier],
   icon:'assets/items/book-hoang.webp',main:d.main,sub:[['Viên Mãn',d.vm],['Yêu cầu',req],['Thuần thục nhờ','Tu luyện, '+d.src],['Giá','💎 '+pr]],sec2:'✦ Thông tin',
   desc:d.desc+' Lên Trúc Cơ chỉ còn một nửa hiệu lực, có thể dùng làm phụ tu.',use:1,learn:1,useTxt:'📖 Lĩnh Ngộ'};
@@ -91,9 +91,9 @@ function tpGain1(id,n){if(!id||P.lv<1)return;const s0=tpStage(id);P.tp.learned[i
 }
 const tpOn=(k,src,n)=>{for(const id of [P.tp.main,P.lv>12?P.tp.sub:null])if(id&&ITEMS[id].def.srcs.includes(src))tpGain1(id,n)};   // nguồn thuần thục riêng của từng tâm pháp
 function learnTP(id){
- if(!P.root||P.lv<1){toast('Cần đạt Luyện Khí Tầng 1 mới lĩnh ngộ được tâm pháp');return false}
+ if(!P.root){toast('Khai mở linh căn rồi mới lĩnh ngộ được tâm pháp');return false}if(P.lv<1&&(ITEMS[id].def.tier||ITEMS[id].def.hg)){toast('Phàm Nhân chỉ học được tâm pháp Hoàng Giai Hạ Phẩm');return false}
  if(id in P.tp.learned){toast('Đã lĩnh ngộ '+ITEMS[id].name);return false}
- {const d=ITEMS[id].def;if(d.hg){if(P.lv<d.minLv){toast(d.n+' cần Trúc Cơ '+(d.minLv>13?'Trung':'Sơ')+' Kỳ');return false}}else if(P.lv<TP_MINLV[d.tier]){toast(d.n+' cần '+(d.tier===1?'Luyện Khí Trung Kỳ (tầng 4)':'Luyện Khí Hậu Kỳ (tầng 7)'));return false}
+ {const d=ITEMS[id].def;if(d.hg){if(P.lv<d.minLv){toast(d.n+' cần Trúc Cơ '+(d.minLv>13?'Trung':'Sơ')+' Kỳ');return false}}else if(d.tier&&P.lv<TP_MINLV[d.tier]){toast(d.n+' cần '+(d.tier===1?'Luyện Khí Trung Kỳ (tầng 4)':'Luyện Khí Hậu Kỳ (tầng 7)'));return false}
   if(d.el&&!rootHas(d.el)){toast(d.n+' cần linh căn '+EL_NAME[d.el]);return false}}
  P.tp.learned[id]=0;if(ITEMS[id].def.hg){const m=P.tp.main;if(!m||!ITEMS[m].def.hg){if(m&&!P.tp.sub)P.tp.sub=m;P.tp.main=id;refreshStats()}}if(!P.tp.main){P.tp.main=id;refreshStats()}
  SFX.play('ascend');spark(P.x,P.y-60,'#ffe08a',14,90,.9,40);toast('Lĩnh ngộ '+ITEMS[id].name+(P.tp.main===id?' · đã chủ tu':' · vào tab Công Pháp để chủ tu'));
@@ -135,10 +135,10 @@ function openTPPick(){
  else L.innerHTML=ids.map(id=>{const it=ITEMS[id],p=P.tp.learned[id],s=tpStage(id),on=P.tp.main===id,phu=HT&&P.tp.sub===id,D=it.def,nx=s<3?tpNeed(id,s+1):tpNeed(id,3),pv=s<3?(p-tpNeed(id,s))/(nx-tpNeed(id,s)):1;
   return '<div class="tpr'+(on||phu?' on':'')+'"><img src="'+it.icon+'" alt=""><div class="tpi"><b>'+it.name+(on?' · Chủ tu':phu?' · Phụ tu':'')+'</b><small>'+(D.hg?it.grade+' · ':'')+it.def.main[0]+' '+it.def.main[1]+'</small>'+(D.cy?'<small class="cy">✦ '+D.cy[0]+': '+D.cy[1]+'</small>':'')+
    '<div class="tpb"><i style="width:'+(pv*100).toFixed(1)+'%"></i><span>'+TP_SN[s]+(s<3?' · '+Math.floor(p)+'/'+nx:'')+'</span></div><small class="vm'+(s===3?' ok':'')+'">Viên Mãn: '+it.def.vm+'</small></div>'+
-   '<div class="tpnut"><button data-id="'+id+'">'+(on?'Gỡ xuống':'Chủ Tu')+'</button>'+(HT&&!D.hg&&!on?'<button data-phu="'+id+'">'+(phu?'Bỏ phụ tu':'Phụ Tu')+'</button>':'')+'</div></div>'}).join('');
+   '<div class="tpnut"><button data-id="'+id+'">'+(on?'Gỡ xuống':'Chủ Tu')+'</button>'+(s<3?'<button data-bq="'+id+'">Bế Quan</button>':'')+(HT&&!D.hg&&!on?'<button data-phu="'+id+'">'+(phu?'Bỏ phụ tu':'Phụ Tu')+'</button>':'')+'</div></div>'}).join('');
  tpPick.hidden=false;
 }
-tpPick.addEventListener('click',e=>{const f=e.target.closest('button[data-phu]');if(f){const id=f.dataset.phu;P.tp.sub=P.tp.sub===id?null:id;refreshStats();toast(P.tp.sub?'Phụ tu '+ITEMS[id].name+' (nửa hiệu lực)':'Đã bỏ phụ tu');openTPPick();renderCong();return}const b=e.target.closest('button[data-id]');if(!b)return;const id=b.dataset.id;setMainTP(P.tp.main===id?null:id);openTPPick();renderCong()});
+tpPick.addEventListener('click',e=>{const bq=e.target.closest('button[data-bq]');if(bq){tpBeQuan(bq.dataset.bq);return}const f=e.target.closest('button[data-phu]');if(f){const id=f.dataset.phu;P.tp.sub=P.tp.sub===id?null:id;refreshStats();toast(P.tp.sub?'Phụ tu '+ITEMS[id].name+' (nửa hiệu lực)':'Đã bỏ phụ tu');openTPPick();renderCong();return}const b=e.target.closest('button[data-id]');if(!b)return;const id=b.dataset.id;setMainTP(P.tp.main===id?null:id);openTPPick();renderCong()});
 document.getElementById('tpX').addEventListener('click',()=>{tpPick.hidden=true});
 tpPick.addEventListener('pointerdown',e=>{if(e.target===tpPick)tpPick.hidden=true});
 

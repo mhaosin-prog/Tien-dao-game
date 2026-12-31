@@ -58,7 +58,7 @@ function addExp(n){   // n = linh khí hấp thu; trả về tu vi thật sự n
 }
 function gainExp(g){   // cộng thẳng tu vi (linh thạch), tự đột phá khi đầy
  if(!P.root)return 0;P.exp+=g;
- while(P.lv<lvMax()&&P.exp>=expNeed()){P.exp-=expNeed();P.lv++;breakthrough()}
+ while(P.lv<lvMax()&&P.exp>=expNeed()){if(ccGiu()){P.exp=expNeed();break}ccChot();P.exp-=expNeed();P.lv++;breakthrough()}   // căn cơ chưa đủ thì chờ người chơi bấm Đột Phá (can-co.js)
  if(P.lv>=lvMax()&&P.exp>=expNeed()){P.exp=expNeed();if(!P.peak){P.peak=1;floats.push({x:P.x,y:P.y-170,t:2,s:(P.lv>LV_MAX?'Trúc Cơ':'Luyện Khí')+' viên mãn',c:'#ffe08a'})}}
  return g;
 }

@@ -14,7 +14,7 @@ function setStone(on){
  if(on===!!SA.on)return;
  if(on){
   if(!P.root||!P.med)return;
-  if(P.lv>=lvMax()&&P.exp>=expNeed()){toast('Tu vi đã viên mãn.');return}
+  if(P.exp>=expNeed()){toast(P.lv>=lvMax()?'Tu vi đã viên mãn.':ccDay());return}
   if((P.tox||0)>=100){toast('Tạp chất trong người đã quá nhiều, không hấp thụ thêm linh thạch được. Dùng Tịnh Hóa Đan hoặc chờ đan độc tan');return}
   if(!takeStone()){toast('Hết linh thạch.');return}
   SA.on=1;SA.t=0;SA.g=rollStone();SFX.play('absorb');
@@ -25,7 +25,7 @@ function updateStone(dt){
  setHid(stoneBtn,!(P.med&&P.root&&!P.lock));
  if(!stoneBtn.hidden)setTxt(document.getElementById('stoneN'),SA.on?'Đang hấp thụ · còn '+stoneN():'Còn '+stoneN()+' viên');
  if(!SA.on)return;
- if(!P.med){setStone(false);return}
+ if(!P.med||P.exp>=expNeed()){setStone(false);return}
  const T=stoneT();
  gainExp(SA.g/T*dt*cultMul()*(typeof trQi==='function'?1+(trQi()-1)*.6:1));   // Tụ Linh Trận: hấp thụ được nhiều hơn
  if(ST.mp>0)P.mp=Math.min(ST.mp,P.mp+STONE_MP/T*dt);   // hấp thụ đều trong suốt thời gian một viên

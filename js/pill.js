@@ -52,8 +52,8 @@ function usePill(id){
  const hpFull=P.hp>=ST.hp-.5,mpFull=ST.mp<=0||P.mp>=ST.mp-.5;
  if(it.q2){if(!dan2Dung(it,k,no))return false}else switch(k){
   case 'tu-khi':case 'linh-tuyen':addBuff(k,it.dur*PM);break;
-  case 'yeu-dan':if(P.peak)return no('Tu vi đã viên mãn');gainExp(100*PM);floats.push({x:P.x,y:P.y-150,t:1.2,s:'+100 tu vi',c:'#ff9a7a'});break;
-  case 'ngung-khi':if(P.peak)return no('Tu vi đã viên mãn');gainExp(400*PM);floats.push({x:P.x,y:P.y-150,t:1.2,s:'+'+Math.round(400*PM)+' tu vi',c:'#bfeee0'});break;
+  case 'yeu-dan':if(P.exp>=expNeed())return no(P.peak?'Tu vi đã viên mãn':ccDay());gainExp(100*PM);floats.push({x:P.x,y:P.y-150,t:1.2,s:'+100 tu vi',c:'#ff9a7a'});break;
+  case 'ngung-khi':if(P.exp>=expNeed())return no(P.peak?'Tu vi đã viên mãn':ccDay());gainExp(400*PM);floats.push({x:P.x,y:P.y-150,t:1.2,s:'+'+Math.round(400*PM)+' tu vi',c:'#bfeee0'});break;
   case 'tay-tuy':addBuff(k,it.dur*PM);break;
   case 'sinh-co':case 'hoi-xuan':if(hpFull)return no('Sinh Lực đang đầy');HOT.push({hp:ST.hp*(k==='sinh-co'?.35:.6)*Math.min(PM,1.5),t:it.dur,d:it.dur});break;
   case 'bo-huyet':if(hpFull)return no('Sinh Lực đang đầy');healHP(Math.min(1,.2*PM));break;
@@ -147,6 +147,6 @@ function invN(id){const e=INV.find(i=>i.id===id);return e?e.n:0}
  // nút "Mua Đan Dược" hiện khi đứng gần Thương Nhân
  window.updateShopBtn=()=>{ctxPanels();let v=null;
   if(scene==='town'&&npcInit&&!P.lock)for(const n of NPCS)if((n.k==='merchant'||n.k==='thuthu'||n.k==='duoclao'||n.k==='danlao'||n.k==='smith')&&n.near<170){v=n.k;break}
-  setHid(btn,!v);if(v&&v!==vendor){vendor=v;btn.querySelector('b').textContent=v==='thuthu'?'📚 Mua Công Pháp':v==='duoclao'?'🌿 Dược Lão':v==='danlao'?'⚗️ Đan Lão':v==='smith'?'⚒️ Thợ Rèn':'🛒 Thương Nhân';if(!sh.hidden)open()}
+  setHid(btn,!v);if(v){const t=v==='thuthu'&&P.nd===2?'💬 Trò chuyện':v==='thuthu'?'📚 Mua Công Pháp':'';if(t)setTxt(btn.querySelector('b'),t)}if(v&&v!==vendor){vendor=v;btn.querySelector('b').textContent=v==='thuthu'?'📚 Mua Công Pháp':v==='duoclao'?'🌿 Dược Lão':v==='danlao'?'⚗️ Đan Lão':v==='smith'?'⚒️ Thợ Rèn':'🛒 Thương Nhân';if(!sh.hidden)open()}
   if(!v&&!sh.hidden)close()};
 })();
