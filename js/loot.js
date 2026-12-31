@@ -1,4 +1,4 @@
-// Yêu liệu rơi ra khi giết yêu thú: bật ra trên đất, lại gần tự nhặt vào Nhẫn Trữ Vật; bán cho Thương Nhân lấy linh thạch
+// Yêu liệu rơi ra khi giết yêu thú: bật ra trên đất, lại gần bấm Đánh hoặc chạm vào để nhặt; bán cho Thương Nhân lấy linh thạch
 const LOOT_DEF=[   // [id, tên, giá bán, tỉ lệ rơi (Lợn Rừng), dòng chính, mô tả]
  ['da-lon-rung','Da Lợn Rừng',3,.6,['Nguyên liệu','Thợ Rèn'],'Tấm da thô lông cứng của lợn rừng. Nung thành Cường Hóa Thạch, hoặc bán cho Thương Nhân, Thợ Rèn.'],
  ['nanh-lon-rung','Nanh Lợn Rừng',5,.35,['Nguyên liệu','Thợ Rèn'],'Nanh cong sắc của lợn rừng. Nung thành Cường Hóa Thạch, hoặc bán cho Thương Nhân, Thợ Rèn.'],
@@ -57,10 +57,11 @@ function updateDrops(dt){
   if(d.t>90){DROPS.splice(i,1);continue}
   if(d.t<.7||P.ko>0)continue;
   const dx=P.x-d.x,dy=P.y-d.y,dist=Math.hypot(dx,dy);
+  if(!d.hut)continue;   // bấm Đánh khi đứng gần, hoặc chạm vào món đồ (tu-di.js)
   if(dist<34){const it=ITEMS[d.id];
-   if(!invAdd(d.id,d.n||1)){if(!d.full){d.full=1;toast('Nhẫn trữ vật đã đầy')}continue}
+   if(!invAdd(d.id,d.n||1)){if(!d.full){d.full=1;toast('Nhẫn trữ vật đã đầy')}d.hut=0;continue}
    floats.push({x:P.x,y:P.y-150,t:1,s:'+'+(d.n||1)+' '+it.name,c:d.id==='yeu-dan-1'?'#ff9a7a':'#ffe2a0'});SFX.play('absorb');DROPS.splice(i,1);charPanel.refresh();continue}
-  if(dist<150&&!d.full){const s=Math.min(dist,(180+(150-dist)*3)*dt);d.x+=dx/dist*s;d.y+=dy/dist*s}   // hút về phía người chơi
+  {const s=Math.min(dist,430*dt);d.x+=dx/dist*s;d.y+=dy/dist*s}   // hút về phía người chơi
  }
 }
 // mỗi món là một mục trong danh sách vẽ theo chiều sâu (xác lợn có y=-1 nên đồ luôn nằm trên xác)

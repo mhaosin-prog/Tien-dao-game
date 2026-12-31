@@ -50,7 +50,7 @@ function drawHUDTT(){const dt=Math.min(.1,Math.max(0,t0-gdTr));gdTr=t0;const k=g
 let gdC2=null,gdK2='';
 const gdNhat=h=>'#'+[1,3,5].map(i=>Math.round(parseInt(h.slice(i,i+2),16)*.64+92).toString(16).padStart(2,'0')).join('');   // màu cảnh giới pha nhạt cho dễ đọc trên nền tối
 function drawTargetHUD(){const b=TGT.b;if(!tgtOn())return;if(b.st==='dead'&&b.ft>1.4){TGT.t=0;return}
- const {w,x,y}=tgtBox(b),TK=.9,W=(w+2)/TK,cc=b.tc||b.tcf,col=cc?'#ffd060':BLV_C[b.lv]||'#e6f2ef',dt=Math.min(.1,Math.max(0,t0-(b.gdT||t0)));b.gdT=t0;ctx.save();ctx.globalAlpha=Math.min(1,TGT.t/.4);ctx.translate(Math.round(x)-2,y-8);ctx.scale(TK,TK);tgtMat(b,26,32);
+ const {w,x,y}=tgtBox(b),TK=.9,W=(w+2)/TK,cc=b.tc||b.tcf,col=tenMau(b),dt=Math.min(.1,Math.max(0,t0-(b.gdT||t0)));b.gdT=t0;ctx.save();ctx.globalAlpha=Math.min(1,TGT.t/.4);ctx.translate(Math.round(x)-2,y-8);ctx.scale(TK,TK);tgtMat(b,26,32);
  const f=Math.max(0,b.hp/b.max);gdOng(50,34,W-68,11.5,f,gdVet(b,f,dt),b.st==='fear'?'vang':'hp',0);
  const nm=bName(b),lv=cc?lvTxt(b):lvN(b.lv),S=Math.max(2,DPR),K=[nm,lv,W,col,GD_MT.naturalWidth,gdFv,S].join('|');
  if(K!==gdK2||!gdC2){gdK2=K;gdC2=mkC(Math.ceil(W*S),Math.ceil(60*S));const g=gdC2.getContext('2d'),I=GD_MT,q=I.naturalWidth/238,h=I.naturalHeight;g.scale(S,S);

@@ -2,6 +2,8 @@
 const TELE_T=.5,BATK_T=.55;   // báo trước (dừng, cào chân, nháy đỏ) rồi húc theo hướng đã khoá
 const nearP=()=>Math.hypot(B.x-P.x,B.y-P.y)<520;
 // cảnh giới Lợn Rừng: Luyện Khí Tầng 1–6 (tầng 4 trở lên hiếm). Chỉ số = người cùng tầng × ~1,15 (yêu thú luôn nhỉnh hơn một chút)
+// màu tên theo cảnh giới của người chơi: trắng là ngang hoặc thấp hơn, vàng là hơn một tầng, đỏ là hơn từ hai tầng (Trúc Cơ tính nối sau Tầng 12)
+const tenMau=b=>{const d=(b.tc||b.tcf?13+(b.tg||0):b.lv||1)-Math.max(1,P.lv);return d<=0?'#f2f8f6':d===1?'#ffd84a':'#ff5a4a'};
 const BLV_W=[0,30,27,23,11,6,3],BLV_C=['','#e6f2ef','#e6f2ef','#e6f2ef','#c59bff','#ffb35a','#ff6a5a','#ff6a5a','#ff6a5a','#ff6a5a','#ff4a4a','#ff4a4a','#ff3030'];
 // Càng vào sâu (xa cổng Gia Viên) yêu thú càng mạnh: dưới 15 ô tầng 1–2 · dưới 25 ô tới tầng 3 · dưới 34 ô tới tầng 5 · xa hơn tới tầng 8
 const wDeep=(x,y)=>Math.hypot(x/TL-47.5,y/TL-4.6),wCap=(x,y)=>{const d=wDeep(x,y);return d<15?2:d<25?3:d<34?5:8};
@@ -197,7 +199,7 @@ function drawBoar(){
   ctx.fillStyle='#e6f2ef';ctx.fillRect(B.x-22,hy,44,5);
   ctx.fillStyle=B.st==='fear'?'#e6b84a':'#d65a5a';ctx.fillRect(B.x-22,hy,44*B.hp/B.max,5);
   ctx.font='bold 12px system-ui';ctx.textAlign='center';ctx.lineWidth=3;ctx.strokeStyle='rgba(0,0,0,.7)';const s=(B.wolf&&B.lead&&!B.tc?'👑 Đầu Đàn':B.rock&&B.lead?'👑 Thạch Giáp Thú Vương':bName(B))+' · '+lvTxt(B);
-  ctx.strokeText(s,B.x,hy-4);ctx.fillStyle=B.tc?'#ffd060':BLV_C[B.lv];ctx.fillText(s,B.x,hy-4)}
+  ctx.strokeText(s,B.x,hy-4);ctx.fillStyle=tenMau(B);ctx.fillText(s,B.x,hy-4)}
 }
 
 // ===== khung mục tiêu (toạ độ màn hình), phần vẽ khung ở giao-dien.js =====

@@ -38,7 +38,7 @@ function dkpBatDau(){dkpV.hidden=true;if(!dkpRanh()||P.weak>0)return;DKP.rate=dk
 const dkpLan=(k,t)=>DKP.t>=t&&!DKP.ev[k]&&(DKP.ev[k]=1);
 function dkpTick(dt){
  setHid(dkpB,!(dkpRanh()&&P.med&&!P.lock&&dkpV.hidden));if(!dkpV.hidden&&!dkpRanh())dkpV.hidden=true;
- if(P.weak>0&&started&&!paused&&!DU){P.weak=Math.max(0,P.weak-dt);if(!P.weak){refreshStats();toast('Đã hồi phục, không còn suy yếu')}}setHid(dkpY,!(P.weak>0&&started)||!!DU);if(P.weak>0)setTxt(dkpY,'🩸 Suy yếu '+dkpGio(P.weak)+' · chỉ số còn một nửa');
+ if(P.weak>0&&started&&!paused&&!DU){P.weak=Math.max(0,P.weak-dt);if(!P.weak){P.yeu=0;refreshStats();toast('Đã hồi phục, không còn suy yếu')}}setHid(dkpY,!(P.weak>0&&started)||!!DU);if(P.weak>0)setTxt(dkpY,P.yeu===2?'☠ Cực kỳ suy yếu '+dkpGio(P.weak)+' · gục nữa là chết hẳn':'🩸 Suy yếu '+dkpGio(P.weak)+' · chỉ số còn một nửa');
  if(!DKP.st||DKP.st===2)return;DKP.t+=dt;P.safe=9;P.lock=1;if(!P.med)setMed(1);P.hp=Math.max(P.hp,1);const cx=P.x,cy=P.y-46,C=P.root.el.map(k=>ELI[k].c);
  if(DKP.st===1){if(Math.random()<dt*34){const a=Math.random()*6.283,r=170+Math.random()*120;DKP_H.push({a,r,c:C[(Math.random()*C.length)|0],t:0})}
   if(dkpLan('a',3)){banner.s='Linh khí ngưng tụ';banner.t=2.4;SFX.play('voidOpen');shake(3,1)}if(dkpLan('b',5.6)){banner.s='Tâm ma trỗi dậy';banner.t=2.4;SFX.play('grunt');shake(6,.9)}if(DKP.t>7.4)tmVao();return}
