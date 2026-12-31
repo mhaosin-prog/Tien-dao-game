@@ -1,7 +1,7 @@
 // NHẬP ĐẠO: chuỗi nhiệm vụ đầu của người mới. P.nd là bước đang làm, 99 là đã xong (nhân vật có trước v19.2 tính là xong).
 // 0 khai mở linh căn · 1 đọc thư · 2 tới trấn gặp Lão Thủ Thư · 4 học tâm pháp trong nhẫn · 5 xem ô tâm pháp · 6 ngồi thiền tới Tầng 1 · 7 xem chỉ số · 8 ảo cảnh · 99 xong
 P.nd=P.nd||0;
-const ND={noi:null,tan:null,ph:'',ne:0,tr:0,t:0,giu:null,mo:0,chac:0,vu:0,xem:0,cuoi:0,st:'',hut:0},ND_W=1700,ND_H=956,ND_SAN=[230,205,1470,800];
+const ND={noi:null,tan:null,ph:'',ne:0,tr:0,t:0,giu:null,mo:0,chac:0,vu:0,xem:0,cuoi:0,st:'',hut:0},ND_W=2000,ND_H=1125,ND_SAN=[230,268,1770,812];
 const ndChay=()=>started&&!SG&&P.root&&P.nd<99,ndMong=()=>scene==='mong';
 const ndGiuKhi=()=>P.nd<6,ndKhoa=()=>!!P.root&&(P.lv<1||P.nd<99);
 SC_NAME.mong='Ảo Cảnh';
@@ -9,8 +9,8 @@ ITEMS['thu-su-phu']={id:'thu-su-phu',name:'Thư của sư phụ',cat:'phuong',ty
 const ndEl=(id,h='')=>{const d=document.createElement('div');d.id=id;d.hidden=true;d.innerHTML=h;document.body.appendChild(d);return d};
 const ndQ=ndEl('ndQ','<b></b><p></p><button>Bỏ qua</button>'),ndTro=ndEl('ndTro','<i></i><span></span>'),ndN=ndEl('ndN'),ndT=ndEl('ndT'),ndC=ndEl('ndC'),ndMan=ndEl('ndMan','<i></i><i></i>'),ndD=ndEl('ndD'),ndV=document.createElement('canvas');ndV.id='ndV';ndV.hidden=true;document.body.appendChild(ndV);
 // ===== lá thư =====
-function ndThu(xong){ndT.innerHTML='<div class="ndto"><div class="ndtx"><p>Đồ nhi <b>'+svEsc(P.name||'')+'</b>,</p><p>Khi con đọc thư này, vi sư đã rời núi vân du, chưa hẹn ngày về. Con chớ lo, đường tu những ngày đầu vi sư đã sắp xếp ổn thỏa.</p><p>Linh căn đã mở, nhưng chưa có tâm pháp thì chớ vội dẫn khí nhập thể. Tâm pháp là gốc của người tu: linh khí vào thân chạy theo đường nào, thân thể mạnh lên ở chỗ nào, đều do nó định. Cuốn nào cũng có điểm mạnh, cũng có điểm yếu. Hãy chọn cuốn hợp với con, chớ chọn cuốn người khác khen.</p><p>Con theo đường núi phía Bắc tới Thanh Vân Trấn, tìm <b>Lão Thủ Thư</b>, bạn cũ của vi sư. Ông ấy sẽ đưa con một cuốn.</p><p>Hoang Dã nhiều yêu thú, chưa thành Luyện Khí thì đừng bước ra.</p><p class="ndky">Trường Hạc Lão Nhân</p></div><button>Cất thư</button></div>';
- toastEl.style.opacity=0;ndT.hidden=false;SFX.play('step');ndT.querySelector('button').onclick=()=>{ndT.hidden=true;eatClick();if(xong)xong()}}
+function ndThu(xong){ndT.innerHTML='<div class="ndto"><div class="ndtx"><p>Đồ nhi <b>'+svEsc(P.name||'')+'</b>,</p><p>Khi con đọc thư này, vi sư đã rời núi vân du, chưa hẹn ngày về. Con chớ lo, đường tu những ngày đầu vi sư đã sắp xếp ổn thỏa.</p><p>Linh căn đã mở, nhưng chưa có tâm pháp thì chớ vội dẫn khí nhập thể. Tâm pháp là gốc của người tu: linh khí vào thân chạy theo đường nào, thân thể mạnh lên ở chỗ nào, đều do nó định. Cuốn nào cũng có điểm mạnh, cũng có điểm yếu. Hãy chọn cuốn hợp với con, chớ chọn cuốn người khác khen.</p></div><div class="ndtx t2" hidden><p>Con theo đường núi phía Bắc tới Thanh Vân Trấn, tìm <b>Lão Thủ Thư</b>, bạn cũ của vi sư. Ông ấy sẽ đưa con một cuốn.</p><p>Hoang Dã nhiều yêu thú, chưa thành Luyện Khí thì đừng bước ra.</p><p class="ndky">Trường Hạc Lão Nhân</p></div><button>Đọc tiếp</button></div>';
+ toastEl.style.opacity=0;ndT.hidden=false;SFX.play('step');ndT.querySelector('button').onclick=e=>{const T=ndT.querySelectorAll('.ndtx');if(T[1].hidden){T[0].hidden=true;T[1].hidden=false;e.target.textContent='Cất thư';SFX.play('step');return}ndT.hidden=true;eatClick();if(xong)xong()}}
 {const _=usePill;usePill=function(id){if(id==='thu-su-phu'){charPanel.close();ndThu();return false}return _(id)}}
 // ===== hội thoại: chạm để sang câu sau =====
 const ND_AI={su:['Trường Hạc Lão Nhân','assets/ui/cd-su-phu.webp'],thu:['Lão Thủ Thư','assets/ui/cd-thu-thu.webp'],ta:[0,0],loi:['Lời sư phụ dặn','assets/ui/cd-su-phu.webp']};
@@ -62,7 +62,7 @@ function ndBuoc(){   // {t: chữ, n: nút cần bấm, d: [x,y] chỗ cần t�
  return {t:''}}
 // ===== vào ảo cảnh =====
 function ndNgat(){ND.mo=.001;P.lock=1;setMed(0);P.moving=false;SFX.play('voidOpen');toast('Trước mắt bỗng mơ hồ…');ndMan.className='';ndMan.hidden=false}
-function ndHeo(ne){const b=Object.assign(newBoar(ND_W*.62,ND_H*.54),{ndb:1});setBoarLv(b,1);b.hx=b.x;b.hy=b.y;b.dir='left';b.tm=99;b.nT=ne?1.6:0;return b}
+function ndHeo(ne){const b=Object.assign(newBoar(ND_W*.59,ND_H*.54),{ndb:1});setBoarLv(b,1);b.hx=b.x;b.hy=b.y;b.dir='left';b.tm=99;b.nT=ne?1.6:0;return b}
 function ndVao(){ND.giu={s:scene,x:P.x,y:P.y,d:P.dir,W,H,b:BOARS.splice(0),r:DROPS.splice(0),g:YG.splice(0)};scene='mong';W=ND_W;H=ND_H;P.x=ND_W*.34;P.y=ND_H*.58;P.dir='right';LP.x=P.x;LP.y=P.y;cam.x=P.x;cam.y=P.y-55;floats=[];TGT.b=null;TGT.t=0;TGT.lock=0;
  P.hp=ST.hp;P.sp=spMax();P.ko=0;P.hurt=0;document.body.classList.add('ndmong');BOARS.push(ndHeo(1));ND.ph='vk';ND.ne=ND.tr=0;if(!EQUIP[2]&&!ndVuKhi().length)invPut('thanh-van-kiem',1);banner.t=0}
 function ndVe(){const g=ND.giu;ND.giu=null;ND.ph='';BOARS.splice(0,1e9,...g.b);DROPS.splice(0,1e9,...g.r);YG.splice(0,1e9,...g.g);scene=g.s;W=g.W;H=g.H;P.x=g.x;P.y=g.y;P.dir=g.d;LP.x=P.x;LP.y=P.y;cam.x=P.x;cam.y=P.y-55;floats=[];TGT.b=null;TGT.t=0;TGT.lock=0;P.hp=ST.hp;P.mp=ST.mp;P.ko=0;P.hurt=0;P.dash=0;P.atk=0;P.ks=null;P.safe=3;P.kx=P.ky=0;document.body.classList.remove('ndmong','ndne')}
@@ -71,7 +71,8 @@ function saveHud(){ndD.hidden=ND.ph!=='ne';if(!ndD.hidden)ndD.innerHTML='<span c
 const ndHieu=ph=>{banner.s=ph==='ne'?'Né cú húc 5 lần':'Hạ con heo rừng';banner.t=3};
 // heo lúc tập né: đứng thở rồi tông, cứ thế lặp lại
 {const _=updateBoar;updateBoar=function(dt){const b=B;if(!b||!b.ndb||SG){_(dt);return}if(P.lock||ND.ph==='vk'||ND.ph==='tan'&&b.st!=='dead'){b.st='idle';b.tm=9;b.t+=dt;return}
- if(ND.ph==='danh'){if(b.st==='fear')b.st='chase';if(b.st==='idle'||b.st==='move')b.st='chase';_(dt);return}
+ if(ND.ph==='danh'){if(b.st==='fear')b.st='chase';if(b.st==='idle'||b.st==='move')b.st='chase';
+  const dx=P.x-b.x,dy=P.y-b.y,n=Math.hypot(dx,dy)||1;if(b.st==='chase'&&n>400&&!(b.stun>0)){const ox=b.x,oy=b.y;b.x+=dx/n*150*dt;b.y+=dy/n*150*dt;resolve(b,ox,oy,1);b.dir=boarDir(dx,dy);b.t+=dt;b.st='move';return}_(dt);return}   // sân rộng: ở xa thì chạy lại, không đứng im
  if(ND.ph!=='ne')return;b.hp=b.max;
  if(b.st==='rtele'||b.st==='rush'){const s=b.st;_(dt);if(s==='rush'&&b.st!=='rush')ndXong(b);return}
  b.t+=dt;const dx=P.x-b.x,dy=P.y-b.y,n=Math.hypot(dx,dy)||1;b.dir=boarDir(dx,dy);b.st='idle';b.tm=9;if(P.hurt>0)return;b.nT-=dt;
@@ -85,11 +86,14 @@ function ndXong(b){b.nT=.9;b.stun=0;b.st='idle';if(ND.ph!=='ne')return;if(b.trun
 {const _=hitBoar;hitBoar=function(d,o={}){const b=B;if(b&&b.ndb&&!SG&&ND.ph!=='danh'){if(!(b.nhac>t0)){b.nhac=t0+1.2;floats.push({x:b.x,y:b.y-110,t:.9,s:'Chưa tới lúc đánh',c:'#bfeee0'})}return}return _(d,o)}}
 {const _=boarDie;boarDie=function(k){const b=B;if(!b||!b.ndb||SG)return _(k);b.st='dead';b.hp=0;b.ft=0;b.fallen=0;b.stun=0;b.kb=0;b.burn=null;SFX.play('kill');hitStop(.12);shake(4,.22);if(ND.ph==='danh'){ND.ph='tan';ND.t=0}}}
 {const _=ltRen;ltRen=function(...a){if(!ndMong())_(...a)}}   // trong ảo cảnh không rèn thân, không bị thương
-// ===== cảnh lôi đài =====
+// ===== cảnh lôi đài: mặt đài hình thang, bốn trụ hạc cản đường, hai trụ dưới che được người đứng sau =====
+const ND_TRU=[[349,264],[1657,264],[245,834],[1756,834]],ndDi=(x,y)=>{if(y<ND_SAN[1]||y>ND_SAN[3])return false;const k=(y-212)/664;return x>297-115*k&&x<1701+124*k&&!ND_TRU.some(t=>((x-t[0])/72)**2+((y-t[1])/36)**2<1)};
+const ND_HINH=[[202,545],[292,545],[292,612],[281,628],[283,790],[298,806],[297,846],[272,858],[222,858],[197,846],[196,806],[210,790],[208,628],[202,612]];
+function ndTru(dx){ctx.save();ctx.beginPath();for(const [x,y] of ND_HINH)ctx.lineTo(x+dx,y);ctx.closePath();ctx.clip();ctx.drawImage(ndNen,190+dx,540,114,322,190+dx,540,114,322);ctx.restore()}
 const ndNen=loadImg('maps/loi-dai.webp');
-{const _=walkOK;walkOK=function(x,y,...a){return ndMong()?x>ND_SAN[0]&&x<ND_SAN[2]&&y>ND_SAN[1]&&y<ND_SAN[3]:_(x,y,...a)}}
+{const _=walkOK;walkOK=function(x,y,...a){return ndMong()?ndDi(x,y):_(x,y,...a)}}
 {const _=drawWildGround;drawWildGround=function(...a){if(!ndMong())return _(...a);ctx.imageSmoothingEnabled=true;ctx.drawImage(ndNen,0,0,ND_W,ND_H)}}
-{const _=drawQiInfo;drawQiInfo=function(...a){if(!ndMong())_(...a)}}{const _=visObjs;visObjs=function(){return ndMong()?[]:_()}}{const _=drawWildHerbs;drawWildHerbs=function(...a){if(!ndMong())_(...a)}}{const _=updateWildHerbs;updateWildHerbs=function(...a){if(!ndMong())_(...a)}}
+{const _=drawQiInfo;drawQiInfo=function(...a){if(!ndMong())_(...a)}}{const _=visObjs;visObjs=function(){return ndMong()?[{y:834,f:()=>ndTru(0)},{y:834,f:()=>ndTru(1512)}]:_()}}{const _=drawWildHerbs;drawWildHerbs=function(...a){if(!ndMong())_(...a)}}{const _=updateWildHerbs;updateWildHerbs=function(...a){if(!ndMong())_(...a)}}
 // ===== ảo cảnh vỡ như gương =====
 function ndVo(){const src=document.getElementById('c'),w=ndV.width=src.width,h=ndV.height=src.height,sn=document.createElement('canvas');sn.width=w;sn.height=h;sn.getContext('2d').drawImage(src,0,0);
  const cx=w*.5,cy=h*.46,R=[0,.1,.24,.44,.72,1.15].map(r=>r*Math.max(w,h)*.62),N=13,pt=[];for(let i=0;i<R.length;i++){pt.push([]);for(let j=0;j<N;j++){const a=(j+(i%2)*.5+(Math.random()-.5)*.45)/N*6.283,r=R[i]*(1+(Math.random()-.5)*.22);pt[i].push([cx+Math.cos(a)*r,cy+Math.sin(a)*r])}}

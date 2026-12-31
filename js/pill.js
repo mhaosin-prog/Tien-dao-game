@@ -147,6 +147,6 @@ function invN(id){const e=INV.find(i=>i.id===id);return e?e.n:0}
  // nút "Mua Đan Dược" hiện khi đứng gần Thương Nhân
  window.updateShopBtn=()=>{ctxPanels();let v=null;
   if(scene==='town'&&npcInit&&!P.lock)for(const n of NPCS)if((n.k==='merchant'||n.k==='thuthu'||n.k==='duoclao'||n.k==='danlao'||n.k==='smith')&&n.near<170){v=n.k;break}
-  setHid(btn,!v);if(v){const t=v==='thuthu'&&P.nd===2?'💬 Trò chuyện':v==='thuthu'?'📚 Mua Công Pháp':'';if(t)setTxt(btn.querySelector('b'),t)}if(v&&v!==vendor){vendor=v;btn.querySelector('b').textContent=v==='thuthu'?'📚 Mua Công Pháp':v==='duoclao'?'🌿 Dược Lão':v==='danlao'?'⚗️ Đan Lão':v==='smith'?'⚒️ Thợ Rèn':'🛒 Thương Nhân';if(!sh.hidden)open()}
+  setHid(btn,!v);if(v){const t=v==='thuthu'&&P.nd===2?'💬 Trò chuyện':v==='thuthu'?'📚 Mua Công Pháp':'';if(t)setTxt(btn.querySelector('b'),t)}if(v&&v!==vendor){vendor=v;btn.querySelector('b')._t=btn.querySelector('b').textContent=v==='thuthu'?P.nd===2?'💬 Trò chuyện':'📚 Mua Công Pháp':v==='duoclao'?'🌿 Dược Lão':v==='danlao'?'⚗️ Đan Lão':v==='smith'?'⚒️ Thợ Rèn':'🛒 Thương Nhân';if(!sh.hidden)open()}
   if(!v&&!sh.hidden)close()};
 })();
