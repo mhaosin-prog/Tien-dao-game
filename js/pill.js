@@ -19,7 +19,7 @@ const PILL_DEF=[
  ['kim-cang','Kim Cang Đan',0,'Chiến đấu',['Sát thương phải nhận','−30%'],10,0,'Kim cang hộ thể, giảm 30% sát thương phải nhận trong 10 giây.'],
  ['nguyen-linh','Nguyên Linh Đan',0,'Chiến đấu',['Thể Lực Phóng / Linh Khí công pháp','−50% / −25%'],90,0,'Nguyên linh sung mãn: trong 90 giây, Phóng tốn một nửa Thể Lực, công pháp tốn ít hơn 25% Linh Khí.'],
  ['thong-mach','Thông Mạch Đan',0,'Chiến đấu',['Hồi chiêu công pháp','nhanh +30%'],90,0,'Kinh mạch thông suốt: trong 90 giây, công pháp hồi chiêu nhanh hơn 30%, Thể Lực hồi nhanh hơn 30%.'],
- ['luyen-cot','Luyện Cốt Đan',0,'Luyện tập',['Tiến độ luyện tập','×3'],180,0,'Rèn gân luyện cốt: trong 180 giây, tiến độ luyện Tấn Công, Phòng Thủ, Tốc Độ nhanh gấp ba.'],
+ ['luyen-cot','Luyện Cốt Đan',0,'Luyện tập',['Tiến độ luyện tập','×3'],180,0,'Rèn gân luyện cốt: trong 180 giây, tiến độ Luyện Thể nhanh gấp ba.'],
  ['an-tuc','Ẩn Tức Đan',0,'Luyện tập',['Ẩn khí tức','120 giây'],120,0,'Thu liễm khí tức: trong 120 giây, yêu thú không chủ động tấn công (vẫn phản kích nếu bị đánh).'],
  ['trang-khi','Tráng Khí Đan',0,'Luyện tập',['Linh Khí tối đa','+40%'],180,0,'Khí hải mở rộng, Linh Khí tối đa +40% trong 180 giây.'],
  ['tinh-hoa','Tịnh Hóa Đan',0,'Tịnh hóa',['Đan độc','−40'],0,30,'Đan dược thanh lọc kinh mạch, đẩy tạp chất ra khỏi linh căn: giảm ngay 40 điểm đan độc. Bản thân không sinh đan độc.'],
@@ -92,7 +92,7 @@ function invN(id){const e=INV.find(i=>i.id===id);return e?e.n:0}
 // ===== cửa hàng Thương Nhân =====
 (function(){
  const sh=$('shop'),grid=$('shGrid'),btn=$('shopBtn');let mode='buy',sel=PILLS[0],q=1,vendor='merchant';
- const buyList=()=>vendor==='thuthu'?TPS.concat(cpFree()?KPS.concat(Object.keys(BDCP).map(k=>ITEMS['bd-'+k])):KPS.filter(it=>!it.def.grade),typeof PHU_BUY!=='undefined'?PHU_BUY:[]):vendor==='duoclao'?DL_HERBS.map(k=>ITEMS['duoc-'+k]).concat(DL_SEEDS):vendor==='danlao'?DL_LOS.concat(DL_BOOKS,DL_DPS):vendor==='smith'?SMITH_BUY:PILLS.filter(p=>!p.q2).concat(typeof PHU_MATS!=='undefined'?PHU_MATS:[],KPS.filter(it=>it.def.grade)),owned=it=>(it.dpOf&&dpN(it.dpOf)>=5)||(it.profBook&&(P.prof[it.profBook].on||invN(it.id)))||it.learn&&((it.id in P.tp.learned)||(it.id in P.kp.learned)||it.bd&&bdCo(it.k.slice(3))||invN(it.id)>0);
+ const buyList=()=>vendor==='thuthu'?TPS.concat(LT_SACH,cpFree()?KPS.concat(Object.keys(BDCP).map(k=>ITEMS['bd-'+k])):KPS.filter(it=>!it.def.grade),typeof PHU_BUY!=='undefined'?PHU_BUY:[]):vendor==='duoclao'?DL_HERBS.map(k=>ITEMS['duoc-'+k]).concat(DL_SEEDS):vendor==='danlao'?DL_LOS.concat(DL_BOOKS,DL_DPS):vendor==='smith'?SMITH_BUY:PILLS.filter(p=>!p.q2).concat(typeof PHU_MATS!=='undefined'?PHU_MATS:[],KPS.filter(it=>it.def.grade)),owned=it=>(it.dpOf&&dpN(it.dpOf)>=5)||(it.profBook&&(P.prof[it.profBook].on||invN(it.id)))||it.learn&&((it.id in P.tp.learned)||(it.id in P.kp.learned)||it.bd&&bdCo(it.k.slice(3))||it.ltb&&ltHoc(it.k)||invN(it.id)>0);
  const icon=it=>'<img class="it" src="'+withVer(it.icon)+'" alt="'+it.name+'" draggable="false">';
  const sellList=()=>INV.filter(i=>ITEMS[i.id].sell&&(vendor==='duoclao'?ITEMS[i.id].dl:vendor==='smith'?(ITEMS[i.id].cat==='yeu'||ITEMS[i.id].gear):!ITEMS[i.id].dl)).map(i=>ITEMS[i.id]);   // Thợ Rèn thu mua da, nanh yêu thú và trang bị   // Dược Lão thu mua dược liệu & hạt giống; Thương Nhân thu mua yêu liệu
  function render(){

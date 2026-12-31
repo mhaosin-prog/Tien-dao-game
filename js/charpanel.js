@@ -106,7 +106,7 @@ function syncWeapon(){P.weapon=null;{const it=EQUIP[2]&&ITEMS[EQUIP[2]];if(it&&i
   if(it.tdkhi){bookOpen('khi');return}
   if(it.dpv){openFragment(sel.id);closeInfo();return}
   if(it.phu&&PH_THROW[it.phu.k]){const id=sel.id;closeInfo();close();if(!phDang()||phDang().id!==id){if(phDang()){phThu('');PH_CD.t=0}if(usePhu(id))P.phc.slot=-1}return}   // phù quăng: đóng nhẫn, niệm rồi cầm trong tay
-  if(it.use){if(it.lo||it.forge||it.phuan||it.tranb?takeOutFurnace(sel.id):it.kdt?kdLearn(sel.id):it.pdt?pdLearn(sel.id):it.trdo?trLearn(sel.id):it.profBook?learnProf(sel.id):it.bd?learnBD(sel.id):it.learn?(it.kp?learnKP(sel.id):learnTP(sel.id)):usePill(sel.id)){invTake(sel.id,1);closeInfo();renderBag()}return}
+  if(it.use){if(it.lo||it.forge||it.phuan||it.tranb?takeOutFurnace(sel.id):it.kdt?kdLearn(sel.id):it.pdt?pdLearn(sel.id):it.trdo?trLearn(sel.id):it.profBook?learnProf(sel.id):it.ltb?learnLT(sel.id):it.bd?learnBD(sel.id):it.learn?(it.kp?learnKP(sel.id):learnTP(sel.id)):usePill(sel.id)){invTake(sel.id,1);closeInfo();renderBag()}return}
   if(sel.from==='bag'){
    if(it.gear&&GSETS.find(s=>s.k===it.gear.set).tc&&P.lv<13){toast('Trúc Cơ Kỳ mới mặc nổi '+it.name.split(' ·')[0]);return}
    if(it.gear&&it.gear.set==='phk'&&P.lv<4){toast('Luyện Khí Tầng 4 mới ngự nổi pháp khí');return}
@@ -142,7 +142,7 @@ function syncWeapon(){P.weapon=null;{const it=EQUIP[2]&&ITEMS[EQUIP[2]];if(it&&i
  // bảng chỉ số bên trái; phần cộng thêm từ trang bị hiện màu xanh
  function renderStats(){
   const S=ST,n=v=>String(Math.round(v*10)/10).replace('.',','),plus=(v,u='')=>v?'<em>(+'+n(v)+u+')</em>':'';
-  const tr=k=>P.lv>=1&&P.lv<=LV_MAX?' <small>luyện '+P.tr[k][P.lv]+'/'+trCap(k,P.lv)+'</small>':'';   // tiến độ luyện tầng hiện tại
+  const tr=k=>P.lv>=1?' <small>luyện thể +'+ltCs({atk:'tay',def:'lung',spd:'chan'}[k])+'</small>':'';   // tiến độ luyện tầng hiện tại
   const rows=[['❤️','Sinh Lực',Math.ceil(P.hp)+'/'+S.hp],['💧','Linh Khí',S.mp>0?Math.floor(P.mp)+'/'+S.mp:'—'],['🛡️','Phòng Thủ'+tr('def'),S.def+(khCo()?' <em class="dp">(khiên '+Math.round(khTl()*100)+'% Linh Khí = '+khMax().toLocaleString('vi-VN')+')</em>':P.lv>=1?' <em class="dp">(−'+defPct(S.def)+'%)</em>':'')],
    ['⚔️','Tấn Công'+tr('atk'),S.atkT+plus(S.watk)],['💨','Tốc Độ'+tr('spd'),S.spd],['🎯','Tỷ Lệ CM',n(S.crT)+'%'+plus(S.wcr,'%')],['💥','Sát Thương CM',S.cd+'%'],['👁️','Linh Hồn',S.soul],['🧠','Ngộ Tính',P.ngo==null?'—':NGO[P.ngo]],['⏳','Tuổi / Thọ Nguyên',Math.floor(P.age)+' / '+lifeMax()],['🛡️','Kháng Hiệu Ứng',(S.res||0)+'%'],['☠️','Đan Độc',Math.round(P.tox||0)+' / 100'+(P.tox>=20?' <em class="dp">(tu luyện ×'+toxCult().toFixed(2).replace('.',',')+')</em>':'')]];
   const h=rows.map(r=>r.join('|')).join('#');if(h===lastStats)return;lastStats=h;
@@ -157,7 +157,7 @@ function syncWeapon(){P.weapon=null;{const it=EQUIP[2]&&ITEMS[EQUIP[2]];if(it&&i
  document.body.appendChild(stFull);
  $('stFullX').addEventListener('click',()=>{stFull.hidden=true});stFull.addEventListener('pointerdown',e=>{if(e.target===stFull)stFull.hidden=true});
  function close(){if(cp.hidden)return;closeInfo();stFull.hidden=true;cp.hidden=true;cancelAnimationFrame(anim)}
- tapBtn($('charBtn'),()=>open());tapBtn($('nhanBtn'),()=>open('bag'));tapBtn($('theBtn'),()=>{if(started)toast('Luyện Thể đang được biên soạn, sẽ mở sau')});
+ tapBtn($('charBtn'),()=>open());tapBtn($('nhanBtn'),()=>open('bag'));tapBtn($('theBtn'),()=>ltMo());
  $('cpClose').addEventListener('click',close);
  $('iClose').addEventListener('click',closeInfo);$('iX').addEventListener('click',closeInfo);
  $('iAct').addEventListener('click',doAct);

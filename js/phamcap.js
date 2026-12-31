@@ -11,7 +11,7 @@ const pqId=(id,q)=>id+PQ_SUF[q];
 P.tox=0;P.perm={hp:0,mp:0,atk:0,def:0,spd:0,res:0,soul:0};P.pmUsed={};
 const toxCult=()=>{const t=P.tox||0;return t<20?1:Math.max(.5,1-(t-20)/160)};
 const toxEff=()=>Math.max(.5,1-(P.tox||0)/200);
-const pillTox=(it)=>it.k==='tinh-hoa'||it.k==='thanh-doc'?0:PQ_TOX[it.pq==null?1:it.pq]*(it.q2?2:1);   // Nhị Phẩm dược lực mạnh, đan độc gấp đôi
+const pillTox=(it)=>it.k==='tinh-hoa'||it.k==='thanh-doc'?0:PQ_TOX[it.pq==null?1:it.pq]*(it.q2?2:1)*(typeof ltTuy==='function'&&ltTuy('tang')?.7:1);   // Nhị Phẩm dược lực mạnh, đan độc gấp đôi
 for(const base of PILLS){base.pq=1;base.sub=base.sub.concat([['Phẩm chất','Trung Phẩm'],['Đan độc','+'+pillTox(base)]]);
  for(const q of [0,2,3]){const v=Object.assign({},base,{id:pqId(base.id,q),pq:q,base:base.id,name:base.name+' · '+PQ_N[q],
    price:Math.round(base.price*PQ_SELL[q]),sell:Math.round(base.sell*PQ_SELL[q]),
@@ -38,6 +38,6 @@ const PERM_K=[['hp','Sinh Lực'],['mp','Linh Khí'],['atk','Tấn Công'],['def
 // chỉ số vĩnh viễn + Kháng Hiệu Ứng (giảm thời gian choáng, khựng, làm chậm, đóng băng… lên người chơi, tối đa 75%)
 {const _bm=buffMod;buffMod=function(s){_bm(s);const m=P.perm||{};
  for(const k in s.pc)s.pc[k]+=m[k]||0;if(m.spd)s.spd=Math.round(s.spd*(1+m.spd));
- s.res=Math.min(75,(P.lv>0?2+P.lv:0)+Math.round((m.res||0)*100))}}
-const ccMul=()=>1-Math.min(75,ST.res||0)/100;
+ s.res=Math.min(75,(s.res||0)+(P.lv>0?2+P.lv:0)+Math.round((m.res||0)*100))}}
+const ccMul=()=>typeof ltCho==='function'&&ltCho()?0:1-Math.min(75,ST.res||0)/100;
 function toxTick(dt){if(!started||paused||!(P.tox>0))return;P.tox=Math.max(0,P.tox-dt*1.5/60*(typeof tpVM==='function'&&tpVM('thanh-tam')?2:1))}

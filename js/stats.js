@@ -20,11 +20,11 @@ function calcStats(){
  const L=Math.max(0,P.lv),W=P.weapon,k=SER[L]*(L>12?DC_F[P.dc|0]:1);
  const s=L>0?{hp:Math.round(200*k),mp:Math.round(200*k*rootMpMul()),def:Math.round(10*k),atk:Math.round(20*k),cr:L>12?14:CRP[phaseIdx(L)],cd:L>12?175:CDP[phaseIdx(L)]}
   :{hp:100,mp:0,def:0,atk:8,cr:5,cd:150};   // Phàm Nhân
- s.tAtk=sumA(P.tr.atk);s.tDef=sumA(P.tr.def);s.tSpd=sumA(P.tr.spd);
+ {const q=typeof ltCs==='function';s.tAtk=q?ltCs('tay'):0;s.tDef=q?ltCs('lung'):0;s.tSpd=q?ltCs('chan'):0;}   // Luyện Thể (luyen-the.js)
  s.atk+=s.tAtk;s.def+=s.tDef;s.spd=100+s.tSpd;
  s.soul=L>0?SOUL_LK[Math.min(16,L)-1]:5;   // Linh Hồn tăng theo tu vi, nhảy mạnh khi qua kỳ; đạt 50 (Luyện Khí Hậu Kỳ) mới luyện đan được
  s.pc={hp:0,mp:0,atk:0,def:0,soul:0};s.age=0;   // mọi nguồn % gom vào đây, cộng với nhau rồi mới nhân một lần ở pcApply
- s.watk=W?W.atk:0;s.wcr=W?(W.cr||0):0;s.atkT=s.atk+s.watk;s.crT=s.cr+s.wcr;if(typeof buffMod==='function')buffMod(s);if(typeof elemMod==='function')elemMod(s);if(typeof tpMod==='function')tpMod(s);return pcApply(s);
+ s.watk=W?W.atk:0;s.wcr=W?(W.cr||0):0;s.atkT=s.atk+s.watk;s.crT=s.cr+s.wcr;if(typeof ltMod==='function')ltMod(s);if(typeof buffMod==='function')buffMod(s);if(typeof elemMod==='function')elemMod(s);if(typeof tpMod==='function')tpMod(s);return pcApply(s);
 }
 function pcApply(s){for(const k in s.pc)if(s.pc[k])s[k]=Math.round(s[k]*Math.max(.2,1+s.pc[k]));if(s.pc.atk)s.atkT=Math.round(s.atkT*Math.max(.2,1+s.pc.atk));if(P.weak>0)for(const k of ['hp','mp','atk','atkT','def'])s[k]=Math.round(s[k]*.5);if(s.age){const m=1-s.age;for(const k of ['atk','atkT','def','spd'])s[k]=Math.round(s[k]*m)}return s}
 let ST=calcStats();
@@ -33,15 +33,9 @@ const SOUL_ALC=50;   // linh hồn tối thiểu để luyện đan
 function refreshStats(){ST=calcStats();P.hp=Math.min(P.hp,ST.hp);P.mp=Math.min(P.mp||0,ST.mp)}
 const mpRate=()=>ST.mp>0?(BUFF['quy-nguyen']?4:1)*(P.med?MP_MED:MP_IDLE)*rootMult()*(typeof tpMpMul==='function'?tpMpMul():1)*(typeof kmF==='function'?1+kmF('aduy')/100:1):0;
 // ===== luyện tập =====
-function trainGain(k){
- if(!P.root||P.lv<1)return;
- const L=P.lv,cap=trCap(k,L),b=P.tr[k];if(!(b[L]<cap))return;
- const u=Math.min(k==='spd'?1:TR_UNIT(L),cap-b[L]);b[L]+=u;refreshStats();
- floats.push({x:P.x,y:P.y-150,t:.9,s:'+'+u+' '+TR_NAME[k],c:'#9fe8a0'});
- if(b[L]>=cap)toast(TR_NAME[k]+' đã đạt trần luyện Tầng '+L+'. Đột phá để luyện tiếp.');
-}
-function trainHit(){if(typeof tpOn==='function')tpOn('liet-huyet','hit',3);if(P.lv>=1&&(P.trc.hit+=trMul())>=HIT_PER){P.trc.hit=0;trainGain('atk')}}
-function trainHurt(){if(typeof tpOn==='function')tpOn('thiet-cot','hurt',6);if(P.lv>=1&&(P.trc.hurt+=trMul())>=HURT_PER){P.trc.hurt=0;trainGain('def')}}
+function trainGain(){}   // cách luyện cũ (trước v18.4), nay là Luyện Thể
+function trainHit(){if(typeof tpOn==='function')tpOn('liet-huyet','hit',3);if(P.lv>=1)ltRen('tay',1)}
+function trainHurt(){if(typeof tpOn==='function')tpOn('thiet-cot','hurt',6);if(P.lv>=1)ltRen('lung',4)}
 // sát thương một đòn = Tấn Công × hệ số đòn; có thể chí mạng (× Sát Thương CM)
 function rollDmg(mul,noWeapon){
  let d=(noWeapon?ST.atk:ST.atkT)*mul*(typeof tpDmgMul==='function'?tpDmgMul():1);const crit=Math.random()*100<ST.crT+(P._lbCr||0);P._lbCr=0;if(crit)d*=ST.cd/100;
@@ -54,13 +48,13 @@ const takeDmg=(d,A)=>Math.max(1,Math.round(d*(P.hgG?.5:1)*(PBS&&PBS.k==='guong'?
 const defPct=D=>{const L=Math.max(1,P.lv);return Math.round((1-defMul(23*SER[L]*YT_CA[L],D))*100)};   // % giảm trước yêu thú cùng tầng (hiện trong bảng)   // phòng thủ giảm sát thương nhận vào
 function updateStats(dt){
  if(ST.mp>0)P.mp=Math.min(ST.mp,(P.mp||0)+mpRate()*dt);
- if(P.moving&&P.run&&P.lv>=1){P.trc.run+=dt*trMul();tpOn('phong-hanh','run',dt);if(P.trc.run>=RUN_PER){P.trc.run-=RUN_PER;trainGain('spd')}}else P.trc.run=0;   // phải chạy liên tục mới luyện Tốc Độ
+ if(P.moving&&P.run&&P.lv>=1){tpOn('phong-hanh','run',dt);ltRen('chan',4*dt)}
  // thanh thể lực dưới chân: hiện khi đang tiêu hao hoặc đang hồi, ẩn khoảng 1 giây sau khi đầy
  if(P.sp<spMax()-.5||P.spd>0)P.spH=1;else if(P.spH>0)P.spH-=dt;
  const want=P.spH>0&&!P.lock?1:0;P.spA+=(want-P.spA)*Math.min(1,dt*(want?10:5));
 }
 // ===== vẽ =====
-const spMax=()=>100+15*Math.max(0,Math.min(12,P.lv));   // Thể Lực: Phàm Nhân 100, mỗi tầng +15, tầng 12 là 280
+const spMax=()=>100+15*Math.max(0,Math.min(12,P.lv))+(typeof ltCs==='function'&&P.lv<13?ltCs('bung'):0);   // Thể Lực: Phàm Nhân 100, mỗi tầng +15, tầng 12 là 280
 const spSeg=i=>Math.max(0,Math.min(1,(P.sp-25*i)/25));   // mức đầy của đoạn thể lực thứ i (mỗi đoạn = 25 = 1 lần Phóng)
 const spCol=f=>P.tired?'#8a7a45':f<1?'#c9a93e':'#f2cf4a';
 // ảnh đại diện; khung trạng thái góc trên trái vẽ ở giao-dien.js
