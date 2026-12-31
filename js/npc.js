@@ -55,8 +55,9 @@ function updateNPC(dt){
  if(scene!=='town'||!townImg.naturalWidth)return;if(!npcInit)initNPC();
  for(const n of NPCS){n.t+=dt;
   if(!n.walk){n.near=npcAn(n)?1e9:Math.hypot(P.x-n.x,P.y-n.y);continue}
-  if(n.wait>0){n.wait-=dt;n.mv=0;if(n.wait<=0){const w=NPC_WP[(Math.random()*NPC_WP.length)|0];n.path=npcPath(n.x,n.y,w[0]*TSC,w[1]*TSC);n.pi=0;if(!n.path)n.wait=1}continue}
-  if(!n.path||n.pi>=n.path.length){n.path=null;n.wait=1.5+Math.random()*4;n.dir='down';continue}
+  if(n.wait>0){n.wait-=dt;n.mv=0;dtDung(n,dt);if(n.wait<=0){const q=Math.random()<.35&&NPCS.find(o=>o.walk&&o!==n&&!o.mv&&!(o.tn>0)&&!(n.tn>0)),w=q?[q.x/TSC+(n.x<q.x?-26:26),q.y/TSC]:NPC_WP[(Math.random()*NPC_WP.length)|0];n.path=npcPath(n.x,n.y,w[0]*TSC,w[1]*TSC);n.pi=0;if(!n.path)n.wait=1}continue}
+  if(!n.path||n.pi>=n.path.length){n.path=null;n.wait=8+Math.random()*10;n.dir='down';n.nh=2+Math.random()*3;dtGap(n);continue}
+  if(n.tn>0)n.tn-=dt;else{dtGap(n);if(!n.path)continue}
   // nhìn xa nhất thấy thẳng trên đường đi cho dáng đi tự nhiên
   let j=Math.min(n.path.length-1,n.pi+24);while(j>n.pi&&!npcLos(n.x,n.y,n.path[j][0],n.path[j][1]))j--;
   const [tx,ty]=n.path[j],dx=tx-n.x,dy=ty-n.y,d=Math.hypot(dx,dy);
@@ -69,17 +70,25 @@ function updateNPC(dt){
 }
 // Nhân vật đi theo cốt truyện: ai chưa được nhắc tới trong truyện thì chưa có mặt ở trấn. Nhân vật cũ và nhân vật đã bấm Bỏ qua thì thấy đủ.
 const npcAn=n=>!n.walk&&!!P.ctr&&(n.k==='smith'?P.nd<23:n.k==='duoclao'?P.nd<29:n.k!=='thuthu');
+// ===== dân trấn lúc dừng chân: đứng thở, chớp mắt, ngó quanh, gặp nhau thì đứng lại nói vài câu =====
+const DT_CH={'vill1vill2':[['Hôm nay rau tươi ghê!','Mua mớ về cho chị nhà nhé?'],['Củi khô đây, cô lấy không?','Để trước cửa giúp tôi!'],['Bánh hôm qua ngon lắm!','Thật không? Mai tôi làm nữa.']],'vill1vill3':[['Cậu Văn lại làm thơ à?','Suỵt, sắp ra câu cuối rồi!'],['Chữ này đọc là gì thế cậu?','Là chữ Tùng, cây tùng ấy.'],['Gánh củi có mỏi không huynh?','Quen rồi, quen rồi!']],'vill2vill3':[['Thư sinh mà gầy quá!','Tại hạ ăn chữ là đủ no.'],['Cậu Văn ăn củ cải không?','Đa tạ Tô Nương!'],['Quạt đẹp thế, ai vẽ đấy?','Tại hạ… tự vẽ.']]};
+const dtNoi=n=>typeof nmDang!=='undefined'&&nmDang===n&&!!ND.noi;
+function dtGap(n){if(n.tn>0)return;const q=NPCS.find(o=>o.walk&&o!==n&&o!==(typeof nmDang==='undefined'?null:nmDang)&&!(o.tn>0)&&Math.hypot(o.x-n.x,o.y-n.y)<100&&npcLos(n.x,n.y,o.x,o.y));if(!q)return;const [a,b]=n.k<q.k?[n,q]:[q,n],L=DT_CH[a.k+b.k],c=L[Math.random()*L.length|0];
+ for(const [o,k] of [[a,0],[b,1]]){o.path=null;o.mv=0;o.wait=7.4+Math.random()*3;o.tn=45;o.doi=o===a?b:a;o.bb=c[k];o.bt=k?-3.2:0;o.ch=7}}
+function dtDung(n,dt){if(n.tn>0)n.tn-=dt;if(n.ch>0){n.ch-=dt;n.bt+=dt;const dx=n.doi.x-n.x,dy=n.doi.y-n.y;n.dir=Math.abs(dx)>Math.abs(dy)*.7?dx>0?'right':'left':dy>0?'down':'up';if(n.ch<=0)n.dir='down';return}
+ if((n.nh=(n.nh||2)-dt)<=0){n.nh=1.6+Math.random()*3.2;const r=Math.random();n.dir=r<.6?'down':r<.8?'left':'right'}}
+function drawDtNoi(){if(scene!=='town'||!npcInit)return;for(const n of NPCS){if(!(n.ch>0)||n.mv||n.bt<0||n.bt>3||n.near>900)continue;ctx.font='13px system-ui';ctx.textAlign='center';const w=ctx.measureText(n.bb).width+18,y=n.y-SH-(n.near<=360?64:22);ctx.globalAlpha=Math.min(1,n.bt*5,(3-n.bt)*4);ctx.fillStyle='rgba(255,250,236,.95)';ctx.strokeStyle='#8a6a3a';ctx.lineWidth=1.6;ctx.beginPath();ctx.roundRect(n.x-w/2,y-14,w,25,9);ctx.fill();ctx.stroke();ctx.beginPath();ctx.moveTo(n.x-5,y+11);ctx.lineTo(n.x,y+18);ctx.lineTo(n.x+5,y+11);ctx.fill();ctx.fillStyle='#3a2a18';ctx.fillText(n.bb,n.x,y+3)}ctx.globalAlpha=1}
 function npcVisible(){
  if(scene!=='town'||!npcInit)return [];
  return NPCS.filter(n=>!npcAn(n)&&n.x>VIEW.x0-120&&n.x<VIEW.x1+120&&n.y>VIEW.y0-20&&n.y<VIEW.y1+160);
 }
 function drawNPC(n){
  const img=NPC_IMG[n.k];if(!img.complete)return;
- const cw=NPC_SHEET[n.k],row=n.dir==='down'?0:n.dir==='up'?1:2,f=Math.floor(n.t*(n.mv?7:n.fps||1.5))%4;
+ const yen=n.walk&&!n.mv,cw=NPC_SHEET[n.k],row=n.dir==='down'?yen?3:0:n.dir==='up'?1:2,f=yen?row<3?1:dtNoi(n)?[0,2,3,2][Math.floor(n.t*7)%4]:n.t%3.7<.13?1:0:Math.floor(n.t*(n.mv?7:n.fps||1.5))%4;
  const ch=NPC_H[n.k]||280,dh=SH*ch/280,dw=SH*cw/280,flip=n.dir==='left';
  ctx.save();ctx.translate(n.x,n.y);
  ctx.fillStyle='rgba(0,0,0,.3)';ctx.beginPath();ctx.ellipse(0,-2,26,7,0,0,7);ctx.fill();
- if(flip)ctx.scale(-1,1);
+ if(flip)ctx.scale(-1,1);if(yen){const k=Math.sin(n.t*2.3)*.008;ctx.scale(1-k*.6,1+k)}   // đứng yên thì nhịp thở khẽ
  ctx.drawImage(img,f*cw,row*ch,cw,ch,-dw/2,-dh,dw,dh);
  ctx.restore();
 }
