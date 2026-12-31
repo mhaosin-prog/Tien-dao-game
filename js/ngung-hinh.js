@@ -103,4 +103,4 @@ function hvVeKhe(r,truoc){if(!truoc&&kheIm.complete&&kheIm.naturalWidth){const u
  ctx.restore()}
 {const _=visObjs;visObjs=function(){const o=_();if(!SG)for(const r of HVR){o.push({y:r.y-1,f:()=>hvVeKhe(r,0)});o.push({y:r.y+1,f:()=>hvVeKhe(r,1)})}return o}}
 // lúc thân đã khuất sau khe thì thanh máu trên đầu cũng khuất theo
-function hvKhuat(){const S=P.hvS;return !SG&&(P.hvb&&P.hvT<.45||!!S&&(S.k==='vao'?S.t>HV_MO+HV_DI*.62:S.t<.26))}
+function hvKhuat(){const S=P.hvS;return !SG&&(typeof ltDung_==='function'&&!!LTT||P.hvb&&P.hvT<.45||!!S&&(S.k==='vao'?S.t>HV_MO+HV_DI*.62:S.t<.26))}
