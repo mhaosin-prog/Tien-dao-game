@@ -79,7 +79,7 @@ const nmB=document.createElement('button');nmB.id='nmBtn';nmB.hidden=true;nmB.in
 tapBtn(nmB,()=>{if(nmGan)nmNoi(nmGan.k)});
 {const _=updateNPC;updateNPC=function(dt){if(scene==='town'&&npcInit)for(const n of NPCS)if(n.walk){n.near=Math.hypot(P.x-n.x,P.y-n.y);if(n===nmDang||(n.near<120&&!P.moving&&!(n.ch>0))){n.wait=Math.max(n.wait||0,.5);n.path=null}}_(dt);
  let g=null;if(scene==='town'&&npcInit&&started&&!SG&&!DU&&!P.lock&&!P.fly&&!FD.to&&P.ko<=0&&P.nd>=20)for(const n of NPCS)if(!npcAn(n)&&NM_NG[n.k]&&n.near<(n.walk?130:170)&&!ndGoi(n.k)&&(!g||n.near<g.near))g=n;
- if(scene==='town'&&npcInit)for(const n of NPCS){if(n.near<170&&!npcAn(n)&&NM_NG[n.k]&&!nmKho(n.k).g)nmKho(n.k).g=1;if(n.walk&&n.near<130&&n.wait>0&&!n.mv&&!(n.ch>0&&n!==nmDang)){const dx=P.x-n.x,dy=P.y-n.y;n.dir=Math.abs(dx)>Math.abs(dy)*1.2?(dx>0?'right':'left'):dy>0?'down':'up'}}
+ if(scene==='town'&&npcInit)for(const n of NPCS){if(n.near<170&&!npcAn(n)&&NM_NG[n.k]&&!nmKho(n.k).g)nmKho(n.k).g=1;if(n.walk&&n.near<130&&n.wait>0&&!n.mv&&!(n.ch>0&&n!==nmDang)&&!n.vi){const dx=P.x-n.x,dy=P.y-n.y;n.dir=Math.abs(dx)>Math.abs(dy)*1.2?(dx>0?'right':'left'):dy>0?'down':'up'}}
  nmGan=g}}
 {const _=updateMinimap;updateMinimap=function(dt){_(dt);if(scene!=='town')nmGan=null;const g=nmGan;setHid(nmB,!g||P.lock);if(g){const x=nmXong(g.k);setTxt(nmB.firstChild,'💬 '+(g.walk?g.n:'Trò chuyện')+(x?' · mai':''));setCls(nmB,'xong',x)}}}
 // ===== tên và thiện cảm trên đầu =====
