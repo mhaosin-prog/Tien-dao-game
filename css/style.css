@@ -995,3 +995,4 @@ body:not(.playing) #qsBar,body.rootlock #qsBar{display:none}
 :is(#tpPick,#bdPick) .tpnut{display:flex;flex-direction:column;gap:5px;flex:none}:is(#tpPick,#bdPick) small.cy{color:#d8b8ff}
 #cpCong .cgleft{gap:1px;justify-content:space-evenly}#cpCong .cgleft .cgbig{width:62px;height:62px;flex:none}#cpCong .cgleft .cgt{margin:0;line-height:1.15}#cpCong .cgleft .cgt2{margin-top:2px}#cpCong .cgleft .cgnote{line-height:1.2}#cpCong .cgleft .cgeq{gap:2px}#cpCong .cgleft .cgeq .cgslot{width:38px;height:38px}
 #cp:not(.nhan) .cpt[data-tab=bag],#cp.nhan .cpt:not([data-tab=bag]){display:none}#cp.nhan .cpt[data-tab=bag]{pointer-events:none}
+.acts .ks.nhip{animation:none;box-shadow:0 0 0 4px #fff,0 0 22px 10px #ffb52e;filter:brightness(1.5)}

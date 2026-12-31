@@ -2,10 +2,10 @@
 // Treo càng lâu càng mạnh: đủ HG_TU giây được +30%. Hệ của chiêu là hệ đang Nhập Thể lúc tung; đang Dung Linh thì hai hệ cùng ra, ×1,2; không Nhập Thể thì khí trắng, còn 500/700.
 // Tổng một lần tung (Nhập Môn, trúng đủ): 700% Tấn Công khi Nhập Thể, 500% khí trắng, 840% khi Dung Linh. Sách rơi từ yêu thú đã phản tổ, lĩnh ngộ tốn 3 Tổ Huyết.
 const HG_TU=3,HG_TREO={'bang-son':5,'truong-ha':10,'xa-nhat':10,'bach-quyen':5,'doan-khong':5,'ba-vuong':5},HG_TRANG=5/7,HG_DL=1.2,HG_HUYET=3,HG_LV=14,HG_TAM=560;
-const HG_M={'bang-son':'bs','truong-ha':'th','xa-nhat':'xn','bach-quyen':'bq','doan-khong':'dk','ba-vuong':'bv','bat-hoang':'bh','that-tinh':'tt','long-du':'ld'},HG_R={'bang-son':240,'truong-ha':210,'xa-nhat':200,'bach-quyen':170,'doan-khong':170,'ba-vuong':170},HG2={'bach-quyen':1,'doan-khong':1,'ba-vuong':1};
+const HG_M={'bang-son':'bs','truong-ha':'th','xa-nhat':'xn','bach-quyen':'bq','doan-khong':'dk','ba-vuong':'bv','bat-hoang':'bh','that-tinh':'tt','long-du':'ld','hoi-trieu':'vn','truy-anh':'ta','bat-cuc':'bc'},HG_R={'bang-son':240,'truong-ha':210,'xa-nhat':200,'bach-quyen':170,'doan-khong':170,'ba-vuong':170},HG2={'bach-quyen':1,'doan-khong':1,'ba-vuong':1};
 const HGI={},hgI=(k,el)=>{const n='hg-'+HG_M[k]+'-'+(el||'trang');return HGI[n]||(HGI[n]=tuSan(loadImg('fx/'+n+'.webp')))};
 const HG_C={kim:'#ffd24a',moc:'#7fe07a',thuy:'#4aa8ff',hoa:'#ff7a2a',tho:'#e8a04a',bang:'#9fe8ff',loi:'#b46eff',quang:'#ffeca0',am:'#8a4aff',trang:'#e8f0ff'};
-const HT={'bat-hoang':4,'that-tinh':7,'long-du':4};   // Trung Phẩm: số thức, xem huyen-giai3.js
+const HT={'bat-hoang':4,'that-tinh':7,'long-du':4,'hoi-trieu':6,'truy-anh':6,'bat-cuc':3};   // Trung Phẩm: số thức, xem huyen-giai3.js
 const hgHat=el=>!el?'quang':el==='loi'?'dien':NV[el]&&NV[el].h||'quang';
 let HGS=null,HGA=0,HGX=false;P.hgL=0;   // HGS: chiêu đang treo {k,i,t,tu,x,y,h,ph}; P.hgL: đang ở trên không, khóa đi lại và ra đòn
 const hgE=()=>{if(HGS&&HGS.E0)return HGS.E0;const n=NH&&NH.t>=NT_LE?NH:null;return [n?n.k:'',n&&n.k2||'']},hgMp=()=>Math.round(nhMp()*3),hgGiu=()=>Math.round(nhMp()*.8);
