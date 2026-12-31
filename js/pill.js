@@ -100,7 +100,7 @@ function invN(id){const e=INV.find(i=>i.id===id);return e?e.n:0}
   document.querySelectorAll('#shop .shtab').forEach(b=>b.classList.toggle('on',b.dataset.m===mode));
   const list=mode==='buy'?buyList():sellList();
   document.querySelectorAll('#shop .shtab').forEach(b=>b.hidden=vendor==='thuthu'||vendor==='danlao');
-  {const t=document.querySelector('#shop .shtab[data-m=sell]');setTxt(t,vendor==='duoclao'?'Bán Dược Liệu':vendor==='smith'?'Bán Yêu Liệu & Trang Bị':'Bán Yêu Liệu')}$('shop').querySelector('.sht').textContent=vendor==='thuthu'?'📚 Lão Thủ Thư · Tâm Pháp & Công Pháp':vendor==='duoclao'?'🌿 Dược Lão · Bách Thảo Đường':vendor==='danlao'?'⚗️ Đan Lão · Đan Lò & Đan Dược':vendor==='smith'?'⚒️ Thợ Rèn · Binh Khí & Giáp Trụ':'🧓 Thương Nhân';
+  {const t=document.querySelector('#shop .shtab[data-m=sell]');setTxt(t,vendor==='duoclao'?'Bán Dược Liệu':vendor==='smith'?'Bán Yêu Liệu & Trang Bị':'Bán Yêu Liệu')}$('shop').querySelector('.sht').textContent=vendor==='thuthu'?'📚 Lão Thủ Thư · Tâm Pháp & Công Pháp':vendor==='duoclao'?'🌿 Dược Lão · Bách Thảo Đường':vendor==='danlao'?'⚗️ Đan Lão · Đan Lò & Đan Dược':vendor==='smith'?'⚒️ Thợ Rèn · Binh Khí & Giáp Trụ':'🧓 Thương Nhân';if(NM_NG[vendor]&&nmGiam(vendor))$('shop').querySelector('.sht').textContent+=' · bớt '+nmGiam(vendor)*100+'%';
   
   if(!list.includes(sel))sel=list[0]||null;
   grid.innerHTML=list.length?'':(vendor==='duoclao'?'<div class="shempty">Chưa có dược liệu hay hạt giống để bán.<br>Hái dược liệu ở Hoang Dã hoặc trồng ở ruộng Gia Viên.</div>':'<div class="shempty">Chưa có yêu liệu để bán.<br>Giết yêu thú ở Hoang Dã để nhặt yêu liệu.</div>');

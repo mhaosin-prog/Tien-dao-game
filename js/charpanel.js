@@ -123,7 +123,7 @@ function syncWeapon(){P.weapon=null;{const it=EQUIP[2]&&ITEMS[EQUIP[2]];if(it&&i
  function addItem(id,at){const e=INV.find(i=>i.id===id);if(e)e.n++;else if(at!=null&&at<=INV.length)INV.splice(at,0,{id,n:1});else INV.push({id,n:1})}
  function show(t){tab=t;closeInfo();
   document.querySelectorAll('#cp .cpt').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));
-  $('cpChar').hidden=t!=='char';$('cpBag').hidden=t!=='bag';$('cpCong').hidden=t!=='cong';if(t==='cong')renderCong();$('cpTitle').hidden=t!=='title';if(t==='title'){renderTitles();return}
+  $('cpChar').hidden=t!=='char';$('cpBag').hidden=t!=='bag';$('cpCong').hidden=t!=='cong';if(t==='cong')renderCong();$('cpTitle').hidden=t!=='title';if($('cpNmach'))$('cpNmach').hidden=t!=='nmach';if(t==='title'){renderTitles();return}if(t==='nmach'){nmVe();return}
   if(t==='bag'){renderBag();grid.scrollTop=0}else{renderEquip();renderHead();renderStats()}
  }
  function open(t){t=t==='bag'?'bag':'char';
@@ -165,7 +165,7 @@ function syncWeapon(){P.weapon=null;{const it=EQUIP[2]&&ITEMS[EQUIP[2]];if(it&&i
  cp.addEventListener('pointerdown',e=>{if(e.target===cp)close()});   // chạm ra ngoài bảng để đóng
  document.querySelectorAll('#cp .cpt').forEach(b=>b.addEventListener('click',()=>show(b.dataset.tab)));
  addEventListener('keydown',e=>{if((e.key==='c'||e.key==='C')&&!e.repeat){cp.hidden?open():close()}else if((e.key==='b'||e.key==='B')&&!e.repeat&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){cp.hidden?open('bag'):close()}else if(e.key==='Escape'){if(!info.hidden)closeInfo();else close()}});
- window.charPanel={open,close,refresh:()=>{if(!cp.hidden){tab==='bag'?renderBag():renderEquip()}}};
+ window.charPanel={open,close,show,refresh:()=>{if(!cp.hidden){tab==='bag'?renderBag():renderEquip()}}};
 })();
 
 // ===== tab Công Pháp: 1 ô Tâm Pháp + 30 ô Công Pháp (hiện tất cả đang khoá, sẽ mở dần theo cảnh giới / công pháp học được) =====

@@ -83,19 +83,3 @@ function drawNPC(n){
  ctx.drawImage(img,f*cw,row*ch,cw,ch,-dw/2,-dh,dw,dh);
  ctx.restore();
 }
-// tên + lời thoại khi lại gần NPC đứng yên
-function drawNPCTags(){
- if(scene!=='town'||!npcInit)return;
- ctx.textAlign='center';
- for(const n of NPCS){if(n.walk||n.near>360)continue;
-  const a=Math.min(1,(360-n.near)/120);ctx.globalAlpha=a;
-  ctx.font='bold 17px system-ui';ctx.lineWidth=4;ctx.strokeStyle='rgba(0,0,0,.75)';ctx.fillStyle='#ffe2a0';
-  ctx.strokeText(n.n,n.x,n.y-SH-10);ctx.fillText(n.n,n.x,n.y-SH-10);
-  if(n.near<150){ctx.font='15px system-ui';const w=ctx.measureText(n.say).width+24,y=n.y-SH-58;
-   ctx.globalAlpha=Math.min(1,(150-n.near)/50);ctx.fillStyle='rgba(255,250,236,.95)';ctx.strokeStyle='#8a6a3a';ctx.lineWidth=2;
-   ctx.beginPath();ctx.roundRect?ctx.roundRect(n.x-w/2,y-17,w,32,10):ctx.rect(n.x-w/2,y-17,w,32);ctx.fill();ctx.stroke();
-   ctx.beginPath();ctx.moveTo(n.x-7,y+15);ctx.lineTo(n.x,y+24);ctx.lineTo(n.x+7,y+15);ctx.fill();
-   ctx.fillStyle='#3a2a18';ctx.fillText(n.say,n.x,y+5)}
- }
- ctx.globalAlpha=1;
-}

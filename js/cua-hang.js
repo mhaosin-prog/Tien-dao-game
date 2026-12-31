@@ -44,7 +44,7 @@ function chHang(v){const o=chKho(),key=o.k+'|'+(SAVE.made||0)+'|'+(P.root?P.root
 const chMoQT=()=>{const b=document.getElementById('admBtn');return !!b&&b.style.display!=='none'};
 const chCon=(v,it)=>{chHang(v);const n=CHB[v].N[it.id];return n===undefined?1/0:n===1/0?n:Math.max(0,n-(chKho().b[v+'|'+it.id]|0))};
 // Đan Lão bán đan đắt hơn Thương Nhân một phần tư; quặng chưa có giá bán thì lấy ba lần giá thu mua
-const chGia=(v,it)=>{const g=it.price||(it.price===undefined||it.sell>0?(it.sell||1)*3:0);return v==='danlao'&&it.pq!==undefined?Math.round(g*1.25):g};
+const chGia=(v,it)=>{const g=it.price||(it.price===undefined||it.sell>0?(it.sell||1)*3:0);const s=v==='danlao'&&it.pq!==undefined?Math.round(g*1.25):g,m=nmGiam(v);return s>0&&m?Math.max(1,Math.round(s*(1-m))):s};   // thiện cảm cao thì bớt giá (nhan-mach.js)
 function chMua(v,it,n){const o=chKho();if(CHB[v]&&CHB[v].N[it.id]<1/0)o.b[v+'|'+it.id]=(o.b[v+'|'+it.id]|0)+n;saveNow()}
 // quà: tâm pháp nhập môn (một lần) ở Lão Thủ Thư · hạt giống mỗi ngày ở Dược Lão
 const chTp=()=>TPS.filter(i=>i.grade==='Hoàng Giai Hạ Phẩm'&&!(i.id in P.tp.learned)&&!invN(i.id));
