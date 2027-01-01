@@ -40,7 +40,7 @@ function townOccItems(ents){
   for(const e of ents){const px=e.x/TSC,py=e.y/TSC;
    if(px+34<o.x0||px-34>o.x1||py<o.y0||py-SH/TSC>o.y1)continue;
    const b=o.bot[Math.max(0,Math.min(o.bot.length-1,((px-o.x0)/4)|0))];
-   if(b>py){key=Math.min(key,b*TSC);if(e===P)ghost=true}}
+   if(b>py){key=Math.min(key,b*TSC);if(e===P&&o.y1-o.y0>95)ghost=true}}
   if(key<1e9)out.push({y:key,f:()=>drawOcc(o)});
  }
  return {items:out,ghost};
