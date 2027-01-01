@@ -27,7 +27,7 @@ const GDP={};   // vệt máu của người chơi (không để trong P kẻo l
 const gdVet=(o,f,dt)=>{if(o.gdF===undefined||f>=o.gdV){o.gdV=f;o.gdC=.35}else if(f<o.gdF-.0005)o.gdC=.35;o.gdF=f;if(o.gdV>f&&(o.gdC-=dt)<=0)o.gdV=Math.max(f,o.gdV-dt*.6);return o.gdV};
 // ===== khung trạng thái: phần ít đổi (ảnh, khung, chữ, hạt) vẽ sẵn một tấm, chỉ vẽ lại khi có thay đổi =====
 let gdC1=null,gdK1='';
-function gdKhung(){const N=Math.ceil(spMax()/DASH_COST),tc=P.lv>12,hat=tc?'':[...Array(N)].map((_,i)=>Math.round(spSeg(i)*4)).join(''),tuoi=typeof lifeMax==='function'?Math.floor(P.age)+' / '+lifeMax():'',conl=typeof lifeLeft==='function'?lifeLeft():99,S=Math.max(2,DPR),K=[tc,realmName(),tuoi,conl<1?2:conl<5?1:0,hat,P.tired?1:0,Math.round((P.tox||0)/2),avImg.src.length,avImg.complete&&avImg.naturalWidth,GD_TT.naturalWidth,gdFv,S].join('|');
+function gdKhung(){const N=Math.ceil(spMax()/DASH_COST),tc=P.lv>12,hat=tc?'':[...Array(N)].map((_,i)=>Math.round(spSeg(i)*4)).join(''),tuoi=typeof lifeMax==='function'?Math.floor(P.age)+' / '+lifeMax():'',conl=typeof lifeLeft==='function'?lifeLeft():99,S=Math.max(2,DPR),K=[tc,realmName(),tuoi,conl<1?2:conl<5?1:0,hat,P.tired?1:0,Math.round((P.tox||0)/2),avImg.src.length+avImg.src.slice(-24),avImg.complete&&avImg.naturalWidth,GD_TT.naturalWidth,gdFv,S].join('|');
  if(K===gdK1)return gdC1;gdK1=K;const c=gdC1&&gdC1.width===Math.ceil(300*S)?gdC1:(gdC1=mkC(Math.ceil(300*S),Math.ceil(98*S))),g=c.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,c.width,c.height);g.setTransform(S,0,0,S,0,0);
  g.save();g.beginPath();g.arc(57,47,24.6,0,7);g.fillStyle='#1c4a48';g.fill();g.clip();if(avImg.complete&&avImg.naturalWidth)g.drawImage(avImg,32,22,50,50);g.restore();
  if(GD_TT.naturalWidth)g.drawImage(GD_TT,20,2,276,92);
