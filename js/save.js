@@ -126,7 +126,7 @@ const svSum=s=>{let h=5381;for(let i=0;i<s.length;i++)h=(h*33^s.charCodeAt(i))>>
 const svB64=u=>{let s='';for(const b of u)s+=String.fromCharCode(b);return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
 const svUn=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
 const svPipe=async(u,S)=>new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(S)).arrayBuffer());
-async function saveCode(d){d=JSON.parse(JSON.stringify(d));delete d.p.av;delete d.sid;const u=new TextEncoder().encode(JSON.stringify(d));
+async function saveCode(d){d=JSON.parse(JSON.stringify(d));delete d.p.av;delete d.sid;delete d.cl;const u=new TextEncoder().encode(JSON.stringify(d));
  const z=typeof CompressionStream==='function',b=(z?'z':'p')+svB64(z?await svPipe(u,new CompressionStream('deflate')):u);return 'TT1.'+b+'.'+svSum(b)}
 async function saveDecode(s){s=String(s).replace(/\s+/g,'');const m=/^TT1\.([zp])([\w-]+)\.([0-9a-z]+)$/.exec(s);if(!m||svSum(m[1]+m[2])!==m[3])throw Error('sai mã');
  let u=svUn(m[2]);if(m[1]==='z')u=await svPipe(u,new DecompressionStream('deflate'));const d=JSON.parse(new TextDecoder().decode(u));if(!saveClean(d))throw Error('sai dữ liệu');return d}
@@ -161,7 +161,7 @@ function saveShowImport(i){$('svT').textContent='📋 Dán mã sao lưu vào ô 
  $('svBk').onclick=()=>saveOpen(svMode);
  $('svOk').onclick=async()=>{let d;try{d=await saveDecode(t.value)}catch(_){toast('Mã không đúng hoặc bị thiếu. Hãy chép lại toàn bộ mã.');return}
   if(saveRead(i)){toast('Ô này vừa có người dùng, chọn ô khác');saveOpen('load');return}
-  d.sid='';try{localStorage.setItem(SK_(i),JSON.stringify(d))}catch(_){toast('Không ghi được vào bộ nhớ trình duyệt');return}
+  d.sid='';d.nk=Date.now();try{localStorage.setItem(SK_(i),JSON.stringify(d))}catch(_){toast('Không ghi được vào bộ nhớ trình duyệt');return}
   toast('Đã khôi phục '+d.p.name+' vào ô '+i);saveMenu();saveOpen('load')}}
 svP.addEventListener('click',e=>{if(e.target===svP||e.target.closest('#svX')){svP.hidden=true;return}
  const b=e.target.closest('button');if(!b)return;const D=b.dataset;
@@ -169,7 +169,7 @@ svP.addEventListener('click',e=>{if(e.target===svP||e.target.closest('#svX')){sv
  else if(D.new){SAVE.slot=+D.new;svP.hidden=true;uiNewName()}
  else if(D.imp)saveShowImport(+D.imp);
  else if(D.exp)saveShowCode(saveRead(+D.exp));
- else if(D.del){const i=+D.del;if(svDel!==i){svDel=i;saveRender();return}svDel=0;try{localStorage.removeItem(SK_(i));localStorage.removeItem(SK_(i)+'b')}catch(_){}if(svMode==='full')svMode='load';saveRender();saveMenu();toast('Đã xóa ô '+i)}});
+ else if(D.del){const i=+D.del;if(svDel!==i){svDel=i;saveRender();return}svDel=0;if(typeof clXoa==='function')clXoa(i,saveRead(i));try{localStorage.removeItem(SK_(i));localStorage.removeItem(SK_(i)+'b')}catch(_){}if(svMode==='full')svMode='load';saveRender();saveMenu();toast('Đã xóa ô '+i)}});
 // ===== menu chính và bảng Cài Đặt =====
 function saveMenu(){const L=[1,2,3].map(saveRead).filter(Boolean).sort((a,b)=>b.at-a.at),c=$('contBtn'),n=$('newBtn');
  c.hidden=false;c.classList.toggle('pri',!!L.length);n.classList.toggle('pri',!L.length);c.innerHTML=L.length?'Tiếp tục <small>'+svEsc(L[0].p.name)+'</small>':'Khôi phục từ mã sao lưu';

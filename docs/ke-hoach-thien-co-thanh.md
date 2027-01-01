@@ -40,3 +40,8 @@ Chốt ngày 01/01/2027.
 - [x] Đưa bảy người vào thiện cảm và bảng Nhân Mạch
 - [x] Nhiệm vụ ngắn dẫn tới thành khi lên Tầng 4 (v22.0, cuối chương năm, `js/chuong-bon.js`)
 - [x] Bản đồ nhỏ, bản đồ lớn, tên vùng
+
+## Tài khoản (v22.1)
+- [x] Đăng nhập Google, nhân vật lưu ở `luu/{uid}/{ô}`: `js/tai-khoan.js`, luật `tools/firebase-rules.json`
+- [ ] Chủ game bật Google trong Firebase và dán luật mới
+- [ ] Thử thật với hai máy
