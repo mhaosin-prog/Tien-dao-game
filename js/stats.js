@@ -31,7 +31,7 @@ let ST=calcStats();
 const SOUL_LK=[10,14,18,26,30,34,50,54,58,72,76,80,110,130,150,180];   // Luyện Khí tầng 1–12: Sơ · Trung · Hậu · Đỉnh Phong
 const SOUL_ALC=50;   // linh hồn tối thiểu để luyện đan
 function refreshStats(){ST=calcStats();P.hp=Math.min(P.hp,ST.hp);P.mp=Math.min(P.mp||0,ST.mp)}
-const mpRate=()=>ST.mp>0?(BUFF['quy-nguyen']?4:1)*(P.med?MP_MED:MP_IDLE)*rootMult()*(typeof tpMpMul==='function'?tpMpMul():1)*(typeof kmF==='function'?1+kmF('aduy')/100:1):0;
+let mpRate=()=>ST.mp>0?(BUFF['quy-nguyen']?4:1)*(P.med?MP_MED:MP_IDLE)*rootMult()*(typeof tpMpMul==='function'?tpMpMul():1)*(typeof kmF==='function'?1+kmF('aduy')/100:1):0;
 // ===== luyện tập =====
 function trainGain(){}   // cách luyện cũ (trước v18.4), nay là Luyện Thể
 function trainHit(){if(typeof tpOn==='function')tpOn('liet-huyet','hit',3);if(P.lv>=1)ltRen('tay',wType()==='thuong'?4.5:3)}   // thương ra đòn chậm hơn kiếm, quyền một phần ba nên mỗi đòn được nhiều điểm hơn

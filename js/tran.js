@@ -24,7 +24,7 @@ const trSc=(T,q,p,u)=>p<2?T[0][q]:T[1][q]*u**(p-2),trLvN=(q,p)=>p<2?'Luyện Kh�
 const TR_MP=[0,20,500,2000,8000,32000,125000,500000,2e6,8e6],TR_ST5=[0,1,3,7,15,32,70,150,320,700],TR_MT=[0,1,1.5,2,3,4,5,6,8,10],TR_PD=[0,1,4,12,40,120,400,1200,4000,12000];
 const TR_NT=[3,4,5,7],TR_HP={tu:.35,khon:1,sat:.5,hoi:.6,kim:1.8,vu:.6,loi:.5,bang:.55,du:.4},TR_ONC={tu:5,khon:10,sat:12,hoi:8,kim:12,vu:10,loi:12,bang:10,du:6},TR_S5={tu:1,khon:4,sat:5,hoi:3,kim:5,vu:4,loi:5,bang:4,du:2};
 const TR_HL=[[10,20,42,90],[400,540,720,960]],TR_BG=[[3,1.4],[2.6,1.7],[2.2,2],[1.8,2.5]],TR_LR=[650,780,920,1100],TR_LK=[.9,1.7];   // Hồi Xuân: Sinh Lực mỗi giây · Huyền Băng: [giây tới lúc đóng băng, giây đóng băng] · Dụ Yêu: tầm · Dẫn Lôi: hệ số chạm dây, tia trời
-const trHpM=(k,q,p)=>Math.round(TR_HP[k]*trSc(TR_B,q,p,TR_UP));
+const trHpM=(k,q,p)=>Math.round(TR_HP[k]*trSc(TR_B,q,p,TR_UP)*(p>1?3:1));
 const trHeal=(q,p)=>trSc(TR_HL,q,p,TR_UP),trLure=(q,p)=>Math.min(2600,TR_LR[q]+250*(p-1));
 const trVal=(k,q,p)=>k==='tu'?'Linh khí ×'+trNum(trQiM(q,p)):k==='sat'?trFm(trAtk(q,p))+' sát thương · '+TR_NT[q]+' mục tiêu':k==='hoi'?'Hồi '+trFm(trHeal(q,p))+' Sinh Lực mỗi giây':k==='vu'?'Mê hoặc trọn vẹn tới '+trLvN(q,p):k==='loi'?'Dây '+trFm(trAtk(q,p)*TR_LK[0])+' · tia trời '+trFm(trAtk(q,p)*TR_LK[1]):k==='bang'?'Đóng băng sau '+trNum(TR_BG[q][0])+' giây, giữ '+trNum(TR_BG[q][1])+' giây':k==='du'?'Dụ yêu thú trong tầm '+trLure(q,p):'Độ bền '+trFm(trHpM(k,q,p));
 const trCost=(k,p)=>({mp:TR_MP[p]*TRD[k].v,on:Math.round(TR_ONC[k]*TR_ST5[p]),s5:Math.max(1,Math.round(TR_S5[k]*TR_ST5[p]))}),trPMax=()=>Math.max(1,Math.min(9,Math.ceil((P.lv||1)/12)));   // khắc được phẩm ngang cảnh giới của mình

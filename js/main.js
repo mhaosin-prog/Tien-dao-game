@@ -14,9 +14,11 @@ function loop(now){
 // nay rải mỗi khung một ít: lúc ở menu, lúc chuyển cảnh, lúc ngồi thiền hoặc đứng yên. Hình của nhân vật và của cảnh sắp tới làm trước.
 const WARM=[],WARM_SC={home:/gia-vien|\/farm\//,town:/thanh-van|npc-/,wild:/hoang-da|river|enemies\/(boar|wolf|xa|vuon|qua|cao|nhen|coc|dieu|bao)\./,dam:/dam-vat|enemies\/(mac|mac2|xa|vuon|qua|cao|nhen|coc|dieu|bao)\./,mine:/mo-linh|\/rock|ore-nodes/};
 let warmIdle=0,warmN=0;
-function warmInit(){const k=i=>/sprites\/(p8|player)-|gia-vien/.test(i.src)?0:WARM_SC.wild.test(i.src)?1:/\/fx\//.test(i.src)?2:3;WARM.push(...IMGS.map((i,n)=>[k(i),n,i]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(a=>a[2]));
+const WARM_CAN=/sprites\/(p8|player)-|gia-vien/,warmThem=i=>{if(i&&i.naturalWidth&&!i._am){i._am=1;WARM.push(i)}};   // i._am: đã xếp hàng giải nén một lần
+function warmInit(){for(const i of IMGS)if(WARM_CAN.test(i.src))warmThem(i);
  try{let b=null;for(let i=1;i<=SAVE_N;i++){const d=saveRead(i);if(d&&(!b||d.at>b.at))b=d}if(b)warmFirst(b.sc)}catch(_){}}   // cảnh của bản lưu gần nhất: sắp vào lại ngay
-function warmFirst(sc){const R=WARM_SC[sc];if(!R||!WARM.length)return;const a=[],b=[];for(const i of WARM)(R.test(i.src)?a:b).push(i);WARM.length=0;WARM.push(...a,...b)}
+// đổi cảnh: hình của cảnh cũ cho phép trình duyệt bỏ khỏi bộ nhớ, lần sau tới thì giải nén lại
+function warmFirst(sc){const R=WARM_SC[sc];if(!R)return;for(const i of IMGS)if(!WARM_CAN.test(i.src)){if(R.test(i.src)){i._am=0;warmThem(i)}}const a=[],b=[];for(const i of new Set(WARM))(R.test(i.src)?a:b).push(i);WARM.length=0;WARM.push(...a,...b)}
 const warmLeft=sc=>WARM.length>0&&!!WARM_SC[sc]&&WARM_SC[sc].test(WARM[0].src);
 function warmStep(dt){
  if(!WARM.length)return;

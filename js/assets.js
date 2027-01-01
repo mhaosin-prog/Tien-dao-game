@@ -7,13 +7,15 @@ const GAME_VER=(document.currentScript&&new URL(document.currentScript.src).sear
 const withVer=p=>{if(p.startsWith('data:'))return p;const h=typeof AV!=='undefined'&&AV[p.replace(/^assets\//,'')];return h?p+'?h='+h:GAME_VER?p+'?v='+GAME_VER:p};
 function loadProgress(){const el=document.getElementById('loadTxt');if(!el)return;
  el.textContent=loaded<IMGS.length?'Đang tải tài nguyên… '+Math.floor(loaded/IMGS.length*100)+'%':''}
+const ANH_CAN=/^sprites\/(p8-(idle|walk|run|dash|fist|sword)|player)|^maps\/gia-vien|^title\//;
 function loadImg(path){
  const i=new Image();i.decoding='async';let tries=0,done=false;
  // đếm đúng một lần cho mỗi ảnh, kể cả ảnh lỗi: một ảnh hỏng không được làm kẹt màn tải
  const fin=()=>{if(done)return;done=true;loaded++;loadProgress();if(loaded===IMGS.length&&typeof onAssetsReady==='function')onAssetsReady()};
  i.onload=()=>{
   // giải nén sẵn ngay lúc tải (ngoài luồng chính), lúc chơi không phải giải nén hình lần đầu dùng (nguyên nhân giật)
-  (i.decode?i.decode():Promise.resolve()).catch(()=>{}).then(fin)};
+  // chỉ hình nhân vật và cảnh đầu: giải nén hết mấy trăm tấm ngốn hơn 1 GB bộ nhớ, điện thoại yếu phải đổ ra rồi giải nén lại nên càng giật
+  (i.decode&&ANH_CAN.test(path)?i.decode():Promise.resolve()).catch(()=>{}).then(fin)};
  i.onerror=()=>{
   if(tries<2){tries++;setTimeout(()=>{i.src=withVer('assets/'+path)+(withVer('assets/'+path).includes('?')?'&':'?')+'r='+tries+'-'+Date.now()},600*tries);return}   // mạng chập chờn: thử tải lại 2 lần
   const m='Không tải được ảnh: assets/'+path;console.error(m);

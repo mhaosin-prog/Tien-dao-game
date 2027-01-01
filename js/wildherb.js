@@ -32,7 +32,7 @@ function updateWildHerbs(dt){
 const PICK_T={0:3,1:20,2:40},WH_C=['#bfeec0','#ffb0ff','#ffe08a'];
 pickBtn.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();const h=whAct;if(!h||P.ks||P.pick)return;if(INV.length>=INV_CAP+INV_X&&!invN(h.id)){toast('Nhẫn trữ vật đã đầy, chưa hái được');return}
  setMed(0);P.atk=0;P.dash=0;P.dir=angDir(Math.atan2(h.y-P.y,h.x-P.x));P.pick={h,t:0,T:PICK_T[h.rare]*TD_HAI[tdTuoi(h.id)]};
- if(h.rare){elReveal();toast('Linh khí dược liệu dao động… bị phát hiện rồi!')}});
+ if(h.rare){elReveal();toast('Dược hương dao động, nhổ lên có thể kinh động yêu thú!')}});
 const movingInput=()=>!!(joy.x||joy.y||(typeof held!=='undefined'&&(held.left||held.right||held.up||held.down)));
 function pickCancel(why){const k=P.pick;P.pick=null;floats.push({x:P.x,y:P.y-150,t:.9,s:why||'Bị ngắt',c:'#ff9a8a'})}
 function updatePick(dt){
@@ -45,7 +45,7 @@ function updatePick(dt){
  if(k.t>=k.T){P.pick=null;const h=k.h,i=WHERB.indexOf(h),it=ITEMS[h.id],n=h.rare?1:1+(Math.random()<.35?1:0);
   if(INV.length>=INV_CAP+INV_X&&!invN(h.id)){toast('Nhẫn trữ vật đã đầy');return}
   WHERB.splice(i,1);invAdd(h.id,n);floats.push({x:h.x,y:h.y-40,t:1.1,s:'+'+n+' '+it.name,c:WH_C[h.rare],big:h.rare?1:0});
-  spark(h.x,h.y-20,WH_C[h.rare],h.rare?14:6,70,.6,30);SFX.play(h.rare?'perfect':'absorb');charPanel.refresh()}
+  spark(h.x,h.y-20,WH_C[h.rare],h.rare?14:6,70,.6,30);SFX.play(h.rare?'perfect':'absorb');charPanel.refresh();if(h.rare)kdNo(h)}
 }
 const _whSprite=kpSprite;kpSprite=function(){if(P.pick&&!P.ks){const f=Math.floor(P.pick.t*2.5)%2?2:3;return [KP_IMG.hauthu,KP_DIM.hauthu[0],KP_DIM.hauthu[1],f]}return _whSprite()};   // cúi xuống hái
 // thanh tiến độ hái trên đầu nhân vật

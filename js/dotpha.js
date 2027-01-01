@@ -88,7 +88,7 @@ function tmNhip(dt){const D=DU,G=D.G,g=gP(G),v=D.r.v,A=DKP.ai;D.r.t=performance.
  for(const k in A.cd)A.cd[k]-=dt;A.nx-=dt;A.dsh-=dt;A.sw-=dt;A.lui-=dt;if(A.ch>0)A.ch-=dt;const dx=P.x-g.x,dy=P.y-g.y,d=Math.hypot(dx,dy)||1,ban=g.ks||g.atk>0||g.dash>0||g.skill>0;let ux=0,uy=0;
  if(ban||A.ch>0){v.x=g.x;v.y=g.y;v.f=A.ch>0?32:0;return}
  if(A.lui>0){ux=-dx/d-dy/d*.7*A.side;uy=-dy/d+dx/d*.7*A.side}else if(d>88){ux=dx/d;uy=dy/d}else if(A.nx>.12){ux=-dy/d*.5*A.side;uy=dx/d*.5*A.side}
- const sp=190*(G.s[SO_I.ST].spd/100);v.x=g.x+ux*sp/11;v.y=g.y+uy*sp/11;v.f=ux||uy?3:0;const h=dir8(ux||uy?ux:dx,ux||uy?uy:dy);if(h)v.dir=h;if(A.nx>0)return;A.nx=.2+Math.random()*.28;if(Math.random()<.2)A.side*=-1;
+ const sp=190*(G.s[SO_I.ST].spd/100);v.x=g.x+ux*sp/11;v.y=g.y+uy*sp/11;v.f=ux||uy?3:0;const h=dir8(ux||uy?ux:dx,ux||uy?uy:dy);if(h)v.dir=h;if(A.nx>0)return;A.nx=.34+Math.random()*.4;if(Math.random()<.2)A.side*=-1;
  const S=soR,X=[S(g.x),S(g.y)],ang=Math.atan2(dy,dx),wt=voi(G,wType);
  if(A.sw<=0){A.sw=10+Math.random()*4;const T=Object.keys(A.VK).filter(t=>t!==wt&&(A.kp[t]||[]).length);if(T.length){const t=T[(Math.random()*T.length)|0];voi(G,()=>{EQUIP=EQUIP.slice();EQUIP[2]=A.VK[t];syncWeapon();refreshStats()});D.b.atk=G.s[SO_I.ST].atkT;return}}
  if(A.dsh<=0&&(P.atk>0||P.ks)&&d<260&&Math.random()<.45){A.dsh=1.9+Math.random()*1.6;D.cho.push(['d',ang+(Math.random()<.5?1.7:-1.7),...X]);return}
