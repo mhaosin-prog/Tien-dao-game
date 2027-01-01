@@ -94,7 +94,7 @@
 #cp .cpt.on{color:#fff6d4;background:none;border:solid transparent;border-width:0 4px;border-image:var(--gd-muc) 42 42 14 fill/12px 12px 5px/0 stretch}
 #cp .chip,#shop .shtab,#chp .chbar button[data-t]{border:1.2px solid rgba(217,176,90,.5);background:linear-gradient(#143c3e,#08222a);color:#c3cdbb}
 #cp .chip.on,#shop .shtab.on,#chp .chbar button[data-t].on{border-color:#f0cf82;background:linear-gradient(#4fb39c,#1b615c);color:#fffbe6;text-shadow:0 1px 2px rgba(0,0,0,.6);box-shadow:inset 0 0 0 1px rgba(255,240,190,.25)}
-#gfxP button[data-q],#gfxP button[data-f],#gfxP .svg button,#gfxP #gfS,#adm .admrow button,#adm .admlv button{border:1.2px solid rgba(217,176,90,.5);background:linear-gradient(#143c3e,#08222a);color:#eef3e2}
+#gfxP button[data-q],#gfxP button[data-f],#gfxP .svg button,#gfxP #gfS,#gfxP #gfKC,#adm .admrow button,#adm .admlv button{border:1.2px solid rgba(217,176,90,.5);background:linear-gradient(#143c3e,#08222a);color:#eef3e2}
 #gfxP button.on[data-q],#gfxP button.on[data-f],#adm .admrow button.on{border-color:#f0cf82;background:linear-gradient(#3f9f8b,#17534f);color:#fffbe6;box-shadow:none}
 /* ô vật phẩm */
 :is(#cp .cpcol .slot,#cp .grid .slot,#shop .slot,#chp .cht,#cpInfo .iicon,#shop .iicon){border:2px solid transparent;border-radius:0;border-image:var(--gd-o-do) 48 fill/11px/1px stretch;background:none}
