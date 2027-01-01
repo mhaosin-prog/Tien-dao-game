@@ -98,3 +98,13 @@ ndQ.addEventListener('click',e=>{if(e.target.tagName==='BUTTON')return;if(TD.on|
  if(!d[2]&&k<=r+15){TD.thoi();ND.theo=0;if(b.mo)b.mo();return}ND.tl=.8;if(!tdDi(d[0],d[1],{r,qua:!!d[2],nv:1})){ND.theo=0;toast('Không tìm được đường, bạn đi theo mũi tên nhé')}}}
 
 {const _=bcDong;bcDong=function(l){_(l);if(P.nd===28.6&&!SG)nvNutXong()}}
+
+// ===== khung nhiệm vụ: nằm dưới thanh Linh Khí, bấm < để cất, > để mở. Đang cất mà sang bước mới thì nút có chấm đỏ. Nhớ ở máy (tt-nvgon) =====
+const ndB=document.createElement('button');ndB.id='ndB';ndQ.appendChild(ndB);
+function ndGon(on){ndQ.classList.toggle('gon',!!on);ndB.textContent=on?'>':'<';ndB.setAttribute('aria-label',on?'Mở nhiệm vụ':'Cất nhiệm vụ');if(!on)ndB.classList.remove('co');try{localStorage.setItem('tt-nvgon',on?'1':'')}catch(_){}}
+{let c='';try{c=localStorage.getItem('tt-nvgon')||''}catch(_){}ndGon(c==='1')}
+ndB.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();ndGon(!ndQ.classList.contains('gon'));eatClick();SFX.play('step')});
+let ndDay=0;   // mép dưới khung nhiệm vụ: biểu tượng đan đang có hiệu lực xếp xuống dưới nó
+{const _=drawBuffHUD;drawBuffHUD=function(L,y){_(L,Math.max(y,ndDay))}}
+{let cu=null,vt='',cd=0;const _=updateMinimap;updateMinimap=function(dt){_(dt);if(SG)return;if(ndQ.hidden){ndDay=0;return}if((cd-=dt||.016)<=0){cd=.25;const r=ndQ.getBoundingClientRect();ndDay=r.bottom+5}if(P.nd!==cu){if(cu!==null&&ndQ.classList.contains('gon'))ndB.classList.add('co');cu=P.nd}
+ const k=gdTL(),v=Math.round(gdOx()+70*k)+','+Math.round((P.tox>0?86:81)*k);if(v!==vt){vt=v;const [x,y]=v.split(',');ndQ.style.left=x+'px';ndQ.style.top='calc('+y+'px + env(safe-area-inset-top,0px))'}}}
