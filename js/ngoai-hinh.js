@@ -36,13 +36,13 @@ function nhBang(k){const a=nhSo(k),T=[null],L=(f)=>{const t=new Uint8ClampedArra
 // ===== đeo phụ kiện =====
 // nét vẽ cho một tấm: theo thứ tự mặt, tai sừng, trâm mũ, thắt lưng, lưng. Đội mũ nón thì cất tai sừng.
 function nhNet(n,k){const a=nhSo(k),D=PK_AN[n];if(!a||!D||!a.slice(7).some(v=>v))return null;const m=nhMon(a),mu=m[0]>=12&&m[0]<=16;if(mu&&m[1]>=0&&m[1]<29)m[1]=-1;const L=[m[2],m[1],m[0],m[4],m[3]].filter(i=>i>=0),[b,h,cw,O]=D,R=[];
- for(const [r,c,v,g,x,y,s,bx,by,co] of O){const N=[],X=[];for(const i of L){const [,neo,xo,V]=PKI[i],lung=i>=30&&i<36;if(neo?(co&2)||lung&&(co&4):co&1)continue;if(xo)X.push(...PK_XOA[xo][v].map(q=>[xo==='B'?1:0,...q]));for(const q of V[v])N.push([neo,...q])}
+ for(const [r,c,v,g,x,y,s,bx,by,co] of O){const N=[],X=[];for(const i of L){const [,neo,xo,V]=PKI[i],lung=i>=30&&i<36;if(neo?(co&2)||lung&&(co&4):co&1)continue;if(xo)X.push(...PK_XOA[xo][v].map(q=>[q[4]||(xo!=='T'?1:0),...q]));for(const q of V[v])N.push([neo,...q])}
   if(N.length)R.push([c*cw,r*h,g*Math.PI/180,x,y,s/100,bx,by,N,X])}
  return R.length?{b,h,cw,R}:null}
 function nhDeo(d,m,W,H,ox,oy,J,im,mk){   // d, m: điểm ảnh và phần của vùng W×H bắt đầu từ (ox,oy) trong tấm
  const lop=[null,null,null],ve=(l)=>lop[l]||(lop[l]=(()=>{const c=mk(W,H),g=c.getContext('2d',{willReadFrequently:true});g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';return g})()),hb=J.b*J.h;
  for(const [X,Y,g,x,y,s,bx,by,N,XO] of J.R)for(const tay of [0,hb]){const cx=X-ox,cy=Y+tay-oy;if(cx>=W||cy>=H||cx+J.cw<=0||cy+J.h<=0)continue;const co=Math.cos(g),si=Math.sin(g);
-  for(const [q,x0,y0,x1,y1] of XO){const r=Math.hypot(Math.max(Math.abs(x0),Math.abs(x1)),Math.max(Math.abs(y0),Math.abs(y1)))*s+2;for(let j=Math.max(0,cy,Math.floor(cy+y-r));j<Math.min(H,cy+J.h,cy+y+r);j++)for(let i=Math.max(0,cx,Math.floor(cx+x-r));i<Math.min(W,cx+J.cw,cx+x+r);i++){const u=i-cx-x,v=j-cy-y,a=(u*co+v*si)/s,b=(-u*si+v*co)/s;if(a<x0||a>x1||b<y0||b>y1)continue;const o=(j*W+i)*4,l=(m[o]+20)/40|0;if(l===0||l===4||q&&l===1)d[o+3]=0}}
+  for(const [q,x0,y0,x1,y1] of XO){const r=Math.hypot(Math.max(Math.abs(x0),Math.abs(x1)),Math.max(Math.abs(y0),Math.abs(y1)))*s+2;for(let j=Math.max(0,cy,Math.floor(cy+y-r));j<Math.min(H,cy+J.h,cy+y+r);j++)for(let i=Math.max(0,cx,Math.floor(cx+x-r));i<Math.min(W,cx+J.cw,cx+x+r);i++){const u=i-cx-x,v=j-cy-y,a=(u*co+v*si)/s,b=(-u*si+v*co)/s;if(a<x0||a>x1||b<y0||b>y1)continue;const o=(j*W+i)*4,l=(m[o]+20)/40|0;if(l===4||q<2&&(l===0||q&&l===1))d[o+3]=0}}
   for(const [neo,sx,sy,sw,sh,dx,dy,w,h,l,lat] of N){if(tay&&l===1)continue;const c=ve(l);c.save();c.beginPath();c.rect(cx,cy,J.cw,J.h);c.clip();if(neo)c.translate(cx+bx,cy+by);else{c.translate(cx+x,cy+y);c.rotate(g)}c.scale(s,s);c.translate(dx,dy);if(lat)c.scale(-1,1);c.drawImage(im,sx,sy,sw,sh,-w/2,-h/2,w,h);c.restore()}}
  for(const l of [1,2,0]){if(!lop[l])continue;const q=lop[l].getImageData(0,0,W,H).data;for(let i=0;i<d.length;i+=4){const a=q[i+3];if(!a)continue;const A=d[i+3];
   if(l===1){if(A>250)continue;const o=A/255,n=a/255*(1-o),t=o+n;for(let z=0;z<3;z++)d[i+z]=(d[i+z]*o+q[i+z]*n)/t;d[i+3]=t*255;continue}
