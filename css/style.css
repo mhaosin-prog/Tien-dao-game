@@ -1048,3 +1048,8 @@ body:not(.playing) #qsBar,body.rootlock #qsBar{display:none}
 #cp .cpfig{position:relative}
 #nhNut{position:absolute;left:50%;bottom:4px;transform:translateX(-50%);height:28px;padding:0 10px;border-radius:9px;border:1px solid rgba(217,174,88,.6);background:rgba(12,32,36,.86);color:#ffe7a8;font:700 12px var(--gd-f);white-space:nowrap;cursor:pointer}
 #cp .cpfig{flex-direction:column;justify-content:flex-start;padding-top:4px;box-sizing:border-box}#cp .cpfig canvas{height:calc(100% - 34px)}
+#nhP .nhtab hr{flex:none;width:1px;height:24px;margin:5px 2px;border:0;background:rgba(217,174,88,.5)}
+#nhP .nhtab .nhg{background:rgba(28,78,70,.9);border-color:rgba(217,174,88,.6);font-weight:700}#nhP .nhtab .nhg.on{background:linear-gradient(#3c9a80,#236553);color:#fffbe6}
+#nhP .nho u{display:block;text-decoration:none;image-rendering:auto}#nhP .nho em{font-style:normal;font-size:11px;color:#9fd8c4;white-space:nowrap}#nhP .nho em.g{color:#ffd987}
+#nhP .nhds p{grid-column:1/-1;margin:4px 2px;font-size:12.5px;color:#cfe3d9}
+#nhP .nhtab button{padding:0 8px;font-size:12.5px}#nhP .nhtab{gap:4px}

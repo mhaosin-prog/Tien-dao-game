@@ -48,7 +48,7 @@ document.addEventListener('fullscreenchange',fsSync);document.addEventListener('
  $('aback').addEventListener('click',()=>{view('name');taoHinh()});
  $('ngo').addEventListener('click',()=>{const n=pname;if(!GAME_READY){pend=n;const b=$('ngo');b.textContent='Đang tải…';b.disabled=true;return}startGame(n)});
  function startGame(name){
-  P.name=name;P.nh=pnh;P.nhf=1;nhSan(pnh,1);P.av=avUse==='mine'&&avMine?avMine:null;setAvatar(P.av);
+  P.name=name;P.nh=pnh;P.nhf=1;P.nhs={};nhSan(pnh,1);P.av=avUse==='mine'&&avMine?avMine:null;setAvatar(P.av);
   started=1;paused=0;if(typeof dpGiveKy==='function')dpGiveKy();t0=0;inp.blur();
   beginMortal();   // phàm nhân: ngồi thiền trên đá âm dương, chờ khai mở linh căn
   document.body.classList.add('playing');
