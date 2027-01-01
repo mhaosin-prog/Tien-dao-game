@@ -10,17 +10,18 @@ P.dc=0;P.weak=0;P.dpN=0;P.dpDang=0;
 P.trv=3;   // 3: cân bằng v10 · 2: trần luyện Tấn Công, Phòng Thủ giảm dần theo kỳ (từ v9.56)
 const allBoars=()=>[...new Set([...BOARS,...MINE_B,...DAM_B,...(WILD_B||[])])];
 const bossTag=b=>(b.yt?'d':b.rock?'m':'w')+(b.boss?'b':'g')+Math.round(b.hx)+','+Math.round(b.hy);
+const gearGhi=id=>{const it=ITEMS[id];return {id,t:it.tpl,mk:it.gear.mk,st:it.gear.st,sb:it.gear.subs,e:it.gear.e||0,d:gDur(it.gear),f:it.gear.f||{},b:it.gear.b||{},v:it.gear.v||'',vc:it.gear.vc||0,o:it.gear.o||0,tn:it.gear.tn||0,lk:it.gear.lk||0,lb:it.gear.lb||0}};   // một món trang bị thành dữ liệu lưu được
 function saveData(){
  const p={};for(const k of SAVE_P)if(P[k]!==undefined)p[k]=P[k];
  if(P.ko>0||p.hp<=0)p.hp=ST.hp;
  const ids=new Set(INV.map(o=>o.id).concat(EQUIP).filter(Boolean)),gear=[];
- for(const id of ids){const it=ITEMS[id];if(it&&it.inst)gear.push({id,t:it.tpl,mk:it.gear.mk,st:it.gear.st,sb:it.gear.subs,e:it.gear.e||0,d:gDur(it.gear),f:it.gear.f||{},b:it.gear.b||{},v:it.gear.v||'',vc:it.gear.vc||0,o:it.gear.o||0,tn:it.gear.tn||0,lk:it.gear.lk||0,lb:it.gear.lb||0})}
+ for(const id of ids){const it=ITEMS[id];if(it&&it.inst)gear.push(gearGhi(id))}
  const buff={};for(const k in BUFF)if(!k.startsWith('phu-'))buff[k]=Math.round(BUFF[k]*10)/10;   // phù hộ thân, phân thân… chỉ tồn tại trong trận
  const cd={};for(const k in PCD)if(PCD[k]>0)cd[k]=PCD[k];
  const dead={};for(const b of allBoars())if((b.boss||b.guard)&&!b.tc&&b.st==='dead')dead[bossTag(b)]=Math.round(b.ft);
  if(SAVE.boss)for(const k in SAVE.boss)if(k[0]==='d'&&!(k in dead))dead[k]=SAVE.boss[k];
  const inv=INV.map(o=>({id:o.id,n:o.n}));if(FPLACE){const e=inv.find(o=>o.id===FPLACE.id);if(e)e.n++;else inv.push({id:FPLACE.id,n:1})}   // lò đang cầm trên tay chưa đặt xuống
- return {v:SV,ver:($('ver').textContent||'').replace('v',''),at:Date.now(),made:SAVE.made,play:Math.round(SAVE.play),sid:SAVE.sid,
+ return {v:SV,nk:SAVE.nk||undefined,ver:($('ver').textContent||'').replace('v',''),at:Date.now(),made:SAVE.made,play:Math.round(SAVE.play),sid:SAVE.sid,
   p,gear,gs:gSeq,inv:inv.concat(SAVE.lost),eq:EQUIP.slice(),buff,cd,dead,
   lt:DSP.map(s=>Math.ceil(s.cd)),sc:FD.to&&!FD.sw?FD.to:scene,x:FD.to&&!FD.sw?null:Math.round(P.x),y:Math.round(P.y),dir:P.dir,
   farm:FARM.plots.map(q=>[q.st,Math.round(q.wet),q.seed,Math.round(q.g*1e4)/1e4,Math.round(q.gia||0)]),furn:FURN.map(f=>({id:f.id,x:Math.round(f.x),y:Math.round(f.y)})),
@@ -51,10 +52,12 @@ const saveMix=(cur,v)=>{   // giữ mục mới của bản game hiện tại, c
  return v===undefined?cur:v};
 // đồ rèn trước v10: đổi giá trị theo tỉ lệ bảng mới / bảng cũ, giữ nguyên độ may mắn của từng dòng
 function gDoi(g){for(const k in g.st){const m=k===g.mk,a=(m?GMV0:GSV0)[k],b=(m?GMV:GSV)[k];if(!a||!b)continue;const v=g.st[k]*b/a;g.st[k]=gIsP(k)?Math.max(.1,Math.round(v*10)/10):Math.max(1,Math.round(v))}}
+// dựng một món trang bị có chỉ số riêng từ dữ liệu đã lưu
+function gearDoc(g){const T=ITEMS[g.t];if(!T||!T.gear||T.inst||ITEMS[g.id]||!(g.mk in GMV)||!(g.sb||[]).every(k=>k in GSV))return false;gearBuild(g.t,g.id,g.mk,g.st,g.sb||[]);const G=ITEMS[g.id].gear;if(typeof g.v==='string'&&/^[kmthdlabq]{0,36}$/.test(g.v)){vNhan(G,g);if(g.lk>0)G.lk=Math.min(G.lb?4:2,g.lk)}G.e=Math.max(0,Math.min(CH_MAX[G.q],g.e|0));if(typeof g.d==='number')G.d=Math.max(0,Math.min(gMax(G),g.d));G.f={};if(g.f&&typeof g.f==='object')for(const k in g.f)G.f[k]=Math.max(0,Math.min(20,g.f[k]|0));G.b={};for(const m of CH_MOC)if(g.b&&G.subs.includes(g.b[m]))G.b[m]=g.b[m];gRefresh(g.id);return true}
 function saveApply(d){
- d=JSON.parse(JSON.stringify(d));SAVE.made=d.made||Date.now();SAVE.play=d.play||0;
+ d=JSON.parse(JSON.stringify(d));SAVE.made=d.made||Date.now();SAVE.nk=d.nk||0;SAVE.play=d.play||0;
  // trang bị có chỉ số riêng phải dựng lại trước khi bỏ vào nhẫn
- for(const g of d.gear||[]){if(d.p.trv!==3){gDoi(g);g._d=1}if(d.p.gBo!==1)boDoi(g,d.p.lv|0);const T=ITEMS[g.t];if(!T||!T.gear||T.inst||ITEMS[g.id]||!(g.mk in GMV)||!(g.sb||[]).every(k=>k in GSV))continue;gearBuild(g.t,g.id,g.mk,g.st,g.sb||[]);const G=ITEMS[g.id].gear;if(typeof g.v==='string'&&/^[kmthdlabq]{0,36}$/.test(g.v)){vNhan(G,g);if(g.lk>0)G.lk=Math.min(G.lb?4:2,g.lk)}G.e=Math.max(0,Math.min(CH_MAX[G.q],g.e|0));if(typeof g.d==='number')G.d=Math.max(0,Math.min(gMax(G),g.d));G.f={};if(g.f&&typeof g.f==='object')for(const k in g.f)G.f[k]=Math.max(0,Math.min(20,g.f[k]|0));G.b={};for(const m of CH_MOC)if(g.b&&G.subs.includes(g.b[m]))G.b[m]=g.b[m];gRefresh(g.id)}
+ for(const g of d.gear||[]){if(d.p.trv!==3){gDoi(g);g._d=1}if(d.p.gBo!==1)boDoi(g,d.p.lv|0);gearDoc(g)}
  gSeq=Math.max(gSeq,d.gs||0);
  // Tẩy Linh Đan đã bỏ (v9.36): đan và đan phương còn giữ đổi thành linh thạch
  {const V0=[14,15,20,30,21].reduce((a,i)=>a+ITEMS[hid(i)].V,0);let back=0;d.inv=d.inv.filter(o=>{if(!o||!/tay-linh/.test(o.id))return true;back+=Math.round(V0*2.4*(o.id.startsWith('dp-')?.6:1))*o.n;return false});

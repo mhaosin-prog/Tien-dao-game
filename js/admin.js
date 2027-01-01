@@ -25,9 +25,9 @@ adm.innerHTML=`<div class="admbox"><div class="admbar"><span>🛠️ Quản Tr�
  <div class="admrow"><button id="admDam">🌊 Tới Hắc Thủy Đàm</button><button id="admMac">🐉 Tới Mặc Lân Mãng</button></div>
  <div class="admsec">📜 Cốt truyện (nên dùng nhân vật thử)</div>
  <div class="admrow"><button data-c4="60">Chương bốn · Linh Căn</button><button data-c4="70">Chương năm · Luyện Thể</button></div>
- <div class="admsec">🏙️ Thiên Cơ Thành (đang xây, thử trước)</div>
+ <div class="admsec">🏙️ Thiên Cơ Thành</div>
  <div class="admrow"><button id="admTct">🏙️ Vào thành ngay</button></div>
- <div class="admrow"><button id="admDg">🔨 Thiên Bảo Các</button><button id="admDg2">↺ Phiên đấu giá mới</button></div>
+ <div class="admrow"><button id="admDg">🔨 Sảnh đấu giá</button><button id="admDg2">⏱️ Mở phiên thử sau 1 phút</button></div>
  <div class="admrow"><button id="admPhuc">🧧 Phù Các</button><button id="admTcac">🚩 Trận Các</button></div>
  <div class="admsec">🛠️ Tuỳ chỉnh</div>
  <label class="admsw"><input type="checkbox" data-k="sp"><i></i>Vô hạn thể lực</label>

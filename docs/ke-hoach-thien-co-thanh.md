@@ -45,3 +45,9 @@ Chốt ngày 01/01/2027.
 - [x] Đăng nhập Google, nhân vật lưu ở `luu/{uid}/{ô}`: `js/tai-khoan.js`, luật `tools/firebase-rules.json`
 - [ ] Chủ game bật Google trong Firebase và dán luật mới
 - [ ] Thử thật với hai máy
+
+## Đại Hội Đấu Giá (v22.2)
+- [x] Luật chơi, máy chủ: `js/dai-hoi.js`; màn hình: `js/dai-hoi-ui.js`, `css/dai-hoi.css`; luật: `tools/firebase-rules.json`. Bản NPC (`dau-gia.js`) đã bỏ
+- [x] Gửi đồ, rút về, trả giá, giữ và trả linh thạch, phí 20%, báo trước 15 phút, tin tức ở Tuý Tiên Lâu, phiên thử trong Quản Trị
+- [ ] Chủ game dán luật mới, thử thật với hai máy. Khai trương 19:30 thứ Bảy 09/01/2027
+- Không gửi được: đan phương Nhị Phẩm, Tàng Bảo Đồ, món trị giá dưới 200. Nhân vật khôi phục từ mã không gửi đồ được

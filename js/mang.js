@@ -21,6 +21,7 @@ async function mangFire(){
   dat:(p,v)=>D.ref(p).set(v),xoa:p=>D.ref(p).remove(),them:(p,v)=>D.ref(p).push(v),lay:p=>D.ref(p).once('value').then(s=>s.val()),
   roi:p=>D.ref(p).onDisconnect().remove(),
   nghe:(p,ev,cb,no)=>{const r=D.ref(p),f=s=>cb(s.key,s.val());r.on(ev,f,no);return ()=>r.off(ev,f)},
+  lech:()=>D.ref('.info/serverTimeOffset').once('value').then(s=>+s.val()||0),
   noi:cb=>{const r=D.ref('.info/connected'),f=s=>cb(!!s.val());r.on('value',f);return ()=>r.off('value',f)}};
 }
 const MANG_LOI={'auth/popup-blocked':'Trình duyệt chặn cửa sổ đăng nhập. Cho phép cửa sổ bật lên rồi bấm lại.','auth/popup-closed-by-user':'Bạn đã đóng cửa sổ đăng nhập.','auth/cancelled-popup-request':'Bạn đã đóng cửa sổ đăng nhập.','auth/user-cancelled':'Bạn đã từ chối đăng nhập.','auth/unauthorized-domain':'Máy chủ chưa cho phép địa chỉ web này (Firebase → Authentication → Settings → Authorized domains).','auth/web-storage-unsupported':'Trình duyệt đang chặn lưu dữ liệu, tắt chế độ ẩn danh rồi thử lại.',cham:'Mạng chậm quá, thử lại sau.','auth/email-already-in-use':'Tên này đã có người dùng.','auth/invalid-credential':'Sai tên hoặc mật khẩu.','auth/invalid-login-credentials':'Sai tên hoặc mật khẩu.','auth/wrong-password':'Sai mật khẩu.','auth/user-not-found':'Chưa có tài khoản này, hãy bấm Tạo mới.',

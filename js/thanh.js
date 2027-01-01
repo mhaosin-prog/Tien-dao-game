@@ -2,7 +2,7 @@
 // Vào thành thì tráo lưới chặn, vật che, biển tên, người trong trấn và ảnh nền; ra thì tráo lại. Lưu và mạng ghi tên cảnh là 'thanh'.
 const THN={on:0,img:null,A:null,B:[],ia:0,ib:0,oa:null,ob:null,t:0,nhac:0,bui:[],khoi:[]};
 const THN_CAU=[1440,128],THN_RA=[1360,1492],THN_VAO=[1360,1060],THN_VE=[1318,296];   // (toạ độ ảnh) đầu cầu phía bắc, mặt ngoài cổng thành, chỗ hiện ra khi vào thành, chỗ hiện ra khi về trấn
-const THN_SHOP=[{n:'Phù Các',s:'Đồ nghề Phù',x:512,y:752,lx:490,ly:560,i:'🧧'},{n:'Trận Các',s:'Đồ nghề Trận',x:2244,y:744,lx:2290,ly:560,i:'🚩'},{n:'Thiên Bảo Các',s:'Đấu giá · sắp mở',x:1360,y:470,lx:1360,ly:330,i:'🔨'},
+const THN_SHOP=[{n:'Phù Các',s:'Đồ nghề Phù',x:512,y:752,lx:490,ly:560,i:'🧧'},{n:'Trận Các',s:'Đồ nghề Trận',x:2244,y:744,lx:2290,ly:560,i:'🚩'},{n:'Thiên Bảo Các',s:'Đại Hội Đấu Giá tối thứ Bảy',x:1360,y:470,lx:1360,ly:330,i:'🔨'},
  {n:'Tán Tu Phường',s:'Chợ tán tu · sắp mở',x:800,y:1046,lx:790,ly:950,i:'⛺'},{n:'Tuý Tiên Lâu',s:'Tửu lâu',x:2176,y:1216,lx:2200,ly:1000,i:'🍶'},{n:'Bia Thiên Kiêu',s:'Mặt bia còn trống',x:1360,y:845,lx:1360,ly:600,i:'🪨'}];
 const THN_WP=[[1360,1040],[1080,1040],[1640,1040],[1100,900],[1620,900],[1080,700],[1640,700],[1000,560],[1720,560],[1360,590],[760,480],[1960,480],[840,420],[1880,420],[1260,1000],[1460,1000],[760,900],[2120,1260],[1980,1290]];
 const THN_G=(()=>{const g=new Uint8Array(TOWN_GW*TOWN_GH).fill(1);let i=0,v=0;for(const r of THN_RLE.split(',')){const n=parseInt(r,36);g.fill(v,i,i+n);i+=n;v^=1}return g})(),THN_G0=Uint8Array.from(TGRID),THN_S0=SHOPS.slice(),THN_W0=NPC_WP.slice();
@@ -58,7 +58,7 @@ function thnVeNen(){const t=THN.t,low=GFX.q==='low';ctx.save();ctx.globalComposi
 NPCS.push({k:'linhgac',x:1482,y:140,dir:'down',fps:.7});
 THN.B.push({k:'phusu',x:785,y:707,dir:'down',fps:.9,say:'Khẽ thôi, mực còn ướt.'},{k:'transu',x:2008,y:762,dir:'down',fps:.8,say:'Đứng yên. Ngươi đang ở sinh môn.'},{k:'chuongquy',x:1298,y:464,dir:'down',fps:.7,say:'Mời quý khách ghé Thiên Bảo Các.'},{k:'tieuduoc',walk:1},{k:'cohan',walk:1},{k:'laoho',walk:1});
 for(const k in THN_NG){const a=THN_NG[k],n=thnNguoi(k);NM_NG[k]=a;ND_AI[a[3]]=[a[0],'assets/ui/'+a[2]+'.webp'];if(n)n.n=a[0];NM_CH[k]=THN_CH[k];nmChao[k]=THN_CHAO[k];GG_HOI[k]=THN_HOI[k];if(k!=='linhgac')GG_MO[k]=THN_MO[k]}
-Object.assign(GG_MUA,THN_MUA,{chuongquy:'Xem sảnh đấu giá'});
+Object.assign(GG_MUA,THN_MUA,{chuongquy:'Đại Hội Đấu Giá',laoho:'Mua tin tức'});
 Object.defineProperty(GG_MO,'linhgac',{enumerable:true,get:()=>thnDu()?THN_QUA.concat(THN_MO.linhgac):[THN_CHAN[1].replace('{t}',realmName(P.lv))]});
 // chỗ quen của từng người, chuyện họ nói với nhau và câu họ tự nói khi dừng chân
 Object.assign(DT_CHO,{tieuduoc:[[640,790,[0]],[940,232,[0]],[2020,1010,[0]]],cohan:[[1360,800,[0]],[1700,620,[0]],[1830,262,[0]]],laoho:[[1985,1222,[0]],[2140,1262,[0]],[1180,1200,[0]]]});
@@ -67,7 +67,3 @@ const THN_RAO={tieuduoc:['Phơi nắng thêm một chút là khô…','Hôm nay 
 function thnRao(n){const L=THN_RAO[n.k];if(L&&Math.random()<.45){n.loi={L:[L[Math.random()*L.length|0]],t:-.5,T:3.2};n.wait=Math.max(n.wait||0,4.5)}}
 {const _=drawNPC;drawNPC=function(n){if(THN_NG[n.k]&&!NPC_IMG[n.k])NPC_IMG[n.k]=loadImg('sprites/npc-'+n.k+'.webp');_(n)}}
 {const _=updateNPC;updateNPC=function(dt){_(dt);if(scene==='town')for(const n of NPCS)if(!n.walk&&n.loi&&(n.loi.t+=dt)>n.loi.T)n.loi=null}}
-// sảnh đấu giá: xem trước khi chưa khai trương
-const thnS=ndEl('thnS');thnS.innerHTML='<p>Thiên Bảo Các chưa khai trương. Ngày mở cửa, Đại Hội Đấu Giá diễn ra mỗi tối thứ Bảy, 19:30.</p><button aria-label="Đóng">✕</button>';
-thnS.addEventListener('pointerdown',e=>e.stopPropagation());thnS.addEventListener('click',e=>{e.stopPropagation();thnS.hidden=true;P.lock=0});
-{const _=ggMua;ggMua=function(){if(GG.k!=='chuongquy')return _();ggDong();P.lock=1;thnS.style.backgroundImage='url("'+withVer('assets/ui/dau-gia.webp')+'")';thnS.hidden=false}}
