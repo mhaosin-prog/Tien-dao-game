@@ -148,9 +148,10 @@ function invN(id){const e=INV.find(i=>i.id===id);return e?e.n:0}
  const CTXB=document.getElementById('ctxB'),PNL_ID=['cp','shop','fm','adm','alc','dpView','seedPick','herbPick','chp','bdp','lcP','gfxP','ltP','ltB'];let PNL=[];   // các bảng tạo sau pill.js → tra lại khi thiếu
  function ctxPanels(){if(PNL.length<PNL_ID.length)PNL=PNL_ID.map(id=>document.getElementById(id)).filter(Boolean);setCls(CTXB,'off',PNL.some(p=>!p.hidden));let n=0;for(const b of CTXB.children)if(!b.hidden)n++;setCls(CTXB,'many',n>3)}   // từ 4 nút trở lên: thu nhỏ, tràn thì sang cột bên trái, không đè nút chiêu
  // nút "Mua Đan Dược" hiện khi đứng gần Thương Nhân
- const SHTEN={merchant:'🛒 Thương Nhân',thuthu:'📚 Mua Công Pháp',duoclao:'🌿 Dược Lão',danlao:'⚗️ Đan Lão',smith:'⚒️ Thợ Rèn'};
+ const SHTEN={merchant:'🛒 Thương Nhân',thuthu:'📚 Mua Công Pháp',duoclao:'🌿 Dược Lão',danlao:'⚗️ Đan Lão',smith:'⚒️ Thợ Rèn',phusu:'🧧 Phù Các',transu:'🚩 Trận Các'};
  window.updateShopBtn=()=>{ctxPanels();let v=null;
   if(scene==='town'&&npcInit&&!P.lock)for(const n of NPCS)if((n.k==='merchant'||n.k==='thuthu'||n.k==='duoclao'||n.k==='danlao'||n.k==='smith')&&n.near<170){v=n.k;break}
-  setHid(btn,!v||!ndGoi(v)&&P.nd>=4);if(v){setTxt(btn.querySelector('b'),ndGoi(v)?'💬 Trò chuyện':SHTEN[v])}if(v&&v!==vendor&&!thu){vendor=v;0;if(!sh.hidden)open()}
+  if(!v&&!P.lock)v=thnCua();
+  setHid(btn,!v||!ndGoi(v)&&P.nd>=4&&NPCS.some(n=>n.k===v));if(v){setTxt(btn.querySelector('b'),ndGoi(v)?'💬 Trò chuyện':SHTEN[v])}if(v&&v!==vendor&&!thu){vendor=v;0;if(!sh.hidden)open()}
   if(!v&&!sh.hidden&&!thu)close()};
 })();

@@ -6,7 +6,7 @@ const nvZ=ndEl('nvZ','<div><i></i><i></i></div><button>Đã hiểu</button>');nv
 {const _=updateMinimap;updateMinimap=function(dt){_(dt);const o=P.nd===20.5&&scene==='wild'&&!SG&&!ND.noi&&!P.lock&&cpKin();setHid(nvZ,!o);if(o)setCls(nvZ,'ra',!!NVC.zt)}}
 const nvLe=()=>{kpWave(P.x,P.y-60,150,'#e9f7ff',{lw:7});spark(P.x,P.y-90,'#d8f0ff',14,80,.9,30);SFX.play('absorb')};
 const nvNguoi=k=>npcInit&&NPCS.find(n=>n.k===k);
-const nvTim=(k,t)=>{if(scene!=='town')return {t:t+' ở Thanh Vân Trấn',d:tdToi('town')};const n=nvNguoi(k);return n?{t:'Gặp '+t,d:[n.x,n.y],mo:nvGoi(k),n:n.near<170?ndNut('#shopBtn','Trò chuyện'):null}:{t:'Gặp '+t}};
+const nvTim=(k,t)=>{if(scene!=='town'||thnO()&&!nvNguoi(k))return {t:t+' ở Thanh Vân Trấn',d:tdToi('town')};const n=nvNguoi(k);return n?{t:'Gặp '+t,d:[n.x,n.y],mo:nvGoi(k),n:n.near<170?ndNut('#shopBtn','Trò chuyện'):null}:{t:'Gặp '+t}};
 const nvGiap=()=>INV.map(o=>o.id).filter(k=>ITEMS[k]&&ITEMS[k].slot===0),nvOdat=()=>FARM.plots.find(p=>p.seed&&p.wet<=0)||FARM.plots.filter(p=>!p.seed).sort((a,b)=>b.st-a.st||Math.hypot(a.x-P.x,a.y-P.y)-Math.hypot(b.x-P.x,b.y-P.y))[0];
 function nvBuoc(cp,nhan){const n=P.nd,dong=s=>ndNut('#cpClose',s||'Đóng bảng');
  if(n===20)return {t:'Bước ra Hoang Dã qua cổng phía Nam',d:tdToi(scene==='town'?'home':'wild')};

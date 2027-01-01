@@ -24,6 +24,7 @@ adm.innerHTML=`<div class="admbox"><div class="admbar"><span>🛠️ Quản Tr�
  <div class="admrow"><button id="admTc1">🌿 Yêu thú tìm thuốc</button><button id="admTc2">🥚 Kén sắp nở</button><button id="admTc3">💥 Gọi Trúc Cơ</button><button id="admTc4">🌋 Tung tuyệt kỹ</button><button id="admPt">🩸 Phản tổ</button><button id="admHg">📜 Huyền Giai</button></div><div class="admrow"><button id="admLt1">🚩 Tới lãnh thổ</button><button id="admLt2">⏫ Lên tiểu cảnh giới</button><button id="admLt3">⚔️ Hai Trúc Cơ đấu nhau</button><button id="admLt4">🏴 Cướp lãnh thổ</button></div>
  <div class="admrow"><button id="admDam">🌊 Tới Hắc Thủy Đàm</button><button id="admMac">🐉 Tới Mặc Lân Mãng</button></div>
  <div class="admsec">🏙️ Thiên Cơ Thành (đang xây, thử trước)</div>
+ <div class="admrow"><button id="admTct">🏙️ Vào thành ngay</button></div>
  <div class="admrow"><button id="admDg">🔨 Thiên Bảo Các</button><button id="admDg2">↺ Phiên đấu giá mới</button></div>
  <div class="admrow"><button id="admPhuc">🧧 Phù Các</button><button id="admTcac">🚩 Trận Các</button></div>
  <div class="admsec">🛠️ Tuỳ chỉnh</div>

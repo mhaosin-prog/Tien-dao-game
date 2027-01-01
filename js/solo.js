@@ -94,7 +94,7 @@ function soPhat(gap){   // đẩy trạng thái của mình lên mạng
  if(now-PH_S.t<(gap||80))return;
  const f=soCo(),el=Object.keys(EL).join('.'),sig=[scene,P.dir,f,el,DU?DU.id:'',Math.round(P.hp),PH_S.pv].join(),mv=P.moving||P.dash>0||P.ks,cho=DU||LKS.some(L=>now-L.thu<8000)?80:sig!==PH_S.sig?120:mv?125:2000;
  if(now-PH_S.t<cho)return;PH_S.t=now;PH_S.sig=sig;
- mangDat('vt/'+MANG.uid,JSON.stringify([1,++PH_S.n,SO_CANH.indexOf(scene),Math.round(P.x),Math.round(P.y),D8.indexOf(P.dir),f,Math.max(0,Math.ceil(P.hp)),ST.hp,P.lv,el,PH_S.pv,P.name,DU?1:0,soTT(),DU||LKS.length?soDan():'',ktPt(),PH_S.sid,BAY.tw]))}
+ mangDat('vt/'+MANG.uid,JSON.stringify([1,++PH_S.n,SO_CANH.indexOf(thnO()?'thanh':scene),Math.round(P.x),Math.round(P.y),D8.indexOf(P.dir),f,Math.max(0,Math.ceil(P.hp)),ST.hp,P.lv,el,PH_S.pv,P.name,DU?1:0,soTT(),DU||LKS.length?soDan():'',ktPt(),PH_S.sid,BAY.tw]))}
 function soNhanVT(uid,txt){if(uid===MANG.uid||typeof txt!=='string')return;let a;try{a=JSON.parse(txt)}catch(_){return}if(!Array.isArray(a)||a[0]!==1)return;for(let i=1;i<10;i++)if(typeof a[i]!=='number'||!isFinite(a[i]))return;
  let r=NG.get(uid);if(!r)NG.set(uid,r={uid,G:null,pv:-1,nap:0});if(r.v&&r.v.n===a[1])return;r.t=performance.now();
  r.v={n:a[1],sc:SO_CANH[a[2]]||'',x:soSo(a[3],-200,2e4,0),y:soSo(a[4],-400,2e4,0),dir:D8[a[5]]||'down',f:a[6]|0,hp:Math.max(0,a[7]),max:Math.max(1,a[8]),lv:soSo(a[9],0,16,1)|0,el:String(a[10]||'').split('.').filter(k=>EL_KEYS.includes(k)),pv:a[11],ten:String(a[12]||'').slice(0,16),dau:a[13]?1:0,tt:a[14]|0,dan:String(a[15]||'').split('.').filter(k=>DU_DAN.has(k)),kt:soSo(a[16],-1,100,-1),sid:String(a[17]||''),tw:+a[18]||0}}

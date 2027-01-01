@@ -4,7 +4,7 @@ const THN_NG={phusu:['Phù Sư','Luyện Phù Sư','cd-lieu-van','phusu'],transu
  tieuduoc:['Lâm Tiểu Dược','Hái thuốc','cd-to-nuong','nu'],cohan:['Cố Hàn','Kiếm tu','cd-lieu-van','kiem'],laoho:['Lão Hồ','Tán tu','cd-duoc-lao','tan']};
 const THN_TANG=4;   // mở từ Luyện Khí Tầng 4
 const THN_MUA={phusu:'Xem đồ nghề Phù',transu:'Xem đồ nghề Trận'};
-const THN_CHAN=['Dừng bước! Qua cầu là Thiên Cơ Thành, phường thị của tu sĩ.','Ngươi mới {t}. Linh khí trong thành dày, tu vi non thì kinh mạch chịu không nổi. Tới Luyện Khí Tầng 4 rồi hãy quay lại.'],
+const THN_CHAN=['Dừng bước! Qua cầu là Thiên Cơ Thành, phường thị của tu sĩ.','Ngươi mới {t}. Đại trận dưới nền thành đè lên kẻ tu vi non, ta không dám cho qua. Tới Luyện Khí Tầng 4 rồi hãy quay lại.'],
  THN_QUA=['Khí tức ổn rồi đấy. Vào đi, nhớ trong thành không được động thủ.','Lại là ngươi. Qua đi.','Thiên Bảo Các mỗi ngày mở một phiên, đừng có vét sạch túi trong đó.'];
 const THN_MO={
 phusu:['Ấy, đừng đạp lên tờ giấy dưới đất! Mực còn ướt.','Đêm qua ta vẽ bốn mươi lá, hỏng ba mươi chín.','Ngươi… có phải người giao mực không? Không à? Vậy mời xem hàng.'],
