@@ -30,7 +30,7 @@ const fmtT=s=>{s=Math.max(0,Math.ceil(s));return Math.floor(s/60)+':'+String(s%6
 // địa điểm đánh dấu theo khu: [biểu tượng, tên, x, y, mô tả ngắn]
 function mapMarks(){
  if(scene==='town'){const m=SHOPS.map(s=>[{'Hồi Xuân Đan Các':'⚗️','Bách Thảo Đường':'🌿','Thiết Hoả Phường':'⚒️','Vạn Pháp Lâu':'📜','Duyệt Lai Khách Điếm':'🏮'}[s.n]||'🏠',s.n,s.x*TSC,s.y*TSC,s.s]);
-  if(npcInit)for(const n of NPCS)if(!n.walk&&!npcAn(n))m.push(({merchant:['💰','Bán đan dược, mua yêu liệu'],thuthu:['📚','Bán tâm pháp, công pháp, đồ luyện phù, khắc trận'],danlao:['🧓','Bán đan lò, đan phương'],duoclao:['🌿','Bán dược liệu, hạt giống, thu mua dược liệu']}[n.k]||['🔨','Bán binh khí, Khí Đồ, thu mua trang bị']).flatMap((v,i)=>i?[n.n,n.x,n.y-40,v]:[v]));
+  if(npcInit)for(const n of NPCS)if(!n.walk&&!npcAn(n))m.push(({merchant:['💰','Bán đan dược, mua yêu liệu'],thuthu:['📚','Bán tâm pháp, công pháp, đồ luyện phù, khắc trận'],danlao:['🧓','Bán đan lò, đan phương'],duoclao:['🌿','Bán dược liệu, hạt giống, thu mua dược liệu'],linhgac:['💂','Canh cầu sang Thiên Cơ Thành']}[n.k]||['🔨','Bán binh khí, Khí Đồ, thu mua trang bị']).flatMap((v,i)=>i?[n.n,n.x,n.y-40,v]:[v]));
   m.push(['⛩️','Cổng Nam',1360*TSC,1500*TSC,'Về Gia Viên']);return m}
  if(scene==='mine')return [['🏮','Lán Thợ Mỏ',380*MSC,640*MSC,'Khu an toàn'],['⛩️','Lối ra Hoang Dã',1000*MSC,1500*MSC,'Về Bắc · Sơn Cốc'],['🪨','Linh Mạch',2330*MSC,760*MSC,'Linh khí ×2'],['⬇️','Lối xuống Mạch Sâu',1995*MSC,1180*MSC,'Sắp mở']];
  if(scene==='dam'){const m=DGATE.map(g=>['🌀',g.n,g.dx,g.dy,'Về Hoang Dã']);for(const [i,q] of DAM.dan.entries())m.push(['⛲','Linh Tuyền',q[0],q[1]-40,DISL[DAM.isl[damK(q[0],q[1])]][0]+' · '+(DSP[i].cd>0?'Cạn, đầy sau '+fmtT(DSP[i].cd):'Hồi máu, linh lực')]);return m}

@@ -1,15 +1,15 @@
-// THIÊN CƠ THÀNH: dữ liệu người trong thành (tên, lời chào, hỏi thăm, trò chuyện). Khi có bản đồ thì thanhNap() đưa vào NPCS, NM_NG và các bảng hội thoại; trước đó chỉ hai cửa hàng dùng tên và ảnh tạm.
+// THIÊN CƠ THÀNH: dữ liệu người trong thành (tên, lời chào, hỏi thăm, trò chuyện). thanh.js đưa vào NPCS, NM_NG và các bảng hội thoại.
 // [tên, chức nghiệp, ảnh, khóa hội thoại]
-const THN_NG={phusu:['Phù Sư','Luyện Phù Sư','cd-lieu-van','phusu'],transu:['Trận Sư','Trận Pháp Sư','cd-su-phu','transu'],chuongquy:['Chưởng Quỹ','Chủ Thiên Bảo Các','cd-to-nuong','chuong'],linhgac:['Lính Gác Cầu','Vệ binh','cd-dai-nguu','linh'],
- tieuduoc:['Lâm Tiểu Dược','Hái thuốc','cd-to-nuong','nu'],cohan:['Cố Hàn','Kiếm tu','cd-lieu-van','kiem'],laoho:['Lão Hồ','Tán tu','cd-duoc-lao','tan']};
+const THN_NG={phusu:['Phù Sư','Luyện Phù Sư','cd-phu-su','phusu'],transu:['Trận Sư','Trận Pháp Sư','cd-tran-su','transu'],chuongquy:['Chưởng Quỹ','Chủ Thiên Bảo Các','cd-chuong-quy','chuong'],linhgac:['Lính Gác Cầu','Vệ binh','cd-linh-gac','linh'],
+ tieuduoc:['Lâm Tiểu Dược','Hái thuốc','cd-tieu-duoc','nu'],cohan:['Cố Hàn','Kiếm tu','cd-co-han','kiem'],laoho:['Lão Hồ','Tán tu','cd-lao-ho','tan']};
 const THN_TANG=4;   // mở từ Luyện Khí Tầng 4
 const THN_MUA={phusu:'Xem đồ nghề Phù',transu:'Xem đồ nghề Trận'};
 const THN_CHAN=['Dừng bước! Qua cầu là Thiên Cơ Thành, phường thị của tu sĩ.','Ngươi mới {t}. Đại trận dưới nền thành đè lên kẻ tu vi non, ta không dám cho qua. Tới Luyện Khí Tầng 4 rồi hãy quay lại.'],
- THN_QUA=['Khí tức ổn rồi đấy. Vào đi, nhớ trong thành không được động thủ.','Lại là ngươi. Qua đi.','Thiên Bảo Các mỗi ngày mở một phiên, đừng có vét sạch túi trong đó.'];
+ THN_QUA=['Khí tức ổn rồi đấy. Vào đi, nhớ trong thành không được động thủ.','Lại là ngươi. Qua đi.','Thiên Bảo Các còn đang sửa soạn, qua xem cho biết cũng được.'];
 const THN_MO={
 phusu:['Ấy, đừng đạp lên tờ giấy dưới đất! Mực còn ướt.','Đêm qua ta vẽ bốn mươi lá, hỏng ba mươi chín.','Ngươi… có phải người giao mực không? Không à? Vậy mời xem hàng.'],
 transu:['Đứng yên. Ngươi vừa bước lên sinh môn của ta.','Nói ngắn gọn. Trận còn đang chạy.','Muốn học trận thì trước hết học cách đứng cho thẳng.'],
-chuongquy:['Quý khách ghé Thiên Bảo Các, mời vào trong dùng trà.','Hôm nay có món hay đấy, ta không nói trước đâu.','Linh thạch nặng túi thì bước chân cũng vững hơn, phải không?'],
+chuongquy:['Quý khách ghé Thiên Bảo Các, mời vào trong dùng trà.','Các còn đang sửa soạn, mời quý khách xem sảnh trước.','Linh thạch nặng túi thì bước chân cũng vững hơn, phải không?'],
 linhgac:['Có việc gì?','Trong thành cấm động thủ. Nhắc trước cho khỏi nói sau.','Hôm nay yên. Yên là tốt.'],
 tieuduoc:['A, huynh cũng đi hái thuốc à?','Giỏ của ta sắp đầy rồi này!','Suỵt… huynh có ngửi thấy mùi sen không?'],
 cohan:['… Ngươi cầm kiếm?','Nói.','Ta đang đếm hơi thở. Ngươi làm ta quên mất tới mấy.'],
@@ -17,9 +17,9 @@ laoho:['Này, tiểu tử! Có rượu không?','Lại đây ngồi, đứng chi
 const THN_HOI={
 phusu:[['Muốn tự vẽ phù thì cần gì?','Một Phù Án đặt ở nhà, bút, giấy, chu sa, và một Phù Đồ để vẽ theo. Thiếu thứ nào ta cũng có bán. Kiên nhẫn thì không bán được.'],['Phù Đồ ghép thế nào?','Mỗi mảnh tàn đồ là một phần tư. Hai mảnh đã vẽ được Trung Phẩm, đủ bốn mảnh mới mong ra Cực Phẩm.'],['Giấy thượng hạng khác gì giấy thường?','Giấy thường rót quá tay là cháy. Giấy tốt thì cho ngươi sai thêm một chút. Một chút đó đáng giá cả lá phù.']],
 transu:[['Muốn khắc trận cần chuẩn bị gì?','Trận Bàn đặt ở nhà, Khắc Trận Đao, Trận Thạch, và Trận Đồ. Từ Luyện Khí Tầng 4 mới đủ thần trí mà khắc.'],['Trận hỏng giữa chừng thì sao?','Thì rút ra hoặc rót linh khí mà vá. Tiếc trận quá thì mất mạng, nhớ lấy.'],['Trận kỳ bày trước hay tới lúc đánh mới bày?','Kẻ giỏi bày trước nửa canh giờ. Kẻ dở bày khi yêu thú đã cắn vào chân.']],
-chuongquy:[['Đấu giá diễn ra thế nào?','Mỗi ngày một phiên, năm món, món quý nhất để cuối. Ta gọi ba tiếng mà không ai trả thêm thì gõ búa.'],['Nâng mạnh để làm gì?','Có người thấy thế thì chùn, có người lại nổi máu. Nhìn mặt mà nâng, quý khách ạ.'],['Món đã qua có đấu lại được không?','Không. Đồ quý cũng như duyên, qua là qua.']],
+chuongquy:[['Đấu giá diễn ra thế nào?','Các còn đang sửa soạn. Ngày mở cửa, mỗi tối thứ Bảy một phiên, mười món, món quý nhất để cuối cùng. Ta gọi ba tiếng mà không ai trả thêm thì gõ búa.'],['Ta gửi đồ nhờ bán được không?','Được, chờ ngày khai trương. Bán được thì Thiên Bảo Các lấy hai phần mười, không ai mua thì trả lại nguyên vẹn, không lấy một viên.'],['Món đã qua có đấu lại được không?','Không. Đồ quý cũng như duyên, qua là qua.']],
 linhgac:[['Vì sao trong thành không được động thủ?','Dưới nền đá là đại trận. Ai rút kiếm trước, trận khóa người đó trước.'],['Ngươi gác ở đây bao lâu rồi?','Sáu năm. Đổi ba đời giáo, chưa đổi chỗ đứng.'],['Khu chợ phía tây sao đóng cửa?','Tán Tu Phường đang sửa. Mở thì ta báo.']],
-tieuduoc:[['Muội hay hái thuốc ở đâu?','Ngoài Hoang Dã, chỗ có nước. Nhưng ta chỉ dám đi ven rừng thôi, vào sâu là chân run.'],['Muội có đấu giá không?','Có chứ! Mà toàn thua công tử Kim. Huynh giúp ta thắng hắn một lần đi.'],['Giỏ này nặng không?','Nặng, mà vui. Nặng tức là có tiền.']],
+tieuduoc:[['Muội hay hái thuốc ở đâu?','Ngoài Hoang Dã, chỗ có nước. Nhưng ta chỉ dám đi ven rừng thôi, vào sâu là chân run.'],['Muội có định tới đấu giá không?','Có chứ! Ta đang để dành từng viên đây. Huynh đừng có giơ tay tranh với ta nhé!'],['Giỏ này nặng không?','Nặng, mà vui. Nặng tức là có tiền.']],
 cohan:[['Kiếm của huynh tên gì?','Không tên. Nó chưa làm được việc gì đáng có tên.'],['Huynh luyện kiếm ở đâu?','Dưới thác. Nước không biết nương tay.'],['Huynh có bạn không?','… Hôm nay coi như có.']],
 laoho:[['Tiền bối đi những đâu rồi?','Chỗ nào có rượu là lão đi rồi. Chỗ không có rượu thì đi một lần cho biết.'],['Có mẹo đấu giá nào không?','Đừng trả vội. Để chúng nó cắn nhau trước, tới tiếng gọi thứ hai hãy giơ tay. Lão sống bằng mẹo đó.'],['Bia đá giữa quảng trường để làm gì?','Khắc tên người giỏi nhất thành. Giờ nó còn trống trơn, ngươi thấy không? Trống thì mới đẹp.']]};
 // trò chuyện: [NPC hỏi, [đáp hợp ý, nói lại], [đáp khác, …], [đáp khác, …]]

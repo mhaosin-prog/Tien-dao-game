@@ -152,6 +152,6 @@ function invN(id){const e=INV.find(i=>i.id===id);return e?e.n:0}
  window.updateShopBtn=()=>{ctxPanels();let v=null;
   if(scene==='town'&&npcInit&&!P.lock)for(const n of NPCS)if((n.k==='merchant'||n.k==='thuthu'||n.k==='duoclao'||n.k==='danlao'||n.k==='smith')&&n.near<170){v=n.k;break}
   if(!v&&!P.lock)v=thnCua();
-  setHid(btn,!v||!ndGoi(v)&&P.nd>=4&&NPCS.some(n=>n.k===v));if(v){setTxt(btn.querySelector('b'),ndGoi(v)?'💬 Trò chuyện':SHTEN[v])}if(v&&v!==vendor&&!thu){vendor=v;0;if(!sh.hidden)open()}
+  setHid(btn,!v||!ndGoi(v)&&P.nd>=4&&NPCS.some(n=>n.k===v&&n.near<170));if(v){setTxt(btn.querySelector('b'),ndGoi(v)?'💬 Trò chuyện':SHTEN[v])}if(v&&v!==vendor&&!thu){vendor=v;0;if(!sh.hidden)open()}
   if(!v&&!sh.hidden&&!thu)close()};
 })();

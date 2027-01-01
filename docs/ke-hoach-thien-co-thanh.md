@@ -30,13 +30,13 @@ Chốt ngày 01/01/2027.
 
 ## Chờ ảnh (11 bảng)
 - [x] 1. Bản đồ (v21.7): lưới đi lại, vật che, biển tên, qua cầu, bản đồ nhỏ và lớn, cảnh động. Mã ở `js/thanh.js`, dữ liệu ở `js/thanh-map-data.js`
-- [ ] 2. Nền trong Thiên Bảo Các: `assets/ui/dau-gia.webp`
-- [ ] 3 tới 6. Phù Sư, Trận Sư, Chưởng Quỹ, lính gác
-- [ ] 7 tới 9. Ba người dân đi dạo
-- [ ] 10, 11. Chân dung: `assets/ui/cd-*.webp` (bảng 11 chỉ còn ba người dân)
+- [x] 2. Nền trong Thiên Bảo Các: `assets/ui/dau-gia.webp`
+- [x] 3 tới 6. Phù Sư, Trận Sư, Chưởng Quỹ, lính gác
+- [x] 7 tới 9. Ba người dân đi dạo
+- [x] 10, 11. Chân dung: `assets/ui/cd-*.webp` (bảng 11 chỉ còn ba người dân)
 
 ## Làm sau khi có bản đồ
-- [ ] Lính gác chặn người dưới Tầng 4 (lời đã có ở `THN_CHAN`, `THN_QUA`)
-- [ ] Đưa bảy người vào thiện cảm và bảng Nhân Mạch
+- [x] Lính gác chặn người dưới Tầng 4 (lời đã có ở `THN_CHAN`, `THN_QUA`)
+- [x] Đưa bảy người vào thiện cảm và bảng Nhân Mạch
 - [ ] Nhiệm vụ ngắn dẫn tới thành khi lên Tầng 4
 - [x] Bản đồ nhỏ, bản đồ lớn, tên vùng
