@@ -3,7 +3,7 @@
 const THN={on:0,img:null,A:null,B:[],ia:0,ib:0,oa:null,ob:null,t:0,nhac:0,bui:[],khoi:[]};
 const THN_CAU=[1440,128],THN_RA=[1360,1492],THN_VAO=[1360,1060],THN_VE=[1318,296];   // (toạ độ ảnh) đầu cầu phía bắc, mặt ngoài cổng thành, chỗ hiện ra khi vào thành, chỗ hiện ra khi về trấn
 const THN_SHOP=[{n:'Phù Các',s:'Đồ nghề Phù',x:512,y:752,lx:490,ly:560,i:'🧧'},{n:'Trận Các',s:'Đồ nghề Trận',x:2244,y:744,lx:2290,ly:560,i:'🚩'},{n:'Thiên Bảo Các',s:'Đại Hội Đấu Giá tối thứ Bảy',x:1360,y:470,lx:1360,ly:330,i:'🔨'},
- {n:'Tán Tu Phường',s:'Chợ tán tu · sắp mở',x:800,y:1046,lx:790,ly:950,i:'⛺'},{n:'Tuý Tiên Lâu',s:'Tửu lâu',x:2176,y:1216,lx:2200,ly:1000,i:'🍶'},{n:'Bia Thiên Kiêu',s:'Bảng vinh danh tu sĩ',x:1360,y:845,lx:1360,ly:600,i:'🪨'}];
+ {n:'Tán Tu Phường',s:'Chợ của người chơi',x:800,y:1046,lx:790,ly:950,i:'⛺'},{n:'Tuý Tiên Lâu',s:'Tửu lâu',x:2176,y:1216,lx:2200,ly:1000,i:'🍶'},{n:'Bia Thiên Kiêu',s:'Bảng vinh danh tu sĩ',x:1360,y:845,lx:1360,ly:600,i:'🪨'}];
 const THN_WP=[[1360,1040],[1080,1040],[1640,1040],[1100,900],[1620,900],[1080,700],[1640,700],[1000,560],[1720,560],[1360,590],[760,480],[1960,480],[840,420],[1880,420],[1260,1000],[1460,1000],[760,900],[2120,1260],[1980,1290]];
 const THN_G=(()=>{const g=new Uint8Array(TOWN_GW*TOWN_GH).fill(1);let i=0,v=0;for(const r of THN_RLE.split(',')){const n=parseInt(r,36);g.fill(v,i,i+n);i+=n;v^=1}return g})(),THN_G0=Uint8Array.from(TGRID),THN_S0=SHOPS.slice(),THN_W0=NPC_WP.slice();
 SC_NAME.thanh='Thiên Cơ Thành';SO_CANH.push('thanh');

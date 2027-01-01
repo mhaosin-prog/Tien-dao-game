@@ -21,6 +21,7 @@ async function mangFire(){
   dat:(p,v)=>D.ref(p).set(v),xoa:p=>D.ref(p).remove(),them:(p,v)=>D.ref(p).push(v),lay:p=>D.ref(p).once('value').then(s=>s.val()),
   roi:p=>D.ref(p).onDisconnect().remove(),
   nghe:(p,ev,cb,no)=>{const r=D.ref(p),f=s=>cb(s.key,s.val());r.on(ev,f,no);return ()=>r.off(ev,f)},
+  ngheCuoi:(p,n,cb,no)=>{const r=D.ref(p).orderByChild('at').limitToLast(n),f=s=>cb(s.key,s.val());r.on('child_added',f,no);r.on('child_changed',f);return ()=>{r.off('child_added',f);r.off('child_changed',f)}},
   lech:cb=>{const r=D.ref('.info/serverTimeOffset'),f=s=>cb(+s.val()||0);r.on('value',f);return ()=>r.off('value',f)},
   noi:cb=>{const r=D.ref('.info/connected'),f=s=>cb(!!s.val());r.on('value',f);return ()=>r.off('value',f)}};
 }

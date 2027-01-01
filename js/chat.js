@@ -1,0 +1,40 @@
+// KHUNG CHAT: Thế Giới và Khu Vực (theo cảnh đang đứng). Bạn Bè, Tông Môn để sẵn chỗ.
+// Máy chủ: chat/{tg | kv-cảnh}/{uid}_{0..5} {u,ten,lv,nh,t chữ,at,s ô sạp}. Mỗi người có 6 chỗ xoay vòng, một chỗ 30 giây mới ghi lại được: vừa chặn nói dồn dập, vừa khỏi phải dọn tin cũ.
+const CHT={L:{tg:[],kv:[]},off:{},kv:'',uid:'',tab:'tg',moi:0,o:[0,0,0,0,0,0],gui:0,an:{},luc:0,hien:1,loi:''},CHT_N=40,CHT_DAI=120;
+try{CHT.an=JSON.parse(localStorage.getItem('tt-chat-an')||'{}')||{};CHT.hien=localStorage.getItem('tt-chat-hien')!=='0'}catch(_){}
+const chtNho=()=>{try{localStorage.setItem('tt-chat-an',JSON.stringify(CHT.an));localStorage.setItem('tt-chat-hien',CHT.hien?'1':'0')}catch(_){}},chtCo=()=>!!(MANG.T&&MANG.uid&&MANG.g&&MANG.T.ngheCuoi),chtCanh=()=>ttpCanh()||(thnO()?'thanh':scene);
+const chtSach=s=>String(s||'').replace(/[\u0000-\u001f\u200b-\u200f\u202a-\u202e\u2060-\u2069]/g,' ').replace(/\s+/g,' ').trim().slice(0,CHT_DAI);
+function chtVao(K,k,v){if(!v||typeof v.at!=='number'||typeof v.t!=='string'||typeof v.ten!=='string')return;const t=chtSach(v.t);if(!t)return;const L=CHT.L[K],q={k,u:String(v.u),ten:chtSach(v.ten).slice(0,16)||'?',lv:Math.max(0,Math.min(16,v.lv|0)),nh:nhKhoa(v.nh)||'',t,at:v.at,s:/^[1-4]-\d\d$/.test(v.s||'')?v.s:''};
+ const c=L.find(a=>a.k===k&&a.t===t&&Math.abs(a.at-q.at)<2e4);if(c){c.at=q.at}else{L.push(q);if(!CHT.an[q.u]&&q.at>CHT.luc-3e3&&q.u!==MANG.uid){if(chtP.hidden||CHT.tab!==K)CHT.moi++;chtChay(K,q)}}L.sort((a,b)=>a.at-b.at);if(L.length>80)L.splice(0,L.length-80);chtVe()}
+function chtNghe(){const on=started&&chtCo()&&!SG;if(!on){if(CHT.uid){for(const k in CHT.off)CHT.off[k]();Object.assign(CHT,{off:{},uid:'',kv:'',L:{tg:[],kv:[]},moi:0})}return}
+ const hong=e=>{CHT.loi=clLuat(e)?'Máy chủ chưa có luật chat. Dán luật mới rồi vào lại.':'Chưa nối được chat.';chtVe()};
+ if(CHT.uid!==MANG.uid){for(const k in CHT.off)CHT.off[k]();Object.assign(CHT,{off:{},uid:MANG.uid,kv:'',L:{tg:[],kv:[]},moi:0,luc:dhGio(),loi:''});CHT.off.tg=MANG.T.ngheCuoi('chat/tg',CHT_N,(k,v)=>chtVao('tg',k,v),hong)}
+ const c=chtCanh();if(c!==CHT.kv&&SC_NAME[c]&&/^[a-z0-9]+$/.test(c)){if(CHT.off.kv)CHT.off.kv();CHT.kv=c;CHT.L.kv=[];CHT.off.kv=MANG.T.ngheCuoi('chat/kv-'+c,CHT_N,(k,v)=>{if(CHT.kv===c)chtVao('kv',k,v)},hong);chtVe()}}
+async function chtGui(t,s){t=chtSach(t);if(!t)return '';if(!chtCo())return 'Cần đăng nhập Google để chat';const now=Date.now();if(now-CHT.gui<2500)return 'Nói chậm lại một chút';const K=CHT.tab==='kv'?'kv-'+CHT.kv:'tg';CHT.gui=now;
+ const d={u:MANG.uid,ten:P.name.slice(0,16),lv:P.lv,nh:nhKhoa(P.nh)||'',t,at:MANG.T.gio()};if(s)d.s=s;
+ for(let n=0;n<6;n++){const i=CHT.o.indexOf(Math.min(...CHT.o));if(CHT.o[i]&&now-CHT.o[i]<30500)return 'Bạn nói nhanh quá, chờ vài giây nhé';CHT.o[i]=now;try{await clHan(MANG.T.dat('chat/'+K+'/'+MANG.uid+'_'+i,d),8000);return ''}catch(e){if(!clLuat(e))return 'Mạng chậm, tin chưa gửi được'}}
+ return 'Máy chủ từ chối tin này. Có thể chưa dán luật mới'}
+// ===== màn hình =====
+const chtB=document.createElement('button');chtB.id='chtB';chtB.hidden=true;chtB.setAttribute('aria-label','Mở khung chat');chtB.innerHTML='<i>💬</i><em hidden></em>';document.body.appendChild(chtB);
+const chtD=document.createElement('div');chtD.id='chtD';document.body.appendChild(chtD);
+const chtP=document.createElement('div');chtP.id='chtP';chtP.hidden=true;document.body.appendChild(chtP);
+chtP.innerHTML='<div class="t"><button data-k="tg">Thế Giới</button><button data-k="kv">Khu Vực</button><button data-k="bb">Bạn Bè</button><button data-k="tm">Tông Môn</button><button class="x" aria-label="Đóng">✕</button></div><form><input id="chtI" maxlength="'+CHT_DAI+'" autocomplete="off" enterkeyhint="send" aria-label="Nội dung tin"><button class="rao" type="button">📣 Rao sạp</button><button class="g">Gửi</button></form><div class="l"></div><div class="c"></div>';
+const chtQ=s=>chtP.querySelector(s),chtGio=at=>{const d=new Date(at),s=(dhGio()-at)/1000,p=n=>String(n).padStart(2,'0');return s<60?'vừa xong':s<3600?Math.floor(s/60)+' phút':s<86400?p(d.getHours())+':'+p(d.getMinutes()):d.getDate()+'/'+(d.getMonth()+1)};
+function chtMo(on){if(on&&(!started||P.lock))return;chtP.hidden=!on;if(on){for(const h in held)held[h]=0;CHT.moi=0;CHT.chon='';chtD.innerHTML='';chtVe()}else{chtQ('#chtI').blur();eatClick()}}
+function chtVe(){const e=chtB.lastChild,n=CHT.moi;setHid(e,!n);if(n)setTxt(e,n>99?'99+':n+'');if(chtP.hidden)return;const K=CHT.tab,co=chtCo(),noi=K==='tg'||K==='kv';for(const b of chtP.querySelectorAll('[data-k]'))b.classList.toggle('on',b.dataset.k===K);
+ chtQ('form').hidden=!noi||!co;chtQ('.rao').hidden=K!=='tg'||!ttpKho().o;chtQ('#chtI').placeholder=K==='kv'?'Nói với người ở '+(SC_NAME[CHT.kv]||'đây'):'Nói với cả thế giới';
+ const l=chtQ('.l'),an=Object.keys(CHT.an).length;let h='';
+ if(!noi)h='<p>'+(K==='bb'?'Mở khi có kết bạn: tìm nhau bằng ID hoặc tên nhân vật.':'Mở khi có Tông Môn.')+'</p>';else if(!co)h='<p>Đăng nhập Google để chat với người chơi khác. Vào Cài Đặt → Về menu → Đăng nhập.</p>';else if(CHT.loi)h='<p>⚠️ '+CHT.loi+'</p>';
+ else{const L=CHT.L[K].filter(q=>!CHT.an[q.u]).slice().reverse();h=L.length?L.map(q=>{const toi=q.u===MANG.uid,id=q.k+q.at;return '<div class="m'+(toi?' toi':'')+'" data-m="'+id+'"><img data-nh="'+q.nh+'" src="'+(nhAv(q.nh)||withVer('assets/ui/avatar-default.png'))+'" alt=""><div><b>'+svEsc(q.ten)+'</b><small>'+realmName(q.lv)+' · '+chtGio(q.at)+'</small><p>'+svEsc(q.t)+'</p>'+(q.s?'<button data-s="'+q.s+'">🛒 Tới sạp '+q.s+'</button>':'')+(CHT.chon===id&&!toi?'<button data-an="'+svEsc(q.u)+'" data-ten="'+svEsc(q.ten)+'">Ẩn tin của người này</button>':'')+'</div></div>'}).join(''):'<p>'+(K==='kv'?'Chưa ai nói gì ở '+(SC_NAME[CHT.kv]||'đây')+'.':'Chưa ai nói gì. Mở lời trước đi!')+'</p>'}
+ if(l._h!==h){l._h=h;l.innerHTML=h}const c='<button data-hien>'+(CHT.hien?'Tắt':'Bật')+' tin nổi ngoài màn hình</button>'+(an?'<button data-bo>Bỏ ẩn '+an+' người</button>':''),f=chtQ('.c');if(f._h!==c){f._h=c;f.innerHTML=c}}
+// tin nổi: hai dòng mới nhất cạnh nút chat, tự mờ đi
+function chtChay(K,q){if(!CHT.hien||!chtP.hidden||chtB.hidden)return;const e=document.createElement('div');e.innerHTML='<i>'+(K==='tg'?'Thế Giới':'Khu Vực')+'</i> <b>'+svEsc(q.ten)+':</b> '+svEsc(q.t);chtD.appendChild(e);while(chtD.children.length>2)chtD.firstChild.remove();setTimeout(()=>e.remove(),9000)}
+chtB.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();SFX.play('step');chtMo(1)});
+chtP.addEventListener('pointerdown',e=>e.stopPropagation());for(const k of ['keydown','keyup'])chtP.addEventListener(k,e=>{e.stopPropagation();if(e.key==='Escape')chtMo(0)});
+chtP.addEventListener('submit',async e=>{e.preventDefault();const i=chtQ('#chtI'),t=i.value;if(!chtSach(t))return;i.value='';const s=await chtGui(t);if(s){toast(s);if(!i.value)i.value=t}});
+chtP.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b){const m=e.target.closest('.m');if(m){CHT.chon=CHT.chon===m.dataset.m?'':m.dataset.m;chtVe()}return}const D=b.dataset;if(b.className==='x'){chtMo(0);return}if(D.k){CHT.tab=D.k;CHT.chon='';SFX.play('step');chtVe();return}
+ if('hien' in D){CHT.hien=CHT.hien?0:1;chtNho();chtVe();return}if('bo' in D){CHT.an={};chtNho();chtVe();return}if(D.an){CHT.an[D.an]=D.ten;chtNho();toast('Đã ẩn tin của '+D.ten);chtVe();return}
+ if(b.classList.contains('rao')){const o=ttpKho().o;if(!o)return;b.disabled=true;const n=Object.values(ttpKho().ban).filter(q=>!q.tra).length,s=TTP.S[o],r=await chtGui((s&&s.sap?s.sap:'Sạp của '+P.name)+' đang bày '+n+' món ở ô '+o+', mời ghé xem!',o);b.disabled=false;if(r)toast(r);return}
+ if(D.s){chtMo(0);if(ttpO())ttpDiSap(D.s);else if(thnO()){toast('Sạp '+D.s+' ở Tán Tu Phường, đi qua cánh cửa gỗ');const q=tdToi('phuong1');if(q)tdDi(q[0],q[1],{qua:1})}else toast('Sạp '+D.s+' ở Tán Tu Phường, trong Thiên Cơ Thành')}});
+let chtCd=0;{const _=updateMinimap;updateMinimap=function(dt){_(dt);if((chtCd-=dt||.016)>0)return;chtCd=.4;chtNghe();const h=!started||!!P.lock||!!SG;setHid(chtB,h);setHid(chtD,h);if(h&&!chtP.hidden&&P.lock)chtMo(0)}}
+setInterval(()=>{if(!chtP.hidden)chtVe()},20000);

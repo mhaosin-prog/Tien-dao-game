@@ -10,3 +10,4 @@
 #ttpP .dung{display:flex;flex-direction:column;gap:8px;justify-content:center;min-height:100%}#ttpP .ks{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}#ttpP .ks button{padding:6px 4px;border-radius:12px;border:1.4px solid rgba(150,200,180,.35);background:rgba(8,26,23,.8);font-size:13px}#ttpP .ks button.on{border-color:#ffdf94;background:#1d5a4d;font-weight:700}#ttpP .ks img{display:block;width:100%;height:118px;object-fit:contain;margin-bottom:3px}
 #ttpP input{flex:1;min-width:0;height:44px;padding:0 14px;border-radius:10px;border:1.3px solid #c99a4b;background:#0b211d;color:#fff3d4;font:600 16px system-ui}#ttpP .dung p{margin:0;text-align:center;color:#d3e1d8}
 #ttpBtn,#ttpBtn2{height:42px;padding:0 16px;border-radius:14px}#ttpBtn b,#ttpBtn2 b{font-size:13px}
+#ttpP .dhCt .h+p{margin-top:9px}
