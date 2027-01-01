@@ -117,6 +117,12 @@
           ".write": "auth != null && newData.exists() && root.child('cho/' + $id + '/u').exists() && root.child('cho/' + $id + '/u').val() !== auth.uid && newData.child('u').val() === auth.uid && newData.child('ten').isString() && newData.child('ten').val().length <= 16 && (data.exists() ? (data.child('u').val() === auth.uid && newData.child('at').val() === data.child('at').val() && newData.child('nhan').val() === 1) : (newData.child('at').val() === now && !newData.child('nhan').exists()))"
         }
       }
+    },
+    "sap": {
+      ".read": "auth != null",
+      "$o": {
+        ".write": "auth != null && $o.matches(/^[1-3]-[0-9][0-9]$/) && (newData.exists() ? ((!data.exists() || data.child('u').val() === auth.uid || data.child('at').val() < now - 259200000) && newData.child('u').val() === auth.uid && newData.child('at').val() === now && newData.child('nv').isString() && newData.child('ten').isString() && newData.child('ten').val().length <= 16 && newData.child('sap').isString() && newData.child('sap').val().length <= 20 && newData.child('k').isNumber() && newData.child('nh').isString() && newData.child('nh').val().length < 50) : data.child('u').val() === auth.uid)"
+      }
     }
   }
 }
