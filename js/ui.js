@@ -25,6 +25,7 @@ document.addEventListener('fullscreenchange',fsSync);document.addEventListener('
  const SOON={settings:'Cài đặt',quit:'Thoát'};
  document.querySelectorAll('#mainv [data-act]').forEach(b=>b.addEventListener('click',()=>{
   const a=b.dataset.act;
+  if(document.readyState==='loading'){if(!b._doi){b._doi=1;addEventListener('DOMContentLoaded',()=>{b._doi=0;b.click()},{once:true})}return}   // bấm khi mã còn đang tải: chờ tải xong rồi mới mở
   if(a==='new'){if(!saveNewSlot())return;newName()}
   else if(a==='cont')saveOpen('load');
   else if(a==='settings')openGfx();

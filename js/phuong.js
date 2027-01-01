@@ -45,6 +45,8 @@ async function ttpThu(){if(ttpBan||!started||!dhCo()||CL.u!==MANG.uid)return;ttp
  catch(e){console.warn('Chưa đối chiếu được sạp',e)}finally{ttpBan=0;if(typeof ttpVeLai==='function')ttpVeLai()}}
 let ttpCd=8;{const _=updateMinimap;updateMinimap=function(dt){_(dt);if(ttpO())setTxt($('mmName'),SC_NAME[ttpCanh()]);if(!started||SG)return;if(ttpO()&&dhCo()&&!TTP.noi)ttpNghe(1);if((ttpCd-=dt||.016)<=0){ttpCd=ttpO()?15:45;const o=ttpKho();if(dhCo()&&(o.o||Object.keys(o.ban).length||Object.keys(o.mua).length))ttpThu()}}}
 MANG.khi.push(v=>{if(!v)ttpNghe(0)});
+// xoá nhân vật thì dẹp luôn sạp và hàng chưa bán, khỏi nằm lại trên máy chủ
+{const _=clXoa;clXoa=function(i,d){_(i,d);const o=d&&d.p&&d.p.ttp,u=d&&d.cl&&d.cl.u;if(!o||!u||u!==MANG.uid||!MANG.T)return;for(const ma in o.ban||{})MANG.T.xoa('cho/'+ma).catch(()=>{});if(o.o)MANG.T.xoa('sap/'+o.o).catch(()=>{})}}
 // ===== cảnh =====
 const TTP_ANH={};function ttpAnh(n){let i=TTP_ANH[n];if(!i){i=TTP_ANH[n]=new Image();i.src=withVer('assets/phuong/'+n+'.webp')}return i.complete&&i.naturalWidth?i:null}
 const ttpNap=()=>!!ttpAnh('nen');

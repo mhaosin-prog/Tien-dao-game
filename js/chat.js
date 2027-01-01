@@ -40,7 +40,7 @@ chtP.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b
  if(b.classList.contains('hoi')){const i=chtQ('#chtI');if(!/^Cần mua/.test(i.value))i.value='Cần mua '+i.value;i.focus();return}
  if(b.classList.contains('rao')){const o=ttpKho().o;if(!o)return;b.disabled=true;const n=Object.values(ttpKho().ban).filter(q=>!q.tra).length,s=TTP.S[o],r=await chtGui((s&&s.sap?s.sap:'Sạp của '+P.name)+' đang bày '+n+' món ở ô '+o+', mời ghé xem!',o);b.disabled=false;if(r)toast(r);return}
  if(D.s){chtMo(0);if(ttpO())ttpDiSap(D.s);else if(thnO()){toast('Sạp '+D.s+' ở Tán Tu Phường, đi qua cánh cửa gỗ');const q=tdToi('phuong1');if(q)tdDi(q[0],q[1],{qua:1})}else toast('Sạp '+D.s+' ở Tán Tu Phường, trong Thiên Cơ Thành')}});
-let chtCd=0;{const _=updateMinimap;updateMinimap=function(dt){_(dt);if((chtCd-=dt||.016)>0)return;chtCd=.4;chtNghe();const h=!started||!!P.lock||!!SG;setHid(chtB,h);setHid(chtD,h);if(h&&!chtP.hidden&&P.lock)chtMo(0)}}
+let chtCd=0;{const _=updateMinimap;updateMinimap=function(dt){_(dt);if((chtCd-=dt||.016)>0)return;chtCd=.4;chtNghe();const h=!started||!!P.lock||!!SG;setHid(chtB,h);setHid(chtD,h);if(!h){const r=caiBtn.getBoundingClientRect(),k=Math.round(innerWidth-r.left-2)+'|'+Math.round(r.top+r.height/2-22);if(r.width&&chtB._cho!==k){chtB._cho=k;const [a,b]=k.split('|');chtB.style.right=a+'px';chtB.style.top=b+'px'}}if(h&&!chtP.hidden&&P.lock)chtMo(0)}}
 setInterval(()=>{if(!chtP.hidden)chtVe()},20000);
 
 // ===== bong bóng trên đầu: nói gần =====

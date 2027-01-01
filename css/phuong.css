@@ -11,3 +11,4 @@
 #ttpP input{flex:1;min-width:0;height:44px;padding:0 14px;border-radius:10px;border:1.3px solid #c99a4b;background:#0b211d;color:#fff3d4;font:600 16px system-ui}#ttpP .dung p{margin:0;text-align:center;color:#d3e1d8}
 #ttpBtn,#ttpBtn2{height:42px;padding:0 16px;border-radius:14px}#ttpBtn b,#ttpBtn2 b{font-size:13px}
 #ttpP .dhCt .h+p{margin-top:9px}
+.dhT .d{white-space:nowrap}#ttpP .dhTab button{white-space:nowrap}@media (max-width:760px){#ttpP .dhTab{gap:4px}#ttpP .dhTab button{padding:0 8px;font-size:12.5px}#ttpP .dhT{gap:7px}}
