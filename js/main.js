@@ -28,7 +28,7 @@ function warmStep(dt){
  ctx.restore()}
 let hintT=0;
 function frame(now){
- const raw=paused?0:Math.min(.05,(now-last)/1000);last=now;warmStep(raw);if(scene!=='wild'&&!FD.to)wildMiniStep(started?2:6);
+ const raw=paused||docKhoa?0:Math.min(.05,(now-last)/1000);last=now;warmStep(raw);if(scene!=='wild'&&!FD.to)wildMiniStep(started?2:6);
  perfWatch(raw);
  let dt=raw;if(TS.hs>0){TS.hs-=raw;dt=0}else if(TS.slow>0)dt=raw*.35;   // khựng hình / chậm thời gian
  if(TS.slow>0)TS.slow-=raw;if(TS.shk>0)TS.shk-=raw;
