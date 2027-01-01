@@ -70,6 +70,7 @@ function usePill(id){
 function updatePills(dt){
  for(const k in PCD)if(PCD[k]>0)PCD[k]-=dt;
  for(const k in BUFF){BUFF[k]-=dt;if(BUFF[k]<=0){delete BUFF[k];refreshStats()}}
+ if(P.ko>0)HOT.length=0;   // gục rồi thì thuốc trong người hết tác dụng, không hồi máu cho cái xác
  for(let i=HOT.length-1;i>=0;i--){const h=HOT[i],s=Math.min(dt,h.t);P.hp=Math.min(ST.hp,P.hp+h.hp*s/h.d);h.t-=dt;if(h.t<=0)HOT.splice(i,1)}
 }
 // biểu tượng đan đang có hiệu lực, dưới thanh trạng thái (toạ độ màn hình)

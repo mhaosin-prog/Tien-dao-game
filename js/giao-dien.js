@@ -10,8 +10,8 @@ let gdFv=0;if(document.fonts)document.fonts.load('700 12px "Lora TT"','Luyện K
 let gdSalV=0,gdSalT=-9;const gdSal=()=>{if(t0-gdSalT>1||t0<gdSalT){gdSalT=t0;gdSalV=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--sal'))||0}return gdSalV};
 const gdNgang=()=>VW>VH,gdTL=()=>gdNgang()?Math.max(.78,Math.min(.88,(VW-376)/292)):Math.max(.55,Math.min(1,(VW-172)/278)),gdOx=()=>gdNgang()?8+gdSal():-14;
 const gdPhai=()=>gdOx()+292*gdTL();   // mép phải khung trạng thái
-const gdThap=()=>VH<=330,gdBuf=()=>[(gdNgang()?gdSal()+(gdThap()?224:238):222),gdNgang()?gdThap()?86:89:Math.round(100*gdTL())+4];   // chỗ đặt biểu tượng đan: bên phải bốn lệnh bài
-const gdTrai=()=>gdBuf()[0]+(Object.keys(BUFF).length?72:0);   // mép trái của khoảng trống giữa màn hình, ngang tầm hai lệnh bài
+const gdThap=()=>VH<=330,gdBuf=()=>[(gdNgang()?gdSal()+34:14),gdNgang()?gdThap()?86:89:Math.round(100*gdTL())+4];   // chỗ đặt biểu tượng đan: bên phải bốn lệnh bài
+const gdTrai=()=>gdNgang()?gdSal()+238:222;   // mép trái của khoảng trống giữa màn hình, ngang tầm hai lệnh bài
 // ===== ống Sinh Lực / Linh Khí: dải màu có vân nước, trôi chậm =====
 const GD_MAU={hp:[['#ffb39c',0],['#f4503f',.22],['#bb1a1f',.65],['#6d0a12',1]],mp:[['#d0f7ff',0],['#53bdf8',.22],['#1f66cc',.65],['#0f2c6c',1]]},GD_DAI={};
 function gdDai(k){if(GD_DAI[k])return GD_DAI[k];const W=320,H=15,c=mkC(W*3,H*3),g=c.getContext('2d');g.scale(3,3);const G=g.createLinearGradient(0,0,0,H);for(const [q,o] of GD_MAU[k])G.addColorStop(o,q);g.fillStyle=G;g.fillRect(0,0,W,H);
