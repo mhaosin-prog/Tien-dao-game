@@ -7,7 +7,7 @@ const NM_NG={thuthu:['Lão Thủ Thư','Thủ Thư','cd-thu-thu','thu'],smith:['
  vill1:['Thạch Đại Ngưu','Tiều phu','cd-dai-nguu','nguu'],vill2:['Tô Nương','Bán rau','cd-to-nuong','to'],vill3:['Liễu Văn','Thư sinh','cd-lieu-van','lieu']};
 for(const k in NM_NG){const a=NM_NG[k];ND_AI[a[3]]=[a[0],'assets/ui/'+a[2]+'.webp'];const n=NPCS.find(n=>n.k===k);if(n&&!n.n)n.n=a[0]}
 function nmKho(k){let o=P.nmach;if(!o||typeof o!=='object')o=P.nmach={};const q=o[k]||(o[k]={d:NM_DAU,n:0,i:0,g:0});if(k==='duoclao'&&q.d<NM_DUOC)q.d=NM_DUOC;return q}   // Dược Lão quý đệ tử của bạn cũ: vừa gặp đã Có Thiện Cảm, dừng ở đó tới khi có nhiệm vụ riêng
-const nmDiem=k=>nmKho(k).d,nmGiam=k=>{if(!NM_NG[k])return 0;const d=nmDiem(k);return d>90?.2:d>80?.15:d>70?.1:d>60?.05:0};   // giảm giá khi mua, từ mức Có Thiện Cảm
+const nmDiem=k=>nmKho(k).d,nmGiam=k=>{if(!NM_NG[k]&&!THN_NG[k])return 0;const d=nmDiem(k);return d>90?.2:d>80?.15:d>70?.1:d>60?.05:0};   // giảm giá khi mua, từ mức Có Thiện Cảm
 const nmXong=k=>nmKho(k).n>=chNgay();
 function nmCong(k,v){const o=nmKho(k),c=o.d;o.d=Math.max(c,Math.min(NM_TRAN,c+v));return o.d-c}
 // ===== chuyện trò: [NPC hỏi, [đáp hợp ý, NPC nói lại], [đáp khác, …], [đáp khác, …]] =====

@@ -95,18 +95,18 @@ function invN(id){const e=INV.find(i=>i.id===id);return e?e.n:0}
  const sh=$('shop'),grid=$('shGrid'),btn=$('shopBtn');let mode='buy',sel=PILLS[0],q=1,vendor='merchant';
  const buyList=()=>chHang(vendor).flatMap(g=>g.L),owned=it=>(it.dpOf&&dpN(it.dpOf)>=5)||(it.profBook&&(P.prof[it.profBook].on||invN(it.id)))||it.learn&&((it.id in P.tp.learned)||(it.id in P.kp.learned)||it.bd&&bdCo(it.k.slice(3))||it.ltb&&ltHoc(it.k)||invN(it.id)>0);
  const icon=it=>'<img class="it" src="'+withVer(it.icon)+'" alt="'+it.name+'" draggable="false">';
- const sellList=()=>INV.filter(i=>ITEMS[i.id].sell&&(vendor==='duoclao'?ITEMS[i.id].dl:vendor==='smith'?(ITEMS[i.id].cat==='yeu'||ITEMS[i.id].gear):!ITEMS[i.id].dl)).map(i=>ITEMS[i.id]);   // Thợ Rèn thu mua da, nanh yêu thú và trang bị   // Dược Lão thu mua dược liệu & hạt giống; Thương Nhân thu mua yêu liệu
+ const sellList=()=>INV.filter(i=>ITEMS[i.id].sell&&(vendor==='duoclao'?ITEMS[i.id].dl:vendor==='smith'?(ITEMS[i.id].cat==='yeu'||ITEMS[i.id].gear):vendor==='phusu'||vendor==='transu'?(ITEMS[i.id].trk||ITEMS[i.id].tranb||ITEMS[i.id].trdo||/^(tran-|khac-)/.test(i.id)?'transu':ITEMS[i.id].cat==='phu'||ITEMS[i.id].phuan||ITEMS[i.id].pdt?'phusu':'')===vendor:!ITEMS[i.id].dl)).map(i=>ITEMS[i.id]);   // Thợ Rèn thu mua da, nanh yêu thú và trang bị   // Dược Lão thu mua dược liệu & hạt giống; Thương Nhân thu mua yêu liệu
  // mục hàng: gộp các nhóm gần nhau thành một mục trên cùng
  const MUC={'Đan dược Nhất Phẩm':'Đan dược','Đan dược Nhị Phẩm':'Đan dược','Tàn phương, tàn đồ':'Tàn phương','Đồ nghề Phù Lục':'Đồ nghề','Đồ nghề Trận Pháp':'Đồ nghề','Tâm pháp Hoàng Giai':'Tâm pháp','Công pháp Hoàng Giai':'Công pháp','Công pháp Luyện Thể':'Luyện thể','Quản Trị · mọi công pháp để thử':'Quản trị','Sách và đan đột phá':'Đột phá','Thuốc ngâm, cao dán':'Thuốc ngâm','Vật liệu rèn':'Vật liệu'},muc=g=>MUC[g.t]||g.t;
  const LOI={merchant:['Món này hợp với ngài lắm đấy!','Hàng thật, giá thật, người bán cũng thật.','Ngài cầm thử xem, không mua cũng được.','Để lâu là người khác lấy mất đấy.'],thuthu:['Đọc kỹ rồi hãy chọn.','Cuốn này ta chép tay ba tháng.','Sách không vội, ngươi cũng đừng vội.','Tay sạch chưa? Rồi thì cứ xem.'],duoclao:['Vị này lão mới hái sáng nay.','Hợp với ngươi đấy, cầm về đi.','Nhớ cất chỗ khô ráo nhé.','Thơm chứ? Còn sương đấy.'],danlao:['Lửa vừa tới, đan vừa tròn.','Mua một món, nhớ một duyên.','Lò tốt cũng phải có người canh.','Uống ít thôi, đừng tham.'],smith:['Đồ ta làm thì khỏi nói nhiều.','Cầm thử đi, nặng tay chứ?','Chê thì để xuống, đừng gõ!','Xài hư thì mang lại đây.']};
- let tab='',loiI=0;const loi=s=>setTxt($('shLoi'),s||LOI[vendor][loiI++%LOI[vendor].length]);
+ let tab='',loiI=0;const loi=s=>setTxt($('shLoi'),s||(L=>L[loiI++%L.length])(LOI[vendor]||THN_SHLOI[vendor]));
  function render(){
   setTxt($('shStone'),'💎 '+stoneN().toLocaleString('vi'));const G0=chHang(vendor),T=[...new Set(G0.map(muc))],ban=vendor!=='thuthu'&&vendor!=='danlao';if(mode==='buy'&&!T.includes(tab))tab=T[0]||'';
-  const d=nmDiem(vendor),M=NM_MUC[nmMuc(d)],gi=nmGiam(vendor);sh.querySelector('.sht').textContent=NM_NG[vendor][0];$('shTc').innerHTML='<span style="color:'+M[1]+'">'+M[0]+'</span> · '+d+(gi?' · bớt '+gi*100+'%':'');const im='assets/ui/'+NM_NG[vendor][2]+'.webp';if($('shNg').dataset.s!==im){$('shNg').dataset.s=im;$('shNg').src=withVer(im)}if(!$('shLoi').textContent)loi();
+  const d=nmDiem(vendor),M=NM_MUC[nmMuc(d)],gi=nmGiam(vendor);sh.querySelector('.sht').textContent=(NM_NG[vendor]||THN_NG[vendor])[0];$('shTc').innerHTML='<span style="color:'+M[1]+'">'+M[0]+'</span> · '+d+(gi?' · bớt '+gi*100+'%':'');const im='assets/ui/'+(NM_NG[vendor]||THN_NG[vendor])[2]+'.webp';if($('shNg').dataset.s!==im){$('shNg').dataset.s=im;$('shNg').src=withVer(im)}if(!$('shLoi').textContent)loi();
   $('shTabs').innerHTML=T.map(t=>'<button data-t="'+t+'"'+(mode==='buy'&&t===tab?' class="on"':'')+'>'+t+'</button>').join('')+(ban?'<button data-t="" class="ban'+(mode==='sell'?' on':'')+'">Bán ra</button>':'');
   const nhom=mode==='buy'?G0.filter(g=>muc(g)===tab):[{L:sellList()}],list=nhom.flatMap(g=>g.L);
   if(!list.includes(sel))sel=list[0]||null;
-  grid.innerHTML=list.length?'':'<div class="shempty">'+(mode==='buy'?'Mục này hết hàng rồi, '+chCon_()+'.':vendor==='duoclao'?'Chưa có dược liệu hay hạt giống để bán.<br>Hái ở Hoang Dã hoặc trồng ở ruộng Gia Viên.':vendor==='smith'?'Chưa có yêu liệu hay trang bị để bán.':'Chưa có yêu liệu để bán.<br>Giết yêu thú ở Hoang Dã để nhặt yêu liệu.')+'</div>';
+  grid.innerHTML=list.length?'':'<div class="shempty">'+(mode==='buy'?'Mục này hết hàng rồi, '+chCon_()+'.':vendor==='duoclao'?'Chưa có dược liệu hay hạt giống để bán.<br>Hái ở Hoang Dã hoặc trồng ở ruộng Gia Viên.':vendor==='smith'?'Chưa có yêu liệu hay trang bị để bán.':vendor==='phusu'?'Chưa có phù lục hay đồ nghề Phù để bán.':vendor==='transu'?'Chưa có trận kỳ hay đồ nghề Trận để bán.':'Chưa có yêu liệu để bán.<br>Giết yêu thú ở Hoang Dã để nhặt yêu liệu.')+'</div>';
   if(mode==='buy'){const Q=chQua(vendor);if(Q){const e=document.createElement('div');e.className='shqua'+(Q.co?' co':'');e.innerHTML='<span>🎁 '+Q.t+'</span>'+(Q.co?'<b>Nhận</b>':'');if(Q.co)e.onclick=()=>{chNhan(vendor);render();charPanel.refresh()};grid.appendChild(e)}}
   for(const g of nhom){if(g.t&&g.L.length&&(nhom.length>1||g===nhom[0])){const h=document.createElement('div');h.className='shnh';h.innerHTML='<span>'+g.t+'</span>'+(mode==='buy'&&g===nhom[0]&&list.some(i=>chCon(vendor,i)<1/0)?'<small>'+chCon_()+'</small>':'');grid.appendChild(h)}
    for(const it of g.L){const buy=mode==='buy',con=buy?chCon(vendor,it):1/0,co=buy&&owned(it),gia=buy?chGia(vendor,it):it.sell,e=document.createElement('div');e.className='shthe'+(it===sel?' on':'')+(co||con<=0?' het':'');
@@ -139,7 +139,7 @@ function invN(id){const e=INV.find(i=>i.id===id);return e?e.n:0}
   invTake(STONE_ID,cost);invAdd(it.id,q);chMua(vendor,it,q);SFX.play('absorb');
   if(!cost)toast('Đã nhận '+it.name+(it.learn?', vào Nhẫn Trữ Vật để lĩnh ngộ':''));const sl=q;q=1;render();lthMua(it,sl,cost);charPanel.refresh();
  }
- const open=()=>{if(!started)return;mode='buy';tab='';sel=null;q=1;setTxt($('shLoi'),'');sh.hidden=false;render();grid.scrollTop=0},close=()=>{sh.hidden=true};
+ const open=()=>{if(!started)return;mode='buy';tab='';sel=null;q=1;setTxt($('shLoi'),'');sh.hidden=false;render();grid.scrollTop=0},close=()=>{sh.hidden=true;thu=0};let thu=0;window.shBan=v=>{vendor=v;thu=1;open()};   // shBan: mở thẳng cửa hàng của một người, không cần đứng gần
  window.shMo=()=>{if(sh.hidden)open()};tapBtn(btn,()=>{if(sh.hidden)open()});$('shX').addEventListener('click',close);
  sh.addEventListener('pointerdown',e=>{if(e.target===sh)close()});
  $('shMinus').addEventListener('click',()=>{q--;detail()});$('shPlus').addEventListener('click',()=>{q++;detail()});
@@ -151,6 +151,6 @@ function invN(id){const e=INV.find(i=>i.id===id);return e?e.n:0}
  const SHTEN={merchant:'🛒 Thương Nhân',thuthu:'📚 Mua Công Pháp',duoclao:'🌿 Dược Lão',danlao:'⚗️ Đan Lão',smith:'⚒️ Thợ Rèn'};
  window.updateShopBtn=()=>{ctxPanels();let v=null;
   if(scene==='town'&&npcInit&&!P.lock)for(const n of NPCS)if((n.k==='merchant'||n.k==='thuthu'||n.k==='duoclao'||n.k==='danlao'||n.k==='smith')&&n.near<170){v=n.k;break}
-  setHid(btn,!v||!ndGoi(v)&&P.nd>=4);if(v){setTxt(btn.querySelector('b'),ndGoi(v)?'💬 Trò chuyện':SHTEN[v])}if(v&&v!==vendor){vendor=v;0;if(!sh.hidden)open()}
-  if(!v&&!sh.hidden)close()};
+  setHid(btn,!v||!ndGoi(v)&&P.nd>=4);if(v){setTxt(btn.querySelector('b'),ndGoi(v)?'💬 Trò chuyện':SHTEN[v])}if(v&&v!==vendor&&!thu){vendor=v;0;if(!sh.hidden)open()}
+  if(!v&&!sh.hidden&&!thu)close()};
 })();
