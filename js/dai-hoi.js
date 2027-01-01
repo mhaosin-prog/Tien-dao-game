@@ -46,7 +46,8 @@ async function dhGan(p,mo){if(DHO.p===p||DHO.ban)return;DHO.ban=1;try{dhThoi();l
    await MANG.T.dat('dg/ds/'+p,{mo,at:MANG.T.gio(),l}).catch(e=>{if(!clLuat(e))throw e});S=await clHan(MANG.T.lay('dg/ds/'+p),12000);if(!S)throw {code:'PERMISSION_DENIED'}
    for(const k in S.l)if(S.l[k].id)MANG.T.dat('dg/da/'+S.l[k].id,p).catch(()=>{})}
   if(S.mo!==mo||!S.l)throw {code:'ds'};for(const k in S.l){const q=S.l[k];q.o=dhMoGoi(q.m,'dh'+p+k)||{id:STONE_ID,n:1}}
-  const G=await clHan(MANG.T.lay('dg/gia/'+p),12000)||{};DHO.p=p;DHO.mo=mo;DHO.S=S;DHO.gia=G;DHO.nk={};const nhan=(k,v)=>{if(DHO.p!==p)return;if(v&&typeof v.at==='number')DHO.gia[k]=v;else delete DHO.gia[k];if(typeof dhDoi==='function')dhDoi(k);dhSoat()};
+  const G=await clHan(MANG.T.lay('dg/gia/'+p),12000)||{};DHO.p=p;DHO.mo=mo;DHO.S=S;DHO.gia=G;DHO.nk={};const nhan=(k,v)=>{if(DHO.p!==p)return;if(v&&v.u!==MANG.uid&&v.at>dhGio())DHO.lech=v.at-Date.now();   // giờ máy chủ đã qua mốc này thì đồng hồ mình đang chậm
+   if(v&&typeof v.at==='number')DHO.gia[k]=v;else delete DHO.gia[k];if(typeof dhDoi==='function')dhDoi(k);dhSoat()};
   for(const ev of ['child_added','child_changed'])DHO.off.push(MANG.T.nghe('dg/gia/'+p,ev,nhan,mangHong));DHO.off.push(MANG.T.nghe('dg/gia/'+p,'child_removed',k=>nhan(k,null),mangHong))}
  catch(e){console.warn('Chưa nối được phiên đấu giá',e);DHO.nghi=Date.now()+15e3;if(clLuat(e))DHO.luat=1}finally{DHO.ban=0}}
 function dhThoi(){for(const f of DHO.off)f();DHO.off=[];DHO.p='';DHO.S=null;DHO.gia={}}
@@ -55,8 +56,8 @@ const dhCuaToi=r=>r&&r.u===MANG.uid&&r.nv===dhNv(),dhThap=(S,k,r)=>r&&!r.x?r.g+d
 async function dhTra(k,g){const S=DHO.S,T=dhTTn();if(!S||!T||T.k!==k||T.st!=='mo')return 'Món này đã hết giờ';const q=S.l[k],r=DHO.gia[k];g=Math.floor(g);
  if(!dhCo())return 'Cần đăng nhập Google và nhân vật được lưu trên tài khoản';if(q.u===MANG.uid)return 'Đây là đồ bạn gửi, không tự trả giá được';if(r&&r.u===MANG.uid)return 'Bạn đang dẫn giá rồi';if(DHO.cho[k])return 'Đang gửi giá, chờ một chút';
  if(!(g>=dhThap(S,k,r)))return 'Phải từ '+dhThap(S,k,r).toLocaleString('vi')+' trở lên';if(g>1e9)return 'Giá quá lớn';if(stoneN()<g)return 'Không đủ linh thạch';
- const key=DHO.p+k,o=dhKho();if(o.giu[key])dhNhaTien(key);if(!invTake(STONE_ID,g))return 'Không đủ linh thạch';o.giu[key]={p:DHO.p,k,g};DHO.cho[k]=1;saveNow();
- try{await clHan(MANG.T.dat('dg/gia/'+DHO.p+'/'+k,{u:MANG.uid,nv:dhNv(),ten:P.name,g,at:MANG.T.gio(),mo:T.mo,n:(r&&r.n||0)+1}),9000);CL.dem=Math.max(CL.dem,52);return ''}
+ const key=DHO.p+k,o=dhKho();if(o.giu[key])dhNhaTien(key);if(!invTake(STONE_ID,g))return 'Không đủ linh thạch';o.giu[key]={p:DHO.p,k,g};DHO.cho[k]=1;saveNow();const t0=Date.now();
+ try{await clHan(MANG.T.dat('dg/gia/'+DHO.p+'/'+k,{u:MANG.uid,nv:dhNv(),ten:P.name,g,at:MANG.T.gio(),mo:T.mo,n:(r&&r.n||0)+1}),9000);CL.dem=Math.max(CL.dem,52);const x=DHO.gia[k],t1=Date.now();if(dhCuaToi(x)&&t1-t0<3000)DHO.lech=Math.max(x.at-t1,Math.min(x.at-t0,DHO.lech));return ''}
  catch(e){if(clLuat(e)){dhNhaTien(key);return 'Có người vừa trả trước bạn'}if(o.giu[key])o.giu[key].tr=Date.now();return 'Mạng chậm, đang chờ máy chủ trả lời'}
  finally{delete DHO.cho[k];dhSoat()}}
 function dhNhaTien(key){const o=dhKho(),h=o.giu[key];if(!h)return 0;delete o.giu[key];invPut(STONE_ID,h.g);saveNow();charPanel.refresh();return h.g}
@@ -92,7 +93,8 @@ async function dhThu(){if(DHO.thuT||!started||!dhCo()||CL.u!==MANG.uid)return;DH
 // ===== nhịp: báo trước 15 phút, nối phiên, đánh dấu món không ai mua =====
 let dhCd=0,dhThuCd=3;
 function dhNhipNen(dt){if((dhCd-=dt)>0||!started||SG)return;dhCd=.5;if(!dhCo()){if(DHO.p)dhThoi();DHO.ok=0;return}
- if(!DHO.ok){DHO.ok=1;const T=MANG.T;if(T.lech)T.lech().then(v=>{DHO.lech=v}).catch(()=>{});for(const f of DHO.offT||[])f();DHO.offT=['child_added','child_changed'].map(ev=>T.nghe('dgt',ev,(k,v)=>{if(k==='thu'&&v&&typeof v.mo==='number')DHO.thu=v},()=>{}));dhThuCd=3}
+ if(!DHO.ok){DHO.ok=1;const T=MANG.T;for(const f of DHO.offT||[])f();DHO.offT=['child_added','child_changed'].map(ev=>T.nghe('dgt',ev,(k,v)=>{if(k==='thu'&&v&&typeof v.mo==='number')DHO.thu=v},()=>{}));DHO.offT.push(T.lech(v=>{DHO.lech=v}));   // nghe liên tục: lúc vừa nối, số này còn là 0
+ dhThuCd=3}
  if((dhThuCd-=.5)<=0){dhThuCd=45;const o=dhKho();if(Object.keys(o.gui).length||Object.keys(o.giu).length)dhThu()}
  const k=dhSap(),now=dhGio();if(!k){if(DHO.p&&now>DHO.mo+36e5)dhThoi();return}
  if(DHO.p!==k.p){if(!DHO.ban&&!(DHO.nghi>Date.now()))dhGan(k.p,k.mo);return}
