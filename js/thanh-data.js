@@ -21,7 +21,7 @@ chuongquy:[['Đấu giá diễn ra thế nào?','Mỗi tối thứ Bảy, đúng
 linhgac:[['Vì sao trong thành không được động thủ?','Dưới nền đá là đại trận. Ai rút kiếm trước, trận khóa người đó trước.'],['Ngươi gác ở đây bao lâu rồi?','Sáu năm. Đổi ba đời giáo, chưa đổi chỗ đứng.'],['Khu chợ phía tây sao đóng cửa?','Tán Tu Phường đang sửa. Mở thì ta báo.']],
 tieuduoc:[['Muội hay hái thuốc ở đâu?','Ngoài Hoang Dã, chỗ có nước. Nhưng ta chỉ dám đi ven rừng thôi, vào sâu là chân run.'],['Muội có định tới đấu giá không?','Có chứ! Ta đang để dành từng viên đây. Huynh đừng có giơ tay tranh với ta nhé!'],['Giỏ này nặng không?','Nặng, mà vui. Nặng tức là có tiền.']],
 cohan:[['Kiếm của huynh tên gì?','Không tên. Nó chưa làm được việc gì đáng có tên.'],['Huynh luyện kiếm ở đâu?','Dưới thác. Nước không biết nương tay.'],['Huynh có bạn không?','… Hôm nay coi như có.']],
-laoho:[['Tiền bối đi những đâu rồi?','Chỗ nào có rượu là lão đi rồi. Chỗ không có rượu thì đi một lần cho biết.'],['Có mẹo đấu giá nào không?','Đừng trả vội. Để chúng nó cắn nhau trước, tới tiếng gọi thứ hai hãy giơ tay. Lão sống bằng mẹo đó.'],['Bia đá giữa quảng trường để làm gì?','Khắc tên người giỏi nhất thành. Giờ nó còn trống trơn, ngươi thấy không? Trống thì mới đẹp.']]};
+laoho:[['Tiền bối đi những đâu rồi?','Chỗ nào có rượu là lão đi rồi. Chỗ không có rượu thì đi một lần cho biết.'],['Có mẹo đấu giá nào không?','Đừng trả vội. Để chúng nó cắn nhau trước, tới tiếng gọi thứ hai hãy giơ tay. Lão sống bằng mẹo đó.'],['Bia đá giữa quảng trường để làm gì?','Khắc tên những kẻ giỏi nhất thành. Chạm tay vào là thấy. Tên lão thì chưa có, chắc thợ khắc quên mất.']]};
 // trò chuyện: [NPC hỏi, [đáp hợp ý, nói lại], [đáp khác, …], [đáp khác, …]]
 const THN_CH={
 phusu:[

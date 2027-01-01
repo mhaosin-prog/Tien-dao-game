@@ -37,7 +37,7 @@ const clP=document.createElement('div');clP.id='clP';clP.hidden=true;document.bo
 function clHoi(i,L,D){return new Promise(ok=>{const o=(d,t,k)=>'<button data-k="'+k+'"><b>'+t+'</b>'+svEsc(d.p.name)+' · '+realmName(d.p.lv||0)+'<small>Lưu '+svAgo(d.at)+' · chơi '+svPlay(d.play||0)+'</small></button>';
  clP.innerHTML='<div><h2>Ô '+i+' có hai bản khác nhau</h2><p>Nhân vật này được chơi ở cả hai nơi. Chọn bản muốn giữ. Bản kia được cất lại trên máy, lấy ra bằng nút Bản cũ trong bảng chọn nhân vật.</p><div class="hai">'+o(L,'Bản trên máy này',1)+o(D,'Bản trên tài khoản',0)+'</div></div>';clP.hidden=false;const t=performance.now();clP.onclick=e=>{const b=e.target.closest('button');if(!b||performance.now()-t<400)return;clP.hidden=true;eatClick();ok(+b.dataset.k)}})}
 // ===== xoá nhân vật: để lại bia, máy khác biết mà xoá theo =====
-const clBia=(i,r)=>clHan(MANG.T.dat('luu/'+MANG.uid+'/'+i,{r:r+1,at:MANG.T.gio(),x:1}),12000).then(()=>{CL.S[i]={r:r+1,x:1};MANG.T.xoa('anh/'+MANG.uid+'/'+i).catch(()=>{});clVietK('tt-anh-'+MANG.uid+'-'+i,null)});
+const clBia=(i,r)=>clHan(MANG.T.dat('luu/'+MANG.uid+'/'+i,{r:r+1,at:MANG.T.gio(),x:1}),12000).then(()=>{CL.S[i]={r:r+1,x:1};MANG.T.xoa('anh/'+MANG.uid+'/'+i).catch(()=>{});MANG.T.xoa('bia/'+MANG.uid+'/'+i).catch(()=>{});clVietK('tt-anh-'+MANG.uid+'-'+i,null)});
 function clXoa(i,d){clVietK('tt-cu-'+i,null);const u=d&&d.cl&&d.cl.u;if(!u)return;const cho=()=>{const o=clDoc('tt-xoa')||{};o[i]=u;clVietK('tt-xoa',o)};if(clCo()&&MANG.uid===u&&CL.S[i])clBia(i,CL.S[i].r).catch(cho);else cho()}
 // ===== lúc đang chơi: 60 giây một lần, lên tầng thì sớm hơn, rời trang thì đẩy ngay =====
 {const _=saveData;saveData=function(...a){const d=_(...a);if(d&&CL.u)d.cl={u:CL.u,r:CL.r,p:CL.p};return d}}
