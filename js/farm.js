@@ -50,13 +50,13 @@ KP_EV['f-till']=[.5];KP_EV['f-plant']=[.4];KP_EV['f-water']=[.2,.4,.6];KP_EV['f-
 const _kpEvent=kpEvent;kpEvent=function(K,d){if(!K.k.startsWith('f-'))return _kpEvent(K,d);const p=K.plot;if(!p)return;
  switch(K.k){
   case 'f-till':if(p.st)return;p.st=1;dust(p.x,p.y,12,0,0,90,1.2);grass(p.x,p.y,6,0,90);shake(2,.12);SFX.play('fall');floats.push({x:p.x,y:p.y-30,t:.8,s:'Đã sới đất',c:'#e8c890'});break;
-  case 'f-plant':if(p.seed||!invTake(K.seed,1))return;p.seed=K.seed;p.g=0;p.gia=0;dust(p.x,p.y,5,0,0,40,.8);SFX.play('step');
+  case 'f-plant':if(p.seed||!invTake(K.seed,1))return;p.seed=K.seed;p.g=0;p.gia=0;dust(p.x,p.y,5,0,0,40,.8);SFX.play('step');nqSu('gieo');
    floats.push({x:p.x,y:p.y-30,t:.9,s:'Đã gieo '+ITEMS[ITEMS[K.seed].herb].name,c:'#bfeec0'});if(p.wet<=0)toast('Tưới nước để cây lớn nhanh gấp đôi');charPanel.refresh();break;
   case 'f-water':for(let i=0;i<6;i++)spark(p.x+(Math.random()-.5)*60,p.y-10+(Math.random()-.5)*40,'#8fd0ff',2,60,.5,20);
-   if(K.ev===2){p.wet=WET_T;floats.push({x:p.x,y:p.y-30,t:.8,s:'Đã tưới',c:'#8fd0ff'});SFX.play('absorb')}break;
+   if(K.ev===2){p.wet=WET_T;floats.push({x:p.x,y:p.y-30,t:.8,s:'Đã tưới',c:'#8fd0ff'});SFX.play('absorb');nqSu('tuoi')}break;
   case 'f-harvest':{if(!ripe(p))return;const s=ITEMS[p.seed],h=ITEMS[tdId(s.herb,tdRuong(p))],n2=s.grade==='Nhị Phẩm',n=n2?1+(Math.random()<.4?1:0):2+((Math.random()*2)|0);
    invPut(h.id,n);let msg='+'+n+' '+h.name;if(Math.random()<(n2?.35:.6)){invPut(s.id,1);msg+=' · +1 hạt'}
-   floats.push({x:p.x,y:p.y-50,t:1.2,s:msg,c:'#ffe08a'});spark(p.x,p.y-30,'#ffe08a',10,80,.7,30);SFX.play('perfect');p.seed=null;p.g=0;p.gia=0;charPanel.refresh();break}
+   floats.push({x:p.x,y:p.y-50,t:1.2,s:msg,c:'#ffe08a'});spark(p.x,p.y-30,'#ffe08a',10,80,.7,30);SFX.play('perfect');p.seed=null;p.g=0;p.gia=0;charPanel.refresh();nqSu('thu');break}
  }};
 const _kpSprite=kpSprite;kpSprite=function(){const K=P.ks;if(K&&K.k.startsWith('f-')){const t=K.t;
  if(K.k==='f-till')return [hoeImg,HOE[0],HOE[1],t<.15?0:t<.4?1:t<.68?2:3];

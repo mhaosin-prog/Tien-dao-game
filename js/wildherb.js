@@ -45,7 +45,7 @@ function updatePick(dt){
  if(k.t>=k.T){P.pick=null;const h=k.h,i=WHERB.indexOf(h),it=ITEMS[h.id],n=h.rare?1:1+(Math.random()<.35?1:0);
   if(INV.length>=INV_CAP+INV_X&&!invN(h.id)){toast('Nhẫn trữ vật đã đầy');return}
   WHERB.splice(i,1);invAdd(h.id,n);floats.push({x:h.x,y:h.y-40,t:1.1,s:'+'+n+' '+it.name,c:WH_C[h.rare],big:h.rare?1:0});
-  spark(h.x,h.y-20,WH_C[h.rare],h.rare?14:6,70,.6,30);SFX.play(h.rare?'perfect':'absorb');charPanel.refresh();if(h.rare)kdNo(h)}
+  spark(h.x,h.y-20,WH_C[h.rare],h.rare?14:6,70,.6,30);SFX.play(h.rare?'perfect':'absorb');charPanel.refresh();nqSu('hai',1,h);if(h.rare)kdNo(h)}
 }
 const _whSprite=kpSprite;kpSprite=function(){if(P.pick&&!P.ks){const f=Math.floor(P.pick.t*2.5)%2?2:3;return [KP_IMG.hauthu,KP_DIM.hauthu[0],KP_DIM.hauthu[1],f]}return _whSprite()};   // cúi xuống hái
 // thanh tiến độ hái trên đầu nhân vật

@@ -13,7 +13,7 @@ function slashDummy(){
  P.hitSet.add(DUM);const r=rollDmg(C?C.mul:1);
  floats.push({x:DUM.x,y:DUM.y-DUM.h-6,t:.7,s:String(r.d),c:r.crit?'#ff9a3c':'#e8dcc0',big:r.crit?1:0});
  DUM.wb=.4;DUM.ws=P.x<DUM.x?1:-1;hitStop(r.crit?.06:.035);SFX.play('hit');
- dust(DUM.x,DUM.y-2,3,DUM.ws*40,0,40);trainHit();
+ dust(DUM.x,DUM.y-2,3,DUM.ws*40,0,40);trainHit();nqSu('moc');
 }
 function updateDummy(dt){if(DUM.wb>0)DUM.wb=Math.max(0,DUM.wb-dt)}
 function drawDummy(){

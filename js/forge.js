@@ -138,7 +138,7 @@ function fgResult(){if(fgEl.hidden)return;FG.ph='res';fq('fgAct').hidden=true;fq
  fq('fgDo').onclick=()=>{fq('fgDo').disabled=true;FG.paid=0;SFX.play('ascend');shake(3,.3);setTimeout(()=>fgFinish(),900)}}
 function fgFinish(){const ok=Math.random()*100<FG.rate,s=FG.s,R=fq('fgRes');FG.ph='done';FG.paid=0;let html;
  if(ok){let r=Math.random(),acc=0;FG.q=0;for(let i=0;i<4;i++){acc+=FG.dist[i];if(r<acc){FG.q=i;break}}
-  if(s==='phk')FG.q=FG.M;else P.forgeBest=Math.max(P.forgeBest==null?-1:P.forgeBest,FG.q);if(FG.perf>=5)P.forgePerf5=1;const tid=gid(s,FG.p,FG.q);invPut(tid,1);const id=INV[INV.length-1].id;FG.id=id;if(s==='phk')ITEMS[id].gear.tn=FG.M;khiExp(10+[0,2,6,15][FG.q]);P.forgeOk=(P.forgeOk||0)+1;SFX.play('perfect');
+  if(s==='phk')FG.q=FG.M;else P.forgeBest=Math.max(P.forgeBest==null?-1:P.forgeBest,FG.q);if(FG.perf>=5)P.forgePerf5=1;const tid=gid(s,FG.p,FG.q);invPut(tid,1);nqSu('ren');const id=INV[INV.length-1].id;FG.id=id;if(s==='phk')ITEMS[id].gear.tn=FG.M;khiExp(10+[0,2,6,15][FG.q]);P.forgeOk=(P.forgeOk||0)+1;SFX.play('perfect');
   html='<div class="fgwin"><img src="'+withVer(ITEMS[id].icon)+'" alt=""><div><b style="color:'+PQ_COL[FG.q]+'">✦ Rèn thành ✦</b><span>'+ITEMS[id].name+'</span><small class="fgsub">Chính: '+ITEMS[id].main.join(' ')+'<br>'+(s==='phk'?'Tay nghề '+O_TN[FG.M]:'')+ITEMS[id].gear.subs.map(k=>glbl(k)+' '+gfmt(k,ITEMS[id].gear.st[k])).join(' · ')+'</small></div></div>'}
  else{let back=[];for(const id in FG.mat){const n=fgBack(id,FG.mat[id]);if(n){invPut(id,n);back.push(n+' '+ITEMS[id].name)}}khiExp(3);SFX.play('hitH');
   html='<div class="fgwin bad"><div><b>Phôi nứt vỡ, rèn thất bại</b><span>Tỉ lệ '+FG.rate+'%'+(back.length?' · nhặt lại '+back.join(', '):'')+'</span></div></div>'}

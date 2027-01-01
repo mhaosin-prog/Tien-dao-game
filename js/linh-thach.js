@@ -19,9 +19,9 @@ function lthKhung(now){const dt=Math.min(.05,(now-LTH.t)/1000);LTH.t=now;const g
 const lthVong=(x,y,r,o={})=>{LTH.L.push(Object.assign({k:'vong',x,y,r,t:0,T:.5,m:12,g:Math.random()*6},o));lthChay()};
 // ===== thưởng nhiệm vụ =====
 function lthThuong(n,ly='Phần thưởng',tu){invPut(STONE_ID,n);charPanel.refresh();LTH.cho.push([n,ly,tu]);if(!LTH.k)lthKe()}
-function lthKe(){const c=LTH.cho.shift();if(!c)return;const [n,ly,tu]=c,sau=stoneN()-LTH.cho.reduce((a,b)=>a+b[0],0),dau=sau-n,m=Math.max(9,Math.min(26,Math.round(7+n/7)));let toi=0;
+function lthKe(){const L=LTH.cho.splice(0);if(!L.length)return;const c=L[L.length-1],n=L.reduce((a,b)=>a+b[0],0),ly=c[1],tu=c[2],sau=stoneN(),dau=sau-n,m=Math.max(9,Math.min(26,Math.round(7+n/7)));let toi=0;
  const K=LTH.k={};lthO.querySelector('small').textContent=ly;const im=lthO.querySelector('img');if(!im.src)im.src=withVer('assets/items/linh-thach-ha.png');const so=lthO.querySelector('b'),e=lthO.querySelector('em');so.textContent=lthSo(dau);e.textContent='+'+lthSo(n);lthO.className='';lthO.hidden=false;void lthO.offsetWidth;lthO.className='ra';SFX.play('absorb');
- const s=VH/520*zoom,a=tu&&tu.x!==undefined?[(tu.x-cam.x)*s+VW/2,(tu.y-70-cam.y)*s+VH/2]:[innerWidth/2,innerHeight*.56],b=()=>lthTam(im)||[innerWidth/2,70];lthVong(a[0],a[1],70,{T:.6,dt:.6});
+ const s=VH/520*zoom,a=tu&&tu.sx!==undefined?[tu.sx,tu.sy]:tu&&tu.x!==undefined?[(tu.x-cam.x)*s+VW/2,(tu.y-70-cam.y)*s+VH/2]:[innerWidth/2,innerHeight*.56],b=()=>lthTam(im)||[innerWidth/2,70];lthVong(a[0],a[1],70,{T:.6,dt:.6});
  const dong=()=>{if(LTH.k!==K)return;so.textContent=lthSo(sau);lthO.classList.add('xong');const p=b();lthVong(p[0],p[1],46);SFX.play('perfect');setTimeout(()=>{lthO.classList.add('di');setTimeout(()=>{if(LTH.k!==K)return;lthO.hidden=true;LTH.k=null;lthKe()},280)},1150)};
  setTimeout(()=>lthBay(a,b,m,{no:1,den(){toi++;so.textContent=lthSo(dau+n*toi/m);im.style.transform='scale('+(toi%2?1.28:1.1)+')';if(toi%4===0)SFX.play('step')},xong:dong}),160);
  setTimeout(()=>{if(LTH.k===K&&!lthO.classList.contains('xong'))dong()},3600)}   // ẩn tab giữa chừng thì vẫn khép lại
