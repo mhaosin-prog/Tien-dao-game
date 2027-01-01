@@ -20,8 +20,8 @@ document.addEventListener('fullscreenchange',fsSync);document.addEventListener('
 // ===== menu chính & đặt tên =====
 (function(){
  const menu=$('menu'),mainv=$('mainv'),namev=$('namev'),inp=$('pname'),err=$('nerr');
- const avav=$('avav');const view=window.uiView=v=>{$('tkv').hidden=v!=='tk';mainv.hidden=v!=='main';namev.hidden=v!=='name';avav.hidden=v!=='ava'};
- const newName=window.uiNewName=()=>{view('name');inp.value='';err.textContent='';inp.focus()};
+ let pnh='';const avav=$('avav');const view=window.uiView=v=>{$('tkv').hidden=v!=='tk';mainv.hidden=v!=='main';namev.hidden=v!=='name';avav.hidden=v!=='ava'};
+ const newName=window.uiNewName=()=>{pnh='';view('name');inp.value='';err.textContent='';inp.focus()};
  const SOON={settings:'Cài đặt',quit:'Thoát'};
  document.querySelectorAll('#mainv [data-act]').forEach(b=>b.addEventListener('click',()=>{
   const a=b.dataset.act;
@@ -45,21 +45,22 @@ document.addEventListener('fullscreenchange',fsSync);document.addEventListener('
    c.getContext('2d').drawImage(im,(im.naturalWidth-s)/2,(im.naturalHeight-s)/2,s,s,0,0,256,256);URL.revokeObjectURL(url);
    avMine=c.toDataURL('image/jpeg',.88);const mi=$('avMineImg');mi.src=avMine;mi.hidden=false;$('avMine').querySelector('.avplus').hidden=true;avPick('mine')};
   im.onerror=()=>{URL.revokeObjectURL(url);toast('Không mở được ảnh này, thử ảnh khác')};im.src=url});
- $('aback').addEventListener('click',()=>{view('name');inp.focus()});
+ $('aback').addEventListener('click',()=>{view('name');taoHinh()});
  $('ngo').addEventListener('click',()=>{const n=pname;if(!GAME_READY){pend=n;const b=$('ngo');b.textContent='Đang tải…';b.disabled=true;return}startGame(n)});
  function startGame(name){
-  P.name=name;P.av=avUse==='mine'&&avMine?avMine:null;setAvatar(P.av);
+  P.name=name;P.nh=pnh;P.nhf=1;nhSan(pnh,1);P.av=avUse==='mine'&&avMine?avMine:null;setAvatar(P.av);
   started=1;paused=0;if(typeof dpGiveKy==='function')dpGiveKy();t0=0;inp.blur();
   beginMortal();   // phàm nhân: ngồi thiền trên đá âm dương, chờ khai mở linh căn
   document.body.classList.add('playing');
   menu.classList.add('out');setTimeout(()=>{menu.style.display='none'},400);
   toast('Chào mừng đạo hữu '+name+'!');saveStart();
  }
+ function taoHinh(){nhMo({k:pnh,t:pname,ok(k){pnh=k;NHH.toi=k;nhSan(k);const i=$('avDef').querySelector('img');i.dataset.nh=k;i.src=nhAv(k)||withVer('assets/ui/avatar-default.png');view('ava')},ve(){view('name')}})}
  function submit(){
   const n=inp.value.normalize('NFC').replace(/\s+/g,' ').trim();
   if(n.length<2){err.textContent='Tên cần có ít nhất 2 ký tự.';inp.focus();return}
   if(!/^[\p{L}\p{M}\p{N} ]+$/u.test(n)){err.textContent='Tên chỉ gồm chữ, số và khoảng trắng.';inp.focus();return}
-  pname=n;inp.blur();view('ava');   // bước tiếp: chọn ảnh đại diện
+  pname=n;inp.blur();taoHinh();   // bước tiếp: tạo hình, rồi chọn ảnh đại diện
  }
  $('nnext').addEventListener('click',submit);
  inp.addEventListener('input',()=>{err.textContent=''});

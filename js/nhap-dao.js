@@ -16,7 +16,7 @@ function ndThu(xong){ndT.innerHTML='<div class="ndto"><div class="ndtx"><p>Đồ
 const ND_AI={su:['Trường Hạc Lão Nhân','assets/ui/cd-su-phu.webp'],thu:['Lão Thủ Thư','assets/ui/cd-thu-thu.webp'],ta:[0,0],loi:['Lời sư phụ dặn','assets/ui/cd-su-phu.webp'],ren:['Thợ Rèn','assets/ui/cd-tho-ren.webp'],duoc:['Dược Lão','assets/ui/cd-duoc-lao.webp'],thuong:['Thương Nhân','assets/ui/cd-thuong-nhan.webp'],dan:['Đan Lão','assets/ui/cd-dan-lao.webp']};
 function ndNoi(L,xong){ND.noi={L,i:0,xong,l:performance.now()};toastEl.style.opacity=0;if(cpKin())P.lock=1;setMed(0);ndNoiVe()}
 const cpKin=()=>document.getElementById('cp').hidden;
-function ndNoiVe(){const N=ND.noi,[ai,s]=N.L[N.i],A=ND_AI[ai],ta=ai==='ta';ndN.className=ta?'ta':'';ndN.innerHTML='<img src="'+(ta?P.av||withVer('assets/ui/avatar-default.png'):withVer(A[1]))+'" alt=""><div><b>'+(ta?svEsc(P.name||'Ta'):A[0])+'</b><p>'+s+'</p><small>'+(N.i+1)+' / '+N.L.length+' · chạm để tiếp</small></div>';ndN.hidden=false}
+function ndNoiVe(){const N=ND.noi,[ai,s]=N.L[N.i],A=ND_AI[ai],ta=ai==='ta';ndN.className=ta?'ta':'';ndN.innerHTML='<img src="'+(ta?P.av||nhAv(P.nh)||withVer('assets/ui/avatar-default.png'):withVer(A[1]))+'" alt=""><div><b>'+(ta?svEsc(P.name||'Ta'):A[0])+'</b><p>'+s+'</p><small>'+(N.i+1)+' / '+N.L.length+' · chạm để tiếp</small></div>';ndN.hidden=false}
 ndN.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();eatClickUntil=performance.now()+260;const N=ND.noi;if(!N||performance.now()-N.l<260)return;N.l=performance.now();SFX.play('step');if(++N.i<N.L.length){ndNoiVe();return}
  ND.noi=null;ndN.hidden=true;P.lock=0;if(N.xong)N.xong()});
 // ===== chọn 1 trong 5 tâm pháp nhập môn =====

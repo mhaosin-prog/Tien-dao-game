@@ -135,7 +135,7 @@ function drawFloat2(){ctx.save();ctx.textAlign='center';ctx.font='bold 15px '+GD
 function duVong(){const D=DU,p=.5+.5*Math.sin(t0*3);ctx.save();ctx.translate(D.cx,D.cy);ctx.scale(1,1/1.3);for(const [w,a,c] of [[16,.13,'255,190,90'],[5,.55+.25*p,'255,214,130'],[1.6,.9,'255,246,214']]){ctx.lineWidth=w;ctx.strokeStyle='rgba('+c+','+a+')';ctx.beginPath();ctx.arc(0,0,D.R,0,7);ctx.stroke()}ctx.restore()}
 {const _=updateBoar;updateBoar=function(dt){if(B.ng)return;if(DU||!LKS.length)_(dt);else ngVang(()=>_(dt))}}{const _=drawBoar;drawBoar=function(){if(!B.ng)_()}}{const _=bName;bName=function(b){return b.ng?b.ten:_(b)}}
 const soMat=new Image();soMat.src=withVer('assets/ui/avatar-default.png');
-{const _=tgtMat;tgtMat=function(b,x,y){if(!b.ng)return _(b,x,y);ctx.save();ctx.beginPath();ctx.arc(x,y,17,0,7);ctx.clip();if(soMat.complete&&soMat.naturalWidth)ctx.drawImage(soMat,x-17,y-17,34,34);ctx.restore()}}
+{const _=tgtMat;tgtMat=function(b,x,y){if(!b.ng)return _(b,x,y);ctx.save();ctx.beginPath();ctx.arc(x,y,17,0,7);ctx.clip();{const D=soVeDS().find(D=>D.b===b||D.G&&D.G.M===b),k=D&&D.G?nhKhoa(gP(D.G).nh):'',i=k&&nhAnh('avatar',k)||soMat;if(i.complete&&i.naturalWidth)ctx.drawImage(i,x-17,y-17,34,34)};ctx.restore()}}
 // ===== vào trận =====
 const duNhan=k=>k==='danh'?'Đánh thường':k==='dot'?'Thiêu đốt, chảy máu…':k==='phan'?'Phản đòn':k==='kiem'?'Ngự Kiếm Quyết':k.startsWith('p:')?(PHD[k.slice(2)]||{}).n||'Phù':k.startsWith('t:')?(TRD[k.slice(2)]||{}).n||'Trận':k[1]===':'?(EL2[k.slice(2)]||{}).n||k:(KPD[k]||{}).n||k;
 function duBatDau(r,m,n){

@@ -145,7 +145,7 @@ function saveRender(){
   if(!d)return '<div class="svc empty"><small>Ô '+i+'</small><b>Trống</b><button data-new="'+i+'">✨ Tạo nhân vật</button><button data-imp="'+i+'" class="al">📋 Dán mã sao lưu</button></div>';
   if(!saveClean(d))return '<div class="svc"><small>Ô '+i+'</small><b>Không đọc được</b><p>'+(d.v>SV?'Bản lưu của phiên bản mới hơn':'Dữ liệu bị hỏng')+'</p><button data-del="'+i+'" class="dl">'+(svDel===i?'Chạm lần nữa để xóa':'🗑 Xóa')+'</button></div>';
   const R=d.p.root&&ROOTS[d.p.root.tier];
-  return '<div class="svc'+(d.gone?' gone':'')+'"><small>Ô '+i+' · '+svAgo(d.at)+'</small><div class="svh"><img src="'+(d.p.av||withVer('assets/ui/avatar-default.png'))+'" alt=""><div><b>'+svEsc(d.p.name)+'</b><span>'+realmName(d.p.lv||0)+'</span></div></div>'+
+  return '<div class="svc'+(d.gone?' gone':'')+'"><small>Ô '+i+' · '+svAgo(d.at)+'</small><div class="svh"><img data-nh="'+(d.p.av?'':nhKhoa(d.p.nh))+'" src="'+(d.p.av||nhAv(d.p.nh)||withVer('assets/ui/avatar-default.png'))+'" alt=""><div><b>'+svEsc(d.p.name)+'</b><span>'+realmName(d.p.lv||0)+'</span></div></div>'+
    '<p>'+(R?'<em style="color:'+R.c+'">'+R.n+'</em>':'Chưa khai mở linh căn')+'<br>'+(SC_NAME[d.sc]||'')+' · '+Math.floor(d.p.age||16)+' tuổi · chơi '+svPlay(d.play||0)+'</p>'+
    (d.gone?'<button disabled>Đã tọa hóa</button>':'<button data-load="'+i+'" class="go">▶ Chơi tiếp</button>')+
    '<div class="svs"><button data-exp="'+i+'" class="al">📋 Mã</button><button data-del="'+i+'" class="dl">'+(svDel===i?'Chắc chắn xóa?':'🗑 Xóa')+'</button></div></div>'}).join('')+'</div>'+
