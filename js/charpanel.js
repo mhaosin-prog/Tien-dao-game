@@ -28,7 +28,7 @@ const ITEMS={
   main:['Tu vi mỗi viên','+30'],sub:[['Thiên Linh Căn','1,5 giây'],['Địa Linh Căn','3 giây'],['Huyền Linh Căn','5 giây'],['Hoàng Linh Căn','7,5 giây']],sec2:'⏳ Thời gian hấp thụ một viên',
   desc:'Đá chứa linh khí, cũng là tiền tệ. Khi tu luyện bấm "Dùng Linh Thạch": tu vi tăng nhanh hơn, mỗi viên hồi 20 Linh Khí.'}
 };
-const INV=[{id:'linh-thach-ha',n:250},{id:'thanh-van-kiem',n:1},{id:'thanh-van-thuong',n:1}];   // vật phẩm trong nhẫn
+const INV=[{id:'linh-thach-ha',n:100},{id:'thanh-van-kiem',n:1},{id:'thanh-van-thuong',n:1}];   // vật phẩm trong nhẫn
 let EQUIP=[null,null,null,null,null,null,null,null];   // 8 ô: 0 áo, 1 quần, 2 vũ khí, 3 găng, 4 giày, 5 pháp khí, 6 phi hành, 7 bảo mệnh
 function syncWeapon(){P.weapon=null;{const it=EQUIP[2]&&ITEMS[EQUIP[2]];if(it&&it.weapon)P.weapon=it.weapon}if(typeof refreshStats==='function')refreshStats()}
 (function(){

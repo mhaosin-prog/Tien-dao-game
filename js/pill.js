@@ -128,7 +128,7 @@ function invN(id){const e=INV.find(i=>i.id===id);return e?e.n:0}
  function buy(){
   const it=sel;if(!it)return;
   if(mode==='sell'){if(!invTake(it.id,q))return;invPut(STONE_ID,it.sell*q);SFX.play('absorb');
-   toast('Đã bán '+q+' '+it.name+' (+'+it.sell*q+' Linh Thạch)');q=1;render();charPanel.refresh();return}
+   const sl=q;q=1;render();lthBan(it,sl,it.sell*sl);charPanel.refresh();return}
   if(owned(it)){toast('Đã có '+it.name);return}
   if(it.learn)q=1;   // sách công pháp / tâm pháp: mỗi cuốn chỉ mua một
   if(chCon(vendor,it)<q){toast('Hàng đợt này đã hết');return}const cost=chGia(vendor,it)*q;
@@ -137,7 +137,7 @@ function invN(id){const e=INV.find(i=>i.id===id);return e?e.n:0}
   if(!INV.find(i=>i.id===it.id)&&INV.length>=INV_CAP){toast('Nhẫn trữ vật đã đầy');return}
   if(it.doi)for(const k in it.doi)invTake(k,it.doi[k]);
   invTake(STONE_ID,cost);invAdd(it.id,q);chMua(vendor,it,q);SFX.play('absorb');
-  toast(cost?'Đã mua '+q+' '+it.name+' (−'+cost+' Linh Thạch)':'Đã nhận '+it.name+(it.learn?', vào Nhẫn Trữ Vật để lĩnh ngộ':''));q=1;render();charPanel.refresh();
+  if(!cost)toast('Đã nhận '+it.name+(it.learn?', vào Nhẫn Trữ Vật để lĩnh ngộ':''));const sl=q;q=1;render();lthMua(it,sl,cost);charPanel.refresh();
  }
  const open=()=>{if(!started)return;mode='buy';tab='';sel=null;q=1;setTxt($('shLoi'),'');sh.hidden=false;render();grid.scrollTop=0},close=()=>{sh.hidden=true};
  window.shMo=()=>{if(sh.hidden)open()};tapBtn(btn,()=>{if(sh.hidden)open()});$('shX').addEventListener('click',close);

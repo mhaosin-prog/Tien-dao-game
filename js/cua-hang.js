@@ -4,8 +4,10 @@ const CH_KY=6*36e5,chKy=()=>{const d=new Date();return Math.floor((d.getTime()-d
 function chKho(){let o=P.cho;if(!o||typeof o!=='object')o=P.cho={};if(!o.b||typeof o.b!=='object')o.b={};const k=chKy();if(o.k!==k){o.k=k;o.b={}}return o}
 const chCon_=()=>{const d=new Date(),m=Math.ceil((CH_KY-((d.getTime()-d.getTimezoneOffset()*6e4)%CH_KY))/6e4);return 'hàng mới sau '+(m>=60?Math.floor(m/60)+' giờ ':'')+(m%60?m%60+' phút':'')};
 function chRng(t){let h=2166136261;for(const c of t){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return ()=>{h=h+0x6D2B79F5|0;let x=Math.imul(h^h>>>15,1|h);x=x+Math.imul(x^x>>>7,61|x)^x;return ((x^x>>>14)>>>0)/4294967296}}
+// phù và trận dùng được ngay, loại thường. Đồ nghề, tàn đồ của hai nghề này để dành cho trấn khác
+const CH_PHU=['dinh','hoa','tt','ao','don'],CH_TRAN=['tu','khon','hoi','vu','bang','du'];
 let CHB={};   // hàng đã xếp của từng người
-function chHang(v){const o=chKho(),key=o.k+'|'+(SAVE.made||0)+'|'+(P.root?P.root.el.join():'');if(CHB[v]&&CHB[v].key===key)return CHB[v].G;
+function chHang(v){const o=chKho(),key=o.k+'|'+(P.lv>=7?1:0)+(SAVE.made||0)+'|'+(P.root?P.root.el.join():'');if(CHB[v]&&CHB[v].key===key)return CHB[v].G;
  const r=chRng(key+'|'+v),so=(a,b)=>a+Math.floor(r()*(b-a+1)),rut=(A,n)=>{const L=[...A],R=[];while(L.length&&R.length<n)R.push(L.splice(Math.floor(r()*L.length),1)[0]);return R},I=k=>ITEMS[k],G=[],N={};
  const nhom=(t,L)=>{const q=[];for(const [it,n] of L)if(it&&!(it.id in N)){N[it.id]=n;q.push(it)}if(q.length)G.push({t,L:q})},vo=1/0;
  const nhat=PILLS.filter(p=>!p.q2),nhi=PILLS.filter(p=>p.q2),quy=nhi.filter(p=>p.grp==='Trân phẩm'&&p.k!=='co-co'),kp=g=>KPS.filter(i=>!i.def.hg&&i.def.grade===g),hop=A=>{const B=A.filter(i=>hasEls(i.def));return B.length?B:A},tp=i=>I(pqId(i.id,2)),ti=(p)=>r()<p;
@@ -14,12 +16,12 @@ function chHang(v){const o=chKho(),key=o.k+'|'+(SAVE.made||0)+'|'+(P.root?P.root
  if(v==='merchant'){
   const cb=nhat.filter(p=>p.k==='sinh-co'||p.k==='hoi-khi');
   nhom('Đan dược Nhất Phẩm',cb.map(i=>[i,so(6,10)]).concat(rut(nhat.filter(p=>!cb.includes(p)),6).map(i=>[i,so(3,6)]),ti(.25)?rut(nhat,so(1,2)).map(i=>[tp(i),1]):[]));
-  nhom('Đan dược Nhị Phẩm',rut(nhi.filter(p=>p.grp!=='Trân phẩm'),3).map(i=>[i,so(1,2)]).concat(ti(.08)?rut(quy,1).map(i=>[i,1]):[]));
-  nhom('Công pháp',['co-so-kiem','thiet-thuong','thiet-quyen'].map(k=>[I('kp-'+k),1]).concat(sach('Hoàng Giai Hạ Phẩm',4),sach('Hoàng Giai Trung Phẩm',2),ti(.12)?sach('Hoàng Giai Thượng Phẩm',1):[]));
-  nhom('Tàn phương, tàn đồ',rut(DL_DPS,4).map(i=>[i,1]).concat(rut(PHU_DEF.filter(d=>d.shop),2).map(d=>[I('pdt-'+d.k),1]),rut(TRF.filter(d=>d.shop),2).map(d=>[I('tdt-'+d.k),1]),rut(FG_P,2).map(q=>[I('kdt-lang-'+q),1])));
-  nhom('Hàng hiếm',(ti(.15)?[[I('pk-'+rut(Object.keys(PK_LOAI),1)[0]),1]]:[]).concat(ti(.2)?[[I(phuId('ho',0,2,0)),1]]:[]));
-  nhom('Đồ nghề Phù Lục',[[I('phu-an'),vo],[I('lps-book'),vo],[I('phu-but-1'),vo],[I('phu-but-2'),vo],[I('phu-but-3'),vo],[I('phu-giay'),vo],[I('phu-giay-2'),vo],[I('phu-giay-3'),vo],[I('phu-chusa'),vo]]);
-  nhom('Đồ nghề Trận Pháp',[[I('tran-ban'),vo],[I('lts-book'),vo],[I('khac-dao'),vo],[I('tran-thach'),vo]])}
+  if(P.lv>=7)nhom('Đan dược Nhị Phẩm',rut(nhi.filter(p=>p.grp!=='Trân phẩm'),3).map(i=>[i,so(1,2)]).concat(ti(.08)?rut(quy,1).map(i=>[i,1]):[]));   // chưa tới Hậu Kỳ thì chưa bày ra
+  nhom('Phù lục',rut(CH_PHU,4).map(k=>[I(phuId(k,0,1,0)),so(2,4)]).concat(rut(CH_PHU,1).map(k=>[I(phuId(k,1,1,0)),so(1,2)])));
+  nhom('Trận kỳ',rut(CH_TRAN,3).map(k=>[I(trId(k,0,1)),1]).concat(ti(.4)?rut(CH_TRAN,1).map(k=>[I(trId(k,1,1)),1]):[]));
+  nhom('Công pháp',['co-so-kiem','thiet-thuong','thiet-quyen'].map(k=>[I('kp-'+k),1]).concat(sach('Hoàng Giai Hạ Phẩm',4),sach('Hoàng Giai Trung Phẩm',2)));
+  nhom('Tàn phương, tàn đồ',rut(DL_DPS,4).map(i=>[i,1]).concat(rut(FG_P,2).map(q=>[I('kdt-lang-'+q),1])));
+  nhom('Hàng hiếm',(ti(.12)?sach('Hoàng Giai Thượng Phẩm',1):[]).concat(ti(.15)?[[I('pk-'+rut(Object.keys(PK_LOAI),1)[0]),1]]:[]).concat(ti(.2)&&P.lv>=7?[[I(phuId('ho',0,2,0)),1]]:[]));}
  else if(v==='thuthu'){
   nhom('Tâm pháp Hoàng Giai',TPS.filter(i=>/^Hoàng/.test(i.grade)).map(i=>[i,vo]));
   nhom('Công pháp Hoàng Giai',sach('Hoàng Giai Hạ Phẩm',6).concat(sach('Hoàng Giai Trung Phẩm',3),ti(.2)?sach('Hoàng Giai Thượng Phẩm',1):[]));

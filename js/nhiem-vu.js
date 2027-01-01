@@ -1,6 +1,6 @@
 // CHƯƠNG HAI "Bước Chân Đầu Tiên": con heo trước cổng → nhặt đồ → Thợ Rèn trả ân tình → năm cái nanh → luật gục ngã → Dược Lão → gieo hạt → hỏi sư phụ.
 // P.nd: 20 ra Hoang Dã · 20.5 tập thu phóng · 21 hạ heo · 22 nhặt đồ · 23 xem món đồ · 24 gặp Thợ Rèn · 25 mặc giáp · 26 xem chỉ số · 27 Thợ Rèn nhờ việc · 27.5 sư phụ dặn · 27.6 gắn đan hồi máu · 27.7 gắn đan hồi khí · 27.8 xem đan độc · 28 săn nanh · 28.5 hỏi chuyện nút · 28.6 sắp xếp nút · 29 Dược Lão · 30 gieo hạt · 31 hỏi sư phụ · 99 xong
-const NV_NANH='nanh-lon-rung',NV_CAN=5,NV_THUONG=50,NVC={heo:null,cho:0,x:0,y:0};
+const NV_NANH='nanh-lon-rung',NV_CAN=5,NV_THUONG=80,NVC={heo:null,cho:0,x:0,y:0};
 const nvSang=n=>{P.nd=n;NVC.cho=.8;saveNow()},nvHeoT=b=>b.st!=='dead'&&!b.yt&&!b.wolf&&!b.rock&&!b.boss&&!b.guard&&!b.tc&&!b.fake&&!b.ng&&!b.nest;
 const nvZ=ndEl('nvZ','<div><i></i><i></i></div><button>Đã hiểu</button>');nvZ.querySelector('button').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();eatClick();NVC.zg=99});
 {const _=updateMinimap;updateMinimap=function(dt){_(dt);const o=P.nd===20.5&&scene==='wild'&&!SG&&!ND.noi&&!P.lock&&cpKin();setHid(nvZ,!o);if(o)setCls(nvZ,'ra',!!NVC.zt)}}
@@ -41,7 +41,7 @@ function nvSuDan(){nvLe();ndNoi([['su','Năm cái nanh. Với con lúc này vẫ
 function nvDanDoc(){ndNoi([['loi','Nhớ kỹ: <b>máu yếu thì đừng ham chiến</b>. Lùi ra, cắn đan, hồi sức rồi tính tiếp. Con mồi chạy mất thì còn con khác, mạng con chỉ có một.'],['ta','Vậy mang thật nhiều đan theo là không phải sợ gì nữa ạ?'],['loi','Hồ đồ! Đan nào cũng có <b>đan độc</b>. Cắn nhiều thì độc tích lại trong người.'],['loi','Độc quá <b>20</b> thì tu luyện bắt đầu chậm lại. Tới <b>100</b> thì chậm còn một nửa, đan cũng không nuốt nổi nữa.'],['loi','Ngừng cắn đan thì độc tự tan dần. Con phải <b>kiểm tra thường xuyên</b>, giờ mở ra xem cho biết chỗ.']],()=>{NVC.doc=0;nvSang(27.8)})}
 function nvNut0(){nvChon('Đánh nhau rồi, con thấy các nút đã thuận tay chưa? Nút nào cũng dời chỗ, chỉnh to nhỏ được.',[['Để con sắp xếp lại',()=>nvSang(28.6)],['Thuận tay rồi, để sau',()=>ndNoi([['loi','Khi nào muốn đổi thì bấm bánh răng <b>Cài Đặt</b> ở góc trên, chọn <b>Sắp xếp nút</b>.']],nvNutXong)]],'loi')}
 function nvNutXong(){nvSang(29);ndNoi([['loi','Khá lắm. Tiện đang ở trấn, con qua chào Dược Lão một tiếng. Người ấy hiền, quen biết chỉ có lợi.']])}
-function nvRen3(){ndNoi([['ta','Tiền bối, năm cái nanh đây ạ.'],['ren','Ồ? Ta tưởng ngươi phải khóc lóc chạy về cơ. Để xem… nanh tốt, không mẻ cái nào.'],['ren','Đúng '+NV_THUONG+' Linh Thạch, không thiếu một viên. Sau này có da, có nanh thì cứ mang tới, ta thu hết.']],()=>{if(!invTake(NV_NANH,NV_CAN))return;invPut(STONE_ID,NV_THUONG);SFX.play('grand');toast('Nhận '+NV_THUONG+' Linh Thạch');nvSang(28.5)})}
+function nvRen3(){ndNoi([['ta','Tiền bối, năm cái nanh đây ạ.'],['ren','Ồ? Ta tưởng ngươi phải khóc lóc chạy về cơ. Để xem… nanh tốt, không mẻ cái nào.'],['ren','Đúng '+NV_THUONG+' Linh Thạch, không thiếu một viên. Sau này có da, có nanh thì cứ mang tới, ta thu hết.']],()=>{if(!invTake(NV_NANH,NV_CAN))return;lthThuong(NV_THUONG,'Thợ Rèn trả công',nvNguoi('smith'));nvSang(28.5)})}
 function nvDuoc(){ndNoi([['ta','Vãn bối bái kiến Dược Lão tiền bối.'],['duoc','Ồ, đệ tử của Trường Hạc đấy à? Lễ phép, mắt sáng. Lão nhìn là thấy có thiện cảm rồi.'],['duoc','Không có gì quý, tặng ngươi một <b>hạt giống</b> làm quà gặp mặt.'],['duoc','Rảnh thì cứ tới chỗ lão chơi, mỗi ngày lão cho một hạt.']],()=>{const L=DL_SEEDS,it=L[Math.random()*L.length|0];invPut(it.id,1);chKho().h=chNgay();SFX.play('perfect');toast('Nhận được '+it.name+' · Dược Lão có thiện cảm với bạn, mua hàng bớt 5%');nvSang(30);
   ndNoi([['ta','Hạt giống này… trồng ở đâu bây giờ nhỉ?'],['loi','Trong Gia Viên có sẵn một khoảnh ruộng, góc dưới bên trái. Về đó sới đất, gieo hạt rồi tưới nước, vi sư chỉ cho.']])})}
 // ===== mỗi khung hình =====
@@ -60,7 +60,7 @@ function nvTick(dt,yen){const n=P.nd,ranh=yen&&cpKin()&&!FD.to&&P.ko<=0&&!chetDa
  else if(n===27.8){if(!$('stFull').hidden)NVC.doc=1;else if(NVC.doc&&ranh){nvSang(28);ndNoi([['loi','Khi có độc, dưới thanh Linh Khí góc trái sẽ hiện thêm một <b>vạch tím</b>. Thấy nó dài ra thì bớt cắn lại.'],['loi','Xong rồi. Đi săn đi, nhớ lời vi sư.']])}}
  else if(n===28.5&&ranh&&NVC.cho<=0&&nvH.hidden)nvNut0();
  else if(n===28&&scene==='wild'&&invN(NV_NANH)<NV_CAN&&!((NVC.gt=(NVC.gt||0)-dt)>0)){NVC.gt=2;nvHeoGan()}
- else if(n===30&&scene==='home'){if(!SEEDS.some(s=>invN(s.id))&&!FARM.plots.some(p=>p.seed)&&!P.ks)invPut(DL_SEEDS[0].id,1);if(ranh&&!P.ks&&FARM.plots.some(p=>p.seed&&p.wet>0))nvSang(31)}
+ else if(n===30&&scene==='home'){if(!SEEDS.some(s=>invN(s.id))&&!FARM.plots.some(p=>p.seed)&&!P.ks)invPut(DL_SEEDS[0].id,1);if(ranh&&!P.ks&&FARM.plots.some(p=>p.seed&&p.wet>0)){nvSang(31);NVC.cho=3;lthThuong(30,'Gieo hạt đầu tiên',P)}}
  else if(n===31&&ranh&&NVC.cho<=0&&nvH.hidden&&cgP.hidden)nvHoi0()}
 // lúc săn nanh: luôn có ba con Tầng 1 quanh ven rừng gần cổng, người mới khỏi phải vào sâu
 function nvHeoGan(){const gx=47.5*TL,gy=2.6*TL;NVC.ds=(NVC.ds||[]).filter(b=>BOARS.includes(b));const cho=()=>{for(let i=0;i<60;i++){const x=gx+(Math.random()-.5)*1500,y=gy+260+Math.random()*700;if(Math.hypot(x-P.x,y-P.y)>420&&walkOK(x,y,1)&&!NVC.ds.some(o=>o.st!=='dead'&&Math.hypot(o.x-x,o.y-y)<220))return [x,y]}return null};
@@ -83,7 +83,7 @@ function nvHoi2(d){const L=[];if(!d.a)L.push(['Trúc Cơ là gì ạ?',()=>ndNoi
  else if(!d.c)L.push(['Sư phụ, người cảnh giới gì? Trên Trúc Cơ Kỳ à?',()=>ndNoi([['su','Con quá vội rồi. Quên lời ta vừa dặn là <b>biết ít sống lâu</b> à?']],()=>nvHoi2({...d,c:1}))]);
  if(!d.b)L.push(['Làm sao để trở thành Luyện Đan Sư?',()=>ndNoi([['su','Với tu vi bây giờ thì còn quá sớm.'],['su','Đợi khi con linh khí ngoại phóng, đạt <b>Luyện Khí Hậu Kỳ, Tầng 7</b>, rồi hãy nghĩ tiếp.']],()=>nvHoi2({...d,b:1}))]);
  if(!L.length||d.a&&d.b&&d.c){nvXong();return}nvChon('Con còn muốn hỏi gì?',L)}
-function nvXong(){ndNoi([['su','Hôm nay tới đây thôi. Tu hành là chuyện của con, đường phải tự đi.'],['su','Muốn xem lại cảnh giới thì mở Nhân Vật, chạm vào dòng cảnh giới dưới tên.']],()=>{P.nd=99;saveNow();SFX.play('grand');banner.s='Hoàn thành Bước Chân Đầu Tiên';banner.t=3.5})}
+function nvXong(){ndNoi([['su','Hôm nay tới đây thôi. Tu hành là chuyện của con, đường phải tự đi.'],['su','Muốn xem lại cảnh giới thì mở Nhân Vật, chạm vào dòng cảnh giới dưới tên.']],()=>{P.nd=99;saveNow();SFX.play('grand');lthThuong(120,'Hoàn thành Bước Chân Đầu Tiên',P)})}
 // ===== bảng cảnh giới =====
 const cgP=ndEl('cgP');let cgXong=null;
 function cgMo(xong){cgXong=xong||null;const L=P.lv,o=(t,a,b,m)=>'<div class="'+(L>=a&&L<=b?'nay':L>b?'qua':'')+'"><b>'+t+'</b><small>'+m+'</small></div>';

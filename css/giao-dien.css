@@ -200,3 +200,13 @@ body.bcEdit #anC[hidden]{display:block!important;opacity:.6}
 #med{bottom:185px}#ndQ{top:calc(104px + env(safe-area-inset-top,0px))}body.bcEdit :is(#ndQ,#ndTro){visibility:hidden!important}
 @media (max-height:330px){#kgR{top:calc(106px + env(safe-area-inset-top,0px))}}
 @media (orientation:portrait){#kgR{top:calc(178px + env(safe-area-inset-top,0px));right:14px}#rot{top:calc(226px + env(safe-area-inset-top,0px))}}
+/* ================= LINH THẠCH: nhận thưởng, mua bán ================= */
+#lthC{position:fixed;inset:0;width:100vw;height:100vh;z-index:96;pointer-events:none}#lthC[hidden],#lthO[hidden]{display:none}
+#lthO{position:fixed;z-index:95;left:50%;top:calc(50px + env(safe-area-inset-top,0px));transform:translateX(-50%);pointer-events:none;text-align:center;opacity:0}
+#lthO small{display:block;margin-bottom:3px;font:700 12px/1.2 var(--gd-f);color:#ffe7a8;text-shadow:0 0 3px #03090b,0 1px 3px #03090b}
+#lthO>div{display:flex;align-items:center;gap:8px;height:38px;padding:0 15px 0 8px;border:1.5px solid #d3a650;border-radius:20px;background:linear-gradient(#123f44,#07191e);box-shadow:0 0 18px rgba(90,215,255,.35),inset 0 0 12px rgba(120,230,255,.16)}
+#lthO img{width:28px;height:28px;transition:transform .07s}#lthO b{min-width:44px;font:800 18px/1 var(--gd-f);color:#e9fcff;font-variant-numeric:tabular-nums}#lthO em{font:800 15px/1 var(--gd-f);font-style:normal;color:#8ff0c0}
+#lthO.ra{opacity:1;animation:lthra .3s cubic-bezier(.2,1.5,.5,1)}#lthO.xong>div{animation:lthno .42s ease-out}#lthO.xong img{transform:none!important}#lthO.di{opacity:0;transform:translate(-50%,-14px);transition:.26s}
+@keyframes lthra{from{opacity:0;transform:translate(-50%,14px) scale(.7)}}@keyframes lthno{30%{transform:scale(1.13);box-shadow:0 0 34px rgba(130,240,255,.9),inset 0 0 20px rgba(160,245,255,.5)}}
+.lthm{position:fixed;z-index:97;pointer-events:none;opacity:0}.lthm img{width:52px;height:52px;filter:drop-shadow(0 0 9px rgba(150,240,255,.85))}.lthm b{position:absolute;right:-8px;bottom:-2px;font:800 14px/1 var(--gd-f);color:#fff;text-shadow:0 0 3px #000,0 1px 2px #000}
+#shStone.chay{color:#aef4ff;text-shadow:0 0 8px rgba(120,230,255,.8)}
