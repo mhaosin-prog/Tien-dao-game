@@ -23,6 +23,8 @@ adm.innerHTML=`<div class="admbox"><div class="admbar"><span>🛠️ Quản Tr�
  <div class="admrow"><button id="admBao">🗺️ 3 Tàng Bảo Đồ + xẻng</button><button id="admBao2">🎯 Tới chỗ kho báu</button></div>
  <div class="admrow"><button id="admTc1">🌿 Yêu thú tìm thuốc</button><button id="admTc2">🥚 Kén sắp nở</button><button id="admTc3">💥 Gọi Trúc Cơ</button><button id="admTc4">🌋 Tung tuyệt kỹ</button><button id="admPt">🩸 Phản tổ</button><button id="admHg">📜 Huyền Giai</button></div><div class="admrow"><button id="admLt1">🚩 Tới lãnh thổ</button><button id="admLt2">⏫ Lên tiểu cảnh giới</button><button id="admLt3">⚔️ Hai Trúc Cơ đấu nhau</button><button id="admLt4">🏴 Cướp lãnh thổ</button></div>
  <div class="admrow"><button id="admDam">🌊 Tới Hắc Thủy Đàm</button><button id="admMac">🐉 Tới Mặc Lân Mãng</button></div>
+ <div class="admsec">📜 Cốt truyện (nên dùng nhân vật thử)</div>
+ <div class="admrow"><button data-c4="60">Chương bốn · Linh Căn</button><button data-c4="70">Chương năm · Luyện Thể</button></div>
  <div class="admsec">🏙️ Thiên Cơ Thành (đang xây, thử trước)</div>
  <div class="admrow"><button id="admTct">🏙️ Vào thành ngay</button></div>
  <div class="admrow"><button id="admDg">🔨 Thiên Bảo Các</button><button id="admDg2">↺ Phiên đấu giá mới</button></div>
@@ -120,6 +122,7 @@ admBtn.addEventListener('click',()=>{if(started)admEls()});
  document.getElementById('admTc1').addEventListener('click',()=>done(tcTest('san')));document.getElementById('admTc2').addEventListener('click',()=>done(tcTest('no')));document.getElementById('admTc4').addEventListener('click',()=>done(tkTest()));document.getElementById('admPt').addEventListener('click',()=>done(ptTest()));document.getElementById('admHg').addEventListener('click',()=>done(hgTest()));for(const [i,k] of [['admLt1','toi'],['admLt2','len'],['admLt3','dau'],['admLt4','cuop']])document.getElementById(i).addEventListener('click',()=>done(ltTest(k)));let tcq=0;document.getElementById('admTc3').addEventListener('click',()=>done(tcCall(scene==='mine'?'da':['bao','cao','vuon','coc','dieu','xa','nhen','qua','heo','soi'][tcq++%10])));
  document.getElementById('admDam').addEventListener('click',()=>{damG=1;goScene('dam');done('Đang tới Hắc Thủy Đàm')});document.getElementById('admMac').addEventListener('click',()=>done(macCall()));
  document.querySelectorAll('[data-yt]').forEach(e=>e.addEventListener('click',()=>{const r=ytCall(e.dataset.yt);r?done(r):toast('Ra Hoang Dã hoặc Hắc Thủy Đàm rồi gọi')}));
+ document.querySelectorAll('[data-c4]').forEach(e=>e.addEventListener('click',()=>{const n=+e.dataset.c4,L=n===60?3:4;if(!need())return;if(P.lv>6||P.lv<1){toast('Chỉ dùng cho nhân vật Luyện Khí Tầng 1 tới 6. Tạo nhân vật mới ở ô lưu khác rồi bấm lại');return}P.lv=L;P.exp=150;P.ctr=1;P.nd=n;if(n===60)P.km={};refreshStats();charPanel.close();saveNow();done('Bắt đầu '+(n===60?'chương bốn':'chương năm'))}));
  document.getElementById('admKm0').addEventListener('click',()=>{P.km={};done('Đã xoá kinh mạch')});
  document.getElementById('admLaw').addEventListener('click',()=>{if(!need())return;P.law=P.law?null:'vo';if(!P.law)delete EL.vo;done(P.law?'Đã giác ngộ Quy Tắc Vô':'Đã bỏ Quy Tắc Vô')})}
 document.getElementById('admHerb').addEventListener('click',()=>{for(const it of HERBS)invAdd(it.id,5);toast('+5 mỗi loại dược liệu');charPanel.refresh()});

@@ -1,6 +1,6 @@
 // Kinh Mạch: Kỳ Kinh Bát Mạch, mỗi mạch 3 nấc, đả thông bằng tu vi đang có (không bao giờ tụt tầng).
 // Tổng 8 mạch × (100 + 250 + 500) = 6.800 tu vi, đúng bằng một thanh tu vi đầy của Luyện Khí Tầng 12.
-const KM_COST=[100,250,500],KM_LV=[1,4,7];   // chi phí và tầng cần có của nấc 1, 2, 3
+const KM_COST=[100,250,500],KM_LV=[3,4,7];   // chi phí và tầng cần có của nấc 1, 2, 3
 P.km={};
 const kmLv=k=>P.km&&P.km[k]||0,kmN=()=>KM.reduce((s,m)=>s+kmLv(m.k),0);
 // f: tác dụng cộng dồn theo nấc

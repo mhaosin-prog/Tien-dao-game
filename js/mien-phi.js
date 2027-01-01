@@ -11,5 +11,5 @@ for(const d of PHU_DEF)for(const q of [0,1]){const it=ITEMS[phuId(d.k,q,1,0)];if
 for(const d of TRF)for(const q of [0,1]){const it=ITEMS[trId(d.k,q,1)];if(it&&it.sell)it.price=Math.round(it.sell*.18)*10}
 // phôi pháp khí: của hiếm
 for(const k in PK_LOAI){const it=ITEMS['pk-'+k];it.price=1800;it.sell=360}
-// đồ nghề Phù, Trận: trấn này không bán nữa
-for(const id of ['phu-an','lps-book','phu-but-1','phu-but-2','phu-but-3','phu-giay','phu-giay-2','phu-giay-3','phu-chusa','tran-ban','lts-book','khac-dao','tran-thach',...PHU_DEF.map(d=>'pdt-'+d.k),...TRF.map(d=>'tdt-'+d.k)]){const it=ITEMS[id];if(it&&it.sub)it.sub=it.sub.map(r=>/Thương Nhân|Lão Thủ Thư/.test(r[1])?[r[0],'Trấn khác (chưa mở)']:r)}
+// đồ nghề Phù, Trận: bán ở Thiên Cơ Thành
+for(const id of ['phu-an','lps-book','phu-but-1','phu-but-2','phu-but-3','phu-giay','phu-giay-2','phu-giay-3','phu-chusa','tran-ban','lts-book','khac-dao','tran-thach',...PHU_DEF.map(d=>'pdt-'+d.k),...TRF.map(d=>'tdt-'+d.k)]){const it=ITEMS[id];if(it&&it.sub)it.sub=it.sub.map(r=>/Thương Nhân|Lão Thủ Thư/.test(r[1])?[r[0],(/^(phu|lps|pdt)/.test(id)?'Phù Các':'Trận Các')+' ở Thiên Cơ Thành']:r)}

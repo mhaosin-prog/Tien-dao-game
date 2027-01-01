@@ -38,5 +38,5 @@ Chốt ngày 01/01/2027.
 ## Làm sau khi có bản đồ
 - [x] Lính gác chặn người dưới Tầng 4 (lời đã có ở `THN_CHAN`, `THN_QUA`)
 - [x] Đưa bảy người vào thiện cảm và bảng Nhân Mạch
-- [ ] Nhiệm vụ ngắn dẫn tới thành khi lên Tầng 4
+- [x] Nhiệm vụ ngắn dẫn tới thành khi lên Tầng 4 (v22.0, cuối chương năm, `js/chuong-bon.js`)
 - [x] Bản đồ nhỏ, bản đồ lớn, tên vùng

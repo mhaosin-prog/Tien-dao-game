@@ -59,7 +59,7 @@ function cbTick(dt,yen){const n=P.nd,ranh=yen&&cpKin()&&!FD.to&&P.ko<=0&&!chetDa
  else if(n===53&&ranh)ndNoi([['loi','Vậy là con biết đủ cả: tập ở nhà, ngâm thuốc ở Dược Lão, mua đan ở Thương Nhân, bán đồ cho Thợ Rèn.'],['loi','Săn yêu thú có tiền, có tiền thì mua thuốc, có thuốc thì căn cơ vững. Cứ thế mà đi lên.'],['loi','Từ nay trong khung <b>></b> có thêm nút <b>Nhiệm Vụ</b>: việc mỗi ngày, mỗi tuần, và vài việc quá sức cho kẻ gan dạ. Làm xong nhớ vào nhận thưởng.'],['loi','Vi sư đi uống trà đây. Có chuyện lớn hẵng gọi.']],()=>{P.nd=100;saveNow();SFX.play('grand');lthThuong(150,'Hoàn thành Căn Cơ Vững Như Núi',P)})}
 const cbNguoiLa=()=>ndNoi([['loi','À, trong trấn mới có một <b>Thương Nhân</b> dọn hàng tới. Hắn bán đan dược. Con ghé xem, mua một viên phòng thân.']],()=>saveNow());
 // ===== nối vào mạch nhiệm vụ =====
-const cbDang=()=>P.nd>=40&&P.nd<99;
+const cbDang=()=>P.nd>=40&&P.nd<60;
 {const _=nvBuoc;nvBuoc=function(...a){return cbDang()?cbBuoc(...a):_(...a)}}
 {const _=nvTick;nvTick=function(...a){return cbDang()?cbTick(...a):_(...a)}}
 {const _=nvGoi;nvGoi=function(k){return cbDang()?cbGoi(k):_(k)}}

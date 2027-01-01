@@ -4,7 +4,7 @@
 const NQ_MUL=[1,1.6,2.2,3,12],NQ_MOC=[40,80,120,160],NQ_MT=[30,60,100,160],NQ_DIEM=25,NQ_DT=15,NQ_TT=150,NQ_TUAN=1000,NQ_TEN=['Ngày','Tuần','Đặc Biệt'];
 const nqBac=()=>P.lv<=3?0:P.lv<=6?1:P.lv<=9?2:P.lv<=12?3:4,nqTron=v=>v>=1000?Math.round(v/50)*50:Math.round(v/5)*5,nqTien=(v,b)=>nqTron(v*NQ_MUL[b]);
 const nqNgayK=()=>{const d=new Date();return Math.floor((d.getTime()-d.getTimezoneOffset()*6e4)/864e5)},nqTuanK=()=>Math.floor((nqNgayK()+3)/7);   // 1/1/1970 là thứ Năm, cộng 3 để tuần bắt đầu từ thứ Hai
-const nqMo=()=>started&&!!P.root&&P.lv>=1&&(!P.ctr||P.nd>=100),nqIt=id=>withVer(ITEMS[id].icon),nqR=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),nqRut=(A,n)=>{const L=[...A],R=[];while(L.length&&R.length<n)R.push(L.splice(Math.floor(Math.random()*L.length),1)[0]);return R};
+const nqMo=()=>started&&!!P.root&&P.lv>=1&&(!P.ctr||P.nd>=100||P.nd>=60&&P.nd<99),nqIt=id=>withVer(ITEMS[id].icon),nqR=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),nqRut=(A,n)=>{const L=[...A],R=[];while(L.length&&R.length<n)R.push(L.splice(Math.floor(Math.random()*L.length),1)[0]);return R};
 // yêu thú và yêu liệu hợp từng bậc
 const NQ_SP=[['heo','soi'],['heo','soi','xa','vuon','nhen','coc'],['soi','xa','vuon','cao','nhen','coc'],['soi','xa','cao','nhen','coc','dieu','bao'],['soi','cao','nhen','coc','dieu','bao']],NQ_SN={heo:'Lợn Rừng',soi:'Thanh Lang'},nqSn=s=>NQ_SN[s]||(YSRC[s]||[s])[0],nqSi=s=>s==='heo'?'nanh-lon-rung':s==='soi'?'nanh-soi':YLOOT[s][0][0];
 const nqLieu=b=>NQ_SP[b].flatMap(s=>s==='heo'?['da-lon-rung','nanh-lon-rung']:s==='soi'?['da-soi','nanh-soi']:[YLOOT[s][0][0]]);

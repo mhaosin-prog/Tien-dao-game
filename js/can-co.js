@@ -23,9 +23,9 @@ tapBtn(ccB,()=>{ccHoi=0;toastEl.style.opacity=0;ccVe();ccP.hidden=false});
 {const _=updateMinimap;updateMinimap=function(dt){_(dt);if(SG)return;const c=ccCho();setHid(ccB,!c||!ccP.hidden);if(!c){if(!ccP.hidden)ccP.hidden=true;if(P.exp<expNeed())ccBao=0}
  else if(!ccBao&&!P.lock){ccBao=1;toast('Tu vi đã đầy. Rèn đủ thân thể rồi hãy bấm Đột Phá, thiếu bao nhiêu mất bấy nhiêu')}}}
 // Tới Trung Kỳ: mở nút Linh Căn, Luyện Thể và nhắc chuyện sách
-const soKy=()=>P.lv<4;
-{const _=updateMinimap;updateMinimap=function(dt){_(dt);const s=soKy();setCls(document.body,'soky',s);if(s){if(!ltP.hidden)ltP.hidden=true;if(!lcP.hidden)lcClose()}
- if(SG||P.lv!==4||!started||P.lock||P.nd<20||!P.root)return;const o=ltKho();if(o.nh4)return;
+const soKy=()=>P.lv<4;   // Linh Căn mở sớm hơn một tầng (KM_LV[0])
+{const _=updateMinimap;updateMinimap=function(dt){_(dt);const s=soKy();setCls(document.body,'soky',s);setCls(document.body,'solc',P.lv<KM_LV[0]);if(s&&!ltP.hidden)ltP.hidden=true;if(P.lv<KM_LV[0]&&!lcP.hidden)lcClose()
+ if(SG||P.lv!==4||!started||P.lock||P.nd<20||!P.root||P.ctr&&P.nd<102)return;const o=ltKho();if(o.nh4)return;
  if(ND.noi||NT.q||NT.g||!cpKin()||ndMoKhac()||DU||ntBusy())return;o.nh4=1;const co=ltTT()||LT_BP.every(b=>ltHoc(b.cp));ndNoi([['loi','Luyện Khí Trung Kỳ rồi, khá lắm. Thần thức đã đủ, từ nay nhìn bản đồ là thấy rõ toàn cảnh, sương mù tan hết.'],['loi','Nút <b>Linh Căn</b>: xem cảm ứng từng thuộc tính và đả thông kinh mạch. Nút <b>Luyện Thể</b>: rèn bốn chỗ còn lại là Đầu, Ngực, Bụng, Nội tạng.']].concat(co?[]:[['loi','Không có sách thì thân thể chỉ rèn được tới mức 3. Từ tầng này, thiếu sách mà cứ đột phá là <b>mất căn cơ</b>.'],['loi','Tới <b>Lão Thủ Thư</b> tìm sách Luyện Thể. Một cuốn Bách Luyện Đoán Thể Quyết đủ rèn cả bảy chỗ tới mức 12, còn sách riêng từng chỗ thì rèn nhanh gấp đôi.']]),()=>saveNow())}}
 // tỉ lệ đột phá Trúc Cơ: nhắc phần căn cơ sẽ mất
 {const _=dkpVe;dkpVe=function(){_();const n=LT_BP.filter(b=>ccThieu(b.k)).length,x=dkpV.querySelector('.xau');if(n&&x)x.insertAdjacentHTML('afterend','<p class="ccx">Còn '+n+' bộ phận chưa rèn tới trần. Thành Trúc Cơ thì phần thiếu mất luôn.</p>')}}
