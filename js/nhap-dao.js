@@ -163,7 +163,7 @@ function ndTick(dt){
  if(ndMong()&&P.med)setMed(0);
  if(ND.vo)return;
  // dòng nhiệm vụ, vòng sáng quanh nút
- const an=!!ND.noi||!ndT.hidden||!ndC.hidden||!!ND.mo||P.nd<2||P.nd===8&&!ndMong()||P.nd===6.5&&ND.ph!=='tl'||!!ND.den||ND.ph==='tan'||P.nd>=99,b=an?{t:''}:ndBuoc();ND.d=an?null:b.d;setHid(ndQ,an||!b.t||!cpKin()||ndMoKhac());if(!ndQ.hidden){setTxt(ndQ.firstChild,ndMong()?'Ảo cảnh':P.nd>=20?'Bước Chân Đầu Tiên':'Nhập Đạo');setCls(ndQ,'di',!!b.d);setCls(ndQ,'dang',!!ND.theo);setTxt(ndQ.children[1],b.t)}setHid(ndD,an||ND.ph!=='ne');
+ const an=!!ND.noi||!ndT.hidden||!ndC.hidden||!!ND.mo||P.nd<2||P.nd===8&&!ndMong()||P.nd===6.5&&ND.ph!=='tl'||!!ND.den||ND.ph==='tan'||P.nd>=99,b=an?{t:''}:ndBuoc();ND.d=an?null:b.d;setHid(ndQ,an||!b.t||!cpKin()||ndMoKhac());if(!ndQ.hidden){setTxt(ndQ.firstChild,ndMong()?'Ảo cảnh':P.nd>=40?'Căn Cơ Vững Như Núi':P.nd>=20?'Bước Chân Đầu Tiên':'Nhập Đạo');setCls(ndQ,'di',!!b.d);setCls(ndQ,'dang',!!ND.theo);setTxt(ndQ.children[1],b.t)}setHid(ndD,an||ND.ph!=='ne');
  const N=an||P.lock?null:b.n;setHid(ndTro,!N);if(N){const r=N.e.getBoundingClientRect(),k=Math.round(r.left)+','+Math.round(r.top)+','+Math.round(r.width)+','+Math.round(r.height)+N.s;if(k!==ND.st){ND.st=k;const d=r.top>innerHeight*.55,x=Math.max(74,Math.min(innerWidth-74,r.left+r.width/2));ndTro.className=d?'tren':'';ndTro.style.cssText='left:'+(r.left-5)+'px;top:'+(r.top-5)+'px;width:'+(r.width+10)+'px;height:'+(r.height+10)+'px;--x:'+(x-r.left+5)+'px';ndTro.lastChild.textContent=N.s}}else ND.st=''}
 {const _=updateMinimap;updateMinimap=function(dt){_(dt);if(!SG){ndTick(dt);if(ND.vo)ndVoVe(Math.min(.05,dt||.016))}}}
 // mũi tên chỉ chỗ cần tới

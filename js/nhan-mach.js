@@ -1,12 +1,12 @@
 // NHÂN MẠCH: thiện cảm của NPC (0–100), bảng xem NPC, trò chuyện mỗi ngày một lần theo giờ máy.
 // P.nmach={k:{d:điểm, n:ngày trò chuyện gần nhất, i:đoạn chuyện kế tiếp, g:đã gặp}}. Trò chuyện chỉ nâng tới NM_TRAN; mỗi mốc 60, 70… về sau cần nhiệm vụ riêng của từng người.
-const NM_DAU=51,NM_TRAN=59,NM_MUC=[['Câm Thù','#ff4a3a'],['Thù Hận','#ff6a4a'],['Chán Ghét','#ff8f5e'],['Phiền Phức','#f5b06a'],['Hờ Hợt','#c3c9c4'],['Bình Thường','#e9f2ee'],['Có Thiện Cảm','#a8e6a0'],['Thưởng Thức','#74dcc0'],['Quý Mến','#8cc8ff'],['Cưng Chiều','#ffb3dc']];
+const NM_DAU=51,NM_TRAN=59,NM_DUOC=61,NM_MUC=[['Câm Thù','#ff4a3a'],['Thù Hận','#ff6a4a'],['Chán Ghét','#ff8f5e'],['Phiền Phức','#f5b06a'],['Hờ Hợt','#c3c9c4'],['Bình Thường','#e9f2ee'],['Có Thiện Cảm','#a8e6a0'],['Thưởng Thức','#74dcc0'],['Quý Mến','#8cc8ff'],['Cưng Chiều','#ffb3dc']];
 const nmMuc=d=>d<=10?0:Math.min(9,Math.ceil(d/10)-1);
 // [tên, chức nghiệp, ảnh, khóa hội thoại]
 const NM_NG={thuthu:['Lão Thủ Thư','Thủ Thư','cd-thu-thu','thu'],smith:['Thợ Rèn','Luyện Khí Sư','cd-tho-ren','ren'],duoclao:['Dược Lão','Dược Sư','cd-duoc-lao','duoc'],merchant:['Thương Nhân','Thương nhân','cd-thuong-nhan','thuong'],danlao:['Đan Lão','Luyện Đan Sư','cd-dan-lao','dan'],
  vill1:['Thạch Đại Ngưu','Tiều phu','cd-dai-nguu','nguu'],vill2:['Tô Nương','Bán rau','cd-to-nuong','to'],vill3:['Liễu Văn','Thư sinh','cd-lieu-van','lieu']};
 for(const k in NM_NG){const a=NM_NG[k];ND_AI[a[3]]=[a[0],'assets/ui/'+a[2]+'.webp'];const n=NPCS.find(n=>n.k===k);if(n&&!n.n)n.n=a[0]}
-function nmKho(k){let o=P.nmach;if(!o||typeof o!=='object')o=P.nmach={};const q=o[k]||(o[k]={d:NM_DAU,n:0,i:0,g:0});return q}
+function nmKho(k){let o=P.nmach;if(!o||typeof o!=='object')o=P.nmach={};const q=o[k]||(o[k]={d:NM_DAU,n:0,i:0,g:0});if(k==='duoclao'&&q.d<NM_DUOC)q.d=NM_DUOC;return q}   // Dược Lão quý đệ tử của bạn cũ: vừa gặp đã Có Thiện Cảm, dừng ở đó tới khi có nhiệm vụ riêng
 const nmDiem=k=>nmKho(k).d,nmGiam=k=>{if(!NM_NG[k])return 0;const d=nmDiem(k);return d>90?.2:d>80?.15:d>70?.1:d>60?.05:0};   // giảm giá khi mua, từ mức Có Thiện Cảm
 const nmXong=k=>nmKho(k).n>=chNgay();
 function nmCong(k,v){const o=nmKho(k),c=o.d;o.d=Math.max(c,Math.min(NM_TRAN,c+v));return o.d-c}

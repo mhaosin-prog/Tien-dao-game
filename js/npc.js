@@ -69,7 +69,7 @@ function updateNPC(dt){
  }
 }
 // Nhân vật đi theo cốt truyện: ai chưa được nhắc tới trong truyện thì chưa có mặt ở trấn. Nhân vật cũ và nhân vật đã bấm Bỏ qua thì thấy đủ.
-const npcAn=n=>!n.walk&&!!P.ctr&&(n.k==='smith'?P.nd<23:n.k==='duoclao'?P.nd<29:n.k!=='thuthu');
+const npcAn=n=>!n.walk&&!!P.ctr&&(n.k==='smith'?P.nd<23:n.k==='duoclao'?P.nd<29:n.k==='merchant'?P.nd<49||P.nd===99:n.k==='danlao'?P.lv<7:n.k!=='thuthu');
 // ===== dân trấn lúc dừng chân: đứng thở, chớp mắt, ngó quanh, gặp nhau thì đứng lại nói vài câu =====
 const DT_CH={'vill1vill2':[['Hôm nay rau tươi ghê!','Mua mớ về cho chị nhà nhé?'],['Củi khô đây, cô lấy không?','Để trước cửa giúp tôi!'],['Bánh hôm qua ngon lắm!','Thật không? Mai tôi làm nữa.']],'vill1vill3':[['Cậu Văn lại làm thơ à?','Suỵt, sắp ra câu cuối rồi!'],['Chữ này đọc là gì thế cậu?','Là chữ Tùng, cây tùng ấy.'],['Gánh củi có mỏi không huynh?','Quen rồi, quen rồi!']],'vill2vill3':[['Thư sinh mà gầy quá!','Tại hạ ăn chữ là đủ no.'],['Cậu Văn ăn củ cải không?','Đa tạ Tô Nương!'],['Quạt đẹp thế, ai vẽ đấy?','Tại hạ… tự vẽ.']]};
 // việc của từng người: bảng ảnh npc-<k>-viec 4 hàng × 4 khung, ô 348. DT_VI[k][hàng]={s:[[khung, giây],…], l:số vòng, y:mép chân trong ô 512, hoi:câu rao}
