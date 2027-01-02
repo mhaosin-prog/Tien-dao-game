@@ -13,7 +13,7 @@ const thnThay=(A,B)=>{A.length=0;A.push(...B)};
 function thnTrao(on){if(THN.on===on)return;if(on){THN.A=NPCS.slice();THN.ia=npcInit;THN.oa=OCCS;THN_W0.splice(0,THN_W0.length,...NPC_WP)}else{THN.B=NPCS.slice();THN.ib=npcInit;THN.ob=OCCS}
  THN.on=on;TGRID.set(on?THN_G:THN_G0);thnThay(SHOPS,on?THN_SHOP:THN_S0);thnThay(NPC_WP,on?THN_WP:THN_W0);thnThay(NPCS,on?THN.B:THN.A);npcInit=on?THN.ib:THN.ia;OCCS=on?THN.ob:THN.oa;NGRID=null;nmGan=nmDang=null}
 // tìm một người ở cả hai nơi (bảng Nhân Mạch cần đủ mọi người dù đang đứng ở đâu)
-const thnNguoi=k=>NPCS.find(n=>n.k===k)||(THN.on?THN.A:THN.B).find(n=>n.k===k)||(typeof TTP!=='undefined'&&TTP.A||[]).find(n=>n.k===k);
+const thnNguoi=k=>NPCS.find(n=>n.k===k)||(THN.on?THN.A:THN.B).find(n=>n.k===k)||(typeof TTP!=='undefined'&&TTP.A||[]).find(n=>n.k===k)||(typeof TMC!=='undefined'&&TMC.A||[]).find(n=>n.k===k);
 {const _=buildOcc;buildOcc=function(){if(!THN.on)return _();if(!thnNap()){OCCS=null;return}OCCS=[];for(const k in THN_OCC){const [x0,y0,x1,y1,bot,p]=THN_OCC[k],c=document.createElement('canvas');c.width=x1-x0+1;c.height=y1-y0+1;const g=c.getContext('2d');g.beginPath();for(let i=0;i<p.length;i+=2)g[i?'lineTo':'moveTo'](p[i]-x0,p[i+1]-y0);g.closePath();g.clip();g.drawImage(THN.img,-x0,-y0);OCCS.push({k,x0,y0,x1,y1,bot,c})}}}
 {const _=townOccItems;townOccItems=function(e){return THN.on&&!thnNap()?{items:[],ghost:false}:_(e)}}
 {const _=npcGrid;npcGrid=function(){return THN.on&&!thnNap()?TGRID:_()}}

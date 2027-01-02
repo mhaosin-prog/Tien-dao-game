@@ -115,7 +115,7 @@ function soNapHS(r,ep){if(r.nap||!r.v||!ep&&(r.pv===r.v.pv||performance.now()<(r
  return r.cho=MANG.T.lay('ng/'+r.uid).then(t=>{r.nap=0;r.pv=pv;const G=t&&soBong(r.uid,t);if(!G)return;const o=r.G;const L=o&&LKS.find(L=>L.G===o);if(o&&DU&&DU.G===o||L&&gBan(o)){r.pv=-1;r.doi=performance.now()+1500;soBo(G);return}r.G=G;if(L)lkGan(L,o);const g=gP(G);g.x=r.v.x;g.y=r.v.y;g.dir=r.v.dir;soBo(o)}).catch(e=>{r.nap=0;mangHong(e)})}
 const gBan=G=>{const q=gP(G);return !!q.ks||!!G.s[SO_I.HGS]||!!G.s[SO_I.HTS]||!!G.s[SO_I.ANS]||!!G.s[SO_I.PBS]||q.atk>0||q.dash>0||!!q.phc||q.skill>0||['FORMS','KPR','E2','PX_FLY','SWD','PXF'].some(k=>G.s[SO_I[k]].length>0)};   // bóng đang dở chiêu thì chưa thay hồ sơ mới
 const soTuoi=r=>r&&r.v&&performance.now()-r.t<(r.v.dau?7000:15000);
-const soCanh=()=>typeof ttpCanh==='function'&&ttpCanh()||(thnO()?'thanh':scene),SO_THAY=/^(wild|town|thanh|phuong\d)$/;   // những cảnh người chơi thấy nhau
+const soCanh=()=>typeof tmcCanh==='function'&&tmcCanh()||(typeof ttpCanh==='function'&&ttpCanh()||(thnO()?'thanh':scene)),SO_THAY=/^(wild|town|thanh|phuong\d|t[a-z0-9]{8})$/;   // những cảnh người chơi thấy nhau
 // có ai khác đang ở cùng cảnh không: không có ai thì báo vị trí thưa đi, đỡ tốn lượng dữ liệu của gói miễn phí
 const soCoAi=()=>{const c=soCanh();for(const r of NG.values())if(soTuoi(r)&&r.v.sc===c)return true;return false};
 const soGan=()=>{const L=[],C=soCanh();if(SO_THAY.test(C)&&!FD.to&&!DU)for(const r of NG.values())if(soTuoi(r)&&r.v.sc===C){const d=Math.hypot(r.v.x-P.x,r.v.y-P.y);if(d<1500)L.push([d,r])}return L.sort((a,b)=>a[0]-b[0]).slice(0,NG_MAX).map(a=>a[1])};
