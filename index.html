@@ -6,23 +6,23 @@
 <meta name="description" content="Demo game tu tiên pixel art chơi ngang màn hình. Nhân vật nam áo trắng chiến đấu, tu luyện và săn nhiều heo rừng yêu thú trên bản đồ hoang dã rất rộng có bốn hướng, sông, cầu gỗ, rừng trúc. Cần điều khiển kéo bên trái, nút Đánh bên phải với Chạy, Tu luyện, Phóng xếp phía trên, có thanh thể lực, chụm hai ngón để thu phóng. Giao diện tối tông xanh ngọc, kiểu RPG nhìn từ trên xuống.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preload" as="image" href="assets/ui/menu-nen.webp?h=83a62273" fetchpriority="high">
-<link rel="stylesheet" href="css/tai.css?v=24.9">
-<link rel="stylesheet" href="css/style.css?v=24.9">
-<link rel="stylesheet" href="css/giao-dien.css?v=24.9">
-<link rel="stylesheet" href="css/solo.css?v=24.9">
-<link rel="stylesheet" href="css/dotpha.css?v=24.9">
-<link rel="stylesheet" href="css/nhap-dao.css?v=24.9"><link rel="stylesheet" href="css/dai-hoi.css?v=24.9"><link rel="stylesheet" href="css/bia.css?v=24.9"><link rel="stylesheet" href="css/phuong.css?v=24.9"><link rel="stylesheet" href="css/chat.css?v=24.9"><link rel="stylesheet" href="css/nhan-vat.css?v=24.9"><link rel="stylesheet" href="css/ban-be.css?v=24.9"><link rel="stylesheet" href="css/khung-nut.css?v=24.9"><link rel="stylesheet" href="css/tong-mon.css?v=24.9"><link rel="stylesheet" href="css/phapkhieu.css?v=24.9"><link rel="stylesheet" href="css/chanhoa.css?v=24.9">
+<link rel="stylesheet" href="css/tai.css?v=25.0">
+<link rel="stylesheet" href="css/style.css?v=25.0">
+<link rel="stylesheet" href="css/giao-dien.css?v=25.0">
+<link rel="stylesheet" href="css/solo.css?v=25.0">
+<link rel="stylesheet" href="css/dotpha.css?v=25.0">
+<link rel="stylesheet" href="css/nhap-dao.css?v=25.0"><link rel="stylesheet" href="css/dai-hoi.css?v=25.0"><link rel="stylesheet" href="css/bia.css?v=25.0"><link rel="stylesheet" href="css/phuong.css?v=25.0"><link rel="stylesheet" href="css/chat.css?v=25.0"><link rel="stylesheet" href="css/nhan-vat.css?v=25.0"><link rel="stylesheet" href="css/ban-be.css?v=25.0"><link rel="stylesheet" href="css/khung-nut.css?v=25.0"><link rel="stylesheet" href="css/tong-mon.css?v=25.0"><link rel="stylesheet" href="css/phapkhieu.css?v=25.0"><link rel="stylesheet" href="css/chanhoa.css?v=25.0">
 </head>
 <body>
 <div id="tai" role="status" aria-label="Đang tải"><div id="taiN" style="background-image:url(assets/ui/menu-nen.webp?h=83a62273)"></div><div id="taiH"><div id="taiT">TU TIÊN</div><div id="taiV"><i id="taiF"></i></div><div id="taiP">0%</div><div id="taiM"></div><button id="taiB"></button></div></div>
-<script src="js/tai.js?v=24.9"></script>
+<script src="js/tai.js?v=25.0"></script>
 <canvas id="c"></canvas>
 <div id="joy"><div id="knob"></div></div>
 <div id="skpad"><div id="skdot"></div></div>
 <div id="ctxB"><button id="shopBtn" hidden><b>🛒 Thương Nhân</b></button><button id="tillBtn" hidden><b>⛏️ Sới Đất</b></button><button id="pickBtn" hidden><b>🌿 Hái</b></button><button id="mineBtn" hidden><b>⛏️ Đào</b></button><button id="placeBtn" hidden><b>✅ Đặt Xuống</b></button><button id="placeX" hidden><b>✖ Cất Lại</b></button><button id="alcBtn" hidden><b>🔥 Luyện Đan</b></button><button id="forgeBtn" hidden><b>⚒️ Rèn</b></button><button id="phuBtn" hidden><b>🧧 Luyện Phù</b></button><button id="furnBtn" hidden><b>📦 Thu Lại</b></button><button id="stone" hidden><i></i><b>💎 Dùng Linh Thạch</b><small id="stoneN"></small></button></div><div class="acts"><button id="atk"><b class="nb">Đánh</b></button><button id="dash"><b class="nb">Phóng</b></button><button id="run"><b class="nb">Chạy</b></button><button id="med"><b class="nb">Tu luyện</b></button><button class="ks" id="ks0" hidden></button><button class="ks" id="ks1" hidden></button><button class="ks" id="ks2" hidden></button><button class="ks" id="ks3" hidden></button><button class="ks" id="ks4" hidden></button><button id="skill" hidden>Ngự<br>kiếm</button></div>
 <div id="toast"></div>
 <div id="upd" role="button"></div>
-<div id="ver">v24.9</div>
+<div id="ver">v25.0</div>
 
 <button id="charBtn" aria-label="Nhân vật"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg><span>Nhân vật</span></button><button id="nhanBtn" aria-label="Nhẫn trữ vật"><span>Nhẫn</span></button><button id="theBtn" aria-label="Luyện thể"><span>Luyện thể</span></button>
 <div id="shop" hidden><div class="shbox" role="dialog" aria-label="Cửa hàng">
@@ -95,62 +95,62 @@
 <input id="avFile" type="file" accept="image/*" hidden>
 
 <!-- Thứ tự nạp quan trọng: các file sau dùng biến của file trước -->
-<script src="js/manifest.js?v=24.9"></script>
-<script src="js/assets.js?v=24.9"></script>
-<script src="js/core.js?v=24.9"></script>
-<script src="js/sfx.js?v=24.9"></script>
-<script src="js/fx.js?v=24.9"></script>
-<script src="js/gfx.js?v=24.9"></script><script src="js/toi-uu.js?v=24.9"></script><script src="js/bo-cuc.js?v=24.9"></script>
-<script src="js/map-home.js?v=24.9"></script>
-<script src="js/map-wild.js?v=24.9"></script>
-<script src="js/town-data.js?v=24.9"></script>
-<script src="js/map-town.js?v=24.9"></script>
-<script src="js/mine-data.js?v=24.9"></script><script src="js/map-mine.js?v=24.9"></script>
-<script src="js/npc.js?v=24.9"></script>
-<script src="js/scene.js?v=24.9"></script>
-<script src="js/player.js?v=24.9"></script>
-<script src="js/boar.js?v=24.9"></script>
-<script src="js/dummy.js?v=24.9"></script>
-<script src="js/skill.js?v=24.9"></script>
-<script src="js/input.js?v=24.9"></script>
-<script src="js/ui.js?v=24.9"></script>
-<script src="js/charpanel.js?v=24.9"></script>
-<script src="js/root.js?v=24.9"></script>
-<script src="js/stats.js?v=24.9"></script>
-<script src="js/stone.js?v=24.9"></script>
-<script src="js/dan2-data.js?v=24.9"></script><script src="js/pill.js?v=24.9"></script>
-<script src="js/tamphap.js?v=24.9"></script>
-<script src="js/loot.js?v=24.9"></script><script src="js/herbs.js?v=24.9"></script><script src="js/tuoi-duoc.js?v=24.9"></script><script src="js/danphuong.js?v=24.9"></script><script src="js/phamcap.js?v=24.9"></script><script src="js/danhieu.js?v=24.9"></script>
-<script src="js/elem.js?v=24.9"></script>
-<script src="js/boss.js?v=24.9"></script><script src="js/wolf.js?v=24.9"></script>
-<script src="js/map-ui.js?v=24.9"></script>
-<script src="js/elem2.js?v=24.9"></script>
-<script src="js/hu-vo.js?v=24.9"></script>
-<script src="js/admin.js?v=24.9"></script><script src="js/congphap.js?v=24.9"></script><script src="js/farm.js?v=24.9"></script><script src="js/wildherb.js?v=24.9"></script><script src="js/furnace.js?v=24.9"></script><script src="js/alchemy.js?v=24.9"></script><script src="js/tudien.js?v=24.9"></script><script src="js/lds.js?v=24.9"></script><script src="js/gear.js?v=24.9"></script><script src="js/tuoitho.js?v=24.9"></script><script src="js/mine.js?v=24.9"></script><script src="js/mskill.js?v=24.9"></script><script src="js/forge.js?v=24.9"></script>
-<script src="js/phu-data.js?v=24.9"></script>
-<script src="js/phu.js?v=24.9"></script>
-<script src="js/phu-fx.js?v=24.9"></script>
-<script src="js/vet-danh.js?v=24.9"></script>
-<script src="js/linhkhi.js?v=24.9"></script>
-<script src="js/dir8-data.js?v=24.9"></script><script src="js/dir8.js?v=24.9"></script><script src="js/phong.js?v=24.9"></script>
-<script src="js/kp-hat.js?v=24.9"></script><script src="js/kp-quang.js?v=24.9"></script><script src="js/kp-kim.js?v=24.9"></script><script src="js/kp-moc.js?v=24.9"></script><script src="js/kp-thuy.js?v=24.9"></script><script src="js/kp-am.js?v=24.9"></script><script src="js/kp-bang.js?v=24.9"></script><script src="js/kp-tho.js?v=24.9"></script><script src="js/kp-hoa.js?v=24.9"></script><script src="js/kp-loi.js?v=24.9"></script><script src="js/yeuthu.js?v=24.9"></script><script src="js/map-dam.js?v=24.9"></script><script src="js/mac.js?v=24.9"></script><script src="js/cuonghoa.js?v=24.9"></script><script src="js/tangbao.js?v=24.9"></script><script src="js/kinhmach.js?v=24.9"></script><script src="js/bang-lc.js?v=24.9"></script><script src="js/dandien.js?v=24.9"></script><script src="js/trucco.js?v=24.9"></script><script src="js/tuyetky.js?v=24.9"></script><script src="js/lanhtho.js?v=24.9"></script><script src="js/vala.js?v=24.9"></script><script src="js/tran.js?v=24.9"></script><script src="js/phu-niem.js?v=24.9"></script><script src="js/phu-cam.js?v=24.9"></script><script src="js/tran2.js?v=24.9"></script><script src="js/tran-kin.js?v=24.9"></script><script src="js/tran-nuoi.js?v=24.9"></script><script src="js/save.js?v=24.9"></script>
-<script src="js/giao-dien.js?v=24.9"></script>
-<script src="js/mang.js?v=24.9"></script>
-<script src="js/solo.js?v=24.9"></script>
-<script src="js/bay.js?v=24.9"></script>
-<script src="js/dotpha.js?v=24.9"></script>
-<script src="js/khien.js?v=24.9"></script><script src="js/phihanh.js?v=24.9"></script><script src="js/khongkich.js?v=24.9"></script><script src="js/phapkhieu.js?v=24.9"></script><script src="js/phapkhieu-ve.js?v=24.9"></script><script src="js/linhdich.js?v=24.9"></script><script src="js/linhhon.js?v=24.9"></script><script src="js/dan2.js?v=24.9"></script><script src="js/chanhoa.js?v=24.9"></script><script src="js/bo-tc.js?v=24.9"></script><script src="js/ngung-hinh.js?v=24.9"></script><script src="js/nhap-the.js?v=24.9"></script><script src="js/nhap-the2.js?v=24.9"></script><script src="js/dung-linh.js?v=24.9"></script><script src="js/phan-to.js?v=24.9"></script><script src="js/huyen-giai.js?v=24.9"></script><script src="js/huyen-giai2.js?v=24.9"></script><script src="js/ap-che.js?v=24.9"></script><script src="js/huyen-giai3.js?v=24.9"></script><script src="js/dao-van.js?v=24.9"></script><script src="js/phap-bao.js?v=24.9"></script><script src="js/linh-khi.js?v=24.9"></script><script src="js/tam-phap2.js?v=24.9"></script><script src="js/ket-an.js?v=24.9"></script><script src="js/ket-an2.js?v=24.9"></script><script src="js/ket-an3.js?v=24.9"></script><script src="js/ket-an4.js?v=24.9"></script><script src="js/ket-an5.js?v=24.9"></script><script src="js/ket-an6.js?v=24.9"></script><script src="js/ket-an7.js?v=24.9"></script><script src="js/song-lat.js?v=24.9"></script><script src="js/song-dong.js?v=24.9"></script><script src="js/song-hg.js?v=24.9"></script><script src="js/huyen-giai4.js?v=24.9"></script><script src="js/song-hoang.js?v=24.9"></script><script src="js/huyet-mach.js?v=24.9"></script><script src="js/cong-phap-bd.js?v=24.9"></script><script src="js/luyen-the.js?v=24.9"></script><script src="js/luyen-the2.js?v=24.9"></script><script src="js/cua-hang.js?v=24.9"></script><script src="js/mien-phi.js?v=24.9"></script>
-<script src="js/khung-nut.js?v=24.9"></script><script src="js/can-co.js?v=24.9"></script><script src="js/tu-di.js?v=24.9"></script><script src="js/nhap-dao.js?v=24.9"></script><script src="js/chet.js?v=24.9"></script><script src="js/nhiem-vu.js?v=24.9"></script><script src="js/tam-nhin.js?v=24.9"></script><script src="js/nhan-mach.js?v=24.9"></script><script src="js/gap-go.js?v=24.9"></script>
-<script src="js/linh-thach.js?v=24.9"></script><script src="js/chuong-ba.js?v=24.9"></script><script src="js/kinh-dong.js?v=24.9"></script><script src="js/can-bang.js?v=24.9"></script>
-<script src="js/nhiem-vu-ngay.js?v=24.9"></script>
-<script src="js/khi-chat.js?v=24.9"></script><script src="js/phu-kien-data.js?v=24.9"></script><script src="js/ngoai-hinh.js?v=24.9"></script><script src="js/man-ngang.js?v=24.9"></script><script src="js/cuon.js?v=24.9"></script><script src="js/thanh-data.js?v=24.9"></script><script src="js/thanh-map-data.js?v=24.9"></script><script src="js/thanh.js?v=24.9"></script>
-<script src="js/chuong-bon.js?v=24.9"></script>
-<script src="js/tai-khoan.js?v=24.9"></script><script src="js/nhan-vat.js?v=24.9"></script>
-<script src="js/dai-hoi.js?v=24.9"></script>
-<script src="js/dai-hoi-ui.js?v=24.9"></script>
-<script src="js/bia.js?v=24.9"></script>
-<script src="js/phuong-map-data.js?v=24.9"></script><script src="js/phuong.js?v=24.9"></script><script src="js/phuong-gia.js?v=24.9"></script><script src="js/phuong-ui.js?v=24.9"></script><script src="js/chat.js?v=24.9"></script><script src="js/ban-be.js?v=24.9"></script><script src="js/tong-mon.js?v=24.9"></script><script src="js/tong-map-data.js?v=24.9"></script><script src="js/tong-map.js?v=24.9"></script><script src="js/cong-hien.js?v=24.9"></script><script src="js/tang-kinh.js?v=24.9"></script><script src="js/tong-trong.js?v=24.9"></script><script src="js/duoc-vien.js?v=24.9"></script><script src="js/nhiem-vu-tong.js?v=24.9"></script>
-<script src="js/main.js?v=24.9"></script>
-<script src="js/version.js?v=24.9"></script>
+<script src="js/manifest.js?v=25.0"></script>
+<script src="js/assets.js?v=25.0"></script>
+<script src="js/core.js?v=25.0"></script>
+<script src="js/sfx.js?v=25.0"></script>
+<script src="js/fx.js?v=25.0"></script>
+<script src="js/gfx.js?v=25.0"></script><script src="js/toi-uu.js?v=25.0"></script><script src="js/bo-cuc.js?v=25.0"></script>
+<script src="js/map-home.js?v=25.0"></script>
+<script src="js/map-wild.js?v=25.0"></script>
+<script src="js/town-data.js?v=25.0"></script>
+<script src="js/map-town.js?v=25.0"></script>
+<script src="js/mine-data.js?v=25.0"></script><script src="js/map-mine.js?v=25.0"></script>
+<script src="js/npc.js?v=25.0"></script>
+<script src="js/scene.js?v=25.0"></script>
+<script src="js/player.js?v=25.0"></script>
+<script src="js/boar.js?v=25.0"></script>
+<script src="js/dummy.js?v=25.0"></script>
+<script src="js/skill.js?v=25.0"></script>
+<script src="js/input.js?v=25.0"></script>
+<script src="js/ui.js?v=25.0"></script>
+<script src="js/charpanel.js?v=25.0"></script>
+<script src="js/root.js?v=25.0"></script>
+<script src="js/stats.js?v=25.0"></script>
+<script src="js/stone.js?v=25.0"></script>
+<script src="js/dan2-data.js?v=25.0"></script><script src="js/pill.js?v=25.0"></script>
+<script src="js/tamphap.js?v=25.0"></script>
+<script src="js/loot.js?v=25.0"></script><script src="js/herbs.js?v=25.0"></script><script src="js/tuoi-duoc.js?v=25.0"></script><script src="js/danphuong.js?v=25.0"></script><script src="js/phamcap.js?v=25.0"></script><script src="js/danhieu.js?v=25.0"></script>
+<script src="js/elem.js?v=25.0"></script>
+<script src="js/boss.js?v=25.0"></script><script src="js/wolf.js?v=25.0"></script>
+<script src="js/map-ui.js?v=25.0"></script>
+<script src="js/elem2.js?v=25.0"></script>
+<script src="js/hu-vo.js?v=25.0"></script>
+<script src="js/admin.js?v=25.0"></script><script src="js/congphap.js?v=25.0"></script><script src="js/farm.js?v=25.0"></script><script src="js/wildherb.js?v=25.0"></script><script src="js/furnace.js?v=25.0"></script><script src="js/alchemy.js?v=25.0"></script><script src="js/tudien.js?v=25.0"></script><script src="js/lds.js?v=25.0"></script><script src="js/gear.js?v=25.0"></script><script src="js/tuoitho.js?v=25.0"></script><script src="js/mine.js?v=25.0"></script><script src="js/mskill.js?v=25.0"></script><script src="js/forge.js?v=25.0"></script>
+<script src="js/phu-data.js?v=25.0"></script>
+<script src="js/phu.js?v=25.0"></script>
+<script src="js/phu-fx.js?v=25.0"></script>
+<script src="js/vet-danh.js?v=25.0"></script>
+<script src="js/linhkhi.js?v=25.0"></script>
+<script src="js/dir8-data.js?v=25.0"></script><script src="js/dir8.js?v=25.0"></script><script src="js/phong.js?v=25.0"></script>
+<script src="js/kp-hat.js?v=25.0"></script><script src="js/kp-quang.js?v=25.0"></script><script src="js/kp-kim.js?v=25.0"></script><script src="js/kp-moc.js?v=25.0"></script><script src="js/kp-thuy.js?v=25.0"></script><script src="js/kp-am.js?v=25.0"></script><script src="js/kp-bang.js?v=25.0"></script><script src="js/kp-tho.js?v=25.0"></script><script src="js/kp-hoa.js?v=25.0"></script><script src="js/kp-loi.js?v=25.0"></script><script src="js/yeuthu.js?v=25.0"></script><script src="js/map-dam.js?v=25.0"></script><script src="js/mac.js?v=25.0"></script><script src="js/cuonghoa.js?v=25.0"></script><script src="js/tangbao.js?v=25.0"></script><script src="js/kinhmach.js?v=25.0"></script><script src="js/bang-lc.js?v=25.0"></script><script src="js/dandien.js?v=25.0"></script><script src="js/trucco.js?v=25.0"></script><script src="js/tuyetky.js?v=25.0"></script><script src="js/lanhtho.js?v=25.0"></script><script src="js/vala.js?v=25.0"></script><script src="js/tran.js?v=25.0"></script><script src="js/phu-niem.js?v=25.0"></script><script src="js/phu-cam.js?v=25.0"></script><script src="js/tran2.js?v=25.0"></script><script src="js/tran-kin.js?v=25.0"></script><script src="js/tran-nuoi.js?v=25.0"></script><script src="js/save.js?v=25.0"></script>
+<script src="js/giao-dien.js?v=25.0"></script>
+<script src="js/mang.js?v=25.0"></script>
+<script src="js/solo.js?v=25.0"></script>
+<script src="js/bay.js?v=25.0"></script>
+<script src="js/dotpha.js?v=25.0"></script>
+<script src="js/khien.js?v=25.0"></script><script src="js/phihanh.js?v=25.0"></script><script src="js/khongkich.js?v=25.0"></script><script src="js/phapkhieu.js?v=25.0"></script><script src="js/phapkhieu-ve.js?v=25.0"></script><script src="js/linhdich.js?v=25.0"></script><script src="js/linhhon.js?v=25.0"></script><script src="js/dan2.js?v=25.0"></script><script src="js/chanhoa.js?v=25.0"></script><script src="js/bo-tc.js?v=25.0"></script><script src="js/ngung-hinh.js?v=25.0"></script><script src="js/nhap-the.js?v=25.0"></script><script src="js/nhap-the2.js?v=25.0"></script><script src="js/dung-linh.js?v=25.0"></script><script src="js/phan-to.js?v=25.0"></script><script src="js/huyen-giai.js?v=25.0"></script><script src="js/huyen-giai2.js?v=25.0"></script><script src="js/ap-che.js?v=25.0"></script><script src="js/huyen-giai3.js?v=25.0"></script><script src="js/dao-van.js?v=25.0"></script><script src="js/phap-bao.js?v=25.0"></script><script src="js/linh-khi.js?v=25.0"></script><script src="js/tam-phap2.js?v=25.0"></script><script src="js/ket-an.js?v=25.0"></script><script src="js/ket-an2.js?v=25.0"></script><script src="js/ket-an3.js?v=25.0"></script><script src="js/ket-an4.js?v=25.0"></script><script src="js/ket-an5.js?v=25.0"></script><script src="js/ket-an6.js?v=25.0"></script><script src="js/ket-an7.js?v=25.0"></script><script src="js/song-lat.js?v=25.0"></script><script src="js/song-dong.js?v=25.0"></script><script src="js/song-hg.js?v=25.0"></script><script src="js/huyen-giai4.js?v=25.0"></script><script src="js/song-hoang.js?v=25.0"></script><script src="js/huyet-mach.js?v=25.0"></script><script src="js/cong-phap-bd.js?v=25.0"></script><script src="js/luyen-the.js?v=25.0"></script><script src="js/luyen-the2.js?v=25.0"></script><script src="js/cua-hang.js?v=25.0"></script><script src="js/mien-phi.js?v=25.0"></script>
+<script src="js/khung-nut.js?v=25.0"></script><script src="js/can-co.js?v=25.0"></script><script src="js/tu-di.js?v=25.0"></script><script src="js/nhap-dao.js?v=25.0"></script><script src="js/chet.js?v=25.0"></script><script src="js/nhiem-vu.js?v=25.0"></script><script src="js/tam-nhin.js?v=25.0"></script><script src="js/nhan-mach.js?v=25.0"></script><script src="js/gap-go.js?v=25.0"></script>
+<script src="js/linh-thach.js?v=25.0"></script><script src="js/chuong-ba.js?v=25.0"></script><script src="js/kinh-dong.js?v=25.0"></script><script src="js/can-bang.js?v=25.0"></script>
+<script src="js/nhiem-vu-ngay.js?v=25.0"></script>
+<script src="js/khi-chat.js?v=25.0"></script><script src="js/phu-kien-data.js?v=25.0"></script><script src="js/ngoai-hinh.js?v=25.0"></script><script src="js/man-ngang.js?v=25.0"></script><script src="js/cuon.js?v=25.0"></script><script src="js/thanh-data.js?v=25.0"></script><script src="js/thanh-map-data.js?v=25.0"></script><script src="js/thanh.js?v=25.0"></script>
+<script src="js/chuong-bon.js?v=25.0"></script>
+<script src="js/tai-khoan.js?v=25.0"></script><script src="js/nhan-vat.js?v=25.0"></script>
+<script src="js/dai-hoi.js?v=25.0"></script>
+<script src="js/dai-hoi-ui.js?v=25.0"></script>
+<script src="js/bia.js?v=25.0"></script>
+<script src="js/phuong-map-data.js?v=25.0"></script><script src="js/phuong.js?v=25.0"></script><script src="js/phuong-gia.js?v=25.0"></script><script src="js/phuong-ui.js?v=25.0"></script><script src="js/chat.js?v=25.0"></script><script src="js/ban-be.js?v=25.0"></script><script src="js/tong-mon.js?v=25.0"></script><script src="js/tong-map-data.js?v=25.0"></script><script src="js/tong-map.js?v=25.0"></script><script src="js/cong-hien.js?v=25.0"></script><script src="js/tang-kinh.js?v=25.0"></script><script src="js/tong-trong.js?v=25.0"></script><script src="js/duoc-vien.js?v=25.0"></script><script src="js/nhiem-vu-tong.js?v=25.0"></script>
+<script src="js/main.js?v=25.0"></script>
+<script src="js/version.js?v=25.0"></script>
 </body>
 </html>
