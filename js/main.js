@@ -97,13 +97,13 @@ function frame(now){
  drawLockRing();   // mục tiêu đang khoá
  drawEl2Ground();drawKPGround();drawWildHerbs();   // thảm lửa, lĩnh vực băng, chỉ báo ngắm chiêu ngoại phóng
  const NV=scene==='town'?npcVisible():null,OF=NV?townOccItems([P].concat(NV)):null;
- (scene==='home'?[{y:P.y,f:drawP},{y:GATE_Y,f:drawGate},{y:DUM.y,f:drawDummy}].concat(farmItems(),furnItems()):OF?[{y:P.y,f:drawP}].concat(NV.map(n=>({y:n.y,f:()=>drawNPC(n)})),OF.items):[{y:P.y+(P.flh>0?P.flh*900:0),f:drawP}].concat(BOARS.filter(b=>b.x>VIEW.x0-150&&b.x<VIEW.x1+150&&b.y>VIEW.y0&&b.y<VIEW.y1+200).map(b=>({y:b.st==='dead'?-1:b.zy||b.y,f:()=>{B=b;drawBoar()}})),visObjs(),dropItems(),phuDecoyItem())).concat(elemItems()).sort((a,b)=>a.y-b.y).forEach(drawSafe);
+ (scene==='home'?[{y:P.y,f:drawP},{y:GATE_Y,f:drawGate},{y:DUM.y,f:drawDummy}].concat(farmItems(),furnItems()):OF?[{y:P.y,f:trNgoi()?()=>{}:drawP}].concat(NV.map(n=>({y:n.y,f:()=>drawNPC(n)})),OF.items):[{y:P.y+(P.flh>0?P.flh*900:0),f:drawP}].concat(BOARS.filter(b=>b.x>VIEW.x0-150&&b.x<VIEW.x1+150&&b.y>VIEW.y0&&b.y<VIEW.y1+200).map(b=>({y:b.st==='dead'?-1:b.zy||b.y,f:()=>{B=b;drawBoar()}})),visObjs(),dropItems(),phuDecoyItem())).concat(elemItems()).sort((a,b)=>a.y-b.y).forEach(drawSafe);
  drawElemFx();drawBossTop();drawEl2Top();   // hiệu ứng thuộc tính chạy một lần (bùng lửa, sét, phản đòn…)
  if(OF&&OF.ghost&&!phuHide()){ctx.globalAlpha=.5;sprite(P.x+v[0]*lunge,P.y+v[1]*lunge,P.dir==='left',bob-dl,sq,sq);ctx.globalAlpha=1}   // đứng sau nhà: hiện bóng mờ
  if(scene==='town'){drawShopSigns();drawNPCTags();drawDtNoi()}drawMineSigns();
  drawSwords();drawKP();drawFxTop();drawKUlt();drawPickBar();drawTitle();
- ctx.fillStyle='#16282b';const bz=nguCao();if(!hvKhuat())ctx.fillRect(P.x-22,P.y-SH-10-bz,44,khCo()?10:6);
- if(!hvKhuat()){ctx.fillStyle='#7fc8b4';ctx.fillRect(P.x-21,P.y-SH-9-bz,42*P.hp/ST.hp,4);if(khCo()){ctx.fillStyle='#ffd062';ctx.fillRect(P.x-21,P.y-SH-4-bz,42*Math.min(1,(P.kh||0)/(khMax()||1)),3)}}
+ ctx.fillStyle='#16282b';const bz=nguCao();if(!hvKhuat()&&!trNgoi())ctx.fillRect(P.x-22,P.y-SH-10-bz,44,khCo()?10:6);
+ if(!hvKhuat()&&!trNgoi()){ctx.fillStyle='#7fc8b4';ctx.fillRect(P.x-21,P.y-SH-9-bz,42*P.hp/ST.hp,4);if(khCo()){ctx.fillStyle='#ffd062';ctx.fillRect(P.x-21,P.y-SH-4-bz,42*Math.min(1,(P.kh||0)/(khMax()||1)),3)}}
  drawStaminaFeet();
  for(const q of Q){ctx.fillStyle='rgba(180,255,235,'+Math.max(0,Math.min(1,q.t))*.85+')';ctx.fillRect(Math.round(q.x),Math.round(q.y),3,3)}
  ctx.textAlign='center';

@@ -16,7 +16,7 @@ async function mangFire(){
  return {
   cu:()=>new Promise(r=>{const f=A.onAuthStateChanged(u=>{f();r(u?nguoi(u):null)})}),
   vao:(t,m,moi)=>(moi?A.createUserWithEmailAndPassword(t+MANG_DOM,m):A.signInWithEmailAndPassword(t+MANG_DOM,m)).then(r=>({uid:r.user.uid,ten:t,g:0})),
-  vaoG:()=>{const G=new firebase.auth.GoogleAuthProvider();G.setCustomParameters({prompt:'select_account'});return A.signInWithPopup(G).then(r=>nguoi(r.user))},gio:()=>firebase.database.ServerValue.TIMESTAMP,
+  vaoG:()=>{const G=new firebase.auth.GoogleAuthProvider();G.setCustomParameters({prompt:'select_account'});return A.signInWithPopup(G).then(r=>nguoi(r.user))},gio:()=>firebase.database.ServerValue.TIMESTAMP,tang:n=>firebase.database.ServerValue.increment(n),
   ra:()=>A.signOut(),
   dat:(p,v)=>D.ref(p).set(v),xoa:p=>D.ref(p).remove(),them:(p,v)=>D.ref(p).push(v),lay:p=>D.ref(p).once('value').then(s=>s.val()),gop:o=>D.ref().update(o),gtri:(p,cb,no)=>{const r=D.ref(p),f=s=>cb(s.val());r.on('value',f,no);return ()=>r.off('value',f)},tim:(p,c,v,n)=>D.ref(p).orderByChild(c).startAt(v).endAt(v+'\uf8ff').limitToFirst(n).once('value').then(s=>s.val()),
   roi:p=>D.ref(p).onDisconnect().remove(),

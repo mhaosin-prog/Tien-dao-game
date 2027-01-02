@@ -11,7 +11,7 @@ function dir8(vx,vy){
 }
 const cardDir=d=>D8_DIAG[d]?(D8_LEFT[d]?'left':'right'):d;   // hướng gần nhất trong 4 hướng cũ (cho tư thế chưa có ảnh chéo)
 const P8H=290,P8B=284,P8IMG={},P8IC={};
-for(const n of ['idle','walk','run','ko','fist','sword','spear','idle4','walk4','run4','ko4','sword4','spear4','vo5','th5','vrun','vrun4','ngoi5'])P8IMG[n]=loadImg('sprites/p8-'+n+'.webp');
+for(const n of ['idle','walk','run','ko','fist','sword','spear','idle4','walk4','run4','ko4','sword4','spear4','vo5','th5','vrun','vrun4','ngoi5','ghe'])P8IMG[n]=loadImg('sprites/p8-'+n+'.webp');
 for(const k in P8I)P8IC[k]=loadImg(k+'.png');
 // Kịch bản từng đòn 1, 2, 3: 4 nhịp [khung thân, góc vũ khí, điểm nắm, độ dài]; bỏ trống = theo ảnh gốc.
 // Góc ghi đè để đòn luôn hướng đúng phía nhân vật nhìn (0 = phải, + = xuống, − = lên)

@@ -16,12 +16,12 @@ function taiMoGame(){const het=document.readyState!=='loading';let js=1;
 function taiAnh(lay){const v=[3,()=>{const i=lay();return !!(i&&i.complete&&i.naturalWidth)},()=>{const i=lay();if(i&&i.complete&&!i.naturalWidth)i.src=i.src.replace(/&r=\d+$/,'')+'&r='+Date.now()}];v[1]();return v}
 function taiRieng(c){   // ảnh chỉ tải khi cần của từng nơi
  if(c==='thanh')return[taiAnh(()=>(thnNap(),THN.img))];
- if(/^phuong/.test(c))return['nen','quay','sap1','sap2','sap3','sap4','sap5','sap6','cong','bang','cay','den'].map(n=>taiAnh(()=>(ttpAnh(n),TTP_ANH[n])));if(c==='tong')return tmcCan().map(n=>taiAnh(()=>(tmcAnh(n),TMC_ANH[n])));return[]}
+ if(/^phuong/.test(c))return['nen','quay','sap1','sap2','sap3','sap4','sap5','sap6','cong','bang','cay','den'].map(n=>taiAnh(()=>(ttpAnh(n),TTP_ANH[n])));if(c==='tongdien'||c==='tongvuon')return trCan(c).map(n=>taiAnh(()=>(tmcAnh(n),TMC_ANH[n])));if(c==='tong')return tmcCan().map(n=>taiAnh(()=>(tmcAnh(n),TMC_ANH[n])));return[]}
 function taiViec(c,nguoi){const V=taiRieng(c),sc=/^(thanh|phuong|tong)/.test(c)?'town':c,R=WARM_SC[sc];warmFirst(sc);
  for(const i of new Set(WARM))if(R&&R.test(i.src)||WARM_CAN.test(i.src))V.push([1,()=>!WARM.includes(i)]);
  const k=nguoi&&typeof nhKhoa==='function'&&nhKhoa(P.nh);if(k)for(const n of NH_CHINH){nhAnh(n,k,1);V.push([1,()=>{const M=NHH.L.get(k),i=M&&M.s.get(n);return !!i&&i!==1}])}
  return V}
-const taiTen=c=>({thanh:'Thiên Cơ Thành'})[c]||SC_NAME[c]||'Tiên Đạo Chi Lộ',taiO=()=>typeof TMC!=='undefined'&&TMC.on?'tong':typeof TTP!=='undefined'&&TTP.on?'phuong'+TTP.on:typeof THN!=='undefined'&&THN.on?'thanh':scene;
+const taiTen=c=>({thanh:'Thiên Cơ Thành'})[c]||SC_NAME[c]||'Tiên Đạo Chi Lộ',taiO=()=>typeof TMC!=='undefined'&&TMC.on?'tong'+(TMC.tr||''):typeof TTP!=='undefined'&&TTP.on?'phuong'+TTP.on:typeof THN!=='undefined'&&THN.on?'thanh':scene;
 function taiBat(k,c,xong){if(TMH.tat||DU){if(xong)xong();return}TMH.k=k;TMH.T=k==='vao'?1.1:.7;TMH.xong=xong||null;TMH.V=taiViec(c,k==='vao');TMH.tong=TMH.V.reduce((s,v)=>s+v[0],0);taiHien(taiTen(c))}
 const taiCanh=c=>taiBat('canh',c),taiVao=f=>taiBat('vao',taiO(),f);
 function taiThat(){if(TMH.k==='mo')return taiMoGame();TMH.V=TMH.V.filter(v=>!v[1]());return TMH.tong?1-TMH.V.reduce((s,v)=>s+v[0],0)/TMH.tong:1}
