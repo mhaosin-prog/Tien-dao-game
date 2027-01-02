@@ -25,11 +25,11 @@ $('lcX').addEventListener('click',()=>{if(c4X)c4X.het()},true);
 const c5Cho=()=>['nguc','dau','bung'].find(k=>ltM(k)<ltTran(k)-1e-9&&!(ltThuong(k)>0))||'';
 function c4Buoc(cp){const n=P.nd,dong=()=>ndNut('#cpClose','Đóng bảng');
  if(cp&&n!==73)return {t:'',n:dong()};
- if(n===61)return {t:'Mở khung nút, xem Linh Căn',n:c4Mo('lcP')?null:ndNut('#lcBtn','Mở Linh Căn')};
+ if(n===61)return {t:'Mở bảng nút, xem Linh Căn',n:c4Mo('lcP')?null:ndNut('#lcBtn','Mở Linh Căn')};
  if(n===62){const du=P.exp>=KM_COST[0];if(c4Mo('lcP'))return {t:'',n:c4X?null:du?ndNut('#kmI .kmgo:not(.dis)','Xung kích mạch này'):ndNut('#lcX','Đi tu luyện thêm')};
   return du?{t:'Đủ tu vi rồi, mở Linh Căn để xung mạch',n:ndNut('#lcBtn','Mở Linh Căn')}:{t:'Tu luyện cho đủ '+KM_COST[0]+' tu vi · '+Math.floor(P.exp)+'/'+KM_COST[0],n:P.med||FIGHT()?null:ndNut('#med','Tu Luyện')}}
  if(n===63)return {t:'Đóng bảng Linh Căn',n:c4Mo('lcP')&&!c4X?ndNut('#lcX','Đóng lại'):null};
- if(n===71)return {t:'Mở khung nút, xem Luyện Thể',n:c4Mo('ltP')?null:ndNut('#theBtn','Mở Luyện Thể')};
+ if(n===71)return {t:'Mở bảng nút, xem Luyện Thể',n:c4Mo('ltP')?null:ndNut('#theBtn','Mở Luyện Thể')};
  if(n===72)return c4Mo('ltP')?{t:'',n:ndNut('#ltX','Đóng lại')}:nvTim('thuthu','Lão Thủ Thư');
  if(n===73)return {t:'Mở nhẫn, lĩnh ngộ '+ITEMS[C4_SACH].name,n:c4Mo('shop')?ndNut('#shX','Đóng cửa hàng'):ndNhan([C4_SACH],'Chọn cuốn sách','Bấm Lĩnh Ngộ')};
  if(n===74){if(scene!=='home')return {t:'Về Gia Viên tập Luyện Thể',d:tdToi('home')};if(LTT)return ltDung_(LTT.k)?{t:'Bấm đúng lúc hai vòng sáng khít nhau · '+Math.min(C4_NHIP,C4.dung)+'/'+C4_NHIP,n:C4.dung||C4.noi?null:ndNut('#ltBtn','Chờ vòng khít rồi bấm')}:{t:'Đặt đồ tập xuống đã',n:ndNut('#ltNg','Đặt xuống')};
@@ -46,7 +46,7 @@ function c5Gac(){nvSang(77);ndNoi([['linh','Đứng lại. Người lạ báo t�
 {const _=nvGoi;nvGoi=function(k){return c4Dang()?k==='thuthu'&&P.nd===72&&ltP.hidden?c5Sach:k==='linhgac'&&P.nd===76?c5Gac:null:_(k)}}
 // ===== mỗi khung hình =====
 function c4Tick(dt,yen){const n=P.nd,ranh=yen&&cpKin()&&!FD.to&&P.ko<=0&&!chetDang&&!ndMoKhac()&&nvH.hidden&&ltB.hidden&&NVC.cho<=0;if(NVC.cho>0)NVC.cho-=dt;if(ND.noi&&FIGHT())P.safe=Math.max(P.safe||0,1.2);
- if(n===60&&ranh&&!FIGHT()){setMed(0);ND.theo=0;nvLe();nvSang(61);ndNoi([['ta','Sư phụ, mấy hôm nay linh khí cứ dồn cả vào bụng dưới, căng tức như ăn no quá vậy.'],['su','Ồ, vậy là tới lúc rồi. '+(P.lv===3?'Tầng 3, khí':'Khí')+' trong người con đủ đầy để chảy, chỉ là chưa có đường mà chảy.'],['su','Trong thân có tám đường lớn, gọi là <b>Kỳ Kinh Bát Mạch</b>. Người thường bít kín cả đời. Tu sĩ thì lấy tu vi mà <b>xung kích</b> cho thông.'],['su','Trong khung nút giờ có thêm nút <b>Linh Căn</b>. Mở ra, vi sư chỉ cho.']],()=>saveNow())}
+ if(n===60&&ranh&&!FIGHT()){setMed(0);ND.theo=0;nvLe();nvSang(61);ndNoi([['ta','Sư phụ, mấy hôm nay linh khí cứ dồn cả vào bụng dưới, căng tức như ăn no quá vậy.'],['su','Ồ, vậy là tới lúc rồi. '+(P.lv===3?'Tầng 3, khí':'Khí')+' trong người con đủ đầy để chảy, chỉ là chưa có đường mà chảy.'],['su','Trong thân có tám đường lớn, gọi là <b>Kỳ Kinh Bát Mạch</b>. Người thường bít kín cả đời. Tu sĩ thì lấy tu vi mà <b>xung kích</b> cho thông.'],['su','Trong bảng nút giờ có thêm <b>Linh Căn</b>. Mở ra, vi sư chỉ cho.']],()=>saveNow())}
  else if(n===61&&c4Mo('lcP')&&yen&&nvH.hidden){const r=P.root,R=ROOTS[r.tier],q=[...r.el].sort((a,b)=>rootPc(b)-rootPc(a))[0];ndNoi([['loi','Bên trái là gốc rễ của con: <b style="color:'+R.c+'">'+R.n+'</b>, '+(r.el.length>1?r.el.length+' thuộc tính, hợp nhất là <b>'+ELI[q].n+'</b>':'chỉ một thuộc tính <b>'+ELI[q].n+'</b>')+', cảm ứng '+rootPc(q)+'%.'],['loi','<b>Cảm ứng</b> càng cao thì hút linh khí càng nhiều, chiêu cùng thuộc tính càng mạnh. Còn dòng <b>Tu hành</b> là con tu nhanh hay chậm hơn người ta.'],['loi',rootSpd(r)>=1.5?'Trời cho con phần hơn. Nhưng vi sư từng thấy khối kẻ tư chất hơn con, lười quá nên giờ vẫn ngồi chỗ cũ.':'Chậm một chút cũng chẳng sao. Người đi chậm mà ngày nào cũng đi, vi sư chưa thấy ai không tới nơi.']],c4Mach)}
  else if(n===62&&kmN()>0&&!c4X){nvSang(63);C4.noi=0}
  else if(n===62&&c4Mo('lcP')&&C4.k!==P.exp>=KM_COST[0]){C4.k=P.exp>=KM_COST[0];if(!c4X)kmRender()}

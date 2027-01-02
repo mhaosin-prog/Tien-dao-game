@@ -41,7 +41,7 @@ for(const k of ['pointerdown','click'])document.addEventListener(k,e=>{if(!start
 {const _=saveNow;saveNow=function(m){return ndMong()?false:_(m)}}
 // ===== bước đang làm: chữ, chỗ cần tới, nút cần bấm =====
 const ndHien=e=>{if(!e)return null;const r=e.getBoundingClientRect();return r.width>4&&r.height>4?e:null};
-const ndNut=(q,s)=>{if(/^#(charBtn|nhanBtn|lcBtn|theBtn)$/.test(q)&&!kgMo())return ndNut('#kgB','Bấm > mở khung nút');const e=ndHien(typeof q==='string'?document.querySelector(q):q);return e?{e,s}:null};
+const ndNut=(q,s)=>{if(/^#(charBtn|lcBtn|theBtn|kgCai)$/.test(q)&&!kgMo())return ndNut('#kgB','Mở bảng nút');const e=ndHien(typeof q==='string'?document.querySelector(q):q);return e?{e,s}:null};
 function ndNhan(id,s,cuoi){   // đường tới một món trong nhẫn
  if(cpKin())return ndNut('#nhanBtn','Mở Nhẫn Trữ Vật');if(!$('cp').classList.contains('nhan'))return ndNut('#cpClose','Đóng bảng này');
  if(!$('cpInfo').hidden)return id.some(k=>ITEMS[k]&&$('iName').textContent===ITEMS[k].name)?ndNut('#iAct',cuoi):ndNut('#iX','Đóng lại');

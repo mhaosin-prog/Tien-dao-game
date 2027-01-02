@@ -21,7 +21,7 @@ function nvBuoc(cp,nhan){const n=P.nd,dong=s=>ndNut('#cpClose',s||'Đóng bảng
  if(n===27.6)return {t:'Mở nhẫn, gắn Sinh Cơ Đan vào Ô 1',n:nvGan('dan-sinh-co',0)};
  if(n===27.7)return {t:'Gắn tiếp Hồi Khí Đan vào Ô 2',n:nvGan('dan-hoi-khi',1)};
  if(n===27.8){const x=!$('stFull').hidden;return {t:NVC.doc?'Đóng bảng lại':'Mở Nhân Vật, bấm Xem thêm để coi Đan Độc',n:x?ndNut('#stFullX','Xem dòng ☠️ Đan Độc rồi đóng'):NVC.doc&&cp?dong():!cp?ndNut('#charBtn','Mở Nhân Vật'):nhan?dong('Đóng nhẫn'):!$('cpInfo').hidden?ndNut('#iX','Đóng lại'):$('cpChar').hidden?ndTab('char','Vào Nhân Vật'):ndNut('#stMore','Xem thêm')}}
- if(n===28.6)return {t:'Mở Cài Đặt, bấm Sắp xếp nút',n:bcMo()?null:!$('gfxP').hidden?ndNut('#gfB','Sắp xếp nút'):cp?dong():ndNut('#caiBtn','Mở Cài Đặt')};
+ if(n===28.6)return {t:'Mở Cài Đặt, bấm Sắp xếp nút',n:bcMo()?null:!$('gfxP').hidden?ndNut('#gfB','Sắp xếp nút'):cp?dong():ndNut('#kgCai','Mở Cài Đặt')};
  if(n===28&&scene==='wild'&&P.hp<ST.hp*.4&&!HOT.length){const i=P.qs.indexOf('dan-sinh-co');if(i>=0&&invN('dan-sinh-co')&&!(PCD['sinh-co']>0))return {t:'Máu yếu rồi! Lùi lại, cắn Sinh Cơ Đan',n:ndNut('#qsBar [data-i="'+i+'"]','Cắn đan')}}
  if(n===28){const c=invN(NV_NANH);if(c>=NV_CAN){const o=nvTim('smith','Thợ Rèn');o.t='Đủ '+NV_CAN+' nanh rồi, mang về cho Thợ Rèn';return o}const t='Săn Lợn Rừng lấy nanh · '+c+'/'+NV_CAN;if(scene!=='wild')return {t,d:tdToi('wild')};
   const ch=BOARS.find(b=>b.st==='fear'&&nvHeoT(b)&&Math.hypot(b.x-P.x,b.y-P.y)<480);if(ch)return {t:'Nó bỏ chạy rồi! Bấm Chạy mà đuổi theo',d:[ch.x,ch.y],r:60,n:P.run||runT||TD.on?null:ndNut('#run','Chạy đuổi theo')};

@@ -207,7 +207,7 @@ function drawBoar(){
 
 // ===== khung mục tiêu (toạ độ màn hình), phần vẽ khung ở giao-dien.js =====
 // chỗ đặt: giữa khung trạng thái và cụm nút góc phải; hẹp quá thì xuống hàng dưới, rất hẹp thì nằm giữa lệnh bài và bản đồ nhỏ
-let hdR=0,hdRt=-9;function hudR(){if(t0-hdRt>.5||t0<hdRt){hdRt=t0;hdR=VW-170;for(const e of [caiBtn,document.getElementById('chtV')]){if(!e)continue;const r=e.getBoundingClientRect();if(r.width)hdR=Math.min(hdR,r.left)}}return hdR}
+let hdR=0,hdRt=-9;function hudR(){if(t0-hdRt>.5||t0<hdRt){hdRt=t0;hdR=VW-170;for(const e of [document.getElementById('chtV')]){if(!e)continue;const r=e.getBoundingClientRect();if(r.width)hdR=Math.min(hdR,r.left)}}return hdR}
 const tgtOn=()=>FIGHT()&&!!TGT.b&&TGT.t>0;
 function tgtBox(b){const a=gdPhai()+4,z=hudR()-8,w=b.boss||b.tc||b.tcf?290:226;if(z-a>=200){const k=Math.min(w,z-a);return {w:k,x:a+(z-a-k)/2,y:26}}
  const q=VW-174-a;if(q>=186){const k=Math.min(w,q);return {w:k,x:a+(q-k)/2,y:54}}

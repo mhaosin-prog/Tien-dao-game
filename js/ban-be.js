@@ -83,8 +83,8 @@ bbeP.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b
  if(D.tn){bbeDong();CHT.tab='bb';chtMo(1);bbeMoTin(D.tn);return}
  if(D.xoa){if(BBE.xoa!==D.xoa){BBE.xoa=D.xoa;return bbeMoi()}BBE.xoa='';b.disabled=true;return bbeXoa(D.xoa)}
  b.disabled=true;if(D.moi)await bbeMoiKB(D.moi);else if(D.nhan)await bbeNhan(D.nhan);else if(D.tu)await bbeTuChoi(D.tu);b.disabled=false});
-// nút trong khung nút, cạnh Luyện Thể
-const bbeB=document.createElement('button');bbeB.id='bbeBtn';bbeB.innerHTML='Đạo Hữu<em hidden></em>';kgR.firstChild.appendChild(bbeB);tapBtn(bbeB,()=>bbeMo());
+// mục trong bảng nút
+const bbeB=document.createElement('button');bbeB.id='bbeBtn';bbeB.innerHTML='Đạo hữu<em hidden></em>';kgH.insertBefore(bbeB,kgCai);tapBtn(bbeB,()=>bbeMo());
 {const e=document.createElement('button');e.id='cpId';e.addEventListener('click',bbeChep);$('cpRealm').after(e)}
 // ===== đổi tên: chỉ hiện khi tên đang trùng hoặc không hợp lệ =====
 const bbeT=document.createElement('div');bbeT.id='bbeT';bbeT.hidden=true;document.body.appendChild(bbeT);for(const k of ['keydown','keyup','pointerdown'])bbeT.addEventListener(k,e=>e.stopPropagation());

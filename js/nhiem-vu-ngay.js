@@ -68,7 +68,7 @@ function nqSu(ev,n=1,d){if(SG||DU||!P.nvq||!nqMo())return;for(let i=0;i<3;i++){c
 {const _=nmCong;nmCong=function(k,v){const r=_(k,v);nqSu('tro');return r}}{const _=kpCast;kpCast=function(...a){const m=P.mp;_(...a);if(!SG&&P.mp<m-.5)nqSu('chieu')}}
 {const _=chDo;chDo=function(...a){const r=_(...a);if(r===1)nqSu('cuong');return r}}
 let nqT=0,nqTm=0,nqTh=0;{const _=updateMinimap;updateMinimap=function(dt){_(dt);if(SG||!started)return;if(P.med&&!paused)nqTh+=dt;const m=ltKho().tam,t=m&&m.t>0?m.t:0;if(t>nqTm+60&&nqTm>=0)nqSu('ngam');nqTm=t;if((nqT-=dt)>0)return;nqT=1;if(nqTh>=1){const s=Math.floor(nqTh);nqTh-=s;nqSu('thien',s)}
-  const mo=nqMo();setCls(document.body,'conv',mo);if(!mo)return;if(nqGiao()){if(!nqP.hidden)nqVe();saveNow()}const c=nqCho(0)+nqCho(1)+nqCho(2);setHid(nqBtn.lastChild,!c);setTxt(nqBtn.lastChild,String(c));setCls(kgB,'co',c>0);if(!nqP.hidden)nqGio()}}
+  const mo=nqMo();setCls(document.body,'conv',mo);if(!mo)return;if(nqGiao()){if(!nqP.hidden)nqVe();saveNow()}const c=nqCho(0)+nqCho(1)+nqCho(2);setHid(nqBtn.lastChild,!c);setTxt(nqBtn.lastChild,String(c));if(!nqP.hidden)nqGio()}}
 // ===== trả thưởng =====
 const nqDan=(q2,q)=>{const L=PILLS.filter(p=>p.price&&(q2?p.q2&&p.grp!=='Trân phẩm':!p.q2)),p=L[nqR(0,L.length-1)];return q2?p.id:pqId(p.id,q)};
 function nqSach(g){const A=KPS.filter(i=>!i.def.hg&&i.grade==='Hoàng Giai '+g+' Phẩm'),B=A.filter(i=>!(i.id in P.kp.learned)&&!invN(i.id)),C=(B.length?B:A),D=C.filter(i=>hasEls(i.def));return nqRut(D.length&&Math.random()<.7?D:C,1)[0].id}
@@ -83,7 +83,7 @@ function nqMocN(j,e){const o=P.nvq.ng;if(o.m[j]||nqDiem()<NQ_MOC[j]){toast(o.m[j
 function nqTuanN(e){const o=P.nvq.tu;if(o.x||!o.L.every(q=>q.x)){toast(o.x?'Tuần này đã nhận rồi':'Hoàn thành và nhận thưởng đủ 7 nhiệm vụ trước đã');return}o.x=1;nqPhat(NQ_TUAN,[['ruong-chon',1]],'Hoàn thành nhiệm vụ tuần',e);nqVe()}
 // ===== bảng =====
 const nqP=ndEl('nqP','<div class="nqb"><aside><h2>Nhiệm Vụ</h2><div class="nqt"></div><p></p></aside><main></main><button class="dkpx" aria-label="Đóng">✕</button></div>'),nqM=nqP.querySelector('main');let nqTab=0;
-const nqBtn=document.createElement('button');nqBtn.id='nvuBtn';nqBtn.setAttribute('aria-label','Nhiệm vụ');nqBtn.innerHTML='<span>Nhiệm vụ</span><i hidden></i>';kgR.firstChild.appendChild(nqBtn);
+const nqBtn=document.createElement('button');nqBtn.id='nvuBtn';nqBtn.setAttribute('aria-label','Nhiệm vụ');nqBtn.innerHTML='<span>Nhiệm vụ</span><i hidden></i>';kgR.prepend(nqBtn);
 const nqRg=(h,c,x='')=>'<span class="nqr" style="background-position:'+c*100/3+'% '+h*100/3+'%;background-image:url('+withVer('assets/maps/ruong.webp')+')" '+x+'></span>';
 const nqCon=()=>{const d=new Date(),h=24*60-d.getHours()*60-d.getMinutes(),ng=6-(d.getDay()+6)%7,f=m=>m>=60?Math.floor(m/60)+' giờ '+(m%60?m%60+' phút':''):m+' phút';return nqTab===0?f(h):(ng?ng+' ngày ':'')+f(h)};
 const nqGio=()=>setTxt(nqP.querySelector('aside p'),'Việc mới sau '+nqCon());
