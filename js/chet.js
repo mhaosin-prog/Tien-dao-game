@@ -2,7 +2,7 @@
 // Hết linh quang: mất 5% linh thạch, 3 năm tuổi thọ, suy yếu 3 phút. Đang suy yếu mà gục nữa: cực kỳ suy yếu 10 phút. Đang cực kỳ suy yếu mà gục: chết hẳn. So tài với người và ảo cảnh không tính.
 if(P.hq===undefined)P.hq=10;P.yeu=P.yeu|0;
 const CHET_ST=.05,CHET_NAM=3,CHET_YEU=[0,180,600];let chetDang=0,chetBao=null;
-const chetTinh=()=>started&&!SG&&!DU&&!TU.ve&&!DKP.st&&FIGHT()&&scene!=='mong';
+const chetTinh=()=>started&&!SG&&!DU&&!TU.ve&&!DKP.st&&FIGHT()&&scene!=='mong'&&scene!=='thap';
 function chetVe(){chetDang=1;let t;
  if(P.hq>0){P.hq--;t={quang:1};}
  else if(P.yeu===2&&P.weak>0){chetHan();return}

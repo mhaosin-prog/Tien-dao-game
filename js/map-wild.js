@@ -22,7 +22,7 @@ const A={
 };
 const TL=80,MW=96,MH=72,WW=MW*TL,WH=MH*TL,HW=Math.round(1360*MS),HH=Math.round(765*MS),CX=48,CY=36;
 let curR='';let scene='home';
-const FIGHT=()=>scene==='wild'||scene==='mine'||scene==='dam'||scene==='mong';   // cảnh có yêu thú ('mong': ảo cảnh nhập môn)
+const FIGHT=()=>scene==='wild'||scene==='mine'||scene==='dam'||scene==='mong'||scene==='thap';   // cảnh có yêu thú ('mong': ảo cảnh nhập môn)
 const VIEW={x0:0,x1:1,y0:0,y1:1};
 let WALL=[],WOBJ=[],WCOL=[],BRG=[],BOARS=[B];
 const BR={x0:3*TL,x1:93*TL,y0:6*TL,y1:53.4*TL},RIV={y0:54.2*TL,y1:57.8*TL};
@@ -123,7 +123,7 @@ function walkWild(x,y,boar){
  if(x>=47.1*TL&&x<=47.9*TL&&y>=.5*TL&&y<5.3*TL)return true;
  return false;
 }
-function walkOK(x,y,boar){if(boar&&ES.wall&&inWall(x,y))return false;return scene==='home'?walkHome(x,y,boar):scene==='town'?walkTown(x,y)&&!npcBlock(x,y):scene==='mine'?walkMine(x,y,boar):scene==='dam'?walkDam(x,y,boar):walkWild(x,y,boar)}
+function walkOK(x,y,boar){if(boar&&ES.wall&&inWall(x,y))return false;return scene==='home'?walkHome(x,y,boar):scene==='town'?walkTown(x,y)&&!npcBlock(x,y):scene==='mine'?walkMine(x,y,boar):scene==='dam'?walkDam(x,y,boar):scene==='thap'?thpDi(x,y):walkWild(x,y,boar)}
 // ===== nền vẽ liền mạch: cỏ loang màu theo vùng, đường đất viền cỏ; dựng sẵn từng mảng rồi dùng lại =====
 const mkC=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
 // khung hình phủ màu (chớp trắng, báo đỏ…): giữ lại dùng tiếp thay vì tô mới mỗi khung
@@ -194,7 +194,7 @@ function drawObj(o){
  if(o.flip){ctx.save();ctx.translate(o.x,0);ctx.scale(-1,1);ctx.drawImage(atlasImg,r[0],r[1],r[2],r[3],-o.w/2,o.y-o.h,o.w,o.h);ctx.restore()}
  else ctx.drawImage(atlasImg,r[0],r[1],r[2],r[3],o.x-o.w/2,o.y-o.h,o.w,o.h);
 }
-function visObjs(){if(scene==='mine')return mineObjs();const out=[];for(const o of WOBJ)if(o.x+o.w/2>VIEW.x0&&o.x-o.w/2<VIEW.x1&&o.y>VIEW.y0&&o.y-o.h<VIEW.y1)out.push({y:o.y,f:()=>drawObj(o)});return out}
+function visObjs(){if(scene==='mine')return mineObjs();if(scene==='thap')return [];const out=[];for(const o of WOBJ)if(o.x+o.w/2>VIEW.x0&&o.x-o.w/2<VIEW.x1&&o.y>VIEW.y0&&o.y-o.h<VIEW.y1)out.push({y:o.y,f:()=>drawObj(o)});return out}
 // ===== vùng Hoang Dã người chơi đi tới được =====
 // Vài khe đất bị cây, đá quây kín. Thảo dược hay yêu thú hiện ra trong đó thì không ai tới được, nên mọi chỗ mọc, chỗ hiện đều hỏi wReach trước.
 let WRCH=null;const WRG=20;

@@ -434,6 +434,23 @@
         ".read": "auth != null && root.child('tv/' + $t + '/' + auth.uid).exists()",
         ".write": "auth != null && root.child('tong/' + $t + '/u').val() === auth.uid && (!newData.exists() || newData.child('h').val() === 0 || newData.child('h').val() === 1)"
       }
+    },
+    "kb": {
+      "$t": {
+        ".read": "auth != null && root.child('tv/' + $t + '/' + auth.uid).exists()",
+        ".write": "auth != null && !newData.exists() && root.child('tong/' + $t + '/u').val() === auth.uid",
+        "$m": {
+          ".write": "auth != null && root.child('tv/' + $t + '/' + auth.uid).exists() && (newData.exists() ? (!data.exists() && $m.matches(/^[a-z0-9]+$/) && $m.length < 24 && newData.child('u').val() === auth.uid && newData.child('at').val() === now && newData.child('ten').isString() && newData.child('ten').val().length <= 16 && newData.child('m').isString() && newData.child('m').val().length < 2000 && newData.child('v').isNumber() && newData.child('v').val() > 0 && newData.child('c').isNumber() && newData.child('c').val() % 1 === 0 && newData.child('c').val() >= 1 && newData.child('c').val() <= 9) : (data.exists() && (root.child('tv/' + $t + '/' + auth.uid).val() <= 3 || root.child('tv/' + $t + '/' + auth.uid).val() === 4 && data.child('c').val() === 1)))"
+        }
+      }
+    },
+    "tha": {
+      ".read": "auth != null",
+      "$u": {
+        "$o": {
+          ".write": "auth != null && auth.uid === $u && $o.matches(/^[1-3]$/) && (!newData.exists() || newData.child('at').val() === now && newData.child('ten').isString() && newData.child('ten').val().length <= 16 && newData.child('nv').isString() && newData.child('nv').val().length < 20 && newData.child('lv').isNumber() && newData.child('lv').val() >= 0 && newData.child('lv').val() <= 40 && newData.child('nh').isString() && newData.child('nh').val().length < 50 && newData.child('m').isNumber() && newData.child('m').val() % 1 === 0 && newData.child('m').val() >= 1 && newData.child('m').val() <= 999 && (!data.exists() || data.child('nv').val() !== newData.child('nv').val() || newData.child('m').val() > data.child('m').val()))"
+        }
+      }
     }
   }
 }

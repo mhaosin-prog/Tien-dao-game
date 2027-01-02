@@ -41,9 +41,9 @@ function rockDeadTick(){   // hồi sinh tại chỗ canh khi người chơi đ�
  if(Math.random()<YD_P[Math.min(12,L)])add('yeu-dan-1',1);if(Math.random()<.5)add(STONE_ID,2+((Math.random()*4)|0))}}
 // đổi bầy yêu thú và đồ rơi trên đất khi ra / vào mỏ
 function mineSwap(from,to){
- const kd=s=>s==='mine'||s==='dam'?s:'wild',a=kd(from),b=kd(to);if(a===b)return;
- const o=BOARS.splice(0),d=DROPS.splice(0),yg=YG.splice(0);if(a==='mine'){MINE_B=o;MINE_D=d}else if(a==='dam'){DAM_B=o;DAM_D=d;DAM_YG.push(...yg)}else{WILD_B=o;WILD_D=d;WILD_YG=yg}
- if(b==='mine'){BOARS.push(...MINE_B);DROPS.push(...MINE_D)}else if(b==='dam'){BOARS.push(...DAM_B);DROPS.push(...DAM_D);YG.push(...DAM_YG.splice(0))}else if(WILD_B){BOARS.push(...WILD_B);DROPS.push(...WILD_D);YG.push(...WILD_YG);WILD_B=null}
+ const kd=s=>s==='mine'||s==='dam'||s==='thap'?s:'wild',a=kd(from),b=kd(to);if(a===b)return;
+ const o=BOARS.splice(0),d=DROPS.splice(0),yg=YG.splice(0);if(a==='mine'){MINE_B=o;MINE_D=d}else if(a==='dam'){DAM_B=o;DAM_D=d;DAM_YG.push(...yg)}else if(a!=='thap'){WILD_B=o;WILD_D=d;WILD_YG=yg}
+ if(b==='mine'){BOARS.push(...MINE_B);DROPS.push(...MINE_D)}else if(b==='dam'){BOARS.push(...DAM_B);DROPS.push(...DAM_D);YG.push(...DAM_YG.splice(0))}else if(WILD_B&&b!=='thap'){BOARS.push(...WILD_B);DROPS.push(...WILD_D);YG.push(...WILD_YG);WILD_B=null}
  YP.length=YZ.length=YL.length=0;if(typeof macClear==='function')macClear();
  TGT.b=null;TGT.t=0;TGT.lock=0;if(typeof E2!=='undefined')E2.length=0;if(typeof ES!=='undefined')ES.wall=null;if(typeof MSK!=='undefined')MSK.length=0;P.mine=null;
 }

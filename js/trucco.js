@@ -28,7 +28,7 @@ const tcTm=b=>(TCS[tcSp(b)]||[1,1,1,1])[3];
  {const n=b.tc?TC_NG:b.yt==='con'||b.yt==='xac'?0:LK_NG[L]||0;b.max=b.hp=Math.max(1,Math.round(n?Math.max(n,Math.min(n*TC_TL,b.max*v[0])):b.max*v[0]))}b.atk=Math.max(1,Math.round(b.atk*v[1]));b.def=Math.max(0,Math.round(b.def*v[2]))}}
 const bLvUp=(b,L)=>{const r=b.hp/b.max,s=b.skCd;setBoarLv(b,Math.max(1,Math.min(12,L)));b.hp=Math.max(1,Math.round(b.max*r));b.skCd=s};
 // ===== bầy của từng cảnh, kể cả cảnh đang vắng người =====
-const tcArrAll=s=>s===(scene==='mine'||scene==='dam'?scene:'wild')?BOARS:s==='mine'?MINE_B:s==='dam'?DAM_B:WILD_B||[];
+const tcArrAll=s=>s===(scene==='mine'||scene==='dam'||scene==='thap'?scene:'wild')?BOARS:s==='mine'?MINE_B:s==='dam'?DAM_B:WILD_B||[];
 const tcArr=s=>{const L=tcArrAll(s);return L===BOARS&&L.some(b=>b.ma)?L.filter(b=>!b.ma):L};   // bỏ những con đang do máy khác điều khiển (bay.js)
 const TC_SC=['wild','dam','mine'],TC_LO=[['wild','wild',b=>!b.nest],['lon','wild',b=>b.nest],['dam','dam',()=>1],['mine','mine',()=>1]],TC_VN={wild:'Hoang Dã',dam:'Hắc Thủy Đàm',mine:'Mỏ Linh Thạch'};
 const tcIn=(s,f)=>{const o=scene;if(s===o)return f();scene=s;try{return f()}finally{scene=o}};   // chạy tạm trong cảnh khác (kiểm tra đường đi)

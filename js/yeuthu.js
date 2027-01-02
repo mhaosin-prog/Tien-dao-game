@@ -17,7 +17,7 @@ const YT={
  bao:{n:'Lôi Giác Báo',el:'loi',hp:0.92,atk:1.25,def:0.8,sp:188,S:144,base:.855,rg:275,sh:34,av:[90,92,100]},
  con:{n:'Nhện Con',el:'am',hp:.13,atk:.4,def:.3,sp:172,S:170,base:.835,rg:500,sh:15,av:[110,144,68],im:'nhen'}};
 for(const k in YT)YT[k].im=loadImg('enemies/'+(YT[k].im||k)+'.webp');
-const yON=()=>scene==='wild'||scene==='dam';   // cảnh có bầy yêu thú tiên hiệp
+const yON=()=>scene==='wild'||scene==='dam'||scene==='thap';   // cảnh có bầy yêu thú tiên hiệp
 const YAREA={   // [tầng thấp, tầng cao], điểm nhà (theo ô), tỉ lệ từng loài
  tay:{L:[2,6],w:{xa:5,nhen:4,coc:1,cao:1,vuon:1}},dong:{L:[3,7],w:{cao:4,bao:4,nhen:2,qua:1}},bac:{L:[1,4],w:{vuon:4,coc:4,dieu:2,xa:1}},nam:{L:[4,8],w:{qua:4,bao:3,dieu:3,vuon:1}}};
 const YFLY={qua:62,dieu:84},YRESP=28,YG=[],YP=[],YZ=[],YL=[];   // nhóm yêu thú, vật đang bay, vùng nguy hiểm dưới đất
