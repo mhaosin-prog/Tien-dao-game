@@ -401,6 +401,24 @@
           ".write": "auth != null && auth.uid === $u && root.child('tv/' + $t + '/' + auth.uid).exists() && newData.isNumber() && newData.val() % 1 === 0 && newData.val() > 0 && (!data.exists() || newData.val() > data.val()) && newData.val() <= (root.child('tq/' + $t + '/' + $u).exists() ? root.child('tq/' + $t + '/' + $u).val() : 0) / 10 + (root.child('dcc/' + $t + '/' + $u).exists() ? root.child('dcc/' + $t + '/' + $u).val() : 0)"
         }
       }
+    },
+    "nvt": {
+      "$t": {
+        ".read": "auth != null && root.child('tv/' + $t + '/' + auth.uid).exists()",
+        ".write": "auth != null && !newData.exists() && root.child('tong/' + $t + '/u').val() === auth.uid",
+        "$u": {
+          ".write": "auth != null && root.child('tv/' + $t + '/' + auth.uid).exists() && auth.uid === $u && newData.child('d').isNumber() && newData.child('d').val() % 1 === 0 && newData.child('w').isNumber() && newData.child('w').val() % 1 === 0 && newData.child('c').isNumber() && newData.child('c').val() % 1 === 0 && newData.child('n').isNumber() && newData.child('n').val() % 1 === 0 && newData.child('s').isNumber() && newData.child('s').val() % 1 === 0 && newData.child('s').val() === (data.exists() ? data.child('s').val() + 1 : 1) && newData.child('d').val() <= (now + 25200000) / 86400000 && newData.child('d').val() + 1 > (now + 25200000) / 86400000 && newData.child('w').val() * 7 <= newData.child('d').val() + 3 && newData.child('w').val() * 7 + 7 > newData.child('d').val() + 3 && newData.child('c').val() <= 3 && newData.child('c').val() - (data.exists() && data.child('d').val() === newData.child('d').val() ? data.child('c').val() : 0) >= 0 && newData.child('c').val() - (data.exists() && data.child('d').val() === newData.child('d').val() ? data.child('c').val() : 0) <= 1 && newData.child('n').val() - (data.exists() && data.child('w').val() === newData.child('w').val() ? data.child('n').val() : 0) === newData.child('c').val() - (data.exists() && data.child('d').val() === newData.child('d').val() ? data.child('c').val() : 0)"
+        }
+      }
+    },
+    "nvr": {
+      "$t": {
+        ".write": "auth != null && !newData.exists() && root.child('tong/' + $t + '/u').val() === auth.uid",
+        "$u": {
+          ".read": "auth != null && auth.uid === $u",
+          ".write": "auth != null && root.child('tv/' + $t + '/' + auth.uid).exists() && auth.uid === $u && newData.isNumber() && newData.val() % 1 === 0 && newData.val() * 7 <= (now + 25200000) / 86400000 + 3 && newData.val() * 7 + 7 > (now + 25200000) / 86400000 + 3 && (!data.exists() || newData.val() > data.val())"
+        }
+      }
     }
   }
 }
