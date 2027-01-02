@@ -107,7 +107,7 @@ function saveLoad(i){
  refreshStats();if(root){P.hp=Math.min(ST.hp,Math.max(1,hp));P.mp=Math.min(ST.mp,mp);P.sp=Math.min(spMax(),sp)}
  rootUI();renderTitles();kpButtons();charPanel.refresh();
  document.body.classList.add('playing');const m=$('menu');m.classList.add('out');setTimeout(()=>{m.style.display='none'},400);
- toast('Mừng đạo hữu '+P.name+' trở lại!');saveNow();
+ saveNow();taiVao(()=>toast('Mừng đạo hữu '+P.name+' trở lại!'));
 }
 const saveFree=()=>{for(let i=1;i<=SAVE_N;i++)if(!saveRead(i))return i;return 0};
 function saveNewSlot(){const f=saveFree();if(f){SAVE.slot=f;return true}saveOpen('full');return false}

@@ -61,7 +61,7 @@ function ttpTrao(on){const thay=(A,B)=>{A.length=0;A.push(...B)};if(!!TTP.on===!
  if(ttpIs(to)||tu){LP.x=P.x;LP.y=P.y;cam.x=P.x;cam.y=P.y-55}}}
 const TTP_CUA=[848,1036],TTP_CUA2=[900,1040];   // bậc đá ngay trước cánh cửa gỗ (phía phố, chỗ đi bộ tới được) · chỗ đứng khi từ chợ bước ra
 {const _=checkPortal;checkPortal=function(){if(FD.to||scene!=='town')return _();const x=P.x/TSC,y=P.y/TSC;if(TTP.on){if(y>TTP_RA)goScene('thanh');return}
- if(THN.on&&TTP.mo){const d=Math.hypot(x-TTP_CUA[0],y-TTP_CUA[1]);if(d<500)ttpNap();if(d<28){if(ttpNap())goScene('phuong'+(+(ttpKho().o[0])||1));else if(!(TTP.bao>performance.now())){TTP.bao=performance.now()+4e3;toast('Cửa chợ đang mở, chờ một chút')}return}}_()}}
+ if(THN.on&&TTP.mo){const d=Math.hypot(x-TTP_CUA[0],y-TTP_CUA[1]);if(d<500)ttpNap();if(d<28){goScene('phuong'+(+(ttpKho().o[0])||1));return}}_()}}
 {const _=tdToi;tdToi=function(s){if(ttpO())return ttpIs(s)?null:[TTP_VAO[0]*TSC,(TTP_RA+12)*TSC,1];if(ttpIs(s))return THN.on&&scene==='town'?[TTP_CUA[0]*TSC,TTP_CUA[1]*TSC,1]:_('thanh');return _(s)}}
 {const _=drawTownGround;drawTownGround=function(){if(!TTP.on)return _();const im=ttpAnh('nen');if(!im){ctx.fillStyle='#8c9094';ctx.fillRect(VIEW.x0,VIEW.y0,VIEW.x1-VIEW.x0,VIEW.y1-VIEW.y0);return}
  ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality=GFX.q==='low'?'low':'medium';const sx=Math.max(0,Math.floor(VIEW.x0/TSC)-2),sy=Math.max(0,Math.floor(VIEW.y0/TSC)-2),ex=Math.min(2720,Math.ceil(VIEW.x1/TSC)+2),ey=Math.min(1530,Math.ceil(VIEW.y1/TSC)+2);if(ex>sx&&ey>sy)ctx.drawImage(im,sx,sy,ex-sx,ey-sy,sx*TSC,sy*TSC,(ex-sx)*TSC,(ey-sy)*TSC)}}
@@ -79,7 +79,7 @@ function ttpVeVat(v){const im=ttpAnh(v.a);if(!im)return;const w=v.w*TSC,h=w*im.n
 {const _=mapMarks;mapMarks=function(){if(!ttpO())return _();const m=[['⛩️','Cổng chợ',TTP_VAO[0]*TSC,(TTP_RA-6)*TSC,'Về Thiên Cơ Thành'],['📋','Bảng tra hàng',TTP_BANG[0]*TSC,TTP_BANG[1]*TSC,'Tìm theo loại, theo giá']];TTP_CHO.forEach(([x,y],i)=>{const s=TTP.S[ttpMa(TTP.on,i)];if(ttpSong(s))m.push([ttpCua(s)?'🏠':'🛒',s.sap||s.ten,x*TSC,y*TSC,ttpHang(s).length+' món'])});return m}}
 {const _=openFullMap;openFullMap=function(...a){const r=_(...a);if(ttpO())$('fmTitle').textContent='🗺️ Bản đồ · '+SC_NAME[ttpCanh()];return r}}
 {const _=saveData;saveData=function(...a){const d=_(...a);if(d&&ttpO()&&d.sc==='town'&&!FD.to)d.sc=ttpCanh();return d}}
-{const _=saveLoad;saveLoad=function(i){const d=saveRead(i);_(i);if(started&&d&&ttpIs(d.sc)&&ttpO()&&d.x!=null){const x=P.x,y=P.y;P.x=d.x;P.y=d.y;if(!walkOK(P.x,P.y)){P.x=x;P.y=y}LP.x=P.x;LP.y=P.y;cam.x=P.x;cam.y=P.y-55}}}
+function ttpVaoLai(d){{if(started&&d&&ttpIs(d.sc)&&ttpO()&&d.x!=null){const x=P.x,y=P.y;P.x=d.x;P.y=d.y;if(!walkOK(P.x,P.y)){P.x=x;P.y=y}LP.x=P.x;LP.y=P.y;cam.x=P.x;cam.y=P.y-55}}}
 
 // vòng sáng trước cửa chợ cho dễ nhận ra lối vào
 {const _=thnVeNen;thnVeNen=function(){_();if(!TTP.mo)return;const x=TTP_CUA[0]*TSC,y=TTP_CUA[1]*TSC;if(x<VIEW.x0-60||x>VIEW.x1+60||y<VIEW.y0-60||y>VIEW.y1+60)return;const k=.5+.5*Math.sin(t0*2.6);ctx.save();ctx.strokeStyle='rgba(255,214,120,'+(.45+.4*k)+')';ctx.fillStyle='rgba(255,206,110,'+(.12+.1*k)+')';ctx.lineWidth=2.5;ctx.beginPath();ctx.ellipse(x,y,34+3*k,15+1.5*k,0,0,7);ctx.fill();ctx.stroke();ctx.restore()}}

@@ -50,7 +50,7 @@ ttpP.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b
  ttpVe()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!ttpP.hidden){if(!dhSo.hidden)dhSo.hidden=true;else ttpRa()}});
 // ===== đi tới một sạp (khác khu thì sang khu đó) =====
-function ttpDiSap(o){const k=+o[0],i=+o.slice(2)-1,c=TTP_CHO[i];if(!c)return;const di=()=>tdDi(c[0]*TSC,(c[1]+34)*TSC,{r:40,xong(){const s=TTP.S[o];if(ttpSong(s)&&!P.lock)ttpMo(ttpCua(s)?'cua':'xem',o)}});if(k===TTP.on)di();else{goScene('phuong'+k);const t=setInterval(()=>{if(TTP.on===k&&!FD.to){clearInterval(t);di()}},200);setTimeout(()=>clearInterval(t),8000)}}
+function ttpDiSap(o){const k=+o[0],i=+o.slice(2)-1,c=TTP_CHO[i];if(!c)return;const di=()=>tdDi(c[0]*TSC,(c[1]+34)*TSC,{r:40,xong(){const s=TTP.S[o];if(ttpSong(s)&&!P.lock)ttpMo(ttpCua(s)?'cua':'xem',o)}});if(k===TTP.on)di();else{goScene('phuong'+k);const t=setInterval(()=>{if(TTP.on===k&&!FD.to){clearInterval(t);di()}},200);setTimeout(()=>clearInterval(t),40000)}}
 // ===== nút khi đứng gần ô đất, bảng tra hàng =====
 const ttpB=document.createElement('button');ttpB.id='ttpBtn';ttpB.hidden=true;ttpB.innerHTML='<b></b>';document.getElementById('ctxB').appendChild(ttpB);
 const ttpB2=document.createElement('button');ttpB2.id='ttpBtn2';ttpB2.hidden=true;ttpB2.innerHTML='<b></b>';document.getElementById('ctxB').appendChild(ttpB2);

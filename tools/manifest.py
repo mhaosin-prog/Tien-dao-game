@@ -13,4 +13,9 @@ for d, _, fs in os.walk(base):
             av[os.path.relpath(p, base).replace(os.sep, '/')] = hashlib.sha1(fh.read()).hexdigest()[:8]
 with open(os.path.join(root, 'js', 'manifest.js'), 'w', encoding='utf-8') as fh:
     fh.write('// Tự sinh bởi tools/manifest.py, đừng sửa tay\nconst AV=' + json.dumps(dict(sorted(av.items())), separators=(',', ':')) + ';\n')
+# hình nền màn chờ nằm thẳng trong index.html nên phải đổi mã băm tại đó
+import re
+ih = os.path.join(root, 'index.html')
+t = open(ih, encoding='utf-8').read()
+open(ih, 'w', encoding='utf-8').write(re.sub(r'menu-nen\.webp\?h=\w+', 'menu-nen.webp?h=' + av['ui/menu-nen.webp'], t))
 print(len(av), 'files')

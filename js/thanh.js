@@ -26,7 +26,7 @@ const thnNguoi=k=>NPCS.find(n=>n.k===k)||(THN.on?THN.A:THN.B).find(n=>n.k===k)||
 {const _=checkPortal;checkPortal=function(){if(FD.to||scene!=='town')return _();const x=P.x/TSC,y=P.y/TSC;
  if(THN.on){if(y>THN_RA[1]&&Math.abs(x-THN_RA[0])<130)goScene('town');return}
  const d=Math.hypot(x-THN_CAU[0],y-THN_CAU[1]);if(d<420&&P.lv>=THN_TANG-1)thnNap();
- if(d<34&&thnDu()){if(thnNap())goScene('thanh');else if(performance.now()-THN.nhac>3000){THN.nhac=performance.now();toast('Cổng thành đang mở, chờ một chút')}return}
+ if(d<34&&thnDu()){goScene('thanh');return}
  if(d<74&&P.root&&!thnDu()&&P.nd>=4&&performance.now()-THN.nhac>6000){THN.nhac=performance.now();const g=thnNguoi('linhgac');if(g)g.loi={L:['Dừng bước! Qua cầu là Thiên Cơ Thành.','Luyện Khí Tầng '+THN_TANG+' mới được qua.'],t:0,T:5.5};else toast('Qua cầu là Thiên Cơ Thành. Chỉ tu sĩ Luyện Khí Tầng '+THN_TANG+' trở lên mới được qua')}
  _()}}
 // tự đi: từ thành về trấn thì ra cổng, từ trấn tới thành thì lên cầu

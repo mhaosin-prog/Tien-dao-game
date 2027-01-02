@@ -56,7 +56,7 @@ setInterval(()=>{if(!started||!clCo())return;CL.dem++;if(CL.dem>=60||CL.dem>=6&&
 document.addEventListener('visibilitychange',()=>{if(document.hidden)clDay()});
 {const _=saveNow;saveNow=function(m){const r=_(m);if(m&&r)clDay();return r}}
 // ===== vào game: đối chiếu xong mới mở nhân vật =====
-{const _=saveLoad,vao=i=>{const d=saveRead(i),c=d&&d.cl;CL.u=c?c.u:'';CL.r=c?c.r|0:0;CL.p=c?c.p|0:0;CL.len=0;CL.dem=0;CL.nghi=0;_(i);if(started)clDay()};
+{const _=saveLoad,vao=i=>{const d=saveRead(i),c=d&&d.cl;CL.u=c?c.u:'';CL.r=c?c.r|0:0;CL.p=c?c.p|0:0;CL.len=0;CL.dem=0;CL.nghi=0;_(i);if(typeof ttpVaoLai==='function')ttpVaoLai(d);if(started)clDay()};
  saveLoad=function(i){if(started||!mangNho()&&!MANG.uid){vao(i);return}if(CL.cho)return;CL.cho=1;const ten=(saveRead(i)||{p:{}}).p.name;toast('Đang đối chiếu với tài khoản…');
   (async()=>{for(let n=0;n<30&&!MANG.uid&&mangNho();n++)await new Promise(r=>setTimeout(r,200));if(MANG.uid&&!MANG.g)return;if(!clCo())throw {code:'cham'};await clDong()})().catch(e=>{console.warn(e);toast('Chưa nối được tài khoản, đang chơi bằng bản trên máy. '+(clLuat(e)?MANG_LOI.luat:''))})
   .then(()=>{CL.cho=0;if(started)return;const d=saveRead(i);if(d&&d.p.name===ten)vao(i);else{toast('Ô '+i+' vừa được cập nhật từ tài khoản, chọn lại nhân vật');saveOpen('load')}})}}

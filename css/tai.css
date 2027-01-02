@@ -1,0 +1,13 @@
+/* MÀN CHỜ TẢI: js/tai.js */
+#tai{position:fixed;inset:0;z-index:150;background:#17383b;color:#f3ead0;font-family:"Lora TT",Georgia,serif;touch-action:none;user-select:none;-webkit-user-select:none;opacity:1}
+#tai[hidden]{display:none}#tai.ra{opacity:0;pointer-events:none;transition:opacity .28s}
+#taiN{position:absolute;inset:0;background-position:50% 50%;background-size:cover}
+#taiN:after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(6,28,34,.08) 30%,rgba(5,22,27,.5) 62%,rgba(4,16,20,.93))}
+#taiH{position:absolute;left:0;right:0;bottom:max(18px,6vh);display:flex;flex-direction:column;align-items:center;gap:7px;padding:0 24px;text-align:center}
+#taiT{font-size:clamp(24px,9vh,38px);font-weight:700;letter-spacing:3px;line-height:1.25;color:#f6d98a;text-shadow:0 0 2px #1c0f02,0 2px 3px #041316,0 0 14px rgba(4,24,27,.9)}
+#taiV{position:relative;width:min(460px,76vw);height:16px;border-radius:9px;background:#0a2024;border:1.5px solid #c79a4b;box-shadow:0 0 0 2px #1b1207,0 2px 9px rgba(0,0,0,.55);overflow:hidden}
+#taiF{position:absolute;inset:2px;border-radius:6px;background:linear-gradient(#a9f0dc,#45b79b 45%,#1f7d69);transform-origin:0 50%;transform:scaleX(0)}
+#taiP{font-size:17px;font-weight:700;color:#ffeec2;font-variant-numeric:tabular-nums;text-shadow:0 1px 3px #04181b}
+#taiM{font-size:13.5px;line-height:1.4;min-height:19px;max-width:min(560px,90vw);color:#dbe9df;text-shadow:0 1px 3px #04181b}
+#taiB{display:none;min-height:40px;padding:0 20px;border-radius:9px;border:1.5px solid #c79a4b;background:#14474a;color:#fff0c4;font:700 14.5px "Lora TT",Georgia,serif}
+#tai.cham #taiB{display:block}

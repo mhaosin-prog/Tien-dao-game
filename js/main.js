@@ -22,13 +22,13 @@ function warmFirst(sc){const R=WARM_SC[sc];if(!R)return;for(const i of IMGS)if(!
 const warmLeft=sc=>WARM.length>0&&!!WARM_SC[sc]&&WARM_SC[sc].test(WARM[0].src);
 function warmStep(dt){
  if(!WARM.length)return;
- if(started&&!FD.to){warmIdle=P.moving||P.atk>0||P.ks||P.skill>0||P.dash>0||TGT.t>0?0:warmIdle+dt;if(!(P.lock||P.med||warmIdle>1.2)||++warmN%3)return}
+ if(started&&!FD.to&&!TMH.on){warmIdle=P.moving||P.atk>0||P.ks||P.skill>0||P.dash>0||TGT.t>0?0:warmIdle+dt;if(!(P.lock||P.med||warmIdle>1.2)||++warmN%3)return}
  let px=0;ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=.02;   // vẽ mờ trước khi vẽ nền nên không ai thấy
  while(WARM.length&&px<2.4e6){const i=WARM.shift(),w=Math.min(i.naturalWidth,420),h=Math.min(i.naturalHeight,300);if(w&&h){ctx.drawImage(i,0,0,w,h,0,0,w*.6,h*.6);px+=i.naturalWidth*i.naturalHeight}}
  ctx.restore()}
 let hintT=0;
 function frame(now){
- const raw=paused||docKhoa?0:Math.min(.05,(now-last)/1000);last=now;warmStep(raw);if(scene!=='wild'&&!FD.to)wildMiniStep(started?2:6);
+ taiTick();const raw=paused||docKhoa||TMH.on?0:Math.min(.05,(now-last)/1000);last=now;warmStep(raw);if(scene!=='wild'&&!FD.to)wildMiniStep(started?2:6);
  perfWatch(raw);
  let dt=raw;if(TS.hs>0){TS.hs-=raw;dt=0}else if(TS.slow>0)dt=raw*.35;   // khựng hình / chậm thời gian
  if(TS.slow>0)TS.slow-=raw;if(TS.shk>0)TS.shk-=raw;

@@ -84,7 +84,7 @@ function phuFxTick(dt){
   f.x=f.sx+(f.tx-f.sx)*k;f.y=f.sy+(f.ty-(f.h||6)-f.sy)*k-Math.sin(k*Math.PI)*(f.b?26:44);if(k>=1){PX_FLY.splice(i,1);phArrive(f)}}
  for(let i=PX_TR.length-1;i>=0;i--){PX_TR[i].t+=dt;if(PX_TR[i].t>2.4)PX_TR.splice(i,1)}
  if(PX.hide>0)PX.hide-=dt;
- if(PX.arr&&scene==='home'&&FD.sw){PX.arr=0;PX.hide=.55;setTimeout(()=>{pxPlay('truyen',1,P.x,P.y,250,.95);SFX.play('perfect')},120)}
+ if(PX.arr&&scene==='home'&&FD.sw&&!TMH.on){PX.arr=0;PX.hide=.55;setTimeout(()=>{pxPlay('truyen',1,P.x,P.y,250,.95);SFX.play('perfect')},120)}
  // khiên vàng: vỡ khi hết máu, tan khi hết 20 giây
  if(KC.on){KC.t+=dt;if(KC.fl>0)KC.fl-=dt;if(!(BUFF['phu-ho']>0)||KC.hp<=0){const br=KC.hp<=0;KC.on=0;if(BUFF['phu-ho'])delete BUFF['phu-ho'];pxPlay('khien',2,0,0,230,.55,{follow:1});SFX.play('shatter');if(br){shake(4,.25);floats.push({x:P.x,y:P.y-150,t:1.1,s:'Khiên vỡ!',c:'#ffb04a'})}}}
  // ảo ảnh hết giờ thì tan thành sương

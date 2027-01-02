@@ -1,6 +1,6 @@
 // Chuyển cảnh Gia Viên <-> Hoang Dã / Thanh Vân Trấn, banner tên vùng
 const FD={t:0,to:null,sw:0},banner={t:0,s:''};let gdt=0;
-function goScene(to){if(!FD.to){FD.to=to;FD.t=0;FD.sw=0;warmFirst(to)}}
+function goScene(to){if(!FD.to){FD.to=to;FD.t=0;FD.sw=0;warmFirst(to);if(!TMH.tat)taiRieng(to)}}
 // chỗ hiện ra lùi vào trong một đoạn so với cổng, để nhân vật không bị mép màn hình hay thanh nút che
 function switchScene(to){
  const from=scene;if(typeof mineSwap==='function')mineSwap(from,to);scene=to;
@@ -16,7 +16,7 @@ function switchScene(to){
 }
 function stepFade(dt){
  gdt=dt;if(banner.t>0)banner.t-=dt;
- if(FD.to){FD.t+=dt;if(FD.t>=.35&&!FD.sw){switchScene(FD.to);FD.sw=1;FD.w=performance.now()}else if(FD.sw&&warmLeft(FD.to)&&performance.now()-FD.w<700)FD.t=.35;   // lần đầu tới: giữ màn tối thêm tối đa 0,7 giây cho hình của cảnh kịp giải nén
+ if(FD.to){FD.t+=dt;if(FD.t>=.35&&!FD.sw){switchScene(FD.to);FD.sw=1;FD.w=performance.now();taiCanh(FD.to)}else if(FD.sw&&warmLeft(FD.to)&&performance.now()-FD.w<700)FD.t=.35;   // lần đầu tới: giữ màn tối thêm tối đa 0,7 giây cho hình của cảnh kịp giải nén
   if(FD.t>=.7){FD.to=null;FD.sw=0;FD.t=0}}
 }
 function checkPortal(){

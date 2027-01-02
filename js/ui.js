@@ -54,7 +54,7 @@ document.addEventListener('fullscreenchange',fsSync);document.addEventListener('
   beginMortal();   // phàm nhân: ngồi thiền trên đá âm dương, chờ khai mở linh căn
   document.body.classList.add('playing');
   menu.classList.add('out');setTimeout(()=>{menu.style.display='none'},400);
-  toast('Chào mừng đạo hữu '+name+'!');saveStart();
+  saveStart();taiVao(()=>toast('Chào mừng đạo hữu '+name+'!'));
  }
  function taoHinh(){nhMo({k:pnh,t:pname,ok(k){pnh=k;NHH.toi=k;nhSan(k);const i=$('avDef').querySelector('img');i.dataset.nh=k;i.src=nhAv(k)||withVer('assets/ui/avatar-default.png');view('ava')},ve(){view('name')}})}
  function submit(){
