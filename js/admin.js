@@ -28,7 +28,7 @@ adm.innerHTML=`<div class="admbox"><div class="admbar"><span>🛠️ Quản Tr�
  <div class="admsec">🏙️ Thiên Cơ Thành</div>
  <div class="admrow"><button id="admTct">🏙️ Vào thành ngay</button></div>
  <div class="admrow"><button id="admDg">🔨 Sảnh đấu giá</button><button id="admDg2">⏱️ Mở phiên thử sau 1 phút</button></div>
- <div class="admrow"><button id="admLuat">📋 Chép luật máy chủ</button><button id="admNk">🔓 Gỡ dấu bản sao</button></div>
+ <div class="admrow"><button id="admLuat">📋 Chép luật máy chủ</button><button id="admNk">🔓 Gỡ dấu bản sao</button></div><div class="admrow"><button id="admGy">📬 Đọc góp ý, báo lỗi</button></div>
  <div class="admrow"><button id="admPhuc">🧧 Phù Các</button><button id="admTcac">🚩 Trận Các</button></div>
  <div class="admsec">🛠️ Tuỳ chỉnh</div>
  <label class="admsw"><input type="checkbox" data-k="sp"><i></i>Vô hạn thể lực</label>
