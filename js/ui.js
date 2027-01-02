@@ -1,6 +1,6 @@
 // Giao diện: toàn màn hình, thông báo, menu chính & đặt tên
 // ===== nút toàn màn hình =====
-const fsBtn=document.getElementById('fs'),toastEl=document.getElementById('toast'),de=document.documentElement;
+const toastEl=document.getElementById('toast'),de=document.documentElement;
 const isFS=()=>document.fullscreenElement||document.webkitFullscreenElement;
 let toastT=0,toastEnd=0;const toastOn=()=>performance.now()<toastEnd&&toastEl.style.opacity!=='0';
 function toast(s){toastEl.textContent=s;toastEl.style.opacity=1;toastEnd=performance.now()+3500;clearTimeout(toastT);toastT=setTimeout(()=>toastEl.style.opacity=0,3500)}
@@ -12,11 +12,10 @@ async function toggleFS(){
    await rq.call(de);try{await screen.orientation.lock('landscape')}catch(e){}}
  }catch(e){toast('Không bật được toàn màn hình tại đây. Hãy mở file trong tab riêng của trình duyệt.')}
 }
-fsBtn.addEventListener('click',toggleFS);
+// không còn nút ngoài màn hình: bấm vào chơi là tự toàn màn hình và xoay ngang; muốn bật tắt lại thì vào Cài Đặt
+addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#newBtn,#contBtn,#cnP [data-load],#nhP.tao #nhOk');if(!b||isFS()||!matchMedia('(pointer:coarse)').matches)return;const q=de.requestFullscreen||de.webkitRequestFullscreen;if(q)try{Promise.resolve(q.call(de)).then(()=>screen.orientation.lock('landscape')).catch(()=>{})}catch(_){}},true);
 // ===== bật/tắt âm thanh (nhớ lựa chọn) =====
 SFX.on=true;   // đã bỏ nút âm thanh: luôn bật
-const fsSync=()=>fsBtn.classList.toggle('on',!!isFS());
-document.addEventListener('fullscreenchange',fsSync);document.addEventListener('webkitfullscreenchange',fsSync);
 // ===== menu chính =====  (chọn và tạo nhân vật: nhan-vat.js)
 (function(){
  const view=window.uiView=v=>{$('tkv').hidden=v!=='tk';$('mainv').hidden=v!=='main'};

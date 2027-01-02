@@ -94,7 +94,7 @@
 #cp .cpt.on{color:#fff6d4;background:none;border:solid transparent;border-width:0 4px;border-image:var(--gd-muc) 42 42 14 fill/12px 12px 5px/0 stretch}
 #cp .chip,#shop .shtab,#chp .chbar button[data-t]{border:1.2px solid rgba(217,176,90,.5);background:linear-gradient(#143c3e,#08222a);color:#c3cdbb}
 #cp .chip.on,#shop .shtab.on,#chp .chbar button[data-t].on{border-color:#f0cf82;background:linear-gradient(#4fb39c,#1b615c);color:#fffbe6;text-shadow:0 1px 2px rgba(0,0,0,.6);box-shadow:inset 0 0 0 1px rgba(255,240,190,.25)}
-#gfxP button[data-q],#gfxP button[data-f],#gfxP .svg button,#gfxP #gfS,#gfxP #gfKC,#adm .admrow button,#adm .admlv button{border:1.2px solid rgba(217,176,90,.5);background:linear-gradient(#143c3e,#08222a);color:#eef3e2}
+#gfxP button[data-q],#gfxP button[data-f],#gfxP .svg button,#gfxP #gfS,#gfxP #gfFS,#gfxP #gfKC,#adm .admrow button,#adm .admlv button{border:1.2px solid rgba(217,176,90,.5);background:linear-gradient(#143c3e,#08222a);color:#eef3e2}
 #gfxP button.on[data-q],#gfxP button.on[data-f],#adm .admrow button.on{border-color:#f0cf82;background:linear-gradient(#3f9f8b,#17534f);color:#fffbe6;box-shadow:none}
 /* ô vật phẩm */
 :is(#cp .cpcol .slot,#cp .grid .slot,#shop .slot,#chp .cht,#cpInfo .iicon,#shop .iicon){border:2px solid transparent;border-radius:0;border-image:var(--gd-o-do) 48 fill/11px/1px stretch;background:none}
@@ -242,3 +242,5 @@ body.bcEdit #anC[hidden]{display:block!important;opacity:.6}
 #doc .m{position:relative;width:120px;height:130px}#doc .m i{position:absolute;left:33px;top:16px;width:54px;height:98px;box-sizing:border-box;border:4px solid #e0b55f;border-radius:11px;background:linear-gradient(#1f5f58,#0b2b2e);box-shadow:0 0 24px rgba(224,181,95,.35);animation:docx 2.4s ease-in-out infinite}#doc .m i::after{content:'';position:absolute;left:50%;bottom:4px;width:14px;height:3px;margin-left:-7px;border-radius:2px;background:#e0b55f}
 @keyframes docx{0%,22%{transform:rotate(0)}55%,82%{transform:rotate(-90deg)}100%{transform:rotate(-90deg);opacity:0}}
 #doc b{font:700 21px/1.2 var(--gd-f);color:#ffe2a0}#doc p{margin:0;font:500 14px/1.45 system-ui;color:#b9d2cb}#doc button{margin-top:10px;height:46px;padding:0 22px;border:1.5px solid #8a5a20;border-radius:12px;background:linear-gradient(#ffd987,#c38f34);color:#2a1c04;font:700 15.5px system-ui}#doc small{min-height:34px;max-width:300px;font:500 12.5px/1.4 system-ui;color:#ffcf9a}
+
+#caiBtn{right:calc(154px + env(safe-area-inset-right,0px))}#gfxP #gfFS.on{border-color:#f0cf82;background:linear-gradient(#3f9f8b,#17534f);color:#fffbe6}
