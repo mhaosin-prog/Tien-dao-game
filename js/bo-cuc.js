@@ -21,7 +21,7 @@ setInterval(()=>{if(started&&!document.hidden&&!bcMo())bcAp()},400);for(const e 
 // ===== màn sắp xếp =====
 const bcN=document.createElement('div');bcN.id='bcN';bcN.hidden=true;document.body.appendChild(bcN);const bcMo=()=>!bcN.hidden;
 let bcCu=null,bcChon='',bcKeo=null,bcDung=0;
-function bcKhoa(){const L=[];const r=(el,ic,t)=>{const q=el&&el.getBoundingClientRect();if(q&&q.width)L.push({x:q.left,y:q.top,w:q.width,h:q.height,ic,t})};r(joyEl,'🔒',1);r(bcEl('mm'),'🔒');for(const k of ['caiBtn','admBtn'])r(bcEl(k),'');{const q=kgR.getBoundingClientRect(),w=document.body.classList.contains('soky')?152:232;if(q.width)L.push({x:q.right-w,y:q.top,w,h:q.height,ic:'🔒'})}L.push({x:0,y:0,w:gdPhai()+2,h:gdNgang()?86:80,ic:'🔒'});return L}
+function bcKhoa(){const L=[];const r=(el,ic,t)=>{const q=el&&el.getBoundingClientRect();if(q&&q.width)L.push({x:q.left,y:q.top,w:q.width,h:q.height,ic,t})};r(joyEl,'🔒',1);r(bcEl('mm'),'🔒');for(const k of ['caiBtn','admBtn'])r(bcEl(k),'');{const q=kgR.getBoundingClientRect(),w=document.body.classList.contains('soky')?192:272;if(q.width)L.push({x:q.right-w,y:q.top,w,h:q.height,ic:'🔒'})}L.push({x:0,y:0,w:gdPhai()+2,h:gdNgang()?86:80,ic:'🔒'});return L}
 const bcHuy=()=>innerHeight*.28;
 function bcMoRa(){if(!started){toast('Vào game rồi mới sắp xếp nút được');return}if(P.lock){toast('Khai mở linh căn xong mới sắp xếp nút được');return}
  gfxP.hidden=true;ctlReset();bcCu=JSON.stringify(BCV);bcChon='';bcKeo=null;document.body.classList.add('bcEdit');bcDung=!DU&&!LKS.length&&!paused?1:0;if(bcDung)paused=1;bcN.hidden=false;bcVe();toast('Kéo nút tới chỗ bạn muốn. Chạm một nút rồi bấm − + để chỉnh cỡ. 🔒 là chỗ khoá')}

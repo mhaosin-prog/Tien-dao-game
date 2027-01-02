@@ -1,4 +1,4 @@
-// KHUNG NÚT: Nhân Vật, Linh Căn, Nhẫn, Luyện Thể gom vào một hàng ngang dưới bản đồ nhỏ. Bấm > để mở, bấm < để gọn lại. Nhớ trạng thái ở máy (tt-khung).
+// KHUNG NÚT: Nhân Vật, Linh Căn, Nhẫn, Luyện Thể, Đạo Hữu gom vào một hàng ngang dưới bản đồ nhỏ. Bấm > để mở, bấm < để gọn lại. Nhớ trạng thái ở máy (tt-khung).
 const kgR=document.createElement('div'),kgB=document.createElement('button');kgR.id='kgR';kgB.id='kgB';
 kgR.innerHTML='<div id="kgH"></div>';kgR.appendChild(kgB);document.body.appendChild(kgR);
 for(const k of ['charBtn','lcBtn','nhanBtn','theBtn'])kgR.firstChild.appendChild(document.getElementById(k));

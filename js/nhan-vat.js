@@ -28,10 +28,13 @@ cnP.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dis
 {const _=saveLoad;saveLoad=function(i){_(i);const h=setInterval(()=>{if(started){clearInterval(h);cnDong()}else if(!CL.cho)clearInterval(h)},80);if(started)cnDong()}}
 // ===== tạo nhân vật =====
 function cnTao(i){CNV.tao=i;CNV.av=null;nhMo({k:'',ten:1,nut:'Bắt đầu',ve(){},ve2:cnAv,ok(k){
-  const o=$('pname'),n=o.value.normalize('NFC').replace(/\s+/g,' ').trim(),loi=n.length<2?'Tên cần có ít nhất 2 ký tự':!/^[\p{L}\p{M}\p{N} ]+$/u.test(n)?'Tên chỉ gồm chữ, số và khoảng trắng':'';
+  const o=$('pname'),n=o.value.normalize('NFC').replace(/\s+/g,' ').trim(),loi=n.length<2?'Tên cần có ít nhất 2 ký tự':!/^[\p{L}\p{M}\p{N} ]+$/u.test(n)?'Tên chỉ gồm chữ, số và khoảng trắng':bbeTuc(n)||(bbeTrungMay(n,0)?'Nhân vật khác của bạn đang dùng tên này':'');
   if(loi){$('nerr').textContent=loi;o.focus();return false}
   if(saveRead(i)){toast('Khung này vừa có nhân vật, chọn khung khác');cnVe();return}
-  cnBat(i,n,k)}});
+  if(!clCo()){cnBat(i,n,k);return}
+  if(CNV.dang)return false;CNV.dang=1;const b=$('nhOk');b.textContent='Đang xem tên…';   // tên phải còn trống trên máy chủ
+  bbeGiu(i,n,{lv:0,tuoi:16,nh:k}).then(r=>{CNV.dang=0;b.textContent='Bắt đầu';if(nhP.hidden||saveRead(i)){if(r==='ok'&&!saveRead(i)){delete BBE.t[i];MANG.T.xoa('ten/'+bbeKhoa(n)).catch(()=>{});MANG.T.xoa('hs/'+MANG.uid+'/t/'+i).catch(()=>{})}return}
+   if(r==='trung'){$('nerr').textContent='Tên này đã có người dùng';return}nhDong();cnBat(i,n,k)});return false}});
  const o=$('pname');o.value='';$('nerr').textContent='';cnAvNut();
  if(!o._n){o._n=1;o.addEventListener('input',()=>{$('nerr').textContent=''});
   o.addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter'||e.key==='Escape'){e.preventDefault();o.blur()}});o.addEventListener('keyup',e=>e.stopPropagation());   // giữ phím gõ trong ô, không để điều khiển game chặn mất
