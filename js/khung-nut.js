@@ -1,4 +1,4 @@
-// NÚT DƯỚI BẢN ĐỒ NHỎ: Nhiệm Vụ và Nhẫn để sẵn bên ngoài vì hay dùng; nút bốn ô vuông (kgB) mở bảng lớn (kgM) có Nhân Vật, Linh Căn, Luyện Thể, Đạo Hữu, Cài Đặt.
+// NÚT DƯỚI BẢN ĐỒ NHỎ: Nhiệm Vụ và Nhẫn để sẵn bên ngoài vì hay dùng; nút bốn ô vuông (kgB) mở bảng lớn (kgM) có Nhân Vật, Linh Căn, Luyện Thể, Đạo Hữu, Tông Môn, Cài Đặt.
 // Muốn thêm mục mới: thêm một nút vào kgH, lưới tự xếp.
 const kgR=document.createElement('div'),kgB=document.createElement('button'),kgM=document.createElement('div'),kgH=document.createElement('div');kgR.id='kgR';kgB.id='kgB';kgM.id='kgM';kgH.id='kgH';kgM.hidden=true;
 kgB.setAttribute('aria-label','Mở bảng nút');kgB.innerHTML='<svg viewBox="0 0 24 24"><rect x="3" y="3" width="7.6" height="7.6" rx="2"/><rect x="13.400" y="3" width="7.6" height="7.6" rx="2"/><rect x="3" y="13.400" width="7.6" height="7.6" rx="2"/><rect x="13.400" y="13.400" width="7.6" height="7.6" rx="2"/></svg>';

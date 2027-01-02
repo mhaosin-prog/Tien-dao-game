@@ -233,6 +233,81 @@
           ".write": "auth != null && (newData.exists() ? (auth.uid === $t && newData.val() === now && root.child('bb/' + $t + '/' + $u).exists()) : auth.uid === $u)"
         }
       }
+    },
+    "tong": {
+      ".read": "auth != null",
+      "$t": {
+        ".write": "auth != null && (!data.exists() ? ($t.matches(/^[a-z0-9]+$/) && $t.length < 12 && newData.child('u').val() === auth.uid && newData.child('at').val() === now && newData.child('cap').val() === 0 && newData.child('n').val() === 1 && newData.child('tc').isString() && newData.child('tc').val().length <= 16 && newData.child('ten').isString() && newData.child('ten').val().length <= 20 && newData.child('k').isString() && newData.child('k').val().length <= 20 && newData.child('k').val().length > 1 && newData.child('ph').isString() && newData.child('ph').val().length <= 6 && newData.child('gt').isString() && newData.child('gt').val().length <= 120 && (!root.child('tm/' + auth.uid).exists() || !root.child('tv/' + root.child('tm/' + auth.uid).val() + '/' + auth.uid).exists()) && (!root.child('ttn/' + newData.child('k').val()).exists() || root.child('tong/' + root.child('ttn/' + newData.child('k').val()).val() + '/k').val() !== newData.child('k').val())) : (!newData.exists() && data.child('u').val() === auth.uid))",
+        "cap": {
+          ".write": "auth != null && root.child('tong/' + $t + '/u').val() === auth.uid && newData.isNumber() && newData.val() === data.val() + 1 && newData.val() <= 9"
+        },
+        "gt": {
+          ".write": "auth != null && root.child('tong/' + $t + '/u').val() === auth.uid && newData.isString() && newData.val().length <= 120"
+        },
+        "ph": {
+          ".write": "auth != null && root.child('tong/' + $t + '/u').val() === auth.uid && newData.isString() && newData.val().length <= 6"
+        },
+        "tc": {
+          ".write": "auth != null && root.child('tong/' + $t + '/u').val() === auth.uid && newData.isString() && newData.val().length <= 16"
+        },
+        "u": {
+          ".write": "auth != null && root.child('tong/' + $t + '/u').val() === auth.uid && newData.isString() && root.child('tv/' + $t + '/' + newData.val()).exists()"
+        },
+        "n": {
+          ".write": "auth != null && newData.isNumber() && newData.val() >= 1 && newData.val() <= 200 && root.child('tv/' + $t + '/' + auth.uid).exists()"
+        }
+      }
+    },
+    "ttn": {
+      "$k": {
+        ".read": "auth != null",
+        ".write": "auth != null && (newData.exists() ? (newData.isString() && root.child('tong/' + newData.val() + '/k').val() === $k && root.child('tong/' + newData.val() + '/u').val() === auth.uid && (!data.exists() || root.child('tong/' + data.val() + '/k').val() !== $k)) : root.child('tong/' + data.val() + '/u').val() === auth.uid)"
+      }
+    },
+    "tv": {
+      "$t": {
+        ".read": "auth != null",
+        ".write": "auth != null && !newData.exists() && root.child('tong/' + $t + '/u').val() === auth.uid",
+        "$u": {
+          ".write": "auth != null && (!data.exists() ? ((!root.child('tm/' + $u).exists() || !root.child('tv/' + root.child('tm/' + $u).val() + '/' + $u).exists()) && (auth.uid === $u && newData.val() === 1 && root.child('tong/' + $t + '/u').val() === auth.uid || newData.val() === 5 && root.child('tv/' + $t + '/' + auth.uid).exists() && root.child('tv/' + $t + '/' + auth.uid).val() <= 3 && root.child('xin/' + $t + '/' + $u).exists())) : (newData.exists() ? (root.child('tong/' + $t + '/u').val() === auth.uid && newData.isNumber() && newData.val() >= 1 && newData.val() <= 5 && newData.val() % 1 === 0) : (root.child('tong/' + $t + '/u').val() === auth.uid ? $u !== auth.uid : ($u === auth.uid || root.child('tv/' + $t + '/' + auth.uid).exists() && root.child('tv/' + $t + '/' + auth.uid).val() <= 3 && data.val() >= 4))))"
+        }
+      }
+    },
+    "th": {
+      "$t": {
+        ".read": "auth != null && root.child('tv/' + $t + '/' + auth.uid).exists()",
+        ".write": "auth != null && !newData.exists() && root.child('tong/' + $t + '/u').val() === auth.uid",
+        "$u": {
+          ".write": "auth != null && (newData.exists() ? ((auth.uid === $u && (root.child('tv/' + $t + '/' + auth.uid).exists() || root.child('tong/' + $t + '/u').val() === auth.uid) || !data.exists() && root.child('tv/' + $t + '/' + auth.uid).exists() && root.child('tv/' + $t + '/' + auth.uid).val() <= 3 && root.child('xin/' + $t + '/' + $u).exists()) && newData.child('at').val() === now && newData.child('nv').isString() && newData.child('nv').val().length <= 20 && newData.child('ten').isString() && newData.child('ten').val().length <= 16 && newData.child('lv').isNumber() && newData.child('lv').val() >= 0 && newData.child('lv').val() <= 40 && newData.child('tuoi').isNumber() && newData.child('nh').isString() && newData.child('nh').val().length < 50) : (auth.uid === $u || root.child('tong/' + $t + '/u').val() === auth.uid || root.child('tv/' + $t + '/' + auth.uid).exists() && root.child('tv/' + $t + '/' + auth.uid).val() <= 3))"
+        }
+      }
+    },
+    "tm": {
+      "$u": {
+        ".read": "auth != null && auth.uid === $u",
+        ".write": "auth != null && (newData.exists() ? (newData.isString() && (!root.child('tm/' + $u).exists() || !root.child('tv/' + root.child('tm/' + $u).val() + '/' + $u).exists()) && (auth.uid === $u && root.child('tong/' + newData.val() + '/u').val() === auth.uid || root.child('tv/' + newData.val() + '/' + auth.uid).exists() && root.child('tv/' + newData.val() + '/' + auth.uid).val() <= 3 && root.child('xin/' + newData.val() + '/' + $u).exists())) : auth.uid === $u)"
+      }
+    },
+    "xin": {
+      "$t": {
+        ".read": "auth != null && root.child('tv/' + $t + '/' + auth.uid).exists() && root.child('tv/' + $t + '/' + auth.uid).val() <= 3",
+        ".write": "auth != null && !newData.exists() && root.child('tong/' + $t + '/u').val() === auth.uid",
+        "$u": {
+          ".read": "auth != null && auth.uid === $u",
+          ".write": "auth != null && (newData.exists() ? (auth.uid === $u && root.child('tong/' + $t + '/u').exists() && (!root.child('tm/' + auth.uid).exists() || !root.child('tv/' + root.child('tm/' + auth.uid).val() + '/' + auth.uid).exists()) && newData.child('at').val() === now && newData.child('nv').isString() && newData.child('nv').val().length <= 20 && newData.child('ten').isString() && newData.child('ten').val().length <= 16 && newData.child('lv').isNumber() && newData.child('lv').val() >= 0 && newData.child('lv').val() <= 40 && newData.child('tuoi').isNumber() && newData.child('nh').isString() && newData.child('nh').val().length < 50) : (auth.uid === $u || root.child('tv/' + $t + '/' + auth.uid).exists() && root.child('tv/' + $t + '/' + auth.uid).val() <= 3))"
+        }
+      }
+    },
+    "tc": {
+      "$t": {
+        ".read": "auth != null && root.child('tv/' + $t + '/' + auth.uid).exists()",
+        ".indexOn": [
+          "at"
+        ],
+        "$m": {
+          ".write": "auth != null && newData.exists() && root.child('tv/' + $t + '/' + auth.uid).exists() && $m.matches(/^[A-Za-z0-9]+_[0-9]$/) && $m.beginsWith(auth.uid + '_') && (!data.exists() || data.child('at').val() < now - 30000) && newData.child('u').val() === auth.uid && newData.child('at').val() === now && newData.child('ten').isString() && newData.child('ten').val().length <= 16 && newData.child('t').isString() && newData.child('t').val().length <= 120 && newData.child('t').val().length > 0 && newData.child('lv').isNumber() && newData.child('nh').isString() && newData.child('nh').val().length < 50"
+        }
+      }
     }
   }
 }

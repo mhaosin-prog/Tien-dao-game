@@ -7,11 +7,11 @@
 #kgM{position:fixed;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;background:rgba(3,13,16,.6);touch-action:none}#kgM[hidden]{display:none}
 #kgM>div{position:relative;box-sizing:border-box;width:min(540px,94vw);padding:24px 18px 22px;border:1.5px solid #c99a4b;border-radius:16px;background:linear-gradient(#0e3438,#08222a);animation:kgmo .16s ease-out}@keyframes kgmo{from{opacity:0;transform:scale(.94)}}
 #kgM .x{position:absolute;right:4px;top:3px;width:44px;height:44px;border:0;background:none;color:#f6d98a;font:700 18px var(--gd-f);cursor:pointer}
-#kgH{display:flex;flex-wrap:wrap;justify-content:center;gap:16px 6px;padding:18px 0 2px}
-#kgH>button{position:relative!important;left:auto!important;top:auto!important;right:auto!important;width:92px!important;height:112px!important;padding:0!important;border:0;background:none;border-radius:10px;isolation:isolate;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;font:700 16px/1.2 var(--gd-f)!important;color:#ffefc2;text-shadow:0 1px 2px #04090b;white-space:nowrap;cursor:pointer}
-#kgH>button::before{content:'';position:absolute;z-index:-1;pointer-events:none;inset:0 12px 27px!important;background:var(--h) center/contain no-repeat!important}#kgH>button:active::before{filter:brightness(1.35);transform:scale(.95)}#kgCai{--h:var(--gd-caidat)}#kgCai::before{inset:6px 14px 33px!important}
+#kgH{display:flex;flex-wrap:wrap;justify-content:center;gap:16px 4px;padding:18px 0 2px}
+#kgH>button{position:relative!important;left:auto!important;top:auto!important;right:auto!important;width:80px!important;height:106px!important;padding:0!important;border:0;background:none;border-radius:10px;isolation:isolate;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;font:700 14.5px/1.2 var(--gd-f)!important;color:#ffefc2;text-shadow:0 1px 2px #04090b;white-space:nowrap;cursor:pointer}
+#kgH>button::before{content:'';position:absolute;z-index:-1;pointer-events:none;inset:0 6px 25px!important;background:var(--h) center/contain no-repeat!important}#kgH>button:active::before{filter:brightness(1.35);transform:scale(.95)}#kgCai{--h:var(--gd-caidat)}#kgCai::before{inset:6px 9px 31px!important}
 #kgH>button em{right:10px;top:-3px;min-width:19px;height:19px;font:700 12px/19px system-ui}
-@media (max-height:330px){#kgH>button{width:84px!important;height:98px!important;font-size:14.5px!important}#kgM>div{padding:18px}}
+@media (max-height:330px){#kgH>button{width:78px!important;height:98px!important;font-size:14px!important}#kgM>div{padding:18px}}
 :is(body:not(.playing),body.rootlock) :is(#kgR,#kgM){display:none}:is(body.dotpha,body.ndphim,body.gapgo) :is(#kgR,#kgM){visibility:hidden!important}:is(body.dotpha,body.ndphim,body.gapgo) #kgR>button{pointer-events:none}
 /* nút bánh răng ở góc chỉ còn lúc đang khai mở linh căn, sau đó Cài Đặt nằm trong bảng nút; chat gần dời vào chỗ đó */
 body.playing:not(.rootlock) #caiBtn{display:none}#chtV{right:calc(154px + env(safe-area-inset-right,0px))}

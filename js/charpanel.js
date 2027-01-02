@@ -97,6 +97,7 @@ function syncWeapon(){P.weapon=null;{const it=EQUIP[2]&&ITEMS[EQUIP[2]];if(it&&i
   if(it.dpky){openKy();return}
   if(it.tdduoc){bookOpen('duoc');return}
   if(it.ldsb){openLDS();return}
+  if(it.tongb){tmgSach();return}
   if(it.lksb){openLDS('khi');return}
   if(it.lpsb){openLDS('phu');return}
   if(it.tdphu){bookOpen('phu');return}
