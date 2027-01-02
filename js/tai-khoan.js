@@ -31,11 +31,11 @@ async function clDong_(){if(!clCo()||started)return;const u=MANG.uid,S=await clH
   if(!c){const f=[1,2,3].find(j=>j!==i&&!saveRead(j)&&!(S[j]&&!S[j].x));if(f){L.cl={u,r:S[f]?S[f].r:0};const r=await clLen(f,L);L.cl={u,r,p:Math.round(L.play||0)};clGhi(f,L);S[f]={r,t:L.at,sid:L.sid,c:1};CL.S[f]={r};await clTai(i,s);continue}}
   doi.push([i,L,s])}
  for(const [i,L,s] of doi){if(started)return;const D=await clLaMa(i,s),m=await clHoi(i,L,D);if(m){L.cl={u,r:s.r};const r=await clLen(i,L);clCu(i,D);L.cl={u,r,p:Math.round(L.play||0)};clGhi(i,L)}else{clCu(i,L);clGhi(i,null);clGhi(i,D)}}
- CL.xong=performance.now();saveMenu();if(!svP.hidden&&$('svB').querySelector('.svrow'))saveRender()}
+ CL.xong=performance.now();saveMenu();cnVe()}
 // hai bản khác nhau, mỗi bản đều có tiến độ riêng: người chơi chọn
 const clP=document.createElement('div');clP.id='clP';clP.hidden=true;document.body.appendChild(clP);clP.addEventListener('pointerdown',e=>e.stopPropagation());
 function clHoi(i,L,D){return new Promise(ok=>{const o=(d,t,k)=>'<button data-k="'+k+'"><b>'+t+'</b>'+svEsc(d.p.name)+' · '+realmName(d.p.lv||0)+'<small>Lưu '+svAgo(d.at)+' · chơi '+svPlay(d.play||0)+'</small></button>';
- clP.innerHTML='<div><h2>Ô '+i+' có hai bản khác nhau</h2><p>Nhân vật này được chơi ở cả hai nơi. Chọn bản muốn giữ. Bản kia được cất lại trên máy, lấy ra bằng nút Bản cũ trong bảng chọn nhân vật.</p><div class="hai">'+o(L,'Bản trên máy này',1)+o(D,'Bản trên tài khoản',0)+'</div></div>';clP.hidden=false;const t=performance.now();clP.onclick=e=>{const b=e.target.closest('button');if(!b||performance.now()-t<400)return;clP.hidden=true;eatClick();ok(+b.dataset.k)}})}
+ clP.innerHTML='<div><h2>Ô '+i+' có hai bản khác nhau</h2><p>Nhân vật này được chơi ở cả hai nơi. Chọn bản muốn giữ. Bản kia được cất lại trên máy, lấy ra bằng nút Bản cũ ở khung nhân vật đó.</p><div class="hai">'+o(L,'Bản trên máy này',1)+o(D,'Bản trên tài khoản',0)+'</div></div>';clP.hidden=false;const t=performance.now();clP.onclick=e=>{const b=e.target.closest('button');if(!b||performance.now()-t<400)return;clP.hidden=true;eatClick();ok(+b.dataset.k)}})}
 // ===== xoá nhân vật: để lại bia, máy khác biết mà xoá theo =====
 const clBia=(i,r)=>clHan(MANG.T.dat('luu/'+MANG.uid+'/'+i,{r:r+1,at:MANG.T.gio(),x:1}),12000).then(()=>{CL.S[i]={r:r+1,x:1};MANG.T.xoa('anh/'+MANG.uid+'/'+i).catch(()=>{});MANG.T.xoa('bia/'+MANG.uid+'/'+i).catch(()=>{});clVietK('tt-anh-'+MANG.uid+'-'+i,null)});
 function clXoa(i,d){clVietK('tt-cu-'+i,null);const u=d&&d.cl&&d.cl.u;if(!u)return;const cho=()=>{const o=clDoc('tt-xoa')||{};o[i]=u;clVietK('tt-xoa',o)};if(clCo()&&MANG.uid===u&&CL.S[i])clBia(i,CL.S[i].r).catch(cho);else cho()}
@@ -66,6 +66,4 @@ MANG.khi.push(clKhi);if(MANG.uid)clKhi(1);   // mạng có thể nối xong trư
 // ===== chữ báo =====
 const clChu=()=>clCo()?CL.nghi?'☁️ Nhân vật này đang chỉ lưu trên máy':started?CL.len?'☁️ Đã lưu lên tài khoản '+svAgo(CL.len):'☁️ Đang chờ lưu lên tài khoản':'☁️ Nhân vật được lưu trên tài khoản '+svEsc(MANG.ten):'Chưa đăng nhập Google: nhân vật chỉ lưu trên máy này';
 {const _=saveGfx;saveGfx=function(){_();if(started&&SAVE.slot)$('gfSave').insertAdjacentHTML('beforeend','<div class="gfnote">'+clChu()+'</div>')}}
-{const _=saveRender;saveRender=function(){_();const B=$('svB'),n=B.querySelector('.gfnote');if(n&&clCo())n.textContent='Nhân vật lưu trên máy và trên tài khoản '+MANG.ten+'. Xóa ở đây là xóa cả hai nơi.';
- [...B.querySelectorAll('.svc')].forEach((e,j)=>{if(!clDoc('tt-cu-'+(j+1)))return;const b=document.createElement('button');b.className='al';b.textContent='↩ Bản cũ';b.onclick=ev=>{ev.stopPropagation();saveShowCode(clDoc('tt-cu-'+(j+1)))};e.appendChild(b)})}}
 mangNut();

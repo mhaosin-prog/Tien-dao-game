@@ -110,7 +110,6 @@ function saveLoad(i){
  saveNow();taiVao(()=>toast('Mừng đạo hữu '+P.name+' trở lại!'));
 }
 const saveFree=()=>{for(let i=1;i<=SAVE_N;i++)if(!saveRead(i))return i;return 0};
-function saveNewSlot(){const f=saveFree();if(f){SAVE.slot=f;return true}saveOpen('full');return false}
 // ===== tự động lưu =====
 setInterval(()=>{
  if(!started||!SAVE.slot||SAVE.off)return;
@@ -139,44 +138,25 @@ svP.innerHTML='<div class="svbox"><div class="gfbar"><span id="svT"></span><butt
 document.body.appendChild(svP);
 const svAgo=t=>{const s=(Date.now()-t)/1000;return s<60?'vừa xong':s<3600?Math.floor(s/60)+' phút trước':s<86400?Math.floor(s/3600)+' giờ trước':new Date(t).toLocaleDateString('vi-VN')};
 const svPlay=s=>s<3600?Math.max(1,Math.round(s/60))+' phút':(s/3600).toFixed(1).replace('.',',')+' giờ';
-let svMode='load',svDel=0;
 function svEsc(s){const d=document.createElement('i');d.textContent=s;return d.innerHTML}
-function saveOpen(mode){svMode=mode;svDel=0;svP.hidden=false;saveRender();eatClick()}
-function saveRender(){
- $('svT').textContent=svMode==='full'?'💾 Cả 3 ô đã đầy · xóa một ô để chơi mới':'💾 Chọn nhân vật';
- $('svB').innerHTML='<div class="svrow">'+[1,2,3].map(i=>{const d=saveRead(i);
-  if(!d)return '<div class="svc empty"><small>Ô '+i+'</small><b>Trống</b><button data-new="'+i+'">✨ Tạo nhân vật</button><button data-imp="'+i+'" class="al">📋 Dán mã sao lưu</button></div>';
-  if(!saveClean(d))return '<div class="svc"><small>Ô '+i+'</small><b>Không đọc được</b><p>'+(d.v>SV?'Bản lưu của phiên bản mới hơn':'Dữ liệu bị hỏng')+'</p><button data-del="'+i+'" class="dl">'+(svDel===i?'Chạm lần nữa để xóa':'🗑 Xóa')+'</button></div>';
-  const R=d.p.root&&ROOTS[d.p.root.tier];
-  return '<div class="svc'+(d.gone?' gone':'')+'"><small>Ô '+i+' · '+svAgo(d.at)+'</small><div class="svh"><img data-nh="'+(d.p.av?'':nhKhoa(d.p.nh))+'" src="'+(d.p.av||nhAv(d.p.nh)||withVer('assets/ui/avatar-default.png'))+'" alt=""><div><b>'+svEsc(d.p.name)+'</b><span>'+realmName(d.p.lv||0)+'</span></div></div>'+
-   '<p>'+(R?'<em style="color:'+R.c+'">'+R.n+'</em>':'Chưa khai mở linh căn')+'<br>'+(SC_NAME[d.sc]||'')+' · '+Math.floor(d.p.age||16)+' tuổi · chơi '+svPlay(d.play||0)+'</p>'+
-   (d.gone?'<button disabled>Đã tọa hóa</button>':'<button data-load="'+i+'" class="go">▶ Chơi tiếp</button>')+
-   '<div class="svs"><button data-exp="'+i+'" class="al">📋 Mã</button><button data-del="'+i+'" class="dl">'+(svDel===i?'Chắc chắn xóa?':'🗑 Xóa')+'</button></div></div>'}).join('')+'</div>'+
-  '<div class="gfnote">Game tự lưu trên máy này. Xóa dữ liệu trình duyệt sẽ mất bản lưu, nên thỉnh thoảng chép Mã sao lưu cất đi.</div>'}
+function saveOpen(){svP.hidden=true;cnMo();eatClick()}   // ba khung nhân vật: nhan-vat.js
 async function saveShowCode(d){const c=await saveCode(d);
  svP.hidden=false;$('svT').textContent='📋 Mã sao lưu · '+d.p.name;
- $('svB').innerHTML='<textarea id="svTx" readonly rows="6"></textarea><div class="svs"><button id="svCp" class="go">Chép mã</button><button id="svBk" class="al">Quay lại</button></div><div class="gfnote">Dán mã này vào Zalo, ghi chú hoặc email để cất. Sang máy khác: mở game › Khôi phục từ mã sao lưu (hoặc Tiếp tục) › ô trống › Dán mã sao lưu. Mã không kèm ảnh đại diện riêng.</div>';
- $('svTx').value=c;$('svBk').onclick=()=>{if(started)svP.hidden=true;else saveOpen('load')};
+ $('svB').innerHTML='<textarea id="svTx" readonly rows="6"></textarea><div class="svs"><button id="svCp" class="go">Chép mã</button><button id="svBk" class="al">Quay lại</button></div><div class="gfnote">Dán mã này vào Zalo, ghi chú hoặc email để cất. Sang máy khác: mở game › Chơi mới › khung trống › Dán mã sao lưu. Mã không kèm ảnh đại diện riêng.</div>';
+ $('svTx').value=c;$('svBk').onclick=()=>{if(started)svP.hidden=true;else saveOpen()};
  $('svCp').onclick=async()=>{const t=$('svTx');try{await navigator.clipboard.writeText(c)}catch(_){t.focus();t.select();t.setSelectionRange(0,c.length);if(!document.execCommand('copy')){toast('Không tự chép được. Giữ vào ô mã rồi chọn Sao chép.');return}}toast('Đã chép mã ('+c.length+' ký tự)')}}
-function saveShowImport(i){$('svT').textContent='📋 Dán mã sao lưu vào ô '+i;
+function saveShowImport(i){$('svT').textContent='📋 Dán mã sao lưu vào khung '+i;
  $('svB').innerHTML='<textarea id="svTx" rows="6" placeholder="Dán mã bắt đầu bằng TT1. vào đây" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea><div class="svs"><button id="svOk" class="go">Khôi phục</button><button id="svBk" class="al">Quay lại</button></div>';
  const t=$('svTx');for(const ev of ['keydown','keyup'])t.addEventListener(ev,e=>e.stopPropagation());
- $('svBk').onclick=()=>saveOpen(svMode);
+ $('svBk').onclick=()=>saveOpen();svP.hidden=false;
  $('svOk').onclick=async()=>{let d;try{d=await saveDecode(t.value)}catch(_){toast('Mã không đúng hoặc bị thiếu. Hãy chép lại toàn bộ mã.');return}
-  if(saveRead(i)){toast('Ô này vừa có người dùng, chọn ô khác');saveOpen('load');return}
+  if(saveRead(i)){toast('Khung này vừa có nhân vật, chọn khung khác');saveOpen();return}
   d.sid='';d.nk=Date.now();try{localStorage.setItem(SK_(i),JSON.stringify(d))}catch(_){toast('Không ghi được vào bộ nhớ trình duyệt');return}
-  toast('Đã khôi phục '+d.p.name+' vào ô '+i);saveMenu();saveOpen('load')}}
-svP.addEventListener('click',e=>{if(e.target===svP||e.target.closest('#svX')){svP.hidden=true;return}
- const b=e.target.closest('button');if(!b)return;const D=b.dataset;
- if(D.load){if(!GAME_READY){b.textContent='Đang tải…';b.disabled=true;const t=setInterval(()=>{if(GAME_READY){clearInterval(t);if(!svP.hidden&&!started)saveLoad(+D.load)}},200);return}saveLoad(+D.load)}
- else if(D.new){SAVE.slot=+D.new;svP.hidden=true;uiNewName()}
- else if(D.imp)saveShowImport(+D.imp);
- else if(D.exp)saveShowCode(saveRead(+D.exp));
- else if(D.del){const i=+D.del;if(svDel!==i){svDel=i;saveRender();return}svDel=0;if(typeof clXoa==='function')clXoa(i,saveRead(i));try{localStorage.removeItem(SK_(i));localStorage.removeItem(SK_(i)+'b')}catch(_){}if(svMode==='full')svMode='load';saveRender();saveMenu();toast('Đã xóa ô '+i)}});
+  toast('Đã khôi phục '+d.p.name);saveMenu();saveOpen()}}
+svP.addEventListener('click',e=>{if(e.target===svP||e.target.closest('#svX'))svP.hidden=true});
 // ===== menu chính và bảng Cài Đặt =====
-function saveMenu(){const L=[1,2,3].map(saveRead).filter(Boolean).sort((a,b)=>b.at-a.at),c=$('contBtn'),n=$('newBtn');
- c.hidden=false;c.classList.toggle('pri',!!L.length);n.classList.toggle('pri',!L.length);c.innerHTML=L.length?'Tiếp tục <small>'+svEsc(L[0].p.name)+'</small>':'Khôi phục từ mã sao lưu';
- c.style.order=L.length?'':'1';for(const e of $('mainv').querySelectorAll('.nr,[data-act=quit]'))e.style.order=L.length?'':'2'}   // chưa có bản lưu: nút này dùng để dán mã từ máy khác
+function saveMenu(){const L=[1,2,3].map(i=>[i,saveRead(i)]).filter(a=>a[1]&&a[1].p&&!a[1].gone).sort((a,b)=>(b[1].at||0)-(a[1].at||0)),c=$('contBtn'),n=$('newBtn');
+ c.hidden=!L.length;c.dataset.o=L.length?L[0][0]:'';n.classList.toggle('pri',!L.length);if(L.length)c.innerHTML='Tiếp tục <small>'+svEsc(L[0][1].p.name)+'</small>'}
 saveMenu();
 function saveGfx(){$('gfSave').innerHTML=started&&SAVE.slot?'<div class="gfsec">Lưu game · Ô '+SAVE.slot+'</div><div class="gfrow svg"><button data-sv="now"><b>💾 Lưu ngay</b><small>Game cũng tự lưu mỗi 15 giây</small></button><button data-sv="code"><b>📋 Mã sao lưu</b><small>Để chuyển sang máy khác</small></button><button data-sv="menu"><b>🚪 Về menu</b><small>Lưu rồi đổi nhân vật</small></button></div>':''}
 {const _o=openGfx;openGfx=function(){saveGfx();_o()}}
