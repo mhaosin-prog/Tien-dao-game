@@ -5,7 +5,7 @@ let GAME_READY=0;   // đã tải và giải nén xong mọi ảnh
 let DPR_CAP=2;   // độ phân giải tối đa; tự hạ khi máy chạy không kịp
 function resize(){DPR=Math.min(DPR_CAP,devicePixelRatio||1);VW=innerWidth;VH=innerHeight;cv.width=Math.round(VW*DPR);cv.height=Math.round(VH*DPR)}
 addEventListener('resize',resize);resize();
-const clampZ=z=>Math.max(.6,Math.min(2.5,z));
+const clampZ=z=>Math.max(typeof trZoom==='function'?trZoom():.6,Math.min(2.5,z));
 // khung hình chậm kéo dài (dưới ~42 hình/giây) thì hạ độ phân giải từng bước 0,25, thấp nhất 1,25
 const FT=[];let ftCool=2;
 function perfWatch(raw){tuDo(raw);
