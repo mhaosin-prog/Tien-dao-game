@@ -1,5 +1,5 @@
 // Mạng: tài khoản và đường truyền giữa các người chơi (Firebase). Đăng nhập Google thì nhân vật còn được lưu trên tài khoản (tai-khoan.js); tài khoản tên cũ chỉ dùng để gặp người chơi khác.
-// Chỗ chứa: vt/{uid} vị trí + trạng thái · ng/{uid} hồ sơ chiến đấu · thu/{uid} thư mời · dau/{uidA_uidB}/{uid} chiêu trong trận · luu/{uid}/{ô} nhân vật · anh/{uid}/{ô} ảnh đại diện · phien/{uid}/{ô} máy đang chơi.
+// Chỗ chứa: vc/{cảnh}/{uid} vị trí + trạng thái · on/{uid} đang ở cảnh nào · vt/{uid} vị trí kiểu cũ · ng/{uid} hồ sơ chiến đấu · thu/{uid} thư mời · dau/{uidA_uidB}/{uid} chiêu trong trận · luu/{uid}/{ô} nhân vật · anh/{uid}/{ô} ảnh đại diện · phien/{uid}/{ô} máy đang chơi.
 // Luật bảo vệ của cơ sở dữ liệu nằm ở tools/firebase-rules.json. Cấu hình dưới đây là mã công khai của trang web, không phải mật khẩu.
 const MANG_CFG={apiKey:'AIzaSyBrEwkzBviW0Ocg1glcIxuKl4lrCFmJfo4',authDomain:'aniskun-b17db.firebaseapp.com',databaseURL:'https://aniskun-b17db-default-rtdb.asia-southeast1.firebasedatabase.app',
  projectId:'aniskun-b17db',storageBucket:'aniskun-b17db.firebasestorage.app',messagingSenderId:'913261004552',appId:'1:913261004552:web:76491ee50b60dd05bd4ebd'};

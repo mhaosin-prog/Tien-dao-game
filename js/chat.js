@@ -3,7 +3,7 @@
 const CHT={L:{tg:[],kv:[],gan:[]},off:{},kv:'',gan:'',uid:'',tab:'tg',moi:0,o:{},bong:new Map(),gui:0,an:{},luc:0,hien:1,loi:''},CHT_N=40,CHT_DAI=120;
 try{CHT.an=JSON.parse(localStorage.getItem('tt-chat-an')||'{}')||{};CHT.hien=localStorage.getItem('tt-chat-hien')!=='0'}catch(_){}
 const chtNho=()=>{try{localStorage.setItem('tt-chat-an',JSON.stringify(CHT.an));localStorage.setItem('tt-chat-hien',CHT.hien?'1':'0')}catch(_){}},chtCo=()=>!!(MANG.T&&MANG.uid&&MANG.g&&MANG.T.ngheCuoi),chtCanh=()=>ttpO()?'phuong':soCanh(),chtVung=k=>k==='phuong'?'Tán Tu Phường':SC_NAME[k]||'đây',CHT_GAN=650;   // tầm nghe khi nói gần
-const chtDong=()=>{let n=1;const c=chtCanh();for(const r of NG.values())if(soTuoi(r)&&(r.v.sc===c||c==='phuong'&&/^phuong/.test(r.v.sc)))n++;return n};
+const chtDong=()=>{const c=chtCanh();return 1+soOnl().filter(s=>s===c||c==='phuong'&&/^phuong/.test(s)).length};
 const chtSach=s=>String(s||'').replace(/[\u0000-\u001f\u200b-\u200f\u202a-\u202e\u2060-\u2069]/g,' ').replace(/\s+/g,' ').trim().slice(0,CHT_DAI);
 function chtVao(K,k,v){if(!v||typeof v.at!=='number'||typeof v.t!=='string'||typeof v.ten!=='string')return;const t=chtSach(v.t);if(!t)return;const L=CHT.L[K],q={k,u:String(v.u),ten:chtSach(v.ten).slice(0,16)||'?',lv:Math.max(0,Math.min(16,v.lv|0)),nh:nhKhoa(v.nh)||'',t,at:v.at,s:K==='kv'&&CHT.kv==='phuong'&&/^[1-4]-\d\d$/.test(v.s||'')?v.s:''};
  if(K==='gan'){if(q.at<CHT.lucGan-1500||CHT.an[q.u]||CHT.L.gan.some(a=>a.k===k&&a.t===t&&Math.abs(a.at-q.at)<2e4))return;if(q.u!==MANG.uid&&!(Math.hypot(v.x-P.x,v.y-P.y)<CHT_GAN))return;CHT.bong.set(q.u,{t,h:performance.now(),T:3800+t.length*60,L:null})}

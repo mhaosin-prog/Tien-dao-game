@@ -8,7 +8,7 @@ const CPG={'Hoàng Giai Hạ Phẩm':200,'Hoàng Giai Trung Phẩm':900,'Hoàng 
  for(const it of LT_SACH)dat(it,it.def.bp?500:it.def.gr?3600:300)}
 // phù, trận kỳ Nhất Phẩm dùng được ngay: giá đủ cao hơn giá thu mua để không mua đi bán lại được
 for(const d of PHU_DEF)for(const q of [0,1]){const it=ITEMS[phuId(d.k,q,1,0)];if(it&&it.sell)Object.defineProperty(it,'price',{get(){return Math.round(this.sell*.3)*10},enumerable:true,configurable:true})}
-for(const d of TRF)for(const q of [0,1]){const it=ITEMS[trId(d.k,q,1)];if(it&&it.sell)it.price=Math.round(it.sell*.18)*10}
+for(const d of TRF)for(const q of [0,1]){const it=ITEMS[trId(d.k,q,1)];if(it&&it.sell)it.price=Math.round(it.sell*.36)*10}
 // phôi pháp khí: của hiếm
 for(const k in PK_LOAI){const it=ITEMS['pk-'+k];it.price=1800;it.sell=360}
 // đồ nghề Phù, Trận: bán ở Thiên Cơ Thành

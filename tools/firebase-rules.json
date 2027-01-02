@@ -7,6 +7,22 @@
         ".validate": "newData.isString() && newData.val().length < 500"
       }
     },
+    "vc": {
+      "$c": {
+        ".read": "auth != null",
+        "$uid": {
+          ".write": "auth != null && auth.uid === $uid && $c.matches(/^[a-z0-9]+$/) && $c.length < 16",
+          ".validate": "newData.isString() && newData.val().length < 500"
+        }
+      }
+    },
+    "on": {
+      ".read": "auth != null",
+      "$uid": {
+        ".write": "auth != null && auth.uid === $uid",
+        ".validate": "newData.isString() && newData.val().length < 16"
+      }
+    },
     "ng": {
       "$uid": {
         ".read": "auth != null",

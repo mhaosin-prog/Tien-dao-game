@@ -88,13 +88,26 @@ function soCo(){return (P.moving?1:0)|(P.run?2:0)|(P.med?4:0)|(P.ko>0?8:0)|(P.lo
 const soTT=()=>{let t=0;for(const D of soDich())if(D.G&&D.G.M)t|=soTT1(D.G.M);return t},soDich=()=>DU?[DU]:LKS;
 function soTT1(M){return (M.burn||M.kdot&&Object.keys(M.kdot).length?1:0)|(M.slow>0?2:0)|(M.par>0?4:0)|(M.frz>0?8:0)|(M.rootT>0?16:0)|(M.phuStk>0?32:0)}
 const soDan=()=>Object.keys(BUFF).filter(k=>DU_DAN.has(k)).join('.')
+// ===== chia kênh theo cảnh: chỉ nghe và gửi vị trí trong cảnh mình đang đứng, cảnh không gặp ai (Gia Viên, mỏ, đầm) thì khỏi gửi =====
+// vc/{cảnh}/{uid} vị trí · on/{uid} tên cảnh, chỉ ghi lúc đổi cảnh, để đếm người. SVT.cu=1: máy chủ còn luật cũ, dùng tạm vt/{uid} chung như trước.
+const SVT={k:'',off:[],da:'',on:'',cu:0,ONL:new Map()};
+const soMatNguoi=k=>{const r=NG.get(k);if(r&&!(DU&&DU.r===r)){const L=LKS.find(L=>L.r===r);if(L)lkDong(L);soBo(r.G);NG.delete(k)}};
+function soRoiCanh(){for(const f of SVT.off)f();SVT.off=[];SVT.k='';for(const k of [...NG.keys()])soMatNguoi(k)}
+function soNgheCanh(){if(!MANG.uid||!started||DU||SG)return;const c=soCanh();
+ if(c!==SVT.on){SVT.on=c;MANG.T.dat('on/'+MANG.uid,c).catch(()=>{})}
+ const k=SVT.cu?'vt':SO_THAY.test(c)?'vc/'+c:'';if(k===SVT.k)return;soRoiCanh();SVT.k=k;
+ if(!SVT.cu&&SVT.da&&SVT.da!==k+'/'+MANG.uid){mangXoa(SVT.da);SVT.da=''}if(!k)return;
+ const hong=e=>{if(SVT.k!==k)return;if(!SVT.cu&&clLuat(e)){SVT.cu=1;SVT.k=SVT.da='';SVT.off=[]}else mangHong(e)},nhan=(u,v)=>{if(SVT.k===k)soNhanVT(u,v)};
+ for(const ev of ['child_added','child_changed'])SVT.off.push(MANG.T.nghe(k,ev,nhan,hong));SVT.off.push(MANG.T.nghe(k,'child_removed',u=>{if(SVT.k===k)soMatNguoi(u)},()=>{}))}
+function soGuiVT(c,txt){if(!SVT.cu&&!SO_THAY.test(c))return;const p=SVT.cu?'vt/'+MANG.uid:'vc/'+c+'/'+MANG.uid;if(p!==SVT.da){if(SVT.da)mangXoa(SVT.da);SVT.da=p;MANG.T.roi(p)}MANG.T.dat(p,txt).catch(e=>{if(SVT.cu||!clLuat(e))mangHong(e)})}
+const soOnl=()=>{if(SVT.cu||!SVT.ONL.size){const L=[];for(const r of NG.values())if(soTuoi(r))L.push(r.v.sc);return L}return [...SVT.ONL].filter(a=>a[0]!==MANG.uid).map(a=>a[1])};
 function soPhat(gap){   // đẩy trạng thái của mình lên mạng
  if(!MANG.uid||!started)return;const now=performance.now();
  if(now-PH_S.hsT>2000&&!DU){PH_S.hsT=now;const h=soHoSo();if(h!==PH_S.hs&&h.length<20000){PH_S.hs=h;PH_S.pv=(Date.now()/1000|0)%1e8;mangDat('ng/'+MANG.uid,h)}}
  if(now-PH_S.t<(gap||80))return;
  const f=soCo(),el=Object.keys(EL).join('.'),sig=[scene,P.dir,f,el,DU?DU.id:'',Math.round(P.hp),PH_S.pv].join(),mv=P.moving||P.dash>0||P.ks,cung=soCoAi(),cho=DU||LKS.some(L=>now-L.thu<8000)?80:soCanh()!==PH_S.sc?120:!cung?(mv||sig!==PH_S.sig?1200:5000):sig!==PH_S.sig?120:mv?(FIGHT()?125:170):2000;
  if(now-PH_S.t<cho)return;PH_S.t=now;PH_S.sig=sig;PH_S.sc=soCanh();
- mangDat('vt/'+MANG.uid,JSON.stringify([1,++PH_S.n,SO_CANH.indexOf(soCanh()),Math.round(P.x),Math.round(P.y),D8.indexOf(P.dir),f,Math.max(0,Math.ceil(P.hp)),ST.hp,P.lv,el,PH_S.pv,P.name,DU?1:0,soTT(),DU||LKS.length?soDan():'',ktPt(),PH_S.sid,BAY.tw]))}
+ soGuiVT(soCanh(),JSON.stringify([1,++PH_S.n,SO_CANH.indexOf(soCanh()),Math.round(P.x),Math.round(P.y),D8.indexOf(P.dir),f,Math.max(0,Math.ceil(P.hp)),ST.hp,P.lv,el,PH_S.pv,P.name,DU?1:0,soTT(),DU||LKS.length?soDan():'',ktPt(),PH_S.sid,BAY.tw]))}
 function soNhanVT(uid,txt){if(uid===MANG.uid||typeof txt!=='string')return;let a;try{a=JSON.parse(txt)}catch(_){return}if(!Array.isArray(a)||a[0]!==1)return;for(let i=1;i<10;i++)if(typeof a[i]!=='number'||!isFinite(a[i]))return;
  let r=NG.get(uid);if(!r)NG.set(uid,r={uid,G:null,pv:-1,nap:0});if(r.v&&r.v.n===a[1])return;r.t=performance.now();
  r.v={n:a[1],sc:SO_CANH[a[2]]||'',x:soSo(a[3],-200,2e4,0),y:soSo(a[4],-400,2e4,0),dir:D8[a[5]]||'down',f:a[6]|0,hp:Math.max(0,a[7]),max:Math.max(1,a[8]),lv:soSo(a[9],0,16,1)|0,el:String(a[10]||'').split('.').filter(k=>EL_KEYS.includes(k)),pv:a[11],ten:String(a[12]||'').slice(0,16),dau:a[13]?1:0,tt:a[14]|0,dan:String(a[15]||'').split('.').filter(k=>DU_DAN.has(k)),kt:soSo(a[16],-1,100,-1),sid:String(a[17]||''),tw:+a[18]||0}}
@@ -381,16 +394,16 @@ function soTick(dt){
  if(!MANG.uid){if(soThay.length)soThay=[];if(LKS.length)lkDongHet();return}
  if(DU){duTick(dt);if(DU)soPhat();return}
  if(TU.ve&&P.ko<KO_T-1.8&&!FD.to)goScene('home');
- soThay=soGan();lkNhip(dt);for(const r of soThay){soNapHS(r);if(r.G&&!r.G.M)voi(r.G,()=>{P.t+=dt;gDi(r.v,dt,0);for(let i=FXA.length-1;i>=0;i--)if((FXA[i].t+=dt)>=FXA[i].dur)FXA.splice(i,1)})}
+ soNgheCanh();soThay=soGan();lkNhip(dt);for(const r of soThay){soNapHS(r);if(r.G&&!r.G.M)voi(r.G,()=>{P.t+=dt;gDi(r.v,dt,0);for(let i=FXA.length-1;i>=0;i--)if((FXA[i].t+=dt)>=FXA[i].dur)FXA.splice(i,1)})}
  if(soChon&&!soThay.includes(soChon))soThe(0);
- let n=0;for(const r of NG.values())if(soTuoi(r))n++;const e=$('soMang'),gan=soThay.filter(r=>!(r.v.f&64)).length;setHid(e,scene!=='wild'||!!FD.to);setTxt(e,'🌐 '+(n?n+' đạo hữu đang chơi'+(gan?' · '+gan+' ở gần':''):'Chưa có ai khác'));
+ const n=soOnl().length,e=$('soMang'),gan=soThay.filter(r=>!(r.v.f&64)).length;setHid(e,scene!=='wild'||!!FD.to);setTxt(e,'🌐 '+(n?n+' đạo hữu đang chơi'+(gan?' · '+gan+' ở gần':''):'Chưa có ai khác'));
  setHid($('soMB'),!(TGT.b&&TGT.b.ng&&TGT.lock&&performance.now()-TU.danh>9000));soPhat()}
 // rời trang giữa trận quá 5 giây: coi như bỏ cuộc
 let soAn=0;document.addEventListener('visibilitychange',()=>{if(document.hidden)soAn=performance.now();else if(DU&&!DU.r.tamma&&!DU.xong&&soAn&&performance.now()-soAn>5000){duGui('z');duXong(2,'Bạn rời trận quá lâu')}});
 addEventListener('pagehide',()=>{if(DU&&!DU.xong)duGui('x')});
 MANG.khi.push(vao=>{lkDongHet();for(const f of MANG.off)f();MANG.off=[];for(const r of NG.values())if(!(DU&&DU.r===r))soBo(r.G);NG.clear();
- if(!vao){if(DU&&!DU.xong)duXong(2,'Đã đăng xuất');mangXoa('vt/'+MANG.uid);$('soMang').hidden=true;return}
- const T=MANG.T,u=MANG.uid;PH_S.t=PH_S.hsT=-9e9;PH_S.hs='';MANG.loi='';
- MANG.off.push(T.noi(c=>{MANG.noi=c;if(c){T.roi('vt/'+u);T.roi('thu/'+u);PH_S.t=-9e9}}));
- for(const ev of ['child_added','child_changed'])MANG.off.push(T.nghe('vt',ev,soNhanVT,mangHong));MANG.off.push(T.nghe('vt','child_removed',k=>{const r=NG.get(k);if(r&&!(DU&&DU.r===r)){const L=LKS.find(L=>L.r===r);if(L)lkDong(L);soBo(r.G);NG.delete(k)}},mangHong));
+ if(!vao){if(DU&&!DU.xong)duXong(2,'Đã đăng xuất');if(SVT.da)mangXoa(SVT.da);mangXoa('on/'+MANG.uid);soRoiCanh();Object.assign(SVT,{da:'',on:'',cu:0});SVT.ONL.clear();$('soMang').hidden=true;return}
+ const T=MANG.T,u=MANG.uid;PH_S.t=PH_S.hsT=-9e9;PH_S.hs='';MANG.loi='';soRoiCanh();Object.assign(SVT,{da:'',on:'',cu:0});SVT.ONL.clear();
+ MANG.off.push(T.noi(c=>{MANG.noi=c;if(c){T.roi('on/'+u);T.roi('thu/'+u);SVT.da=SVT.on='';PH_S.t=-9e9}}));
+ for(const ev of ['child_added','child_changed'])MANG.off.push(T.nghe('on',ev,(k,v)=>{if(typeof v==='string')SVT.ONL.set(k,v)},()=>{}));MANG.off.push(T.nghe('on','child_removed',k=>SVT.ONL.delete(k),()=>{}));
  T.xoa('thu/'+u).catch(mangHong).then(()=>{if(MANG.uid===u)MANG.off.push(T.nghe('thu/'+u,'child_added',(k,v)=>{mangXoa('thu/'+u+'/'+k);soNhanThu(v)},mangHong))})});
