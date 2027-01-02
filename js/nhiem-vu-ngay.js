@@ -3,7 +3,7 @@
 // Đặc biệt: 3 việc vượt sức, cũng thay mỗi thứ Hai. Lưu ở P.nvq={ng:{k,b,L,m},tu:{k,b,L,x},db:{k,b,L}}; mỗi việc {i:khóa,a:tham số,n:cần,c:đã làm,x:đã nhận,s:tập đã thấy}. b: bậc cảnh giới lúc giao, quyết định thưởng.
 const NQ_MUL=[1,1.6,2.2,3,12],NQ_MOC=[40,80,120,160],NQ_MT=[30,60,100,160],NQ_DIEM=25,NQ_DT=15,NQ_TT=150,NQ_TUAN=1000,NQ_TEN=['Ngày','Tuần','Đặc Biệt'];
 const nqBac=()=>P.lv<=3?0:P.lv<=6?1:P.lv<=9?2:P.lv<=12?3:4,nqTron=v=>v>=1000?Math.round(v/50)*50:Math.round(v/5)*5,nqTien=(v,b)=>nqTron(v*NQ_MUL[b]);
-const nqNgayK=()=>{const d=new Date();return Math.floor((d.getTime()-d.getTimezoneOffset()*6e4)/864e5)},nqTuanK=()=>Math.floor((nqNgayK()+3)/7);   // 1/1/1970 là thứ Năm, cộng 3 để tuần bắt đầu từ thứ Hai
+const nqNgayK=()=>Math.floor((dhGio()+252e5)/864e5),nqTuanK=()=>Math.floor((nqNgayK()+3)/7);   // 1/1/1970 là thứ Năm, cộng 3 để tuần bắt đầu từ thứ Hai
 const nqMo=()=>started&&!!P.root&&P.lv>=1&&(!P.ctr||P.nd>=100||P.nd>=60&&P.nd<99),nqIt=id=>withVer(ITEMS[id].icon),nqR=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),nqRut=(A,n)=>{const L=[...A],R=[];while(L.length&&R.length<n)R.push(L.splice(Math.floor(Math.random()*L.length),1)[0]);return R};
 // yêu thú và yêu liệu hợp từng bậc
 const NQ_SP=[['heo','soi'],['heo','soi','xa','vuon','nhen','coc'],['soi','xa','vuon','cao','nhen','coc'],['soi','xa','cao','nhen','coc','dieu','bao'],['soi','cao','nhen','coc','dieu','bao']],NQ_SN={heo:'Lợn Rừng',soi:'Thanh Lang'},nqSn=s=>NQ_SN[s]||(YSRC[s]||[s])[0],nqSi=s=>s==='heo'?'nanh-lon-rung':s==='soi'?'nanh-soi':YLOOT[s][0][0];
@@ -52,7 +52,8 @@ const NQ={
  dmac:{t:()=>'Đánh bại Mặc Lân Mãng',ic:()=>'mac-lan',ev:'giet',ok:(q,d)=>d.yt==='mac',n:[1,1,1,1,1],ta:'Nó ngủ trong đầm nước đen, sâu nhất Hắc Thủy Đàm.',th:b=>({d:b>3?10000:3000,v:[['nhi',2],['ch-thach',20]]})}};
 // ===== giao việc =====
 const nqTao=(i,b)=>{const D=NQ[i],q={i,n:D.n[b],c:0,x:0,b};if(D.a)q.a=D.a(b);if(D.tap)q.s=[];return q};
-function nqGiao(){const b=nqBac(),o=P.nvq&&typeof P.nvq==='object'?P.nvq:(P.nvq={}),n=nqNgayK(),t=nqTuanK(),hop=k=>!NQ[k].dk||NQ[k].dk();let moi=0;
+function nqGiao(){const b=nqBac(),o=P.nvq&&typeof P.nvq==='object'?P.nvq:(P.nvq={}),n=nqNgayK(),t=nqTuanK(),hop=k=>!NQ[k].dk||NQ[k].dk();let moi=0;if(o.ng&&!DHO.dong)return 0;   // chưa biết giờ máy chủ thì chưa thay việc
+ if(o.ng&&o.ng.k>n)o.ng.k=n;for(const g of [o.tu,o.db])if(g&&g.k>t)g.k=t;
  if(!o.ng||o.ng.k!==n||!Array.isArray(o.ng.L)){const L=[];for(const g of ['A','B','C','D'])L.push(...nqRut(Object.keys(NQ).filter(k=>NQ[k].g===g&&hop(k)),2));o.ng={k:n,b,L:L.map(k=>nqTao(k,b)),m:[0,0,0,0]};moi=1}
  if(!o.tu||o.tu.k!==t||!Array.isArray(o.tu.L)){const L=[];for(const [g,c] of [['A',3],['B',2],['C',2]])L.push(...nqRut(Object.keys(NQ).filter(k=>NQ[k].w===g&&hop(k)),c));const du=Object.keys(NQ).filter(k=>NQ[k].w&&hop(k)&&!L.includes(k));L.push(...nqRut(du,7-L.length));o.tu={k:t,b,L:L.map(k=>nqTao(k,b)),x:0};moi=1}
  if(!o.db||o.db.k!==t||!Array.isArray(o.db.L)){o.db={k:t,b,L:['dtc','dhai',P.lv<=9?'dcao':'dmac'].map(k=>nqTao(k,b))};moi=1}
@@ -85,7 +86,7 @@ function nqTuanN(e){const o=P.nvq.tu;if(o.x||!o.L.every(q=>q.x)){toast(o.x?'Tu�
 const nqP=ndEl('nqP','<div class="nqb"><aside><h2>Nhiệm Vụ</h2><div class="nqt"></div><p></p></aside><main></main><button class="dkpx" aria-label="Đóng">✕</button></div>'),nqM=nqP.querySelector('main');let nqTab=0;
 const nqBtn=document.createElement('button');nqBtn.id='nvuBtn';nqBtn.setAttribute('aria-label','Nhiệm vụ');nqBtn.innerHTML='<span>Nhiệm vụ</span><i hidden></i>';kgR.prepend(nqBtn);
 const nqRg=(h,c,x='')=>'<span class="nqr" style="background-position:'+c*100/3+'% '+h*100/3+'%;background-image:url('+withVer('assets/maps/ruong.webp')+')" '+x+'></span>';
-const nqCon=()=>{const d=new Date(),h=24*60-d.getHours()*60-d.getMinutes(),ng=6-(d.getDay()+6)%7,f=m=>m>=60?Math.floor(m/60)+' giờ '+(m%60?m%60+' phút':''):m+' phút';return nqTab===0?f(h):(ng?ng+' ngày ':'')+f(h)};
+const nqCon=()=>{const d=new Date(dhGio()+252e5),h=24*60-d.getUTCHours()*60-d.getUTCMinutes(),ng=6-(d.getUTCDay()+6)%7,f=m=>m>=60?Math.floor(m/60)+' giờ '+(m%60?m%60+' phút':''):m+' phút';return nqTab===0?f(h):(ng?ng+' ngày ':'')+f(h)};
 const nqGio=()=>setTxt(nqP.querySelector('aside p'),'Việc mới sau '+nqCon());
 function nqThe(q,i,j){const D=NQ[q.i],u=nqCo(q),du=nqDu(q),N=D.nop&&D.nop(q),so=D.gio?Math.floor(q.c/60)+' / '+q.n/60+' phút':N?N.length>1?N.filter(([a,n])=>invN(a)>=n).length+' / '+N.length+' loại':Math.min(q.n,invN(q.a))+' / '+q.n:q.c+' / '+q.n,o=nqNhom(i);
  const th=i===2?D.th(o.b):{d:nqTien(i?NQ_TT:NQ_DT,o.b),v:[]},V={nhi:'Đan Nhị Phẩm',thuong:'Đan Thượng Phẩm',trung:'Công pháp Trung Phẩm'};

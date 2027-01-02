@@ -348,7 +348,7 @@
       "$u": {
         ".read": "auth != null && auth.uid === $u",
         "$k": {
-          ".write": "auth != null && (newData.exists() ? (!data.exists() && newData.child('tu').val() === auth.uid && auth.uid !== $u && newData.child('at').val() === now && newData.child('ten').isString() && newData.child('ten').val().length <= 16 && newData.child('t').isString() && newData.child('k').isString() && $k === newData.child('t').val() + '_' + auth.uid + '_' + newData.child('k').val() && root.child('tv/' + newData.child('t').val() + '/' + auth.uid).exists() && root.child('tk/' + newData.child('t').val() + '/' + newData.child('k').val() + '/u').val() === $u && newData.child('g').val() === root.child('tk/' + newData.child('t').val() + '/' + newData.child('k').val() + '/g').val()) : auth.uid === $u)"
+          ".write": "auth != null && !newData.exists() && auth.uid === $u"
         }
       }
     },
@@ -357,7 +357,7 @@
         ".read": "auth != null && root.child('tv/' + $t + '/' + auth.uid).exists()",
         ".write": "auth != null && !newData.exists() && root.child('tong/' + $t + '/u').val() === auth.uid",
         "$i": {
-          ".write": "auth != null && root.child('tv/' + $t + '/' + auth.uid).exists() && (!data.exists() ? ($i.matches(/^[0-9][0-9]?$/) && newData.child('u').val() === auth.uid && newData.child('at').val() === now && newData.child('b').val() === 0 && newData.child('w').val() === 0 && newData.child('k').isString() && newData.child('k').val().length < 40 && newData.child('ten').isString() && newData.child('ten').val().length <= 16) : (newData.exists() ? (newData.child('u').val() === data.child('u').val() && newData.child('k').val() === data.child('k').val() && newData.child('at').val() === data.child('at').val() && newData.child('ten').val() === data.child('ten').val() && newData.child('b').val() === data.child('b').val() + 120000 && newData.child('w').val() === now && now > data.child('w').val() + 118000) : now - data.child('at').val() + data.child('b').val() >= 355000))"
+          ".write": "auth != null && root.child('tv/' + $t + '/' + auth.uid).exists() && (!data.exists() ? ($i.matches(/^[0-9][0-9]?$/) && newData.child('u').val() === auth.uid && newData.child('at').val() === now && newData.child('b').val() === 0 && newData.child('w').val() === 0 && newData.child('k').isString() && newData.child('k').val().length < 40 && newData.child('ten').isString() && newData.child('ten').val().length <= 16 && (!newData.child('nv').exists() || newData.child('nv').isString() && newData.child('nv').val().length < 40)) : (newData.exists() ? (newData.child('u').val() === data.child('u').val() && newData.child('k').val() === data.child('k').val() && newData.child('at').val() === data.child('at').val() && newData.child('ten').val() === data.child('ten').val() && newData.child('nv').val() === data.child('nv').val() && newData.child('b').val() === data.child('b').val() + 120000 && newData.child('w').val() === now && now > data.child('w').val() + 118000) : now - data.child('at').val() + data.child('b').val() >= 355000))"
         }
       }
     },
@@ -418,6 +418,21 @@
           ".read": "auth != null && auth.uid === $u",
           ".write": "auth != null && root.child('tv/' + $t + '/' + auth.uid).exists() && auth.uid === $u && newData.isNumber() && newData.val() % 1 === 0 && newData.val() * 7 <= (now + 25200000) / 86400000 + 3 && newData.val() * 7 + 7 > (now + 25200000) / 86400000 + 3 && (!data.exists() || newData.val() > data.val())"
         }
+      }
+    },
+    "bhn": {
+      "$t": {
+        ".write": "auth != null && !newData.exists() && root.child('tong/' + $t + '/u').val() === auth.uid",
+        "$u": {
+          ".read": "auth != null && auth.uid === $u",
+          ".write": "auth != null && root.child('tv/' + $t + '/' + auth.uid).exists() && auth.uid === $u && root.child('tct/' + $t + '/h').val() !== 0 && newData.child('d').isNumber() && newData.child('d').val() % 1 === 0 && newData.child('d').val() <= (now + 25200000) / 86400000 && newData.child('d').val() + 1 > (now + 25200000) / 86400000 && newData.child('g').isNumber() && newData.child('g').val() % 1 === 0 && newData.child('g').val() > 0 && newData.child('g').val() <= 2000 && (!data.exists() || newData.child('d').val() > data.child('d').val() || newData.child('d').val() === data.child('d').val() && newData.child('g').val() > data.child('g').val())"
+        }
+      }
+    },
+    "tct": {
+      "$t": {
+        ".read": "auth != null && root.child('tv/' + $t + '/' + auth.uid).exists()",
+        ".write": "auth != null && root.child('tong/' + $t + '/u').val() === auth.uid && (!newData.exists() || newData.child('h').val() === 0 || newData.child('h').val() === 1)"
       }
     }
   }

@@ -14,10 +14,14 @@ function tmcNghe(id,S){Object.assign(TMC,{q:{},c:0,ds:[],luat:0});const T=MANG.T
  S(T.gtri('tq/'+id,v=>{if(TMG.id!==id)return;TMC.q=v&&typeof v==='object'?v:{};tmgVe()},hong))}
 async function tmcLuu(L,c=TMC.c){if(!tmcChu())return 'Chỉ Tông Chủ sắp xếp được';if(TMC.ban)return 'Đang lưu, chờ một chút';const cu=TMC.ds,cc=TMC.c,id=TMG.id;TMC.ban=1;TMC.ds=L;tmcLuoi();
  try{await bbeDat('tx/'+id,{c,ds:tmcGhi(L),at:MANG.T.gio()});TMC.c=c;TMC.ban=0;return ''}catch(e){TMC.ban=0;if(TMG.id===id){TMC.ds=cu;TMC.c=cc;tmcLuoi()}return tmgLoi(e)}}
-// góp quỹ: trừ linh thạch, ghi máy chủ, máy chủ không nhận thì trả lại
-async function tmcGop(n){n=Math.floor(n);if(!(n>=100))return 'Góp ít nhất 100 linh thạch';if(!tmgCo()||TMC.gop)return '';if(TMC.luat)return 'Máy chủ chưa có luật mới';if(!invTake(STONE_ID,n))return 'Không đủ linh thạch';TMC.gop=1;const p='tq/'+TMG.id+'/'+MANG.uid,cu=TMC.q[MANG.uid]|0;saveNow();charPanel.refresh();
- try{await bbeDat(p,cu+n);TMC.q[MANG.uid]=cu+n;SFX.play('perfect');toast('Đã góp '+n.toLocaleString('vi')+' linh thạch, được '+Math.floor(n/CDG_TY).toLocaleString('vi')+' điểm cống hiến');return ''}
- catch(e){let da=0;if(!clLuat(e))try{da=(await bbeLay(p)|0)>=cu+n}catch(_){}if(da)return '';invPut(STONE_ID,n);saveNow();charPanel.refresh();return tmgLoi(e)+'. Linh thạch đã trả lại'}finally{TMC.gop=0;tmgVe()}}
+// góp quỹ: trừ linh thạch, lưu lên tài khoản, rồi mới ghi máy chủ. P.gqc={t tông,v tổng góp sẽ thành,n,luc} để đối chiếu khi đứt mạng
+P.gqc=0;SAVE_P.push('gqc');{const _=saveApply;saveApply=function(d){P.gqc=0;_(d);if(P.gqc&&(typeof P.gqc!=='object'||!P.gqc.t))P.gqc=0}}
+function tmcGopTra(){const q=P.gqc;if(!q)return;P.gqc=0;if(q.n>0)invPut(STONE_ID,q.n);saveNow();charPanel.refresh()}
+async function tmcGop(n){n=Math.floor(n);if(SAVE.nk)return nkChan();if(!(n>=100))return 'Góp ít nhất 100 linh thạch';if(!tmgCo()||TMC.gop)return '';if(TMC.luat)return 'Máy chủ chưa có luật mới';if(P.gqc)return 'Lần góp trước chưa xong, chờ một chút';if(!invTake(STONE_ID,n))return 'Không đủ linh thạch';TMC.gop=1;const id=TMG.id,p='tq/'+id+'/'+MANG.uid,v=(TMC.q[MANG.uid]|0)+n;P.gqc={t:id,v,n,luc:Date.now()};gdDem();saveNow();charPanel.refresh();
+ try{if(!await dhLuu()){tmcGopTra();return 'Chưa lưu được lên tài khoản nên chưa góp'}try{await bbeDat(p,v)}catch(e){if(clLuat(e)){tmcGopTra();return tmgLoi(e)+'. Linh thạch đã trả lại'}if(P.gqc)P.gqc.luc=Date.now();return 'Mạng chậm, lát nữa sẽ tự đối chiếu'}
+  P.gqc=0;saveNow();if(TMG.id===id)TMC.q[MANG.uid]=Math.max(TMC.q[MANG.uid]|0,v);SFX.play('perfect');toast('Đã góp '+n.toLocaleString('vi')+' linh thạch, được '+Math.floor(n/CDG_TY).toLocaleString('vi')+' điểm cống hiến');return ''}finally{TMC.gop=0;tmgVe()}}
+async function tmcGopDo(){const q=P.gqc;if(!q||TMC.gop||!started||SG||!clCo()||CL.u!==MANG.uid||Date.now()-q.luc<15e3)return;TMC.gop=1;try{const v=await clHan(MANG.T.lay('tq/'+q.t+'/'+MANG.uid),9000);if(P.gqc!==q)return;if(v>=q.v){P.gqc=0;saveNow();toast('Lần góp quỹ trước đã được ghi nhận')}else{tmcGopTra();toast('Lần góp quỹ trước chưa thành, linh thạch đã trả lại')}}catch(e){if(clLuat(e)){P.gqc=0;saveNow()}}finally{TMC.gop=0;tmgVe()}}
+let gqCd=12;{const _=updateMinimap;updateMinimap=function(dt){_(dt);if((gqCd-=dt||.016)<=0){gqCd=12;if(P.gqc)tmcGopDo()}}}
 // ===== lưới chặn =====
 const TMC_COT=[[TMC_BIA[0],TMC_BIA[1],104,30],[TMC_BANG[0],TMC_BANG[1],90,26],[1191,1345,20,14],[1282,1345,20,14],[1437,1345,20,14],[1527,1345,20,14],[TMC_DIEN[0],TMC_DIEN[1]-8,262,150]];
 const tmcChan=(G,x,y,rx,ry)=>{for(let j=Math.floor((y-ry)/4);j<=Math.floor(y/4);j++)for(let i=Math.floor((x-rx)/4);i<=(x+rx)/4;i++)if(i>=0&&j>=0&&i<TOWN_GW&&j<TOWN_GH)G[j*TOWN_GW+i]=1};

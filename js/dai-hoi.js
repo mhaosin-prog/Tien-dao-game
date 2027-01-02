@@ -6,7 +6,17 @@
 const DH_GOC=217800000,DH_TUAN=6048e5,DH_KHAI=2975;   // thứ Bảy 12:30 UTC đầu tiên của đồng hồ máy · một tuần · tuần khai trương (09/01/2027)
 const DH_CD=20e3,DH_T0=30e3,DH_NGHI=7e3,DH_TRE=2e3,DH_BAO=9e5,DH_DAI=2*36e5,DH_N=10,DH_PHI=.2,DH_GUI_MAX=3,DH_MIN=200,DH_K='abcdefghij',DH_GIU=2;   // DH_GIU: số món quý nhà đấu giá luôn đem ra
 const DHO={lech:0,ok:0,p:'',mo:0,S:null,gia:{},off:[],thu:null,mat:{},cho:{},ban:0,thuT:0,bao:{},mk:0,ds:0,toi:0};
-const dhGio=()=>Date.now()+DHO.lech,dhNv=()=>String(SAVE.made||0),dhCo=()=>clCo()&&!CL.nghi;
+// Giờ máy chủ. Đếm bằng đồng hồ chạy của trang (chỉnh giờ điện thoại không đổi được) cộng độ lệch đo từ máy chủ. Máy ngủ dậy hoặc giờ máy bị chỉnh thì đo lại.
+const DHO_M=Date.now()-performance.now(),dhMay=()=>DHO_M+performance.now();Object.assign(DHO,{dong:0,fb:0,can:0,sy:0,nhay:0,sau:0});
+async function dhDongBo(){if(DHO.sy)return;DHO.sy=1;try{
+  if(DHO.fb&&started&&dhCo()&&SAVE.slot&&CL.u===MANG.uid){const t0=dhMay();if(await dhLuu()){const t1=dhMay(),at=await clHan(MANG.T.lay('luu/'+MANG.uid+'/'+SAVE.slot+'/at'),9000);if(at>0){DHO.lech=Math.max(at-t1,Math.min(at-t0,DHO.lech));DHO.dong=1;DHO.can=0;return}}}
+  const r=await fetch('version.json?g='+Math.random().toString(36).slice(2),{cache:'no-store'}),d=Date.parse(r.headers.get('date')||'');if(d>0){if(!DHO.fb||DHO.can)DHO.lech=d+500-dhMay();DHO.dong=1;DHO.can=0}}catch(e){console.warn('Chưa lấy được giờ máy chủ')}finally{DHO.sy=0}}
+setInterval(()=>{const j=Date.now()-dhMay();if(Math.abs(j-DHO.nhay)>3000){DHO.nhay=j;DHO.can=1;DHO.sau=0}if((DHO.can||!DHO.dong)&&performance.now()>DHO.sau){DHO.sau=performance.now()+3e4;dhDongBo()}},2000);dhDongBo();
+// nhân vật dựng từ mã sao lưu chỉ để chơi: không đưa đồ, linh thạch sang người khác hay sang tông
+const nkChan=()=>SAVE.nk?'Nhân vật khôi phục từ mã sao lưu chỉ để chơi, không góp, bán, mua với người khác được':'';
+// đếm số lần đưa đồ ra ngoài, để tai-khoan.js biết bản nào đã giao dịch
+P.gd=0;SAVE_P.push('gd');{const _=saveApply;saveApply=function(d){P.gd=0;_(d)}}const gdDem=()=>{P.gd=(P.gd|0)+1};
+const dhGio=()=>dhMay()+DHO.lech,dhNv=()=>String(SAVE.made||0),dhCo=()=>clCo()&&!CL.nghi;
 const dhKho=()=>{let o=P.dh;if(!o||typeof o!=='object')o=P.dh={};for(const k of ['giu','gui'])if(!o[k]||typeof o[k]!=='object')o[k]={};return o};
 // phiên đang diễn ra hoặc sắp tới
 function dhKe(){const t=dhGio(),T=DHO.thu;if(T&&T.p&&t<T.mo+36e5&&t>T.mo-DH_BAO&&DHO.xong!==T.p)return {p:T.p,mo:T.mo,thu:1};const w=Math.max(DH_KHAI,Math.ceil((t-DH_GOC-DH_DAI)/DH_TUAN));return {p:'w'+w,mo:DH_GOC+w*DH_TUAN}}
@@ -46,7 +56,7 @@ async function dhGan(p,mo){if(DHO.p===p||DHO.ban)return;DHO.ban=1;try{dhThoi();l
    await MANG.T.dat('dg/ds/'+p,{mo,at:MANG.T.gio(),l}).catch(e=>{if(!clLuat(e))throw e});S=await clHan(MANG.T.lay('dg/ds/'+p),12000);if(!S)throw {code:'PERMISSION_DENIED'}
    for(const k in S.l)if(S.l[k].id)MANG.T.dat('dg/da/'+S.l[k].id,p).catch(()=>{})}
   if(S.mo!==mo||!S.l)throw {code:'ds'};for(const k in S.l){const q=S.l[k];q.o=dhMoGoi(q.m,'dh'+p+k)||{id:STONE_ID,n:1}}
-  const G=await clHan(MANG.T.lay('dg/gia/'+p),12000)||{};DHO.p=p;DHO.mo=mo;DHO.S=S;DHO.gia=G;DHO.nk={};const nhan=(k,v)=>{if(DHO.p!==p)return;if(v&&v.u!==MANG.uid&&v.at>dhGio())DHO.lech=v.at-Date.now();   // giờ máy chủ đã qua mốc này thì đồng hồ mình đang chậm
+  const G=await clHan(MANG.T.lay('dg/gia/'+p),12000)||{};DHO.p=p;DHO.mo=mo;DHO.S=S;DHO.gia=G;DHO.nk={};const nhan=(k,v)=>{if(DHO.p!==p)return;if(v&&v.u!==MANG.uid&&v.at>dhGio())DHO.lech=v.at-dhMay();   // giờ máy chủ đã qua mốc này thì đồng hồ mình đang chậm
    if(v&&typeof v.at==='number')DHO.gia[k]=v;else delete DHO.gia[k];if(typeof dhDoi==='function')dhDoi(k);dhSoat()};
   for(const ev of ['child_added','child_changed'])DHO.off.push(MANG.T.nghe('dg/gia/'+p,ev,nhan,mangHong));DHO.off.push(MANG.T.nghe('dg/gia/'+p,'child_removed',k=>nhan(k,null),mangHong))}
  catch(e){console.warn('Chưa nối được phiên đấu giá',e);DHO.nghi=Date.now()+15e3;if(clLuat(e))DHO.luat=1}finally{DHO.ban=0}}
@@ -54,10 +64,10 @@ function dhThoi(){for(const f of DHO.off)f();DHO.off=[];DHO.p='';DHO.S=null;DHO.
 // ===== trả giá =====
 const dhCuaToi=r=>r&&r.u===MANG.uid&&r.nv===dhNv(),dhThap=(S,k,r)=>r&&!r.x?r.g+dhBuoc(r.g):S.l[k].g;
 async function dhTra(k,g){const S=DHO.S,T=dhTTn();if(!S||!T||T.k!==k||T.st!=='mo')return 'Món này đã hết giờ';const q=S.l[k],r=DHO.gia[k];g=Math.floor(g);
- if(!dhCo())return 'Cần đăng nhập Google và nhân vật được lưu trên tài khoản';if(q.u===MANG.uid)return 'Đây là đồ bạn gửi, không tự trả giá được';if(r&&r.u===MANG.uid)return 'Bạn đang dẫn giá rồi';if(DHO.cho[k])return 'Đang gửi giá, chờ một chút';
+ if(!dhCo())return 'Cần đăng nhập Google và nhân vật được lưu trên tài khoản';if(SAVE.nk)return nkChan();if(q.u===MANG.uid)return 'Đây là đồ bạn gửi, không tự trả giá được';if(r&&r.u===MANG.uid)return 'Bạn đang dẫn giá rồi';if(DHO.cho[k])return 'Đang gửi giá, chờ một chút';
  if(!(g>=dhThap(S,k,r)))return 'Phải từ '+dhThap(S,k,r).toLocaleString('vi')+' trở lên';if(g>1e9)return 'Giá quá lớn';if(stoneN()<g)return 'Không đủ linh thạch';
- const key=DHO.p+k,o=dhKho();if(o.giu[key])dhNhaTien(key);if(!invTake(STONE_ID,g))return 'Không đủ linh thạch';o.giu[key]={p:DHO.p,k,g};DHO.cho[k]=1;saveNow();const t0=Date.now();
- try{await clHan(MANG.T.dat('dg/gia/'+DHO.p+'/'+k,{u:MANG.uid,nv:dhNv(),ten:P.name,g,at:MANG.T.gio(),mo:T.mo,n:(r&&r.n||0)+1}),9000);CL.dem=Math.max(CL.dem,52);const x=DHO.gia[k],t1=Date.now();if(dhCuaToi(x)&&t1-t0<3000)DHO.lech=Math.max(x.at-t1,Math.min(x.at-t0,DHO.lech));return ''}
+ const key=DHO.p+k,o=dhKho();if(o.giu[key])dhNhaTien(key);if(!invTake(STONE_ID,g))return 'Không đủ linh thạch';o.giu[key]={p:DHO.p,k,g};DHO.cho[k]=1;gdDem();saveNow();const t0=dhMay();
+ try{await clHan(MANG.T.dat('dg/gia/'+DHO.p+'/'+k,{u:MANG.uid,nv:dhNv(),ten:P.name,g,at:MANG.T.gio(),mo:T.mo,n:(r&&r.n||0)+1}),9000);CL.dem=Math.max(CL.dem,52);const x=DHO.gia[k],t1=dhMay();if(dhCuaToi(x)&&t1-t0<3000)DHO.lech=Math.max(x.at-t1,Math.min(x.at-t0,DHO.lech));return ''}
  catch(e){if(clLuat(e)){dhNhaTien(key);return 'Có người vừa trả trước bạn'}if(o.giu[key])o.giu[key].tr=Date.now();return 'Mạng chậm, đang chờ máy chủ trả lời'}
  finally{delete DHO.cho[k];dhSoat()}}
 function dhNhaTien(key){const o=dhKho(),h=o.giu[key];if(!h)return 0;delete o.giu[key];invPut(STONE_ID,h.g);saveNow();charPanel.refresh();return h.g}
@@ -73,7 +83,7 @@ async function dhLuu(){for(let i=0;i<40&&CL.ban;i++)await new Promise(r=>setTime
 // ===== gửi đồ =====
 async function dhGui(id,n,g){if(!dhCo()||CL.u!==MANG.uid)return 'Cần đăng nhập Google để gửi đồ';if(SAVE.nk)return 'Nhân vật khôi phục từ mã sao lưu không gửi đồ được';const o=dhKho(),it=ITEMS[id];if(Object.keys(o.gui).length>=DH_GUI_MAX)return 'Mỗi lần gửi được nhiều nhất '+DH_GUI_MAX+' món';
  const v=dhTri(it)*n,R=dhGiaKhoi(v);if(v<DH_MIN)return 'Món phải trị giá từ '+DH_MIN+' linh thạch';g=Math.floor(g);if(!(g>=R.min&&g<=R.max))return 'Giá khởi điểm từ '+R.min.toLocaleString('vi')+' tới '+R.max.toLocaleString('vi');
- const m=dhGoi(id,n);if(!m)return 'Món này không gửi được';const ma='g'+Date.now().toString(36)+Math.random().toString(36).slice(2,7),s=JSON.stringify(m);if(s.length>1900)return 'Món này không gửi được';if(!invTake(id,n))return 'Không đủ số lượng';o.gui[ma]={m,g,v,t:Date.now(),ok:0};saveNow();charPanel.refresh();
+ const m=dhGoi(id,n);if(!m)return 'Món này không gửi được';const ma='g'+Date.now().toString(36)+Math.random().toString(36).slice(2,7),s=JSON.stringify(m);if(s.length>1900)return 'Món này không gửi được';if(!invTake(id,n))return 'Không đủ số lượng';o.gui[ma]={m,g,v,t:Date.now(),ok:0};gdDem();saveNow();charPanel.refresh();
  const tra=()=>{delete o.gui[ma];const x=dhMoGoi(m);if(x)invPut(x.id,x.n);saveNow();charPanel.refresh()};
  if(!await dhLuu()){tra();return 'Chưa lưu được lên tài khoản nên chưa gửi đồ'}   // bản lưu không còn món đó phải lên máy chủ trước
  try{await clHan(MANG.T.dat('dg/gui/'+ma,{u:MANG.uid,nv:dhNv(),ten:P.name,m:s,g,v,at:MANG.T.gio()}),12000);o.gui[ma].ok=1;saveNow();return ''}catch(e){if(clLuat(e)){tra();return 'Máy chủ từ chối, đồ đã trả lại nhẫn'}return 'Mạng chậm. Đồ đang nằm ở mục Đồ của tôi, lát nữa sẽ tự đối chiếu'}}
@@ -93,7 +103,7 @@ async function dhThu(){if(DHO.thuT||!started||!dhCo()||CL.u!==MANG.uid)return;DH
 // ===== nhịp: báo trước 15 phút, nối phiên, đánh dấu món không ai mua =====
 let dhCd=0,dhThuCd=3;
 function dhNhipNen(dt){if((dhCd-=dt)>0||!started||SG)return;dhCd=.5;if(!dhCo()){if(DHO.p)dhThoi();DHO.ok=0;return}
- if(!DHO.ok){DHO.ok=1;const T=MANG.T;for(const f of DHO.offT||[])f();DHO.offT=['child_added','child_changed'].map(ev=>T.nghe('dgt',ev,(k,v)=>{if(k==='thu'&&v&&typeof v.mo==='number')DHO.thu=v},()=>{}));DHO.offT.push(T.lech(v=>{DHO.lech=v}));   // nghe liên tục: lúc vừa nối, số này còn là 0
+ if(!DHO.ok){DHO.ok=1;const T=MANG.T;for(const f of DHO.offT||[])f();DHO.offT=['child_added','child_changed'].map(ev=>T.nghe('dgt',ev,(k,v)=>{if(k==='thu'&&v&&typeof v.mo==='number')DHO.thu=v},()=>{}));DHO.offT.push(T.lech(v=>{if(!v)return;DHO.lech=v+Date.now()-dhMay();DHO.fb=DHO.dong=1;DHO.can=0}));   // nghe liên tục: lúc vừa nối, số này còn là 0
  dhThuCd=3}
  if((dhThuCd-=.5)<=0){dhThuCd=45;const o=dhKho();if(Object.keys(o.gui).length||Object.keys(o.giu).length)dhThu()}
  const k=dhSap(),now=dhGio();if(!k){if(DHO.p&&now>DHO.mo+36e5)dhThoi();return}

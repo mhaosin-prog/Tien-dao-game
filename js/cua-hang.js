@@ -1,8 +1,8 @@
 // CỬA HÀNG: ai bán gì. Hàng theo đợt đổi 4 lần mỗi ngày (0, 6, 12, 18 giờ theo giờ máy), số lượng có hạn. Hàng cố định luôn có.
 // Hàng của một đợt tính từ hạt giống (nhân vật + đợt + người bán) nên tắt mở lại không đổi; chỉ lưu số đã mua ở P.cho={k:đợt,b:{người|món:số},h:ngày nhận hạt,tp:đã nhận tâm pháp}.
-const CH_KY=6*36e5,chKy=()=>{const d=new Date();return Math.floor((d.getTime()-d.getTimezoneOffset()*6e4)/CH_KY)},chNgay=()=>{const d=new Date();return d.getFullYear()*1e4+(d.getMonth()+1)*100+d.getDate()};
+const CH_KY=6*36e5,chKy=()=>Math.floor((dhGio()+252e5)/CH_KY),chNgay=()=>{const d=new Date(dhGio()+252e5);return d.getUTCFullYear()*1e4+(d.getUTCMonth()+1)*100+d.getUTCDate()};
 function chKho(){let o=P.cho;if(!o||typeof o!=='object')o=P.cho={};if(!o.b||typeof o.b!=='object')o.b={};const k=chKy();if(o.k!==k){o.k=k;o.b={}}return o}
-const chCon_=()=>{const d=new Date(),m=Math.ceil((CH_KY-((d.getTime()-d.getTimezoneOffset()*6e4)%CH_KY))/6e4);return 'hàng mới sau '+(m>=60?Math.floor(m/60)+' giờ ':'')+(m%60?m%60+' phút':'')};
+const chCon_=()=>{const m=Math.ceil((CH_KY-((dhGio()+252e5)%CH_KY))/6e4);return 'hàng mới sau '+(m>=60?Math.floor(m/60)+' giờ ':'')+(m%60?m%60+' phút':'')};
 function chRng(t){let h=2166136261;for(const c of t){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return ()=>{h=h+0x6D2B79F5|0;let x=Math.imul(h^h>>>15,1|h);x=x+Math.imul(x^x>>>7,61|x)^x;return ((x^x>>>14)>>>0)/4294967296}}
 // phù và trận dùng được ngay, loại thường. Đồ nghề, tàn đồ của hai nghề này để dành cho trấn khác
 const CH_PHU=['dinh','hoa','tt','ao','don'],CH_TRAN=['tu','khon','hoi','vu','bang','du'];
@@ -62,6 +62,6 @@ function chMua(v,it,n){const o=chKho();if(CHB[v]&&CHB[v].N[it.id]<1/0)o.b[v+'|'+
 // quà: tâm pháp nhập môn (một lần) ở Lão Thủ Thư · hạt giống mỗi ngày ở Dược Lão
 const chTp=()=>TPS.filter(i=>i.grade==='Hoàng Giai Hạ Phẩm'&&!(i.id in P.tp.learned)&&!invN(i.id));
 function chQua(v){const o=chKho();if(v==='thuthu'&&!o.tp)return chTp().length?{co:1,t:'Tâm pháp nhập môn, chọn một cuốn miễn phí'}:null;
- if(v==='duoclao')return o.h===chNgay()?{co:0,t:'Hôm nay đã nhận hạt giống, mai lại tới'}:{co:1,t:'Hạt giống miễn phí hôm nay'};return null}
+ if(v==='duoclao')return o.h>=chNgay()?{co:0,t:'Hôm nay đã nhận hạt giống, mai lại tới'}:{co:1,t:'Hạt giống miễn phí hôm nay'};return null}
 function chNhan(v){const o=chKho(),q=chQua(v);if(!q||!q.co)return;if(v==='thuthu'){ndChon();return}let it;{const L=SEEDS.filter(i=>i.grade===(Math.random()<.05?'Nhị Phẩm':'Nhất Phẩm'));it=L[Math.random()*L.length|0];o.h=chNgay()}
  invPut(it.id,1);SFX.play('perfect');toast('Nhận được '+it.name+(it.grade==='Nhị Phẩm'?' · Nhị Phẩm!':''));saveNow()}

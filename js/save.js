@@ -142,7 +142,7 @@ function svEsc(s){const d=document.createElement('i');d.textContent=s;return d.i
 function saveOpen(){svP.hidden=true;cnMo();eatClick()}   // ba khung nhân vật: nhan-vat.js
 async function saveShowCode(d){const c=await saveCode(d);
  svP.hidden=false;$('svT').textContent='📋 Mã sao lưu · '+d.p.name;
- $('svB').innerHTML='<textarea id="svTx" readonly rows="6"></textarea><div class="svs"><button id="svCp" class="go">Chép mã</button><button id="svBk" class="al">Quay lại</button></div><div class="gfnote">Dán mã này vào Zalo, ghi chú hoặc email để cất. Sang máy khác: mở game › Chơi mới › khung trống › Dán mã sao lưu. Mã không kèm ảnh đại diện riêng.</div>';
+ $('svB').innerHTML='<textarea id="svTx" readonly rows="6"></textarea><div class="svs"><button id="svCp" class="go">Chép mã</button><button id="svBk" class="al">Quay lại</button></div><div class="gfnote">Dán mã này vào Zalo, ghi chú hoặc email để cất. Sang máy khác: mở game › Chơi mới › khung trống › Dán mã sao lưu. Mã không kèm ảnh đại diện riêng. Nhân vật dựng lại từ mã chỉ để chơi: không góp tông môn, không mua bán với người khác. Muốn giữ đủ thì đăng nhập Google.</div>';
  $('svTx').value=c;$('svBk').onclick=()=>{if(started)svP.hidden=true;else saveOpen()};
  $('svCp').onclick=async()=>{const t=$('svTx');try{await navigator.clipboard.writeText(c)}catch(_){t.focus();t.select();t.setSelectionRange(0,c.length);if(!document.execCommand('copy')){toast('Không tự chép được. Giữ vào ô mã rồi chọn Sao chép.');return}}toast('Đã chép mã ('+c.length+' ký tự)')}}
 function saveShowImport(i){$('svT').textContent='📋 Dán mã sao lưu vào khung '+i;
