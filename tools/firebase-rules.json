@@ -323,6 +323,34 @@
           ".write": "auth != null && auth.uid === $u && root.child('tv/' + $t + '/' + auth.uid).exists() && newData.isNumber() && newData.val() % 1 === 0 && newData.val() > 0 && newData.val() <= 1000000000 && (!data.exists() || newData.val() > data.val())"
         }
       }
+    },
+    "tk": {
+      "$t": {
+        ".read": "auth != null && root.child('tv/' + $t + '/' + auth.uid).exists()",
+        ".write": "auth != null && !newData.exists() && root.child('tong/' + $t + '/u').val() === auth.uid",
+        "$k": {
+          ".write": "auth != null && root.child('tv/' + $t + '/' + auth.uid).exists() && (newData.exists() ? ((!data.exists() || data.child('u').val() === auth.uid) && $k.matches(/^(kp|tp|bd|lt)-[a-z0-9-]+$/) && $k.length < 50 && newData.child('u').val() === auth.uid && newData.child('at').val() === now && newData.child('ten').isString() && newData.child('ten').val().length <= 16 && newData.child('g').isNumber() && newData.child('g').val() % 1 === 0 && newData.child('g').val() > 0 && newData.child('g').val() <= 1000000000 && (!newData.child('b').exists() || newData.child('b').val() === 1 && root.child('tong/' + $t + '/u').val() === auth.uid)) : (data.child('u').val() === auth.uid || root.child('tong/' + $t + '/u').val() === auth.uid))"
+        }
+      }
+    },
+    "tkm": {
+      "$t": {
+        ".write": "auth != null && !newData.exists() && root.child('tong/' + $t + '/u').val() === auth.uid",
+        "$u": {
+          ".read": "auth != null && auth.uid === $u",
+          "$k": {
+            ".write": "auth != null && auth.uid === $u && !data.exists() && newData.val() === now && root.child('tv/' + $t + '/' + auth.uid).exists() && root.child('tk/' + $t + '/' + $k).exists()"
+          }
+        }
+      }
+    },
+    "tkn": {
+      "$u": {
+        ".read": "auth != null && auth.uid === $u",
+        "$k": {
+          ".write": "auth != null && (newData.exists() ? (!data.exists() && newData.child('tu').val() === auth.uid && auth.uid !== $u && newData.child('at').val() === now && newData.child('ten').isString() && newData.child('ten').val().length <= 16 && newData.child('t').isString() && newData.child('k').isString() && $k === newData.child('t').val() + '_' + auth.uid + '_' + newData.child('k').val() && root.child('tv/' + newData.child('t').val() + '/' + auth.uid).exists() && root.child('tk/' + newData.child('t').val() + '/' + newData.child('k').val() + '/u').val() === $u && newData.child('g').val() === root.child('tk/' + newData.child('t').val() + '/' + newData.child('k').val() + '/g').val()) : auth.uid === $u)"
+        }
+      }
     }
   }
 }
